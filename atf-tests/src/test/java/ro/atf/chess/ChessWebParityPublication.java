@@ -88,7 +88,7 @@ class ChessWebParityPublication {
             check.same(id + " resolves color, level, orientation, opening turn and draw count across reload", expected, rows.get(id));
         }
         check.same("A restored Black game applies one opening reply and rejects replay at the old revision",
-                "APPLIED/1/BLACK/STALE/1/1", rows.get("random-black-single-reply"));
+                "APPLIED/1/BLACK/STALE/1/2", rows.get("random-black-single-reply"));
         check.same("An unsupported color is rejected without changing the saved game",
                 "TypeError: Invalid chess worker request", rows.get("invalid-choice"));
         check.same("The packaged worker reports every shared case and both negative or replay observations",
@@ -105,8 +105,8 @@ class ChessWebParityPublication {
         var frames = new ObjectMapper().readTree(fixture.toFile()).path("frames");
         check.same("The worker reported the named AI seat, every historical capture frame, flip and restore",
                 frames.size() + 3, rows.size());
-        check.same("Web opponent name equals Android Alex",
-                MatchOpponentName.forLevel(MatchSetup.Level.BASIC), rows.get("opponent-name"));
+        check.same("The Web worker uses one saved identity from the shared roster",
+                true, MatchOpponentName.choices().contains(rows.get("opponent-name")));
         for (var frame : frames) {
             String key = frame.path("ply").asText();
             var expected = new ObjectMapper().createObjectNode();

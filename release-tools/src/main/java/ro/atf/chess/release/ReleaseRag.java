@@ -14,9 +14,17 @@ import java.util.stream.Stream;
 
 /** Small local retriever. It cites tracked guidance and leaves execution to the evidence gates. */
 public final class ReleaseRag {
-    private record Route(String path, String document, String heading, String check) {
+    private record Route(String path, String document, String heading, String check, String alternateHeading) {
+        Route(String path, String document, String heading, String check) {
+            this(path, document, heading, check, null);
+        }
+
         boolean matches(String changedPath) {
             return path.endsWith("/") ? changedPath.startsWith(path) : changedPath.equals(path);
+        }
+
+        String resolveHeading(List<String> lines) {
+            return lines.contains(heading) || alternateHeading == null ? heading : alternateHeading;
         }
     }
 
@@ -34,7 +42,7 @@ public final class ReleaseRag {
     }
 
     private static final Route RELEASE = new Route("release-tools/", "docs/release/README.md", "## Calificare și publicare",
-            "DocumentationGovernanceTest, ReleaseGovernanceTest și ExtentGovernanceTest");
+            "DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest");
     private static final List<Route> ROUTES = List.of(
             new Route("chess-core/src/main/java/ro/atf/chess/UiChrome.java", "docs/testing/README.md", "## Antet și navigare comune", "UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly"),
             new Route("web/src/main/web/chess-controls.css", "docs/testing/README.md", "## Antet și navigare comune", "UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly"),
@@ -64,7 +72,7 @@ public final class ReleaseRag {
             webStockfish("web/stockfish.md"),
             hintPresentation("android/app/src/main/java/ro/atf/chess/android/HintPreviewDialog.java"),
             hintPresentation("android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java"),
-            new Route("chess-core/", "docs/testing/README.md", "## Motor și proiecție", "ChessComponentTest și QuestCatalogTest"),
+            new Route("chess-core/", "docs/testing/README.md", "## Motor și proiecție", "ChessComponentTest and QuestCatalogTest"),
             ai("chess-core/src/main/resources/ai-repertoire.yaml"),
             ai("chess-core/src/main/resources/match-ai.yaml"),
             ai("chess-core/src/main/resources/hard-adaptive.yaml"),
@@ -74,29 +82,29 @@ public final class ReleaseRag {
             ai("chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java"),
             matchHints("chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java"),
             new Route("chess-core/src/main/java/ro/atf/chess/ForcedMateSearch.java", "docs/board/ai-quality.md", "## Rezolvarea quest-urilor cu obiectiv declarat",
-                    "TacticalAnalysisTest și HardQuestTransferBenchmarkTest"),
+                    "TacticalAnalysisTest and HardQuestTransferBenchmarkTest"),
             new Route("chess-core/src/main/java/ro/atf/chess/HardQuestSolver.java", "docs/board/ai-quality.md", "## Rezolvarea quest-urilor cu obiectiv declarat",
-                    "TacticalAnalysisTest și HardQuestTransferBenchmarkTest"),
+                    "TacticalAnalysisTest and HardQuestTransferBenchmarkTest"),
             tacticalHoldout("atf-tests/src/test/resources/tactical-transfer-holdout.yaml"),
             tacticalHoldout("atf-tests/src/test/resources/tactical-transfer-holdout.sha256"),
             ai("chess-core/src/main/java/ro/atf/chess/ChessMatch.java"),
-            new Route("chess-core/src/main/java/ro/atf/chess/ChessMatch.java", "docs/testing/README.md", "## Partidă și istoric", "ChessMatchTest și BoardSanity"),
-            new Route("chess-core/src/main/resources/mate-in-three.yaml", "docs/board/quest-curation.md", "## Mat în trei mutări", "MateInThreeCatalogTest și verify-mate-in-three.cjs"),
-            new Route("chess-core/src/main/resources/mate-in-two.yaml", "docs/board/quest-curation.md", "## Mat în două mutări", "MateInTwoCatalogTest și verify-mate-in-two.cjs"),
+            new Route("chess-core/src/main/java/ro/atf/chess/ChessMatch.java", "docs/testing/README.md", "## Partidă și istoric", "ChessMatchTest and BoardSanity"),
+            new Route("chess-core/src/main/resources/mate-in-three.yaml", "docs/board/quest-curation.md", "## Mat în trei mutări", "MateInThreeCatalogTest and verify-mate-in-three.cjs"),
+            new Route("chess-core/src/main/resources/mate-in-two.yaml", "docs/board/quest-curation.md", "## Mat în două mutări", "MateInTwoCatalogTest and verify-mate-in-two.cjs"),
             new Route("chess-core/src/main/resources/quests.yaml", "docs/board/quest-curation.md", "## Configurarea capitolelor",
-                    "QuestCatalogTest și update-mate-one-order.ps1"),
+                    "QuestCatalogTest and update-mate-one-order.ps1"),
             new Route("chess-core/src/main/resources/training.yaml", "docs/board/quest-curation.md", "## Antrenament tactic și lot de verificare",
-                    "QuestCatalogTest și verify-tactics.cjs"),
+                    "QuestCatalogTest and verify-tactics.cjs"),
             new Route("chess-core/src/main/resources/training.sha256", "docs/board/quest-curation.md", "## Antrenament tactic și lot de verificare",
-                    "QuestCatalogTest și verify-tactics.cjs"),
+                    "QuestCatalogTest and verify-tactics.cjs"),
             new Route("chess-core/src/main/resources/intermezzo.yaml", "docs/board/quest-curation.md", "## Mutarea intermediară",
-                    "QuestCatalogTest și verify-tactics.cjs"),
+                    "QuestCatalogTest and verify-tactics.cjs"),
             new Route("chess-core/src/main/resources/intermezzo.sha256", "docs/board/quest-curation.md", "## Mutarea intermediară",
-                    "QuestCatalogTest și verify-tactics.cjs"),
+                    "QuestCatalogTest and verify-tactics.cjs"),
             new Route("chess-core/src/main/java/ro/atf/chess/QuestCatalog.java", "docs/board/quest-curation.md", "## Antrenament tactic și lot de verificare",
                     "QuestCatalogTest"),
-            new Route("chess-core/src/main/resources/tactics.yaml", "docs/testing/README.md", "## Tactică și punctaj", "TacticsCatalogTest și verify-tactics.cjs"),
-            new Route("chess-core/src/main/java/ro/atf/chess/QuestRewards.java", "docs/testing/README.md", "## Tactică și punctaj", "QuestRewardsTest și MainMenuLayoutTest"),
+            new Route("chess-core/src/main/resources/tactics.yaml", "docs/testing/README.md", "## Tactică și punctaj", "TacticsCatalogTest and verify-tactics.cjs"),
+            new Route("chess-core/src/main/java/ro/atf/chess/QuestRewards.java", "docs/testing/README.md", "## Tactică și punctaj", "QuestRewardsTest and MainMenuLayoutTest"),
             questProgress("chess-core/src/main/java/ro/atf/chess/QuestProgress.java"),
             questProgress("chess-core/src/main/java/ro/atf/chess/QuestStore.java"),
             questProgress("android/app/src/main/java/ro/atf/chess/android/ChessProgressStore.java"),
@@ -104,7 +112,7 @@ public final class ReleaseRag {
             questProgress("atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java"),
             questProgress("atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java"),
             new Route("android/", "docs/testing/README.md", "## Sanity Android", "BoardSanity"),
-            new Route("android/app/src/main/java/ro/atf/chess/android/MatchHistoryView.java", "docs/testing/README.md", "## Partidă și istoric", "ChessMatchTest și BoardSanity"),
+            new Route("android/app/src/main/java/ro/atf/chess/android/MatchHistoryView.java", "docs/testing/README.md", "## Partidă și istoric", "ChessMatchTest and BoardSanity"),
             review("chess-core/src/main/java/ro/atf/chess/GameReview.java"),
             review("chess-core/src/main/java/ro/atf/chess/GameReviewTimeline.java"),
             review("chess-core/src/main/java/ro/atf/chess/GameReviewExplanation.java"),
@@ -126,10 +134,10 @@ public final class ReleaseRag {
             review("android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java"),
             new Route("android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java",
                     "docs/testing/README.md", "## Tablă de analiză",
-                    "OpeningTheoryTest, GameReviewLayoutTest și BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis"),
+                    "OpeningTheoryTest, GameReviewLayoutTest and BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis"),
             new Route("android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java",
                     "docs/testing/README.md", "## Redare comună pe ecran compact",
-                    "GameReviewLayoutTest și BoardSanity -Distribution -ReplayCompactOnly"),
+                    "GameReviewLayoutTest and BoardSanity -Distribution -ReplayCompactOnly"),
             review("android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java"),
             games("chess-core/src/main/java/ro/atf/chess/MatchArchive.java"),
             games("chess-core/src/main/java/ro/atf/chess/GameReviewCodec.java"),
@@ -165,7 +173,7 @@ public final class ReleaseRag {
             anchor("atf-tests/src/test/resources/ai-anchor.yaml"),
             anchor("atf-tests/src/test/resources/ai-anchor-observations.yaml"),
             anchor("atf-tests/src/test/java/ro/atf/chess/PairedElo.java"),
-            new Route("android/app/src/main/java/ro/atf/chess/android/BoardView.java", "docs/testing/README.md", "## Proba TalkBack", "QuestHintTest, BoardSanity și proba TalkBack"),
+            new Route("android/app/src/main/java/ro/atf/chess/android/BoardView.java", "docs/testing/README.md", "## Proba TalkBack", "QuestHintTest, BoardSanity and the TalkBack probe"),
             openings("chess-core/src/main/java/ro/atf/chess/OpeningLesson.java"),
             openings("android/app/src/main/java/ro/atf/chess/android/OpeningActivity.java"),
             openings("docs/board/openings.md"),
@@ -177,15 +185,15 @@ public final class ReleaseRag {
             testChanges("release-tools/src/main/java/ro/atf/chess/release/GitTestChanges.java"),
             testChanges("release-tools/src/main/java/ro/atf/chess/release/TestChangeReceipt.java"),
             testChanges("release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java"),
-            new Route("atf-tests/", "docs/testing/README.md", "## Suite JVM", "ChessJvmSuite și ChessGovernanceSuite"),
+            new Route("atf-tests/", "docs/testing/README.md", "## Suite JVM", "ChessJvmSuite and ChessGovernanceSuite"),
             new Route("atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java", "docs/release/README.md",
-                    "## Excepție strictă pentru instalarea APK-ului exact", "DocumentationGovernanceTest și ReleaseGovernanceTest"),
+                    "## Excepție strictă pentru instalarea APK-ului exact", "DocumentationGovernanceTest and ReleaseGovernanceTest"),
             new Route("atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java", "docs/release/README.md",
-                    "## Excepție strictă pentru instalarea APK-ului exact", "ReleaseGovernanceTest cu negative pentru commit, hash, autorizare și Extent"),
+                    "## Excepție strictă pentru instalarea APK-ului exact", "ReleaseGovernanceTest with negative cases for commit, hash, authorization, and Extent"),
             new Route("release-tools/src/main/java/ro/atf/chess/release/ReleaseEvidence.java", "docs/release/README.md",
-                    "## Excepție strictă pentru instalarea APK-ului exact", "ReleaseGovernanceTest și DocumentationGovernanceTest"),
+                    "## Excepție strictă pentru instalarea APK-ului exact", "ReleaseGovernanceTest and DocumentationGovernanceTest"),
             new Route("docs/release/README.md", "docs/release/README.md",
-                    "## Excepție strictă pentru instalarea APK-ului exact", "DocumentationGovernanceTest și ReleaseGovernanceTest"),
+                    "## Excepție strictă pentru instalarea APK-ului exact", "DocumentationGovernanceTest and ReleaseGovernanceTest"),
             audit("atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java"),
             audit("atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java"),
             audit("atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java"),
@@ -194,13 +202,14 @@ public final class ReleaseRag {
             audit("scripts/run-android-sanity.ps1"),
             audit("docs/testing/README.md"),
             new Route("atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java", RELEASE.document(), RELEASE.heading(), RELEASE.check()),
-            new Route("docs/testing/README.md", "docs/testing/README.md", "## Suite JVM", "ChessJvmSuite și ChessGovernanceSuite"),
-            new Route("docs/README.md", "docs/README.md", "## Verificarea documentației", "DocumentationGovernanceTest și ReleaseGovernanceTest"),
-            new Route("docs/code-quality.md", "docs/code-quality.md", "## Guvernanță executabilă", "SourceBoundaryGovernanceTest și DocumentationGovernanceTest"),
+            new Route("docs/testing/README.md", "docs/testing/README.md", "## Suite JVM", "ChessJvmSuite and ChessGovernanceSuite"),
+            new Route("docs/README.md", "docs/README.md", "## Verificarea documentației", "DocumentationGovernanceTest and ReleaseGovernanceTest"),
+            new Route("docs/code-quality.md", "docs/code-quality.md", "## Guvernanță executabilă",
+                    "SourceBoundaryGovernanceTest and DocumentationGovernanceTest", "## Guvernanță executabilă"),
             new Route("docs/architecture.md", "docs/architecture.md", "## Pe scurt", "DocumentationGovernanceTest, MarkdownDiagramGovernanceTest and DocumentationPairGovernanceTest"),
-            new Route("docs/board/", "docs/testing/README.md", "## Motor și proiecție", "BoardPanelLayoutTest și QuestHintTest"),
+            new Route("docs/board/", "docs/testing/README.md", "## Motor și proiecție", "BoardPanelLayoutTest and QuestHintTest"),
             new Route("docs/feedback/", "docs/feedback/README.md", "# Feedback · Chess Lab",
-                    "DocumentationGovernanceTest și revizia criteriilor deschise"),
+                    "DocumentationGovernanceTest and review of open criteria"),
             new Route("lib/", "lib/README.md", "## Proveniență", "ReleaseGovernanceTest"),
             new Route(".gitattributes", "lib/README.md", "## Proveniență", "PlatformLibraryProvenanceTest"),
             new Route("library-provenance.json", "lib/README.md", "## Proveniență", "PlatformLibraryProvenanceTest"),
@@ -215,11 +224,11 @@ public final class ReleaseRag {
             new Route("release/", RELEASE.document(), RELEASE.heading(), RELEASE.check()),
             new Route("scripts/", RELEASE.document(), RELEASE.heading(), RELEASE.check()),
             new Route("release-tools/scripts/Initialize-J7Signing.ps1", "docs/release/README.md", "## Identitatea de semnare și instalare curată",
-                    "ReleaseGovernanceTest și ReleaseGate signing-continuity"),
+                    "ReleaseGovernanceTest and ReleaseGate signing-continuity"),
             new Route("release-tools/scripts/verify-signing-continuity.ps1", "docs/release/README.md", "## Identitatea de semnare și instalare curată",
-                    "ReleaseGovernanceTest și ReleaseGate signing-continuity"),
+                    "ReleaseGovernanceTest and ReleaseGate signing-continuity"),
             new Route("scripts/verify-tactics.cjs", "docs/board/quest-curation.md", "## Antrenament tactic și lot de verificare",
-                    "verify-tactics.cjs și chess.js 1.4.0"),
+                    "verify-tactics.cjs and chess.js 1.4.0"),
             new Route("pom.xml", RELEASE.document(), RELEASE.heading(), RELEASE.check()),
             new Route("README.md", RELEASE.document(), RELEASE.heading(), RELEASE.check()), RELEASE);
 
@@ -227,7 +236,7 @@ public final class ReleaseRag {
 
     private static Route geometry(String path) {
         return new Route(path, "docs/testing/README.md", "### Geometria comună a tablei",
-                "HintArrowTest, BoardPanelLayoutTest, MatchAnalysisParityTest, ChessWebBoardSizingTest; Android și MCP compact RO/EN la 130%");
+                "HintArrowTest, BoardPanelLayoutTest, MatchAnalysisParityTest, ChessWebBoardSizingTest; Android and MCP compact RO/EN at 130%");
     }
 
     private static Route uiMenus(String path) {
@@ -247,12 +256,12 @@ public final class ReleaseRag {
 
     private static Route testChanges(String path) {
         return new Route(path, "docs/testing/README.md", "## Schimbarea testelor față de o bază Git",
-                "TestChangeReview cu baza Git explicită și ReleaseGate preflight");
+                "TestChangeReview with the explicit Git baseline and ReleaseGate preflight");
     }
 
     private static Route questProgress(String path) {
         return new Route(path, "docs/testing/README.md", "## Progresul problemelor",
-                "QuestStoreTest, AndroidReceiptTest și BoardSanity la restart");
+                "QuestStoreTest, AndroidReceiptTest and BoardSanity after restart");
     }
 
     private static Route audit(String path) {
@@ -261,46 +270,46 @@ public final class ReleaseRag {
 
     private static Route ai(String path) {
         return new Route(path, "docs/board/ai-quality.md", "## Control la fiecare schimbare",
-                "HardQuestTransferBenchmarkTest, RookEndgameHistoryTest și ChessBenchmarkSuite: Stockfish și liga offline");
+                "HardQuestTransferBenchmarkTest, RookEndgameHistoryTest and ChessBenchmarkSuite: Stockfish and the offline league");
     }
 
     private static Route adaptive(String path) {
         return new Route(path, "docs/testing/README.md", "### Buget adaptiv Hard",
-                "HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest și RookEndgameHistoryTest");
+                "HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest and RookEndgameHistoryTest");
     }
 
     private static Route openings(String path) {
-        return new Route(path, "docs/testing/README.md", "## Deschideri", "OpeningLessonTest și BoardSanity -IncludeOpenings");
+        return new Route(path, "docs/testing/README.md", "## Deschideri", "OpeningLessonTest and BoardSanity -IncludeOpenings");
     }
 
     private static Route tacticalHoldout(String path) {
         return new Route(path, "docs/board/quest-curation.md", "## Antrenament tactic și lot de verificare",
-                "QuestCatalogTest, TacticsCatalogTest și HardQuestTransferBenchmarkTest");
+                "QuestCatalogTest, TacticsCatalogTest and HardQuestTransferBenchmarkTest");
     }
 
     private static Route review(String path) {
         return new Route(path, "docs/testing/README.md", "## Partidă și istoric",
-                "GameReviewTest, GameReviewTimelineTest, GameReviewLayoutTest, GameReviewGraphLayoutTest, GameReviewGovernanceTest, MatchStoreTest și BoardSanity -Distribution -GameReviewOnly");
+                "GameReviewTest, GameReviewTimelineTest, GameReviewLayoutTest, GameReviewGraphLayoutTest, GameReviewGovernanceTest, MatchStoreTest and BoardSanity -Distribution -GameReviewOnly");
     }
 
     private static Route manualAnalysis(String path) {
         return new Route(path, "docs/testing/README.md", "## Tablă de analiză",
-                "AnalysisLineTest, MainMenuLayoutTest și BoardSanity -ManualAnalysisOnly");
+                "AnalysisLineTest, MainMenuLayoutTest and BoardSanity -ManualAnalysisOnly");
     }
 
     private static Route matchHints(String path) {
         return new Route(path, "docs/testing/README.md", "## Partidă și istoric",
-                "MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest și BoardSanity -AnalysisOnly -IncludeManualAnalysis");
+                "MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest and BoardSanity -AnalysisOnly -IncludeManualAnalysis");
     }
 
     private static Route anchor(String path) {
         return new Route(path, "docs/board/ai-quality.md", "### Rezultatele ancorei externe",
-                "AiAnchorBenchmarkTest și GameReviewGovernanceTest");
+                "AiAnchorBenchmarkTest and GameReviewGovernanceTest");
     }
 
     private static Route games(String path) {
         return new Route(path, "docs/testing/README.md", "## Partidă și istoric",
-                "MatchListEntryTest, MatchStoreTest, MatchArchiveTest, MatchSlotsTest, MainMenuLayoutTest și BoardSanity -MatchMenusOnly");
+                "MatchListEntryTest, MatchStoreTest, MatchArchiveTest, MatchSlotsTest, MainMenuLayoutTest and BoardSanity -MatchMenusOnly");
     }
 
     public static List<Citation> retrieve(Path root, List<String> changedPaths) throws IOException {
@@ -321,9 +330,10 @@ public final class ReleaseRag {
                 document = Guidance.read(root.resolve(route.document()));
                 documents.put(route.document(), document);
             }
-            int line = document.lines().indexOf(route.heading()) + 1;
-            if (line == 0) throw new IOException("Missing citation anchor: " + route.document() + " " + route.heading());
-            var citation = new Citation(route.document(), line, route.heading(), document.sha256(), route.check());
+            String heading = route.resolveHeading(document.lines());
+            int line = document.lines().indexOf(heading) + 1;
+            if (line == 0) throw new IOException("Missing citation anchor: " + route.document() + " " + heading);
+            var citation = new Citation(route.document(), line, heading, document.sha256(), route.check());
             if (!result.contains(citation)) result.add(citation);
         }
         return new Inventory(result, paths.stream().filter(covered::contains).toList(),

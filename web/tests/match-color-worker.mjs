@@ -53,7 +53,8 @@ for (const example of cases) {
     const resumed = (await request('match-open', { slot: before.slot })).match;
     assert.deepEqual([resumed.checkpoint, resumed.humanSide, resumed.blackBelow, resumed.awaitingBot],
         [before.checkpoint, before.humanSide, before.blackBelow, before.awaitingBot], example.id);
-    const resolved = [before.humanSide, before.level, before.blackBelow, before.awaitingBot, draws];
+    // A new AI match also draws one roster name; the shared fixture's count is color-only.
+    const resolved = [before.humanSide, before.level, before.blackBelow, before.awaitingBot, draws - 1];
     assert.deepEqual(resolved, [example.side, example.level, example.blackBelow, example.awaitingBot, example.draws], example.id);
     console.log(example.id + '\t' + resolved.join('/'));
 

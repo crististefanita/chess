@@ -94,6 +94,7 @@
     <string name="match_basic" translatable="false">Basic</string>
     <string name="match_advanced" translatable="false">Advanced</string>
     <string name="match_hard" translatable="false">Hard</string>
+    <string name="match_stockfish_lite">Stockfish Lite</string>
     <string name="match_start">Play</string>
     <string name="match_bot_label">%1$s · AI %2$s</string>
     <string name="match_seat_description">%1$s. %2$s</string>

@@ -18,7 +18,7 @@ function cacheFor(client) {
 
 function key(request) {
     return JSON.stringify([STOCKFISH_PROVIDER.id, STOCKFISH_PROVIDER.buildSha256, request.initialFen, request.moves,
-        request.rootFen, request.nodes, request.multiPV, request.expectedPvCount, request.depth ?? null, request.searchMoves ?? null]);
+        request.rootFen, request.nodes, request.multiPV, request.expectedPvCount, request.depth ?? null, request.searchMoves ?? null, request.purpose]);
 }
 
 function cacheable(result, request) {
@@ -77,7 +77,7 @@ async function respond(owner, data) {
         }
         post(owner, { kind: 'j7-stockfish-response', requestId, result: { ...result, cacheReuse: false, queryId: job.queryId } });
     } catch (error) {
-        if (!owner.closed && owner.jobs.get(requestId) === job) post(owner, { kind: 'j7-stockfish-response', requestId, error: String(error) });
+        if (!owner.closed && owner.jobs.get(requestId) === job) post(owner, { kind: 'j7-stockfish-response', requestId, error: String(error), evidence: error.evidence ?? null });
     } finally { if (owner.jobs.get(requestId) === job) owner.jobs.delete(requestId); }
 }
 

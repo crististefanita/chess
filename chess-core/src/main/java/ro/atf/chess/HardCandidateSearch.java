@@ -54,11 +54,11 @@ final class HardCandidateSearch {
         }
 
         boolean drawClaim() {
-            return quietPlies >= 100 || history.stream().filter(position.searchKey()::equals).count() >= 3;
+            return quietPlies >= 100 || java.util.Collections.frequency(history, position.searchKey()) >= 3;
         }
 
         boolean automaticDraw() {
-            return quietPlies >= 150 || history.stream().filter(position.searchKey()::equals).count() >= 5;
+            return quietPlies >= 150 || java.util.Collections.frequency(history, position.searchKey()) >= 5;
         }
     }
 

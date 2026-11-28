@@ -267,6 +267,9 @@ public final class BoardSanity extends Instrumentation {
         for (var observed : observations) hints.put(new org.json.JSONObject().put("name", observed.name())
                 .put("checkpoint", observed.match().checkpoint()).put("ply", observed.ply()).put("batch", new org.json.JSONObject(observed.batch().json())));
         result.put("observations", hints);
+        // Keep the historical 37 coaching assertions intact. Opponent decisions are unscored,
+        // independently checked evidence, never substitutes for exact coaching observations.
+        result.put("opponents", stockfishOpponentChecks());
         var assertions = new org.json.JSONObject();
         for (String key : receipt.keySet()) if (key.startsWith("check_") || key.startsWith("capture_")) assertions.put(key, receipt.getString(key));
         result.put("nativeAssertions", assertions);
@@ -280,6 +283,53 @@ public final class BoardSanity extends Instrumentation {
     }
 
     private record StockfishObservation(String name, ChessMatch match, int ply, ro.atf.chess.ExternalEngineAnalysis.Batch batch) { }
+
+    private org.json.JSONArray stockfishOpponentChecks() throws Exception {
+        byte[] fixture;
+        try (var input = getContext().getAssets().open("stockfish-opponent-stops.json")) {
+            var output = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[8192]; int read;
+            while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
+            fixture = output.toByteArray();
+        }
+        var cases = new org.json.JSONObject(new String(fixture, java.nio.charset.StandardCharsets.UTF_8)).getJSONArray("cases");
+        var results = new org.json.JSONArray();
+        for (int index = 0; index < cases.length(); index++) {
+            var item = cases.getJSONObject(index);
+            var match = ChessMatch.restore(item.getString("checkpoint"));
+            long started = System.currentTimeMillis(); Move move;
+            try (var owner = AndroidStockfish.coaching(getTargetContext())) { move = owner.chooseOpponentMove(match); }
+            var context = new org.json.JSONObject(ro.atf.chess.ExternalEngineAnalysis.context(match, match.ply()).json());
+            org.json.JSONObject original = null;
+            File[] files = new File(getTargetContext().getFilesDir(), "stockfish-audit").listFiles((dir, name) -> name.endsWith(".json"));
+            if (files != null) for (var file : files) {
+                var row = new org.json.JSONObject(new String(stockfishRead(file), java.nio.charset.StandardCharsets.UTF_8));
+                if (row.optLong("createdAtMillis") >= started && "opponent-decision".equals(row.optString("phase"))
+                        && context.toString().equals(row.getJSONObject("context").toString())) original = row;
+            }
+            if (original == null) throw new AssertionError("Missing actual opponent decision journal: " + item.getString("id"));
+            var decision = original.getJSONObject("decision");
+            String transcript = original.getString("rawUCITranscript");
+            var checks = new org.json.JSONArray();
+            opponentCheck(checks, "legal actual bestmove", true, match.position().legalMoves().contains(move));
+            opponentCheck(checks, "complete position context", context.getString("contextKey"), decision.getString("contextKey"));
+            opponentCheck(checks, "unscored typed decision", true, "ENGINE_BESTMOVE".equals(decision.optString("kind"))
+                    && !decision.has("depth") && !decision.has("score") && !decision.has("lines"));
+            opponentCheck(checks, "actual UCI search and selected move", true,
+                    transcript.contains("go nodes 200000") && transcript.contains("bestmove " + move.uci())
+                    && move.uci().equals(decision.getString("bestmove")));
+            results.put(new org.json.JSONObject().put("id", item.getString("id")).put("checkpoint", match.checkpoint())
+                    .put("move", move.uci()).put("original", original).put("checks", checks));
+        }
+        receipt.putString("stockfishOpponentAssertions", Integer.toString(cases.length() * 4));
+        return results;
+    }
+
+    private static void opponentCheck(org.json.JSONArray checks, String name, Object expected, Object actual) throws Exception {
+        boolean passed = java.util.Objects.equals(expected, actual);
+        checks.put(new org.json.JSONObject().put("name", name).put("expected", expected).put("actual", actual).put("passed", passed));
+        if (!passed) throw new AssertionError(name + ": expected=" + expected + ", actual=" + actual);
+    }
 
     private void stockfishHint(ro.atf.chess.StockfishCoaching owner, String name, ChessMatch match, int ply,
                                List<StockfishObservation> observed) {

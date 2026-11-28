@@ -10,6 +10,8 @@ import java.util.function.Supplier;
 public final class StockfishCoaching implements AutoCloseable {
     public interface Audit {
         void observed(String phase, StockfishTransport.Search result);
+        default void opponent(StockfishTransport.OpponentSearch result) { }
+        default void failed(StockfishTransport.Failure result) { }
     }
     private final Supplier<StockfishTransport> factory;
     private final Audit audit;
@@ -28,6 +30,26 @@ public final class StockfishCoaching implements AutoCloseable {
         requireOpen();
         var hint = MatchHint.external(match.positionAt(ply), search(match, ply, null).batch());
         requireOpen(); return hint;
+    }
+
+    /** Selects a playable Stockfish move after the shared Hard opening book is exhausted. */
+    public synchronized ChessPosition.Move chooseOpponentMove(ChessMatch match) {
+        requireOpen();
+        if (match.setup().opponentEngine() != MatchSetup.OpponentEngine.STOCKFISH_LITE || !match.awaitingBot()) {
+            throw new IllegalArgumentException("The active match is not waiting for its Stockfish opponent");
+        }
+        var book = match.stockfishBookMove();
+        if (book != null) return book;
+        var owner = lease();
+        try {
+            var observed = owner.engine().searchOpponent(match);
+            validate(owner);
+            audit.opponent(observed);
+            requireOpen();
+            return ChessPosition.Move.fromUci(observed.decision().bestmove());
+        } catch (RuntimeException failed) {
+            discard(owner.engine()); throw failed;
+        }
     }
 
     public synchronized GameReview review(ChessMatch match, boolean rated, IntConsumer progress) {
@@ -62,6 +84,19 @@ public final class StockfishCoaching implements AutoCloseable {
             audit.observed("reuse:" + (forced == null ? "free" : "played:" + forced.uci()), result);
             return result;
         }
+        var owner = lease();
+        try {
+            var result = owner.engine().search(match, ply, forced);
+            validate(owner);
+            audit.observed(forced == null ? "free" : "played:" + forced.uci(), result);
+            cache.put(key, result); return result;
+        } catch (RuntimeException failed) {
+            discard(owner.engine()); throw failed;
+        }
+    }
+
+    private record Lease(StockfishTransport engine, long generation) { }
+    private Lease lease() {
         StockfishTransport current; long expectedGeneration;
         synchronized (lifecycle) { requireOpen(); current = engine; expectedGeneration = generation; }
         if (current == null) {
@@ -73,17 +108,18 @@ public final class StockfishCoaching implements AutoCloseable {
                 engine = created; current = created;
             }
         }
-        try {
-            var result = current.search(match, ply, forced);
-            synchronized (lifecycle) {
-                if (generation != expectedGeneration || engine != current)
-                    throw new java.util.concurrent.CancellationException("Stockfish owner changed during search");
-            }
-            audit.observed(forced == null ? "free" : "played:" + forced.uci(), result);
-            cache.put(key, result); return result;
-        } catch (RuntimeException failed) {
-            current.close(); synchronized (lifecycle) { if (engine == current) engine = null; } throw failed;
+        return new Lease(current,expectedGeneration);
+    }
+    private void validate(Lease owner) {
+        synchronized (lifecycle) {
+            requireOpen();
+            if (generation != owner.generation() || engine != owner.engine())
+                throw new java.util.concurrent.CancellationException("Stockfish owner changed during search");
         }
+    }
+    private void discard(StockfishTransport current) {
+        try { if (current.failure()!=null) audit.failed(current.failure()); }
+        finally { current.close(); synchronized(lifecycle){if(engine==current)engine=null;} }
     }
 
     private void requireOpen() {

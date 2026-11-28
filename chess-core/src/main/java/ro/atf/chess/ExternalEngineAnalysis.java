@@ -133,6 +133,28 @@ public final class ExternalEngineAnalysis {
 
     public static Batch batch(ChessMatch match, int ply, String json) { return batch(match, context(match, ply), object(parse(json))); }
 
+    /** A legal UCI decision carries no claim about an exact evaluation or principal variation. */
+    public record Opponent(Context context, Provider provider, String bestmove) {
+        public String json() {
+            var value = new StringBuilder(provider.json()); value.setLength(value.length() - 1);
+            return value + ",\"kind\":\"ENGINE_BESTMOVE\",\"contextKey\":" + quote(context.contextKey())
+                    + ",\"rootFen\":" + quote(context.rootFen()) + ",\"bestmove\":" + quote(bestmove) + "}";
+        }
+    }
+
+    public static Opponent opponent(ChessMatch match, String json) {
+        var data = object(parse(json)); var expected = context(match, match.ply());
+        if (!"ENGINE_BESTMOVE".equals(text(data, "kind")) || !expected.contextKey().equals(text(data, "contextKey"))
+                || !expected.rootFen().equals(text(data, "rootFen")) || !"IN_PROGRESS".equals(expected.result())
+                || data.containsKey("lines") || data.containsKey("score") || data.containsKey("depth"))
+            throw new IllegalArgumentException("Opponent decision is not bound to the active unscored context");
+        var provider = new Provider(text(data,"providerID"), text(data,"version"), text(data,"buildSha256"),
+                text(data,"sourceCommit"), text(data,"optionsIdentity"));
+        String best = text(data,"bestmove");
+        if (!expected.legalMoves().contains(best)) throw new IllegalArgumentException("Illegal Stockfish bestmove");
+        return new Opponent(expected, provider, best);
+    }
+
     /** Reuse a measured prefix after later game moves without changing its original observation. */
     public static Batch rebind(ChessMatch match, int ply, Batch observed) {
         var target = context(match, ply);
@@ -143,6 +165,7 @@ public final class ExternalEngineAnalysis {
     }
 
     private static Batch batch(ChessMatch match, Context context, Map<String, Object> data) {
+        if (data.containsKey("kind")) throw new IllegalArgumentException("An unscored decision cannot become exact analysis");
         if (!context.contextKey().equals(text(data, "contextKey")) || !context.rootFen().equals(text(data, "rootFen")))
             throw new IllegalArgumentException("External analysis belongs to another full context");
         var provider = new Provider(text(data, "providerID"), text(data, "version"), text(data, "buildSha256"),

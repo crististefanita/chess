@@ -9,6 +9,16 @@ import org.opentest4j.AssertionFailedError;
 
 final class Checks {
     private final List<AtfAssertion> rows = new ArrayList<>();
+    record Evidence(String title, String content) { }
+    private final List<Evidence> evidence = new ArrayList<>();
+
+    /** Full original evidence is separate from the intentionally abbreviated assertion preview. */
+    void evidence(String title, String content) {
+        if(title==null||title.isBlank()||content==null||content.length()>8*1_048_576)
+            throw new IllegalArgumentException("Invalid or oversized component evidence");
+        evidence.add(new Evidence(title,content));
+    }
+    List<Evidence> evidence() { return List.copyOf(evidence); }
 
     void same(String name, Object expected, Object actual) {
         try {

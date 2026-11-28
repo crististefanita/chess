@@ -28,7 +28,8 @@ final class WebChessGame {
         return select(null, null, false, 0, null, null);
     }
 
-    String open(String route, int selectedSlot, String selectedArchive, String newMode, String colorChoice, String level, boolean analysis) {
+    String open(String route, int selectedSlot, String selectedArchive, String newMode, String colorChoice, String level,
+                String opponentEngine, boolean analysis) {
         var matches = matches();
         if (selectedArchive != null) {
             var archived = matches.readArchivedMatch(selectedArchive);
@@ -37,9 +38,17 @@ final class WebChessGame {
         }
         if (newMode != null) {
             GameOrigin choice = GameOrigin.valueOf(newMode);
-            var match = choice == GameOrigin.LOCAL ? ChessMatch.start()
-                    : matches().prepareAiMatch(new MatchSetup(ColorChoice.valueOf(colorChoice).resolve(WebChessGame::randomBlack),
-                            Level.valueOf(level), analysis));
+            ChessMatch match;
+            if (choice == GameOrigin.LOCAL) {
+                match = ChessMatch.start();
+            } else {
+                int replacedSlot = matches.slotForNewMatch();
+                var setup = MatchSetup.randomized(ColorChoice.valueOf(colorChoice).resolve(WebChessGame::randomBlack),
+                        Level.valueOf(level), analysis, WebChessGame::randomOpponentIndex,
+                        matches.usedAiOpponentNamesExcept(replacedSlot), MatchSetup.OpponentEngine.valueOf(
+                                opponentEngine == null || opponentEngine.isBlank() ? "NATIVE" : opponentEngine));
+                match = matches.prepareAiMatch(setup);
+            }
             return startMatch(match, choice);
         }
         if (route != null) return resumeMode(GameOrigin.valueOf(route));
@@ -226,7 +235,9 @@ final class WebChessGame {
         if (rows.length() > 1) rows.append(',');
         rows.append("{\"slot\":").append(entry.slot()).append(",\"id\":").append(quote(id)).append(",\"mode\":").append(quote(mode.name()))
                 .append(",\"humanSide\":").append(quote(match.setup().humanSide().name()))
-                .append(",\"level\":").append(quote(entry.opponent().name())).append(",\"ply\":").append(entry.moves())
+                .append(",\"level\":").append(quote(entry.opponent().name()))
+                .append(",\"opponentEngine\":").append(quote(match.setup().opponentEngine().name()))
+                .append(",\"opponentName\":").append(quote(entry.opponentName())).append(",\"ply\":").append(entry.moves())
                 .append(",\"status\":").append(quote(entry.status().name())).append(",\"result\":").append(quote(match.result().name()))
                 .append(",\"reviewed\":").append(entry.reviewed())
                 .append(",\"timestamp\":").append(entry.timestamp()).append('}');
@@ -256,9 +267,11 @@ final class WebChessGame {
                 + ",\"sideToMove\":" + quote(position.turn().name()) + ",\"checkpoint\":" + quote(checkpoint)
                 + ",\"reviewCheckpoint\":" + quote(raw) + ",\"mode\":" + quote(mode.name())
                 + ",\"humanSide\":" + quote(match.setup().humanSide().name()) + ",\"level\":" + quote(match.setup().level().name())
-                + ",\"opponentName\":" + quote(MatchOpponentName.forLevel(match.setup().level()))
+                + ",\"opponentEngine\":" + quote(match.setup().opponentEngine().name())
+                + ",\"opponentName\":" + quote(match.setup().opponentName())
                 + ",\"analysisEnabled\":" + match.analysisEnabled()
-                + ",\"automatic\":" + session.automatic() + ",\"manualUsed\":" + manualUsed + ",\"rated\":" + (isAi && !manualUsed)
+                + ",\"automatic\":" + session.automatic() + ",\"manualUsed\":" + manualUsed + ",\"rated\":" + (isAi && !manualUsed
+                && match.setup().opponentEngine() == MatchSetup.OpponentEngine.NATIVE)
                 + ",\"manualAiTurn\":" + manualAiTurn + ",\"automation\":{\"visible\":" + showAutomation
                 + ",\"enabled\":" + (showAutomation && automation.enabled()) + ",\"checked\":" + automation.checked() + "}"
                 + ",\"awaitingBot\":" + awaitingBot + ",\"blackBelow\":" + blackBelow
@@ -310,4 +323,7 @@ final class WebChessGame {
 
     @JSBody(script = "return Math.random() < 0.5;")
     private static native boolean randomBlack();
+
+    @JSBody(params = "bound", script = "return Math.floor(Math.random() * bound);")
+    private static native int randomOpponentIndex(int bound);
 }

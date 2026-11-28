@@ -36,6 +36,27 @@ final class PairedElo {
         return estimateBounds(bounds, samples, seed);
     }
 
+    /** Ratio bootstrap for declared clusters containing different numbers of color pairs. */
+    static Estimate estimateClusters(List<List<Pair>> clusters, int samples, long seed) {
+        if(clusters.size()<2||samples<1000||clusters.stream().anyMatch(List::isEmpty))
+            throw new IllegalArgumentException("Insufficient declared clusters");
+        var low=clusters.stream().mapToDouble(g->g.stream().mapToDouble(Pair::low).sum()).toArray();
+        var high=clusters.stream().mapToDouble(g->g.stream().mapToDouble(Pair::high).sum()).toArray();
+        int total=clusters.stream().mapToInt(List::size).sum();var random=new SplittableRandom(seed);
+        double[] lower=new double[samples],upper=new double[samples];
+        for(int draw=0;draw<samples;draw++) {
+            int count=0;
+            for(int index=0;index<clusters.size();index++) {
+                int group=random.nextInt(clusters.size());count+=clusters.get(group).size();
+                lower[draw]+=low[group];upper[draw]+=high[group];
+            }
+            lower[draw]/=count;upper[draw]/=count;
+        }
+        Arrays.sort(lower);Arrays.sort(upper);
+        double scoreLow=Arrays.stream(low).sum()/total,scoreHigh=Arrays.stream(high).sum()/total;
+        return new Estimate(scoreLow,scoreHigh,elo((scoreLow+scoreHigh)/2),elo(lower[(int)(samples*.025)]),elo(upper[(int)Math.ceil(samples*.975)-1]));
+    }
+
     private static Estimate estimateBounds(List<Bounds> openings, int samples, long seed) {
         if (openings.size() < 2 || samples < 1_000) throw new IllegalArgumentException("Insufficient paired sample");
         var random = new SplittableRandom(seed);

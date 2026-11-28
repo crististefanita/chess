@@ -5,6 +5,7 @@ import { matchSeatLabels, renderMatchSeat } from '../src/main/web/match-seats.mj
 
 const words = {
     levels: { BASIC: 'Basic', ADVANCED: 'Advanced', HARD: 'Hard' },
+    stockfishLite: 'Stockfish Lite',
     'white-choice': 'White', 'black-choice': 'Black', toMove: 'to move',
 };
 const ai = { mode: 'AI', humanSide: 'WHITE', opponentName: 'Alex', level: 'BASIC', blackBelow: false,
@@ -21,17 +22,29 @@ test('AI name and level are adjacent to their captures across orientation and hi
     assert.equal(matchSeatLabels({ ...ai, result: 'WHITE_WINS', sideToMove: 'BLACK' }, 'Ana', words).top.active, false);
 });
 
-test('all three AI identities match native names without a browser or emulator', async () => {
+test('AI names and level remain adjacent to captures without a browser or emulator', async () => {
     const core = await readFile(new URL('../../chess-core/src/main/java/ro/atf/chess/MatchOpponentName.java', import.meta.url), 'utf8');
     const native = await readFile(new URL('../../android/app/src/main/java/ro/atf/chess/android/MatchLabels.java', import.meta.url), 'utf8');
+    const activity = await readFile(new URL('../../android/app/src/main/java/ro/atf/chess/android/ChessActivity.java', import.meta.url), 'utf8');
     const worker = await readFile(new URL('../src/main/java/ro/atf/chess/WebChessGame.java', import.meta.url), 'utf8');
     for (const [level, name] of [['BASIC', 'Alex'], ['ADVANCED', 'Mira'], ['HARD', 'Atlas']]) {
         assert.match(core, new RegExp(`case ${level} -> "${name}"`));
         assert.equal(matchSeatLabels({ ...ai, level, opponentName: name }, 'Ana', words).top.name,
             `${name} · AI ${words.levels[level]}`);
     }
-    assert.match(native, /return MatchOpponentName\.forLevel\(level\)/);
-    assert.match(worker, /"opponentName\\":.*MatchOpponentName\.forLevel/);
+    assert.match(native, /botName\(Context context, String opponentName, MatchSetup\.Level level, MatchSetup\.OpponentEngine engine\)/);
+    assert.match(activity, /botName\(match\.setup\(\)\)/);
+    assert.match(worker, /quote\(match\.setup\(\)\.opponentName\(\)\)/);
+    assert.match(core, /public static String random\(IntUnaryOperator draw\)/);
+});
+
+test('Stockfish opponent identity stays distinct from native Hard in seats and saved rows', async () => {
+    const sf = { ...ai, opponentEngine: 'STOCKFISH_LITE' };
+    const seat = matchSeatLabels(sf, 'Ana', words);
+    assert.equal(seat.top.name, 'Stockfish Lite');
+    assert.equal(seat.top.description, 'Stockfish Lite · Black');
+    const { matchListOpponent } = await import('../src/main/web/match-list-row.mjs');
+    assert.equal(matchListOpponent({ mode: 'AI', opponentEngine: 'STOCKFISH_LITE' }, words), 'Stockfish Lite');
 });
 
 test('localized seat descriptions and long names retain a fixed board row', async () => {

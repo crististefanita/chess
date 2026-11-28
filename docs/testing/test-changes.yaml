@@ -2321,3 +2321,75 @@ testChanges:
     test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
     contract: "Preserve all 25 audited opening controller cases and add the replay-only one-row contract for three equal-width hint selectors at four source widths, without changing wrapping elsewhere"
     allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-1
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-2
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-3
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-4
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-5
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Align release version without changing test selection, API floor, signing or module isolation"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-6
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Align release version without changing test selection, API floor, signing or module isolation"
+    allowDelete: false
+
+  - id: CHESS-CALIBRATION-SCOPE-1
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    test: ro.atf.chess.CalibrationSuiteSelectionTest#measurementImportsStayExplicitWhileReleaseComponentsRetainProductContracts
+    contract: "Keep optional measured campaigns and known-failing quality goals in explicit audit suites, without skipping or weakening product components"
+    allowDelete: false
+
+  - id: CHESS-CALIBRATION-SCOPE-2
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    test: ro.atf.chess.CalibrationSuiteSelectionTest#measurementImportsStayExplicitWhileReleaseComponentsRetainProductContracts
+    contract: "Keep optional measured campaigns and known-failing quality goals in explicit audit suites, without skipping or weakening product components"
+    allowDelete: false
+
+  - id: CHESS-CALIBRATION-SCOPE-3
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    test: ro.atf.chess.CalibrationSuiteSelectionTest#measurementImportsStayExplicitWhileReleaseComponentsRetainProductContracts
+    contract: "Keep optional measured campaigns and known-failing quality goals in explicit audit suites, without skipping or weakening product components"
+    allowDelete: false

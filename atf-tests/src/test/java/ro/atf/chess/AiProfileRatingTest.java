@@ -35,4 +35,15 @@ class AiProfileRatingTest {
         var uneven=new ArrayList<>(valid);uneven.add(new AiProfileRating.Game("extraW","extra","family0","WHITE",2));uneven.add(new AiProfileRating.Game("extraB","extra","family0","BLACK",2));
         check.rejects("A convenient family cannot be oversampled silently",IllegalArgumentException.class,()->AiProfileRating.summarize(uneven,1500,10000,1));
     }
+    @Test void declaredCorrelatedClustersPreserveGameWeightsAndCensoredUncertainty(Checks c) {
+        var rows=new ArrayList<AiProfileRating.Game>();
+        for(int pair=0;pair<3;pair++)for(String side:List.of("WHITE","BLACK"))
+            rows.add(new AiProfileRating.Game("p"+pair+side,"pair"+pair,pair<2?"open-games":"other",side,pair<2?2:0));
+        c.rejects("The ordinary equal-family contract is retained",IllegalArgumentException.class,()->AiProfileRating.summarize(rows,1500,10000,1));
+        var fit=AiProfileRating.summarizeClusters(rows,1500,10000,1);
+        c.same("Two related labels cannot become independent clusters",2,fit.families());
+        c.same("Declared clustering does not change the actual game score",true,Math.abs(1500+400*Math.log10(2)-fit.resolvedPerformance())<1e-9);
+        c.same("Small correlated samples retain unbounded uncertainty",List.of(Double.NEGATIVE_INFINITY,Double.POSITIVE_INFINITY),List.of(fit.conservativeLow95(),fit.conservativeHigh95()));
+        c.same("Cluster resampling is deterministic",fit,AiProfileRating.summarizeClusters(rows,1500,10000,1));
+    }
 }

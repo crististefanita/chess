@@ -66,7 +66,8 @@ const words = {
         'white-choice': 'White', 'black-choice': 'Black', 'random-choice': 'Random',
         'start-ai': 'Start game', 'cancel-setup': 'Cancel',
         'retry-bot': 'Retry AI move', botTurn: 'AI to move…', botFailure: 'The AI move could not be completed. You can retry from this position.',
-        levels: { BASIC: 'Basic', ADVANCED: 'Advanced', HARD: 'Hard' }, toMove: 'to move',
+        levels: { BASIC: 'Basic', ADVANCED: 'Advanced', HARD: 'Hard' }, stockfishLite: 'Stockfish Lite',
+        toMove: 'to move',
         analyze: 'Analyze game', 'cancel-analysis': 'Cancel analysis', 'progress-label': 'Analyzing game',
         'promote-label': 'Promote to', promotion: 'Choose a piece',
         matchFailure: 'Could not open or change the active game.', analysisFailure: 'Could not analyze the recorded moves.',
@@ -117,7 +118,8 @@ const words = {
         'white-choice': 'Alb', 'black-choice': 'Negru', 'random-choice': 'Aleatoriu',
         'start-ai': 'Începe partida', 'cancel-setup': 'Anulează',
         'retry-bot': 'Reîncearcă mutarea AI', botTurn: 'AI este la mutare…', botFailure: 'AI nu a terminat mutarea. Poți reîncerca din această poziție.',
-        levels: { BASIC: 'Basic', ADVANCED: 'Advanced', HARD: 'Hard' }, toMove: 'la mutare',
+        levels: { BASIC: 'Basic', ADVANCED: 'Advanced', HARD: 'Hard' }, stockfishLite: 'Stockfish Lite',
+        toMove: 'la mutare',
         analyze: 'Analizează partida', 'cancel-analysis': 'Oprește analiza', 'progress-label': 'Analizăm partida',
         'promote-label': 'Promovează în', promotion: 'Alege piesa',
         matchFailure: 'Partida curentă nu a putut fi deschisă sau modificată.', analysisFailure: 'Mutările înregistrate nu au putut fi analizate.',
@@ -239,6 +241,7 @@ for (const id of ['archive-label', 'why', 'why-title', 'played', 'recommended', 
     'cancel-continue', 'automatic-label', 'archive-review-back', 'continue-review', 'review-close', 'reopen-review', 'review-on-board', 'reanalyze-stockfish']) {
     find(id).textContent = words[id];
 }
+find('ai-level').options[3].textContent = words.stockfishLite;
 for (const id of ['movement', 'previous', 'next', 'close-why', 'review-actions', 'next-key']) find(id).setAttribute('aria-label', words[id]);
 for (const id of ['return-menu', 'archive-review-back', 'review-close']) {
     find(id).textContent = '‹';
@@ -1451,7 +1454,11 @@ find('new-ai').addEventListener('click', () => {
 find('ai-setup').addEventListener('submit', event => {
     event.preventDefault();
     if (busy || mode !== 'ai') return;
-    void enterMatch({ setup: { mode: 'AI', humanSide: find('ai-side').value, level: find('ai-level').value, analysis: find('ai-analysis').checked } });
+    const choice = find('ai-level').value;
+    const stockfish = choice === 'STOCKFISH_LITE';
+    void enterMatch({ setup: { mode: 'AI', humanSide: find('ai-side').value,
+        level: stockfish ? 'HARD' : choice, opponentEngine: stockfish ? 'STOCKFISH_LITE' : 'NATIVE',
+        analysis: find('ai-analysis').checked } });
 });
 function cancelSetup() {
     if (busy || !setupVisible) return;

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import ro.atf.chess.ChessPosition.Move;
 import ro.atf.chess.ChessPosition.Side;
 import ro.atf.chess.MatchSetup.ColorChoice;
 import ro.atf.chess.MatchSetup.Level;
@@ -62,6 +63,111 @@ class MatchSetupTest {
                 ChessMatch.restore("2|analysis|e2e4").setup());
         check.rejects("A malformed saved analysis option is rejected", IllegalArgumentException.class,
                 () -> ChessMatch.restore("3|BLACK|HARD|yes|e2e4"));
+    }
+
+    @Test void randomizedOpponentIdentityIsChosenOnceAndSurvivesSaveAndResume(Checks check) {
+        var draws = new AtomicInteger();
+        var setup = MatchSetup.randomized(Side.WHITE, Level.HARD, true, bound -> {
+            check.same("The random source receives the bounded roster size", MatchOpponentName.choices().size(), bound);
+            draws.incrementAndGet();
+            return 5;
+        });
+        check.same("A new match receives the selected random identity", "Nika", setup.opponentName());
+        check.same("Basic, Advanced and Hard can share the same independent name roster", true,
+                MatchOpponentName.choices().contains(setup.opponentName()));
+        var match = ChessMatch.start(setup, 7).play(Move.fromUci("e2e4"));
+        var restored = ChessMatch.restore(match.checkpoint());
+        check.same("The named checkpoint keeps identity and opening choice with the match", List.of("Nika", 1, true, 7L),
+                List.of(restored.setup().opponentName(), restored.ply(), restored.analysisEnabled(), restored.openingChoice()));
+        check.same("Changing analysis does not regenerate the match identity", "Nika", restored.withAnalysis(false).setup().opponentName());
+
+        var preferences = new MemoryPreferences();
+        var store = store(preferences);
+        check.same("The named match is committed to the saved-games slot", true,
+                store.startMatch(1, match, false, MatchStore.GameOrigin.AI, false, false));
+        var reopened = store(preferences);
+        var saved = reopened.readSavedMatch(1);
+        var row = MatchListEntry.saved(1, saved, reopened.startedAt(1));
+        check.same("Saved list, resumed game and persisted checkpoint use the same name", List.of("Nika", "Nika", match.checkpoint()),
+                List.of(row.opponentName(), saved.setup().opponentName(), saved.checkpoint()));
+        var finished = ChessMatch.start(setup, 7).play(Move.fromUci("f2f3")).play(Move.fromUci("e7e5"))
+                .play(Move.fromUci("g2g4")).play(Move.fromUci("d8h4"));
+        check.same("The completed match is archived without losing the chosen name", true,
+                reopened.saveMatch(1, finished, false, MatchStore.GameOrigin.AI, false, false));
+        var archive = reopened.archivedMatches().getFirst();
+        check.same("Finished list, archived checkpoint and reopened archive retain the identity", List.of("Nika", "Nika", "Nika"),
+                List.of(MatchListEntry.finished(archive).opponentName(), archive.match().setup().opponentName(),
+                        store(preferences).readArchivedMatch(archive.id()).match().setup().opponentName()));
+        check.same("One identity is drawn at match creation only", 1, draws.get());
+        check.rejects("A checkpoint cannot inject an invalid opponent identity", IllegalArgumentException.class,
+                () -> ChessMatch.restore("6|WHITE|HARD|0|Bad_Name|"));
+    }
+
+    @Test void newAiMatchesAcrossLevelsKeepDistinctNamesAfterStoreRecreation(Checks check) {
+        var preferences = new MemoryPreferences();
+        var store = store(preferences);
+        var legacyBasic = new MatchSetup(Side.WHITE, Level.BASIC, false);
+        check.same("Two retained Basic matches can share their old fallback identity", true,
+                store.startMatch(1, ChessMatch.start(legacyBasic), false, MatchStore.GameOrigin.AI, false, false)
+                        && store.startMatch(2, ChessMatch.start(legacyBasic), false, MatchStore.GameOrigin.AI, false, false));
+
+        int firstSlot = store.slotForNewMatch();
+        var firstSetup = MatchSetup.randomized(Side.WHITE, Level.BASIC, false, bound -> 0,
+                store.usedAiOpponentNamesExcept(firstSlot));
+        var firstMatch = store.prepareAiMatch(firstSetup);
+        check.same("First new identity avoids every other active AI match", false, firstSetup.opponentName().equals("Alex"));
+        check.same("First new match is saved", true,
+                store.startMatch(firstSlot, firstMatch, false, MatchStore.GameOrigin.AI, false, false));
+
+        int secondSlot = store.slotForNewMatch();
+        var secondSetup = MatchSetup.randomized(Side.WHITE, Level.BASIC, false, bound -> 0,
+                store.usedAiOpponentNamesExcept(secondSlot));
+        var secondMatch = store.prepareAiMatch(secondSetup);
+        check.same("Second Basic match receives a distinct retained identity", false,
+                firstSetup.opponentName().equals(secondSetup.opponentName()));
+        check.same("Second name also avoids the legacy fallback", false, secondSetup.opponentName().equals("Alex"));
+        check.same("Second new match is saved", true,
+                store.startMatch(secondSlot, secondMatch, false, MatchStore.GameOrigin.AI, false, false));
+
+        int advancedSlot = store.slotForNewMatch();
+        var advancedSetup = MatchSetup.randomized(Side.WHITE, Level.ADVANCED, false, bound -> 0,
+                store.usedAiOpponentNamesExcept(advancedSlot));
+        var advancedMatch = store.prepareAiMatch(advancedSetup);
+        check.same("Advanced uses the same random roster without reusing a live name", false,
+                List.of(firstSetup.opponentName(), secondSetup.opponentName()).contains(advancedSetup.opponentName()));
+        check.same("Advanced match is saved", true,
+                store.startMatch(advancedSlot, advancedMatch, false, MatchStore.GameOrigin.AI, false, false));
+
+        int hardSlot = store.slotForNewMatch();
+        var hardSetup = MatchSetup.randomized(Side.WHITE, Level.HARD, false, bound -> 0,
+                store.usedAiOpponentNamesExcept(hardSlot));
+        var hardMatch = store.prepareAiMatch(hardSetup);
+        check.same("Hard uses the same random roster without reusing a live name", false,
+                List.of(firstSetup.opponentName(), secondSetup.opponentName(), advancedSetup.opponentName())
+                        .contains(hardSetup.opponentName()));
+        check.same("Every new difficulty draws from the shared randomized roster", true,
+                List.of(firstSetup.opponentName(), secondSetup.opponentName(), advancedSetup.opponentName(), hardSetup.opponentName())
+                        .stream().allMatch(MatchOpponentName.choices()::contains));
+        check.same("Hard match is saved", true,
+                store.startMatch(hardSlot, hardMatch, false, MatchStore.GameOrigin.AI, false, false));
+
+        var refreshed = store(preferences);
+        var firstSaved = refreshed.readSavedMatch(firstSlot);
+        var secondSaved = refreshed.readSavedMatch(secondSlot);
+        var advancedSaved = refreshed.readSavedMatch(advancedSlot);
+        var hardSaved = refreshed.readSavedMatch(hardSlot);
+        check.same("Store recreation preserves the names and selected level for all three AI profiles",
+                List.of(firstSetup.opponentName(), secondSetup.opponentName(), advancedSetup.opponentName(),
+                        hardSetup.opponentName(), Level.BASIC, Level.BASIC, Level.ADVANCED, Level.HARD),
+                List.of(firstSaved.setup().opponentName(), secondSaved.setup().opponentName(),
+                        advancedSaved.setup().opponentName(), hardSaved.setup().opponentName(),
+                        firstSaved.setup().level(), secondSaved.setup().level(), advancedSaved.setup().level(),
+                        hardSaved.setup().level()));
+        check.same("All three new AI profiles and the second Basic match have unique saved names", 4,
+                java.util.Set.of(firstSaved.setup().opponentName(), secondSaved.setup().opponentName(),
+                        advancedSaved.setup().opponentName(), hardSaved.setup().opponentName()).size());
+        check.same("A replacement slot's own old identity is not treated as a collision",
+                false, refreshed.usedAiOpponentNamesExcept(firstSlot).contains(firstSaved.setup().opponentName()));
     }
 
     @Test void theThreeLevelsReachDifferentCompletedHorizonsOnTheSamePosition(Checks check) {

@@ -29,6 +29,11 @@ public final class StockfishTransport implements AutoCloseable {
                          String transcript, String bestmove) {
         public Search { completed = Collections.unmodifiableMap(new LinkedHashMap<>(completed)); }
     }
+    public record OpponentSearch(ExternalEngineAnalysis.Opponent decision, String transcript) { }
+    public record Failure(ExternalEngineAnalysis.Context context, ExternalEngineAnalysis.Provider provider,
+                          String purpose, String transcript, String error) { }
+    private Failure failure;
+    public Failure failure() { return failure; }
 
     private final Channel channel;
     private final ExternalEngineAnalysis.Provider provider;
@@ -63,20 +68,43 @@ public final class StockfishTransport implements AutoCloseable {
 
     /** Each command is drained through bestmove. Interruption invalidates the process instead of reusing stale output. */
     public synchronized Search search(ChessMatch match, int ply, Move forced) {
+        return analyze(match, ply, forced);
+    }
+
+    /** Complete UCI bestmove is a playing decision even when its last score is only a bound. */
+    public synchronized OpponentSearch searchOpponent(ChessMatch match) {
+        if (closed) throw new IllegalStateException("Stockfish is closed");
+        var context = ExternalEngineAnalysis.context(match, match.ply());
+        if (context.legalMoves().isEmpty() || !"IN_PROGRESS".equals(context.result()))
+            throw new IllegalArgumentException("No opponent search at a terminal position");
+        transcript = new StringBuilder(); failure = null;
+        try {
+            begin(context, 1, null);
+            String finish = await("bestmove ", 120_000, ignored -> { });
+            String best = bestmove(finish);
+            var candidate = new ExternalEngineAnalysis.Opponent(context, provider, best);
+            var verified = ExternalEngineAnalysis.opponent(match, candidate.json());
+            return new OpponentSearch(verified, transcript.toString());
+        } catch (InterruptedException interrupted) {
+            remember(context,"OPPONENT",interrupted); close(); Thread.currentThread().interrupt();
+            throw new CancellationException("Stockfish request interrupted");
+        } catch (IOException | RuntimeException failed) {
+            remember(context,"OPPONENT",failed); close();
+            if (failed instanceof RuntimeException runtime) throw runtime;
+            throw new IllegalStateException("Stockfish opponent transport failed", failed);
+        } finally { transcript = null; }
+    }
+
+    private Search analyze(ChessMatch match, int ply, Move forced) {
         if (closed) throw new IllegalStateException("Stockfish is closed");
         var context = ExternalEngineAnalysis.context(match, ply);
         if (context.legalMoves().isEmpty() || !"IN_PROGRESS".equals(context.result()))
             throw new IllegalArgumentException("No live engine search at a terminal position");
         if (forced != null && !context.legalMoves().contains(forced.uci())) throw new IllegalArgumentException("Illegal forced root");
-        transcript = new StringBuilder();
+        transcript = new StringBuilder(); failure = null;
         try {
-            initialize();
-            send("ucinewgame");
-            int expected = forced == null ? Math.min(multiPv, context.legalMoves().size()) : 1;
-            send("setoption name MultiPV value " + expected);
-            send("isready"); await("readyok", 10_000, ignored -> { });
-            send("position startpos" + (context.moves().isEmpty() ? "" : " moves " + String.join(" ", context.moves())));
-            send("go nodes " + nodes + (forced == null ? "" : " searchmoves " + forced.uci()));
+            int expected = forced != null ? 1 : Math.min(multiPv, context.legalMoves().size());
+            begin(context, expected, forced);
             var rounds = new TreeMap<Integer, List<ExternalEngineAnalysis.Line>>();
             var completed = new TreeMap<Integer, ExternalEngineAnalysis.Batch>();
             var exactTops = new ArrayList<ExternalEngineAnalysis.Line>();
@@ -100,10 +128,7 @@ public final class StockfishTransport implements AutoCloseable {
                     completed.put(line.depth(), batch);
                 }
             });
-            String[] end = finish.trim().split("\\s+");
-            if ((end.length != 2 && end.length != 4) || end.length == 4 && (!"ponder".equals(end[2]) || !uci(end[3])) || !uci(end[1]))
-                throw new IllegalArgumentException("Malformed Stockfish bestmove");
-            String best = end[1];
+            String best = bestmove(finish);
             ExternalEngineAnalysis.Line top = null;
             for (var row : exactTops) if (row.root().uci().equals(best) && (top == null || row.depth() >= top.depth())) top = row;
             if (top == null || forced != null && !best.equals(forced.uci())) throw new IllegalArgumentException("No exact PV for Stockfish bestmove");
@@ -111,12 +136,32 @@ public final class StockfishTransport implements AutoCloseable {
             var batch = completed.lastEntry().getValue();
             return new Search(batch, completed, transcript.toString(), best);
         } catch (InterruptedException interrupted) {
+            remember(context,"ANALYSIS",interrupted);
             close(); Thread.currentThread().interrupt(); throw new CancellationException("Stockfish request interrupted");
         } catch (IOException failed) {
+            remember(context,"ANALYSIS",failed);
             close(); throw new IllegalStateException("Stockfish transport failed", failed);
         } catch (RuntimeException failed) {
+            remember(context,"ANALYSIS",failed);
             close(); throw failed;
         } finally { transcript = null; }
+    }
+
+    private void begin(ExternalEngineAnalysis.Context context, int expected, Move forced) throws IOException, InterruptedException {
+        initialize(); send("ucinewgame"); send("setoption name MultiPV value " + expected);
+        send("isready"); await("readyok",10_000,ignored -> { });
+        send("position startpos" + (context.moves().isEmpty() ? "" : " moves " + String.join(" ",context.moves())));
+        send("go nodes " + nodes + (forced == null ? "" : " searchmoves " + forced.uci()));
+    }
+    private static String bestmove(String finish) {
+        String[] end = finish.trim().split("\\s+");
+        if ((end.length != 2 && end.length != 4) || !uci(end[1])
+                || end.length == 4 && (!"ponder".equals(end[2]) || !uci(end[3])))
+            throw new IllegalArgumentException("Malformed Stockfish bestmove");
+        return end[1];
+    }
+    private void remember(ExternalEngineAnalysis.Context context, String purpose, Exception error) {
+        failure = new Failure(context,provider,purpose,transcript.toString(),error.getClass().getName()+": "+error.getMessage());
     }
 
     private ExternalEngineAnalysis.Batch validated(ChessMatch match, int ply, ExternalEngineAnalysis.Context context, int depth,

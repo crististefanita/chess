@@ -25,6 +25,7 @@ function batches(result) {
 }
 
 export function externalResult(context, result, batch) {
+    if (result?.kind === 'ENGINE_BESTMOVE') throw new Error('An unscored decision is not completed exact analysis');
     if (!result?.searchFinished || result.rootFen !== context.rootFen) throw new Error('Stockfish returned another position');
     if (result.position?.initialFen !== context.initialFen
         || JSON.stringify(result.position?.moves) !== JSON.stringify(context.moves)) {
@@ -56,6 +57,23 @@ export function externalResult(context, result, batch) {
     };
 }
 
+export function externalOpponentResult(context, result) {
+    if (result?.kind !== 'ENGINE_BESTMOVE' || !result.searchFinished || result.rootFen !== context.rootFen
+        || result.position?.initialFen !== context.initialFen
+        || JSON.stringify(result.position?.moves) !== JSON.stringify(context.moves)
+        || !context.legalMoves.includes(result.bestmove) || result.lines?.length || result.score !== undefined)
+        throw new Error('Stockfish returned no legal source-bound opponent decision');
+    const options = result.options;
+    if (!options || options.threads !== 1 || options.limitStrength !== false || !Number.isInteger(options.nodes)
+        || options.nodes < 1 || !Number.isInteger(options.hashMb) || options.hashMb < 1)
+        throw new Error('Stockfish opponent resource identity is missing');
+    return { kind: 'ENGINE_BESTMOVE', providerID: result.providerID, version: result.version,
+        buildSha256: result.buildSha256, sourceCommit: result.sourceCommit,
+        optionsIdentity: JSON.stringify({ threads: options.threads, hashMb: options.hashMb,
+            nodes: options.nodes, limitStrength: options.limitStrength }),
+        contextKey: context.contextKey, rootFen: context.rootFen, bestmove: result.bestmove };
+}
+
 /** Async transport only. Java remains the authority for positions and projected views. */
 export function createStockfishAnalysis({ engine, analyze, policy = stockfishAnalysisPolicy }) {
     if (!Number.isInteger(policy.nodes) || policy.nodes < 1 || !Number.isInteger(policy.multiPV)
@@ -71,7 +89,7 @@ export function createStockfishAnalysis({ engine, analyze, policy = stockfishAna
             gameKey: options.gameKey ?? context.contextKey, nodes: policy.nodes, multiPV,
             expectedPvCount: options.searchMoves ? 1 : multiPV,
             ...(options.depth == null ? {} : { depth: options.depth }),
-            ...(options.searchMoves ? { searchMoves: options.searchMoves } : {}) });
+            ...(options.searchMoves ? { searchMoves: options.searchMoves } : {}), purpose: options.purpose ?? 'analysis' });
     }
 
     function latest(context, result) {
@@ -118,6 +136,10 @@ export function createStockfishAnalysis({ engine, analyze, policy = stockfishAna
     }
 
     return {
+        async chooseOpponentMove(context) {
+            return externalOpponentResult(context, await search(context, { multiPV: 1, purpose: 'opponent' }));
+        },
+
         async match({ checkpoint, ply, expectedRevision }) {
             const prepared = parse(engine.prepareExternalMatchAnalysis(checkpoint, ply, expectedRevision));
             if (!prepared.request) return prepared.state;

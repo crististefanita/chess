@@ -162,8 +162,9 @@ public final class ChessWebEngine {
     }
 
     @JSExport
-    public static String openMatch(String route, int slot, String archiveId, String mode, String colorChoice, String level, boolean analysis) {
-        return GAME.open(route, slot, archiveId, mode, colorChoice, level, analysis);
+    public static String openMatch(String route, int slot, String archiveId, String mode, String colorChoice, String level,
+                                   String opponentEngine, boolean analysis) {
+        return GAME.open(route, slot, archiveId, mode, colorChoice, level, opponentEngine, analysis);
     }
 
     @JSExport
@@ -174,6 +175,30 @@ public final class ChessWebEngine {
 
     @JSExport
     public static String computeBotMove(String checkpoint) { return ChessMatch.restore(checkpoint).chooseBotMove().uci(); }
+
+    @JSExport
+    public static String prepareExternalOpponentMove(String checkpoint) {
+        var match = ChessMatch.restore(checkpoint);
+        if (!match.awaitingBot()) throw new IllegalArgumentException("The checkpoint is not awaiting an AI move");
+        var engine = match.setup().opponentEngine();
+        if (engine == MatchSetup.OpponentEngine.NATIVE) return "{\"engine\":\"NATIVE\"}";
+        if (engine != MatchSetup.OpponentEngine.STOCKFISH_LITE) throw new IllegalArgumentException("Unsupported opponent engine");
+        var book = match.stockfishBookMove();
+        if (book != null) return "{\"engine\":\"STOCKFISH_LITE\",\"bookMove\":" + ExternalEngineAnalysis.quote(book.uci()) + "}";
+        return "{\"engine\":\"STOCKFISH_LITE\",\"context\":"
+                + ExternalEngineAnalysis.context(match, match.ply()).json() + "}";
+    }
+
+    @JSExport
+    public static String validateExternalOpponentMove(String checkpoint, String observed) {
+        var match = ChessMatch.restore(checkpoint);
+        if (!match.awaitingBot() || match.setup().opponentEngine() != MatchSetup.OpponentEngine.STOCKFISH_LITE) {
+            throw new IllegalArgumentException("External move does not belong to a Stockfish opponent turn");
+        }
+        var decision = ExternalEngineAnalysis.opponent(match, observed);
+        WebExternalAnalysis.requireCurrent(decision.provider());
+        return decision.bestmove();
+    }
 
     @JSExport
     public static String openMatchAnalysis(String checkpoint, int ply, int revision) {
