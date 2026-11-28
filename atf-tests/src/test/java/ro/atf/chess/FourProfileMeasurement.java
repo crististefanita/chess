@@ -13,7 +13,6 @@ import ro.atf.chess.MatchSetup.Level;
 /** Opt-in offline collector. Original work is flushed before the selected move is applied. */
 final class FourProfileMeasurement {
     static final List<String> PROFILES = List.of("BASIC", "ADVANCED", "HARD", "STOCKFISH_LITE");
-    static final String SOURCE = "45ef1acb20c51b20b2f3fc97746290545b28b3d8";
     static final String LITE_SHA = "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de";
     static final String LITE_SOURCE = "0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6";
     static final com.fasterxml.jackson.databind.ObjectMapper JSON = LearningGameAudit.mapper();
@@ -38,7 +37,11 @@ final class FourProfileMeasurement {
         if (!PROFILES.containsAll(selected)) throw new IllegalArgumentException("Unknown selected profile");
         var starts = AiLeague.load(ChessYaml.resource("ai-league.yaml")).openings();
         var fields = new LinkedHashMap<String,Object>();
-        fields.put("runId", run); fields.put("source", SOURCE); fields.put("profiles", selected);
+        fields.put("runId", run); fields.put("source", sourceRevision()); fields.put("profiles", selected);
+        try(var bytes=FourProfileMeasurement.class.getResourceAsStream("FourProfileMeasurement.class")) {
+            if(bytes==null)throw new IllegalStateException("Missing producer bytecode identity");
+            fields.put("producerClassSha256",sha(bytes.readAllBytes()));
+        }
         fields.put("scope", args[0]); fields.put("maxPlies", CAP); fields.put("anchorNodes", 6000);
         fields.put("anchorEloNative", 1500); fields.put("anchorEloLite", 2600);
         fields.put("liteNodes", 200000); fields.put("liteMultiPV", 1); fields.put("liteSha256", LITE_SHA);
@@ -234,6 +237,12 @@ final class FourProfileMeasurement {
     }
     static String uci(List<Move> moves){return String.join(" ",moves.stream().map(Move::uci).toList());}
     static String sha(byte[] bytes)throws Exception{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));}
+    private static String sourceRevision()throws Exception {
+        var process=new ProcessBuilder("git","rev-parse","HEAD").directory(ProjectRoot.locate().toFile()).redirectErrorStream(true).start();
+        String value=new String(process.getInputStream().readAllBytes(),StandardCharsets.UTF_8).trim();
+        if(process.waitFor()!=0||!value.matches("[0-9a-f]{40}"))throw new IllegalStateException("Cannot identify producer checkout");
+        return value;
+    }
     static void write(Path path,Object value)throws Exception{Files.writeString(path,JSON.writerWithDefaultPrettyPrinter().writeValueAsString(value),StandardOpenOption.CREATE_NEW);}
     private static String pgn(String id,String profile,Side side,int anchor,ChessMatch game) {
         String result=switch(game.result()){case WHITE_WINS->"1-0";case BLACK_WINS->"0-1";case IN_PROGRESS->"*";default->"1/2-1/2";};
