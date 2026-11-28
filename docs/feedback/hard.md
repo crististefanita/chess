@@ -21,7 +21,7 @@ Stockfish Lite's smaller NNUE network still accompanies the Stockfish search arc
 
 ## Ownership and limits
 
-Stockfish **Lite** owns the target for calculated hints, the evaluation bar, openings, manual board, calculated explanations and Game Review on Web and Android. [Integration gaps and required checks](stockfish-web.md) belong there. APK/RAG and publication belong to the other delivery owner. Basic/Advanced/Hard remain Native opponents.
+Stockfish **Lite** owns the target for calculated hints, the evaluation bar, openings, manual board, calculated explanations and Game Review on Web and Android. The separate Hard + Stockfish Lite playable mode is the external engine itself after the shared Hard repertoire; it is not a Native Hard search candidate and has no inherited Native Hard Elo. [Integration gaps and required checks](stockfish-web.md) belong there. APK/RAG and publication belong to the other delivery owner. Native Basic/Advanced/Hard remain unchanged.
 
 Source freeze, actual baseline, YAML budget, cache, family partitions and audit rules belong to the [protocol](../testing/hard-ab-elo.md), rather than repeated ToDo items. Compare algorithm, budget and repertoire separately. Preserve required depths and replies; time is a measurement, not a reason to weaken play.
 

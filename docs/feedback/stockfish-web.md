@@ -1,12 +1,13 @@
-# Stockfish Lite coaching: acceptance and remaining work
+# Stockfish Lite on Web and Android: coaching, opponent, and remaining work
 
 ## Provider contract
 
-Stockfish Lite owns calculated hints, the evaluation bar and interim/final Game Review on Web and Android. Native Basic, Advanced and Hard remain independent opponents. Stored opening references and authored puzzle solutions retain their original source. [Implementation and verification](../../web/stockfish.md) · [Native improvement protocol](../testing/hard-ab-elo.md)
+Stockfish Lite owns calculated hints, the evaluation bar and interim/final Game Review on Web and Android. Native Basic, Advanced and Hard remain available; a separate Hard + Stockfish Lite match option uses the shared Hard repertoire, then Stockfish Lite moves validated by Java. Stored opening references and authored puzzle solutions retain their original source. [Implementation and verification](../../web/stockfish.md) · [Native improvement protocol](../testing/hard-ab-elo.md)
 
 | Surface | Required evidence |
 |---|---|
 | AI game, either color and every opponent level | One exact full-history Lite observation supplies the bar and up to three close recommendations. Stalled or failed coaching cannot block or alter the Native opponent. |
+| Hard + Stockfish Lite opponent | The saved engine mode uses the Hard opening repertoire when available, otherwise a full-strength Lite UCI search; Java checks the full context and legal bestmove. Resume preserves engine choice. Failure never falls back to Native Hard. This mode has no Native AI Elo. |
 | Manual board and Openings | Branch/cursor changes reject stale results; source-sized replay preserves the board and selected line. Missing stored reference never selects Native coaching. |
 | Interim and final review | Free and played roots share a completed depth and provider. Archive reopening preserves identity; partial or foreign work cannot be labelled complete. |
 | Puzzle explanations | Catalog replay remains verified rule knowledge. Any calculated coaching line or score needs its declared Lite provider; audit wrong-move and payoff routes separately. |
@@ -19,6 +20,7 @@ The vertical bar now uses the shared gradual centipawn projection, independently
 - Web ships the independently pinned Lite loader/WASM and a distinct Lite journal namespace. New Lite journals cannot inherit old Full observations. Older archives retain their source.
 - Android Lite compiles for ARM64, x86_64 and ARMv7 at API 26 with 16 KB LOAD alignment. The disclosed native-only unique-pointer CLI patch and reproducible recipe accompany the source archive; binary/data/source pins are checked during APK builds.
 - Components and compiled Web integration verify legal PVs, exact history, score perspective, complete depths, cancellation, archives and independent opponent progress. Read the current Extent counts rather than inheriting an earlier prototype's PASS.
+- The current main-source change adds a selectable, resumable Stockfish Lite opponent on Android and Web. Offline components verify selection, restart persistence, book precedence, the full-strength UCI budget, Java legality validation and fail-closed behavior. This source change is not yet in published edition 0.17.1; the next package and Web deployment still need the release-owner build and platform sanity.
 
 - The MultiPV correction rejects duplicate roots and retains the last completed depth with distinct alternatives. The six-ply saved line reproduces the failure and verifies aggregation without extra searches; a repeated move cannot become a second recommendation.
 

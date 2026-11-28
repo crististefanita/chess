@@ -22,6 +22,7 @@ public final class ChessMatch {
     private static final String DECISION_FORMAT = "4|";
     private static final String OPENING_FORMAT = "5|";
     private static final String NAMED_SETUP_FORMAT = "6|";
+    private static final String ENGINE_SETUP_FORMAT = "7|";
     private static final MatchSetup DEFAULT_SETUP = new MatchSetup(Side.WHITE, MatchSetup.Level.BASIC, false);
     private final List<ChessPosition> positions;
     private final List<Move> moves;
@@ -196,6 +197,10 @@ public final class ChessMatch {
     }
 
     private String checkpointSetupPrefix() {
+        if (setup.opponentEngine() != MatchSetup.OpponentEngine.NATIVE) {
+            return ENGINE_SETUP_FORMAT + setup.humanSide().name() + "|" + setup.level().name() + "|"
+                    + (analysisEnabled() ? "1|" : "0|") + setup.opponentName() + "|" + setup.opponentEngine().name() + "|";
+        }
         if (!setup.opponentName().equals(MatchOpponentName.forLevel(setup.level()))) {
             return NAMED_SETUP_FORMAT + setup.humanSide().name() + "|" + setup.level().name() + "|"
                     + (analysisEnabled() ? "1|" : "0|") + setup.opponentName() + "|";
@@ -212,7 +217,8 @@ public final class ChessMatch {
             var fields = checkpoint.split("\\|", 3);
             if (fields.length != 3 || !fields[1].matches("[1-9][0-9]{0,18}")
                     || !(fields[2].startsWith(FORMAT) || fields[2].startsWith(ANALYSIS_FORMAT)
-                            || fields[2].startsWith(SETUP_FORMAT) || fields[2].startsWith(NAMED_SETUP_FORMAT))) {
+                            || fields[2].startsWith(SETUP_FORMAT) || fields[2].startsWith(NAMED_SETUP_FORMAT)
+                            || fields[2].startsWith(ENGINE_SETUP_FORMAT))) {
                 throw new IllegalArgumentException("Invalid opening checkpoint");
             }
             long choice = Long.parseLong(fields[1]);
@@ -238,6 +244,18 @@ public final class ChessMatch {
                     fields[3].equals("1"), fields[4]);
             return replay(start(setup), fields[5]);
         }
+        if (checkpoint.startsWith(ENGINE_SETUP_FORMAT)) {
+            String[] fields = checkpoint.split("\\|", 7);
+            if (fields.length != 7 || !(fields[3].equals("0") || fields[3].equals("1"))) {
+                throw new IllegalArgumentException("Invalid engine match setup checkpoint");
+            }
+            var setup = new MatchSetup(Side.valueOf(fields[1]), MatchSetup.Level.valueOf(fields[2]),
+                    fields[3].equals("1"), fields[4], MatchSetup.OpponentEngine.valueOf(fields[5]));
+            if (setup.opponentEngine() == MatchSetup.OpponentEngine.NATIVE) {
+                throw new IllegalArgumentException("Native matches use the legacy checkpoint format");
+            }
+            return replay(start(setup), fields[6]);
+        }
         if (checkpoint.startsWith(SETUP_FORMAT)) {
             String[] fields = checkpoint.split("\\|", -1);
             if (fields.length != 5 || !(fields[3].equals("0") || fields[3].equals("1"))) {
@@ -257,6 +275,9 @@ public final class ChessMatch {
     }
 
     public Move chooseBotMove() {
+        if (setup.opponentEngine() != MatchSetup.OpponentEngine.NATIVE) {
+            throw new IllegalStateException("This match requires its configured external opponent engine");
+        }
         return botDecision().move();
     }
 
@@ -275,6 +296,9 @@ public final class ChessMatch {
 
     BotDecision botDecision() {
         if (!awaitingBot()) throw new IllegalStateException("It is not the computer's turn");
+        if (setup.opponentEngine() != MatchSetup.OpponentEngine.NATIVE) {
+            throw new IllegalStateException("This match requires its configured external opponent engine");
+        }
         return botDecision(setup.level());
     }
 
@@ -290,6 +314,12 @@ public final class ChessMatch {
         var reply = OpeningRepertoire.CURRENT.playReply(position(), MatchSetup.Level.HARD, openingChoice, openingPrefix());
         if (reply == null || quietPlies >= 8 && occurrences(position(), ply() - 1) >= 2) return null;
         return mayReachAutomaticDrawIn(1) && !automaticDrawMoves().isEmpty() ? null : reply;
+    }
+
+    /** Shared Hard opening reply used by Native Hard and the Stockfish-seeded opponent. */
+    public Move stockfishBookMove() {
+        if (setup.opponentEngine() != MatchSetup.OpponentEngine.STOCKFISH_LITE || !awaitingBot()) return null;
+        return hardBookMove();
     }
 
     /** Retains the search that actually selected the move; auditing must not run a different second search. */

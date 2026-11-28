@@ -1,6 +1,6 @@
 # Chess Lab
 
-Chess Lab lets you play chess against AI, solve puzzles and study openings on Android and in the browser. Shared Java code owns legal play and learning state. Calculated coaching uses Stockfish Lite on Web and Android; opponent moves use the independent Native engine. Platform adapters present the game, while the test and release tools make behavior and delivered artifacts auditable.
+Chess Lab lets you play chess against AI, solve puzzles and study openings on Android and in the browser. Shared Java code owns legal play and learning state. Calculated coaching uses Stockfish Lite on Web and Android. AI matches offer Native Basic, Advanced and Hard, plus a separate Stockfish Lite opponent that uses the shared Hard repertoire before engine search. Platform adapters present the game, while the test and release tools make behavior and delivered artifacts auditable.
 
 The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints, the evaluation bar and Game Review on both platforms. Native Hard improvement follows a separate [A/B and Elo protocol](docs/testing/hard-ab-elo.md).
 
@@ -33,6 +33,8 @@ The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints,
 
 Android and Web submit commands to the same state contract. Legal moves, catalog decisions and saved-game transitions stay in Java; each adapter owns screen interaction, local storage integration and rendering. The Lite analysis broker connects Stockfish to Java's validated analysis projection.
 
+The published APK and browser deployment remain edition 0.17.1. The new playable Stockfish Lite opponent is in the current `main` source and enters those clients with a later build and deployment.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
@@ -55,7 +57,7 @@ flowchart LR
 <summary>Legend — shared engine and adapter boundaries</summary>
 
 - The diagram follows runtime commands. The Web worker contains the engine compiled with TeaVM; it does not call a remote JVM to decide legal moves.
-- Java owns rules, native AI search, catalog interpretation and save contracts. The Web broker and Android process run Stockfish Lite analysis; Java validates the returned variants independently of Native opponent search. [Analysis ownership](web/stockfish.md)
+- Java owns rules, Native AI search, catalog interpretation and save contracts. The Web broker and Android process run Stockfish Lite for coaching and the optional Stockfish opponent; Java validates its returned moves and variants. [Analysis and opponent ownership](web/stockfish.md)
 - A JVM or worker assertion establishes a state transition. Native pixels, browser layout, accessibility and process restart require the corresponding platform probe. [Architecture atlas](docs/architecture.md)
 
 </details>

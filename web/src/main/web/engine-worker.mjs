@@ -3,7 +3,8 @@ import { applyBotMove, canonicalCheckpoint, computeBotMove, continueArchiveRevie
   archiveReviewRated, importLegacyReview, ledgerState, matchAnalysisAction, openArchiveReview, pieceArtwork, playBot, playMatch, reviewAction, reviewGraphSelect,
   saveArchiveReview, snapshot, continueStudyMatch, openStudyReview, studyCommand, studyReviewAction, studyReviewGraphSelect,
   prepareExternalMatchAnalysis, applyExternalMatchAnalysis, prepareExternalStudyAnalysis, applyExternalStudyAnalysis,
-  prepareExternalReview, applyExternalReview, validateExternalReviewTurn } from "./chess-engine.mjs";
+  prepareExternalReview, applyExternalReview, validateExternalReviewTurn, prepareExternalOpponentMove,
+  validateExternalOpponentMove } from "./chess-engine.mjs";
 import { createStockfishAnalysis } from './stockfish-analysis.mjs';
 
 const stockfishRequests = new Map();
@@ -27,6 +28,7 @@ function cancelStockfishRequests() {
 const stockfish = createStockfishAnalysis({ engine: {
   prepareExternalMatchAnalysis, applyExternalMatchAnalysis, prepareExternalStudyAnalysis, applyExternalStudyAnalysis,
   prepareExternalReview, applyExternalReview, validateExternalReviewTurn,
+  prepareExternalOpponentMove, validateExternalOpponentMove,
 }, analyze: requestStockfish });
 
 let pending = Promise.resolve();
@@ -96,13 +98,20 @@ async function respond({ id, type, resources, archive, checkpoint, review, ledge
       self.postMessage({ id, ...JSON.parse(openLedger(ledger ?? null, legacy?.local ?? null, legacy?.ai ?? null)), pieceArt: JSON.parse(pieceArtwork()) });
     } else if (type === "match-open" && validMatchOpen(route, slot, archiveId, setup)) {
       self.postMessage({ id, ...JSON.parse(openMatch(route ?? null, slot ?? 0, archiveId ?? null,
-        setup?.mode ?? null, setup?.humanSide ?? null, setup?.level ?? null, setup?.analysis === true)) });
+        setup?.mode ?? null, setup?.humanSide ?? null, setup?.level ?? null,
+        setup?.opponentEngine ?? null, setup?.analysis === true)) });
     } else if (type === "match-play" && validRevision(expectedRevision) && typeof move === "string") {
       self.postMessage({ id, ...JSON.parse(playMatch(expectedRevision, move)) });
     } else if (type === "match-bot" && validRevision(expectedRevision)) {
       self.postMessage({ id, ...JSON.parse(playBot(expectedRevision)) });
     } else if (type === "match-bot-compute" && typeof checkpoint === "string") {
-      self.postMessage({ id, move: computeBotMove(checkpoint) });
+      const prepared = JSON.parse(prepareExternalOpponentMove(checkpoint));
+      if (prepared.engine === "NATIVE") self.postMessage({ id, move: computeBotMove(checkpoint) });
+      else if (typeof prepared.bookMove === "string") self.postMessage({ id, move: prepared.bookMove });
+      else if (prepared.engine === "STOCKFISH_LITE" && prepared.context) {
+        const observed = await stockfish.chooseOpponentMove(prepared.context);
+        self.postMessage({ id, move: validateExternalOpponentMove(checkpoint, JSON.stringify(observed)) });
+      } else throw new Error("Unsupported opponent engine request");
     } else if (type === "match-analysis-open" && typeof checkpoint === "string" && validRevision(ply) && validRevision(expectedRevision)) {
       self.postMessage({ id, ...await stockfish.match({ checkpoint, ply, expectedRevision }) });
     } else if (type === "match-analysis-action" && validRevision(expectedRevision) && validMatchAnalysisAction(action, index)) {
@@ -170,7 +179,9 @@ function validMatchOpen(route, slot, archiveId, setup) {
   if (slot != null) return Number.isInteger(slot) && slot >= 1 && slot <= 10;
   if (archiveId != null) return validArchiveId(archiveId);
   return setup.mode === "LOCAL" || (setup.mode === "AI" && ["WHITE", "BLACK", "RANDOM"].includes(setup.humanSide)
-    && ["BASIC", "ADVANCED", "HARD"].includes(setup.level) && (setup.analysis === undefined || typeof setup.analysis === "boolean"));
+    && ["BASIC", "ADVANCED", "HARD"].includes(setup.level)
+    && (setup.opponentEngine === undefined || ["NATIVE", "STOCKFISH_LITE"].includes(setup.opponentEngine))
+    && (setup.analysis === undefined || typeof setup.analysis === "boolean"));
 }
 
 async function sha256(checkpoint) {

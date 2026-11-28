@@ -2,7 +2,7 @@
 
 ## Requested Lite migration
 
-The current candidate uses **Stockfish Lite** for calculated hints, the evaluation bar, opening analysis, the manual board and Game Review. Native Basic, Advanced and Hard remain independent opponents. Catalog solutions and stored opening references retain their recorded provenance. [Acceptance and remaining work](../docs/feedback/stockfish-web.md) · [Native A/B and Elo](../docs/testing/hard-ab-elo.md)
+The current source uses **Stockfish Lite** for calculated hints, the evaluation bar, opening analysis, the manual board and Game Review. Native Basic, Advanced and Hard remain available, with a separate **Hard + Stockfish Lite** opponent option. That option reuses the shared Hard repertoire while it has a reply, then asks Stockfish Lite to choose its move; Java validates the exact result. It does not change or inherit the Elo of Native Hard. Catalog solutions and stored opening references retain their recorded provenance. [Acceptance and remaining work](../docs/feedback/stockfish-web.md) · [Native A/B and Elo](../docs/testing/hard-ab-elo.md)
 
 ## Ownership
 
@@ -13,7 +13,8 @@ The current candidate uses **Stockfish Lite** for calculated hints, the evaluati
 | Calculated opening analysis | Stockfish Lite | Exact opening lesson prefix |
 | Interim and final Game Review | Stockfish Lite free/played comparisons | Recorded Java game and validated provider evidence |
 | Puzzle solution and authored theory | Verified catalog and legal replay | Shared Java catalog |
-| Opponent move | Native Basic, Advanced or Hard | Shared Java match policy |
+| Opponent move, Native choice | Native Basic, Advanced or Hard | Shared Java match policy |
+| Opponent move, optional Stockfish choice | Shared Hard repertoire, then Stockfish Lite | Saved Java match and exact legal-move validation |
 
 The bar displays White's engine evaluation on the shared gradual centipawn scale. +1 pawn occupies 60% and +8 about 83%; finite scores leave both colors visible. Observed WDL remains unchanged for review and grading. The visual scale is not an Elo measurement or a measured human win probability. Changing opponent level cannot weaken the coaching engine or select another analysis provider.
 
@@ -25,17 +26,20 @@ sequenceDiagram
     participant Native as Native opponent worker
     participant Coach as Stockfish Lite worker
     participant Java as Java validator
-    UI->>Native: Calculate an opponent move
+    UI->>Native: Calculate a Native opponent move when selected
     UI->>Coach: Analyze full history independently
     Coach-->>Java: Exact scores and legal principal variations
     Java-->>UI: Source-bound hint and evaluation
-    Native-->>UI: Revision-bound opponent decision
+    UI->>Coach: Calculate opponent move when Stockfish is selected and no Hard-book reply applies
+    Coach-->>Java: Exact bestmove and full search evidence
+    Java-->>UI: Revision-bound legal opponent decision
+    Native-->>UI: Revision-bound Native opponent decision
 ```
 
 <details>
 <summary>Legend — independent computation and state</summary>
 
-Android uses separate executors for the opponent, displayed coaching and review. Web uses a dedicated Native turn worker and independent analysis consumers served by the Stockfish broker. A pending or failed coaching request cannot supply the opponent move or block its calculation. Replacing the displayed position cancels its coaching owner; old replies cannot overwrite the new bar. Components stall the coaching calculation while comparing the actual Native decision, horizon and work.
+Android uses separate owners for the Native opponent, Stockfish opponent, displayed coaching and review. Web uses a revision-bound turn worker and the Stockfish broker. In Stockfish mode, the selected search root is checked against the same checkpoint and Java legal-move list before it is applied. Errors fail the bot turn closed and expose retry; they never silently substitute Native Hard. The independent Native choices remain unchanged. Replacing a displayed analysis position cancels its coaching owner; old replies cannot overwrite the new bar. Components compare each mode's route and decisions independently.
 
 </details>
 
@@ -51,7 +55,7 @@ Only fully completed exact MultiPV cohorts are comparable. The latest complete c
 
 Game Review compares the free root with the actual played root at their highest common completed depth. It retains the complete observed PV and provider identity. A bounded search is not an exhaustive tactical proof. No unscored Native continuation or static leaf score is appended to an external PV.
 
-Covered opponent opening histories reuse the independently measured roots from `opening-reference.yaml`, up to three within 40 cp. The persisted per-game ordinal rotates eligible choices before repetition and restores the same choice after restart. Verified repertoire overrides remain first; uncovered histories keep their existing Native theory/search policy. Opponent turns do not launch a Stockfish coaching search.
+Covered opponent opening histories reuse the independently measured roots from `opening-reference.yaml`, up to three within 40 cp for Native choices. The persisted per-game ordinal rotates eligible choices before repetition and restores the same choice after restart. In **Hard + Stockfish Lite**, the shared Hard authored repertoire has precedence; when it has no reply for the exact history, Stockfish Lite searches with the pinned full-strength, one-thread, 200,000-node policy. Saved engine identity survives resume. Opponent turns in this mode are engine searches and do not create Native Hard Elo observations.
 
 ## Saved analyses
 

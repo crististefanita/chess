@@ -88,7 +88,7 @@ class ChessWebParityPublication {
             check.same(id + " resolves color, level, orientation, opening turn and draw count across reload", expected, rows.get(id));
         }
         check.same("A restored Black game applies one opening reply and rejects replay at the old revision",
-                "APPLIED/1/BLACK/STALE/1/1", rows.get("random-black-single-reply"));
+                "APPLIED/1/BLACK/STALE/1/2", rows.get("random-black-single-reply"));
         check.same("An unsupported color is rejected without changing the saved game",
                 "TypeError: Invalid chess worker request", rows.get("invalid-choice"));
         check.same("The packaged worker reports every shared case and both negative or replay observations",

@@ -30,6 +30,24 @@ public final class StockfishCoaching implements AutoCloseable {
         requireOpen(); return hint;
     }
 
+    /** Selects a playable Stockfish move after the shared Hard opening book is exhausted. */
+    public synchronized ChessPosition.Move chooseOpponentMove(ChessMatch match) {
+        requireOpen();
+        if (match.setup().opponentEngine() != MatchSetup.OpponentEngine.STOCKFISH_LITE || !match.awaitingBot()) {
+            throw new IllegalArgumentException("The active match is not waiting for its Stockfish opponent");
+        }
+        var book = match.stockfishBookMove();
+        if (book != null) return book;
+        var observed = search(match, match.ply(), null);
+        var move = observed.batch().best().root();
+        if (!observed.bestmove().equals(move.uci()) || !match.position().legalMoves().contains(move)) {
+            throw new IllegalStateException("Stockfish bestmove is not the exact legal root in its completed PV");
+        }
+        audit.observed("opponent-decision", observed);
+        requireOpen();
+        return move;
+    }
+
     public synchronized GameReview review(ChessMatch match, boolean rated, IntConsumer progress) {
         requireOpen();
         if (match.ply() == 0) throw new IllegalArgumentException("Play a move before Game Review");

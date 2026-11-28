@@ -83,6 +83,24 @@ test('AI match requests exactly the three-line Stockfish allowance', async () =>
     assert.deepEqual(response, { state: 'APPLIED' });
 });
 
+test('Playable Stockfish opponent requests one full-strength line and returns only a legal root', async () => {
+    const ctx = { ...context(), legalMoves: ['e2e4', 'd2d4', 'c2c4'] };
+    const calls = [];
+    const worker = createStockfishAnalysis({ engine: {}, analyze: async request => {
+        calls.push(request);
+        return result(ctx, [line('c2c4', 11)]);
+    } });
+    const choice = await worker.chooseOpponentMove(ctx);
+    assert.equal(choice.bestmove, 'c2c4');
+    assert.equal(choice.depth, 11);
+    assert.deepEqual([calls.length, calls[0].nodes, calls[0].multiPV, calls[0].expectedPvCount], [1, 200_000, 1, 1]);
+
+    const invalid = createStockfishAnalysis({ engine: {}, analyze: async request => ({
+        ...result(ctx, [line('c2c4', 11)]), bestmove: 'a1a8',
+    }) });
+    await assert.rejects(invalid.chooseOpponentMove(ctx), /bestmove differs from exact PV|no exact legal opponent move/);
+});
+
 test('Study applies an action once and uses the prepared revision, including same-position revisits', async () => {
     const ctx = context();
     let prepared = 0;

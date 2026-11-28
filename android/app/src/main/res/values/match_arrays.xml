@@ -4,5 +4,6 @@
     </string-array>
     <string-array name="match_levels">
         <item>@string/match_basic</item><item>@string/match_advanced</item><item>@string/match_hard</item>
+        <item>@string/match_hard_stockfish</item>
     </string-array>
 </resources>

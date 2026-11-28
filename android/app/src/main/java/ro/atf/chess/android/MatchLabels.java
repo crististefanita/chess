@@ -6,7 +6,12 @@ import ro.atf.chess.MatchSetup;
 final class MatchLabels {
     private MatchLabels() { }
 
-    static String botName(Context context, String opponentName, MatchSetup.Level level) {
+    static String botName(Context context, MatchSetup setup) {
+        return botName(context, setup.opponentName(), setup.level(), setup.opponentEngine());
+    }
+
+    static String botName(Context context, String opponentName, MatchSetup.Level level, MatchSetup.OpponentEngine engine) {
+        if (engine == MatchSetup.OpponentEngine.STOCKFISH_LITE) return context.getString(R.string.match_stockfish_lite);
         int label = switch (level) {
             case BASIC -> R.string.match_basic;
             case ADVANCED -> R.string.match_advanced;

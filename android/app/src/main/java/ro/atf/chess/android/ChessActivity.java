@@ -72,6 +72,7 @@ public final class ChessActivity extends BackNavigableActivity {
     private final ExecutorService reviewWorker = Executors.newSingleThreadExecutor();
     private ro.atf.chess.ReviewCollector reviewCollector;
     private ro.atf.chess.StockfishCoaching reviewCoaching;
+    private ro.atf.chess.StockfishCoaching opponentCoaching;
     private Future<?> botJob;
     private int botGeneration;
     private List<Chapter> chapters;
@@ -261,11 +262,14 @@ public final class ChessActivity extends BackNavigableActivity {
         menu.findViewById(R.id.match_replacement_note).setVisibility(store.matches().freeMatchSlot() == 0 ? View.VISIBLE : View.GONE);
         menu.findViewById(R.id.match_start).setOnClickListener(view -> {
             var color = MatchSetup.ColorChoice.values()[colors.getSelectedItemPosition()];
-            var level = MatchSetup.Level.values()[levels.getSelectedItemPosition()];
+            int selection = levels.getSelectedItemPosition();
+            boolean stockfish = selection == MatchSetup.Level.values().length;
+            var level = stockfish ? MatchSetup.Level.HARD : MatchSetup.Level.values()[selection];
             int replacedSlot = store.matches().slotForNewMatch();
             newMatch(MatchSetup.randomized(color.resolve(ThreadLocalRandom.current()::nextBoolean), level,
                     analysis.isChecked(), bound -> ThreadLocalRandom.current().nextInt(bound),
-                    store.matches().usedAiOpponentNamesExcept(replacedSlot)));
+                    store.matches().usedAiOpponentNamesExcept(replacedSlot), stockfish
+                            ? MatchSetup.OpponentEngine.STOCKFISH_LITE : MatchSetup.OpponentEngine.NATIVE));
         });
         menu.findViewById(R.id.setup_home).setOnClickListener(view -> showMenu());
         setContentView(menu);
@@ -880,7 +884,8 @@ public final class ChessActivity extends BackNavigableActivity {
                 }, this::reviewMatch, this::confirmContinuation, () -> {
                     reviewDialog = null;
                     scheduleBot();
-                }, update -> prepareStockfishReview(snapshot, !manualUsed, update));
+                }, update -> prepareStockfishReview(snapshot, !manualUsed
+                        && snapshot.setup().opponentEngine() == MatchSetup.OpponentEngine.NATIVE, update));
     }
 
     /** Coaching uses a separate owner from the native opponent and from each hint view. */
@@ -1003,7 +1008,19 @@ public final class ChessActivity extends BackNavigableActivity {
         if (!canStartBot()) return;
         var pending = new MatchSlots.BotTurn(matchSlot, botGeneration, match);
         botJob = bot.submit(() -> {
-            Move move = pending.match().chooseBotMove();
+            Move move;
+            try {
+                move = pending.match().setup().opponentEngine() == MatchSetup.OpponentEngine.STOCKFISH_LITE
+                        ? opponentCoaching().chooseOpponentMove(pending.match()) : pending.match().chooseBotMove();
+            } catch (RuntimeException failed) {
+                main.post(() -> {
+                    if (!resumed || !inMatch || !pending.isCurrent(matchSlot, botGeneration, match, manualAi)) return;
+                    botJob = null;
+                    botSaveFailed = true;
+                    renderMatch();
+                });
+                return;
+            }
             main.post(() -> {
                 if (!resumed || !inMatch || !pending.isCurrent(matchSlot, botGeneration, match, manualAi)) return;
                 botJob = null;
@@ -1013,6 +1030,11 @@ public final class ChessActivity extends BackNavigableActivity {
                 }
             });
         });
+    }
+
+    private synchronized ro.atf.chess.StockfishCoaching opponentCoaching() {
+        if (opponentCoaching == null) opponentCoaching = AndroidStockfish.coaching(this);
+        return opponentCoaching;
     }
 
     private void cancelBot() {
@@ -1244,7 +1266,7 @@ public final class ChessActivity extends BackNavigableActivity {
     }
 
     private String botName(MatchSetup setup) {
-        return MatchLabels.botName(this, setup.opponentName(), setup.level());
+        return MatchLabels.botName(this, setup);
     }
 
     private void renderProgress() {
@@ -1310,6 +1332,7 @@ public final class ChessActivity extends BackNavigableActivity {
         cancelReviewAnalysis();
         reviewWorker.shutdownNow();
         if (matchAnalysis != null) matchAnalysis.close();
+        if (opponentCoaching != null) opponentCoaching.close();
         super.onDestroy();
     }
 

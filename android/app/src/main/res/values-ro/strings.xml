@@ -91,6 +91,7 @@
     <string name="match_setup_title">Partidă nouă</string>
     <string name="match_choose_color">Culoarea ta</string>
     <string name="match_choose_level">Nivelul AI</string>
+    <string name="match_hard_stockfish">Hard + Stockfish Lite</string>
     <string name="match_random_color">Aleatoriu</string>
     <string name="match_start">Joacă</string>
     <string name="match_bot_label">%1$s · AI %2$s</string>

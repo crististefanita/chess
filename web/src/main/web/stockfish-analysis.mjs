@@ -118,6 +118,15 @@ export function createStockfishAnalysis({ engine, analyze, policy = stockfishAna
     }
 
     return {
+        async chooseOpponentMove(context) {
+            const result = await search(context, { multiPV: 1 });
+            const selected = latest(context, result);
+            if (result.bestmove !== selected.bestmove || !context.legalMoves.includes(selected.bestmove)) {
+                throw new Error('Stockfish returned no exact legal opponent move');
+            }
+            return selected;
+        },
+
         async match({ checkpoint, ply, expectedRevision }) {
             const prepared = parse(engine.prepareExternalMatchAnalysis(checkpoint, ply, expectedRevision));
             if (!prepared.request) return prepared.state;
