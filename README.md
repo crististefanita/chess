@@ -1,6 +1,6 @@
 # Chess Lab
 
-Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android și în browser. Codul Java comun deține jocul legal și starea învățării. Analiza calculată folosește Stockfish Lite pe Web și Android. Jocul Web publicat oferă adversarii Native Basic, Advanced și Hard, precum și opțiunea jucabilă separată Stockfish Lite, care folosește repertoriul Hard comun înaintea căutării. APK-ul Android semnat rămâne la 0.17.1 și nu include încă această opțiune. Adaptoarele prezintă jocul, iar testele și livrarea fac auditabile comportamentul și artefactele.
+Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android și în browser. Codul Java comun deține jocul legal și starea învățării. Analiza calculată folosește Stockfish Lite pe Web și Android. Jocul Web publicat oferă adversarii Native Basic, Advanced și Hard, precum și opțiunea jucabilă separată Stockfish Lite, care folosește repertoriul Hard comun înaintea căutării. Ediția Android semnată 0.18.0 include aceeași opțiune de adversar. Adaptoarele prezintă jocul, iar testele și livrarea fac auditabile comportamentul și artefactele.
 
 [Contractul analizei](docs/feedback/stockfish-web.md) guvernează indiciile, bara și Analiza partidei pe ambele platforme. Îmbunătățirea Native Hard are un [protocol A/B și Elo](docs/testing/hard-ab-elo.md) separat.
 
@@ -11,7 +11,7 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 
 ## Jocul
 
-- [Descarcă APK Chess Lab 0.17.1](https://github.com/crististefanita/chess/releases/download/v0.17.1/ChessLab-0.17.1.apk)
+- [Descarcă APK Chess Lab 0.18.0](https://github.com/crististefanita/chess/releases/download/v0.18.0/ChessLab-0.18.0.apk)
 - [Joacă în browser](https://crististefanita.github.io/chess/)
 
 ## Pe scurt
@@ -35,7 +35,7 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 
 Android și Web transmit comenzi aceluiași contract de motor. Mutările legale, deciziile catalogului și tranzițiile partidelor salvate rămân în Java; fiecare adaptor deține interacțiunea cu ecranul, integrarea stocării locale și randarea.
 
-Runtime-ul Web publicat include adversarul jucabil Stockfish Lite. APK-ul semnat rămâne la ediția 0.17.1 și nu oferă încă această opțiune; livrarea Android așteaptă un pachet semnat ulterior și sanity pe platformă.
+Jocul Web publicat și ediția Android semnată 0.18.0 includ adversarul jucabil Stockfish Lite. Calificarea Android verifică motorul inclus și ambele poziții anterior blocate pe APK-ul semnat exact.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
@@ -44,7 +44,7 @@ flowchart LR
     Web["Web UI"]
     Worker["TeaVM worker"]
     Engine["chess-core<br/>reguli și stare"]
-    Stockfish["Stockfish<br/>analiză Lite"]
+    Stockfish["Stockfish Lite<br/>analiză și adversar"]
     Projection["Poziție și acțiuni legale"]
     Android -->|transmite comenzi| Engine
     Android -->|rulează analiza separat| Stockfish
@@ -164,7 +164,7 @@ flowchart LR
 
 ## Ediția publicată
 
-- [Chess Lab 0.17.1 · note de versiune](https://github.com/crististefanita/chess/releases/tag/v0.17.1)
+- [Chess Lab 0.18.0 · note de versiune](https://github.com/crististefanita/chess/releases/tag/v0.18.0)
 
 ## Puncte de intrare
 

@@ -57,4 +57,4 @@ Rezumatul curent este rating-clustered.json. rating.json al producătorului vech
 
 SAH_STUDY_ROOT indică C:\work\sah. Intrarea stabilă este .studii/active-j7-offline-evaluation/README.md, corecția curentă în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
 
-Responsabilul livrării construiește/semnează APK nou din sursa integrată, rulează sanity-ul platformei și verifică descărcarea README→asset prin RAG. Studiul califică separat contractele comune/Web și buildul Android; nu înlocuiește APK-ul publicat.
+Pentru fiecare ediție, construiți și semnați sursa integrată, rulați sanity limitat și verificați descărcarea README→asset prin RAG. [Ediția 0.18.0](../../release/0.18.0/reports/README.md) păstrează calificarea APK-ului semnat exact: 807 componente și 75 aserțiuni native, inclusiv ambele contexte anterior blocate. Domeniile execuțiilor originale rămân distincte de studiul anterior de calibrare.

@@ -2,14 +2,15 @@
 
 ## Pe scurt
 
-Candidat pentru livrare Android semnată. README-ul principal păstrează ediția publicată până când calificarea și descărcarea completă reușesc.
+- [Descarcă APK](https://github.com/crististefanita/chess/releases/download/v0.18.0/ChessLab-0.18.0.apk)
+- [Release GitHub](https://github.com/crististefanita/chess/releases/tag/v0.18.0)
 
-## Îmbunătățiri
+## Schimbări
 
-- Alegerea și reluarea adversarului Stockfish Lite, cu repertoriul comun de deschideri.
-- Continuarea mutărilor legale când UCI termină fără PV cu scor exact.
-- Păstrarea dovezii exacte pentru indicii, bara evaluării și Game Review.
+- Alege Stockfish Lite ca adversar și reia aceeași partidă salvată.
+- Continuă mutările legale când căutarea se încheie fără un PV evaluat exact.
+- Păstrează dovezi exacte pentru indicii, bara de evaluare și Game Review.
 
 ## Dovezi
 
-[Plan de calificare](reports/README.md)
+[Calificare și verificarea descărcării](reports/README.md)

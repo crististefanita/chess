@@ -1,0 +1,2 @@
+QUALIFIED runId=89626dc4c6a34fc9878d777beec386f1 components=807 android=30
+PASS qualification

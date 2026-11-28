@@ -2,10 +2,28 @@
 
 ## Pe scurt
 
-Calificarea este în pregătire. RAG selectează componentele JVM, guvernanța documentației și modificărilor de teste, motorul inclus și restaurarea Game Review pe APK-ul semnat exact.
+Pachetul Android semnat include Stockfish Lite ca adversar selectabil. Ambele opriri originale Catalană/Petroff întorc mutări legale fără scor inventat. Analiza exactă rămâne un contract separat.
 
 ## Acceptare
 
-- Un commit și un ID de calificare leagă APK-ul, componentele și recepțiile native Game Review.
-- Cele două opriri păstrează contextul complet și bestmove UCI real, fără evaluare inventată.
-- Descărcările publică și autentificată pornesc din README și trebuie să coincidă integral cu APK-ul calificat.
+| Dovadă | Rezultat și domeniu |
+|---|---|
+| [Componente](components.html) | 807 trecute, zero omise; comportament comun, Web compilat, motor real pe gazdă și negative pe fixture-uri. |
+| [Guvernanță EN](governance.html) · [RO](governance-ro.html) | 57 și 56 trecute; reguli documentare/release, negative pe recepții brute și ierarhia informativă Extent. |
+| [Stockfish Android](android-stockfish.html) | 37 verificări de analiză exactă plus 8 de adversar în cele două contexte originale. |
+| [Game Review Android](android-game-review.html) | 30 aserțiuni, inclusiv restart real de proces, pe API 28 și APK-ul semnat exact. |
+| [Rapoarte randate](report-render.html) | HTML real deschis în Chromium; capturile și verificările așteptat/observat rămân incluse. |
+| [Fiabilitate/calibrare Lite anterioară](lite-reliability.html) | Studiu suport cu 53 verificări; jocurile Web/WASM originale și ratingul relativ la configurație nu devin măsurare Android sau Elo Native nou. |
+
+## Proveniență și reluare
+
+Producătorul APK este `c2be15f62c0132ff4b946b44a8b16a6c428db1fd`. Intrările componentelor sunt `b3b5da87dcc23d02586bcee5591864e2a872406e`; calificatorul corectat este `b55b36da4c41c089ce99bdfd68d39ecbd576fa87`. Sursele aplicației și instrumentării native sunt identice; commiturile ulterioare repară compatibilitatea test/audit și cititorul raportului. Recepțiile originale păstrează identitățile reale.
+
+- [Calificare](qualification.json) · [Build](build-artifact.json) · [Continuitatea semnării](signing-transition.json)
+- [Execuție Game Review](game-review-execution.json) · [Execuție Stockfish](stockfish-execution.json) · [Execuție guvernanță](governance-execution.json)
+- [Arhivele recepțiilor originale](receipt-archives.json): [XML](component-receipts.zip) și [recepțiile native](native-receipts.zip) permit reluare offline independentă; capturile incluse se citesc în Extent.
+- [RAG](rag.txt) · [Poarta de calificare](qualification-gate.txt) · [Procesul de release](../../../docs/release/README.md)
+
+## Descărcare și retenție
+
+Recepțiile descărcării sunt adăugate după deschiderea README-ului publicat pe main și verificarea atașamentului APK. Catalogul păstrează ediția curentă și 0.17.1 pentru comparație offline; GitHub păstrează release-ul curent. Tentativele eșuate originale și uneltele de lucru rămân în afara Git sub `C:\work\sah`, în `.studii/release-0.18.0`.

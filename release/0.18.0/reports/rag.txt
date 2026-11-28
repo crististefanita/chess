@@ -1,0 +1,326 @@
+ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.
+DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documenta?ie bilingv?).
+  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.
+COVERED | .gitattributes
+COVERED | README.md
+COVERED | android/app/build.gradle
+COVERED | android/app/src/androidTest/assets/stockfish-opponent-stops.json
+COVERED | android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+COVERED | android/app/src/main/assets/stockfish/COPYING.txt
+COVERED | android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/ChessActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/CoachingPresentation.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchLabels.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchListActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/PuzzleChrome.java
+COVERED | android/app/src/main/res/values-ro/strings.xml
+COVERED | android/app/src/main/res/values/match_arrays.xml
+COVERED | android/app/src/main/res/values/strings.xml
+COVERED | atf-tests/pom.xml
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Checks.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLateContinuationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLateContinuationWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteCalibrationPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchEvaluationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchListEntryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchSeatParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchSetupTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MaterialRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PairedElo.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PublishedReleaseArchiveTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SignedSourceReplayReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StudyFenContractTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/GitPipeProbe.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/suites/LiteOpponentSuite.java
+COVERED | atf-tests/src/test/resources/hard-lessons/checked-frontier-witnesses.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/correct-root-unclosed-line.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/late-continuation-witnesses.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/late-route-guards.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/lichess-0470w-game-uci.json
+COVERED | atf-tests/src/test/resources/hard-lessons/lichess-0470w.json
+COVERED | atf-tests/src/test/resources/hard-lessons/material-regression-witnesses.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/profile-receipt-counterexamples.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/quiet-unpin-plan.yaml
+COVERED | atf-tests/src/test/resources/hard-lessons/training-060-final-syzygy.json
+COVERED | atf-tests/src/test/resources/hard-lessons/training-060-payoff-proof.json
+COVERED | atf-tests/src/test/resources/hard-lessons/visible-exchanges.yaml
+COVERED | atf-tests/src/test/resources/lite-opponent-calibration.yaml
+COVERED | atf-tests/src/test/resources/stockfish-opponent-stops.json
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessMatch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ExternalEngineAnalysis.java
+COVERED | chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchEvaluation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchListEntry.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchOpponentName.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchSetup.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchStore.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningReference.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PuzzleChromeLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishTransport.java
+COVERED | chess-core/src/main/resources/training.yaml
+COVERED | docs/board/README.md
+COVERED | docs/board/analysis-sources.md
+COVERED | docs/feedback/README.md
+COVERED | docs/feedback/hard-learning.md
+COVERED | docs/feedback/hard.md
+COVERED | docs/feedback/stockfish-web.md
+COVERED | docs/release/README.md
+COVERED | docs/testing/README.md
+COVERED | docs/testing/test-changes.yaml
+COVERED | pom.xml
+COVERED | release-tools/.atf-signing/.gitignore
+COVERED | release-tools/.atf-signing/README.md
+COVERED | release-tools/.atf-signing/certificate.der
+COVERED | release-tools/.atf-signing/chesslab-release.p12
+COVERED | release-tools/.atf-signing/identity.json
+COVERED | release-tools/.atf-signing/password.dpapi
+COVERED | release-tools/README.md
+COVERED | release-tools/pom.xml
+COVERED | release-tools/scripts/Initialize-J7Signing.ps1
+COVERED | release-tools/scripts/ReleaseWorkspace.ps1
+COVERED | release-tools/scripts/sync-published-release.ps1
+COVERED | release-tools/scripts/verify-authenticated-download.ps1
+COVERED | release-tools/scripts/verify-signing-continuity.ps1
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/GitTestChanges.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/PublishedReleaseArchive.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseWorkspace.java
+COVERED | release/0.16.1/README.md
+COVERED | release/0.16.1/reports/README.md
+COVERED | release/0.16.1/reports/android-game-review.html
+COVERED | release/0.16.1/reports/android-replay-rotation.html
+COVERED | release/0.16.1/reports/browser-download.json
+COVERED | release/0.16.1/reports/components.html
+COVERED | release/0.16.1/reports/distribution-verification.json
+COVERED | release/0.16.1/reports/game-review-execution.json
+COVERED | release/0.16.1/reports/github-release.json
+COVERED | release/0.16.1/reports/match-archive-execution.json
+COVERED | release/0.16.1/reports/match-slots-execution.json
+COVERED | release/0.16.1/reports/public-download.json
+COVERED | release/0.16.1/reports/publication-governance-execution.json
+COVERED | release/0.16.1/reports/puzzle-ux-1080-execution.json
+COVERED | release/0.16.1/reports/puzzle-ux-1080.html
+COVERED | release/0.16.1/reports/puzzle-ux-execution.json
+COVERED | release/0.16.1/reports/puzzle-ux.html
+COVERED | release/0.16.1/reports/qualification.json
+COVERED | release/0.16.1/reports/rag.txt
+COVERED | release/0.16.1/reports/raw-receipts.json
+COVERED | release/0.16.1/reports/release-retention.json
+COVERED | release/0.16.1/reports/replay-rotation-execution.json
+COVERED | release/0.16.1/reports/signing-transition.json
+COVERED | release/0.16.1/reports/test-change-review-execution.json
+COVERED | release/0.16.1/reports/web-engine-provenance.json
+COVERED | release/0.16.1/reports/web-publication.json
+COVERED | release/0.16.1/reports/web-rendered-observation.json
+COVERED | release/0.16.2/README.md
+COVERED | release/0.17.1/README.md
+COVERED | release/0.17.1/reports/README.md
+COVERED | release/0.17.1/reports/android-game-review.html
+COVERED | release/0.17.1/reports/android-stockfish-sanity.html
+COVERED | release/0.17.1/reports/components.html
+COVERED | release/0.17.1/reports/distribution-verification.json
+COVERED | release/0.17.1/reports/game-review-execution.json
+COVERED | release/0.17.1/reports/github-release.json
+COVERED | release/0.17.1/reports/governance-ro.html
+COVERED | release/0.17.1/reports/governance.html
+COVERED | release/0.17.1/reports/local-delivery-checks.json
+COVERED | release/0.17.1/reports/local-delivery-en.html
+COVERED | release/0.17.1/reports/local-delivery-rag-en.txt
+COVERED | release/0.17.1/reports/local-delivery-rag-ro.txt
+COVERED | release/0.17.1/reports/local-delivery-ro.html
+COVERED | release/0.17.1/reports/public-download.json
+COVERED | release/0.17.1/reports/qualification.json
+COVERED | release/0.17.1/reports/rag.txt
+COVERED | release/0.17.1/reports/release-module-en.html
+COVERED | release/0.17.1/reports/release-module-review-en.html
+COVERED | release/0.17.1/reports/release-module-review-ro.html
+COVERED | release/0.17.1/reports/release-module-ro.html
+COVERED | release/0.17.1/reports/release-module.json
+COVERED | release/0.17.1/reports/release-retention.json
+COVERED | release/0.17.1/reports/signing-transition.json
+COVERED | release/0.17.1/reports/stockfish-platform.json
+COVERED | release/0.17.1/reports/test-change-review-execution.json
+COVERED | release/0.17.1/reports/test-change-review.html
+COVERED | release/0.17.1/reports/test-change-review.html.proof.html
+COVERED | release/0.17.1/reports/web-mcp-observation.json
+COVERED | release/0.17.1/reports/web-publication.json
+COVERED | release/0.18.0/README.md
+COVERED | release/0.18.0/reports/README.md
+COVERED | release/README.md
+COVERED | release/index.json
+COVERED | web/src/main/web/game-review.mjs
+COVERED | web/src/main/web/index.html
+COVERED | web/src/main/web/stockfish-analysis.mjs
+COVERED | web/src/main/web/study-analysis.mjs
+COVERED | web/stockfish.md
+COVERED | web/tests/analysis-study.test.mjs
+COVERED | web/tests/stockfish-analysis.test.mjs
+COVERED | web/tests/stockfish-integration.test.mjs
+NEEDS_REVIEW | .github/workflows/chess-pages.yml
+NEEDS_REVIEW | .gitignore
+NEEDS_REVIEW | docs/testing/current-profile-calibration.md
+NEEDS_REVIEW | docs/testing/four-profile-calibration.md
+NEEDS_REVIEW | docs/testing/hard-audit.md
+NEEDS_REVIEW | docs/testing/hard-cache-reuse.md
+NEEDS_REVIEW | docs/testing/hard-continuation-copies.md
+NEEDS_REVIEW | docs/testing/hard-current-variants.md
+NEEDS_REVIEW | docs/testing/hard-progress.md
+NEEDS_REVIEW | docs/testing/hard-selective-repair.md
+NEEDS_REVIEW | docs/testing/hard-status.md
+NEEDS_REVIEW | docs/testing/hard-stockfish-lessons.md
+NEEDS_REVIEW | docs/testing/learning-archive.md
+NEEDS_REVIEW | docs/testing/lite-opponent.md
+NEEDS_REVIEW | docs/testing/native-forcing-frontier.md
+NEEDS_REVIEW | docs/testing/training-060-curation.md
+NEEDS_REVIEW | web/README.md
+NEEDS_REVIEW | web/parity.md
+NEEDS_REVIEW | web/publication.request
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/ChessWebEngine.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebChessGame.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebExternalAnalysis.java
+NEEDS_REVIEW | web/src/main/web/engine-worker.mjs
+NEEDS_REVIEW | web/src/main/web/match-list-row.mjs
+NEEDS_REVIEW | web/src/main/web/match-seats.mjs
+NEEDS_REVIEW | web/src/main/web/stockfish-broker.mjs
+NEEDS_REVIEW | web/src/main/web/stockfish-client.mjs
+NEEDS_REVIEW | web/src/main/web/stockfish-protocol.mjs
+NEEDS_REVIEW | web/src/main/web/study-quests.css
+NEEDS_REVIEW | web/tests/evaluation-bar-rendering.test.mjs
+NEEDS_REVIEW | web/tests/home-menu.test.mjs
+NEEDS_REVIEW | web/tests/match-captures-worker.mjs
+NEEDS_REVIEW | web/tests/match-color-worker.mjs
+NEEDS_REVIEW | web/tests/match-list-row.test.mjs
+NEEDS_REVIEW | web/tests/match-lists-worker.mjs
+NEEDS_REVIEW | web/tests/match-seats.test.mjs
+NEEDS_REVIEW | web/tests/pages-deployment.test.mjs
+NEEDS_REVIEW | web/tests/stockfish-client.test.mjs
+NEEDS_REVIEW | web/tests/study-quests.test.mjs
+docs/testing/README.md:223 ### Menu and hint parity
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify ChessWebShellTest, ChessWebOptionsMenuTest and MCP compact RO/EN at 130%
+web/stockfish.md:76 ## Verification
+  SHA-256 49613d2bff4493451d724e1c411925d06449c4c625cdf4f8c25cb77c06a19855
+  Verify ChessWebStockfishTransportTest, node --test web/tests/stockfish*.test.mjs with the pinned WASM, and a separate Browser MCP rendered check
+docs/testing/README.md:59 ## Engine and projection
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify ChessComponentTest and QuestCatalogTest
+docs/board/ai-quality.md:238 ## Checks for every change
+  SHA-256 54928298940e1d6fdc2daea270404037f897dde61cfba9988334e6e913dd2f28
+  Verify HardQuestTransferBenchmarkTest, RookEndgameHistoryTest and ChessBenchmarkSuite: Stockfish and the offline league
+docs/testing/README.md:857 ## Game and History
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify ChessMatchTest and BoardSanity
+docs/board/quest-curation.md:63 ## Tactical Training and verification set
+  SHA-256 bd9e5bc93f7dae967bba98df371e3b1c7a61f44ec8950423155096ac508b1855
+  Verify QuestCatalogTest and verify-tactics.cjs
+docs/testing/README.md:740 ## Android Sanity
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify BoardSanity
+docs/testing/README.md:857 ## Game and History
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify GameReviewTest, GameReviewTimelineTest, GameReviewLayoutTest, GameReviewGraphLayoutTest, GameReviewGovernanceTest, MatchStoreTest and BoardSanity -Distribution -GameReviewOnly
+docs/testing/README.md:857 ## Game and History
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify MatchListEntryTest, MatchStoreTest, MatchArchiveTest, MatchSlotsTest, MainMenuLayoutTest and BoardSanity -MatchMenusOnly
+docs/testing/README.md:931 ## Analysis Board
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify AnalysisLineTest, MainMenuLayoutTest and BoardSanity -ManualAnalysisOnly
+docs/board/ai-quality.md:425 ### External anchor results
+  SHA-256 54928298940e1d6fdc2daea270404037f897dde61cfba9988334e6e913dd2f28
+  Verify AiAnchorBenchmarkTest and GameReviewGovernanceTest
+docs/testing/README.md:691 ## Test changes against a Git baseline
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify TestChangeReview with the explicit Git baseline and ReleaseGate preflight
+docs/testing/README.md:649 ## JVM suites
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify ChessJvmSuite and ChessGovernanceSuite
+docs/release/README.md:137 ## Strict Exception for Installing the Exact APK
+  SHA-256 e79a2415b8a187e17bb0617f29c2685d09e8e124a3af335909f96e7b6695e08a
+  Verify DocumentationGovernanceTest and ReleaseGovernanceTest
+docs/release/README.md:137 ## Strict Exception for Installing the Exact APK
+  SHA-256 e79a2415b8a187e17bb0617f29c2685d09e8e124a3af335909f96e7b6695e08a
+  Verify ReleaseGovernanceTest with negative cases for commit, hash, authorization, and Extent
+docs/testing/README.md:716 ## Extent Reporting
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify ExtentGovernanceTest
+docs/release/README.md:27 ## Qualification and Publication
+  SHA-256 e79a2415b8a187e17bb0617f29c2685d09e8e124a3af335909f96e7b6695e08a
+  Verify DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest
+1. Investigate the changes from the latest tag and run `ReleaseRag` with the modified paths. Open the cited documents and record the risks, affected suites, and acceptance criteria.
+2. Select the version from the 0.x series. A fix increments the patch, and a new feature or contract change increments the minor version. Align `versionName`, `versionCode`, the Maven version, and the APK name. In `release/index.json`, `currentVersion` is the current release, and `versions` contains the current release followed by one previous release for comparison. The candidate remains separate until publication. [Release catalog](../../release/README.md)
+3. Update the notes and affected guides on both branches. Move confirmed rules from feedback into the owning guide. In `main` use **Play** and **Published Release**. In `main_RO` use **Jocul** and **Edi?ia publicat?**. Place the APK and browser links under the play heading in that order. Place the GitHub notes below the architecture. [Bilingual documentation](#bilingual-documentation) � [Web publication](../../web/parity.md#publishing-the-link)
+4. Create the candidate commit in a clean Git worktree in TMP. Declare the SHA of the review baseline, a distinct ancestor of the candidate. Run DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview, and ReleaseGate preflight before signing. Keep the reports and Git review receipt. Enable the AI probes when the diff affects the engine or corpus. [JVM suites](../testing/README.md#jvm-suites) � [Test changes](../testing/README.md#test-changes-against-a-git-baseline)
+5. Load the identity by dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; an existing encrypted project record is detected automatically. For a new key after a published release, use `-StartNewIdentity` explicitly. The script rejects implicit rotation and protects the key with ACL and DPAPI. Build the APK and Android tests with Gradle, then verify the signature, `versionCode`, and compatibility through `release-tools/scripts/verify-signing-continuity.ps1`. Run the flow that covers the change on the emulator and keep the installed APK hash and Extent report. If the signing identity changed and the emulator still has the old release, preserve the installation containing valuable data. A sanity APK with a different `applicationId` supplies supplementary evidence and cannot qualify the distribution binary.
+6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Pass the APK, commit, raw receipt directories, and Extent reports through `ReleaseGate qualification`. Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3� font scale in RO and EN for the same APK and commit. [Shared replay](../testing/README.md#shared-replay-on-a-compact-screen) [Extent audit criteria](../testing/README.md#extent-reporting)
+7. After signing and qualification, push the candidate tag without rewriting history and publish the GitHub asset. Keep `currentVersion`, the comparison list, and the main README on the latest verified release until the new asset exists. Then promote the catalog and README on both branches. GitHub retains only the current release and its version tag after complete download verification. The catalog's preceding comparison is offline historical evidence, not a second active GitHub release. Before retiring temporary Web refs, retain the qualified static commit in both primary histories. Preserve the active Pages deployment; remove only completed obsolete deployments after verifying the served bytes. Record retired identities under the external study directory.
+8. Read the README from `main` on GitHub and download the APK from the displayed URL. Use `ReleaseGate publication` to verify the tag, channel, HTTP status, byte count, SHA-256, and CRC. Save the evidence, push the reports commit, and repeat the download from the final version of the README.
+9. Synchronize the current published edition into the developer checkout and pass `ReleaseGate local-delivery` before reporting completion. [Local published release](#local-published-release)
+docs/testing/README.md:59 ## Engine and projection
+  SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
+  Verify BoardPanelLayoutTest and QuestHintTest
+docs/feedback/README.md:1 # Feedback � Chess Lab
+  SHA-256 a84a2f205d7ba021850f9c709e4bdf045bd29bcfb6a41926743edba5acab4025
+  Verify DocumentationGovernanceTest and review of open criteria
+lib/README.md:10 ## Provenance
+  SHA-256 3e17bfbac3e0f9b1526729bba78ffcceb843e7a09ddf0deb29df8c273ed1add3
+  Verify PlatformLibraryProvenanceTest
+docs/release/README.md:55 ## Local published release
+  SHA-256 e79a2415b8a187e17bb0617f29c2685d09e8e124a3af335909f96e7b6695e08a
+  Verify PublishedReleaseArchiveTest and PublishedReleaseArchive verify
+release-tools/README.md:7 ## Responsibilities
+  SHA-256 a5848a373a6eb0a7d49ba1332d0e3db8bf54994f61ba6c0ef264753490117dda
+  Verify ReleaseModuleLayoutTest and module JAR packaging
+release-tools/README.md:7 ## Responsibilities
+  SHA-256 a5848a373a6eb0a7d49ba1332d0e3db8bf54994f61ba6c0ef264753490117dda
+  Verify ReleaseModuleLayoutTest, SignedSourceReplayReceiptTest and ReleaseGovernanceTest
+docs/release/README.md:153 ## Signing Identity and Clean Installation
+  SHA-256 e79a2415b8a187e17bb0617f29c2685d09e8e124a3af335909f96e7b6695e08a
+  Verify ReleaseModuleLayoutTest and signer continuity
+docs/release/README.md:153 ## Signing Identity and Clean Installation
+  SHA-256 e79a2415b8a187e17bb0617f29c2685d09e8e124a3af335909f96e7b6695e08a
+  Verify ReleaseGovernanceTest and ReleaseGate signing-continuity
