@@ -31,6 +31,8 @@ Cadrele istorice de învățare își păstrează checkpointul și amprenta cano
 
 ## Regresie Android semnată
 
+Cititorul de calificare urmărește ierarhia reală caz/fază din Extent. Cardurile informative rămân în corpul documentat; titlurile lor nu pot crea alt caz sau altă fază. Probele negative de guvernanță resping corpurile fără aserțiuni evaluate, inclusiv rapoartele cu aserțiuni doar în pregătire sau marcaj de aserțiune escapat. Mulțimea cazurilor Surefire originale trebuie să coincidă exact cu raportul randat.
+
 Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaugă opt aserțiuni separate pentru adversar, din aceleași două fixture-uri. Octeții Android/componentă trebuie să coincidă. Importul respinge context/transcript schimbat, scor inventat și verdict original eșuat. Extent păstrează întregul rezultat brut; decizia de joc nu califică evaluarea exactă.
 
 ## Calibrare nesaturată, maximum 100 jocuri

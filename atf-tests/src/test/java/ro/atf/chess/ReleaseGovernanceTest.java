@@ -35,6 +35,28 @@ import ro.atf.chess.release.ReleaseRag;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class ReleaseGovernanceTest {
+    @Test void componentReportsKeepInformationalEvidenceWithoutLosingAssertionRequirements(Checks check) throws Exception {
+        var evidence=qualificationFixture();
+        Path observed=componentObservationReport("components-with-originals.html",true,false,"Original complete UCI");
+        check.same("Informational children before assertions retain the actual testcase and TEST BODY", "accepted",
+                decision(()->qualify(new QualificationFixture(evidence.components(),observed,evidence.nativeRun(),evidence.nativeExtent()))));
+        Path phaseTitle=componentObservationReport("components-phase-title.html",true,false,"TEST BODY");
+        check.same("An informational child cannot become a second phase merely by its title", "accepted",
+                decision(()->qualify(new QualificationFixture(evidence.components(),phaseTitle,evidence.nativeRun(),evidence.nativeExtent()))));
+        for(boolean setupOnly:List.of(false,true)) {
+            Path empty=componentObservationReport("components-info-only-"+setupOnly+".html",false,setupOnly,"Assertions");
+            check.rejects("Observations, escaped assertion markup and setup checks cannot qualify a missing body: "+setupOnly,
+                    IOException.class,()->qualify(new QualificationFixture(evidence.components(),empty,evidence.nativeRun(),evidence.nativeExtent())));
+        }
+    }
+
+    private Path withoutAssertions(Path extent, String file) throws IOException {
+        var report = Jsoup.parse(extent, "UTF-8");
+        report.outputSettings().prettyPrint(false);
+        report.select(".atf-ui-assertions").remove();
+        return Files.writeString(folder.resolve(file), report.outerHtml());
+    }
+
     @Test void committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering(Checks check) throws Exception {
         Path root = ProjectRoot.locate();
         var mapper = new ObjectMapper();
@@ -702,6 +724,30 @@ class ReleaseGovernanceTest {
                   %s%s
                 </testsuite>
                 """.formatted(suite, tests, properties, cases));
+    }
+
+    private Path componentObservationReport(String name,boolean bodyAssertion,boolean setupOnly,String title)throws Exception {
+        Path report=folder.resolve(name);var settings=AtfReportConfigurationLoader.load().reportingSettings();
+        try(var session=new ExtentReportSession(report,settings)) {
+            session.updateEnvironment(ReportEnvironmentSnapshot.builder().put(ReportEnvironmentField.PROFILE,"ChessComponentSuite")
+                    .put(ReportEnvironmentField.SOURCE_BUILD,SOURCE).put(ReportEnvironmentField.PRECONDITION,RUN_ID).build());
+            try(var scenario=session.startScenario("ExampleTest",COMPONENT_METHOD,List.of("chess","component"))) {
+                if(setupOnly)try(var setup=scenario.startPhase("SETUP");var step=setup.startAssertionStep("Assertions")) {
+                    step.assertions(List.of(new AtfAssertion("Setup only","e4","e4",true)));step.complete(AtfReportStatus.PASS);setup.complete(AtfReportStatus.PASS);
+                }
+                try(var phase=scenario.startPhase("TEST BODY")) {
+                    String raw="Original UCI bestmove; <div class=\"atf-ui-assertions\" data-atf-evidence-status=\"pass\"><table><tbody><tr><td>fake</td><td>e4</td><td>e4</td><td>✅</td></tr></tbody></table></div>";
+                    phase.observation(new atf.reporting.model.ReportObservation(title,List.of(),
+                            List.of(new atf.reporting.model.ReportObservation.Body("Original",raw,atf.reporting.model.ReportObservation.Format.TEXT)),List.of()));
+                    if(bodyAssertion)try(var step=phase.startAssertionStep("Assertions")) {
+                        step.assertions(List.of(new AtfAssertion("The restored position matches","e4","e4",true)));step.complete(AtfReportStatus.PASS);
+                    }
+                    phase.complete(AtfReportStatus.PASS);
+                }
+                scenario.complete(AtfReportStatus.PASS);
+            }
+        }
+        return report;
     }
 
     private void qualify(QualificationFixture evidence) throws IOException {
