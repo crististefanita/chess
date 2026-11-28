@@ -1,6 +1,7 @@
 package ro.atf.chess;
 
 import atf.reporting.configuration.AtfReportConfigurationLoader;
+import atf.reporting.configuration.ReportingSettings;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
@@ -28,7 +29,8 @@ public final class AndroidStockfishSanityPublication {
         if (Files.exists(report)) throw new IllegalArgumentException("Use a fresh Extent report path");
         Files.createDirectories(report.getParent());
         Exception rejection = null;
-        try (var session = new ExtentReportSession(report, AtfReportConfigurationLoader.load().reportingSettings());
+        var settings = AtfReportConfigurationLoader.load().reportingSettings();
+        try (var session = new ExtentReportSession(report, new ReportingSettings(settings.assertionMaxDisplayCharacters(), ReportingSettings.DISABLE_BODY_DISPLAY_LIMIT));
              var scenario = session.startScenario("BoardSanity", "Use the packaged Stockfish engine for APK coaching", List.of("e2e", "android", "stockfish-only"));
              var phase = scenario.startPhase("TEST BODY")) {
             try {
@@ -49,6 +51,8 @@ public final class AndroidStockfishSanityPublication {
                 original(phase, "THEN every review turn has free and played evidence at the same depth", evidence.rows().subList(20, 25), null);
                 original(phase, "AND original raw UCI observations bind every route", evidence.rows().subList(25, 33), null);
                 original(phase, "AND the manual board renders and reveals a legal engine recommendation", evidence.rows().subList(33, 37), evidence.screenshot());
+                if (evidence.smoke().has("opponents"))
+                    original(phase, "AND both former No exact PV stops play a legal unscored engine decision", AndroidOpponentEvidence.verify(evidence.smoke()), null);
                 try (var action = phase.startRequest("Retain exact native inputs", "OFFLINE IMPORT", "No new engine queries")) {
                     action.detail("Provenance limitation", "Journal snapshot file SHA values are original device observations. Transcript SHA, full context, UCI position/go/bestmove and each retained exact score/WDL/PV are independently reconciled offline. No signature or independent Stockfish process exit is invented.");
                     for (var entry : evidence.inputs().entrySet()) {
@@ -56,9 +60,8 @@ public final class AndroidStockfishSanityPublication {
                         action.detail(entry.getKey() + " SHA-256", AndroidStockfishSanityEvidence.sha(entry.getValue()));
                         if (!entry.getKey().equals("apk") && !entry.getKey().equals("screenshot")) {
                             String content = Files.readString(entry.getValue(), StandardCharsets.UTF_8);
-                            for (int index = 0; index < content.length(); index += 2048)
-                                action.detail(entry.getKey() + " original UTF-8 [" + index + "," + Math.min(index + 2048, content.length()) + ")",
-                                        content.substring(index, Math.min(index + 2048, content.length())));
+                            phase.observation(new ReportObservation(entry.getKey() + " original UTF-8", List.of(),
+                                    List.of(new ReportObservation.Body("Original evidence", content, ReportObservation.Format.TEXT)), List.of()));
                         }
                     }
                     action.complete(AtfReportStatus.PASS);

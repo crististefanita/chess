@@ -25,6 +25,10 @@ mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
 
 Supply the external qualified Web build as `$site`. Without it, the compiled-runtime test is explicitly skipped. `LiteOpponentSuite` imports original Node assertion values into ATF Extent; a TAP count or a missing assertion cannot qualify the test. The suite also covers strict coaching, provider isolation, rating mathematics and calibration-policy negatives.
 
+## Signed Android regression
+
+The packaged-engine smoke retains its original 37 coaching assertions and adds eight separate opponent assertions from the same two checkpoint fixtures. The Android and component fixture bytes must match. Offline import rejects changed context, transcript, invented scores and failed original verdicts. Both sections retain their complete raw evidence in Extent; an opponent decision never qualifies exact coaching.
+
 ## Nonsaturated calibration, at most 100 games
 
 [The YAML policy](../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `C:\work\sah` using frozen playing classes.

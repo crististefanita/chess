@@ -2442,3 +2442,35 @@ testChanges:
     test: ro.atf.chess.ExtentGovernanceTest#extentReflectsRealJUnitOutcomesAndKeepsTheAssertionRows
     contract: "Retain evaluated assertion previews and every existing failure/skip guard; add full original observation evidence without truncation and reject evidence-only bodies as assertion-free"
     allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-1
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-2
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-3
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-4
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
+    contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
+    allowDelete: false
