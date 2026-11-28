@@ -2474,3 +2474,19 @@ testChanges:
     test: ro.atf.chess.AndroidOpponentEvidenceTest#acceptsBothUnscoredNativeDecisionsAndRejectsSubstitution
     contract: "Preserve the 37 exact coaching checks and add separately verified original opponent receipts; no invented score or native fallback"
     allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-5
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Align release version without changing test selection, API floor, signing or module isolation"
+    allowDelete: false
+
+  - id: CHESS-LITE-ANDROID-RELEASE-6
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Align release version without changing test selection, API floor, signing or module isolation"
+    allowDelete: false
