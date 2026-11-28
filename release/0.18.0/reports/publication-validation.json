@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "englishCommit": "b4987ebeca850f1312f035e8b22f7def9eadb76e",
+  "romanianCommit": "1f669459e7d79bed14b4a6abf31ce5cca02a42a7",
+  "englishTests": 63,
+  "romanianDocumentTests": 18,
+  "reportSha256": "c3b06a27dc27bf8144b9d76cfb301d6b24e9d0490e91b96dd2e861c0ebf82056",
+  "romanianReportSha256": "1eeed265c83641f5f3e575c3ac024d4729fddbee68b5e94dbdd9ec6209afe61f",
+  "scope": "Post-publication document/archive verification; repeats selected governance, not a new application or Elo campaign."
+}

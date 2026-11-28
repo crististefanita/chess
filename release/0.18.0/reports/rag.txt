@@ -132,7 +132,6 @@ COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java
 COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseWorkspace.java
 COVERED | release/0.16.1/README.md
 COVERED | release/0.16.1/reports/README.md
-COVERED | release/0.16.1/reports/android-game-review.html
 COVERED | release/0.16.1/reports/android-replay-rotation.html
 COVERED | release/0.16.1/reports/browser-download.json
 COVERED | release/0.16.1/reports/components.html
@@ -140,6 +139,7 @@ COVERED | release/0.16.1/reports/distribution-verification.json
 COVERED | release/0.16.1/reports/game-review-execution.json
 COVERED | release/0.16.1/reports/github-release.json
 COVERED | release/0.16.1/reports/match-archive-execution.json
+COVERED | release/0.16.1/reports/match-archive.html
 COVERED | release/0.16.1/reports/match-slots-execution.json
 COVERED | release/0.16.1/reports/public-download.json
 COVERED | release/0.16.1/reports/publication-governance-execution.json
@@ -158,6 +158,24 @@ COVERED | release/0.16.1/reports/web-engine-provenance.json
 COVERED | release/0.16.1/reports/web-publication.json
 COVERED | release/0.16.1/reports/web-rendered-observation.json
 COVERED | release/0.16.2/README.md
+COVERED | release/0.16.2/reports/README.md
+COVERED | release/0.16.2/reports/android-game-review.html
+COVERED | release/0.16.2/reports/android-match-analysis.html
+COVERED | release/0.16.2/reports/android-match-archive.html
+COVERED | release/0.16.2/reports/android-match-slots.html
+COVERED | release/0.16.2/reports/distribution-verification.json
+COVERED | release/0.16.2/reports/game-review-execution.json
+COVERED | release/0.16.2/reports/github-release.json
+COVERED | release/0.16.2/reports/match-analysis-execution.json
+COVERED | release/0.16.2/reports/match-analysis-restore-execution.json
+COVERED | release/0.16.2/reports/match-archive-execution.json
+COVERED | release/0.16.2/reports/match-slots-execution.json
+COVERED | release/0.16.2/reports/public-download.json
+COVERED | release/0.16.2/reports/qualification.json
+COVERED | release/0.16.2/reports/rag.txt
+COVERED | release/0.16.2/reports/test-change-review-execution.json
+COVERED | release/0.16.2/reports/web-publication.json
+COVERED | release/0.16.2/reports/web-review-focus.json
 COVERED | release/0.17.1/README.md
 COVERED | release/0.17.1/reports/README.md
 COVERED | release/0.17.1/reports/android-game-review.html
@@ -191,6 +209,32 @@ COVERED | release/0.17.1/reports/web-mcp-observation.json
 COVERED | release/0.17.1/reports/web-publication.json
 COVERED | release/0.18.0/README.md
 COVERED | release/0.18.0/reports/README.md
+COVERED | release/0.18.0/reports/android-game-review.html
+COVERED | release/0.18.0/reports/android-stockfish.html
+COVERED | release/0.18.0/reports/browser-download.html
+COVERED | release/0.18.0/reports/browser-download.json
+COVERED | release/0.18.0/reports/build-artifact.json
+COVERED | release/0.18.0/reports/component-receipts.zip
+COVERED | release/0.18.0/reports/components.html
+COVERED | release/0.18.0/reports/distribution-verification.json
+COVERED | release/0.18.0/reports/game-review-execution.json
+COVERED | release/0.18.0/reports/github-release.json
+COVERED | release/0.18.0/reports/governance-execution.json
+COVERED | release/0.18.0/reports/governance-ro.html
+COVERED | release/0.18.0/reports/governance.html
+COVERED | release/0.18.0/reports/lite-reliability.html
+COVERED | release/0.18.0/reports/native-receipts.zip
+COVERED | release/0.18.0/reports/preflight-gate.txt
+COVERED | release/0.18.0/reports/public-download.json
+COVERED | release/0.18.0/reports/qualification-gate.txt
+COVERED | release/0.18.0/reports/qualification.json
+COVERED | release/0.18.0/reports/rag.txt
+COVERED | release/0.18.0/reports/receipt-archives.json
+COVERED | release/0.18.0/reports/report-render.html
+COVERED | release/0.18.0/reports/signing-transition.json
+COVERED | release/0.18.0/reports/source-continuity.json
+COVERED | release/0.18.0/reports/stockfish-execution.json
+COVERED | release/0.18.0/reports/test-change-review.html.proof.html
 COVERED | release/README.md
 COVERED | release/index.json
 COVERED | web/src/main/web/game-review.mjs
@@ -304,7 +348,7 @@ docs/testing/README.md:59 ## Engine and projection
   SHA-256 d93b62b5ea19e089ef801300fcc29736090738ed4362a0e1d1069a399fb26576
   Verify BoardPanelLayoutTest and QuestHintTest
 docs/feedback/README.md:1 # Feedback � Chess Lab
-  SHA-256 a84a2f205d7ba021850f9c709e4bdf045bd29bcfb6a41926743edba5acab4025
+  SHA-256 5a5cb29ec12bf80829ab060df9a05fced33b922dfc7f30148655bf134e984e11
   Verify DocumentationGovernanceTest and review of open criteria
 lib/README.md:10 ## Provenance
   SHA-256 3e17bfbac3e0f9b1526729bba78ffcceb843e7a09ddf0deb29df8c273ed1add3

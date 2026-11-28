@@ -10,6 +10,7 @@ Pachetul Android semnat include Stockfish Lite ca adversar selectabil. Ambele op
 |---|---|
 | [Componente](components.html) | 807 trecute, zero omise; comportament comun, Web compilat, motor real pe gazdă și negative pe fixture-uri. |
 | [Guvernanță EN](governance.html) · [RO](governance-ro.html) | 57 și 56 trecute; reguli documentare/release, negative pe recepții brute și ierarhia informativă Extent. |
+| [Verificări finale EN](publication-governance.html) · [Documente RO](publication-documents-ro.html) | 63 și 18 trecute după recepțiile descărcării; repetări selectate de guvernanță și negative pentru livrarea locală. |
 | [Stockfish Android](android-stockfish.html) | 37 verificări de analiză exactă plus 8 de adversar în cele două contexte originale. |
 | [Game Review Android](android-game-review.html) | 30 aserțiuni, inclusiv restart real de proces, pe API 28 și APK-ul semnat exact. |
 | [Rapoarte randate](report-render.html) | HTML real deschis în Chromium; capturile și verificările așteptat/observat rămân incluse. |

@@ -1,9 +1,9 @@
 {
-  "purpose": "Independent offline reconciliation of original XML, native phases and embedded PNG fingerprints; HTML remains the reading entry.",
+  "purpose": "Independent offline reconciliation of original component, governance and native receipts. HTML remains the reading entry.",
   "files": {
     "component-receipts.zip": {
-      "bytes": 591411,
-      "sha256": "1c2acdd147f1b34c081b7cbd1a2a9661b6dc674bcef9ab44ee7c8a4d09a758a0"
+      "bytes": 604621,
+      "sha256": "1c9a142afe1e17639f7426e44cc027640d15f0c5fffbe3931152f3f963b77781"
     },
     "native-receipts.zip": {
       "bytes": 2186396,
