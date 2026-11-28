@@ -2,7 +2,7 @@
 
 ## Migrarea cerută la Lite
 
-Candidatul curent folosește **Stockfish Lite** pentru indicii calculate, bara de evaluare, analiza deschiderilor, tabla de analiză și Analiza partidei. Basic, Advanced și Hard rămân adversari Native independenți. Soluțiile catalogului și referințele memorate ale deschiderilor își păstrează proveniența. [Acceptare și lucrări rămase](../docs/feedback/stockfish-web.md) · [A/B și Elo Native](../docs/testing/hard-ab-elo.md)
+Candidatul curent folosește **Stockfish Lite** pentru indicii calculate, bara de evaluare, analiza deschiderilor, tabla de analiză și Analiza partidei. Basic, Advanced și Hard rămân adversari Native independenți; opțiunea distinctă Stockfish Lite folosește repertoriul Hard, apoi motorul extern. Java validează furnizorul, istoricul complet și mutarea legală. Nu schimbă și nu moștenește Elo Native Hard. Soluțiile catalogului și referințele memorate ale deschiderilor își păstrează proveniența. [Acceptare și lucrări rămase](../docs/feedback/stockfish-web.md) · [A/B și Elo Native](../docs/testing/hard-ab-elo.md)
 
 ## Responsabilități
 
@@ -13,7 +13,8 @@ Candidatul curent folosește **Stockfish Lite** pentru indicii calculate, bara d
 | Analiza calculată a deschiderii | Stockfish Lite | Prefixul exact al lecției |
 | Analiza intermediară și finală | Comparații Lite recomandat/jucat | Partida Java înregistrată și dovezile validate ale furnizorului |
 | Soluția problemei și teoria redactată | Catalog verificat și redare legală | Catalogul Java comun |
-| Mutarea adversarului | Native Basic, Advanced sau Hard | Politica Java comună a partidei |
+| Mutarea adversarului Native | Native Basic, Advanced sau Hard | Politica Java comună a partidei |
+| Mutarea adversarului Stockfish opțional | Repertoriul Hard comun, apoi Stockfish Lite | Partida Java salvată și validarea exactă a legalității |
 
 Bara afișează evaluarea albului pe scara progresivă comună în centipioni. +1 pion ocupă 60%, iar +8 aproximativ 83%; scorurile finite păstrează ambele culori vizibile. WDL observat rămâne neschimbat pentru analiză și clasificare. Scara vizuală nu măsoară Elo sau probabilitatea umană de câștig. Schimbarea nivelului adversarului nu slăbește motorul de analiză și nu schimbă furnizorul.
 
