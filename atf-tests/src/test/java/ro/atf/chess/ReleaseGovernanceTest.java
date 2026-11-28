@@ -373,7 +373,7 @@ class ReleaseGovernanceTest {
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("[APK]", "[APK SHA-256]"))));
         check.same("A paragraph between game links is rejected", "Game must contain only the APK and browser links",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("- [APK]", "Descarcă aici.\n\n- [APK]"))));
-        check.same("A duplicate download section is rejected", "Duplicate Jocul section",
+        check.same("A duplicate download section is rejected", "Duplicate Game section",
                 decision(() -> ReleaseEvidence.gameLinks(README + "\n## Jocul\n")));
         check.same("A repeated canonical APK link in the introduction is rejected", "APK route outside Jocul",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("Șah și studiu.", "[Alt traseu](" + URL + ")"))));
@@ -399,7 +399,7 @@ class ReleaseGovernanceTest {
                 decision(() -> ReleaseEvidence.gameLinks(README.replace(PLAY, PLAY + "\n" + EDITION))));
         check.same("The edition notes cannot point at another release", "The published edition must match the APK",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("/tag/v0.1.0", "/tag/v0.0.9"))));
-        check.same("The edition notes require their own section", "Missing published edition section below Jocul",
+        check.same("The edition notes require their own section", "Missing published release section below Game",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("## Ediția publicată", "## Note"))));
     }
 
