@@ -23,6 +23,7 @@ class LiteLeagueEvidenceTest {
 
     @Test void allPlannedGamesReplayAndFinalRatingExcludesPilotFamilies(Checks c)throws Exception {
         var identity=read("identity.json");String run=identity.path("runId").asText();
+        c.evidence("Frozen collection identity and policy",identity.toPrettyString());
         var policy=identity.path("policy");var pilotFamilies=new HashSet<String>();
         var excluded=new TreeSet<String>();policy.path("excluded-families").forEach(f->excluded.add(f.asText()));
         Path previous=root().getParent().resolve("league");int earlierAttempts=0;var previousFamilies=new TreeSet<String>();
@@ -58,6 +59,7 @@ class LiteLeagueEvidenceTest {
                 c.same("PGN reconstructs the original final checkpoint: "+id,
                         FourProfileMeasurement.pgn(id,"STOCKFISH_LITE",side,policy.path("anchor-elo").asInt(),ChessMatch.restore(result.path("checkpoint").asText())),
                         Files.readString(directory.resolve("game.pgn")));
+                c.evidence(phase+" / "+id+" original result and PGN",Files.readString(directory.resolve("result.json"))+"\n"+Files.readString(directory.resolve("game.pgn")));
                 if(!phase.equals("final")) {
                     pilotFamilies.add(start.path("family").asText());
                     if(result.path("scoreTwice").asInt()>=0)pilotScores.computeIfAbsent(start.path("nodes").asInt(),ignored->new ArrayList<>()).add(result.path("scoreTwice").asInt());
@@ -79,10 +81,12 @@ class LiteLeagueEvidenceTest {
         c.same("All games, including pilots and prior interrupted attempts, respect the user ceiling",true,
                 total+policy.path("prior-attempted-games").asInt()<=100&&total<=policy.path("max-total-games").asInt());
         c.same("Correlated labels share a cluster derived only from planned histories",JSON.valueToTree(LiteOpponentRating.clusterPlan(root())),read("rating-clusters.json"));
+        c.evidence("Structural correlation groups",read("rating-clusters.json").toPrettyString());
         var computed=AiProfileRating.summarizeClusters(rows,policy.path("anchor-elo").asInt(),policy.path("bootstrap-samples").asInt(),policy.path("bootstrap-seed").asLong());
         c.same("Elo, unfinished sensitivity and family interval reconstruct from original games",
                 JSON.readTree(JSON.writeValueAsString(computed)),read("rating-clustered.json"));
         c.observed("Measured performance scope","Anchor-relative with original wins, draws, losses and censored games",JSON.writeValueAsString(computed),true);
+        c.evidence("Complete rating and unfinished-game sensitivity",read("rating-clustered.json").toPrettyString());
     }
 
     @Test void changedLedgerAndRehashedForeignPhaseCannotInheritTheRun(Checks c)throws Exception {

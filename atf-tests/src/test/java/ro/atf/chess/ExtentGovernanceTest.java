@@ -57,12 +57,12 @@ class ExtentGovernanceTest {
         LauncherFactory.create().execute(LauncherDiscoveryRequestBuilder.request().selectors(selectClass(AuditProbe.class))
                 .configurationParameter("chess.extent", path.toString()).build(), summary);
         check.same("The test with evaluated body comparisons succeeds", 1L, summary.getSummary().getTestsSucceededCount());
-        check.same("Seven tests fail, including the setup-only and cleanup-only comparisons", 7L, summary.getSummary().getTestsFailedCount());
+        check.same("Eight tests fail, including setup-only, cleanup-only and evidence-only bodies", 8L, summary.getSummary().getTestsFailedCount());
         check.same("A runtime assumption is aborted", 1L, summary.getSummary().getTestsAbortedCount());
 
         var report = Jsoup.parse(path, "UTF-8");
         check.same("The successful scenario is marked Pass", "Pass", status(report, "recordsValues"));
-        for (String method : new String[]{"setupFails", "teardownFails", "comparisonFails", "noComparisons", "swallowedInCleanup"}) {
+        for (String method : new String[]{"setupFails", "teardownFails", "comparisonFails", "noComparisons", "swallowedInCleanup", "onlyEvidence"}) {
             check.same(method + " is marked Fail in Extent", "Fail", status(report, method));
         }
         check.same("The aborted scenario is marked Skip", "Skip", status(report, "aborted"));
@@ -70,6 +70,8 @@ class ExtentGovernanceTest {
         var evidence = body.selectFirst(".atf-ui-assertions");
         check.same("The rendered evidence is inside a collapsible node", true, evidence.closest(".collapse") != null);
         check.same("The report retains expected and actual values", "Probe comparison 7 7 ✅", evidence.selectFirst("tbody tr").text());
+        check.same("Full evidence survives beyond the assertion display limit",true,
+                body.text().contains("BEGIN_RAW_"+"x".repeat(40000)+"_END_RAW"));
         check.same("A failed assertion publishes expected and observed exception types", true,
                 scenario(report, "comparisonFails").text().contains("Probe rejection java.lang.IllegalStateException No exception"));
         check.same("Setup evidence is attached to setup", true, phase(report, "recordsValues", "SETUP").text().contains("Probe setup"));
@@ -83,7 +85,7 @@ class ExtentGovernanceTest {
                         && phase(report, "teardownFails", "TEST BODY").text().contains("Before teardown"));
         check.same("The failed cleanup comparison survives the caught exception", true,
                 phase(report, "swallowedInCleanup", "TEARDOWN").text().contains("Probe caught comparison"));
-        for (String method : List.of("checksOnlyDuringSetup", "checksOnlyDuringCleanup")) {
+        for (String method : List.of("checksOnlyDuringSetup", "checksOnlyDuringCleanup", "onlyEvidence")) {
             check.same(method + " fails in Extent", "Fail", status(report, method));
             check.same(method + " names the missing body assertion", true,
                     phase(report, method, "TEST BODY").text().contains("Audited assertion coverage / TEST BODY"));
@@ -264,7 +266,8 @@ class ExtentGovernanceTest {
             }
         }
 
-        @Test void recordsValues(Checks check) { check.same("Probe comparison", 7, 7); }
+        @Test void recordsValues(Checks check) { check.same("Probe comparison", 7, 7); check.evidence("Full original", "BEGIN_RAW_"+"x".repeat(40000)+"_END_RAW"); }
+        @Test void onlyEvidence(Checks check) { check.evidence("No assertion", "An observation cannot establish PASS"); }
         @Test void setupFails(Checks check) { check.same("Unexpected execution", true, true); }
         @Test void teardownFails(Checks check) { check.same("Before teardown", 3, 3); }
         @Test void comparisonFails(Checks check) { check.rejects("Probe rejection", IllegalStateException.class, () -> { }); }

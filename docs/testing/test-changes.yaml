@@ -2418,3 +2418,27 @@ testChanges:
     test: ro.atf.chess.AiProfileRatingTest#declaredCorrelatedClustersPreserveGameWeightsAndCensoredUncertainty
     contract: "Retain every equal-family guard and original bootstrap result; add an explicit weighted cluster API for shared prefixes, preserving actual outcomes, censoring and deterministic uncertainty"
     allowDelete: false
+
+  - id: LITE-FULL-EVIDENCE-CHECKS
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/Checks.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    test: ro.atf.chess.ExtentGovernanceTest#extentReflectsRealJUnitOutcomesAndKeepsTheAssertionRows
+    contract: "Retain evaluated assertion previews and every existing failure/skip guard; add full original observation evidence without truncation and reject evidence-only bodies as assertion-free"
+    allowDelete: false
+
+  - id: LITE-FULL-EVIDENCE-EXTENTAUDIT
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    test: ro.atf.chess.ExtentGovernanceTest#extentReflectsRealJUnitOutcomesAndKeepsTheAssertionRows
+    contract: "Retain evaluated assertion previews and every existing failure/skip guard; add full original observation evidence without truncation and reject evidence-only bodies as assertion-free"
+    allowDelete: false
+
+  - id: LITE-FULL-EVIDENCE-EXTENTGOVERNANCETEST
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    test: ro.atf.chess.ExtentGovernanceTest#extentReflectsRealJUnitOutcomesAndKeepsTheAssertionRows
+    contract: "Retain evaluated assertion previews and every existing failure/skip guard; add full original observation evidence without truncation and reject evidence-only bodies as assertion-free"
+    allowDelete: false

@@ -12,6 +12,8 @@ Hints, the evaluation bar and Game Review still require exact, legal, source-bou
 
 Both successful opponent decisions and failures retain the original UCI exchange. A failure preserves its full source context before the transport is closed. Android stores these receipts atomically in its bounded journal; Web errors carry the failing request and raw provider output. A component or host-process result does not establish Android rendering or packaged execution.
 
+Extent assertion cells are intentionally compact previews. `Checks.evidence` publishes full original context, error/UCI transcript, game results, PGNs and rating metadata as separate ATF text bodies. Each is bounded to 8 MiB by the adapter; the report's body preview limit is disabled for these explicit originals while assertion previews retain their configured limit. Evidence does not count as an assertion: an observation-only test body still fails. Governance verifies the end of a 40,000-character observation and the missing-assertion negative case, so a truncated table cannot masquerade as the complete receipt.
+
 ## Reproducible component suite
 
 `stockfish-opponent-stops.json` contains the two original checkpoints and observed engine rows. Components replay both failures, reject illegal or stale bestmoves, preserve the raw failed coaching exchange and reject invented exact scores. The compiled Web probe also runs both checkpoints through the real pinned WASM and Java validation.

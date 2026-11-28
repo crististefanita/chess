@@ -9,6 +9,7 @@ import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.extent.session.ExtentReportSession;
 import atf.reporting.model.diagnostic.ReportPhaseDiagnostic.Kind;
 import atf.reporting.model.timing.ReportPhaseTiming;
+import atf.reporting.model.ReportObservation;
 import atf.testkit.assertions.AssertionValueDisplay;
 import atf.testkit.assertions.ComponentAssertionAudit;
 import atf.testkit.assertions.ComponentAssertionAudit.AssertionRequirement;
@@ -119,6 +120,7 @@ final class ExtentAudit implements InvocationInterceptor, ParameterResolver, Aft
 
     private static final class StageEvidence {
         private final List<AtfAssertion> rows = new ArrayList<>();
+        private final List<Checks.Evidence> originals = new ArrayList<>();
         private final List<Throwable> failures = new ArrayList<>();
         private long nanos;
         private int invocations;
@@ -135,6 +137,7 @@ final class ExtentAudit implements InvocationInterceptor, ParameterResolver, Aft
         void observe(Stage stage, Invocation<Void> invocation) throws Throwable {
             var evidence = stage(stage);
             int first = checks.size();
+            int firstOriginal = checks.evidence().size();
             long start = System.nanoTime();
             try {
                 invocation.proceed();
@@ -147,6 +150,8 @@ final class ExtentAudit implements InvocationInterceptor, ParameterResolver, Aft
                 evidence.invocations++;
                 var rows = checks.rows();
                 evidence.rows.addAll(rows.subList(first, rows.size()));
+                var originals=checks.evidence();
+                evidence.originals.addAll(originals.subList(firstOriginal, originals.size()));
             }
         }
     }
@@ -163,7 +168,9 @@ final class ExtentAudit implements InvocationInterceptor, ParameterResolver, Aft
                     .put(ReportEnvironmentField.ASSERTION_PREVIEW, settings.assertionMaxDisplayCharacters() + " characters");
             if (!commit.isBlank()) environment.put(ReportEnvironmentField.SOURCE_BUILD, commit);
             if (!runId.isBlank()) environment.put(ReportEnvironmentField.PRECONDITION, runId);
-            session = new ExtentReportSession(path, settings);
+            // Original observations are explicitly bounded by Checks; only assertion cells use previews.
+            session = new ExtentReportSession(path, new ReportingSettings(settings.assertionMaxDisplayCharacters(),
+                    ReportingSettings.DISABLE_BODY_DISPLAY_LIMIT));
             session.updateEnvironment(environment.build());
             System.out.println("J7 component Extent: " + path);
         }
@@ -173,12 +180,14 @@ final class ExtentAudit implements InvocationInterceptor, ParameterResolver, Aft
                 for (var item : stages.entrySet()) {
                     var stage = item.getKey();
                     var evidence = item.getValue();
-                    if (stage != Stage.BODY && evidence.rows.isEmpty() && evidence.failures.isEmpty()) continue;
+                    if (stage != Stage.BODY && evidence.rows.isEmpty() && evidence.failures.isEmpty() && evidence.originals.isEmpty()) continue;
                     try (var phase = scenario.startPhase(stage.label)) {
                         if (evidence.invocations > 0) phase.executionTiming(new ReportPhaseTiming(Duration.ofNanos(evidence.nanos), evidence.invocations));
                         for (var failure : evidence.failures) {
                             phase.diagnostic(status(failure) == AtfReportStatus.SKIP ? Kind.EXECUTION_ABORTED : Kind.JUNIT_FAILURE, failure.toString());
                         }
+                        for(var original:evidence.originals)phase.observation(new ReportObservation(original.title(),
+                                List.of(),List.of(new ReportObservation.Body("Original evidence",original.content(),ReportObservation.Format.TEXT)),List.of()));
                         boolean failedCheck = evidence.rows.stream().anyMatch(row -> !row.passed());
                         if (!evidence.rows.isEmpty()) {
                             try (var step = phase.startAssertionStep("Assertions")) {

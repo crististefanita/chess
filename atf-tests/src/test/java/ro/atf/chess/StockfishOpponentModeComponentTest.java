@@ -132,8 +132,9 @@ class StockfishOpponentModeComponentTest {
                     c.rejects("A lower-bound-only chosen root is still unavailable for exact coaching",IllegalArgumentException.class,()->owner.hint(game,game.ply()));
                     c.same("Failed analysis keeps its raw output",true,failures.getFirst().transcript().contains("lowerbound"));
                     c.same("Failure is bound to its complete original checkpoint",game.checkpoint(),failures.getFirst().context().checkpoint());
-                    c.observed(fixture.path("id").asText()+" original failed analysis exchange",
-                            "Source-bound raw UCI retained before transport close",failures.getFirst().context().json()+"\n"+failures.getFirst().error()+"\n"+failures.getFirst().transcript(),true);
+                    c.same("The original exact-PV failure is reproduced",true,failures.getFirst().error().contains("No exact PV"));
+                    c.evidence(fixture.path("id").asText()+" original failed analysis exchange",
+                            failures.getFirst().context().json()+"\n"+failures.getFirst().error()+"\n"+failures.getFirst().transcript());
                 }
                 var decision=new ExternalEngineAnalysis.Opponent(ExternalEngineAnalysis.context(game,game.ply()),PROVIDER,fixture.path("bestmove").asText());
                 c.rejects("An unscored playing decision cannot become exact analysis",IllegalArgumentException.class,

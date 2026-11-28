@@ -7,7 +7,7 @@ import org.junit.platform.suite.api.*;
 @Suite
 @SelectPackages("ro.atf.chess")
 @IncludeEngines("junit-jupiter")
-@IncludeClassNamePatterns("^.*\\.(StockfishOpponentModeComponentTest|StockfishCoachingComponentTest|ExternalEngineAnalysisTest|AndroidStockfishCoachingTest|ChessWebStockfishTransportTest|AiProfileRatingTest|LiteCalibrationPolicyTest|LiteLeagueEvidenceTest)$")
+@IncludeClassNamePatterns("^.*\\.(StockfishOpponentModeComponentTest|StockfishCoachingComponentTest|ExternalEngineAnalysisTest|AndroidStockfishCoachingTest|ChessWebStockfishTransportTest|AiProfileRatingTest|LiteCalibrationPolicyTest|LiteLeagueEvidenceTest|ExtentGovernanceTest)$")
 @ConfigurationParameter(key=TestRunScope.CONFIGURATION_PARAMETER,value="suite")
 @ConfigurationParameter(key="chess.suite",value="LiteOpponentSuite")
 public class LiteOpponentSuite { }
