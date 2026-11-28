@@ -2531,6 +2531,14 @@ testChanges:
     contract: "Preserve pinned legacy receipt hashes and explicit engine identity while testing all four actual opponent choices"
     allowDelete: false
 
+  - id: CHESS-LITE-EXTENT-OBSERVATIONS
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#componentReportsKeepInformationalEvidenceWithoutLosingAssertionRequirements
+    contract: "Retain full informational evidence under the real test phase; reject assertion-free bodies even when setup or escaped markup resembles assertions"
+    allowDelete: false
+
   - id: CHESS-LITE-LEGACY-AUDIT-3
     base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
     from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java

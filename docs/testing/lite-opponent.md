@@ -31,6 +31,8 @@ Legacy learning frames retain their original checkpoint and canonical digest. Th
 
 ## Signed Android regression
 
+The qualification reader follows the actual Extent case/phase hierarchy. Informational child cards stay inside the body they document; their titles cannot create a new testcase or phase. Negative governance cases reject bodies without evaluated assertions, including reports with setup-only assertions or escaped assertion markup. The raw Surefire case set still has to match the rendered report exactly.
+
 The packaged-engine smoke retains its original 37 coaching assertions and adds eight separate opponent assertions from the same two checkpoint fixtures. The Android and component fixture bytes must match. Offline import rejects changed context, transcript, invented scores and failed original verdicts. Both sections retain their complete raw evidence in Extent; an opponent decision never qualifies exact coaching.
 
 ## Nonsaturated calibration, at most 100 games

@@ -23,6 +23,7 @@ final class ComponentQualification {
     private static final Pattern GROUP = Pattern.compile("<li\\s+class=\"test-item\"\\s+status=\"([^\"]+)\"[^>]*>");
     private static final Pattern OWNER = Pattern.compile("<p class=\"name\">([^<]+)</p>");
     private static final Pattern NODE = Pattern.compile("<a class=\"node [^\"]*\" id=\"[^\"]+\"><span>([^<]*)</span></a>");
+    private static final Pattern DIV = Pattern.compile("<(/?)div\\b[^>]*>");
     private static final Pattern SYSTEM = Pattern.compile("<tr>\\s*<td>([^<]+)</td>\\s*<td>([^<]+)</td>\\s*</tr>");
     private static final Pattern ASSERTIONS = Pattern.compile("(?s)<div class=\"atf-ui-assertions\"([^>]*)>.*?<tbody>(.*?)</tbody>");
     private static final Pattern ROW = Pattern.compile("(?s)<tr><td>.+?</td><td>.*?</td><td>.*?</td><td>([^<]*)</td></tr>");
@@ -135,15 +136,27 @@ final class ComponentQualification {
         int bodyStart = -1;
         boolean verifiedBody = false;
         var nodes = NODE.matcher(section);
+        var divs = DIV.matcher(section);
+        boolean nextDiv = divs.find();
+        int depth = 0, caseDepth = -1;
         while (nodes.find()) {
+            while (nextDiv && divs.start() < nodes.start()) {
+                depth += divs.group(1).isEmpty() ? 1 : -1;
+                nextDiv = divs.find();
+            }
+            if (caseDepth < 0) caseDepth = depth;
+            // ATF observations and assertion steps are children of a phase, not testcases.
+            // Keep the entire TEST BODY subtree for assertion validation, including those children.
+            if (depth > caseDepth + 2) continue;
+            require(depth == caseDepth || depth == caseDepth + 2, "Unexpected component Extent hierarchy: " + owner);
             String title = nodes.group(1);
-            if (title.equals("Assertions")) continue;
             if (bodyStart >= 0) {
                 verifyAssertions(section.substring(bodyStart, nodes.start()), current);
                 verifiedBody = true;
                 bodyStart = -1;
             }
-            if (PHASES.contains(title)) {
+            if (depth == caseDepth + 2) {
+                require(PHASES.contains(title), "Unknown component Extent phase: " + title);
                 require(current != null, "Component Extent phase has no testcase: " + owner);
                 if (title.equals("TEST BODY")) {
                     require(!verifiedBody, "Duplicate component Extent TEST BODY: " + current.description());
