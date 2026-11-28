@@ -5,7 +5,7 @@
 Registrul păstrează lacunele și criteriile deschise. [Ghidul tablei](../board/README.md)
 descrie comportamentul, iar [catalogul edițiilor](../../release/README.md) indică dovezile publicate.
 
-Diagnosticele Native Hard păstrează propriul motor și oracol. [Contractul Stockfish Lite cerut](stockfish-web.md) acoperă fiecare indiciu calculat, bară și review pe Web și Android. Candidatul păstrează acceptarea separată a componentelor, runtime-ului nativ și Web-ului servit; dovezile curente și lucrul restant aparțin furnizorului.
+Diagnosticele Native Hard păstrează propriul motor și oracol. [Contractul Stockfish Lite cerut](stockfish-web.md) acoperă fiecare indiciu calculat, bară și review pe Web și Android. Integrarea Lite publicată păstrează acceptarea separată a componentelor, runtime-ului nativ și Web-ului servit; dovezile curente și lucrul restant aparțin furnizorului.
 
 Parcurgeți [prioritățile Native curente](hard.md) prin [protocolul A/B, audit și Elo](../testing/hard-ab-elo.md). Rândurile Native vechi rămân diagnostice legate de sursă; nu sunt defecte Stockfish observate nou și nu sunt toate sarcini P1 curente. Schimbarea profesorului nu închide mecanisme Native sau creează Elo nou.
 

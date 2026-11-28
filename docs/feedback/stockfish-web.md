@@ -20,19 +20,18 @@ Bara folosește proiecția graduală comună în centipioni, independent de satu
 - Web livrează loader/WASM Lite fixate independent și jurnal cu namespace separat. Jurnalele Lite noi nu moștenesc Full; arhivele vechi păstrează sursa.
 - Android Lite compilează ARM64/x86_64/ARMv7 la API 26 cu aliniere LOAD 16 KB. Patchul CLI native-only unique-pointer și rețeta reproductibilă însoțesc arhiva; buildul verifică pinii sursei/datelor/binarului.
 - Componentele și Web compilat verifică PV legal, istoric/scor/adâncime, anulare/arhivă și progresul independent al adversarului. Folosiți numerele Extent actuale, nu PASS moștenit.
-- Adversarul selectabil și reluabil și corecția deciziei cu limită sunt live pe Web. Pages a livrat commitul static 0c501218ebfa5e1b447c6e4c9c48e52ffef69a7a în [rularea 46171239008](https://github.com/crististefanita/chess/actions/runs/46171239008); indexul și toate cele 46 fișiere runtime coincid public. Java/WASM real reproduce ambele opriri. Build/lint Android trec la min26 după restaurarea licenței și API portabil; APK-ul publicat 0.17.1 nu are noul adversar. Livrarea semnată și sanity-ul rămân deschise.
+- Adversarul selectabil și reluabil și corecția deciziei cu limită sunt livrate pe Web și Android 0.18.0. Pages păstrează commitul static `0c501218ebfa5e1b447c6e4c9c48e52ffef69a7a` în [rularea 46171239008](https://github.com/crististefanita/chess/actions/runs/46171239008), cu toate cele 47 fișiere servite verificate. Pe APK-ul semnat, ambele contexte originale blocate se încheie cu bestmove legal real; trec separat 37 verificări de analiză exactă și 8 de adversar. Build/lint, min API 26, semnarea și descărcările complete din README sunt calificate.
 
 - Corecția MultiPV respinge rădăcini duplicate și păstrează ultima adâncime cu alternative distincte. Linia salvată de șase semimutări reproduce defectul și verifică agregarea fără căutări în plus; mutarea repetată nu devine recomandare distinctă.
 
 ## Lucrul rămas în ordinea priorității
 
-Opririle Catalană/Petroff sunt reproduse din checkpointuri: 200k se termină cu bestmove legal și scor doar limită inferioară. Jocul acceptă ENGINE_BESTMOVE separat, fără scor; indiciile/review resping acel payload. Erorile păstrează context/UCI înainte de închidere. Fixture-urile și proba Web reală aparțin [suitei focalizate](../testing/lite-opponent.md). Se închide defectul adversarului, nu coaching incomplet sau livrarea Android. Setup/locuri/meniuri păstrează Stockfish Lite/STOCKFISH_LITE.
+Opririle Catalană/Petroff sunt reproduse din checkpointuri: 200k se termină cu bestmove legal și scor doar limită inferioară. Jocul acceptă ENGINE_BESTMOVE separat, fără scor; indiciile/review resping acel payload. Erorile păstrează context/UCI înainte de închidere. Fixture-urile și proba Web reală aparțin [suitei focalizate](../testing/lite-opponent.md). Se închide defectul adversarului, nu coaching incomplet. Livrarea Android semnată este calificată separat în 0.18.0. Setup/locuri/meniuri păstrează Stockfish Lite/STOCKFISH_LITE.
 
 Calibrarea Lite distinctă are **13 victorii, 9 remize, 8 înfrângeri, 10 neterminate** contra Stockfish 19 desktop UCI_Elo3190/4M. Lite păstrează repertoriul și politica 200k. Performanța pe jocuri rezolvate este **3248**, cu anvelopă descriptivă cluster/cenzurare95% **3101…3411** și sensibilitate **3146…3327**. Prefixele formează trei clustere, nu cinci familii independente. Toate tentativele/piloții însumează **98 jocuri**. Este dovadă Web/WASM relativă la configurație, nu Elo uman/FIDE, Android sau câștig Native. Registrele și rating-clustered.json corectat sunt în .studii/lite-opponent sub C:\work\sah; fitul nominal original rămâne separat. [Metodă și reluare](../testing/lite-opponent.md)
 
 | Prioritate | Lipsă | Dovadă de închidere |
 |---|---|---|
-| P1 | Livrarea Android a contractului curent | Transportul și build/lint sunt calificate separat. Construiți/semnați prin RAG, verificați adversarul real și coaching strict pe Android, apoi descărcarea integrală din README. APK-ul 0.17.1 nu este înlocuit de surse/Web. |
 | P1 | Persistența lucrului parțial Android | Salvați și revalidați observațiile liber/jucat după moartea procesului. RAM curent și review complet durabil sunt distincte. Negative pentru lucru lipsă, ramură, scriere eșuată, istoric/furnizor și agregare. |
 | P1 | Completarea coaching exact | Captura erorii și separarea disponibilității sunt implementate. Reproduceți indiciile/review Advanced încă incomplete cu context original, limită și motiv; completați fără a admite decizie neevaluată ca scor. Vechiul 4/6 păstrează domeniul; jocul adversarului nu înlocuiește admiterea la învățare. [Măsurare anterioară](../testing/current-profile-calibration.md#eșecurile-colectorului-și-continuarea-tehnică) |
 | P1 | Calibrarea calității Lite | Comparați contexte/sacrificii/recapturi independente cu profesor mai puternic identificat; CP/mat/WDL și incertitudine. Dimensiunea nu dovedește echivalență Full sau Elo Native. |
@@ -40,9 +39,9 @@ Calibrarea Lite distinctă are **13 victorii, 9 remize, 8 înfrângeri, 10 neter
 
 ## Dovezi și promovare
 
-[Ediția 0.17.1](../../release/0.17.1/reports/README.md) închide acceptarea identificată: 735 componente, 67 aserțiuni native pe APK exact, review Web/trei taburi observate MCP și descărcări complete pe ambele canale. Observația manuală este explicită; matricea extinsă și P1 rămân.
+[Ediția 0.18.0](../../release/0.18.0/reports/README.md) închide livrarea adversarului Android și ambele opriri: 807 componente, 75 aserțiuni native pe APK-ul exact, Extent randat și descărcări complete public/autentificat/browser din README. Dovezile păstrate pentru 0.17.1 își mențin domeniul original. Matricea extinsă, persistența review-ului parțial și completarea analizei exacte rămân deschise.
 
-Buildurile, UCI brut, recepțiile originale și Extent autonome stau sub C:\work\sah. Studiul integrării este studii/2026-11-26-stockfish-lite-release; vechile .studii/stockfish-lite-web și .studii/stockfish-android-build sunt intrări istorice, cu instalări Full și compilări pre-patch eșuate, fără calificare Lite.
+Buildurile, UCI brut, recepțiile originale și Extent autonome stau sub `C:\work\sah`. Studiul livrării semnate este `.studii/release-0.18.0`; `.studii/lite-opponent` păstrează colecția fiabilitate/calibrare. Eșecurile Full și compilările anterioare patchului rămân intrări istorice, fără calificare Lite nouă.
 
 Procesul cere candidat curat, pachet verificat independent, componente/guvernanță, sanity limitat, EN/RO și descărcare integrală. Pages păstrează runtime imuabil și verifică octeții serviți. [Proces](../release/README.md#calificare-și-publicare) · [Publicare Web](../../web/parity.md#publicarea-linkului)
 

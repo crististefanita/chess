@@ -26,4 +26,4 @@ Producătorul APK este `c2be15f62c0132ff4b946b44a8b16a6c428db1fd`. Intrările co
 
 ## Descărcare și retenție
 
-Recepțiile descărcării sunt adăugate după deschiderea README-ului publicat pe main și verificarea atașamentului APK. Catalogul păstrează ediția curentă și 0.17.1 pentru comparație offline; GitHub păstrează release-ul curent. Tentativele eșuate originale și uneltele de lucru rămân în afara Git sub `C:\work\sah`, în `.studii/release-0.18.0`.
+Ruta din README-ul principal a trecut [descărcarea reală în Chromium](browser-download.html), [HTTP public](public-download.json) și [API autentificat](distribution-verification.json). Fiecare fișier complet coincide cu APK-ul calificat; CRC ZIP este verificat. [Recepția browserului](browser-download.json) păstrează numele fișierului și identitatea browserului. Catalogul păstrează ediția curentă și 0.17.1 pentru comparație offline; GitHub păstrează release-ul curent. Tentativele eșuate originale și uneltele de lucru rămân în afara Git sub `C:\work\sah`, în `.studii/release-0.18.0`.
