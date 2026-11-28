@@ -10,6 +10,7 @@ The signed Android package includes Stockfish Lite as a selectable opponent. Bot
 |---|---|
 | [Components](components.html) | 807 passed, zero skipped; shared behavior, compiled Web, real host engine and fixture negatives. |
 | [Governance EN](governance.html) · [RO](governance-ro.html) | 57 and 56 passed; document/release rules, raw receipt negatives and informational Extent hierarchy. |
+| [Final publication checks EN](publication-governance.html) · [RO documents](publication-documents-ro.html) | 63 and 18 passed after download evidence; selected governance repeats plus local-delivery negatives. |
 | [Android Stockfish](android-stockfish.html) | 37 exact coaching checks plus 8 opponent checks on the two original contexts. |
 | [Android Game Review](android-game-review.html) | 30 assertions, including a real process restart, on API 28 and the exact signed APK. |
 | [Rendered reports](report-render.html) | Actual HTML opened in Chromium; screenshots and expected/actual checks remain embedded. |
