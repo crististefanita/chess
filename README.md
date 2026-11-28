@@ -4,6 +4,8 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 
 [Contractul analizei](docs/feedback/stockfish-web.md) guvernează indiciile, bara și Analiza partidei pe ambele platforme. Îmbunătățirea Native Hard are un [protocol A/B și Elo](docs/testing/hard-ab-elo.md) separat.
 
+[Fiabilitatea și calibrarea Elo Stockfish Lite](docs/testing/lite-opponent.md) documentează deciziile legale fără scor, analiza exactă, suita focalizată și măsurarea pilot/final cu plafon declarat.
+
 <a id="play"></a>
 <a id="jocul"></a>
 
