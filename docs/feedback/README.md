@@ -24,9 +24,30 @@ The [training-060 source/payoff correction](../testing/training-060-curation.md)
 - [Stockfish hints, analysis and saved-review integration on Web](stockfish-web.md)
 - [Game Review colors, end-of-game action and reusable analysis (WEB-06)](web-parity.md#web-06--game-review-color-result-action-and-analysis-reuse)
 
+## Review after 0.18.0
+
+Scope: published source `5ad43f5c6f5d5e2b94ac69c9ffe21dca5c1cf827` and the original [release evidence](../../release/0.18.0/reports/README.md): 807 component cases and 75 native assertions. These are engineering judgments, not coverage percentages, new Elo estimates or a rerun of every suite.
+
+| Area | Score / 100 | Main reason |
+|---|---|---|
+| Code | 89 | Clear shared rules and strict provider boundaries; Android session ownership and partial-review persistence still need work. |
+| Tests | 92 | Strong component/platform separation and original Extent evidence; preflight admission and broader accessibility/rendering still have explicit gaps. |
+| Documentation | 91 | Closed feedback is removed and published/candidate scope is corrected; semantic translation and the long retained Native register still need care. |
+| RAG and release | 86 | Affected-document citations, signed identity and verified downloads work; governance receipts can still be substituted at preflight. |
+
+The next surgical priority is the P1 preflight row below. The current `ReleaseGate.preflight` implementation reproduces all three gaps; the existing positive governance fixture itself uses header-only XML. Correct that fixture with real cases when implementing rejection, rather than weakening qualification or accepting an empty execution. The audit and its intentionally failing admission report are under `C:\work\sah`, `.studii/post-0.18-audit`.
+
+## Release and documentation priorities
+
+| Priority | Area | Observation | Closure Criterion |
+|---|---|---|---|
+| P1 | Release · preflight receipt identity and real results | The complete CLI accepts three confirmed invalid inputs while its Git review receipt is valid: foreign governance commit/run, 999 declared tests with no cases, and a failed testcase hidden under a zero-failure header. `qualification` retains its separate strict component/native checks. | Bind all three governance XML files to the expected preflight source and declared run; reconcile actual testcase counts and reject failure/error/skip children. Add all three negatives plus a valid current-run control. Retain historical archive readers and explicitly identified APK/test/tool producers. |
+| P2 | Release · compact check archive | Declared compact evidence is checked; geometry changes do not yet require it at promotion. | Reject omitted required evidence while preserving phase, run and capture substitution controls. |
+| P2 | Documentation · translation safeguards | The paired gate checks structure and links while prose and examples still need semantic review. | Detect copied prose and changed examples with focused negatives while preserving technical literals and immutable evidence. |
+
 ## Retained Native diagnostic register
 
-The severity labels below describe the original Native investigation. They are reference cases for the current mechanism and regression work, not 29 simultaneous P1 assignments. Use the priorities in [Hard](hard.md) and the [Lite route matrix](stockfish-web.md) to select the next task; retain valid witnesses rather than calling old Native failures Stockfish regressions.
+The severity labels below describe the original Native investigation. They are reference cases for the current mechanism and regression work, not simultaneous current P1 assignments. Use the priorities in [Hard](hard.md) and the [Lite route matrix](stockfish-web.md) to select the next task; retain valid witnesses rather than calling old Native failures Stockfish regressions.
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
@@ -38,9 +59,6 @@ The severity labels below describe the original Native investigation. They are r
 | P1 | Scotch · winning check and opposing mate | At move 20, the hint compares `…dxc3` and `…gxf6`, omits `…Re8+`, and loses 314/348.5‰. Later in its PV, `Bxb2` replaces White's forced mate in three by `Bxh7+`. | Readmit the winning root and search free opposing replies, including quiet follow-up checks; preserve the valid bishop sacrifice, existing root guards and negative work limits. The hint-root, review-root and continuation goals remain FAIL. [Witnesses](#scotch-winning-check-and-opposing-mate) |
 | P1 | Hint comparison · whole diagnostic PV | The repaired Ruy public line has no large loss, but the rejected `Ng5 …O-O Nc3` comparison still contains a 346/378.5‰ weak move. | Audit comparison continuations as well as offered hints; repair the full free-reply line and keep the explicit comparison benchmark FAIL until both horizons qualify it. [Mechanism](../board/ai-quality.md#quiet-opposing-offers-inside-a-hint) |
 | P1 | Hint · whole opposing continuation | A new second hint after `1.e4` contains weak `Bxe6`; free opposing play prefers `Nc3`, with 382/399‰ loss at H17/H19. | Repair the complete scored continuation with 200k ordinary work and its separately charged finite proof reserve, check every offered PV ply on independent families and preserve sound sacrifices. [Witness](#weak-opposing-replies-inside-public-hints) |
-| P1 | Release · preflight receipt identity | `qualification` binds component receipts to source and run; signing preflight checks the three governance XML verdicts but not their source/run identity. | Bind each Documentation, Release and Extent receipt to the expected candidate and preflight run; reject a passing receipt from another commit/run while retaining the current Git test-change receipt. |
-| P2 | Release · compact check archive | Declared compact evidence is checked; geometry changes do not yet require it at promotion. | Reject omitted required evidence while preserving phase, run and capture substitution controls. |
-| P2 | Documentation · translation safeguards | The paired gate checks structure and links while prose and examples still need semantic review. | Detect copied prose and changed examples with focused negatives while preserving technical literals and immutable evidence. |
 | P1 | Game Review · move classification | The preceding 106-ply corpus has 11 native error labels on losses below 50‰ at both oracle depths and one missed large loss. | Isolate score-model and horizon effects without changing played history, inventing Elo or substituting hint scores for review evidence. |
 | P1 | Native internal PV · pawn handoff | Both actual conversions and all public hint/review lines pass the two-game audit, but 13 hypothetical native replies retain stable large losses, including Ke6 after rook liquidation. | Compare that internal reply with h4 at the same horizon and preserve complete root coverage, the 021cc opposition counterexample and every free defense. Do not alter the observed games or infer a repaired score from the actual root. [Context](../board/pawn-race.md) |
 | P1 | Game Review · recommended lines | Ten of the preceding 106 review recommendations lose at least 150‰ at both H17/H19; both review branches are fully audited. | Repair complete same-horizon root/reply comparisons and preserve actual good moves and cached history. [Measured cases](#finished-game-native-losses-and-frontier-controls) |
@@ -170,7 +188,7 @@ identities, never newly invented historical pre-move journals.
 
 `ReleaseGate.preflight(reports, checkout, base)` requires a clean candidate and a distinct Git ancestor, validates the three named governance verdicts, then verifies the Git test-change receipt. It does not bind those governance XML files to the candidate or a common execution. A focused probe substituted all three passing XML files with foreign commit/run properties while retaining the genuine current Git receipt; the real preflight CLI still accepted them. `ComponentQualification` protects component receipt identity later; this does not close the earlier preflight boundary.
 
-Add explicit candidate/run binding and substitution negatives for each of `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest`, while keeping the correct Git receipt. Preserve the existing missing/failing/skipped checks and document the expected run provenance. [Preflight](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java) · [Current controls](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
+The follow-up audit also accepts 999 declared tests without cases and a testcase carrying a real failure under a zero-failure header. Add actual-case count reconciliation and child-verdict checks, with each negative isolated from the other failure causes. Replace the header-only positive fixture with real passing cases. Add explicit candidate/run binding and substitution negatives for each of `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest`, while keeping the correct Git receipt. Preserve the existing missing/failing/skipped checks and document the expected run provenance. [Preflight](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java) · [Current controls](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
 
 </details>
 

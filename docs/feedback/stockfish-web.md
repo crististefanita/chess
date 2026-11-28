@@ -16,7 +16,7 @@ The vertical bar now uses the shared gradual centipawn projection, independently
 
 ## Verified edition
 
-- Live opening-variety and completed-MultiPV changes are retained in the integration candidate. Both adapters cap visible recommendations at three; an interrupted deeper batch retains the latest full exact cohort.
+- Opening-variety and completed-MultiPV changes are shipped in edition 0.18.0. Both adapters cap visible recommendations at three; an interrupted deeper batch retains the latest full exact cohort.
 - Web ships the independently pinned Lite loader/WASM and a distinct Lite journal namespace. New Lite journals cannot inherit old Full observations. Older archives retain their source.
 - Android Lite compiles for ARM64, x86_64 and ARMv7 at API 26 with 16 KB LOAD alignment. The disclosed native-only unique-pointer CLI patch and reproducible recipe accompany the source archive; binary/data/source pins are checked during APK builds.
 - Components and compiled Web integration verify legal PVs, exact history, score perspective, complete depths, cancellation, archives and independent opponent progress. Read the current Extent counts rather than inheriting an earlier prototype's PASS.
