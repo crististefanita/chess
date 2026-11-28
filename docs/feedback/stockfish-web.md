@@ -16,7 +16,7 @@ Bara folosește proiecția graduală comună în centipioni, independent de satu
 
 ## Ediția verificată
 
-- Varietatea deschiderilor și cohortele MultiPV complete sunt păstrate. Ambele adaptoare oferă maximum trei linii; întreruperea păstrează ultima cohortă exactă întreagă.
+- Varietatea deschiderilor și cohortele MultiPV complete sunt livrate în ediția 0.18.0. Ambele adaptoare oferă maximum trei linii; întreruperea păstrează ultima cohortă exactă întreagă.
 - Web livrează loader/WASM Lite fixate independent și jurnal cu namespace separat. Jurnalele Lite noi nu moștenesc Full; arhivele vechi păstrează sursa.
 - Android Lite compilează ARM64/x86_64/ARMv7 la API 26 cu aliniere LOAD 16 KB. Patchul CLI native-only unique-pointer și rețeta reproductibilă însoțesc arhiva; buildul verifică pinii sursei/datelor/binarului.
 - Componentele și Web compilat verifică PV legal, istoric/scor/adâncime, anulare/arhivă și progresul independent al adversarului. Folosiți numerele Extent actuale, nu PASS moștenit.

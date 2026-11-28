@@ -10,6 +10,8 @@ Registrul urmărește diferențele rămase între APK și Web.
 
 **P2 · Acceptare randată.** Ambele adaptoare din surse prezintă prima recomandare împreună cu scorul măsurat și reutilizează rezultatul curent la ascunderea/reafișarea AI. Componentele Web simulate acoperă o singură cerere, parcurgerea variantelor, indiciile lecției, erorile și rezultatele expirate; compilarea Android și buildul TeaVM complet trec. Dovada rămasă este o vedere compactă prin MCP și următorul sanity al deschiderilor pe APK semnat: scor, bară și prima linie împreună, același bec și tabla fixă la schimbarea variantei. Inițializarea MCP nu a fost disponibilă în această rundă; nu se declară PASS randat. [Comportamentul deschiderilor](../board/openings.md)
 
+**P2 · Acceptare MultiPV randată pe versiunea curentă.** Corecția adâncimii complete și a rădăcinilor distincte este livrată, nu în așteptarea publicării. Ediția 0.18.0 păstrează contractele Web compilate; runtime-ul publicat cu octeți verificați este identificat de [responsabilul Lite](stockfish-web.md#ediția-verificată). [Observația MCP anterioară](../../release/0.17.1/reports/web-mcp-observation.json) dovedește trei taburi din poziția inițială pe runtime-ul ei, nu contextul ulterior exact `1.e4 c5`. Rămâne deschisă numai captura compactă RO/EN a alegerii variantei, cu identitatea runtime-ului curent servit. Nu redeschideți defectul de agregare implementat.
+
 ## Ce preluăm din J4
 
 Card Table Browser 0.2.0 și JAR-ul său de teste oferă contracte pentru
@@ -25,8 +27,6 @@ transportul cu revizii și colectarea dovezilor din browser.
 care necesită decizii echivalente în `ChessActivity`, `AnalysisActivity`
 și adaptorul Web. Începeți cu reluarea, anularea și primirea unei replici
 AI întârziate. [Motor și proiecție](../testing/README.md#motor-și-proiecție)
-
-**Închis · Compilare Web · Digest portabil pentru dovezi.** `PortableSha256` produce aceiași octeți SHA-256 standard fără căutare de furnizori JCA. `PawnPushProof` și `GameReviewCodec` îl folosesc, păstrând identificatorii existenți în hex minuscul și Base64. `PortableSha256Test` acoperă vectori standard, limite de padding, paritatea cu JDK-ul și ambele contracte de identificatori persistenți. `TeaVmPortabilityGovernanceTest` respinge căutarea furnizorilor sau a claselor prin class-loader în sursele nucleului de producție. Buildul TeaVM complet și testul de paritate al workerului împachetat rămân poarta de calificare; compilarea Java singură nu este suficientă.
 
 **Verificări de închidere**
 
@@ -54,26 +54,11 @@ de 48 dp. Cereți dreptunghiuri în componente RO/EN și capturi native înainte
 de schimbarea contractului actual fără salturi.
 [Controalele explicației](../../atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java)
 
-**Închis · Identitatea execuției meniurilor native.** Runnerul Salvate/Încheiate generează un ID comun pentru fazele pereche și ID-uri distincte pentru execuțiile izolate. Extent verifică marcajul nativ, recepția și faza pereche; componentele negative resping ID-uri lipsă, înlocuite sau diferite. Verificările fazelor rămân suplimentare față de calificarea mai strictă Game Review.
-
-**Închis · Oracolul nativ al istoricului pe APK-ul semnat.**
-`awaitHiddenAnalysis` compară eticheta unică a mutării selectate din partida cu AI
-cu `MatchHistorySelection`; tabla manuală de analiză păstrează oracolul listei
-complete. O etichetă greșită raportează separat valoarea așteptată și cea observată,
-fără a o confunda cu pregătirea indiciului. Runnerul nativ verifică mutarea
-selectată înainte și după restartul procesului, pe baza aceluiași ID de rulare
-și a aceleiași surse. Arhiva ediției păstrează recepțiile fiecărei calificări.
-[Cursorul curent](../../chess-core/src/main/java/ro/atf/chess/MatchHistorySelection.java)
-
 **P2 · Pregătirea accesibilității native compacte.** Proba compactă veche se oprește la comanda Game Review vizibilă, deoarece instantaneul nodului de accesibilitate o raportează indisponibilă. Păstrați observația eșuată; actualizați și verificați nodul real înaintea apăsării, fără creșterea timeout-ului. Păstrați verificările Game Review cu text mărit și rotația RO/EN drept controale de regresie separate. Acestea nu închid eșecul helperului vechi.
-
-**Închisă depășirea Web Deschideri la 740 × 420, EN/RO cu text 130%.** Înainte, documentul măsura 447 px în înălțime, iar tabla 153 px. Așezarea alăturată încape acum în 420 px și oferă un pătrat de 257 px, la cel mult 2 px de modelul nativ compact. `OpeningLessonTest` și `BoardSizingGovernanceTest` leagă pragul și spațiul celor două etichete; `ChessWebOpeningLandscapePlaywrightE2e` verifică documentul randat și tabla la Următoarea/Anterioara, cu capturi în Extent. Se închide numai defectul de derulare Web. Folosirea lățimii de către sursa/redarea matului, descrisă mai sus, și captura randată pereche a APK-ului semnat rămân deschise.
 
 [Politica comună, comenzile și verificările randate](../testing/README.md#antet-și-navigare-comune) dețin contractul implementat al antetului și navigării; păstrați aici doar criteriile de geometrie, lifecycle și intrare încă neîndeplinite.
 
 ## WEB-03 · Componente și E2E pe contractul comun
-
-**Verificat · Fluxul browser Salvate/Încheiate.** O probă Chromium reală a găsit că deschiderea unei partide migrate cu AI în Salvate ridica `ReferenceError: levels is not defined` și lăsa lista goală. Rândul citește acum nivelul din textele localizate ale meniului. O componentă fără browser verifică toate cele trei niveluri în RO/EN și respinge un nivel invalid. Proba Playwright cu un singur flux și raport Extent verifică separarea listelor, matul, reîncărcarea, încadrarea tablei arhivate, istoricul și geometria tablei de analiză; imaginile și acțiunile sunt incluse în raport. Acest control închide fluxul Web Salvate/Încheiate pentru profilul compact EN testat, fără a închide matricea de randare APK/Web la 130% de mai jos. [Strategia de testare](../testing/README.md#partide-salvate-arhivă-și-continuare)
 
 **Limita distribuției.** Chess consumă perechile JAR/POM publicate J0 Reporting și Test Kit. `atf-ui` și `atf-debug-ui` din J1 sunt module sursă; copierea unui JAR necalificat în Chess ar ascunde proveniența. Dacă după această probă locală este nevoie de un adaptor browser reutilizabil, cerem proprietarului J1 un pachet binar versionat și acceptare la consumator; un contract neutru Reporting defect se raportează separat proprietarului J0, cu raportul eșuat și coordonata exactă.
 
@@ -102,7 +87,7 @@ intenționat capturile studiului, ca să nu le atribuie altei poziții.
 la text 130% în fereastră compactă și într-o fereastră largă. Verificați fiecare
 nume, nivel, piesă capturată, margine a tablei și meniu, fără decupare sau
 derularea paginii. Legați ambele capturi de identitățile sursei și artefactului.
-Browserul MCP eșuează în prezent înainte de deschiderea filei, deci recepția
+Tentativa MCP anterioară a eșuat înainte de deschiderea filei, deci recepția
 randată rămâne deschisă.
 
 - Folosiți cazurile de istoric al deschiderii și analiză a matului din [contractul comun de testare](../testing/README.md#antet-și-navigare-comune).
@@ -122,8 +107,6 @@ reluare, inclusiv după reîncărcare și într-o filă deja deschisă.
 
 ## WEB-05 · Meniuri și opțiuni ancorate
 
-**Închis · alinierea titlului Analiza partidei pe Web compact.** Titlul din captura în română era centrat deoarece pagina flex permitea antetului să se micșoreze până la butonul Înapoi și titlu. Regula de lățime completă, limitată la acest ecran, păstrează titlul lângă Înapoi. La 390 pixeli CSS și text 130%, recepția randată măsoară antetul de 390 pixeli și titlul începând la 70 pixeli; antetul nativ păstrează marginea inițială de 16 dp. `NavigationGovernanceTest` și fluxul de focus în browser păzesc contractul adaptoarelor și limitele reale. Se închide doar alinierea titlului, nu și matricea de meniu și focus de mai jos.
-
 **P2 · Focus, text mărit și contexte rămase.** Tabla de analiză compactă publicată are un meniu ancorat observat și o tablă neschimbată, fără derularea documentului. Aceasta nu încheie matricea RO/EN la 130% pentru Puzzles, Game Review și De ce.
 
 Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului și sursa/cursorul păstrate în aceste contexte, la dimensiuni compacte și desktop. Păstrați recepția driverului și capturile pentru fiecare profil lipsă; verdictul componentelor nu implică paritate randată completă. [Contractul meniului](../../web/README.md#meniul-principal-și-piesele)
@@ -132,7 +115,7 @@ Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului ș
 
 **Componentele trec; calificarea randată pereche rămâne deschisă.** Web atribuie fiecărei mutări grupul de culori din APK și arată acțiunea localizată **📊 Analiza partidei** la poziția finală. La redeschiderea unei semimutări deja analizate în aceeași partidă neschimbată se reutilizează doar analiza completă, cu dovadă. Cache-ul păstrează obiectul poziției sursă pentru identitatea liniei jucabile, resetează cursorul becului la reutilizare, reține cel mult 64 de poziții și se golește la schimbarea identificatorului partidei. Analiza incompletă și lucrul altei partide nu sunt reutilizate. Cache-ul există doar în proces; după reload poate fi necesar un nou calcul. `MatchAnalysisCacheComponentTest` și `ChessWebReviewPresentationTest` califică acum contractele cache-ului și prezentării prin aserțiuni de componentă și Extent; `NavigationGovernanceTest` verifică folosirea aceluiași contract în adaptoarele Android și Web.
 
-`PortableSha256` rezolvă blocajul de compilare TeaVM urmărit mai sus. Bundle-ul TeaVM complet și porțile de paritate ale workerului împachetat trec acum. Cache-ul și prezentarea au încă nevoie de recepții vizuale APK/Web pereche pentru un rezultat terminat în RO/EN și reluarea istoricului; codul comun și paritatea workerului nu demonstrează singure paritatea vizuală.
+Identitatea portabilă a workerului și porțile TeaVM/paritate aparțin [ghidului buildului Web](../../web/README.md#build-și-verificare). Cache-ul și prezentarea au încă nevoie de recepții vizuale APK/Web pereche pentru un rezultat terminat în RO/EN și reluarea istoricului; codul comun și paritatea workerului nu demonstrează singure paritatea vizuală.
 
 - Poarta de componentă acoperă fiecare grup de clasificare, etichetele textuale, vizibilitatea doar la final, blocajele din timpul analizei, accesarea aceleiași perechi identificator/semimutare, redarea liniei cu obiectul de poziție exact, resetarea becului, evacuarea LRU la 64 de poziții, invalidarea la schimbarea partidei și respingerea lucrului incomplet.
 - Închideți doar cu recepții pereche APK/Web pentru rezultatul final și lista colorată în RO/EN, plus o secvență observată Înapoi/Înainte care arată revenirea imediată la o semimutare AI memorată, fără o căutare nouă. Sursa comună singură nu dovedește paritatea randată.
@@ -149,4 +132,4 @@ Captura anterioară Browser MCP a arătat cele trei selectoare de indiciu pe dou
 
 **P2 · Confirmare randată.** Limita fixă a dialogurilor informative nu mai guvernează redarea recomandării: aceasta preia tabla sursă, adaugă spațiere limitată și păstrează dimensiunea între taburi și săgeți. Cele 25 de cazuri ale controlerului trec, inclusiv patru lățimi sursă controlate pe limbă și izolarea de dialogurile explicative. [Contractul de layout](../board/openings.md#dimensiunea-ferestrei-de-redare)
 
-Noul chenar mai cere dovezi actuale în pixeli pe fereastra implicită și 360×740: dreptunghiurile sursă/redare, limitarea la viewport, vizibilitatea etichetelor și întoarcerea la lecția neschimbată. Browser MCP a expirat repetat la service_info în această rundă; deschiderea panoului de previzualizare a rămas în așteptare. Capturile precedente califică vechiul chenar cu trei taburi, nu această geometrie schimbată.
+Noul chenar mai cere dovezi actuale în pixeli pe fereastra implicită și 360×740: dreptunghiurile sursă/redare, limitarea la viewport, vizibilitatea etichetelor și întoarcerea la lecția neschimbată. Tentativa Browser MCP consemnată a expirat înainte de o captură utilizabilă. Capturile precedente califică vechiul chenar cu trei taburi, nu această geometrie schimbată.
