@@ -1,6 +1,6 @@
 # Training-060: cursa pionilor și câștigul demonstrat
 
-[Curriculum tactic](../board/quest-curation.md) · [Diagnosticul independent](hard-continuation-copies.md#regresie-reală-versus-nepotrivirea-curriculumului)
+[Curriculum tactic](../board/quest-curation.md) · [Diagnosticul independent](hard-continuation-copies.md#regresie-reală-și-referință-curriculară-nepotrivită)
 
 ## Comportament corectat
 

@@ -58,9 +58,13 @@ Varianta selectivă trece cele douăsprezece metode de componentă existente, p�
 
 Nu substitui pur și simplu o linie de șapte semimutări și nu slăbi cerința existentă de +200 material închis: sursa este cursă de promovare, iar promovările vizibile inversează temporar balanța materială. Selecția trebuie să verifice câștigul complet compatibil cu obiectivul sau să susțină explicit un obiectiv de poziție câștigătoare, păstrând ID-ul, progresul salvat, indiciile și explicația finală. Până atunci, exclude referința Kxg2 greșită din concluziile de forță. Catalogul original rămâne neschimbat în acest studiu; defectul de selecție publicat rămâne obiectiv de calitate explicit eșuat.
 
+[Curarea ulterioară](training-060-curation.md) păstrează șapte semimutări sursă și adaugă douăzeci verificate, prin ambele promovări până la +200 material închis. ID/progres/indicii/explicația sunt protejate și obiectivul rămâne. Catalogul și eșecul anterior rămân originale **în studiul istoric**; vechiul Kxg2 nu justifică forță. Curarea nu întărește retrospectiv motorul.
+
 `HardLateContinuationTest` izolează toate cele 26 de contexte și respinge execuția, etapa, ceasul, WDL-ul și plafonul schimbate. `NativeContinuationRouteTest` cheamă efectiv Native pentru cei trei martori cu trasee validate independent. `MaterialRegressionTest` separă cele trei regresii reale, cele două alternative sănătoase și referința perdantă; rejoacă și sursa primară și verifică ambele invazii protejate de turn. Niciun test nu obligă motorul viitor să repete o alegere proastă salvată. Fixture-urile sunt cunoștințe exclusiv de test, nu suprascrieri FEN–mutare în runtime.
 
 ## Următoarea intervenție și promovare
+
+[Corecția selectivă ulterioară](hard-selective-repair.md) repară trei continuări în copilul cu veto coroborat, păstrând opt chei și 1.193 trasee. Meciul distinct de 100 perechi: 140 victorii/18 remize/37 înfrângeri/5 neterminate, ΔElo +204,17 [95% +136,97…+260,49], la 5,45× lucrul mediu. Nu rescrie brațele originale eșuate. Integrarea politicii și transferul cu veto activ rămân.
 
 Păstrează rejucarea selectivă drept cel mai util **candidat necalificat de integrare**: +8 prime chei și +2 trasee complete, dar trei regresii de joc confirmate. Izolează prima evaluare greșită din training-056/091/096 cu replici libere la orizont comun înaintea altui buget global sau a altei poziții memorate. Păstrează recuperările și martorii originali de turn/damă. Tratarea separată a părintelui care dă șah este ipoteză limitată, nu teoremă de corectitudine.
 

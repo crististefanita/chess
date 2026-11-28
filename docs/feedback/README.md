@@ -11,6 +11,10 @@ Parcurgeți [prioritățile Native curente](hard.md) prin [protocolul A/B, audit
 
 Urmează [pașii ordonați de îmbunătățire](../testing/hard-progress.md): compatibilitatea auditului, confirmarea A3, reparația cauzei de joc, transferul pe familii excluse și Elo pereche. Reparațiile încheiate aparțin documentației tehnice; eșecurile diagnostice păstrate nu sunt toate ToDo-uri active.
 
+[Corecția selectivă actuală](../testing/hard-selective-repair.md) păstrează opt chei și repară trei continuări în copilul extern: 1.222 chei/1.193 trasee; 100 perechi măsoară ΔElo +204,17 [95% +136,97…+260,49], cu 5,45× lucrul suplimentar. Măsurarea este închisă; integrarea politicii și transferul cu mecanism activ rămân. Copilul cu limite tipizate economisește 2,64%, fără Elo moștenit. Urmați [prioritățile Hard](hard.md), nu redeschideți fiecare diagnostic.
+
+[Corecția sursei și câștigului training-060](../testing/training-060-curation.md) închide HARD-08 cu ID/progres și obiectiv +200 păstrate. Linia mai lungă schimbă numărul etapelor; benchmarkurile păstrează identitatea catalogului original.
+
 [Revizuirea mutărilor între suite](../testing/README.md#schimbarea-testelor-față-de-o-bază-git) descrie baza Git și dovezile de acoperire.
 
 - [Porțile și lucrul rămas pentru Hard A experimental](hard.md)
@@ -291,7 +295,7 @@ Adaugă cazuri negative țintite pentru proză copiată, titluri de secțiuni co
 <details>
 <summary>P1 · Hard fără obiectiv declarat · obiective materiale și primele pierderi WDL</summary>
 
-Păstrează deschise 76 de etape neacceptate în 50 de probleme materiale după corecțiile
+Instantaneul înghețat anterior curării păstrează 76 de etape neacceptate în 50 de probleme materiale. [Corecția training-060](../testing/training-060-curation.md) schimbă lungimea traseului; păstrați numerele istorice până la reluarea curriculumului nou identificat. După corecțiile
 replicii damei și pionului exterior. Auditul anterior al celor 79 de etape rămâne dovadă istorică, nu măsurare
 reetichetată a adversarului nou. tactic-040/095 sunt martori de regresie închiși. Verifică
 prefixele acceptate și dovezile noi ale rădăcinilor schimbate înaintea altei prime pierderi.

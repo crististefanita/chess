@@ -53,6 +53,8 @@ Analiza partidei compară rădăcina liberă cu mutarea efectiv jucată la cea m
 
 Istoricele de deschidere acoperite pentru adversar reutilizează rădăcinile măsurate independent din `opening-reference.yaml`, cel mult trei la maximum 40 cp. Ordinalul persistat al partidei rotește opțiunile eligibile înainte de repetare și restaurează alegerea după restart. Suprascrierile verificate au prioritate; istoricele neacoperite păstrează politica Native de teorie și căutare. Mutarea adversarului nu lansează o căutare de analiză Stockfish.
 
+Căutarea adversarului returnează ENGINE_BESTMOVE fără scor, cu mutarea legală UCI legată de istoric. Limita finală nu inventează PV, adâncime sau evaluare. Indiciile, bara și Review resping acest payload și cer adâncime exactă completă. Deciziile și erorile păstrează contextul/UCI. [Reproduceri și protocol Elo limitat](../docs/testing/lite-opponent.md)
+
 ## Analize salvate
 
 Colectorul incremental Web păstrează observațiile complete recomandat/jucat pe semimutare într-un spațiu Lite separat. FEN-ul inițial, întregul istoric, buildul motorului și opțiunile guvernează reutilizarea. Analiza finală agregă lucrul complet validat; dovezile lipsă, modificate sau străine nu pot fi salvate drept complete. Arhivele Full și Native păstrează furnizorul inițial până la reanalizare explicită.

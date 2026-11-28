@@ -4,16 +4,19 @@
 
 Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți dintr-o copie a sursei în TMP.
 
-- [Statusul măsurat al Hard nativ](hard-status.md) separă dovada matelor cu toate apărările, conversia materială și instantaneul Elo pe perechi.
-- [Native Hard A/B și Elo](hard-ab-elo.md) guvernează brațele de viteză/forță, observațiile Stockfish pe mutare, transferul pe familii noi și comparațiile de rating pe perechi. Algoritmul, bugetul și timpul sunt experimente separate.
-- [Dovezile frontierei în șah](native-forcing-frontier.md) separă primele mutări corecte de PV-urile Native neînchise, cu referințe Stockfish capturate portabile și teste negative de componentă.
-- [Calibrarea curentă a celor trei profiluri](current-profile-calibration.md) raportează lotul original de 300 de partide, traseele puzzle-urilor, continuările tehnice, incertitudinea și verdictele separate de integritate/calitate.
-- [Studiul celor șase copii de continuare](hard-continuation-copies.md) separă experimentele de buget, orizont și reutilizare; câștigurile confirmate de profesor, regresiile reale și referința curriculară coruptă au porți distincte.
-- [Suitele JVM](#suite-jvm) verifică regulile, adaptoarele și guvernanța fără emulator.
-- [Sanity Android](#sanity-android) și [paritatea Web](#paritatea-web-a-motorului) acoperă, când e nevoie, randarea, ciclul de viață și tehnologiile asistive reale.
+- [Statusul Native Hard](hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
+- [Native A/B și Elo](hard-ab-elo.md) guvernează viteza/forța, observațiile profesorului, transferul și ratingul; algoritmul, bugetul și timpul sunt experimente separate.
+- [Frontiera în șah](native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
+- [Diagnosticul celor patru profiluri](four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
+- [Fiabilitatea și calibrarea adversarului Lite](lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
+- [Studiul celor șase copii](hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
+- [Cache pe decizie](hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
+- [Curarea training-060](training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
+- [Suite JVM](#suite-jvm) verifică regulile, adaptoarele și guvernanța fără emulator.
+- [Sanity Android](#sanity-android) și [paritate Web](#paritatea-web-a-motorului) verifică randarea, lifecycle și accesibilitatea reală.
 - [Dovezile Extent](#raportare-extent) leagă aserțiunile de rulare. [Calificarea](../release/README.md#calificare-și-publicare) guvernează promovarea.
 
-- [Calificarea Stockfish](../../web/stockfish.md#verificare) separă componentele, transportul host real, WASM Web fixat și APK-ul Android efectiv. ChessWebStockfishTransportTest importă așteptat/observat/verdict original în Extent și respinge recepții străine sau goale. Validarea comună nu transformă rezultatele browserului ori hostului în PASS Android. Native Hard rămâne adversar independent.
+- [Calificarea Stockfish](../../web/stockfish.md#verificare) separă componente, transport gazdă, WASM și APK real. ChessWebStockfishTransportTest importă aserțiunile originale Node și respinge recepțiile străine/goale. Validarea comună nu declară Android trecut. Native Hard rămâne independent.
 
 <details>
 <summary>Dovezi pentru deschideri și repertoriu</summary>
@@ -192,7 +195,7 @@ Componentele `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` ș
 
 `StockfishNativeTransportTest` este probă host reală activată prin `chess.stockfish.executable` și `chess.stockfish.receipts` extern. PASS-ul propriu păstrează transcriptul, indicii/review validate și închiderea procesului. Sursa, digestul și UCI `position`/`go`/`info`/`bestmove` rămân auditabile; binarul host nu substituie pachetul Android.
 
-Android țintește API 26 pe ARM64, x86_64 și ARMv7, cu Stockfish Lite 19 local și rețeaua mică compatibilă. Verificați [manifestul](../../android/app/src/main/assets/stockfish/manifest.json), pinii binar/sursă/date pe ABI, notificările GPL și [controlul Gradle](../../android/stockfish-package.gradle). Build/lint și proba Stockfish-only păstrează acceptarea separată. APK-ul identificat trebuie să pornească motorul și să exercite partidă/tablă/deschidere/review, anulare și restart, cu UCI, aserțiuni și capturi; fără PASS dispozitiv dedus din componente sau host.
+Android țintește API 26 pe ARM64, x86_64 și ARMv7, cu Stockfish Lite 19 local și rețeaua mică compatibilă. Verificați [manifestul](../../android/app/src/main/assets/stockfish/manifest.json), pinii binar/sursă/date pe ABI, notificările GPL și [controlul Gradle](../../android/stockfish-package.gradle). Build/lint trec separat pentru [contractul deciziei adversarului](lite-opponent.md); licența și rețeta își păstrează octeții fixați. APK-ul nou cere acceptarea nativă proprie. APK-ul identificat trebuie să pornească motorul și să exercite partidă/tablă/deschidere/review, anulare și restart, cu UCI, aserțiuni și capturi; fără PASS dispozitiv dedus din componente sau host.
 
 Persistența are domenii explicite: jurnalele Web reiau durabil observații complete pe semimutare. Android păstrează cache RAM de 64 de căutări, maximum 64 de recepții brute de diagnostic și review-uri arhivate finale durabile. Cache-ul parțial nu se restaurează după moartea procesului. Testați separat redeschiderea arhivei și calculul lipsurilor; fără afirmații despre recuperare incrementală neimplementată. [Contractul stocării](../../web/stockfish.md#analize-salvate)
 </details>
@@ -687,6 +690,7 @@ JUnit marchează probele de benchmark ca omise când lipsesc intrările lor. [Co
 - Publicarea recepțiilor Android și TalkBack are intrări explicite. `DocumentationGovernanceTest` verifică fișierele și ancorele Markdown locale, inclusiv cele din feedback.
 
 Auditul puzzle-urilor păstrează căutarea efectivă din aceeași apelare și distinge plafonul repertoriului de cel adaptiv, cu teste negative și praguri de precizie înghețate. [Contract și interpretare](hard-audit.md#auditul-puzzle-urilor-fără-obiectiv-transmis-adversarului)
+
 
 ## Schimbarea testelor față de o bază Git
 

@@ -2,6 +2,9 @@
 
 [Strategia de testare](README.md) · [Priorități Hard deschise](../feedback/hard.md) · [Protocol A/B](hard-ab-elo.md)
 
+
+Numărătorile traseelor aparțin catalogului anterior curării. [Corecția training-060](training-060-curation.md) păstrează ID/cheie, dar verifică o linie mai lungă. Nu recalificați numerele vechi ca măsurare nouă sau progres al motorului.
+
 ## Scop și limite
 
 Măsoară Basic, Advanced și Hard independent de furnizorul de coaching. O măsurare validă poate arăta un jucător slab; rejucarea corectă a dovezilor nu înseamnă că toate puzzle-urile, PV-urile ori cererile de coaching au trecut. Este măsurare JVM offline, fără calificare browser, Android, APK sau release.
@@ -46,7 +49,7 @@ Două decizii Native diferă legitim de scorul brut maxim prin politica existent
 
 A treia recepție Native conține o continuare legală de șapte semimutări cu capturi sub eticheta H5 obișnuită, fără certificat tipizat separat de închidere. Rezultatul partidei se poate rejuca legal fără ca acea continuare să devină dovadă adversarială completă. Obiectivul de calitate rămâne **FAIL**. Verificatorul strict de puzzle/dovadă se păstrează, fără slăbire pentru a face cazul verde.
 
-Patru dintre cele șase partide Lite predeclarate au toate indiciile dinaintea mutărilor și review complet. Cele două partide Advanced păstrează trei încercări de indiciu indisponibil și două review-uri indisponibile, cu `No exact PV for Stockfish bestmove`. **Nu intră la învățare**. Apelurile de transport eșuate nu expun întregul transcript raw în obiectul erorii; capturarea lui înaintea unei corecții de furnizor rămâne în [feedback-ul Lite](../feedback/stockfish-web.md). Coaching-ul complet permite studiul ulterior, nu certifică independent H17/H19 fiecare continuare oferită.
+Patru dintre cele șase partide Lite au toate indiciile și analiza finală. Cele două Advanced păstrează trei indicii și două analize indisponibile, cu No exact PV for Stockfish bestmove: **nu intră la învățare**. Erorile originale nu aveau transcript complet. [Contractul transportului](lite-opponent.md) păstrează acum UCI-ul eșuat înainte de închidere, fără a reconstrui observațiile vechi. Coaching complet este condiție de studiu, nu certificare H17/H19 a fiecărei continuări.
 
 ## Audit și repetare
 
