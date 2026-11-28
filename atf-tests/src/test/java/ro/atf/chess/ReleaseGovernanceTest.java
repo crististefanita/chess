@@ -375,11 +375,11 @@ class ReleaseGovernanceTest {
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("- [APK]", "Descarcă aici.\n\n- [APK]"))));
         check.same("A duplicate download section is rejected", "Duplicate Game section",
                 decision(() -> ReleaseEvidence.gameLinks(README + "\n## Jocul\n")));
-        check.same("A repeated canonical APK link in the introduction is rejected", "APK route outside Jocul",
+        check.same("A repeated canonical APK link in the introduction is rejected", "APK route outside the Game section",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("Șah și studiu.", "[Alt traseu](" + URL + ")"))));
         for (String route : List.of("[copie](dist/ChessLab.apk)", "[copie]: https://example.org/ChessLab%2EAPK?dl=1",
                 "<https://example.org/ChessLab.apk#download>", "<a href=\"https://example.org/ChessLab.apk\">Copie</a>")) {
-            check.same("An APK route outside Jocul is rejected · " + route, "APK route outside Jocul",
+            check.same("An APK route outside the Game section is rejected · " + route, "APK route outside the Game section",
                     decision(() -> ReleaseEvidence.gameLinks(README + "\n" + route + "\n")));
         }
     }
