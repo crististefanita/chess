@@ -1,6 +1,6 @@
 # Chess Lab
 
-Chess Lab lets you play chess against AI, solve puzzles and study openings on Android and in the browser. Shared Java code owns legal play and learning state. Calculated coaching uses Stockfish Lite on Web and Android. The deployed Web game offers Native Basic, Advanced and Hard, plus a separate Stockfish Lite opponent that uses the shared Hard repertoire before engine search. The latest signed Android APK remains 0.17.1; it does not yet include this opponent option. Platform adapters present the game, while the test and release tools make behavior and delivered artifacts auditable.
+Chess Lab lets you play chess against AI, solve puzzles and study openings on Android and in the browser. Shared Java code owns legal play and learning state. Calculated coaching uses Stockfish Lite on Web and Android. The deployed Web game offers Native Basic, Advanced and Hard, plus a separate Stockfish Lite opponent that uses the shared Hard repertoire before engine search. The signed Android edition 0.18.0 includes the same opponent option. Platform adapters present the game, while the test and release tools make behavior and delivered artifacts auditable.
 
 The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints, the evaluation bar and Game Review on both platforms. Native Hard improvement follows a separate [A/B and Elo protocol](docs/testing/hard-ab-elo.md).
 
@@ -11,7 +11,7 @@ The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints,
 
 ## Game
 
-- [Download Chess Lab 0.17.1 APK](https://github.com/crististefanita/chess/releases/download/v0.17.1/ChessLab-0.17.1.apk)
+- [Download Chess Lab 0.18.0 APK](https://github.com/crististefanita/chess/releases/download/v0.18.0/ChessLab-0.18.0.apk)
 - [Play in browser](https://crististefanita.github.io/chess/)
 
 ## Overview
@@ -35,7 +35,7 @@ The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints,
 
 Android and Web submit commands to the same state contract. Legal moves, catalog decisions and saved-game transitions stay in Java; each adapter owns screen interaction, local storage integration and rendering. The Lite analysis broker connects Stockfish to Java's validated analysis projection.
 
-The browser deployment now includes the playable Stockfish Lite opponent. The published APK remains edition 0.17.1 and does not yet include this option; Android delivery requires a later signed package and platform sanity.
+The published Web game and signed Android edition 0.18.0 include the playable Stockfish Lite opponent. Android qualification exercises the packaged engine and both formerly stopped positions on the exact signed APK.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
@@ -44,7 +44,7 @@ flowchart LR
     Web["Web UI"]
     Worker["TeaVM worker"]
     Engine["chess-core<br/>rules and state"]
-    Stockfish["Stockfish<br/>Web analysis"]
+    Stockfish["Stockfish Lite<br/>coaching and opponent"]
     Projection["Position and legal actions"]
     Android -->|submits commands| Engine
     Android -->|runs coaching separately| Stockfish
@@ -163,7 +163,7 @@ flowchart LR
 
 ## Published Release
 
-- [Chess Lab 0.17.1 · release notes](https://github.com/crististefanita/chess/releases/tag/v0.17.1)
+- [Chess Lab 0.18.0 · release notes](https://github.com/crististefanita/chess/releases/tag/v0.18.0)
 
 ## Entry Points
 

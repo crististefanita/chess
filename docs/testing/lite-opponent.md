@@ -57,4 +57,4 @@ The current summary is `rating-clustered.json`. A retained older producer's `rat
 
 Set `SAH_STUDY_ROOT` to `C:\work\sah`. The stable entry is `.studii/active-j7-offline-evaluation/README.md`; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.
 
-The delivery owner must build and sign a new APK from the merged source, run its bounded platform sanity and verify README-to-asset download through RAG. This task qualifies the shared/Web contracts and Android build separately; it does not replace the already published APK.
+For each edition, build and sign the merged source, run bounded platform sanity and verify README-to-asset download through RAG. [Edition 0.18.0](../../release/0.18.0/reports/README.md) retains the exact signed APK qualification: 807 components and 75 native assertions, including both formerly stopped opponent contexts. Its original execution scopes remain separate from the earlier calibration study.

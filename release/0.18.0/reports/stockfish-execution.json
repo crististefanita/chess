@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "scope": "stockfish-only",
+  "device": "127.0.0.1:5555",
+  "api": "28",
+  "variant": "release",
+  "sourceCommit": "c2be15f62c0132ff4b946b44a8b16a6c428db1fd",
+  "apkSha256": "e49dd77da304341ebf5c23d21ecc0b83967b5a13421b438f9697a6bbaf4698f9",
+  "runId": "89626dc4c6a34fc9878d777beec386f1",
+  "assertions": 45,
+  "coachingAssertions": 37,
+  "opponentAssertions": 8,
+  "providerID": "stockfish-19.0.1-android-lite-x86_64",
+  "extentSha256": "b85d73682f7e52ca5639cbb30c28d48a731c011548cf878319c135078e1d2bf3",
+  "originalSmokeSha256": "76fc34c671aa28a0fadbec6294d16987eb425acdfbd3c6996a82304b6d9ad38d",
+  "rawExecution": {
+    "schema": 1,
+    "exitCode": 0,
+    "runId": "89626dc4c6a34fc9878d777beec386f1",
+    "phase": "stockfish-only",
+    "sourceCommit": "c2be15f62c0132ff4b946b44a8b16a6c428db1fd",
+    "apkPath": "C:/work/sah/.studii-checkouts/release-lite/android/app/build/outputs/apk/release/app-release.apk",
+    "apkSha256": "e49dd77da304341ebf5c23d21ecc0b83967b5a13421b438f9697a6bbaf4698f9",
+    "files": {
+      "instrumentation": {
+        "path": "instrumentation.txt",
+        "sha256": "f1a763374b519e2e7265bc3f6748f98052d3fbaa9c8984ae7be71e5dc7e22c0b"
+      },
+      "smoke": {
+        "path": "j7-stockfish-89626dc4c6a34fc9878d777beec386f1.json",
+        "sha256": "76fc34c671aa28a0fadbec6294d16987eb425acdfbd3c6996a82304b6d9ad38d"
+      },
+      "screenshot": {
+        "path": "j7-stockfish-analysis.png",
+        "sha256": "624fb221e50a3d2c19a6d367b65e18fb78e7055eba8bb176cbe23bf16ce5d07f"
+      }
+    }
+  },
+  "opponents": [
+    {
+      "id": "catalan",
+      "move": "e7f6",
+      "kind": "ENGINE_BESTMOVE"
+    },
+    {
+      "id": "petroff",
+      "move": "c7c6",
+      "kind": "ENGINE_BESTMOVE"
+    }
+  ]
+}
