@@ -1,6 +1,6 @@
 # Chess Lab
 
-Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android și în browser. Codul Java comun deține jocul legal și starea învățării. Analiza calculată folosește Stockfish Lite pe Web și Android; adversarul mută cu motorul Native independent. Adaptoarele prezintă jocul, iar testele și livrarea fac auditabile comportamentul și artefactele.
+Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android și în browser. Codul Java comun deține jocul legal și starea învățării. Analiza calculată folosește Stockfish Lite pe Web și Android. Jocul Web publicat oferă adversarii Native Basic, Advanced și Hard, precum și opțiunea jucabilă separată Hard + Stockfish Lite, care folosește repertoriul Hard comun înaintea căutării. APK-ul Android semnat rămâne la 0.17.1 și nu include încă această opțiune. Adaptoarele prezintă jocul, iar testele și livrarea fac auditabile comportamentul și artefactele.
 
 [Contractul analizei](docs/feedback/stockfish-web.md) guvernează indiciile, bara și Analiza partidei pe ambele platforme. Îmbunătățirea Native Hard are un [protocol A/B și Elo](docs/testing/hard-ab-elo.md) separat.
 
@@ -32,6 +32,8 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 ### Reguli comune, interacțiune deținută de platformă
 
 Android și Web transmit comenzi aceluiași contract de motor. Mutările legale, deciziile catalogului și tranzițiile partidelor salvate rămân în Java; fiecare adaptor deține interacțiunea cu ecranul, integrarea stocării locale și randarea.
+
+Runtime-ul Web publicat include adversarul jucabil Hard + Stockfish Lite. APK-ul semnat rămâne la ediția 0.17.1 și nu oferă încă această opțiune; livrarea Android așteaptă un pachet semnat ulterior și sanity pe platformă.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
