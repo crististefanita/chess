@@ -26,4 +26,4 @@ The APK producer is `c2be15f62c0132ff4b946b44a8b16a6c428db1fd`. Component inputs
 
 ## Download and retention
 
-Download receipts are added after the published main README is opened and its APK attachment is verified. The catalog retains this release and 0.17.1 as offline comparison; GitHub keeps the current release. Original failed attempts and working tools remain outside Git under `C:\work\sah`, in `.studii/release-0.18.0`.
+The main README route passed [actual Chromium download](browser-download.html), [public HTTP](public-download.json) and [authenticated API](distribution-verification.json). Each complete file matches the qualified APK; ZIP CRC is verified. [Browser receipt](browser-download.json) retains the filename and browser identity. The catalog retains this release and 0.17.1 as offline comparison; GitHub keeps the current release. Original failed attempts and working tools remain outside Git under `C:\work\sah`, in `.studii/release-0.18.0`.
