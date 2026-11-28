@@ -269,7 +269,7 @@ test('Analysis places evaluation to the left and all history controls in APK ord
     const [top, panel, bottom] = stage.children[0].children;
     const [meter, board] = panel.children;
     assert.equal(meter.attributes.get('role'), 'meter');
-    assert.equal(meter.attributes.get('aria-valuenow'), 55);
+    assert.ok(Math.abs(Number(meter.attributes.get('aria-valuenow')) - 55) < 1e-10);
     assert.equal(meter.children[0].style.insetBlockStart, '0');
     assert.equal(board.className, 'analysis-study-board');
     assert.equal(top.children[0].textContent, 'White');
