@@ -245,8 +245,9 @@ test('Inline analysis projects the score, lamp and playable theory for the displ
     };
     const answer = analysis => worker.answer(worker.messages.at(-1), { outcome: 'APPLIED', analysis });
     answer(frame);
-    assert.deepEqual([score.textContent, meter.getAttribute('aria-valuenow'), meter.firstElementChild.style.insetBlockEnd],
-        ['+0,32 · Alb', '58', '0']);
+    assert.deepEqual([score.textContent, meter.firstElementChild.style.insetBlockEnd], ['+0,32 · Alb', '0']);
+    // ARIA exposes a number; decimal fractions need not have an integer string representation.
+    assert.ok(Math.abs(Number(meter.getAttribute('aria-valuenow')) - 58) < 1e-10);
     assert.equal(meter.getAttribute('aria-valuetext'), '+0,32 · Alb');
     assert.equal(lamp.getAttribute('aria-label'), 'Arată varianta AI');
     lamp.click();
