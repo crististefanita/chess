@@ -120,7 +120,9 @@ export function createStockfishAnalysis({ engine, analyze, policy = stockfishAna
     return {
         async chooseOpponentMove(context) {
             const result = await search(context, { multiPV: 1 });
-            const selected = latest(context, result);
+            const top = result.lines?.find(line => exact(line) && line.rank === 1 && line.pv[0] === result.bestmove);
+            if (!top) throw new Error('Stockfish returned no exact legal opponent move');
+            const selected = externalResult(context, result, { depth: top.depth, lines: [top] });
             if (result.bestmove !== selected.bestmove || !context.legalMoves.includes(selected.bestmove)) {
                 throw new Error('Stockfish returned no exact legal opponent move');
             }

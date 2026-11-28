@@ -86,7 +86,7 @@ change produces a new URL. The game URL stays the same.
 
 ## AI match
 
-Color, opponent, and automation belong to the saved match slot. Changing the name, language, or board orientation keeps the current position. New AI setup offers Native Basic, Advanced and Hard, plus **Hard + Stockfish Lite**. The fourth option retains the shared Hard opening repertoire, then uses the pinned Stockfish Lite engine for opponent moves; Java validates each selected move against the current saved position. It is a separate opponent mode, not a change to Native Hard's algorithm or measured Elo. Checkpoint version 7 persists the engine choice; older checkpoints restore as Native.
+Color, opponent, and automation belong to the saved match slot. Changing the name, language, or board orientation keeps the current position. New AI setup offers Native Basic, Advanced and Hard, plus **Stockfish Lite**. The fourth option retains the shared Hard opening repertoire, then uses the pinned Stockfish Lite engine for opponent moves; Java validates each selected move against the current saved position. It is a separate opponent mode, not a change to Native Hard's algorithm or measured Elo. Checkpoint version 7 persists the engine choice; older checkpoints restore as Native.
 
 MatchCaptures supplies the top and bottom capture rows from the selected history ply and board orientation. Both adapters use the same 48-unit `ChessPieceArtwork` silhouettes. Web matches the APK's capture-specific painter: silhouette only, the same light/dark fill and outline, and an icon scaled to 82% of the caption text. It groups repeated pieces, shows +N for material advantage, and keeps empty rows mounted so bot replies and history navigation never move the board. The board continues to use its separate detailed piece rendering.
 
@@ -95,7 +95,7 @@ Each new AI match draws one display name from the shared roster that is not alre
 <details>
 <summary>Setup, local preferences, and reload probe</summary>
 
-- **New game vs computer** opens the same choices as Android, with White, Black, or Random and the three Native levels or Hard + Stockfish Lite. Each adapter stores the selected engine, color and opponent name in the checkpoint. Concurrent matches keep distinct names across resume and browser refresh; legacy checkpoints restore as Native.
+- **New game vs computer** opens the same choices as Android, with White, Black, or Random and the three Native levels or Stockfish Lite. Each adapter stores the selected engine, color and opponent name in the checkpoint. Concurrent matches keep distinct names across resume and browser refresh; legacy checkpoints restore as Native.
 - The browser saves the current turn before displaying the move and schedules a search after the 650 ms pause when automatic replies are enabled. After reload, the position and saved automation determine whether an AI reply follows.
 - The worker rejects stale revisions, and an already saved reply leaves the player to move.
 

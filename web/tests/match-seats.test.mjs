@@ -5,7 +5,7 @@ import { matchSeatLabels, renderMatchSeat } from '../src/main/web/match-seats.mj
 
 const words = {
     levels: { BASIC: 'Basic', ADVANCED: 'Advanced', HARD: 'Hard' },
-    stockfishLite: 'Stockfish 19 Lite',
+    stockfishLite: 'Stockfish Lite',
     'white-choice': 'White', 'black-choice': 'Black', toMove: 'to move',
 };
 const ai = { mode: 'AI', humanSide: 'WHITE', opponentName: 'Alex', level: 'BASIC', blackBelow: false,
@@ -41,10 +41,10 @@ test('AI names and level remain adjacent to captures without a browser or emulat
 test('Stockfish opponent identity stays distinct from native Hard in seats and saved rows', async () => {
     const sf = { ...ai, opponentEngine: 'STOCKFISH_LITE' };
     const seat = matchSeatLabels(sf, 'Ana', words);
-    assert.equal(seat.top.name, 'Stockfish 19 Lite');
-    assert.equal(seat.top.description, 'Stockfish 19 Lite · Black');
+    assert.equal(seat.top.name, 'Stockfish Lite');
+    assert.equal(seat.top.description, 'Stockfish Lite · Black');
     const { matchListOpponent } = await import('../src/main/web/match-list-row.mjs');
-    assert.equal(matchListOpponent({ mode: 'AI', opponentEngine: 'STOCKFISH_LITE' }, words), 'Stockfish 19 Lite');
+    assert.equal(matchListOpponent({ mode: 'AI', opponentEngine: 'STOCKFISH_LITE' }, words), 'Stockfish Lite');
 });
 
 test('localized seat descriptions and long names retain a fixed board row', async () => {

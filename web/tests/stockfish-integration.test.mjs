@@ -101,6 +101,14 @@ test('Compiled Web ports use the real pinned WASM for hints, openings and persis
         const body = JSON.stringify(raw);
         await assert.rejects(coaching.review(mate, digest, () => {}, { journal: JSON.stringify({ body, sha256: createHash('sha256').update(body).digest('hex') }) }));
         assert.equal(requests.length, beforeAggregation);
+        const opponentCheckpoint = engine.canonicalCheckpoint('7|WHITE|HARD|0|Atlas|STOCKFISH_LITE|a2a3 a7a6 b2b3');
+        const opponentRequest = parse(engine.prepareExternalOpponentMove(opponentCheckpoint));
+        assert.equal(opponentRequest.engine, 'STOCKFISH_LITE');
+        assert.ok(opponentRequest.context && !opponentRequest.bookMove, 'the actual move goes through the engine after leaving the book');
+        const selectedMove = await coaching.chooseOpponentMove(opponentRequest.context);
+        assert.equal(engine.validateExternalOpponentMove(opponentCheckpoint, JSON.stringify(selectedMove)), selectedMove.bestmove);
+        assert.equal(requests.at(-1).requestedMultiPV, 1, 'actual opponent request is independent of three-line coaching');
+        assert.equal(requests.at(-1).requestedNodes, 200_000);
         assert.equal(children.length, 1);
     } finally {
         for (const child of children) {

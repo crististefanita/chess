@@ -33,7 +33,7 @@ The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints,
 
 Android and Web submit commands to the same state contract. Legal moves, catalog decisions and saved-game transitions stay in Java; each adapter owns screen interaction, local storage integration and rendering. The Lite analysis broker connects Stockfish to Java's validated analysis projection.
 
-The browser deployment now includes the playable Hard + Stockfish Lite opponent. The published APK remains edition 0.17.1 and does not yet include this option; Android delivery requires a later signed package and platform sanity.
+The browser deployment now includes the playable Stockfish Lite opponent. The published APK remains edition 0.17.1 and does not yet include this option; Android delivery requires a later signed package and platform sanity.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%

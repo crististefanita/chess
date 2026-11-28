@@ -7,7 +7,7 @@ Choose the lowest test level that can observe the change. Build from an isolated
 - [Measured Native Hard status](hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
 - [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
 - [Checked-frontier evidence](native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.
-- [Current three-profile calibration](current-profile-calibration.md) reports the original 300-game cohort, puzzle routes, technical continuations, uncertainty and separate integrity/quality verdicts.
+- [Four-profile diagnostic](four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](current-profile-calibration.md) retains its original 300-game scope and uncertainty.
 - [Six-copy continuation study](hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
 - [Decision-local cache reuse](hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
 - [Training-060 curation](training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.

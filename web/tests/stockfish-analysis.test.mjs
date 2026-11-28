@@ -83,6 +83,18 @@ test('AI match requests exactly the three-line Stockfish allowance', async () =>
     assert.deepEqual(response, { state: 'APPLIED' });
 });
 
+test('Opponent retains the exact final root when a deeper completed leader differs', async () => {
+    const ctx = context();
+    const observed = result(ctx, [line('e2e4', 8)], [{ depth: 9, lines: [line('d2d4', 9)] }]);
+    const worker = createStockfishAnalysis({ engine: {}, analyze: async () => observed });
+    const choice = await worker.chooseOpponentMove(ctx);
+    assert.equal(choice.bestmove, 'e2e4');
+    assert.equal(choice.depth, 8);
+    assert.deepEqual(choice.lines[0].pv, ['e2e4']);
+    observed.lines[0].bound = 'LOWER';
+    await assert.rejects(worker.chooseOpponentMove(ctx), /no exact legal opponent move/);
+});
+
 test('Playable Stockfish opponent requests one full-strength line and returns only a legal root', async () => {
     const ctx = { ...context(), legalMoves: ['e2e4', 'd2d4', 'c2c4'] };
     const calls = [];

@@ -4,6 +4,10 @@ The public selector is `LEGACY`. A3 remains experimental: the initial 15.5% CPU 
 
 ## Current priorities
 
+The latest [four-profile diagnostic](../testing/four-profile-calibration.md) replays the current 1,238-exercise catalog: Basic **853 keys / 772 routes**, Advanced **1,114 / 1,066**, Hard **1,214 / 1,187**, and Stockfish Lite **1,236 / 1,221**. All 1,000 mate routes pass for Hard and Lite. The one-route difference from the previous Native baseline follows the corrected training-060 curriculum; do not label changed authored content as an engine regression or improvement. Hard still has 51 incomplete authored exercises. Preserve each failed stage before tuning.
+
+The 12-pair Native pilot estimates Advanced **1,452** (descriptive 95% envelope **1,220–1,637**) and Hard **1,516** (**1,309–1,711**) relative to the configured 1500 anchor. Basic scores 0/0/22 with two capped games and has no finite resolved-game estimate. Lite wins 22 games against the configured 2600 anchor, with two incomplete collections; its finite Elo is unqualified. The small, consumed-family pilot does not demonstrate a Native Delta Elo. Retain the larger identified baseline and these original results separately.
+
 The [selective repair](../testing/hard-selective-repair.md) retains all eight recovered first keys and repairs 056/091/096 in an external corroborated-veto copy: 1,222 keys / 1,193 complete routes, versus main's 1,214 / 1,188. Its completed 100-pair match scored 140 wins / 18 draws / 37 losses / 5 unfinished: **Delta Elo +204.17, paired 95% interval +136.97 to +260.49**, with zero replay failures. Mean extra work is **5.45 times** the reference; this is not an equal-work gain or an inherited absolute rating. It is not promoted. The 24-source transfer has only one active confirmation; broader veto activity and integration remain open. The earlier [six-copy verdicts](../testing/hard-continuation-copies.md) and corrected oracle clocks remain intact.
 
 Before production adoption, make the experimental nomination/confirmation policy explicit and test its enable/disable, bounds and old-default compatibility. Preserve the frozen candidate's playing behavior; do not carry a hidden 500k constant, unused forcing switch or duplicated-parent configuration into main merely because the puzzle score improved.
@@ -21,7 +25,7 @@ Stockfish Lite's smaller NNUE network still accompanies the Stockfish search arc
 
 ## Ownership and limits
 
-Stockfish **Lite** owns the target for calculated hints, the evaluation bar, openings, manual board, calculated explanations and Game Review on Web and Android. The separate Hard + Stockfish Lite playable mode is the external engine itself after the shared Hard repertoire; it is not a Native Hard search candidate and has no inherited Native Hard Elo. [Integration gaps and required checks](stockfish-web.md) belong there. APK/RAG and publication belong to the other delivery owner. Native Basic/Advanced/Hard remain unchanged.
+Stockfish **Lite** owns the target for calculated hints, the evaluation bar, openings, manual board, calculated explanations and Game Review on Web and Android. The separate Stockfish Lite playable mode is the external engine itself after the shared Hard repertoire; it is not a Native Hard search candidate and has no inherited Native Hard Elo. [Integration gaps and required checks](stockfish-web.md) belong there. APK/RAG and publication belong to the other delivery owner. Native Basic/Advanced/Hard remain unchanged.
 
 Source freeze, actual baseline, YAML budget, cache, family partitions and audit rules belong to the [protocol](../testing/hard-ab-elo.md), rather than repeated ToDo items. Compare algorithm, budget and repertoire separately. Preserve required depths and replies; time is a measurement, not a reason to weaken play.
 

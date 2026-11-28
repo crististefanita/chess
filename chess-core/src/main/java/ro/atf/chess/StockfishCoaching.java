@@ -38,7 +38,7 @@ public final class StockfishCoaching implements AutoCloseable {
         }
         var book = match.stockfishBookMove();
         if (book != null) return book;
-        var observed = search(match, match.ply(), null);
+        var observed = search(match, match.ply(), null, true);
         var move = observed.batch().best().root();
         if (!observed.bestmove().equals(move.uci()) || !match.position().legalMoves().contains(move)) {
             throw new IllegalStateException("Stockfish bestmove is not the exact legal root in its completed PV");
@@ -68,10 +68,14 @@ public final class StockfishCoaching implements AutoCloseable {
     }
 
     private StockfishTransport.Search search(ChessMatch match, int ply, ChessPosition.Move forced) {
+        return search(match, ply, forced, false);
+    }
+
+    private StockfishTransport.Search search(ChessMatch match, int ply, ChessPosition.Move forced, boolean opponent) {
         requireOpen();
         var context = ExternalEngineAnalysis.context(match, ply);
         String key = context.initialFen() + "\n" + String.join(" ", context.moves()) + "\n" + context.rootFen()
-                + "|" + (forced == null ? "free" : forced.uci());
+                + "|" + (opponent ? "opponent" : forced == null ? "free" : forced.uci());
         var cached = cache.get(key);
         if (cached != null) {
             var rebound = new LinkedHashMap<Integer, ExternalEngineAnalysis.Batch>();
@@ -92,7 +96,7 @@ public final class StockfishCoaching implements AutoCloseable {
             }
         }
         try {
-            var result = current.search(match, ply, forced);
+            var result = opponent ? current.searchOpponent(match) : current.search(match, ply, forced);
             synchronized (lifecycle) {
                 if (generation != expectedGeneration || engine != current)
                     throw new java.util.concurrent.CancellationException("Stockfish owner changed during search");

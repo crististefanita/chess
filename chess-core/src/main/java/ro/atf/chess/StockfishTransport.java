@@ -63,6 +63,15 @@ public final class StockfishTransport implements AutoCloseable {
 
     /** Each command is drained through bestmove. Interruption invalidates the process instead of reusing stale output. */
     public synchronized Search search(ChessMatch match, int ply, Move forced) {
+        return search(match, ply, forced, false);
+    }
+
+    /** Opponent selection needs the exact PV of the final UCI bestmove, independently of coaching cohorts. */
+    public synchronized Search searchOpponent(ChessMatch match) {
+        return search(match, match.ply(), null, true);
+    }
+
+    private Search search(ChessMatch match, int ply, Move forced, boolean opponent) {
         if (closed) throw new IllegalStateException("Stockfish is closed");
         var context = ExternalEngineAnalysis.context(match, ply);
         if (context.legalMoves().isEmpty() || !"IN_PROGRESS".equals(context.result()))
@@ -72,7 +81,7 @@ public final class StockfishTransport implements AutoCloseable {
         try {
             initialize();
             send("ucinewgame");
-            int expected = forced == null ? Math.min(multiPv, context.legalMoves().size()) : 1;
+            int expected = opponent || forced != null ? 1 : Math.min(multiPv, context.legalMoves().size());
             send("setoption name MultiPV value " + expected);
             send("isready"); await("readyok", 10_000, ignored -> { });
             send("position startpos" + (context.moves().isEmpty() ? "" : " moves " + String.join(" ", context.moves())));
@@ -109,6 +118,11 @@ public final class StockfishTransport implements AutoCloseable {
             if (top == null || forced != null && !best.equals(forced.uci())) throw new IllegalArgumentException("No exact PV for Stockfish bestmove");
             if (completed.isEmpty()) throw new IllegalArgumentException("No complete exact Stockfish iteration");
             var batch = completed.lastEntry().getValue();
+            if (opponent) {
+                // The engine can restore an earlier leader after an interrupted iteration.
+                // Use only its actually observed exact top, never a fabricated continuation.
+                batch = validated(match, ply, context, top.depth(), List.of(top));
+            }
             return new Search(batch, completed, transcript.toString(), best);
         } catch (InterruptedException interrupted) {
             close(); Thread.currentThread().interrupt(); throw new CancellationException("Stockfish request interrupted");

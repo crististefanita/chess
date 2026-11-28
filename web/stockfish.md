@@ -2,7 +2,7 @@
 
 ## Requested Lite migration
 
-The current source uses **Stockfish Lite** for calculated hints, the evaluation bar, opening analysis, the manual board and Game Review. Native Basic, Advanced and Hard remain available, with a separate **Hard + Stockfish Lite** opponent option. That option reuses the shared Hard repertoire while it has a reply, then asks Stockfish Lite to choose its move; Java validates the exact result. It does not change or inherit the Elo of Native Hard. Catalog solutions and stored opening references retain their recorded provenance. [Acceptance and remaining work](../docs/feedback/stockfish-web.md) · [Native A/B and Elo](../docs/testing/hard-ab-elo.md)
+The current source uses **Stockfish Lite** for calculated hints, the evaluation bar, opening analysis, the manual board and Game Review. Native Basic, Advanced and Hard remain available, with a separate **Stockfish Lite** opponent option. That option reuses the shared Hard repertoire while it has a reply, then asks Stockfish Lite to choose its move; Java validates the exact result. It does not change or inherit the Elo of Native Hard. Catalog solutions and stored opening references retain their recorded provenance. [Acceptance and remaining work](../docs/feedback/stockfish-web.md) · [Native A/B and Elo](../docs/testing/hard-ab-elo.md)
 
 ## Ownership
 
@@ -55,7 +55,7 @@ Only fully completed exact MultiPV cohorts are comparable. The latest complete c
 
 Game Review compares the free root with the actual played root at their highest common completed depth. It retains the complete observed PV and provider identity. A bounded search is not an exhaustive tactical proof. No unscored Native continuation or static leaf score is appended to an external PV.
 
-Covered opponent opening histories reuse the independently measured roots from `opening-reference.yaml`, up to three within 40 cp for Native choices. The persisted per-game ordinal rotates eligible choices before repetition and restores the same choice after restart. In **Hard + Stockfish Lite**, the shared Hard authored repertoire has precedence; when it has no reply for the exact history, Stockfish Lite searches with the pinned full-strength, one-thread, 200,000-node policy. Saved engine identity survives resume. Opponent turns in this mode are engine searches and do not create Native Hard Elo observations.
+Covered opponent opening histories reuse the independently measured roots from `opening-reference.yaml`, up to three within 40 cp for Native choices. The persisted per-game ordinal rotates eligible choices before repetition and restores the same choice after restart. In **Stockfish Lite**, the shared Hard authored repertoire has precedence; when it has no reply for the exact history, Stockfish Lite searches with the pinned full-strength, one-thread, 200,000-node policy. Saved engine identity survives resume. Opponent turns in this mode are engine searches and do not create Native Hard Elo observations.
 
 ## Saved analyses
 
