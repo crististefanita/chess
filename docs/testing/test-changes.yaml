@@ -2394,3 +2394,27 @@ testChanges:
     test: ro.atf.chess.LiteLeagueEvidenceTest#allPlannedGamesReplayAndFinalRatingExcludesPilotFamilies
     contract: "Retain original Native and historical scored observations; add distinct opponent-decision and failure receipts, and independently replay the bounded pilot/final collection"
     allowDelete: false
+
+  - id: LITE-CORRELATED-CLUSTERS-AIPROFILERATING
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+    test: ro.atf.chess.AiProfileRatingTest#declaredCorrelatedClustersPreserveGameWeightsAndCensoredUncertainty
+    contract: "Retain every equal-family guard and original bootstrap result; add an explicit weighted cluster API for shared prefixes, preserving actual outcomes, censoring and deterministic uncertainty"
+    allowDelete: false
+
+  - id: LITE-CORRELATED-CLUSTERS-AIPROFILERATINGTEST
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+    test: ro.atf.chess.AiProfileRatingTest#declaredCorrelatedClustersPreserveGameWeightsAndCensoredUncertainty
+    contract: "Retain every equal-family guard and original bootstrap result; add an explicit weighted cluster API for shared prefixes, preserving actual outcomes, censoring and deterministic uncertainty"
+    allowDelete: false
+
+  - id: LITE-CORRELATED-CLUSTERS-PAIREDELO
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/PairedElo.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+    test: ro.atf.chess.AiProfileRatingTest#declaredCorrelatedClustersPreserveGameWeightsAndCensoredUncertainty
+    contract: "Retain every equal-family guard and original bootstrap result; add an explicit weighted cluster API for shared prefixes, preserving actual outcomes, censoring and deterministic uncertainty"
+    allowDelete: false

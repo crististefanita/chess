@@ -29,13 +29,17 @@ Supply the external qualified Web build as `$site`. Without it, the compiled-run
 
 - Pilot: two opening families, both colors, at each predeclared anchor budget. If neither resolved score falls in the declared interval, use the predeclared fallback budget. All pilot and fallback games count toward the same ceiling.
 - Selection: choose the pilot anchor closest to 50%; report capped games separately. No final outcome selects or changes the anchor.
-- Final: other opening families and short prefixes declared by YAML, with both colors. Prefixes within a family are correlated, so uncertainty is resampled by family, not by treating all games as independent starts.
+- Final: other opening labels and short prefixes declared by YAML, with both colors. Labels can share a start. `rating-clusters.json` groups them by their first two actual plies, derived from the plan without reading outcomes. The interval resamples those correlated clusters, retaining their actual game weights; it does not count duplicate prefixes or related labels as independent families. The ordinary equal-family rating API retains its strict sampling guard.
 - Every game retains its complete legal move ledger, original provider observations, anchor commands, PGN and result. At the ply cap it remains unfinished; it is never adjudicated as a draw to obtain Elo.
 - The estimate is performance relative to the configured desktop Stockfish 19 anchor and its node budget. It is not human/FIDE Elo, Full-equivalent strength, or a Native Hard Delta Elo. If the final sample saturates, keep the infinite or unavailable result and describe the limitation.
 
-The initial 3000-anchor collection remained saturated after its small pilot. It was stopped prospectively with 46 attempts, including three interrupted games whose flushed ledgers remain intact. That whole collection stays exploratory and is excluded from the new estimate. A separately frozen 3190-anchor policy excludes every already-started family, selects its anchor only from new pilots and assigns five other families to the final 40-game sample. The YAML charges all 46 earlier attempts against the overall 100-game limit. This redesign is disclosed rather than pooling differently configured games into a favorable rating.
+If an anchor remains inadequate after its pilot, stop prospectively and preserve every started game, including interrupted ledgers. Exclude that whole exploratory collection from a redesigned estimate. Freeze the new policy before play, exclude previously started families and charge earlier attempts against the same overall ceiling. The collection's README owns the concrete redesign, counts and results; differently configured lots are not pooled into a favorable rating.
+
+Opening-label exclusions do not prove unseen-position transfer: different labels can share the same prefix. This calibration measures the fixed playing configuration on its declared roster. A claim about new-family tactical learning requires the stronger canonical-position and source-game exclusion protocol from [Native A/B evaluation](hard-ab-elo.md).
 
 To audit the finished collection, add `-Dchess.liteLeague=$collection` to the suite command. The importer replays every move, reconstructs PGNs and terminal results, checks exclusion of pilot families and recomputes the final rating, family interval and unfinished-game sensitivity. Negative controls reject modified ledgers and foreign phases even when their digest is recomputed.
+
+The current summary is `rating-clustered.json`. A retained older producer's `rating.json` can contain its original nominal-label fit; it is not silently overwritten. `LiteOpponentRating plan` derives the structural cluster plan, and `LiteOpponentRating summarize` performs the corrected post-collection fit using the separately identified analysis classes. Neither step changes a played move or the frozen playing engine.
 
 ## Evidence and delivery
 

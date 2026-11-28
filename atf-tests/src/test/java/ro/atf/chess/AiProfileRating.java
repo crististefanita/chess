@@ -12,6 +12,12 @@ final class AiProfileRating {
                    Double resolvedPerformance,double conservativeLow95,double conservativeHigh95,
                    double unfinishedAllLosses,double unfinishedAllWins,String interpretation) { }
     static Summary summarize(List<Game> input,int anchor,int samples,long seed) {
+        return summarize(input,anchor,samples,seed,false);
+    }
+    static Summary summarizeClusters(List<Game> input,int anchor,int samples,long seed) {
+        return summarize(input,anchor,samples,seed,true);
+    }
+    private static Summary summarize(List<Game> input,int anchor,int samples,long seed,boolean declaredClusters) {
         if(anchor<1||samples<1000)throw new IllegalArgumentException("Invalid declared anchor or bootstrap");
         var ids=new HashSet<String>();var pairs=new LinkedHashMap<String,List<Game>>();
         for(var game:input){if(!ids.add(game.id()))throw new IllegalArgumentException("Duplicate game");pairs.computeIfAbsent(game.pair(),unused->new ArrayList<>()).add(game);}
@@ -22,8 +28,9 @@ final class AiProfileRating {
             families.computeIfAbsent(pair.get(0).family(),unused->new ArrayList<>()).add(new PairedElo.Pair(w,d,l,u));wins+=w;draws+=d;losses+=l;unfinished+=u;
         }
         if(families.size()<2)throw new IllegalArgumentException("Require at least two independent family clusters");
-        int perFamily=families.values().iterator().next().size();if(families.values().stream().anyMatch(p->p.size()!=perFamily))throw new IllegalArgumentException("Family cluster sizes must match the frozen design");
-        var interval=PairedElo.estimateRepeated(new ArrayList<>(families.values()),samples,seed);int resolved=wins+draws+losses;
+        int perFamily=families.values().iterator().next().size();if(!declaredClusters&&families.values().stream().anyMatch(p->p.size()!=perFamily))throw new IllegalArgumentException("Family cluster sizes must match the frozen design");
+        var groups=new ArrayList<>(families.values());
+        var interval=declaredClusters?PairedElo.estimateClusters(groups,samples,seed):PairedElo.estimateRepeated(groups,samples,seed);int resolved=wins+draws+losses;
         Double point=resolved==0?null:anchor+PairedElo.elo((wins+draws*.5)/resolved);
         return new Summary(resolved==0?"NOT_MEASURED":"DIAGNOSTIC_ANCHOR_RELATIVE",input.size(),pairs.size(),families.size(),wins,draws,losses,unfinished,point,
                 anchor+interval.eloLow95(),anchor+interval.eloHigh95(),anchor+PairedElo.elo(interval.scoreLow()),anchor+PairedElo.elo(interval.scoreHigh()),

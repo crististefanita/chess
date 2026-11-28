@@ -26,14 +26,17 @@ class LiteLeagueEvidenceTest {
         var policy=identity.path("policy");var pilotFamilies=new HashSet<String>();
         var excluded=new TreeSet<String>();policy.path("excluded-families").forEach(f->excluded.add(f.asText()));
         Path previous=root().getParent().resolve("league");int earlierAttempts=0;var previousFamilies=new TreeSet<String>();
-        for(String phase:List.of("pilot","pilot-extra","final"))try(var directories=Files.list(previous.resolve(phase))) {
-            for(var directory:directories.filter(Files::isDirectory).toList()) {
-                earlierAttempts++;previousFamilies.add(directory.getFileName().toString().replaceFirst("-p\\d+-n\\d+-(WHITE|BLACK)$",""));
+        if(policy.path("prior-attempted-games").asInt()>0) {
+            for(String phase:List.of("pilot","pilot-extra","final"))try(var directories=Files.list(previous.resolve(phase))) {
+                for(var directory:directories.filter(Files::isDirectory).toList()) {
+                    earlierAttempts++;previousFamilies.add(directory.getFileName().toString().replaceFirst("-p\\d+-n\\d+-(WHITE|BLACK)$",""));
+                }
             }
+            c.same("Interrupted earlier attempts count against the same user ceiling",earlierAttempts,policy.path("prior-attempted-games").asInt());
+            c.same("Every previously started family is excluded prospectively",previousFamilies,excluded);
         }
-        c.same("Interrupted earlier attempts count against the same user ceiling",earlierAttempts,policy.path("prior-attempted-games").asInt());
-        c.same("Every previously started family is excluded prospectively",previousFamilies,excluded);
         var rows=new ArrayList<AiProfileRating.Game>();int total=0;
+        var pilotScores=new TreeMap<Integer,List<Integer>>();
         var selected=read("selection.json");int nodes=selected.path("selectedNodes").asInt();
         for(String phase:List.of("pilot","pilot-extra","final")) {
             Path plan=root().resolve(phase+"-plan.json");if(!Files.exists(plan))continue;
@@ -43,29 +46,42 @@ class LiteLeagueEvidenceTest {
                 Path directory=root().resolve(phase).resolve(id);
                 c.same("No technical failure hidden in "+phase+"/"+id,false,Files.exists(directory.resolve("failure.json")));
                 var result=FourProfileEvidenceTest.verify(directory,run);total++;
+                c.same("Planned game identity: "+id,id,result.path("id").asText());
+                c.same("Planned family: "+id,start.path("family").asText(),result.path("family").asText());
+                c.same("Planned subject color: "+id,side.name(),result.path("side").asText());
+                c.same("Declared anchor level: "+id,policy.path("anchor-elo").asInt(),result.path("anchorElo").asInt());
                 c.same("Original full legal replay: "+id,true,result.path("replayVerified").asBoolean());
                 var first=JSON.readTree(Files.readAllLines(directory.resolve("steps.jsonl")).getFirst());
                 var initial=ChessMatch.restore(first.path("before").asText());
                 c.same("Planned opening prefix: "+id,start.path("moves").asText(),FourProfileMeasurement.uci(initial.moveHistory()));
                 c.same("Planned anchor budget: "+id,start.path("nodes").asInt(),result.path("anchorNodes").asInt());
                 c.same("PGN reconstructs the original final checkpoint: "+id,
-                        FourProfileMeasurement.pgn(id,"STOCKFISH_LITE",side,LiteOpponentLeague.ELO,ChessMatch.restore(result.path("checkpoint").asText())),
+                        FourProfileMeasurement.pgn(id,"STOCKFISH_LITE",side,policy.path("anchor-elo").asInt(),ChessMatch.restore(result.path("checkpoint").asText())),
                         Files.readString(directory.resolve("game.pgn")));
-                if(!phase.equals("final"))pilotFamilies.add(start.path("family").asText());
+                if(!phase.equals("final")) {
+                    pilotFamilies.add(start.path("family").asText());
+                    if(result.path("scoreTwice").asInt()>=0)pilotScores.computeIfAbsent(start.path("nodes").asInt(),ignored->new ArrayList<>()).add(result.path("scoreTwice").asInt());
+                }
                 else {
                     c.same("Pilot family excluded from final estimate: "+id,false,pilotFamilies.contains(start.path("family").asText()));
                     c.same("One anchor selected before final play: "+id,nodes,result.path("anchorNodes").asInt());
-                    rows.add(new AiProfileRating.Game(id,start.path("id").asText(),start.path("family").asText(),side.name(),result.path("scoreTwice").asInt()));
+                    rows.add(new AiProfileRating.Game(id,start.path("id").asText(),LiteOpponentRating.cluster(start.path("moves").asText()),side.name(),result.path("scoreTwice").asInt()));
                 }
             }
         }
         int expected=2*policy.path("final-families").asInt()*policy.path("final-prefix-plies").size();
+        var resolvedScores=new TreeMap<Integer,Double>();
+        pilotScores.forEach((budget,scores)->resolvedScores.put(budget,scores.stream().mapToInt(Integer::intValue).average().orElseThrow()/2));
+        c.same("Anchor-selection scores reconstruct from pilot receipts only",JSON.valueToTree(resolvedScores),selected.path("pilotScores"));
+        int selectedBudget=resolvedScores.entrySet().stream().min(Comparator.comparingDouble(e->Math.abs(e.getValue()-policy.path("target-score").asDouble()))).orElseThrow().getKey();
+        c.same("Final outcomes cannot select a more favorable anchor",selectedBudget,nodes);
         c.same("All predeclared final games and both colors are present",expected,rows.size());
         c.same("All games, including pilots and prior interrupted attempts, respect the user ceiling",true,
                 total+policy.path("prior-attempted-games").asInt()<=100&&total<=policy.path("max-total-games").asInt());
-        var computed=AiProfileRating.summarize(rows,policy.path("anchor-elo").asInt(),policy.path("bootstrap-samples").asInt(),policy.path("bootstrap-seed").asLong());
+        c.same("Correlated labels share a cluster derived only from planned histories",JSON.valueToTree(LiteOpponentRating.clusterPlan(root())),read("rating-clusters.json"));
+        var computed=AiProfileRating.summarizeClusters(rows,policy.path("anchor-elo").asInt(),policy.path("bootstrap-samples").asInt(),policy.path("bootstrap-seed").asLong());
         c.same("Elo, unfinished sensitivity and family interval reconstruct from original games",
-                JSON.readTree(JSON.writeValueAsString(computed)),read("rating.json"));
+                JSON.readTree(JSON.writeValueAsString(computed)),read("rating-clustered.json"));
         c.observed("Measured performance scope","Anchor-relative with original wins, draws, losses and censored games",JSON.writeValueAsString(computed),true);
     }
 

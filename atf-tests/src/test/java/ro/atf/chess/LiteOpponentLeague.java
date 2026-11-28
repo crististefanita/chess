@@ -46,13 +46,15 @@ final class LiteOpponentLeague {
         for(var o:openings.subList(pilotFamilies,pilotFamilies+finalFamilies))for(var p:ChessYaml.list(POLICY,"final-prefix-plies"))finals.add(start(o,((Number)p).intValue(),nodes));
         if(finals.size()*2+pilot.size()*2+2*pilotFamilies>ChessYaml.number(POLICY,"max-total-games"))throw new IllegalArgumentException("Game ceiling violated");
         write(out.resolve("selection.json"),Map.of("pilotScores",scores,"selectedNodes",nodes,"selection","Closest pilot score to .5; no final outcome used"));
-        write(out.resolve("final-plan.json"),finals);playAll(out.resolve("final"),run,finals,args[1],args[2]);
+        write(out.resolve("final-plan.json"),finals);
+        write(out.resolve("rating-clusters.json"),LiteOpponentRating.clusterPlan(out));
+        playAll(out.resolve("final"),run,finals,args[1],args[2]);
         var rows=new ArrayList<AiProfileRating.Game>();
         for(var s:finals)for(var side:Side.values()) {
             var r=FourProfileEvidenceTest.verify(out.resolve("final").resolve(s.id()+"-"+side),run);
-            rows.add(new AiProfileRating.Game(r.path("id").asText(),s.id(),s.family(),side.name(),r.path("scoreTwice").asInt()));
+            rows.add(new AiProfileRating.Game(r.path("id").asText(),s.id(),LiteOpponentRating.cluster(s.moves()),side.name(),r.path("scoreTwice").asInt()));
         }
-        write(out.resolve("rating.json"),AiProfileRating.summarize(rows,ELO,ChessYaml.number(POLICY,"bootstrap-samples"),ChessYaml.number(POLICY,"bootstrap-seed")));
+        write(out.resolve("rating-clustered.json"),AiProfileRating.summarizeClusters(rows,ELO,ChessYaml.number(POLICY,"bootstrap-samples"),ChessYaml.number(POLICY,"bootstrap-seed")));
     }
 
     static void validatePolicy(Map<?,?> policy) {
