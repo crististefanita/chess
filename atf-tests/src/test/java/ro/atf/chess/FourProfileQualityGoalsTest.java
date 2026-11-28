@@ -8,6 +8,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 
 /** Explicit unresolved goals. An integrity PASS cannot turn these measurements into product qualification. */
 @AtfComponentTest
+@org.junit.jupiter.api.Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
 @EnabledIfSystemProperty(named="chess.fourProfileGoals",matches=".+")
 class FourProfileQualityGoalsTest {

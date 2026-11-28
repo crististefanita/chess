@@ -13,6 +13,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 /** Imports original game decisions; a successful audit is not a Native playing-strength gain. */
 @AtfComponentTest
+@org.junit.jupiter.api.Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
 @EnabledIfSystemProperty(named="chess.liteLeague",matches=".+")
 class LiteLeagueEvidenceTest {

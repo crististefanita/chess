@@ -2490,3 +2490,27 @@ testChanges:
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
     contract: "Align release version without changing test selection, API floor, signing or module isolation"
     allowDelete: false
+
+  - id: CHESS-CALIBRATION-SCOPE-1
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    test: ro.atf.chess.CalibrationSuiteSelectionTest#measurementImportsStayExplicitWhileReleaseComponentsRetainProductContracts
+    contract: "Keep optional measured campaigns and known-failing quality goals in explicit audit suites, without skipping or weakening product components"
+    allowDelete: false
+
+  - id: CHESS-CALIBRATION-SCOPE-2
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    test: ro.atf.chess.CalibrationSuiteSelectionTest#measurementImportsStayExplicitWhileReleaseComponentsRetainProductContracts
+    contract: "Keep optional measured campaigns and known-failing quality goals in explicit audit suites, without skipping or weakening product components"
+    allowDelete: false
+
+  - id: CHESS-CALIBRATION-SCOPE-3
+    base: "3ed38cbcb231980cd27aeb526332c5291387a8c0"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    test: ro.atf.chess.CalibrationSuiteSelectionTest#measurementImportsStayExplicitWhileReleaseComponentsRetainProductContracts
+    contract: "Keep optional measured campaigns and known-failing quality goals in explicit audit suites, without skipping or weakening product components"
+    allowDelete: false

@@ -10,6 +10,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 /** Offline evidence replay: success here is measurement integrity, not an all-puzzles-solved claim. */
 @AtfComponentTest
+@org.junit.jupiter.api.Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
 @EnabledIfSystemProperty(named="chess.fourProfiles",matches=".+")
 class FourProfileEvidenceTest {

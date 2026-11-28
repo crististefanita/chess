@@ -25,6 +25,8 @@ mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
 
 Supply the external qualified Web build as `$site`. Without it, the compiled-runtime test is explicitly skipped. `LiteOpponentSuite` imports original Node assertion values into ATF Extent; a TAP count or a missing assertion cannot qualify the test. The suite also covers strict coaching, provider isolation, rating mathematics and calibration-policy negatives.
 
+The four-profile collection import, its explicit unresolved quality goals and the Lite league import are benchmark-tagged audit cases. They remain in their named/direct selections; missing historical collections cannot create skipped product cases in release qualification. `CalibrationSuiteSelectionTest` discovers the actual JUnit plans and protects both boundaries. Real compiled Web and host-engine probes retain their explicit artifact inputs.
+
 ## Signed Android regression
 
 The packaged-engine smoke retains its original 37 coaching assertions and adds eight separate opponent assertions from the same two checkpoint fixtures. The Android and component fixture bytes must match. Offline import rejects changed context, transcript, invented scores and failed original verdicts. Both sections retain their complete raw evidence in Extent; an opponent decision never qualifies exact coaching.
