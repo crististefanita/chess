@@ -34,7 +34,10 @@ class StockfishOpponentModeComponentTest {
     @Test void sharedHardBookRunsBeforeStockfishThenExternalMoveIsLegalAndAudited(Checks c) {
         var fake = new Fake(); var audit = new ArrayList<String>();
         try (var coaching = new StockfishCoaching(() -> new StockfishTransport(fake, PROVIDER, 200000, 3),
-                (phase, result) -> audit.add(phase))) {
+                new StockfishCoaching.Audit() {
+                    public void observed(String phase, StockfishTransport.Search result) { audit.add(phase); }
+                    public void opponent(StockfishTransport.OpponentSearch result) { audit.add("opponent-decision"); }
+                })) {
             var bookMatch = ChessMatch.start(setup(), 1).play(ChessPosition.Move.fromUci("e2e4"));
             var book = bookMatch.stockfishBookMove();
             c.same("The shared Hard repertoire supplies its known reply", true, book != null);
@@ -52,30 +55,32 @@ class StockfishOpponentModeComponentTest {
         }
     }
 
-    @Test void invalidExternalPvFailsClosedWithoutNativeFallback(Checks c) {
-        var fake = new Fake(); fake.badPv = true;
+    @Test void illegalBestmoveFailsClosedWithoutNativeFallback(Checks c) {
+        var fake = new Fake(); fake.badBest = true;
         var offBook = ChessMatch.start(setup(), 2).play(ChessPosition.Move.fromUci("a2a3"))
                 .play(ChessPosition.Move.fromUci("a7a6")).play(ChessPosition.Move.fromUci("b2b3"));
         try (var coaching = new StockfishCoaching(() -> new StockfishTransport(fake, PROVIDER, 200000, 3))) {
-            c.rejects("Illegal external PV cannot become a playable move", IllegalArgumentException.class,
+            c.rejects("An illegal bestmove cannot become a playable move", IllegalArgumentException.class,
                     () -> coaching.chooseOpponentMove(offBook));
             c.same("Invalid Stockfish process is discarded", true, fake.closed);
         }
     }
 
-    @Test void finalBestmoveUsesItsObservedExactPvWhenADeeperLeaderWasReplaced(Checks c) {
+    @Test void finalBestmoveDoesNotInheritAnotherRootsExactEvaluation(Checks c) {
         var fake = new Fake(); fake.revertedBest = true;
         var game = ChessMatch.start(setup()).play(ChessPosition.Move.fromUci("a2a3"))
                 .play(ChessPosition.Move.fromUci("a7a6")).play(ChessPosition.Move.fromUci("b2b3"));
-        var results = new ArrayList<StockfishTransport.Search>();
+        var results = new ArrayList<StockfishTransport.OpponentSearch>();
         try (var coaching = new StockfishCoaching(() -> new StockfishTransport(fake, PROVIDER, 200000, 3),
-                (phase, value) -> { if (phase.equals("opponent-decision")) results.add(value); })) {
+                new StockfishCoaching.Audit() {
+                    public void observed(String phase, StockfishTransport.Search result) { }
+                    public void opponent(StockfishTransport.OpponentSearch result) { results.add(result); }
+                })) {
             var selected = coaching.chooseOpponentMove(game);
             c.same("A final root with an exact observed line remains playable", fake.lastBest, selected.uci());
             c.same("Opponent UCI requests one line independently of the coaching configuration", 1, fake.multipv);
-            c.same("The selected score and PV retain their own observed horizon", 8, results.getFirst().batch().depth());
-            c.same("The deeper competing exact line is retained separately", 9,
-                    results.getFirst().completed().keySet().stream().mapToInt(Integer::intValue).max().orElseThrow());
+            c.same("The decision has no invented score or horizon", false, results.getFirst().decision().json().contains("\"depth\""));
+            c.same("Competing observations remain raw audit data", true, results.getFirst().transcript().contains("info depth 9"));
         }
     }
 
@@ -108,6 +113,39 @@ class StockfishOpponentModeComponentTest {
                 MatchSetup.OpponentEngine.STOCKFISH_LITE);
     }
 
+    @Test void recordedCatalanAndPetroffBoundsPermitPlayButNeverExactCoaching(Checks c) throws Exception {
+        var json=LearningGameAudit.mapper();
+        try(var input=getClass().getResourceAsStream("/stockfish-opponent-stops.json")) {
+            for(var fixture:json.readTree(input).path("cases")) {
+                var game=ChessMatch.restore(fixture.path("checkpoint").asText());
+                var rows=new ArrayList<String>();fixture.path("rows").forEach(row->rows.add(row.asText()));
+                var fake=new Fake();fake.responses=rows;
+                try(var owner=new StockfishCoaching(()->new StockfishTransport(fake,PROVIDER,200000,3))) {
+                    c.same(fixture.path("id").asText()+" keeps the actual UCI bestmove",fixture.path("bestmove").asText(),owner.chooseOpponentMove(game).uci());
+                }
+                var strict=new Fake();strict.responses=rows;
+                var failures=new ArrayList<StockfishTransport.Failure>();
+                try(var owner=new StockfishCoaching(()->new StockfishTransport(strict,PROVIDER,200000,1),new StockfishCoaching.Audit(){
+                    public void observed(String phase,StockfishTransport.Search result) { }
+                    public void failed(StockfishTransport.Failure failure){failures.add(failure);}
+                })) {
+                    c.rejects("A lower-bound-only chosen root is still unavailable for exact coaching",IllegalArgumentException.class,()->owner.hint(game,game.ply()));
+                    c.same("Failed analysis keeps its raw output",true,failures.getFirst().transcript().contains("lowerbound"));
+                    c.same("Failure is bound to its complete original checkpoint",game.checkpoint(),failures.getFirst().context().checkpoint());
+                    c.observed(fixture.path("id").asText()+" original failed analysis exchange",
+                            "Source-bound raw UCI retained before transport close",failures.getFirst().context().json()+"\n"+failures.getFirst().error()+"\n"+failures.getFirst().transcript(),true);
+                }
+                var decision=new ExternalEngineAnalysis.Opponent(ExternalEngineAnalysis.context(game,game.ply()),PROVIDER,fixture.path("bestmove").asText());
+                c.rejects("An unscored playing decision cannot become exact analysis",IllegalArgumentException.class,
+                        ()->ExternalEngineAnalysis.batch(game,game.ply(),decision.json()));
+                c.rejects("A move decision cannot assert an invented depth",IllegalArgumentException.class,
+                        ()->ExternalEngineAnalysis.opponent(game,decision.json().replace("\"kind\"","\"depth\":16,\"kind\"")));
+                c.rejects("Opponent context cannot be reused at another ply",IllegalArgumentException.class,
+                        ()->ExternalEngineAnalysis.opponent(game.play(ChessPosition.Move.fromUci(fixture.path("bestmove").asText())),decision.json()));
+            }
+        }
+    }
+
     @Test void stockfishNameIsConsistentAcrossSetupLocalesAndDocumentation(Checks c) throws Exception {
         var root = ProjectRoot.locate();
         var factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
@@ -135,7 +173,8 @@ class StockfishOpponentModeComponentTest {
         final ArrayDeque<String> rows = new ArrayDeque<>();
         final List<String> commands = new ArrayList<>();
         int multipv = 3, searches;
-        boolean badPv, closed, revertedBest;
+        boolean badBest, closed, revertedBest;
+        List<String> responses;
         String position = "", lastBest;
 
         @Override public void send(String command) {
@@ -150,17 +189,17 @@ class StockfishOpponentModeComponentTest {
             else if (command.startsWith("position ")) position = command;
             else if (command.startsWith("setoption name MultiPV value ")) multipv = Integer.parseInt(command.substring(command.lastIndexOf(' ') + 1));
             else if (command.startsWith("go ")) {
-                searches++;
+                searches++; if (responses != null) { rows.addAll(responses); return; }
                 String moves = position.contains(" moves ") ? position.split(" moves ", 2)[1] : "";
                 var board = ChessMatch.restore("2|analysis|" + moves).position();
                 var legal = board.legalMoves(); lastBest = legal.get(0).uci();
                 for (int rank = 1; rank <= multipv; rank++) {
-                    String pv = badPv ? "e2e5" : rank == 1 ? lastBest : legal.get(rank).uci();
+                    String pv = badBest ? "e2e5" : rank == 1 ? lastBest : legal.get(rank).uci();
                     rows.add("info depth 8 seldepth 12 multipv " + rank + " score cp " + (40 - rank)
                             + " wdl 400 400 200 nodes 200123 time 12 pv " + pv);
                 }
                 if (revertedBest) rows.add("info depth 9 seldepth 12 multipv 1 score cp 40 wdl 400 400 200 nodes 200124 time 13 pv " + legal.get(1).uci());
-                rows.add("bestmove " + lastBest);
+                rows.add("bestmove " + (badBest ? "e2e5" : lastBest));
             }
         }
 

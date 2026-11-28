@@ -10,6 +10,8 @@ import java.util.function.Supplier;
 public final class StockfishCoaching implements AutoCloseable {
     public interface Audit {
         void observed(String phase, StockfishTransport.Search result);
+        default void opponent(StockfishTransport.OpponentSearch result) { }
+        default void failed(StockfishTransport.Failure result) { }
     }
     private final Supplier<StockfishTransport> factory;
     private final Audit audit;
@@ -38,14 +40,16 @@ public final class StockfishCoaching implements AutoCloseable {
         }
         var book = match.stockfishBookMove();
         if (book != null) return book;
-        var observed = search(match, match.ply(), null, true);
-        var move = observed.batch().best().root();
-        if (!observed.bestmove().equals(move.uci()) || !match.position().legalMoves().contains(move)) {
-            throw new IllegalStateException("Stockfish bestmove is not the exact legal root in its completed PV");
+        var owner = lease();
+        try {
+            var observed = owner.engine().searchOpponent(match);
+            validate(owner);
+            audit.opponent(observed);
+            requireOpen();
+            return ChessPosition.Move.fromUci(observed.decision().bestmove());
+        } catch (RuntimeException failed) {
+            discard(owner.engine()); throw failed;
         }
-        audit.observed("opponent-decision", observed);
-        requireOpen();
-        return move;
     }
 
     public synchronized GameReview review(ChessMatch match, boolean rated, IntConsumer progress) {
@@ -68,14 +72,10 @@ public final class StockfishCoaching implements AutoCloseable {
     }
 
     private StockfishTransport.Search search(ChessMatch match, int ply, ChessPosition.Move forced) {
-        return search(match, ply, forced, false);
-    }
-
-    private StockfishTransport.Search search(ChessMatch match, int ply, ChessPosition.Move forced, boolean opponent) {
         requireOpen();
         var context = ExternalEngineAnalysis.context(match, ply);
         String key = context.initialFen() + "\n" + String.join(" ", context.moves()) + "\n" + context.rootFen()
-                + "|" + (opponent ? "opponent" : forced == null ? "free" : forced.uci());
+                + "|" + (forced == null ? "free" : forced.uci());
         var cached = cache.get(key);
         if (cached != null) {
             var rebound = new LinkedHashMap<Integer, ExternalEngineAnalysis.Batch>();
@@ -84,6 +84,19 @@ public final class StockfishCoaching implements AutoCloseable {
             audit.observed("reuse:" + (forced == null ? "free" : "played:" + forced.uci()), result);
             return result;
         }
+        var owner = lease();
+        try {
+            var result = owner.engine().search(match, ply, forced);
+            validate(owner);
+            audit.observed(forced == null ? "free" : "played:" + forced.uci(), result);
+            cache.put(key, result); return result;
+        } catch (RuntimeException failed) {
+            discard(owner.engine()); throw failed;
+        }
+    }
+
+    private record Lease(StockfishTransport engine, long generation) { }
+    private Lease lease() {
         StockfishTransport current; long expectedGeneration;
         synchronized (lifecycle) { requireOpen(); current = engine; expectedGeneration = generation; }
         if (current == null) {
@@ -95,17 +108,18 @@ public final class StockfishCoaching implements AutoCloseable {
                 engine = created; current = created;
             }
         }
-        try {
-            var result = opponent ? current.searchOpponent(match) : current.search(match, ply, forced);
-            synchronized (lifecycle) {
-                if (generation != expectedGeneration || engine != current)
-                    throw new java.util.concurrent.CancellationException("Stockfish owner changed during search");
-            }
-            audit.observed(forced == null ? "free" : "played:" + forced.uci(), result);
-            cache.put(key, result); return result;
-        } catch (RuntimeException failed) {
-            current.close(); synchronized (lifecycle) { if (engine == current) engine = null; } throw failed;
+        return new Lease(current,expectedGeneration);
+    }
+    private void validate(Lease owner) {
+        synchronized (lifecycle) {
+            requireOpen();
+            if (generation != owner.generation() || engine != owner.engine())
+                throw new java.util.concurrent.CancellationException("Stockfish owner changed during search");
         }
+    }
+    private void discard(StockfishTransport current) {
+        try { if (current.failure()!=null) audit.failed(current.failure()); }
+        finally { current.close(); synchronized(lifecycle){if(engine==current)engine=null;} }
     }
 
     private void requireOpen() {

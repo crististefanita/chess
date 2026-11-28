@@ -45,8 +45,12 @@ export function normalizeAnalysisRequest(request = {}) {
   const normalized = {
     initialFen, moves, rootFen: fen(request.rootFen, "rootFen"), nodes: integer(request.nodes ?? 200000, "nodes", 1), multiPV,
     expectedPvCount, searchMoves, depth: request.depth === undefined ? undefined : integer(request.depth, "depth", 1, 255),
-    signal: request.signal, gameKey: request.gameKey === undefined ? undefined : String(request.gameKey)
+    signal: request.signal, gameKey: request.gameKey === undefined ? undefined : String(request.gameKey),
+    purpose: request.purpose ?? 'analysis'
   };
+  if (!['analysis','opponent'].includes(normalized.purpose) || normalized.purpose === 'opponent'
+      && (multiPV !== 1 || expectedPvCount !== 1 || searchMoves || normalized.depth !== undefined))
+    throw new StockfishProtocolError('Invalid opponent request', 'STOCKFISH_INVALID_REQUEST');
   normalized.positionCommand = `position ${initialFen === "startpos" ? "startpos" : `fen ${initialFen}`}${moves.length ? ` moves ${moves.join(" ")}` : ""}`;
   normalized.goCommand = `go nodes ${normalized.nodes}${normalized.depth === undefined ? "" : ` depth ${normalized.depth}`}${searchMoves ? ` searchmoves ${searchMoves.join(" ")}` : ""}`;
   return Object.freeze(normalized);

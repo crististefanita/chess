@@ -17,7 +17,7 @@ The offline collector is [FourProfileMeasurement](../../atf-tests/src/test/java/
 - Every public puzzle is attempted without passing its ID, key or objective into the opponent. Only after the decision is captured is it checked against the catalog. Record the first accepted move and completion of the whole authored route separately. Stop at the first unaccepted stage; do not silently inject a reference move and claim complete solving.
 - Ordinary puzzle solving is not all-free-defense proof. A strong alternative to an authored material key can be marked unaccepted; independent oracle classification is required before calling it a chess error.
 
-The original broad Lite MultiPV 3 collection exposed an opponent-routing failure and is excluded from Web rating. A second MultiPV 1 collection retains 20 original completed games and four exact-prefix technical continuation attempts after aligning the final `bestmove` with its own observed exact PV. Two continuations finished; two collections remain incomplete with typed unavailability. Their original prefixes and run error are retained, and no finite Lite rating is qualified. Completed Native measurements remain separately bound to their original run. No Native playing algorithm was modified by the transport correction.
+The original broad Lite MultiPV 3 collection exposed an opponent-routing failure and is excluded from Web rating. A second MultiPV 1 collection retains 20 original completed games and four exact-prefix technical continuation attempts. Two continuations finished; two collections remain incomplete with typed unavailability. Their original prefixes and run error remain unchanged. The [opponent decision repair and separate calibration](lite-opponent.md) handle the reproduced missing-exact-PV cases; those new observations do not overwrite or complete the old run. No Native playing algorithm was modified.
 
 ## Replay and evidence
 
@@ -34,6 +34,6 @@ Use the repository's documented external build/classpath preparation before invo
 
 The import tests reject changed raw bytes, foreign run IDs and rehashed foreign phases. They replay every move and result and recompute puzzle verdicts and ratings. An audit PASS confirms those observations; it does not mean all exercises were solved, that an Elo increase was measured, or that Web/APK rendering passed.
 
-## Opponent result alignment
+## Opponent result contract
 
-An interrupted Stockfish iteration can restore an earlier final root. The opponent must use the exact PV actually observed for that final `bestmove`. A deeper cohort with another leader cannot replace it. Java and Web preserve that line's original depth and work; an absent exact line remains an error. The coaching comparison retains its own completed-cohort rules. Component counterexamples cover a restored root and a bounded or missing exact root.
+An interrupted Stockfish iteration can restore an earlier root or finish with a bound-only root. Opponent turns use the actual legal UCI `bestmove`, bound to full history and provider, as an unscored `ENGINE_BESTMOVE`. They never borrow another root's score or invent a completed depth. Hints and Game Review retain strict exact-observation rules and reject this unscored payload. The Catalan/Petroff fixtures and compiled Web runtime cover both former stops. [Contract and replay](lite-opponent.md)

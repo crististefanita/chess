@@ -195,9 +195,9 @@ public final class ChessWebEngine {
         if (!match.awaitingBot() || match.setup().opponentEngine() != MatchSetup.OpponentEngine.STOCKFISH_LITE) {
             throw new IllegalArgumentException("External move does not belong to a Stockfish opponent turn");
         }
-        var batch = ExternalEngineAnalysis.batch(match, match.ply(), observed);
-        WebExternalAnalysis.requireCurrent(batch.provider());
-        return batch.best().root().uci();
+        var decision = ExternalEngineAnalysis.opponent(match, observed);
+        WebExternalAnalysis.requireCurrent(decision.provider());
+        return decision.bestmove();
     }
 
     @JSExport

@@ -46,7 +46,7 @@ Two Native decisions legitimately depart from the raw top score under the existi
 
 The third Native receipt contains a legal seven-ply capture continuation under an ordinary H5 label, without a separate typed closure certificate. A game result can be replayed legally without declaring that continuation a complete adversarial proof. That quality goal stays **FAIL**. The stricter puzzle/proof checker is retained, not weakened to make this case green.
 
-Four of the six predeclared Lite games have all pre-move hints and a complete final review. The two Advanced games retain three unavailable hint attempts and two unavailable reviews, with `No exact PV for Stockfish bestmove`. They are **not admitted to learning**. The failing transport calls do not expose their full raw transcript in the failure object; capturing that evidence before a provider fix is an open task in [Lite feedback](../feedback/stockfish-web.md). Complete coaching is an admission condition for further study, not independent H17/H19 certification of every offered continuation.
+Four of the six predeclared Lite games have all pre-move hints and a complete final review. The two Advanced games retain three unavailable hint attempts and two unavailable reviews, with `No exact PV for Stockfish bestmove`. They are **not admitted to learning**. Their original failure objects lacked full raw transcripts. The current [transport contract](lite-opponent.md) captures failed raw UCI before close; that correction does not reconstruct missing old observations or complete these games. Complete coaching remains an admission condition for further study, not independent H17/H19 certification of every offered continuation.
 
 ## Audit and repeat procedure
 

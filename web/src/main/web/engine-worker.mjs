@@ -37,7 +37,7 @@ self.onmessage = ({ data }) => {
     const request = stockfishRequests.get(data.requestId);
     if (!request) return;
     stockfishRequests.delete(data.requestId);
-    if (data.error) request.reject(new Error(typeof data.error === 'string' ? data.error : data.error.message));
+    if (data.error) { const failure = new Error(typeof data.error === 'string' ? data.error : data.error.message); failure.evidence = data.evidence; request.reject(failure); }
     else request.resolve(data.result);
     return;
   }
@@ -145,7 +145,7 @@ async function respond({ id, type, resources, archive, checkpoint, review, ledge
       throw new TypeError("Invalid chess worker request");
     }
   } catch (failure) {
-    self.postMessage({ id, error: String(failure) });
+    self.postMessage({ id, error: String(failure), evidence: failure.evidence ?? null });
   }
 }
 

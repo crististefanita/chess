@@ -83,36 +83,32 @@ test('AI match requests exactly the three-line Stockfish allowance', async () =>
     assert.deepEqual(response, { state: 'APPLIED' });
 });
 
-test('Opponent retains the exact final root when a deeper completed leader differs', async () => {
-    const ctx = context();
-    const observed = result(ctx, [line('e2e4', 8)], [{ depth: 9, lines: [line('d2d4', 9)] }]);
+const opponentResult = (ctx, move) => ({ ...result(ctx, [line(move, 8)]), kind: 'ENGINE_BESTMOVE', lines: [], depth: 0, completeBatch: false });
+test('Opponent decision stays unscored and cannot be reused as exact coaching', async () => {
+    const ctx = context(); const observed = opponentResult(ctx, 'e2e4');
     const worker = createStockfishAnalysis({ engine: {}, analyze: async () => observed });
     const choice = await worker.chooseOpponentMove(ctx);
     assert.equal(choice.bestmove, 'e2e4');
-    assert.equal(choice.depth, 8);
-    assert.deepEqual(choice.lines[0].pv, ['e2e4']);
-    observed.lines[0].bound = 'LOWER';
-    await assert.rejects(worker.chooseOpponentMove(ctx), /no exact legal opponent move/);
+    assert.equal(choice.kind, 'ENGINE_BESTMOVE');
+    assert.equal(choice.depth, undefined);
+    assert.equal(choice.lines, undefined);
+    assert.throws(() => externalResult(ctx, observed, { depth: 8, lines: [] }), /completed exact/);
+    observed.bestmove = 'a1a8';
+    await assert.rejects(worker.chooseOpponentMove(ctx), /legal source-bound/);
 });
 
 test('Playable Stockfish opponent requests one full-strength line and returns only a legal root', async () => {
-    const ctx = { ...context(), legalMoves: ['e2e4', 'd2d4', 'c2c4'] };
-    const calls = [];
+    const ctx = { ...context(), legalMoves: ['e2e4', 'd2d4', 'c2c4'] }; const calls = [];
     const worker = createStockfishAnalysis({ engine: {}, analyze: async request => {
-        calls.push(request);
-        return result(ctx, [line('c2c4', 11)]);
+        calls.push(request); return opponentResult(ctx, 'c2c4');
     } });
     const choice = await worker.chooseOpponentMove(ctx);
     assert.equal(choice.bestmove, 'c2c4');
-    assert.equal(choice.depth, 11);
-    assert.deepEqual([calls.length, calls[0].nodes, calls[0].multiPV, calls[0].expectedPvCount], [1, 200_000, 1, 1]);
-
-    const invalid = createStockfishAnalysis({ engine: {}, analyze: async request => ({
-        ...result(ctx, [line('c2c4', 11)]), bestmove: 'a1a8',
-    }) });
-    await assert.rejects(invalid.chooseOpponentMove(ctx), /bestmove differs from exact PV|no exact legal opponent move/);
+    assert.equal(choice.kind, 'ENGINE_BESTMOVE');
+    assert.deepEqual([calls.length, calls[0].nodes, calls[0].multiPV, calls[0].expectedPvCount, calls[0].purpose], [1, 200_000, 1, 1, 'opponent']);
+    const wrongHistory = createStockfishAnalysis({ engine: {}, analyze: async () => ({ ...opponentResult(ctx,'c2c4'), position: {initialFen:'startpos',moves:['e2e4']} }) });
+    await assert.rejects(wrongHistory.chooseOpponentMove(ctx), /legal source-bound/);
 });
-
 test('Study applies an action once and uses the prepared revision, including same-position revisits', async () => {
     const ctx = context();
     let prepared = 0;

@@ -37,7 +37,16 @@ final class AndroidStockfish {
     /** Construction is lazy; asset verification, process startup and journal I/O run on the caller's search worker. */
     static StockfishCoaching coaching(Context context) {
         Context app = context.getApplicationContext();
-        return new StockfishCoaching(() -> open(app), (phase, result) -> record(app, phase, result));
+        return new StockfishCoaching(() -> open(app), new StockfishCoaching.Audit() {
+            public void observed(String phase, StockfishTransport.Search result) { record(app, phase, result); }
+            public void opponent(StockfishTransport.OpponentSearch result) {
+                recordEvent(app, "opponent-decision", result.decision().context(), result.decision().provider(),
+                        result.decision().json(), result.transcript(), null);
+            }
+            public void failed(StockfishTransport.Failure result) {
+                recordEvent(app, "failed:" + result.purpose(), result.context(), result.provider(), null, result.transcript(), result.error());
+            }
+        });
     }
 
     private static StockfishTransport open(Context context) {
@@ -131,24 +140,47 @@ final class AndroidStockfish {
                 receipt.put("completedDepthBatches", completed); receipt.put("bestmove", result.bestmove());
                 receipt.put("rawUCITranscript", result.transcript());
                 receipt.put("transcriptSha256", sha(result.transcript().getBytes(StandardCharsets.UTF_8)));
-                byte[] bytes = receipt.toString().getBytes(StandardCharsets.UTF_8);
-                if (bytes.length > 8 * 1_048_576) throw new IOException("Stockfish audit receipt exceeds its bound");
-                File directory = new File(context.getFilesDir(), "stockfish-audit");
-                ensureDirectory(directory);
-                File target = new File(directory, key + "-" + receiptID + ".json");
-                var atomic = new AtomicFile(target);
-                FileOutputStream out = null;
-                try {
-                    out = atomic.startWrite(); out.write(bytes); atomic.finishWrite(out); out = null;
-                } finally { if (out != null) atomic.failWrite(out); }
-                if (target.length() != bytes.length || !sha(bytes).equals(sha(target))) throw new IOException("Cannot retain the Stockfish audit receipt");
-                File[] files = directory.listFiles((dir, name) -> name.endsWith(".json"));
-                if (files == null) throw new IOException("Cannot enumerate the Stockfish audit journal");
-                Arrays.sort(files, Comparator.comparingLong(File::lastModified).thenComparing(File::getName));
-                for (int index = 0; index < files.length - MAX_RECEIPTS; index++) {
-                    if (!files[index].delete()) throw new IOException("Cannot bound the Stockfish audit journal");
-                }
+                store(context, receipt, key, receiptID);
             } catch (IOException | JSONException failed) { throw new IllegalStateException("Cannot save the actual Stockfish analysis receipt", failed); }
+        }
+    }
+
+    private static void recordEvent(Context context, String phase, ExternalEngineAnalysis.Context position,
+                                    ExternalEngineAnalysis.Provider provider, String decision, String transcript, String error) {
+        synchronized (JOURNAL_LOCK) {
+            try {
+                var receipt = new JSONObject();
+                String receiptID = UUID.randomUUID().toString();
+                String key = sha((position.contextKey() + "\n" + phase + "\n" + provider.buildSha256()).getBytes(StandardCharsets.UTF_8));
+                receipt.put("schema", 1); receipt.put("scope", "ACTUAL_ANDROID_STOCKFISH_DECISION_OR_FAILURE");
+                receipt.put("receiptID", receiptID); receipt.put("phase", phase); receipt.put("createdAtMillis", System.currentTimeMillis());
+                receipt.put("context", new JSONObject(position.json())); receipt.put("provider", new JSONObject(provider.json()));
+                if (decision != null) receipt.put("decision", new JSONObject(decision));
+                if (error != null) receipt.put("error", error);
+                receipt.put("networkSha256", NETWORK_SHA); receipt.put("rawUCITranscript", transcript);
+                receipt.put("transcriptSha256", sha(transcript.getBytes(StandardCharsets.UTF_8)));
+                store(context, receipt, key, receiptID);
+            } catch (IOException | JSONException failed) { throw new IllegalStateException("Cannot save Stockfish decision evidence", failed); }
+        }
+    }
+
+    private static void store(Context context, JSONObject receipt, String key, String receiptID) throws IOException, JSONException {
+        byte[] bytes = receipt.toString().getBytes(StandardCharsets.UTF_8);
+        if (bytes.length > 8 * 1_048_576) throw new IOException("Stockfish audit receipt exceeds its bound");
+        File directory = new File(context.getFilesDir(), "stockfish-audit");
+        ensureDirectory(directory);
+        File target = new File(directory, key + "-" + receiptID + ".json");
+        var atomic = new AtomicFile(target);
+        FileOutputStream out = null;
+        try {
+            out = atomic.startWrite(); out.write(bytes); atomic.finishWrite(out); out = null;
+        } finally { if (out != null) atomic.failWrite(out); }
+        if (target.length() != bytes.length || !sha(bytes).equals(sha(target))) throw new IOException("Cannot retain the Stockfish audit receipt");
+        File[] files = directory.listFiles((dir, name) -> name.endsWith(".json"));
+        if (files == null) throw new IOException("Cannot enumerate the Stockfish audit journal");
+        Arrays.sort(files, Comparator.comparingLong(File::lastModified).thenComparing(File::getName));
+        for (int index = 0; index < files.length - MAX_RECEIPTS; index++) {
+            if (!files[index].delete()) throw new IOException("Cannot bound the Stockfish audit journal");
         }
     }
 

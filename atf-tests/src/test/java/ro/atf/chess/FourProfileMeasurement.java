@@ -18,7 +18,7 @@ final class FourProfileMeasurement {
     static final com.fasterxml.jackson.databind.ObjectMapper JSON = LearningGameAudit.mapper();
     static final int CAP = 220;
     private record Chapter(String name, List<QuestCatalog.Quest> quests) { }
-    private record Pick(Move move, Object evidence) { }
+    record Pick(Move move, Object evidence) { }
 
     public static void main(String[] args) throws Exception {
         if (args.length != 4) throw new IllegalArgumentException("league|puzzles, external output, anchor executable, Lite JS");
@@ -177,13 +177,20 @@ final class FourProfileMeasurement {
         System.out.println("GAME "+id+" "+game.result()+" plies="+game.ply());
     }
 
-    private static StockfishCoaching coaching(String script,List<Object> audit) {
+    static StockfishCoaching coaching(String script,List<Object> audit) {
         var provider=new ExternalEngineAnalysis.Provider("stockfish-19.0.1-lite-single","19.0.1",LITE_SHA,LITE_SOURCE,
                 "{\"threads\":1,\"hashMb\":32,\"nodes\":200000,\"limitStrength\":false}");
         return new StockfishCoaching(()-> {
             try{return StockfishTransport.process(new ProcessBuilder("node",script).start(),provider,200000,1);}
             catch(IOException e){throw new UncheckedIOException(e);}
-        },(phase,search)->audit.add(Map.of("phase",phase,"search",search)));
+        },new StockfishCoaching.Audit() {
+            public void observed(String phase,StockfishTransport.Search search){audit.add(Map.of("phase",phase,"search",search));}
+            public void opponent(StockfishTransport.OpponentSearch result){
+                try { audit.add(Map.of("phase","opponent-decision","opponent",Map.of("decision",JSON.readTree(result.decision().json()),"transcript",result.transcript()))); }
+                catch(IOException failure){throw new UncheckedIOException(failure);}
+            }
+            public void failed(StockfishTransport.Failure failure){audit.add(Map.of("phase","failed","failure",failure));}
+        });
     }
 
     private static void puzzles(Path out,String run,String profile,String lite) throws Exception {
@@ -244,7 +251,7 @@ final class FourProfileMeasurement {
         return value;
     }
     static void write(Path path,Object value)throws Exception{Files.writeString(path,JSON.writerWithDefaultPrettyPrinter().writeValueAsString(value),StandardOpenOption.CREATE_NEW);}
-    private static String pgn(String id,String profile,Side side,int anchor,ChessMatch game) {
+    static String pgn(String id,String profile,Side side,int anchor,ChessMatch game) {
         String result=switch(game.result()){case WHITE_WINS->"1-0";case BLACK_WINS->"0-1";case IN_PROGRESS->"*";default->"1/2-1/2";};
         var out=new StringBuilder("[Event \"J7 four-profile diagnostic\"]\n[Site \"offline\"]\n[GameId \"").append(id)
                 .append("\"]\n[White \"").append(side==Side.WHITE?profile:"SF19-"+anchor).append("\"]\n[Black \"")
@@ -253,7 +260,7 @@ final class FourProfileMeasurement {
         return out.append(result).append('\n').toString();
     }
     /** Captures the complete original exchange, including the requested node budget and bestmove. */
-    private static final class Uci implements AutoCloseable {
+    static final class Uci implements AutoCloseable {
         final Process child;final BufferedWriter input;final BlockingQueue<String> lines=new LinkedBlockingQueue<>();
         Uci(Process child)throws Exception {
             this.child=child;input=new BufferedWriter(new OutputStreamWriter(child.getOutputStream(),StandardCharsets.UTF_8));

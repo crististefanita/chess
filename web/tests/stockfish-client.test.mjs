@@ -1,10 +1,31 @@
 import { assert, test } from './support/atf-node.mjs';
 import { StockfishClient, STOCKFISH_PROVIDER } from '../src/main/web/stockfish-client.mjs';
 import { normalizeAnalysisRequest, parseInfoLine, parseBestmove, StockfishIterations } from '../src/main/web/stockfish-protocol.mjs';
+import { readFile } from 'node:fs/promises';
 
 const initial = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const request = (extra = {}) => ({ initialFen: 'startpos', moves: [], rootFen: initial,
     nodes: 200_000, multiPV: 1, expectedPvCount: 1, ...extra });
+
+test('Recorded lower-bound bestmoves are playable decisions but remain unavailable as exact analysis', async () => {
+    const fixtures=JSON.parse(await readFile(new URL('../../atf-tests/src/test/resources/stockfish-opponent-stops.json',import.meta.url),'utf8'));
+    for(const fixture of fixtures.cases) {
+        const Worker=workerType({search: worker=>worker.emit(...fixture.rows)});
+        const strict=new StockfishClient({WorkerCtor:Worker});
+        await assert.rejects(strict.analyze(request()), error=>{
+            assert.match(error.evidence.rawUCITranscript.map(row=>row.line??row.text??JSON.stringify(row)).join('\n'),/lowerbound/);
+            return error.code==='STOCKFISH_NO_EXACT_PV';
+        });
+        strict.dispose();
+        const client=new StockfishClient({WorkerCtor:Worker});
+        const observed=await client.analyze(request({purpose:'opponent'}));
+        assert.equal(observed.bestmove,fixture.bestmove);
+        assert.equal(observed.kind,'ENGINE_BESTMOVE');
+        assert.deepEqual(observed.lines,[]);
+        assert.equal(observed.completeBatch,false);
+        client.dispose();
+    }
+});
 const handshake = [
     'id name Stockfish 19', 'id author The Stockfish developers',
     'option name Threads type spin default 1 min 1 max 1', 'option name Hash type spin default 16 min 1 max 1024',

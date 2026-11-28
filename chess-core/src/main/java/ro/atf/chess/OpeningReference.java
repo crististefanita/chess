@@ -39,7 +39,7 @@ public final class OpeningReference {
     private List<Move> movesFor(String prefix, ChessPosition position) {
         var entry = entries.get(prefix);
         if (entry == null || !entry.position().sameForRepetition(position)) return List.of();
-        return entry.lines().stream().map(TacticalAnalysis.Variation::move).toList();
+        return HardCollections.copyList(entry.lines().stream().map(TacticalAnalysis.Variation::move).collect(Collectors.toList()));
     }
 
     MatchHint analyze(OpeningCatalog.Opening opening, int ply, Supplier<MatchHint> live) {

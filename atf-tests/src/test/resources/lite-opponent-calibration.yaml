@@ -1,0 +1,17 @@
+schema: 1
+anchor-elo: 3190
+anchor-nodes: [60000, 240000]
+fallback-low-nodes: 15000
+fallback-high-nodes: 4000000
+target-score: 0.5
+eligible-score-low: 0.2
+eligible-score-high: 0.8
+pilot-families: 2
+final-families: 5
+final-prefix-plies: [2, 4, 6, 8]
+prior-attempted-games: 46
+excluded-families: [caro-kann, catalan-open, english-four-knights, french, italian, kings-indian, london]
+max-total-games: 54
+max-plies: 240
+bootstrap-samples: 20000
+bootstrap-seed: 41273

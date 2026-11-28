@@ -74,7 +74,9 @@ export class StockfishClient {
           this._send(job.request.goCommand);
           const ending = await finished;
           if (job.settled || this._disposed) continue;
-          const collected = job.collector.finish(ending.bestmove);
+          const collected = job.request.purpose === 'opponent'
+            ? { kind: 'ENGINE_BESTMOVE', depth: 0, completeBatch: false, lines: Object.freeze([]) }
+            : job.collector.finish(ending.bestmove);
           const request = job.request;
           this._resolve(job, Object.freeze({
             providerID: STOCKFISH_PROVIDER.id, version: STOCKFISH_PROVIDER.version, buildSha256: STOCKFISH_PROVIDER.buildSha256,
@@ -256,6 +258,9 @@ export class StockfishClient {
   }
   _reject(job, error) {
     if (job.settled) return;
+    error.evidence ??= Object.freeze({ purpose: job.request.purpose, rootFen: job.request.rootFen,
+      initialFen: job.request.initialFen, moves: job.request.moves, requestedNodes: job.request.nodes,
+      provider: STOCKFISH_PROVIDER, rawUCITranscript: frozenTranscript([...this._initTranscript, ...job.transcript]) });
     job.settled = true; job.request.signal?.removeEventListener("abort", job.onAbort); job.reject(error);
   }
 }

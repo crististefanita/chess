@@ -2,6 +2,7 @@ import { assert, test } from './support/atf-node.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { runtimeDirectory } from '../tools/package-web.mjs';
 import { NodeStockfishWorker } from './support/node-stockfish-worker.mjs';
 
@@ -23,7 +24,10 @@ test('Compiled Web ports use the real pinned WASM for hints, openings and persis
         const observed = await client.analyze(request); requests.push(observed);
         assert.equal(observed.providerID, 'stockfish-19.0.1-lite-single');
         assert.equal(observed.options.limitStrength, false);
-        assert.ok(observed.lines.length > 0);
+        if (request.purpose === 'opponent') {
+            assert.equal(observed.kind, 'ENGINE_BESTMOVE');
+            assert.equal(observed.lines.length, 0);
+        } else assert.ok(observed.lines.length > 0);
         return observed;
     } });
     const parse = JSON.parse;
@@ -109,6 +113,16 @@ test('Compiled Web ports use the real pinned WASM for hints, openings and persis
         assert.equal(engine.validateExternalOpponentMove(opponentCheckpoint, JSON.stringify(selectedMove)), selectedMove.bestmove);
         assert.equal(requests.at(-1).requestedMultiPV, 1, 'actual opponent request is independent of three-line coaching');
         assert.equal(requests.at(-1).requestedNodes, 200_000);
+        const stops=JSON.parse(await readFile(new URL('../../atf-tests/src/test/resources/stockfish-opponent-stops.json',import.meta.url),'utf8'));
+        for(const stop of stops.cases) {
+            const checkpoint=engine.canonicalCheckpoint(stop.checkpoint);
+            const prepared=parse(engine.prepareExternalOpponentMove(checkpoint));
+            const decision=await coaching.chooseOpponentMove(prepared.context);
+            assert.equal(decision.bestmove,stop.bestmove);
+            assert.equal(decision.depth,undefined);
+            assert.equal(decision.lines,undefined);
+            assert.equal(engine.validateExternalOpponentMove(checkpoint,JSON.stringify(decision)),stop.bestmove);
+        }
         assert.equal(children.length, 1);
     } finally {
         for (const child of children) {

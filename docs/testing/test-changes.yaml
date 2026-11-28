@@ -2354,3 +2354,43 @@ testChanges:
     test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
     contract: "Preserve all 25 audited opening controller cases and add the replay-only one-row contract for three equal-width hint selectors at four source widths, without changing wrapping elsewhere"
     allowDelete: false
+
+  - id: LITE-OPPONENT-UNSCORED-CONTRACT
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
+    test: ro.atf.chess.StockfishOpponentModeComponentTest#recordedCatalanAndPetroffBoundsPermitPlayButNeverExactCoaching
+    contract: "Preserve opponent selection, resume, book precedence and failure isolation; replace the incorrect exact-score prerequisite only for legal typed opponent decisions, with both real stopped contexts and strict coaching negatives"
+    allowDelete: false
+
+  - id: LITE-REAL-WEB-ASSERTIONS
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#refusesForeignEmptyAndReplacedReceipts
+    contract: "Retain original Node assertion verdicts and all prior fixtures; add the bound-only playing fixtures and reject missing or substituted native evidence"
+    allowDelete: false
+
+  - id: LITE-ANDROID-PACKAGE-BYTES
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+    test: ro.atf.chess.AndroidStockfishCoachingTest#sourceLicenceAndPackagedRecipeKeepTheirPinnedBytes
+    contract: "Retain all five provider and presentation cases; require the source-attested licence and byte-identical packaged build recipe across Windows checkouts"
+    allowDelete: false
+
+  - id: LITE-LEDGER-BACKWARD-COMPATIBILITY
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+    test: ro.atf.chess.LiteLeagueEvidenceTest#allPlannedGamesReplayAndFinalRatingExcludesPilotFamilies
+    contract: "Keep old exact-scored decision receipts readable and qualify new typed unscored decisions by legal full-history replay, provider and raw commands; do not alter original outcomes"
+    allowDelete: false
+
+  - id: LITE-COLLECTOR-ORIGINAL-OBSERVATIONS
+    base: "39a1effd690b789a08b711d62961eb673202bccb"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+    test: ro.atf.chess.LiteLeagueEvidenceTest#allPlannedGamesReplayAndFinalRatingExcludesPilotFamilies
+    contract: "Retain original Native and historical scored observations; add distinct opponent-decision and failure receipts, and independently replay the bounded pilot/final collection"
+    allowDelete: false

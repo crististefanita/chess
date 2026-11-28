@@ -18,6 +18,19 @@ import static ro.atf.chess.ChessPosition.Move.fromUci;
 class AndroidStockfishCoachingTest {
     @TempDir Path compiled;
 
+    @Test void sourceLicenceAndPackagedRecipeKeepTheirPinnedBytes(Checks c) throws Exception {
+        var root=ProjectRoot.locate();
+        var assets=root.resolve("android/app/src/main/assets/stockfish");
+        c.same("The licence matches the original pinned corresponding source",
+                "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                FourProfileMeasurement.sha(Files.readAllBytes(assets.resolve("COPYING.txt"))));
+        c.same("The packaged build recipe matches the executed recipe byte-for-byte",
+                FourProfileMeasurement.sha(Files.readAllBytes(assets.resolve("source/Build-Stockfish.ps1"))),
+                FourProfileMeasurement.sha(Files.readAllBytes(root.resolve("android/tools/Build-Stockfish.ps1"))));
+        c.same("Fresh Windows checkouts preserve recipe bytes",true,
+                Files.readString(root.resolve(".gitattributes")).contains("android/tools/Build-Stockfish.ps1 -text"));
+    }
+
     @Test void allOpeningPrefixesReachTheProviderWithTheirCompleteHistory(Checks c) throws Exception {
         try (var loader = presentation(c)) {
             var type = loader.loadClass("ro.atf.chess.android.CoachingPresentation");

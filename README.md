@@ -4,6 +4,8 @@ Chess Lab lets you play chess against AI, solve puzzles and study openings on An
 
 The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints, the evaluation bar and Game Review on both platforms. Native Hard improvement follows a separate [A/B and Elo protocol](docs/testing/hard-ab-elo.md).
 
+[Stockfish Lite reliability and Elo calibration](docs/testing/lite-opponent.md) documents playable unscored decisions, exact coaching, the focused component suite and the bounded pilot/final measurement.
+
 <a id="play"></a>
 <a id="jocul"></a>
 

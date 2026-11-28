@@ -127,6 +127,16 @@ class FourProfileEvidenceTest {
                 } else {
                     boolean found=false;
                     for(var value:evidence)if(value.path("phase").asText().equals("opponent-decision")) {
+                        if(value.has("opponent")) {
+                            var observed=value.path("opponent");
+                            var decision=ExternalEngineAnalysis.opponent(game,observed.path("decision").toString());
+                            String raw=observed.path("transcript").asText();
+                            require(decision.bestmove().equals(move.uci())&&raw.contains("< bestmove "+move.uci()),"Changed unscored opponent decision");
+                            require(decision.provider().buildSha256().equals(FourProfileMeasurement.LITE_SHA)
+                                    &&raw.contains("> position startpos moves "+FourProfileMeasurement.uci(game.moveHistory()))
+                                    &&raw.contains("> setoption name MultiPV value 1")&&raw.contains("> go nodes 200000"),"Changed Lite provider, history or playing policy");
+                            found=true;continue;
+                        }
                         var search=value.path("search");
                         require(search.path("bestmove").asText().equals(move.uci())&&search.path("transcript").asText().contains("bestmove "+move.uci()),"Changed Lite root or UCI");
                         var batch=search.path("batch");
@@ -142,7 +152,7 @@ class FourProfileEvidenceTest {
                 require(actor.equals("ANCHOR")&&evidence.isArray(),"Foreign anchor actor");
                 String raw=evidence.toString();
                 require(raw.contains("> position startpos moves "+FourProfileMeasurement.uci(game.moveHistory()))
-                        &&raw.contains("> go nodes 6000")&&raw.contains("< bestmove "+move.uci()),"Changed original anchor command or choice");
+                        &&raw.contains("> go nodes "+result.path("anchorNodes").asInt(6000))&&raw.contains("< bestmove "+move.uci()),"Changed original anchor command or choice");
             }
             game=game.play(move);
         }
