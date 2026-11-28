@@ -50,12 +50,7 @@ class ReleaseGovernanceTest {
         }
     }
 
-    private Path withoutAssertions(Path extent, String file) throws IOException {
-        var report = Jsoup.parse(extent, "UTF-8");
-        report.outputSettings().prettyPrint(false);
-        report.select(".atf-ui-assertions").remove();
-        return Files.writeString(folder.resolve(file), report.outerHtml());
-    }
+
 
     @Test void committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering(Checks check) throws Exception {
         Path root = ProjectRoot.locate();
