@@ -100,6 +100,39 @@ final class LearningGameAudit {
     static String digest(Body body) {return HardLeagueAudit.digest(HardLeagueAudit.canonical(JSON.valueToTree(body)).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
     static ObjectMapper mapper() {
         var module=new SimpleModule();
+        module.addDeserializer(MatchSetup.class,new com.fasterxml.jackson.databind.JsonDeserializer<>() {
+            @Override public MatchSetup deserialize(com.fasterxml.jackson.core.JsonParser input,com.fasterxml.jackson.databind.DeserializationContext context)throws java.io.IOException {
+                com.fasterxml.jackson.databind.JsonNode value=input.readValueAsTree();
+                var fields=new java.util.HashSet<String>();value.fieldNames().forEachRemaining(fields::add);
+                if(!fields.containsAll(java.util.Set.of("humanSide","level","analysisEnabled"))
+                        ||!java.util.Set.of("humanSide","level","analysisEnabled","opponentName","opponentEngine").containsAll(fields)
+                        ||!value.path("analysisEnabled").isBoolean()
+                        ||value.has("opponentName")&&!value.path("opponentName").isTextual()
+                        ||value.has("opponentEngine")&&!value.path("opponentEngine").isTextual())
+                    throw com.fasterxml.jackson.databind.JsonMappingException.from(input,"Invalid versioned match setup");
+                try {
+                    var side=ChessPosition.Side.valueOf(value.path("humanSide").asText());
+                    var level=MatchSetup.Level.valueOf(value.path("level").asText());
+                    return new MatchSetup(side,level,value.path("analysisEnabled").booleanValue(),
+                            value.has("opponentName")?value.path("opponentName").textValue():MatchOpponentName.forLevel(level),
+                            value.has("opponentEngine")?MatchSetup.OpponentEngine.valueOf(value.path("opponentEngine").textValue()):MatchSetup.OpponentEngine.NATIVE);
+                } catch(IllegalArgumentException invalid) {throw com.fasterxml.jackson.databind.JsonMappingException.from(input,"Invalid versioned match setup",invalid);}
+            }
+        });
+        module.addSerializer(MatchSetup.class,new com.fasterxml.jackson.databind.JsonSerializer<>() {
+            @Override public void serialize(MatchSetup value,com.fasterxml.jackson.core.JsonGenerator output,com.fasterxml.jackson.databind.SerializerProvider provider)throws java.io.IOException {
+                // Historical frame checkpoints already encode their implicit Native/default-name setup.
+                Object owner=output.currentValue();String checkpoint=owner instanceof Frame frame?frame.checkpoint():"";
+                while(checkpoint.startsWith("5|")||checkpoint.startsWith("4|")){var parts=checkpoint.split("\\|",3);checkpoint=parts.length==3?parts[2]:"";}
+                boolean implicitNative=owner instanceof Frame&&!checkpoint.startsWith("7|")&&value.opponentEngine()==MatchSetup.OpponentEngine.NATIVE;
+                boolean implicitName=implicitNative&&!checkpoint.startsWith("6|")&&value.opponentName().equals(MatchOpponentName.forLevel(value.level()));
+                output.writeStartObject();output.writeStringField("humanSide",value.humanSide().name());output.writeStringField("level",value.level().name());
+                output.writeBooleanField("analysisEnabled",value.analysisEnabled());
+                if(!implicitName)output.writeStringField("opponentName",value.opponentName());
+                if(!implicitNative)output.writeStringField("opponentEngine",value.opponentEngine().name());
+                output.writeEndObject();
+            }
+        });
         module.addKeySerializer(ChessPosition.Move.class,new com.fasterxml.jackson.databind.JsonSerializer<>() {
             @Override public void serialize(ChessPosition.Move value,com.fasterxml.jackson.core.JsonGenerator output,com.fasterxml.jackson.databind.SerializerProvider provider)throws java.io.IOException{output.writeFieldName(value.uci());}
         });

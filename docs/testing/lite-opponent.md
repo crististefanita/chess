@@ -27,6 +27,8 @@ $site este buildul Web extern calificat. Fără el, proba compilată este omisă
 
 Importul celor patru profiluri, obiectivele de calitate explicit nerezolvate și importul ligii Lite sunt audituri etichetate benchmark. Se execută explicit sau prin suitele lor; o colecție istorică absentă nu produce componente de produs omise la calificare. CalibrationSuiteSelectionTest descoperă planurile JUnit reale și protejează ambele limite. Probele Web compilat/proces gazdă păstrează intrări explicite.
 
+Cadrele istorice de învățare își păstrează checkpointul și amprenta canonică. Mapperul citește setup-ul Native/numele implicit fără producător inventat; câmpurile moderne explicite sunt validate și contribuie la identitate. Componentele resping motor null/necunoscut și înlocuirea Native istoric cu Lite. Contractul meniului Android verifică toate patru opțiunile în ordinea consumată. Sunt corecții de compatibilitate ale auditului/testelor; algoritmii de joc rămân neschimbați.
+
 ## Regresie Android semnată
 
 Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaugă opt aserțiuni separate pentru adversar, din aceleași două fixture-uri. Octeții Android/componentă trebuie să coincidă. Importul respinge context/transcript schimbat, scor inventat și verdict original eșuat. Extent păstrează întregul rezultat brut; decizia de joc nu califică evaluarea exactă.

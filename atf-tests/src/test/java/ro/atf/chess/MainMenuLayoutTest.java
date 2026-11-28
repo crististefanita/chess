@@ -150,7 +150,7 @@ class MainMenuLayoutTest {
         var arrays = read("values/match_arrays.xml").getElementsByTagName("string-array");
         check.same("Seat choices map in White, Black, Random order", List.of("@string/white", "@string/black", "@string/match_random_color"),
                 items((Element) arrays.item(0)));
-        check.same("AI choices map from Basic to Hard", List.of("@string/match_basic", "@string/match_advanced", "@string/match_hard"),
+        check.same("AI choices retain Native levels then the distinct Stockfish Lite opponent", List.of("@string/match_basic", "@string/match_advanced", "@string/match_hard", "@string/match_stockfish_lite"),
                 items((Element) arrays.item(1)));
         for (int index = 0; index < spinners.getLength(); index++) {
             var spinner = (Element) spinners.item(index);

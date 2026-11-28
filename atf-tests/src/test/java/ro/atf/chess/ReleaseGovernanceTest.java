@@ -365,13 +365,13 @@ class ReleaseGovernanceTest {
                 .replace("## Ediția publicată", "## Published Release");
         check.same("The English Game section is accepted", List.of(BASE + "tag/v0.1.0", URL),
                 ReleaseEvidence.gameLinks(english));
-        check.same("An introductory section cannot precede the download", "Jocul must be the first section",
+        check.same("An introductory section cannot precede the download", "Game must be the first section",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("Șah și studiu.", "## Introducere\n\nȘah și studiu."))));
-        check.same("Prose appended to a link is rejected", "Jocul must contain only the APK and browser links",
+        check.same("Prose appended to a link is rejected", "Game must contain only the APK and browser links",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace(URL + ")", URL + ") — APK Android semnat."))));
         check.same("A label cannot carry integrity metadata", "Integrity metadata belongs in the release evidence",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("[APK]", "[APK SHA-256]"))));
-        check.same("A paragraph between game links is rejected", "Jocul must contain only the APK and browser links",
+        check.same("A paragraph between game links is rejected", "Game must contain only the APK and browser links",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("- [APK]", "Descarcă aici.\n\n- [APK]"))));
         check.same("A duplicate download section is rejected", "Duplicate Jocul section",
                 decision(() -> ReleaseEvidence.gameLinks(README + "\n## Jocul\n")));
@@ -393,9 +393,9 @@ class ReleaseGovernanceTest {
                     "The online game must open the repository's main menu on GitHub Pages",
                     decision(() -> ReleaseEvidence.gameLinks(README.replace(PAGES_HOME, route))));
         }
-        check.same("The APK link must be first", "Jocul must start with the canonical APK link",
+        check.same("The APK link must be first", "Game must start with the canonical APK link",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("- [APK](" + URL + ")\n" + PLAY, PLAY + "\n- [APK](" + URL + ")"))));
-        check.same("A third link in Jocul is rejected", "Jocul must contain only the APK and browser links",
+        check.same("A third link in Jocul is rejected", "Game must contain only the APK and browser links",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace(PLAY, PLAY + "\n" + EDITION))));
         check.same("The edition notes cannot point at another release", "The published edition must match the APK",
                 decision(() -> ReleaseEvidence.gameLinks(README.replace("/tag/v0.1.0", "/tag/v0.0.9"))));
@@ -443,12 +443,12 @@ class ReleaseGovernanceTest {
         var hints = ReleaseRag.retrieve(root, List.of("chess-core/src/main/java/ro/atf/chess/MatchHint.java",
                 "android/app/src/main/java/ro/atf/chess/android/MatchAnalysisView.java"));
         check.same("Shared hints cite both signed Android journeys once",
-                List.of("MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest și BoardSanity -AnalysisOnly -IncludeManualAnalysis"),
+                List.of("MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest and BoardSanity -AnalysisOnly -IncludeManualAnalysis"),
                 hints.stream().filter(item -> item.heading().equals("## Partidă și istoric")).map(ReleaseRag.Citation::check).toList());
         var tactics = ReleaseRag.retrieve(root, List.of("chess-core/src/main/resources/tactics.yaml",
                 "chess-core/src/main/java/ro/atf/chess/QuestRewards.java"));
         check.same("The new catalog and reward policy cite their specific verification",
-                List.of("TacticsCatalogTest și verify-tactics.cjs", "QuestRewardsTest și MainMenuLayoutTest"),
+                List.of("TacticsCatalogTest and verify-tactics.cjs", "QuestRewardsTest and MainMenuLayoutTest"),
                 tactics.stream().filter(item -> item.heading().equals("## Tactică și punctaj")).map(ReleaseRag.Citation::check).toList());
         var steps = ReleaseRag.workflow(root);
         check.same("The release workflow includes all nine required steps", List.of(1, 2, 3, 4, 5, 6, 7, 8, 9),
@@ -496,7 +496,7 @@ class ReleaseGovernanceTest {
             var citations = ReleaseRag.retrieve(root, List.of(source));
             var ai = citations.stream().filter(citation -> citation.path().equals("docs/board/ai-quality.md")).toList();
             check.same(source + " cites Hard-transfer, history and external AI controls",
-                    List.of("HardQuestTransferBenchmarkTest, RookEndgameHistoryTest și ChessBenchmarkSuite: Stockfish și liga offline"),
+                    List.of("HardQuestTransferBenchmarkTest, RookEndgameHistoryTest and ChessBenchmarkSuite: Stockfish and the offline league"),
                     ai.stream().map(ReleaseRag.Citation::check).toList());
         }
         check.same("A multi-file AI diff cites the protocol once", 1L,
@@ -512,7 +512,7 @@ class ReleaseGovernanceTest {
             var result = ReleaseRag.retrieve(root, List.of(path));
             check.same(path + " indică verificările bugetului adaptiv", true,
                     result.stream().anyMatch(citation -> citation.path().equals("docs/testing/README.md")
-                            && citation.check().equals("HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest și RookEndgameHistoryTest")));
+                            && citation.check().equals("HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest and RookEndgameHistoryTest")));
             check.same(path + " cere și verificarea externă a forței de joc", true,
                     result.stream().anyMatch(citation -> citation.path().equals("docs/board/ai-quality.md")));
         }
@@ -552,7 +552,7 @@ class ReleaseGovernanceTest {
         var citations = ReleaseRag.retrieve(ProjectRoot.locate(), paths).stream()
                 .filter(citation -> citation.heading().equals("## Deschideri")).toList();
         check.same("Opening changes cite the component and Android release tests once",
-                List.of("OpeningLessonTest și BoardSanity -IncludeOpenings"),
+                List.of("OpeningLessonTest and BoardSanity -IncludeOpenings"),
                 citations.stream().map(ReleaseRag.Citation::check).toList());
     }
 
@@ -574,7 +574,7 @@ class ReleaseGovernanceTest {
                 "android/app/src/main/java/ro/atf/chess/android/GameReviewWorkspace.java", nativeHarness);
         var root = ProjectRoot.locate();
         String reviewCheck = "GameReviewTest, GameReviewTimelineTest, GameReviewLayoutTest, GameReviewGraphLayoutTest, "
-                + "GameReviewGovernanceTest, MatchStoreTest și BoardSanity -Distribution -GameReviewOnly";
+                + "GameReviewGovernanceTest, MatchStoreTest and BoardSanity -Distribution -GameReviewOnly";
         for (var path : paths) {
             check.same(path + " reaches the Game Review verification by itself", 1L,
                     ReleaseRag.retrieve(root, List.of(path)).stream()
@@ -600,11 +600,11 @@ class ReleaseGovernanceTest {
                         && citation.check().contains("GameReviewTimelineTest, GameReviewLayoutTest")
                         && citation.check().contains("BoardSanity -Distribution -GameReviewOnly")));
         check.same("The analysis-board route names theory, geometry and the signed manual probe",
-                List.of("OpeningTheoryTest, GameReviewLayoutTest și BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis"),
+                List.of("OpeningTheoryTest, GameReviewLayoutTest and BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis"),
                 inventory.citations().stream().filter(citation -> citation.heading().equals("## Tablă de analiză"))
                         .map(ReleaseRag.Citation::check).toList());
         check.same("The shared surface also requires the signed compact language probe",
-                List.of("GameReviewLayoutTest și BoardSanity -Distribution -ReplayCompactOnly"),
+                List.of("GameReviewLayoutTest and BoardSanity -Distribution -ReplayCompactOnly"),
                 inventory.citations().stream().filter(citation -> citation.heading().equals("## Redare comună pe ecran compact"))
                         .map(ReleaseRag.Citation::check).toList());
     }
@@ -616,7 +616,7 @@ class ReleaseGovernanceTest {
         for (var path : paths) {
             var citations = ReleaseRag.retrieve(root, List.of(path));
             check.same(path + " cites the independent tactical corpus owner and tests",
-                    List.of("QuestCatalogTest, TacticsCatalogTest și HardQuestTransferBenchmarkTest"),
+                    List.of("QuestCatalogTest, TacticsCatalogTest and HardQuestTransferBenchmarkTest"),
                     citations.stream().filter(citation -> citation.path().equals("docs/board/quest-curation.md")
                             && citation.heading().equals("## Antrenament tactic și lot de verificare"))
                             .map(ReleaseRag.Citation::check).toList());
@@ -635,7 +635,7 @@ class ReleaseGovernanceTest {
         var result = ReleaseRag.inspect(ProjectRoot.locate(), paths);
         check.same("Both storage layers have release guidance", paths, result.covered());
         check.same("The progress contract selects the component, receipt and restart probes",
-                List.of("QuestStoreTest, AndroidReceiptTest și BoardSanity la restart"),
+                List.of("QuestStoreTest, AndroidReceiptTest and BoardSanity after restart"),
                 result.citations().stream().filter(citation -> citation.heading().equals("## Progresul problemelor"))
                         .map(ReleaseRag.Citation::check).toList());
     }
@@ -648,13 +648,13 @@ class ReleaseGovernanceTest {
                 "atf-tests/src/test/resources/ai-anchor.yaml", "atf-tests/src/test/resources/ai-anchor-observations.yaml");
         var citations = ReleaseRag.retrieve(ProjectRoot.locate(), paths);
         check.same("Manual board changes require the native and component checks once",
-                List.of("AnalysisLineTest, MainMenuLayoutTest și BoardSanity -ManualAnalysisOnly"),
+                List.of("AnalysisLineTest, MainMenuLayoutTest and BoardSanity -ManualAnalysisOnly"),
                 citations.stream().filter(item -> item.heading().equals("## Tablă de analiză")).map(ReleaseRag.Citation::check).toList());
         check.same("Anchor observations and protocol changes cite the same independent calibration",
-                List.of("AiAnchorBenchmarkTest și GameReviewGovernanceTest"),
+                List.of("AiAnchorBenchmarkTest and GameReviewGovernanceTest"),
                 citations.stream().filter(item -> item.heading().equals("### Rezultatele ancorei externe")).map(ReleaseRag.Citation::check).toList());
         check.same("Progress changes cite their component and native restart evidence",
-                List.of("QuestStoreTest, AndroidReceiptTest și BoardSanity la restart"),
+                List.of("QuestStoreTest, AndroidReceiptTest and BoardSanity after restart"),
                 citations.stream().filter(item -> item.heading().equals("## Progresul problemelor")).map(ReleaseRag.Citation::check).toList());
     }
 

@@ -9,6 +9,33 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class LearningGameAuditTest {
+    @Test void versionedSetupsPreserveLegacyDefaultsAndExplicitEngineIdentity(Checks check)throws Exception {
+        var mapper=LearningGameAudit.mapper();String old="{\"humanSide\":\"WHITE\",\"level\":\"HARD\",\"analysisEnabled\":true}";
+        var setup=mapper.readValue(old,MatchSetup.class);
+        check.same("Old setup retains its implied Native engine",MatchSetup.OpponentEngine.NATIVE,setup.opponentEngine());
+        check.same("Old setup resolves the historical level's default name",MatchOpponentName.forLevel(setup.level()),setup.opponentName());
+        var current=new MatchSetup(ChessPosition.Side.WHITE,MatchSetup.Level.HARD,true,"Atlas",MatchSetup.OpponentEngine.STOCKFISH_LITE);
+        check.same("An explicit external engine and name survive JSON roundtrip",current,mapper.readValue(mapper.writeValueAsString(current),MatchSetup.class));
+        var raw=(com.fasterxml.jackson.databind.node.ObjectNode)mapper.readTree(old);
+        for(String bad:List.of("UNKNOWN","null")) {
+            var changed=raw.deepCopy();if(bad.equals("null"))changed.putNull("opponentEngine");else changed.put("opponentEngine",bad);
+            check.rejects("A present invalid engine cannot silently become Native: "+bad,com.fasterxml.jackson.core.JsonProcessingException.class,
+                    ()->mapper.treeToValue(changed,MatchSetup.class));
+        }
+        raw.put("unknownField",true);
+        check.rejects("Unknown setup fields remain rejected",com.fasterxml.jackson.core.JsonProcessingException.class,()->mapper.treeToValue(raw,MatchSetup.class));
+        try(var in=getClass().getResourceAsStream("/learning-frame-before-coaching.yaml")) {
+            var original=mapper.readTree(in);var observed=mapper.treeToValue(original,LearningGameAudit.Envelope.class);
+            check.same("The original legacy envelope digest survives the setup migration",observed.digest(),LearningGameAudit.digest(observed.body()));
+            var changed=(com.fasterxml.jackson.databind.node.ObjectNode)original.deepCopy();
+            ((com.fasterxml.jackson.databind.node.ObjectNode)changed.path("body").path("before").path("setup")).put("opponentEngine","STOCKFISH_LITE");
+            var foreign=mapper.treeToValue(changed,LearningGameAudit.Envelope.class);
+            check.same("A real external-engine field participates in the original digest",false,observed.digest().equals(LearningGameAudit.digest(foreign.body())));
+            var frame=foreign.body().before();
+            check.rejects("An external engine cannot borrow a legacy Native history",IllegalArgumentException.class,
+                    ()->LearningGameAudit.validate(List.of(foreign),frame.identity(),frame.caseId(),frame.initialFen()));
+        }
+    }
     private static final String FEN="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     private static final LearningGameAudit.Identity ID=new LearningGameAudit.Identity("component-audit","a".repeat(40),"b".repeat(64),"c".repeat(64));
     @Test void optionalNativeMetadataPreservesLegacyBytesAndNewObservations(Checks check) throws Exception {
