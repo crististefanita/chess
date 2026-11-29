@@ -14,6 +14,20 @@ import org.w3c.dom.Element;
 class MainMenuLayoutTest {
     private static final Path RES = ProjectRoot.locate().resolve("android/app/src/main/res");
 
+    @Test void compactWebHomeKeepsEnlargedTextAndAccessibleTargets(Checks check) throws Exception {
+        String css = java.nio.file.Files.readString(ProjectRoot.locate().resolve("web/src/main/web/game-review.css"));
+        int compact = css.indexOf("@media (max-width: 480px) and (max-height: 700px)");
+        check.same("Compact spacing is limited to short narrow windows", true, compact >= 0);
+        String rules = css.substring(compact, css.indexOf(".review-import-tools", compact));
+        check.same("Enlarged text keeps the inherited button font", false, rules.contains("font-size: 1rem"));
+        check.same("Compact menu targets retain at least 48 CSS pixels", true,
+                rules.contains("min-height: 48px; min-block-size: 48px"));
+        check.same("Compact Home uses spacing rather than clipping or hidden actions", false,
+                rules.contains("overflow: hidden") || rules.contains("display: none"));
+        check.same("Profile actions remain in the common menu", true,
+                css.contains(".home-profile { grid-template-columns: minmax(0, 1fr) auto; }"));
+    }
+
     @Test void offersChaptersAndLocalPlayInBothLanguages(Checks check) throws Exception {
         var home = read("layout/main_menu.xml");
         check.same("Short windows can scroll the menu", "ScrollView", home.getTagName());

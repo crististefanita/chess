@@ -2658,3 +2658,11 @@ testChanges:
     test: ro.atf.chess.UiPromotionGateTest#profileAndRawAssertionsMustMatchTheRenderedReport
     contract: "Bind shared-run compact Extent identities to original receipt bytes, preserving native rows, capture checks and legacy noncompact report contracts."
     allowDelete: false
+
+  - id: CHESS-0181-COMPACT-HOME
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
+    test: ro.atf.chess.MainMenuLayoutTest#compactWebHomeKeepsEnlargedTextAndAccessibleTargets
+    contract: "Preserve all Android home contracts and enlarged text; constrain compact Web spacing without clipping actions or reducing touch targets."
+    allowDelete: false

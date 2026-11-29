@@ -34,6 +34,13 @@ body.home-active h1 { font-size: 1.875rem; }
 .home-group button:enabled:hover { background: #414a36; }
 .home-group button:disabled { opacity: .58; }
 .home-profile { grid-template-columns: minmax(0, 1fr) auto; }
+/* Preserve enlarged text and touch targets while keeping compact Home actions visible. */
+@media (max-width: 480px) and (max-height: 700px) {
+  body.home-active main { padding: 12px; }
+  body.home-active h1 { margin-block: .25rem .5rem; font-size: 1.5rem; }
+  .home-menu h2 { margin-block: .5rem .2rem; }
+  .home-group button { min-height: 48px; min-block-size: 48px; padding-block: .3rem; }
+}
 .review-import-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-block-start: 1rem; }
 .study-totals { margin: 0 .875rem .35rem; color: #b8d88a; font-size: .82rem; }
 body.study-active { background: var(--chess-page-background); color: #f5f3ec; }
