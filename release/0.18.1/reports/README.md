@@ -16,7 +16,6 @@ Patchul semnat păstrează comparațiile Stockfish încheiate după restart real
 | [Reluarea compactă](android-replay-compact.html) | 12 aserțiuni, RO/EN la font 1,3. Rendererul YAML păstrat este pregătit explicit pentru compatibilitate; intrarea Stockfish actuală este verificată separat mai sus. |
 | [Browser compact](web-compact.html) | 12 observații la 360 × 640 și text 130% în RO/EN; capturi MCP reale, navigare fixă și document fără depășiri. |
 | [Controale negative ale instrumentării](instrumentation-components.html) | Aserțiunile native originale lipsă sau schimbate nu pot deveni PASS; indiciul afișat este legat de cohorta UCI originală validată. |
-
 | [Regresia promovării](promotion-regression.html) · [controale negative noi](promotion-updates.html) | 18 cazuri de regresie și 3 verificări focalizate trecute. Ordinea nativă și formatarea JSON rămân stricte; valorile schimbate și etapele mutate sunt respinse. |
 | [Guvernanța cererii Web](web-request-governance.html) | 2 teste execută parserul real pe cererea curentă și pe cazuri LF/CRLF, rânduri suplimentare, duplicate și intrări incorecte. |
 
