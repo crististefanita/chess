@@ -39,6 +39,11 @@ class ReleaseModuleLayoutTest {
         check.same("A previous consumer build cannot shadow the extracted module", false,
                 Files.exists(root.resolve("atf-tests/target/classes/ro/atf/chess/release")));
         check.same("Legacy root signing is absent", false, Files.exists(root.resolve(".atf-signing")));
+        String signing = Files.readString(root.resolve("release-tools/scripts/Initialize-J7Signing.ps1"));
+        check.same("Generated signing work uses the aggregated study root", true,
+                signing.contains("$WorkRoot = 'C:\\work\\sah\\.studii\\signing'"));
+        check.same("The signer does not recreate the retired studies root", false,
+                signing.contains("C:\\work\\sah\\studii\\"));
         for (String name : List.of("Initialize-J7Signing.ps1", "verify-signing-continuity.ps1",
                 "verify-authenticated-download.ps1", "sync-published-release.ps1")) {
             String adapter = Files.readString(root.resolve("release-tools/scripts").resolve(name));

@@ -99,25 +99,32 @@ class TestChangePolicyTest {
         Path receipts = Files.createDirectory(temporary.resolve("receipts"));
         for (String name : List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest", "ExtentGovernanceTest")) {
             String suite = "ro.atf.chess." + name;
-            write(receipts, "TEST-" + suite + ".xml", suiteReceipt(suite, ""));
+            write(receipts, "TEST-" + suite + ".xml", suiteReceipt(suite, "<testcase classname=\"" + suite + "\" name=\"actualPassingCase\"/>", head));
         }
         check.rejects("Passing ordinary governance cannot stand in for the explicit Git review", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + base));
+                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + base, head));
         check.rejects("A receipt with the right base but another candidate is rejected", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + head + " " + head));
+                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + head + " " + head, head));
         check.rejects("A passing receipt for another base is rejected", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + head)
+                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + head, head)
                 .replace("<system-out>", "<skipped/><system-out>"));
         check.rejects("A skipped testcase cannot acquire PASS from its suite counters", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + head));
-        ReleaseGate.preflight(receipts, repo, base);
+                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + head, head));
+        ReleaseGate.preflight(receipts, repo, base, "5".repeat(32));
+        String currentReview = reviewReceipt("J7_TEST_CHANGES " + base + " " + head, head);
+        write(receipts, "TEST-" + SUITE + ".xml", currentReview.replace("5".repeat(32), "6".repeat(32)));
+        check.rejects("Even a matching Git marker cannot import a review from another run", IOException.class,
+                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
+        write(receipts, "TEST-" + SUITE + ".xml", currentReview);
+        check.rejects("The old CLI without an expected execution ID cannot admit receipts", IllegalArgumentException.class,
+                () -> ReleaseGate.main(new String[]{"preflight", receipts.toString(), repo.toString(), base}));
         check.same("The accepted clean candidate and distinct reviewed base agree with Git", head, GitTestChanges.read(repo, base).head());
         write(repo, "notes.txt", "uncommitted");
-        check.rejects("The receipt cannot qualify a dirty source tree", IOException.class, () -> ReleaseGate.preflight(receipts, repo, base));
+        check.rejects("The receipt cannot qualify a dirty source tree", IOException.class, () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
         check.rejects("The release CLI stops when root and base are omitted", IllegalArgumentException.class,
                 () -> ReleaseGate.main(new String[]{"preflight", receipts.toString()}));
     }
@@ -146,13 +153,16 @@ class TestChangePolicyTest {
                 """.formatted(base, OLD, NEW, METHOD, NATIVE);
     }
 
-    private static String reviewReceipt(String marker) {
+    private static String reviewReceipt(String marker, String commit) {
         return suiteReceipt(SUITE, "<testcase classname=\"" + SUITE + "\" name=\"verifiesReviewedChanges(Checks)\"><system-out>"
-                + marker + "</system-out></testcase>");
+                + marker + "</system-out></testcase>", commit);
     }
 
-    private static String suiteReceipt(String suite, String body) {
-        return "<testsuite name=\"" + suite + "\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\">" + body + "</testsuite>";
+    private static String suiteReceipt(String suite, String body, String commit) {
+        return "<testsuite name=\"" + suite + "\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\">"
+                + "<properties><property name=\"chess.preflight.commit\" value=\"" + commit + "\"/>"
+                + "<property name=\"chess.preflight.runId\" value=\"" + "5".repeat(32) + "\"/></properties>"
+                + body + "</testsuite>";
     }
 
     private Path initialize() throws Exception {

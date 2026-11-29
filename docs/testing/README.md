@@ -719,6 +719,8 @@ mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dche
 
 ## Raportare Extent
 
+Rădăcina studiilor externe este `C:\work\sah`; execuțiile curente folosesc `.studii`, iar dovezile utile ale studiilor încheiate se agregă în `.studii/retained`. Păstrați sursele de producător neregenerabile, PGN/UCI, recepțiile și semnatarul protejat. Cache-urile Maven/Gradle regenerabile se elimină după inventar și salvarea bibliotecilor locale necesare. O mutare a worktree-urilor cere repararea și verificarea legăturilor Git; harta căilor istorice nu rescrie recepțiile originale.
+
 - Un test JVM auditat care se încheie normal trebuie să evalueze cel puțin o aserțiune în **TEST BODY**. O comparație exclusiv în setup sau teardown produce FAIL în JUnit și în Extent.
 - Eșecurile și întreruperile existente își păstrează diagnosticul. `ExtentGovernanceTest` verifică execuția directă și în suită.
 

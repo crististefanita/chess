@@ -66,7 +66,7 @@ Publicarea livrează ediția curentă și în directorul `release/` al checkout-
 git fetch origin
 $publication = git rev-parse origin/main_RO
 $destination = Join-Path $developmentCheckout 'release'
-$work = 'C:\work\sah\studii\release-sync'
+$work = 'C:\work\sah\.studii\release-sync'
 ./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
@@ -191,10 +191,15 @@ pentru controalele de documentație, release și Extent.
 
 
 ```powershell
-mvn test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent"
-mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase
+$preflightCommit = git rev-parse HEAD
+$preflightRun = [guid]::NewGuid().ToString('N')
+$identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
+mvn test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
+mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
+
+Preflight cere commitul sursei așteptate și ID-ul execuției declarat în cele trei recepții de guvernanță și recepția Git. Antetul XML nu dovedește execuția: cazurile trebuie să fie reale, unice și în acord cu suita și numărul declarat, fără descendenți failure/error/skipped. Identitatea lipsă, duplicată sau străină blochează admiterea. CLI-ul cere ID-ul rulării; intrările vechi doar cu antet nu dovedesc o execuție nouă. Cititorii arhivelor istorice rămân neschimbați. Sursa preflight este candidatul Git testat, nu producătorul APK din altă etapă identificată explicit.
 
 - Rulați suitele din același checkout TMP și alegeți căi noi pentru rapoarte.
 - Salvați directorul Surefire nou al componentelor înainte ca publicatorul Android să scrie alte XML-uri în el.

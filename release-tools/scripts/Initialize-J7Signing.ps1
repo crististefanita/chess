@@ -3,7 +3,7 @@
 param(
     [string]$DataRoot = 'C:\work\chess_back',
     [string]$JavaHome = 'C:\tools\Java21\jdk-21.0.12.1+1',
-    [string]$WorkRoot = 'C:\work\sah\studii\chess-signing',
+    [string]$WorkRoot = 'C:\work\sah\.studii\signing',
     [switch]$ProjectIdentity,
     [switch]$StartNewIdentity
 )

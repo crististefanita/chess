@@ -24,24 +24,10 @@ Urmează [pașii ordonați de îmbunătățire](../testing/hard-progress.md): co
 - [Indicii Stockfish, analiză și integrarea review-ului salvat pe Web](stockfish-web.md)
 - [Culorile analizei, acțiunea de final și reutilizarea calculului (WEB-06)](web-parity.md#web-06--culorile-acțiunea-de-final-și-reutilizarea-analizei)
 
-## Revizuire după 0.18.0
-
-Domeniu: sursa publicată `5ad43f5c6f5d5e2b94ac69c9ffe21dca5c1cf827` și [dovezile originale ale ediției](../../release/0.18.0/reports/README.md): 807 cazuri de componentă și 75 aserțiuni native. Notele sunt evaluări inginerești, nu procente de acoperire, Elo nou sau rerularea tuturor suitelor.
-
-| Zonă | Notă / 100 | Motiv principal |
-|---|---|---|
-| Cod | 89 | Reguli comune clare și limite stricte între furnizori; proprietatea sesiunii Android și persistența review-ului parțial cer lucru. |
-| Teste | 92 | Separare bună componente/platforme și dovezi Extent originale; admiterea preflight și matricea extinsă accesibilitate/randare au lacune explicite. |
-| Documentație | 91 | Feedbackul închis este eliminat și domeniul publicat/candidat este corectat; traducerea semantică și registrul Native lung cer atenție. |
-| RAG și release | 86 | Citările documentelor afectate, identitatea semnată și descărcările verificate funcționează; recepțiile guvernanței pot fi încă substituite în preflight. |
-
-Următoarea prioritate chirurgicală este rândul P1 preflight de mai jos. Implementarea curentă `ReleaseGate.preflight` reproduce toate trei lacunele; chiar fixture-ul pozitiv existent de guvernanță folosește XML doar cu antet. Înlocuiți acel fixture cu cazuri reale când implementați respingerea, fără a slăbi calificarea sau a admite execuții goale. Auditul și raportul de admitere intenționat eșuat sunt sub `C:\work\sah`, `.studii/post-0.18-audit`.
-
 ## Priorități de release și documentație
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P1 | Release · identitatea preflight și rezultatele reale | CLI-ul complet acceptă trei intrări invalide confirmate, deși recepția Git este validă: commit/rulare străine pentru guvernanță, 999 teste declarate fără cazuri și un caz eșuat ascuns sub antet cu zero eșecuri. `qualification` păstrează verificările stricte separate pentru componente/nativ. | Leagă cele trei XML-uri de guvernanță de sursa preflight așteptată și rularea declarată; reconciliază numărul real de cazuri și respinge copiii failure/error/skipped. Adaugă cele trei negative și un control valid din rularea curentă. Păstrează cititorii arhivelor istorice și producătorii APK/test/unelte identificați explicit. |
 | P2 | Release · arhiva probei compacte | Dovada compactă declarată este verificată; geometria modificată încă nu o impune la promovare. | Respinge omiterea dovezii obligatorii, păstrând controalele fazelor, rulării și capturilor substituite. |
 | P2 | RAG · recepții CLI UTF-8 | În fluxul Windows observat, ieșirea CLI redirecționată implicit corupe titlurile cu diacritice și punctul median. stdout/stderr UTF-8 explicite păstrează etichetele originale; amprentele au contract separat. | Guvernează lansatorul CLI prin fixture Unicode la nivel de proces: cale/titlu cu diacritice, ieșire exactă și conversie UTF-8 strictă dus-întors. Păstrează recepțiile brute istorice neschimbate. |
 | P2 | Documentație · protejarea traducerilor | Poarta bilingvă verifică structura și linkurile, iar proza și exemplele cer în continuare revizuire semantică. | Detectează proza copiată și exemplele schimbate prin cazuri negative țintite, păstrând literalii tehnici și dovezile imuabile. |
@@ -187,15 +173,6 @@ identitățile originale ale profesorului, niciodată jurnale istorice inventate
 </details>
 
 ## Dovezi și verificări de închidere
-
-<details>
-<summary>P1 · Release · identitatea recepțiilor preflight</summary>
-
-`ReleaseGate.preflight(reports, checkout, base)` cere un candidat curat și un strămoș Git distinct, validează cele trei verdicte de guvernanță numite, apoi verifică recepția Git pentru schimbarea testelor. Nu leagă acele XML-uri de guvernanță de candidat sau de o execuție comună. O probă punctuală a substituit toate cele trei XML-uri PASS cu proprietăți din alt commit/rulare, păstrând recepția Git curentă autentică; CLI-ul preflight real le-a acceptat. `ComponentQualification` protejează ulterior identitatea recepțiilor componentelor; aceasta nu închide limita anterioară de preflight.
-
-Auditul ulterior acceptă și 999 teste declarate fără cazuri și un caz cu eșec real sub antet cu zero eșecuri. Adaugă reconcilierea numărului real de cazuri și verificarea verdictelor copiilor, cu fiecare negativ izolat de celelalte cauze. Înlocuiește fixture-ul pozitiv doar cu antet prin cazuri reale trecute. Adaugă legarea explicită de candidat/rulare și negative cu substituție pentru fiecare dintre `DocumentationGovernanceTest`, `ReleaseGovernanceTest` și `ExtentGovernanceTest`, păstrând recepția Git corectă. Conservă verificările pentru lipsă/eșec/skipped și documentează proveniența rulării așteptate. [Preflight](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java) · [Controalele actuale](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
-
-</details>
 
 <details>
 <summary>P2 · Release · arhiva probei compacte</summary>

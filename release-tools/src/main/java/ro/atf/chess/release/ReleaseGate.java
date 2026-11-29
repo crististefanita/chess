@@ -4,14 +4,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
-import org.xml.sax.SAXException;
 
 /** Command-line entry point for checks over receipts gathered outside the checkout. */
 public final class ReleaseGate {
-    private static final List<String> GOVERNANCE = List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest", "ExtentGovernanceTest");
+    private static final List<String> GOVERNANCE = GovernancePreflight.SUITES;
 
     private ReleaseGate() { }
 
@@ -34,8 +30,8 @@ public final class ReleaseGate {
             return;
         }
         if (args.length > 0 && "preflight".equals(args[0])) {
-            if (args.length != 4) throw new IllegalArgumentException("Expected preflight <Surefire directory> <Git root> <base SHA>");
-            preflight(Path.of(args[1]), Path.of(args[2]), args[3]);
+            if (args.length != 5) throw new IllegalArgumentException("Expected preflight <Surefire directory> <Git root> <base SHA> <run ID>");
+            preflight(Path.of(args[1]), Path.of(args[2]), args[3], args[4]);
             System.out.println("PASS preflight " + String.join(", ", GOVERNANCE) + ", TestChangeReview");
             return;
         }
@@ -65,35 +61,27 @@ public final class ReleaseGate {
         System.out.println("PASS " + args[0]);
     }
 
-    public static void preflight(Path reports, Path checkout, String base) throws IOException {
+    public static void preflight(Path reports, Path checkout, String base, String runId) throws IOException {
         var snapshot = GitTestChanges.read(checkout, base);
         if (!snapshot.clean() || snapshot.base().equals(snapshot.head())) {
             throw new IOException("Release preflight needs a clean candidate and a distinct ancestor as Git review base");
         }
-        preflight(reports);
+        preflight(reports, snapshot.head(), runId);
+        GovernancePreflight.verify(reports, snapshot.head(), runId, List.of("TestChangeReview"));
         TestChangeReceipt.verify(reports, snapshot);
     }
 
-    /** Reads ordinary governance evidence. The release CLI also requires the Git review receipt. */
-    public static void preflight(Path reports) throws IOException {
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        try {
-            var parser = factory.newDocumentBuilder();
-            for (String check : GOVERNANCE) {
-                String suite = "ro.atf.chess." + check;
-                Path receipt = reports.resolve("TEST-" + suite + ".xml");
-                if (!Files.isRegularFile(receipt)) throw new IllegalStateException("Missing governance receipt: " + check);
-                var result = parser.parse(receipt.toFile()).getDocumentElement();
-                if (!result.getTagName().equals("testsuite") || !result.getAttribute("name").equals(suite)
-                        || !result.getAttribute("tests").matches("[1-9][0-9]*")
-                        || !List.of("failures", "errors", "skipped").stream().allMatch(field -> result.getAttribute(field).equals("0"))) {
-                    throw new IllegalStateException("Governance did not pass: " + check);
-                }
-            }
-        } catch (ParserConfigurationException | SAXException invalid) {
-            throw new IOException("Cannot read governance receipts", invalid);
-        }
+    /** Checks identified governance; the release CLI additionally verifies the actual Git review. */
+    public static void preflight(Path reports, String commit, String runId) throws IOException {
+        GovernancePreflight.verify(reports, commit, runId, GOVERNANCE);
+    }
+
+    /** Old callers must migrate explicitly; identity must never be inferred from the supplied receipt. */
+    @Deprecated public static void preflight(Path reports) throws IOException {
+        throw new IOException("Preflight requires an explicit expected source and execution ID");
+    }
+
+    @Deprecated public static void preflight(Path reports, Path checkout, String base) throws IOException {
+        throw new IOException("Preflight requires the declared execution ID as its fourth argument");
     }
 }
