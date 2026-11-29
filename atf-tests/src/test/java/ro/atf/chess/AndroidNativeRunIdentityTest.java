@@ -21,7 +21,7 @@ class AndroidNativeRunIdentityTest {
                 $ErrorActionPreference='Stop'
                 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
                 . '%s'
-                $first=Get-ChessNativeRunId
+                $first=Get-ChessNativeRunId -QualificationRunId ''
                 $second=Get-ChessNativeRunId
                 $same='0123456789abcdef0123456789abcdef'
                 $rejected=$false
