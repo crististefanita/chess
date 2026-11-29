@@ -37,14 +37,15 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'AndroidRunIdentity.ps1')
 $tempRoot = [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
 if (!$root.StartsWith($tempRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Run from a dedicated TMP checkout.' }
 $adbExe = (Get-Command $Adb -CommandType Application).Source
 $app = if ($Distribution) { 'ro.atf.chess.android' } else { 'ro.atf.chess.android.sanity' }
 $variant = if ($Distribution) { 'release' } else { 'sanity' }
 if ($Distribution -and $SourceCommit -cnotmatch '^[a-f0-9]{40}$') { throw 'Distribution requires the exact source commit.' }
-if ($QualificationRunId -and !($Distribution -and ($GameReviewOnly -or $IncludeGameReview))) {
-    throw 'A qualification run ID applies to signed Game Review evidence.'
+if ($QualificationRunId -and !($Distribution -and ($GameReviewOnly -or $IncludeGameReview -or $ReplayCompactOnly -or $CompactMatchAnalysisOnly))) {
+    throw 'A qualification run ID applies to signed Game Review or compact UI evidence.'
 }
 if ($CompactMatchAnalysisOnly -and !$AnalysisOnly) { throw 'CompactMatchAnalysisOnly requires AnalysisOnly.' }
 if ($ReplayCompactOnly -and (!$Distribution -or $AnalysisOnly -or $OpeningsOnly -or $GameReviewOnly -or
@@ -292,7 +293,7 @@ function Invoke-IncludedSanity([string]$Directory, [string]$Phase, [int]$Expecte
 }
 
 function Invoke-ReplayCompactSanity([string]$Directory) {
-    $runId = [guid]::NewGuid().ToString('N')
+    $runId = Get-ChessNativeRunId -QualificationRunId $QualificationRunId
     $original = Read-DisplayProfile
     try {
         Set-DisplayProfile @{size='720x1280'; density='320'; font='1.3'}
@@ -319,7 +320,7 @@ function Invoke-ReplayCompactSanity([string]$Directory) {
 }
 
 function Invoke-CompactMatchAnalysisSanity([string]$Directory) {
-    $runId = [guid]::NewGuid().ToString('N')
+    $runId = Get-ChessNativeRunId -QualificationRunId $QualificationRunId
     $original = Read-DisplayProfile
     try {
         Set-DisplayProfile @{size='720x1280'; density='320'; font='1.3'}
@@ -338,7 +339,7 @@ function Invoke-CompactMatchAnalysisSanity([string]$Directory) {
 }
 
 function Invoke-GameReviewSanity([string]$Directory) {
-    $reviewRunId = if ($QualificationRunId) { $QualificationRunId } else { [guid]::NewGuid().ToString('N') }
+    $reviewRunId = Get-ChessNativeRunId -QualificationRunId $QualificationRunId
     Invoke-FocusedSanity $Directory 'game-review' 23 $reviewRunId
     $clear = Invoke-Device @('shell','pm','clear',$app)
     if ($clear -cnotcontains 'Success') { throw 'Could not reset for the archived review fixture.' }

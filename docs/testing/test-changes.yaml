@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-0181-COMPACT-QUALIFICATION-IDENTITY
+    base: "3beb744c55c829179c8f96881e551978e900dbfe"
+    from: scripts/run-android-sanity.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java
+    test: ro.atf.chess.AndroidNativeRunIdentityTest#signedScopesShareOnlyAnExplicitValidatedRunAndStandaloneProbesStayFresh
+    contract: "Allow explicitly qualified signed compact scopes to preserve the same original run as Game Review, while standalone probes retain fresh IDs and malformed IDs fail before instrumentation."
+    allowDelete: false
+
   - id: CHESS-0181-VERSION-POM-XML
     base: "3beb744c55c829179c8f96881e551978e900dbfe"
     from: pom.xml
