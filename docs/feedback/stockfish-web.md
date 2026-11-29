@@ -30,9 +30,9 @@ Completed opponent reliability and configuration-relative calibration belong to 
 
 | Priority | Gap | Closure evidence |
 |---|---|---|
-| P2 | Signed delivery of durable review work | The journal, missing suffix, branch/provider changes and failed writes have component coverage; API 28 sanity passes 23 native checks at font 1.3 after a real process restart. Carry this into the next signed APK and keep the wider RO/EN/rotation matrix explicit. [Focused evidence](../testing/apk-review.md#current-observation) |
 | P1 | Exact coaching completion | Raw failure capture is implemented and opponent availability is separated from scoring. Reproduce the still-incomplete Advanced hints/reviews with their original contexts, preserve the actual bound and stop reason, then complete exact coaching without accepting an unscored move as an evaluation. The earlier 4/6 complete games retain their original scope; the opponent match is not a replacement learning-admission sample. [Earlier measurement](../testing/current-profile-calibration.md#collector-failures-and-technical-continuation) |
 | P1 | Lite quality calibration | Compare fresh independent contexts and sacrifices/recaptures with a separately identified stronger teacher; record CP/mate/WDL disagreements and uncertainty. Package size does not establish Full-equivalent strength or Native Elo. |
+| P2 | Signed delivery of durable review work | The journal, missing suffix, branch/provider changes and failed writes have component coverage; API 28 sanity passes 23 native checks at font 1.3 after a real process restart. Carry this into the next signed APK and keep the wider RO/EN/rotation matrix explicit. [Focused evidence](../testing/apk-review.md#current-observation) |
 | P2 | Lifecycle and rendering matrix | Complete RO/EN enlarged-text rotation, open replay restoration and cancellation/restart observations on the signed APK and served Web artifact. Components establish their own scope. |
 
 ## Evidence and promotion
