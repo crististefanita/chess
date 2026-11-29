@@ -1821,23 +1821,9 @@ public final class BoardSanity extends Instrumentation {
         chooseListEntry(list, 0);
         awaitListTransition(activity);
         if (viaOptions) {
-            // Refresh the automation service after returning from a second Activity.
-            enableReviewNodeIds();
-            var activeRoot = getUiAutomation().getRootInActiveWindow();
-            if (activeRoot != null) activeRoot.refresh();
-            receipt.putString("reviewEntryServiceFlags", Integer.toString(getUiAutomation().getServiceInfo().flags));
-            var nodes = new java.util.ArrayDeque<AccessibilityNodeInfo>();
-            if (activeRoot != null) nodes.add(activeRoot);
-            var observed = new StringBuilder();
-            while (!nodes.isEmpty() && observed.length() < 12000) {
-                var node = nodes.removeFirst();
-                String id = node.getViewIdResourceName();
-                if (id != null) observed.append(id).append(" enabled=").append(node.isEnabled())
-                        .append(" clickable=").append(node.isClickable()).append(" visible=").append(node.isVisibleToUser()).append(" | ");
-                for (int index = 0; index < node.getChildCount(); index++) {var child = node.getChild(index); if (child != null) nodes.add(child);}
-            }
-            receipt.putString("reviewEntryHierarchy", observed.toString());
-            clickReviewIcon(R.id.match_actions);
+            // The compact sanity uses a real touch on the current Activity's visible menu.
+            // Accessibility focus/speech acceptance belongs to its separate TalkBack probe.
+            tap(activity.findViewById(R.id.match_actions));
             clickMenuItem(activity.getString(R.string.match_game_review));
         } else clickReviewIcon(R.id.match_status);
         if (reviewNode(R.id.game_review_board, 4500) == null) throw new AssertionError("The archived review did not open");
