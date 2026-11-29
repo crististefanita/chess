@@ -316,8 +316,9 @@ Dacă ediția schimbă și tabla sau indiciile, rulați parcursul de analiză cu
 
 ```powershell
 ./release-tools/scripts/verify-authenticated-download.ps1 -Repository crististefanita/chess `
-  -Version <versiune> -CandidateCommit <sha> -QualifiedApk <apk-calificat> `
-  -Classes <copia-TMP>/atf-tests/target/classes -OutputDirectory <director-TMP-nou>
+  -Version <version> -CandidateCommit <sha> -QualifiedApk <qualified-apk> `
+  -PromotionRequest <schema-1-promotion-yaml> `
+  -OutputDirectory <new-external-study-directory>
 ```
 
 ## Context consultativ
@@ -348,3 +349,5 @@ Păstrează înghețat commit-ul APK-ului și identifică separat revizia instru
 Rulați parserul de producție pe cererea reală de publicare cu exact două rânduri înainte de commit. Un rând gol suplimentar este respins; păstrați eșecul vizibil și corectați cererea, fără să slăbiți parserul. `WebPublicationRequestTest` execută același parser Node pe fișierul curent și pe cazuri negative LF/CRLF.
 
 `node web/scripts/validate-publication-request.mjs web/publication.request`
+
+Un eșec de publicare al furnizorului nu invalidează APK-ul verificat separat. Păstrează commitul static calificat și manifestul, reține rularea eșuată și pornește un workflow nou de pe identitatea main curentă după încheierea încercării anterioare. Verifică octeții serviți înainte să închizi publicarea Web; o rulare recuperată singură nu identifică prima cauză.
