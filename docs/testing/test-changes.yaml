@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-0181-PROMOTION-ROW-REVIEW
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    test: ro.atf.chess.UiPromotionGateTest#nativeScalarArraysReconcileWithoutAcceptingChangedValues
+    contract: "Retain all existing admission negatives and add original native row ordering and scalar-JSON preview reconciliation, rejecting changed values and free-text whitespace changes without rewriting native receipts."
+    allowDelete: false
+
   - id: CHESS-0181-COMPACT-QUALIFICATION-IDENTITY
     base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
     from: scripts/run-android-sanity.ps1
