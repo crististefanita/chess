@@ -26,9 +26,7 @@ The vertical bar now uses the shared gradual centipawn projection, independently
 
 ## Remaining work in priority order
 
-The Catalan and Petroff opponent stops are reproduced from their original checkpoints: a 200k node limit ends with a legal final `bestmove` and a lower-bound-only score. Opponent play now accepts a separate, unscored `ENGINE_BESTMOVE`; exact hints and Review still reject that payload. Failed searches preserve full context and raw UCI before closing. The two actual fixtures and real compiled Web probe belong to the [focused reliability suite](../testing/lite-opponent.md). This closes the opponent contract defect, not the separate incomplete-coaching cases. Signed Android delivery is qualified independently in 0.18.0. Setup, seats and saved menus retain **Stockfish Lite** and `STOCKFISH_LITE`.
-
-The separate 40-game Lite calibration scored **13 wins, 9 draws, 8 losses and 10 unfinished** against desktop Stockfish 19 configured at UCI_Elo 3190 / 4M requested nodes. Lite retains its product repertoire and 200k policy. Resolved-game performance is **3248**, with a descriptive cluster/censoring 95% envelope **3101–3411**; unfinished all-loss/all-win sensitivity is **3146–3327**. Shared starting prefixes form three correlated clusters, not five independent opening labels. All pilots and interrupted exploratory attempts count toward the **98-game** total. This is configuration-relative Web/WASM evidence, not human/FIDE Elo, Android qualification or a Native Hard gain. Original ledgers and the corrected `rating-clustered.json` are in `.studii/lite-opponent` under `C:\work\sah`; the original nominal-label fit remains separate. [Method and replay](../testing/lite-opponent.md)
+Completed opponent reliability and configuration-relative calibration belong to the [focused protocol and original measurements](../testing/lite-opponent.md). They do not close missing exact coaching or partial-review recovery, and they are not Native Hard Elo.
 
 | Priority | Gap | Closure evidence |
 |---|---|---|

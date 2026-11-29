@@ -8,7 +8,7 @@ The register tracks the remaining differences between APK and Web.
 
 ## Opening analysis presentation
 
-**P2 · Rendered acceptance.** Both source adapters present the first recommendation with the measured score and reuse the current result while hiding/showing AI. Mocked Web components cover one request, cycling, lesson cues, errors and stale results; Android compilation and the full TeaVM build pass. The remaining proof is a compact MCP view and the next signed-APK opening sanity: score, bar and first line together, a consistent lightbulb, and fixed board geometry while cycling. MCP initialization was unavailable in this round; no rendered PASS is claimed. [Opening behavior](../board/openings.md)
+**P2 · Rendered acceptance.** Both source adapters present the first recommendation with the measured score and reuse the current result while hiding/showing AI. Mocked Web components cover one request, cycling, lesson cues, errors and stale results; Android compilation and the full TeaVM build pass. The remaining proof is a compact MCP view and the next signed-APK opening sanity: score, bar and first line together, a consistent lightbulb, and fixed board geometry while cycling. The paired rendered acceptance is still missing. [Opening behavior](../board/openings.md)
 
 **P2 · Current rendered MultiPV acceptance.** The complete-depth/distinct-root correction is shipped, not pending deployment. Edition 0.18.0 retains the compiled Web contracts; the published byte-verified runtime is identified by the [Lite owner](stockfish-web.md#verified-edition). The [earlier MCP observation](../../release/0.17.1/reports/web-mcp-observation.json) proves three initial-position tabs on its own runtime, not the exact later `1.e4 c5` context. Keep only the compact RO/EN branch-selection capture open, with the current served runtime identity. Do not reopen the implemented aggregation defect.
 
@@ -23,10 +23,7 @@ browser evidence collection.
 
 ## WEB-01 · Engine and Application Contract
 
-**P1 · Chess owner.** Gradually extract session transitions that require
-equivalent decisions in `ChessActivity`, `AnalysisActivity`, and the Web
-adapter. Start with resuming, canceling, and receiving a delayed AI reply.
-[Engine and projection](../testing/README.md#engine-and-projection)
+**P1 · Chess owner.** `ChessActivity` still owns menus, history, saving and delayed replies; `WebChessGame` already consumes `ChessGameSession`. Extract the shared resumption, cancellation and delayed-result decisions from `ChessActivity` and `AnalysisActivity` into a JVM-tested owner, preserving navigation and persistence policy. [Engine and projection](../testing/README.md#engine-and-projection)
 
 **Closure checks**
 
@@ -93,7 +90,7 @@ before opening the tab; this does not establish present tool availability or ren
 
 ## WEB-04 · Qualification and Publication
 
-**P2 · Release qualification.** In RAG, tie the commit, catalogs, and APK and Web hashes to receipts from the same release. [Update criterion](../testing/README.md#updating-the-web-bundle)
+**P2 · Web upgrade continuity.** The deployed commit, catalogs and APK/Web bytes already have identified delivery receipts. Keep only the unverified upgrade journey below: saved game library, archived review and resumed ply across reload and an already open tab. [Update criterion](../testing/README.md#updating-the-web-bundle)
 
 **Closure criterion.** Start the check from **Play in browser**, below
 the APK in the README, and confirm the manifest of the served bundle. On
@@ -117,7 +114,7 @@ Portable worker identity and the full TeaVM/parity gates belong to the [Web buil
 - The component gate covers every grade group, textual labels, final-only visibility, blockers during analysis, a repeat hit for the same checkpoint/ply, exact-position line replay, hint reset, 64-entry LRU eviction, checkpoint invalidation, and rejection of incomplete work.
 - Close only with paired APK/Web receipts for a finished result and colored move list in RO/EN, plus an observed back/forward sequence showing that revisiting a cached AI ply returns immediately without a new search. Do not infer rendered parity from shared source alone.
 
-The process-local hint cache above is separate from the persistent per-move review journal. The opening-reference and incremental-work component contracts are now owned by the [opening guide](../board/openings.md#measured-opening-references), [review guide](../board/game-review.md#persistent-per-move-work) and [test matrix](../testing/README.md#analysis-reuse-components). Remaining platform acceptance: observe a cached reference and the final aggregation after an actual reload/process restart, with a storage failure visible rather than reported as success. This round runs components only; paired rendering remains open.
+The process-local hint cache above is separate from the persistent per-move review journal. The opening-reference and incremental-work component contracts are now owned by the [opening guide](../board/openings.md#measured-opening-references), [review guide](../board/game-review.md#persistent-per-move-work) and [test matrix](../testing/README.md#analysis-reuse-components). Remaining platform acceptance: observe a cached reference and the final aggregation after an actual reload/process restart, with a storage failure visible rather than reported as success. Paired rendering remains open.
 
 ## Cached replay source labels
 

@@ -53,6 +53,8 @@ To audit the finished collection, add `-Dchess.liteLeague=$collection` to the su
 
 The current summary is `rating-clustered.json`. A retained older producer's `rating.json` can contain its original nominal-label fit; it is not silently overwritten. `LiteOpponentRating plan` derives the structural cluster plan, and `LiteOpponentRating summarize` performs the corrected post-collection fit using the separately identified analysis classes. Neither step changes a played move or the frozen playing engine.
 
+The retained final calibration has 40 games: 13 wins, 9 draws, 8 losses and 10 unfinished, against desktop Stockfish 19 at UCI_Elo 3190 / 4M requested nodes. Lite keeps its repertoire and 200k policy. Resolved-game performance is 3248, with a descriptive clustered/censoring 95% envelope of 3101–3411 and unfinished all-loss/all-win sensitivity of 3146–3327. Three correlated starting clusters underlie the opening labels; every pilot and interrupted attempt counts toward 98 started games. The original collection and corrected `rating-clustered.json` remain under `.studii/lite-opponent` in `C:\work\sah`. This configuration-relative result establishes neither Android execution, human Elo nor Native Hard improvement.
+
 ## Evidence and delivery
 
 Set `SAH_STUDY_ROOT` to `C:\work\sah`. The stable entry is `.studii/active-j7-offline-evaluation/README.md`; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.

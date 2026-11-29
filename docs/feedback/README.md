@@ -28,8 +28,19 @@ The [training-060 source/payoff correction](../testing/training-060-curation.md)
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P2 | Release · compact check archive | Declared compact evidence is checked; geometry changes do not yet require it at promotion. | Reject omitted required evidence while preserving phase, run and capture substitution controls. |
+| P1 | Release · mandatory UI evidence | RAG selects compact probes, and the archive checks extra evidence when declared. Standard qualification has no reviewed-diff/required-scope input, so absence is not enforced automatically. | Bind the reviewed Git base/candidate to mandatory scopes before promotion. Reject missing compact evidence, foreign runs and substituted captures; accept a tooling-only diff without extra UI probes. Keep RAG advisory and historical readers compatible. |
 | P2 | Documentation · translation safeguards | The paired gate checks structure and links while prose and examples still need semantic review. | Detect copied prose and changed examples with focused negatives while preserving technical literals and immutable evidence. |
+
+## Product verification priorities
+
+These acceptance gaps remain open. NVDA speech and Android session extraction are tracked once by the [Web/platform owner](web-parity.md); implemented component behavior is not a rendered or restart acceptance.
+
+| Priority | Area | Observation | Closure Criterion |
+|---|---|---|---|
+| P2 | Puzzles · TalkBack focus in options | Puzzle option focus still needs speech evidence. | Capture the menu focus path in both languages. |
+| P2 | Android · predictive Back gesture | Predictive Back still needs a compatible emulator. | Exercise cancellation and resumption on API 33+. |
+| P2 | Progress · Android upgrade | A signed upgrade still needs a progress probe. | Keep IDs, solutions and points across upgrade and restart. |
+| P2 | Puzzle calibration | Imported difficulty bands overlap. | Check attempts and time on a separate shuffled set. |
 
 ## Retained Native diagnostic register
 
@@ -48,21 +59,15 @@ The severity labels below describe the original Native investigation. They are r
 | P1 | Game Review · move classification | The preceding 106-ply corpus has 11 native error labels on losses below 50‰ at both oracle depths and one missed large loss. | Isolate score-model and horizon effects without changing played history, inventing Elo or substituting hint scores for review evidence. |
 | P1 | Native internal PV · pawn handoff | Both actual conversions and all public hint/review lines pass the two-game audit, but 13 hypothetical native replies retain stable large losses, including Ke6 after rook liquidation. | Compare that internal reply with h4 at the same horizon and preserve complete root coverage, the 021cc opposition counterexample and every free defense. Do not alter the observed games or infer a repaired score from the actual root. [Context](../board/pawn-race.md) |
 | P1 | Game Review · recommended lines | Ten of the preceding 106 review recommendations lose at least 150‰ at both H17/H19; both review branches are fully audited. | Repair complete same-horizon root/reply comparisons and preserve actual good moves and cached history. [Measured cases](#finished-game-native-losses-and-frontier-controls) |
-| P2 | Game Review · NVDA | RO screen speech repeated position and score. | Confirm one announcement in RO and EN and focus return. |
 | P1 | Italian · unresolved native exchange | Targeted recapture repairs the isolated H6 pair, but complete play and controls regress. | Resolve the complete decision within 200k, preserving 019/021/022 and independent transfer before a duel. |
 | P1 | Hint · leader, alternatives and opposing replies | The preceding source-bound games retain large losses in 6/106 first hints, 11/143 offers and 14/140 first opposing replies. | Repair complete scored continuations at common horizons; all 759 hypothetical plies and legal important-piece recaptures remain independently graded. |
 | P2 | Hint audit · broader transfer | Two more games reach checkmate with 106 pre-move native/hint pairs including the sound-sacrifice control. | Add excluded opening ancestry and actual candidate games; replaying the inspected paths is not new-family or Elo proof. |
-| P2 | Puzzles · TalkBack focus in options | Puzzle option focus still needs speech evidence. | Capture the menu focus path in both languages. |
-| P2 | Android · predictive Back gesture | Predictive Back still needs a compatible device. | Exercise cancellation and resumption on API 33+. |
 | P1 | Native Hard · finished-game losses | Scandinavian `g4` is protected by the new `Ne4` regression; French `Nc4` is now protected by complete H6 recapture evidence; English `…Qf6` and Queen's Gambit `…Qa5` remain. | Compare complete free replies at a common horizon; preserve the catalog, sound sacrifices and Basic/Advanced before promotion. [Next work](#finished-game-native-losses-and-frontier-controls) |
 | P2 | Tactical frontier · check at the limit | A checked frontier may still stop without a legal evasion; the broad extension fails 13 existing contracts. | Resolve the precise cause within one charged allowance; keep the explicit benchmark failures until quality and transfer pass. |
 | P1 | Coaching · hidden recapture proof | Engine-side forcing verification and its work receipt are implemented; the visible preview still shows the complete scored line. | Project a shorter visible prefix while retaining the complete scored proof, shared recommendation and restart identity. Do not hide decisive replies. [Contract](#tactical-proof-and-displayed-lines) |
 | P1 | AI profile calibration | The current protocol measures 12 paired starts per profile with unfinished sensitivity; it does not measure a candidate gain or a human rating. | Compare all three native profiles at unchanged allowances on excluded opening families and their free replies to narrow uncertainty; do not count historical repeats as new independent starts or replace app anchors from a small pilot. [Snapshot](../testing/hard-status.md#relative-elo-snapshot) |
 | P1 | Native Hard · remaining material objectives | The frozen pre-curation replay after the training-051 correction has 76 unaccepted stages in 50 exercises and 188/238 complete material exercises. The later training-060 data correction changes its route length; these are retained snapshot counts. | Preserve the king/tempo/opposition controls, accepted stages and all-defense mates. Reidentify the curriculum before fresh counts; prioritize an actual WDL loss and require new transfer before paired ΔElo. [Measured status and scope](../testing/hard-status.md) |
 | P2 | Native studies · original FEN clock | A board-only new match starts its quiet counter at zero while oracle FEN metadata retains the original clock. | Add explicit native FEN-clock initialization and 0/99/149-clock negatives before claiming draw parity for arbitrary composed origins. |
-| P2 | Progress · Android upgrade | A signed upgrade still needs a progress probe. | Keep IDs, solutions and points across upgrade and restart. |
-| P2 | Puzzle calibration | Imported difficulty bands overlap. | Check attempts and time on a separate shuffled set. |
-| P2 | Android · separating screen transitions | The Android screen owns several session transitions. | Move transitions into a JVM-tested owner. |
 
 ## Weak opposing replies inside public hints
 
@@ -170,11 +175,11 @@ identities, never newly invented historical pre-move journals.
 ## Evidence and Closure Checks
 
 <details>
-<summary>P2 · Release · compact check archive</summary>
+<summary>P1 · Release · mandatory UI evidence</summary>
 
-The archive verifier already checks declared compact phases, run identity and capture fingerprints. The remaining gap is selecting mandatory evidence from the change: `ReleaseGate qualification` requires components and Game Review, and does not itself require the compact receipt for a geometry change.
+The archive verifier checks declared compact phases, run identity and capture fingerprints. The live CLI accepts the standard component/Game Review fixture and has no input binding a reviewed diff to required extra scopes. A synthetic control reproduces that boundary; it does not invalidate the published APK.
 
-Reject omitted required compact evidence before promotion, while preserving the existing missing-phase, foreign-run and substituted-capture checks. Keep historical receipts unchanged. [Promotion procedure](../release/README.md#qualification-and-publication) · [Archive verifier](../../atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java)
+First freeze the reviewed Git base/candidate and derive a deterministic required-scope set outside advisory retrieval. A geometry, Opening theory or **Why?** change must require its affected compact RO/EN evidence; a release-tool-only change must not acquire unrelated UI work. Test omission, foreign APK/commit/run, substituted PNG and missing phases, plus both valid controls. Preserve historical receipts and readers. [Promotion procedure](../release/README.md#qualification-and-publication) · [Archive verifier](../../atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java)
 
 </details>
 
@@ -265,14 +270,6 @@ Measure time and incorrect attempts before the hint across shuffled positions, t
 
 </details>
 
-<details>
-<summary>P2 · Android · separating screen transitions</summary>
-
-`ChessActivity` owns menus, the cursor, saving, and reply scheduling. A change to game resumption touches the class that also orchestrates exercises and navigation.
-
-Start by extracting resumption, cancellation, and delayed AI results into a JVM-testable owner. Keep component coverage for restoration and rejection of stale replies. On Android, verify one resumption and the visible ordering. [Game and history](../testing/README.md#game-and-history)
-
-</details>
 
 <details>
 <summary>P2 · Documentation · translation safeguards</summary>
