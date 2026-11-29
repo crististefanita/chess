@@ -1493,10 +1493,12 @@ public final class BoardSanity extends Instrumentation {
                         && activity.findViewById(R.id.match_automatic_ai).getVisibility() == View.INVISIBLE
                         && activity.findViewById(R.id.match_analysis) == null);
         tap(status);
-        var close = dialogNode(activity.getString(R.string.game_review_close), AccessibilityNodeInfo::isClickable);
+        var close = reviewNode(R.id.game_review_return, 4500);
         var reviewBounds = activeWindowBounds();
         compare("Game review fills the app window as soon as it opens", true,
-                close != null && reviewBounds.contains(screenBounds(activity.findViewById(android.R.id.content))));
+                close != null && close.isClickable()
+                        && activity.getString(R.string.chrome_back_source).contentEquals(close.getContentDescription())
+                        && reviewBounds.contains(screenBounds(activity.findViewById(android.R.id.content))));
         var reviewBoard = reviewNode(R.id.game_review_board, 120_000);
         var reviewBoardBounds = nodeBounds(reviewBoard);
         var scrollableReport = reviewNode(R.id.game_review_moves, 4500);

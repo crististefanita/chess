@@ -10,7 +10,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class AndroidReviewParityEvidenceTest {
-    @Test void missingOrRewrittenNativeAssertionsCannotBecomeAPass(Checks c) {
+    @Test void missingOrRewrittenNativeAssertionsCannotBecomeAPass(Checks c) throws Exception {
+        String nativeProbe = java.nio.file.Files.readString(ProjectRoot.locate().resolve("android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java"));
+        c.same("The native review probe uses the actual shared Back control", true,
+                nativeProbe.contains("var close = reviewNode(R.id.game_review_return, 4500);")
+                        && nativeProbe.contains("activity.getString(R.string.chrome_back_source).contentEquals(close.getContentDescription())"));
         var json = new ObjectMapper(); var stage = json.createObjectNode(); var rows = stage.putArray("assertions");
         for (String name : AndroidReviewParityPublication.COLLECT) rows.addObject().put("name", name).put("expected", true).put("actual", true).put("passed", true);
         c.same("All original rows are retained in order", 5, AndroidReviewParityPublication.rows(stage, AndroidReviewParityPublication.COLLECT).size());
