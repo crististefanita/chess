@@ -35,6 +35,12 @@ RAG cites guidance and selects checks. Gates admit verified evidence; scripts pe
 
 ## Build and commands
 
+`ReleaseRag` writes stdout and stderr as UTF-8 bytes independently of JVM output codepages. Failures return a nonzero exit with the original UTF-8 diagnostic. This CLI contract does not replace global streams or change programmatic retrieval, citation hashes or historical receipts. Consumers must decode UTF-8; native redirection is checked with PowerShell 7.4 or newer.
+
+[RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) starts real JVMs with Windows-1252 stdout/stderr defaults and UTF-8 input. It checks Unicode paths and headings, exact redirected bytes, citation fingerprints, missing workspaces/anchors and malformed UTF-8 documents. Raw output/error bytes and process exits are embedded in Extent. Set `chess.pwsh` to the PowerShell executable when it is not on PATH.
+
+Process fixtures keep command arguments representable in the Windows native codepage and put Romanian and wider Unicode in UTF-8 documents. This separates output validation from the launcher's earlier argv conversion; arbitrary non-native-codepage command arguments are outside this output contract.
+
 Build in an external worktree under `C:\work\sah`, with its own Maven repository. `package` produces the thin JAR and its pinned runtime dependency in `target/lib`; the JAR manifest identifies `ReleaseGate` and that relative dependency.
 
 ```powershell

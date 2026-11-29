@@ -29,7 +29,6 @@ The [training-060 source/payoff correction](../testing/training-060-curation.md)
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
 | P2 | Release · compact check archive | Declared compact evidence is checked; geometry changes do not yet require it at promotion. | Reject omitted required evidence while preserving phase, run and capture substitution controls. |
-| P2 | RAG · UTF-8 CLI receipts | On the observed Windows pipeline, the default redirected CLI corrupts accented headings and the middle-dot title. Explicit UTF-8 stdout/stderr preserves the original labels; fingerprints are a separate contract. | Govern the CLI launcher with a process-level Unicode fixture: accented path/title, exact output and strict UTF-8 round-trip. Keep historical raw receipts unchanged. |
 | P2 | Documentation · translation safeguards | The paired gate checks structure and links while prose and examples still need semantic review. | Detect copied prose and changed examples with focused negatives while preserving technical literals and immutable evidence. |
 
 ## Retained Native diagnostic register

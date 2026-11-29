@@ -323,6 +323,8 @@ If the release also changes the board or hints, run the analysis flow with `-Ana
 
 ## Advisory Context
 
+The `ReleaseRag` CLI emits UTF-8 on both output streams, including failing-command diagnostics. Decode saved output as UTF-8; PowerShell 7.4+ native redirection preserves these bytes. Earlier shell pipelines require an explicit UTF-8 reader. CLI encoding does not rewrite historical evidence or qualify a candidate. [Process contract](../../release-tools/README.md#build-and-commands)
+
 For new citations, RAG calculates SHA-256 over UTF-8 text after converting CRLF
 line endings to LF. The anchor and fingerprint come from the same document read.
 Historical citations retain the fingerprints published with their releases.

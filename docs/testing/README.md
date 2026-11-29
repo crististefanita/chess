@@ -686,6 +686,8 @@ JUnit marks benchmark probes skipped when their inputs are missing. [Setting up 
 - `SuiteGovernanceTest` compares the plans discovered by JUnit. Each audited JVM method belongs to one primary suite.
 - Android and TalkBack receipt publication have explicit entry points. `DocumentationGovernanceTest` checks local files and Markdown anchors, including those in feedback.
 
+[RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) belongs to the governance suite. It invokes the compiled CLI in separate JVMs and PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`), forces legacy stdout/stderr codepages, and compares strict UTF-8 bytes. Valid Unicode fixtures preserve citation hashes; invalid workspaces, missing anchors and malformed input must fail without a success receipt. Extent retains commands, exits and original output/error bytes, without an emulator.
+
 Puzzle auditing retains the actual search from the same call and distinguishes repertoire from adaptive ceilings, with negative tests and frozen accuracy floors. [Contract and interpretation](hard-audit.md#position-only-puzzle-audit)
 
 ## Test changes against a Git baseline
