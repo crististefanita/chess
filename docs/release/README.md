@@ -345,3 +345,9 @@ java -cp "$scratch/release-tools/target/classes" ro.atf.chess.release.ReleaseRag
 ## Separate application and instrumentation revisions
 
 Freeze the APK producer and identify the instrumentation revision separately. An oracle-only correction may use newly signed instrumentation on the unchanged qualified APK after comparing Git objects for main code, resources, Core and Gradle configuration. Retain the instrumentation SHA, test APK hash, focused checks and application identity proof. Receipts identify the APK source; never rewrite original results or present a `.sanity` probe as distribution installation. Application changes require qualification of the new source.
+
+## Validate the Web request before push
+
+Run the production parser against the actual two-line publication request before committing. An extra blank row is rejected; keep that failure visible and correct the request rather than weakening its parser. `WebPublicationRequestTest` executes the same Node parser on the current file and negative LF/CRLF fixtures.
+
+`node web/scripts/validate-publication-request.mjs web/publication.request`

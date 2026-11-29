@@ -17,6 +17,9 @@ The signed patch preserves completed Stockfish comparisons across a real process
 | [Browser compact](web-compact.html) | 12 observations at 360 × 640 and text 130% in RO/EN; actual MCP captures, fixed navigation and no document overflow. |
 | [Instrumentation negatives](instrumentation-components.html) | Missing or altered original native assertions cannot become PASS; current displayed hint is matched to its original validated UCI batch. |
 
+| [Promotion regression](promotion-regression.html) · [new negatives](promotion-updates.html) | 18 regression cases and 3 focused checks passed. Native row order and JSON preview formatting remain strict; changed values and reordered steps fail. |
+| [Web request governance](web-request-governance.html) | 2 tests execute the production parser against the actual request and LF/CRLF, extra-row, duplicate and malformed-input controls. |
+
 ## Provenance and offline audit
 
 The application producer is `7c71dc5e13eed97193732806634c0b4adb42686e`. Native test-oracle and qualification-tool revisions are recorded separately in the receipts. Shared application inputs and generated target resource symbols are byte-identical. [Source continuity](source-continuity.json) · [Qualification](qualification.json) · [Build](build-artifact.json) · [Signing continuity](signing-transition.json)
@@ -29,4 +32,6 @@ The exact signed package keeps the previous certificate, version code 43, min AP
 
 ## Publication
 
-The qualified asset is published before updating the main README. Public, authenticated and browser download receipts are added after following the actual remote README route. The catalog retains 0.18.0 only as an offline comparison.
+The live README route passed [public HTTP](public-download.json), [authenticated GitHub API](distribution-verification.json) and the [actual MCP browser download and report inspection](browser-audit.html). Each complete file matches the qualified APK and passes ZIP CRC validation. [Browser receipt](browser-download.json) distinguishes the observed anonymous browser from the authenticated API.
+
+[RAG guidance](rag.txt) records affected owners. The first Pages attempt rejected an extra blank request row before deployment; the request was corrected and the real parser now has an executable governance test. The qualified static tree is unchanged. The catalog retains 0.18.0 only as an offline comparison.
