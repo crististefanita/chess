@@ -37,8 +37,11 @@ This is a reading and maintenance map, not a build dependency graph. The owner g
 
 ## Maintenance Rules
 
-- **Main README.** Purpose, APK and browser links under Play, the architecture map,
-  separate edition notes, and routes to testing, releases and feedback.
+- **Main README.** Purpose, APK and browser links under Game, an **At a glance**
+  orientation, a collapsed technology stack and owner/build map, separate edition
+  notes, and routes to testing, releases and feedback. Link technologies to their
+  actual POM, Gradle or compiler declarations; distinguish source areas from
+  reactor modules and runtime dependencies from verification tools.
 - **Area guide.** Ownership, inputs, outcomes, and boundaries. Put commands next to
   their prerequisites and identify the evidence that confirms the result.
 - **Format.** One title, semantic Markdown, and language tags on fenced blocks.
@@ -80,6 +83,7 @@ Check information ownership, example fidelity, rendering, and command results.
 
 - `ProjectDocumentationIdentityTest` checks current guides and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
 - `AiDocumentationBudgetTest` compares the hint overview and ordinary-budget table with the YAML ordinary and proof-reserve limits.
+- [ReadmeStackGovernanceTest](../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compares the collapsed technology and owner maps with live Java/Android targets, reactor modules and test scopes; negative cases reject stale declarations and invented module ownership.
 - Opaque signing/protocol identifiers and immutable release receipts retain their original names.
 - Prose meaning, translation fidelity and foreign external links still need review; these guards do not certify them.
 

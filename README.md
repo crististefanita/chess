@@ -14,10 +14,11 @@ The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints,
 - [Download Chess Lab 0.18.0 APK](https://github.com/crististefanita/chess/releases/download/v0.18.0/ChessLab-0.18.0.apk)
 - [Play in browser](https://crististefanita.github.io/chess/)
 
-## Overview
+## At a glance
 
 <a id="overview"></a>
 <a id="pe-scurt"></a>
+<a id="at-a-glance"></a>
 
 | Area | What it provides |
 |---|---|
@@ -25,6 +26,33 @@ The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints,
 | Study | Curated puzzles, openings, hints and position analysis. |
 | Shared behavior | Java rules and YAML resources compiled for JVM, Android and the Web worker. |
 | Verification | Component assertions, explicit platform probes, Extent evidence and release provenance. |
+
+The stack below separates the delivered game from build tools and verification. Linked declarations own versions and dependency scopes.
+
+<a id="technology-stack"></a>
+<a id="tehnologii-folosite"></a>
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+| Technology | Purpose in Chess Lab | Owner or declaration |
+|---|---|---|
+| Java 21 / Java 17 | JDK 21 builds the JVM tools and tests; Android and the portable Web sources target Java 17. | [Root POM](pom.xml), [Android compile options](android/app/build.gradle), [Web build](web/Build-ChessWeb.ps1) |
+| Maven | Reactor: **2** modules, `release-tools` and `atf-tests`; independent release JAR and JVM verification. | [Root POM](pom.xml), [test POM](atf-tests/pom.xml) |
+| Gradle / Android SDK | Native application and instrumentation; API 26 minimum, target API 36. ADB drives explicit Android sanity. | [Android build](android/app/build.gradle), [sanity runner](scripts/run-android-sanity.ps1) |
+| TeaVM | Compiles the shared Java engine into the browser worker; the game does not require a remote JVM. | [Compiler dependencies](web/tools/teavm-dependencies.xml), [build entry](web/Build-ChessWeb.ps1) |
+| Stockfish Lite | Local calculated coaching and the optional Stockfish opponent; Native AI profiles keep their own search. | [Pinned Web engine](web/src/main/web/stockfish/manifest.json), [Android packaging](android/stockfish-package.gradle), [provider contract](web/stockfish.md) |
+| HTML / CSS / JavaScript | Browser screens, worker messages and local persistence; WebAssembly executes the pinned Stockfish engine. | [Web sources](web/src/main/web), [platform contract](web/README.md) |
+| SnakeYAML / JSON | YAML defines catalogs and policies; structured JSON carries state, provider observations and evidence. | [Catalogs](chess-core/src/main/resources), [test dependencies](atf-tests/pom.xml), [release dependencies](release-tools/pom.xml) |
+| ATF Reporting / Test Kit | Consumer-owned assertions and receipts become auditable Extent/fallback HTML; dependency scope is `test`. | [Test POM](atf-tests/pom.xml), [binary ownership](lib/README.md), [audit adapter](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
+| ExtentReports / Spark | Reporting's renderer uses FreeMarker templates and Jsoup HTML inspection, through the consumed `test` dependency. | [Pinned Reporting POM](lib/atf-reporting-1.0.0-j25.pom), [Reporting adoption](lib/README.Reporting.md) |
+| JUnit 5 / JUnit Platform | Component, governance and benchmark suites with explicit assertion and evidence contracts. | [Test POM](atf-tests/pom.xml), [suite owners](atf-tests/src/test/java/ro/atf/chess/suites) |
+| Playwright for Java | Explicit browser interactions and rendered-Web checks, in `test` scope. Android probes use ADB/instrumentation. | [Test POM](atf-tests/pom.xml), [test strategy](docs/testing/README.md) |
+| Node.js | Mock DOM/worker components, protocol tests, packaging and native assertion receipts imported into Extent. | [Web components](web/tests), [assertion bridge](web/tests/support/atf-node.mjs) |
+| Markdown / Mermaid | Owner guides, architecture maps, diagrams and their legends. | [Documentation rules](docs/README.md), [architecture atlas](docs/architecture.md) |
+
+Reporting publishes supplied evidence. Components protect their declared boundary; browser rendering and Android lifecycle acceptance belong to their explicit platform probes.
+
+</details>
 
 <a id="chess-architecture"></a>
 <a id="arhitectura-j7"></a>
@@ -64,14 +92,23 @@ flowchart LR
 
 </details>
 
-| Area | Owns | Owner guide |
-|---|---|---|
-| [chess-core](chess-core/src/main) | Rules, positions, search, YAML catalogs and progress by stable identity. | [Board and learning](docs/board/README.md) · [AI evaluation](docs/board/ai-quality.md) |
-| [android](android/app/src/main) | Menus, board, accessibility and the native persistence adapter. | [Android checks](docs/testing/README.md) |
-| [web](web) | Browser UI, local storage, rules worker and Stockfish analysis integration. | [Web build and parity](web/README.md) · [Stockfish](web/stockfish.md) |
-| [atf-tests](atf-tests) | JVM components, governance and publication of platform receipts. | [Test strategy](docs/testing/README.md) |
-| [release-tools](release-tools/src/main) | Affected-guide selection, candidate identity, qualification and publication gates. | [Release process](docs/release/README.md) |
-| Dependencies | Versioned ATF artifacts, Maven scopes and provenance. | [Local library index](lib/README.md) |
+<a id="module-map"></a>
+<a id="harta-modulelor"></a>
+<details>
+<summary><strong>Module map — ownership, builds and verification</strong></summary>
+
+Source areas and build modules have different roles. Only the two rows marked `Maven` are reactor modules; `chess-core` is a shared source tree, while Android and Web have their own build entry points.
+
+| Area | Owns | Build and verification boundary | Owner guide |
+|---|---|---|---|
+| [chess-core](chess-core/src/main) | Rules, positions, search, YAML catalogs and progress by stable identity. | Shared sources compiled by all three builds; JVM components protect rules and transitions. | [Board and learning](docs/board/README.md) · [AI evaluation](docs/board/ai-quality.md) |
+| [android](android/app/src/main) | Menus, board, accessibility and the native persistence adapter. | Gradle `:app`; instrumentation receipts establish observed Android behavior. | [Android checks](docs/testing/README.md) |
+| [web](web) | Browser UI, local storage, rules worker and Stockfish analysis integration. | TeaVM build; mock components and packaged-worker checks precede explicit browser acceptance. | [Web build and parity](web/README.md) · [Stockfish](web/stockfish.md) |
+| [atf-tests](atf-tests) | JVM components, governance and publication of platform receipts. | `Maven` module; suites and imported platform assertions retain their own scope. | [Test strategy](docs/testing/README.md) |
+| [release-tools](release-tools/src/main) | Affected-guide selection, candidate identity, qualification and publication gates. | `Maven` JAR/CLI; offline governance and candidate promotion use separate evidence. | [Release process](docs/release/README.md) |
+| Dependencies | Versioned ATF artifacts, Maven scopes and provenance. | Binary JAR/POM adoption; shared-library implementation stays at its producer. | [Local library index](lib/README.md) |
+
+</details>
 
 ### Source composition and evidence
 
