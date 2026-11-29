@@ -82,3 +82,9 @@ serviți pot închide publicarea.
 [Schema pachetului](README.md#identitatea-pachetului-web) ·
 [Strategia de testare](../docs/testing/README.md#actualizarea-pachetului-web) ·
 [Procesul de release](../docs/release/README.md)
+
+## Limite compacte și capturi
+
+La text mărit, meniul Home comprimă spațierea fără să micșoreze țintele de 48 px. Rândul de navigare al Deschiderilor are înălțime fixă; textul complet rămâne în buton pentru accesibilitate, iar varianta lungă este elidată vizual. Panoul de detalii al analizei poziționează local titlurile ascunse vizual, astfel încât doar detaliile să deruleze, nu tabla sau antetul.
+
+Proba Web compactă poate aplica o foaie externă de calificare cu font la 130%, păstrând nemodificate fișierele runtime. Declară profilul și amprenta întregului bundle. MCP aplică viewport-ul tabului selectat; verifică dimensiunile măsurate pentru fiecare tab nou. Păstrează JPEG-ul original; conversia pentru contractul PNG verifică aceiași pixeli decodați, fără redimensionare. Capturile native își păstrează bytes originali.

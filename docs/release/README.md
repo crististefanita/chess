@@ -338,3 +338,7 @@ java -cp "$scratch/release-tools/target/classes" ro.atf.chess.release.ReleaseRag
 - Transmiteți căile din checkout-ul Git comenzii din TMP. RAG raportează fiecare cale drept `COVERED` sau `NEEDS_REVIEW`, inclusiv listele mixte.
 - Fiecare citare indică documentul, ancora, linia, hash-ul și verificarea. Citările secțiunii **Calificare și publicare** afișează și pașii în ordine.
 - Păstrați ieșirea în dosarul ediției. Rulați separat verificările de calificare și publicare.
+
+## Revizii distincte pentru aplicație și instrumentare
+
+Păstrează înghețat commit-ul APK-ului și identifică separat revizia instrumentării. O corecție exclusivă a oracolului poate folosi instrumentare semnată nouă pe APK-ul calificat nemodificat, după compararea obiectelor Git pentru codul principal, resurse, Core și configurația Gradle. Păstrează SHA-ul instrumentării, hash-ul APK-ului de test, testele focalizate și dovada identității aplicației. Receiptele indică sursa APK-ului; nu rescrie rezultatele originale și nu prezenta o probă sanity drept instalare a distribuției. Schimbările aplicației cer calificarea noii surse.

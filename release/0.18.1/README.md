@@ -1,15 +1,16 @@
 # Chess Lab 0.18.1
 
-## Descărcare
+## Prezentare
 
-Calificarea candidatului este în curs. README-ul principal păstrează ediția publicată până când acest APK este disponibil.
+- [Descarcă APK](https://github.com/crististefanita/chess/releases/download/v0.18.1/ChessLab-0.18.1.apk)
+- [Ediția GitHub](https://github.com/crististefanita/chess/releases/tag/v0.18.1)
 
 ## Îmbunătățiri
 
-- Reia comparațiile Stockfish complete după restartul procesului și calculează doar lipsurile.
-- Agregă analiza finală din observațiile salvate, păstrând motorul, scorurile și liniile complete.
-- Folosește antetul comun și navigarea compactă stabilă; anularea nu poate publica o analiză închisă.
+- Analiza partidei păstrează comparațiile Stockfish deja calculate și continuă partea lipsă după restart.
+- Agregarea finală reutilizează observațiile salvate, fără o nouă rundă de căutări.
+- Antetul Back și navigarea analizei sunt aliniate; meniul compact și Deschiderile păstrează încadrarea la text mărit.
 
-## Verificare
+## Dovezi
 
-[Dovezile ediției](reports/README.md) · [Comportamentul analizei](../../docs/testing/apk-review.md)
+[Calificare, rapoarte Extent și verificarea descărcării](reports/README.md)
