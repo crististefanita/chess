@@ -3008,7 +3008,7 @@ public final class BoardSanity extends Instrumentation {
             receipt.putString("hintMove", hint.revealedMove().uci());
             receipt.putString("previewLine", line.get(0).uci() + " " + line.get(1).uci());
         }
-        checkHintPreview(activity, "match-analysis", root, hint.playback(root).orElseThrow());
+        checkHintPreview(activity, "match-analysis", root, hint.playback(root).orElseThrow(), hint.external().orElseThrow());
         compare("Returning to history preserves the selected move and the saved game", true,
                 bounds.equals(screenBounds(board)) && hintShown(activity, board, hint)
                         && saved.checkpoint().equals(store.matches().readMatch().checkpoint()));
@@ -3141,7 +3141,7 @@ public final class BoardSanity extends Instrumentation {
         return ro.atf.chess.MatchHint.external(match.positionAt(ply), batch);
     }
 
-    private void checkHintPreview(Activity activity, String frame, ChessPosition root, ro.atf.chess.MatchHint.Playback expected) throws Exception {
+    private void checkHintPreview(Activity activity, String frame, ChessPosition root, ro.atf.chess.MatchHint.Playback expected, ro.atf.chess.ExternalEngineAnalysis.Batch observed) throws Exception {
         tap(activity.findViewById(R.id.match_analysis));
         var previewBoard = nodeBounds(reviewNode(R.id.hint_preview_board, 4500));
         if (phase.startsWith("analysis-compact-")) receipt.putString("previewBoardBounds", previewBoard.flattenToString());
@@ -3156,7 +3156,14 @@ public final class BoardSanity extends Instrumentation {
         for (int ply = 1; ply < main.length(); ply++) clickReviewIcon(R.id.hint_preview_next);
         boolean finalReplyVisible = hintStepShows(activity, main, main.length());
         var score = reviewNode(R.id.hint_preview_delta, 2500);
-        boolean signedChangeVisible = score != null && String.valueOf(score.getText()).contains("Δ") && score.getContentDescription() != null;
+        var value = observed.best().evaluation(root.turn());
+        String rootScore = activity.getString(R.string.hint_stockfish_root_score,
+                value.pawnLabel(activity.getResources().getConfiguration().getLocales().get(0)));
+        var summary = visibleReviewNode(R.id.hint_compare_summary);
+        boolean signedChangeVisible = score != null && rootScore.contentEquals(score.getText())
+                && score.getContentDescription() != null;
+        boolean providerVisible = summary != null && activity.getString(R.string.hint_stockfish_summary,
+                observed.provider().version(), observed.depth()).contentEquals(summary.getText());
         replayCapture = displayCaptureGeometry();
         captureFrame(frame, "The suggested line and its navigation are visible with a fixed preview board",
                 image -> branchesAligned && finalReplyVisible && signedChangeVisible && !previewBoard.isEmpty()
@@ -3164,7 +3171,7 @@ public final class BoardSanity extends Instrumentation {
                         && hintBoardCornersAreRendered(image, previewBoard)
                         && hintLastMoveIsRendered(image, previewBoard, main.lastMove())
                         && visibleReviewNode(R.id.hint_preview_reason) != null
-                        && (visibleReviewNode(R.id.hint_compare_summary) != null) == (expected.depth() > 0)
+                        && providerVisible
                         && visibleReviewNode(R.id.hint_preview_next) != null && visibleReviewNode(R.id.hint_preview_return) != null);
         clickReviewIcon(R.id.hint_preview_return);
     }
