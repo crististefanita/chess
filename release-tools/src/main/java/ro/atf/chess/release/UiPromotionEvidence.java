@@ -40,8 +40,8 @@ public final class UiPromotionEvidence {
         for(int i=0;i<views.size();i++) {
             var expected=views.get(i).rows();var table=assertions.get(i+offset);int limit=Integer.parseInt(table.group(2));
             var rows=NativeQualification.rows(table.group(3));
-            var projected=expected.stream().map(row->List.of(row.get(0),NativeQualification.preview(row.get(1),limit),
-                    NativeQualification.preview(row.get(2),limit),"✅")).toList();
+            var projected=expected.stream().map(row->List.of(row.get(0),assertionPreview(row.get(1),limit),
+                    assertionPreview(row.get(2),limit),"✅")).toList();
             require(rows.size()>=expected.size()&&rows.subList(0,expected.size()).equals(projected),"UI Extent does not match original assertions: "+views.get(i).phase());
         }
         var identities=new LinkedHashMap<String,Map<String,String>>();int rootRuns=0;
