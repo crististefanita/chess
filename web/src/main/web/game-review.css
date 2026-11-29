@@ -544,7 +544,7 @@ button:focus-visible, input:focus-visible, #why-title:focus-visible, .board:focu
   padding: 4px; background: #393833; box-shadow: 0 .3rem 1rem #0006; }
 .review-menu button { display: block; width: 100%; text-align: start; border: 0; border-radius: 0; background: transparent; }
 .review-menu button:is(:hover, :focus-visible) { background: #45443d; }
-.review-active .review-details { display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.review-active .review-details { position: relative; display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .review-summary { padding: 2px 16px 10px; }
 .review-summary :is(p, h2) { margin: 0; padding-block: 4px; }
 #review-opening { color: var(--review-accent); font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

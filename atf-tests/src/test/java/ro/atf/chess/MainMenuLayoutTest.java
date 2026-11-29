@@ -28,6 +28,14 @@ class MainMenuLayoutTest {
                 css.contains(".home-profile { grid-template-columns: minmax(0, 1fr) auto; }"));
     }
 
+    @Test void reviewDetailsContainTheirVisuallyHiddenHeading(Checks check) throws Exception {
+        String css = java.nio.file.Files.readString(ProjectRoot.locate().resolve("web/src/main/web/game-review.css"));
+        String rule = css.lines().filter(line -> line.startsWith(".review-active .review-details {")).findFirst().orElseThrow();
+        check.same("Out-of-flow accessible headings stay inside the scrolling details", true, rule.contains("position: relative;"));
+        check.same("The details keep their own vertical scroll boundary", true,
+                rule.contains("min-height: 0;") && rule.contains("overflow-y: auto;"));
+    }
+
     @Test void offersChaptersAndLocalPlayInBothLanguages(Checks check) throws Exception {
         var home = read("layout/main_menu.xml");
         check.same("Short windows can scroll the menu", "ScrollView", home.getTagName());
