@@ -32,15 +32,22 @@ Fiabilitatea adversarului și calibrarea relativă la configurație aparțin [pr
 |---|---|---|
 | P1 | Completarea coaching exact | Captura erorii și separarea disponibilității sunt implementate. Reproduceți indiciile/review Advanced încă incomplete cu context original, limită și motiv; completați fără a admite decizie neevaluată ca scor. Vechiul 4/6 păstrează domeniul; jocul adversarului nu înlocuiește admiterea la învățare. [Măsurare anterioară](../testing/current-profile-calibration.md#eșecurile-colectorului-și-continuarea-tehnică) |
 | P1 | Calibrarea calității Lite | Comparați contexte/sacrificii/recapturi independente cu profesor mai puternic identificat; CP/mat/WDL și incertitudine. Dimensiunea nu dovedește echivalență Full sau Elo Native. |
-| P2 | Livrarea semnată a lucrului durabil | Jurnalul, sufixul lipsă, ramurile/furnizorii schimbați și scrierile refuzate au componente. Sanity API 28 trece 23 de verificări native la font 1.3, după restart real. Includeți schimbarea în următorul APK semnat și păstrați explicit matricea RO/EN/rotație. [Dovezi țintite](../testing/apk-review.md#observația-curentă) |
 | P2 | Matrice lifecycle/randare | RO/EN, text mărit, rotație, replay deschis și anulare/restart pe APK semnat și Web. Componentele au domeniu propriu. |
 
 ## Dovezi și promovare
 
 [Ediția 0.18.0](../../release/0.18.0/reports/README.md) închide livrarea adversarului Android și ambele opriri: 807 componente, 75 aserțiuni native pe APK-ul exact, Extent randat și descărcări complete public/autentificat/browser din README. Dovezile 0.17.1 păstrează domeniul original. Corecția ulterioară de review are propriile surse, componente și recepții API 28; nu aparține retroactiv APK-ului publicat. Randarea semnată extinsă și completarea analizei exacte rămân deschise.
 
-Buildurile, UCI brut, recepțiile originale și Extent autonome stau sub `C:\work\sah`. Studiul livrării semnate este `.studii/release-0.18.0`; `.studii/lite-opponent` păstrează colecția fiabilitate/calibrare. Eșecurile Full și compilările anterioare patchului rămân intrări istorice, fără calificare Lite nouă.
+Buildurile, UCI brut, recepțiile originale și Extent autonome stau sub `C:\work\sah`. Studiul livrării semnate este `.studii/release-0.18.1`; `.studii/lite-opponent` păstrează colecția fiabilitate/calibrare. Eșecurile Full și compilările anterioare patchului rămân intrări istorice, fără calificare Lite nouă.
 
 Procesul cere candidat curat, pachet verificat independent, componente/guvernanță, sanity limitat, EN/RO și descărcare integrală. Pages păstrează runtime imuabil și verifică octeții serviți. [Proces](../release/README.md#calificare-și-publicare) · [Publicare Web](../../web/parity.md#publicarea-linkului)
 
 Închideți doar acceptarea demonstrată. Lifecycle/persistența/calitatea rămân aici; comportamentul stabil aparține ghidului. Forța Native Hard păstrează măsurătorile sale distincte.
+
+## Livrarea corecției analizei
+
+[0.18.1](../../release/0.18.1/reports/README.md) închide transportul sursei testate în distribuția semnată și reluarea prefixului pe pachetul exact, cu 23 de aserțiuni originale după restart real. Rapoartele compacte delimitează fluxul Stockfish curent de fixture-ul rendererului YAML. Edițiile anterioare păstrează dovezile și domeniul lor; acest patch nu reclasifică rezultatele Native și nu furnizează Elo nou.
+
+| Prioritate | Domeniu | Lacună rămasă | Criteriu de închidere |
+|---|---|---|---|
+| P2 | Calificare · intrarea în reluare | Proba veche de Teorie presupunea că analiza manuală oferă linii Native; aplicația oferă Stockfish. Fixture-ul YAML verifică acum explicit compatibilitatea rendererului. | Mută fixture-ul reținut într-un scope de compatibilitate de componentă Android, iar poarta de release să ceară intrările actuale ale utilizatorului și Why, cu aceleași controale negative de proveniență. |

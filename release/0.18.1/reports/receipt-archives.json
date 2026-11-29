@@ -1,0 +1,17 @@
+{
+  "purpose": "Original offline receipts. Read self-contained Extent first; download the qualified APK separately when replaying the signed-review collection.",
+  "files": {
+    "component-receipts.zip": {
+      "bytes": 690454,
+      "sha256": "0cc58f64bf7bf14f9f754486fb6e3bd995809a123db936167106a484e7842b3f"
+    },
+    "native-receipts.zip": {
+      "bytes": 5569078,
+      "sha256": "1e0d237cea37750603b5a5c2c203de87895f006c9b1f49291f05953fbce88183"
+    },
+    "web-receipts.zip": {
+      "bytes": 1555893,
+      "sha256": "ddbe688af4908745f3941d304b896b8fb496c5083573e7564290e21d5f0af829"
+    }
+  }
+}

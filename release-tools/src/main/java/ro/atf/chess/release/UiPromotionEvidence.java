@@ -40,8 +40,8 @@ public final class UiPromotionEvidence {
         for(int i=0;i<views.size();i++) {
             var expected=views.get(i).rows();var table=assertions.get(i+offset);int limit=Integer.parseInt(table.group(2));
             var rows=NativeQualification.rows(table.group(3));
-            var projected=expected.stream().map(row->List.of(row.get(0),NativeQualification.preview(row.get(1),limit),
-                    NativeQualification.preview(row.get(2),limit),"✅")).toList();
+            var projected=expected.stream().map(row->List.of(row.get(0),assertionPreview(row.get(1),limit),
+                    assertionPreview(row.get(2),limit),"✅")).toList();
             require(rows.size()>=expected.size()&&rows.subList(0,expected.size()).equals(projected),"UI Extent does not match original assertions: "+views.get(i).phase());
         }
         var identities=new LinkedHashMap<String,Map<String,String>>();int rootRuns=0;
@@ -65,6 +65,16 @@ public final class UiPromotionEvidence {
             require(digest(Base64.getDecoder().decode(images.get(i).group(1))).equals(wanted.get(i)),"UI Extent substituted a PNG");
         }catch(IllegalArgumentException invalid){throw new IOException("Invalid UI screenshot encoding",invalid);}
     }
+    private static String assertionPreview(String value, int limit) {
+        // ATF renders JSON scalar arrays compactly. Only insignificant JSON spacing may differ;
+        // free text and quoted values retain their exact original whitespace and characters.
+        String scalar = "(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)";
+        if (value.matches("\\[\\s*(?:" + scalar + "(?:\\s*,\\s*" + scalar + ")*)?\\s*\\]")) {
+            value = value.replaceAll("\\s+", "");
+        }
+        return NativeQualification.preview(value, limit);
+    }
+
     public static List<View> read(String scope,ReleaseEvidence.Candidate candidate,String run,Path root,Path bundle)throws IOException {
         require(run.matches("[a-f0-9]{32}"),"Invalid qualification run");Path directory=root.toRealPath();
         var views=new ArrayList<View>();
@@ -85,16 +95,24 @@ public final class UiPromotionEvidence {
         return List.copyOf(views);
     }
     public static List<String> analysisChecks(boolean restore) {
-        var result=new ArrayList<>(restore?List.of("Compact replay uses the requested locale and enlarged Android display profile",
-                "The enabled setting and two moves survive a process restart","The reopened match analyzes its live position with the hint hidden",
-                "The localized score, left evaluation bar and bulb are rendered at the displayed position"):
-                List.of("Compact replay uses the requested locale and enlarged Android display profile","The saved game opens analysis at the selected historical position",
-                        "The historical hint marks its own legal recommendation","The localized score, left evaluation bar and bulb are rendered at the displayed position",
-                        "Next shows the calculated reply and Previous returns to the first move","The suggested line and its navigation are visible with a fixed preview board",
-                        "Returning to history preserves the selected move and the saved game"));
-        result.add("The compact game uses the largest available square with the meter and history controls visible");
-        if(!restore)result.add("Back and Next preserve the board, evaluation bar and bulb while selecting the correct move");
-        result.add("The opponent name and level are fully visible before any captures");return List.copyOf(result);
+        // Preserve the actual native receipt sequence; never reorder observed rows for admission.
+        return restore ? List.of(
+                "Compact replay uses the requested locale and enlarged Android display profile",
+                "The enabled setting and two moves survive a process restart",
+                "The reopened match analyzes its live position with the hint hidden",
+                "The compact game uses the largest available square with the meter and history controls visible",
+                "The opponent name and level are fully visible before any captures",
+                "The localized score, left evaluation bar and bulb are rendered at the displayed position") : List.of(
+                "Compact replay uses the requested locale and enlarged Android display profile",
+                "The compact game uses the largest available square with the meter and history controls visible",
+                "The saved game opens analysis at the selected historical position",
+                "Back and Next preserve the board, evaluation bar and bulb while selecting the correct move",
+                "The opponent name and level are fully visible before any captures",
+                "The historical hint marks its own legal recommendation",
+                "The localized score, left evaluation bar and bulb are rendered at the displayed position",
+                "Next shows the calculated reply and Previous returns to the first move",
+                "The suggested line and its navigation are visible with a fixed preview board",
+                "Returning to history preserves the selected move and the saved game");
     }
     private static View nativeView(ReleaseEvidence.Candidate candidate,String run,Path root,String name,String locale,List<String> labels,List<String> frames)throws IOException {
         Path dir=root.resolve(name).toRealPath();require(dir.getParent().equals(root),"UI phase escapes its root");

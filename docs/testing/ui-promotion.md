@@ -68,3 +68,11 @@ Publicarea repetă aceleași verificări de admitere. Adaptorul de descărcare a
 ## Verificare
 
 [UiPromotionGateTest](../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) folosește depozite Git temporare reale și recepții sintetice de driver. Verifică acceptarea fără UI, domenii/limbi omise, substituirea sursei/APK-ului/rulării, contoare false, rânduri eșuate, pachete și PNG-uri modificate, sursa murdară, redenumiri și ocolirea prin comenzi vechi. Publicatoarele ATF efective generează HTML-ul fixture-urilor. Acestea sunt teste offline de admitere, nu acceptare de randare Android sau browser. [Strategia de testare](README.md)
+
+## Ordinea observațiilor native
+
+Pregătirea compactă înregistrează geometria înaintea indiciului istoric; restaurarea înregistrează geometria înaintea scorului localizat. Admiterea păstrează fiecare rând original numerotat în ordinea observată, inclusiv valoarea așteptată, valoarea efectivă și verdictul. Rândurile cu etape schimbate eșuează chiar după recalcularea amprentei și republicare. O recepție simulată generată numai din etichetele admiterii nu poate arăta o nealiniere cu producătorul nativ; confruntați recepția Android originală înaintea publicării.
+
+Pentru sanity prin atingere, folosiți View-ul vizibil al activității curente ca să deschideți opțiunile după tranziția dintre activități. Cache-ul rădăcinii de accesibilitate pe API 28 poate fi gol la tranziție. O atingere reușită nu demonstrează activarea sau vorbirea TalkBack. Păstrați separat acele probe de acceptare.
+
+Cititorul reconciliază și spațierea nesemnificativă din listele JSON scalare cu previzualizarea compactă ATF. Valorile schimbate și spațierea modificată în text liber rămân respinse; recepțiile originale nu sunt rescrise.

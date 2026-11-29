@@ -2,10 +2,31 @@
 
 ## Pe scurt
 
-Patchul păstrează politica analizei Stockfish și adaugă recuperarea durabilă și comenzile stabile ale analizei APK. Verificările deja trecute din [studiul analizei](../../../docs/testing/apk-review.md) susțin candidatul; păstrează identitățile originale ale sursei și APK-ului.
+Patchul semnat păstrează comparațiile Stockfish încheiate după restart real de proces și agregă analiza finală fără căutări suplimentare. Meniul, analiza și navigarea din Deschideri păstrează comenzile vizibile la text mărit.
 
-## Calificare
+## Acceptare
 
-Calificarea este în curs. Preflight-ul sursei curente, APK-ul semnat, recepțiile componentelor și profilurile compacte cerute trebuie să corespundă înaintea publicării. Pagina va indica numai rapoartele originale acceptate și recepțiile descărcării.
+| Dovadă | Rezultat și domeniu |
+|---|---|
+| [Componente](components.html) | 828 trecute, fără eșecuri sau omiteri; sursa aplicației înghețate păstrează identitatea originală. |
+| [Guvernanță înainte de build](governance.html) | 61 trecute; reguli de documentație/release, revizuirea sursei și controale negative pentru recepții. |
+| [Analiza partidei pe Android](android-game-review.html) | 30 de aserțiuni originale, inclusiv De ce și restaurare reală de proces pe API 28. |
+| [Recuperarea analizei semnate](signed-review.html) | 23 de aserțiuni pe APK-ul exact: două comparații salvate înainte de întrerupere, prefix recuperat, căutări doar pentru sufix și agregare finală fără căutări noi. |
+| [Analiza Stockfish compactă](android-analysis-compact.html) | 32 de aserțiuni, RO/EN la font 1,3, indicii istorice, pătrat maxim, navigare și restaurare în proces distinct. |
+| [Reluarea compactă](android-replay-compact.html) | 12 aserțiuni, RO/EN la font 1,3. Rendererul YAML păstrat este pregătit explicit pentru compatibilitate; intrarea Stockfish actuală este verificată separat mai sus. |
+| [Browser compact](web-compact.html) | 12 observații la 360 × 640 și text 130% în RO/EN; capturi MCP reale, navigare fixă și document fără depășiri. |
+| [Controale negative ale instrumentării](instrumentation-components.html) | Aserțiunile native originale lipsă sau schimbate nu pot deveni PASS; indiciul afișat este legat de cohorta UCI originală validată. |
 
-[Procesul de release](../../../docs/release/README.md#calificare-și-publicare)
+## Proveniență și audit offline
+
+Producătorul aplicației este `7c71dc5e13eed97193732806634c0b4adb42686e`. Reviziile oracolelor native și instrumentelor de calificare sunt înregistrate separat în recepții. Intrările comune ale aplicației și simbolurile generate ale resurselor țintă sunt identice. [Continuitatea sursei](source-continuity.json) · [Calificare](qualification.json) · [Build](build-artifact.json) · [Continuitatea semnării](signing-transition.json)
+
+Pachetul semnat exact păstrează certificatul anterior, codul 43, min API 26 și target API 36. [Execuția semnată originală](signed-review-execution.json) identifică APK-ul instalat și cele două procese reale. Studiile anterioare păstrează sursa și pachetul proprii, fără reetichetare drept această ediție.
+
+- Citiți întâi rapoartele Extent autonome; capturile originale, valorile așteptate/efective și diagnosticul sunt incluse.
+- Folosiți [inventarul arhivelor](receipt-archives.json) pentru reconciliere offline independentă: [XML JVM](component-receipts.zip), [recepții native](native-receipts.zip) și [observații browser](web-receipts.zip). APK-ul se descarcă separat din asset-ul ediției și furnizează `distribution.apk` la reluarea colecției semnate.
+- [Poarta înainte de build](preflight-gate.txt) · [Poarta calificării](qualification-gate.txt) · [Procesul de release](../../../docs/release/README.md). Încercările eșuate rămân externe sub `C:\work\sah\.studii\release-0.18.1`; nu sunt admise ca dovezi trecute.
+
+## Publicare
+
+Asset-ul calificat se publică înaintea actualizării README-ului principal. Recepțiile de descărcare publică, autentificată și prin browser se adaugă după parcurgerea rutei reale din README-ul de pe GitHub. Catalogul păstrează 0.18.0 numai pentru comparație offline.
