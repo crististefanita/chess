@@ -1276,7 +1276,8 @@ public final class BoardSanity extends Instrumentation {
         String archiveId = store.archivedId(1);
         var review = GameReview.analyze(match, ignored -> { });
         if (!store.saveReview(archiveId, match, review)) throw new AssertionError("Could not seed the archived replay");
-        var activity = openArchivedReview(home);
+        var activity = openArchivedReview(home, true);
+        receipt.putString("reviewEntry", "public game options -> Game Review");
         clickReviewIcon(R.id.game_review_previous);
         var historyBoard = nodeBounds(reviewNode(R.id.game_review_board, 4500));
         var selected = reviewNode(R.id.game_review_selection, 4500);
@@ -1812,10 +1813,17 @@ public final class BoardSanity extends Instrumentation {
     }
 
     private Activity openArchivedReview(Activity activity) throws Exception {
+        return openArchivedReview(activity, false);
+    }
+
+    private Activity openArchivedReview(Activity activity, boolean viaOptions) throws Exception {
         var list = openMatchList(activity, R.id.match_archive);
         chooseListEntry(list, 0);
         awaitListTransition(activity);
-        clickReviewIcon(R.id.match_status);
+        if (viaOptions) {
+            clickReviewIcon(R.id.match_actions);
+            clickMenuItem(activity.getString(R.string.match_game_review));
+        } else clickReviewIcon(R.id.match_status);
         if (reviewNode(R.id.game_review_board, 4500) == null) throw new AssertionError("The archived review did not open");
         return activity;
     }
