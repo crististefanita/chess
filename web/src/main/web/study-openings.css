@@ -73,6 +73,11 @@
   line-height: 1;
 }
 .opening-navigation > button:nth-child(2) {
+  block-size: 48px;
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: transparent;
   border-color: transparent;
   font-size: .8125rem;
