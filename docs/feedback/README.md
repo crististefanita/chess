@@ -43,6 +43,7 @@ These acceptance gaps remain open. NVDA speech and Android session extraction ar
 | P2 | Android · predictive Back gesture | Predictive Back still needs a compatible emulator. | Exercise cancellation and resumption on API 33+. |
 | P2 | Progress · Android upgrade | A signed upgrade still needs a progress probe. | Keep IDs, solutions and points across upgrade and restart. |
 | P2 | Puzzle calibration | Imported difficulty bands overlap. | Check attempts and time on a separate shuffled set. |
+| P2 | Playing-profile calibration · saturation and censoring | The complete 96-game refresh has Basic at 0/24 and Lite with 13/24 games still active at the declared cap. Basic has no finite performance estimate; its degenerate empirical bootstrap is not a usable 95% interval. Lite's finite point remains a broad diagnostic. | Pilot anchor settings on separate families before freezing a new cohort, with explicit saturation and censoring eligibility. Preserve raw results and all unfinished bounds; do not replace app references or invent a finite Basic Elo from this batch. [Method](../testing/four-profile-calibration.md) |
 
 ## Retained Native diagnostic register
 
