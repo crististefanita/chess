@@ -1,6 +1,7 @@
 package ro.atf.chess.release;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,6 +45,10 @@ public final class ReleaseRag {
     private static final Route RELEASE = new Route("release-tools/", "docs/release/README.md", "## Calificare și publicare",
             "DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest");
     private static final List<Route> ROUTES = List.of(
+            new Route("release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java", "release-tools/README.md", "## Build și comenzi",
+                    "RagCliEncodingTest: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives"),
+            new Route("atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java", "release-tools/README.md", "## Build și comenzi",
+                    "RagCliEncodingTest: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives"),
             new Route("chess-core/src/main/java/ro/atf/chess/UiChrome.java", "docs/testing/README.md", "## Antet și navigare comune", "UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly"),
             new Route("web/src/main/web/chess-controls.css", "docs/testing/README.md", "## Antet și navigare comune", "UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly"),
             new Route("web/src/main/web/chrome-contract.mjs", "docs/testing/README.md", "## Antet și navigare comune", "UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly"),
@@ -353,23 +358,37 @@ public final class ReleaseRag {
         }
     }
 
+    /** CLI bytes are UTF-8 even when the host JVM console defaults to a legacy Windows codepage. */
     public static void main(String[] args) throws IOException {
+        var output = new PrintWriter(System.out, true, StandardCharsets.UTF_8);
+        var errors = new PrintWriter(System.err, true, StandardCharsets.UTF_8);
+        try {
+            print(args, output);
+            if (output.checkError()) throw new IOException("Cannot write RAG UTF-8 output");
+        } catch (IOException | RuntimeException failure) {
+            failure.printStackTrace(errors);
+            errors.flush();
+            System.exit(2);
+        }
+    }
+
+    private static void print(String[] args, PrintWriter output) throws IOException {
         if (args.length < 2) throw new IllegalArgumentException("Usage: ReleaseRag <source-root> <changed-path>...");
         Path sourceRoot = ReleaseWorkspace.locate(Path.of(args[0])).root();
         var inventory = inspect(sourceRoot, List.of(args).subList(1, args.length));
         var citations = inventory.citations();
-        System.out.println("ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.");
+        output.println("ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.");
         if (inventory.documentationPairRequired()) {
-            System.out.println("DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documentație bilingvă).");
-            System.out.println("  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.");
+            output.println("DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documentație bilingvă).");
+            output.println("  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.");
         }
-        if (citations.isEmpty()) System.out.println("NO_MATCH | Review the changed paths with the release owner.");
-        inventory.covered().forEach(path -> System.out.println("COVERED | " + path));
-        inventory.needsReview().forEach(path -> System.out.println("NEEDS_REVIEW | " + path));
+        if (citations.isEmpty()) output.println("NO_MATCH | Review the changed paths with the release owner.");
+        inventory.covered().forEach(path -> output.println("COVERED | " + path));
+        inventory.needsReview().forEach(path -> output.println("NEEDS_REVIEW | " + path));
         for (var item : citations) {
-            System.out.printf("%s:%d %s%n  SHA-256 %s%n  Verify %s%n", item.path(), item.line(), item.heading(), item.sha256(), item.check());
+            output.printf("%s:%d %s%n  SHA-256 %s%n  Verify %s%n", item.path(), item.line(), item.heading(), item.sha256(), item.check());
             if (item.path().equals(RELEASE.document()) && item.heading().equals(RELEASE.heading())) {
-                for (String step : workflow(sourceRoot)) System.out.println(step);
+                for (String step : workflow(sourceRoot)) output.println(step);
             }
         }
     }

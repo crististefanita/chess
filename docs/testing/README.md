@@ -689,6 +689,8 @@ JUnit marchează probele de benchmark ca omise când lipsesc intrările lor. [Co
 - `SuiteGovernanceTest` compară planurile descoperite de JUnit. Fiecare metodă JVM cu audit aparține unei singure suite primare.
 - Publicarea recepțiilor Android și TalkBack are intrări explicite. `DocumentationGovernanceTest` verifică fișierele și ancorele Markdown locale, inclusiv cele din feedback.
 
+[RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) aparține suitei de guvernanță. Invocă CLI-ul compilat în JVM-uri separate și PowerShell 7.4+ (`pwsh` în PATH sau `chess.pwsh`), forțează pagini de cod vechi pentru stdout/stderr și compară octeții UTF-8 strict. Datele Unicode valide păstrează amprentele citărilor; proiectele invalide, ancorele lipsă și intrarea coruptă trebuie să eșueze fără recepție de succes. Extent păstrează comenzile, codurile de ieșire și octeții originali ai ieșirii/erorilor, fără emulator.
+
 Auditul puzzle-urilor păstrează căutarea efectivă din aceeași apelare și distinge plafonul repertoriului de cel adaptiv, cu teste negative și praguri de precizie înghețate. [Contract și interpretare](hard-audit.md#auditul-puzzle-urilor-fără-obiectiv-transmis-adversarului)
 
 

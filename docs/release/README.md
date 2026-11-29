@@ -320,6 +320,8 @@ Dacă ediția schimbă și tabla sau indiciile, rulați parcursul de analiză cu
 
 ## Context consultativ
 
+CLI-ul `ReleaseRag` emite UTF-8 pe ambele fluxuri, inclusiv diagnosticul comenzilor eșuate. Decodează ieșirea salvată ca UTF-8; redirecționarea nativă PowerShell 7.4+ păstrează acești octeți. Fluxurile shell mai vechi necesită un cititor UTF-8 explicit. Codificarea CLI nu rescrie dovezile istorice și nu califică un candidat. [Contractul de proces](../../release-tools/README.md#build-și-comenzi)
+
 Pentru citările noi, RAG calculează SHA-256 din textul UTF-8 după conversia
 separatorilor CRLF la LF. Ancora și amprenta provin din aceeași lectură a
 documentului. Citările istorice păstrează amprentele publicate la ediția lor.

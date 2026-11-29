@@ -29,7 +29,6 @@ Urmează [pașii ordonați de îmbunătățire](../testing/hard-progress.md): co
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
 | P2 | Release · arhiva probei compacte | Dovada compactă declarată este verificată; geometria modificată încă nu o impune la promovare. | Respinge omiterea dovezii obligatorii, păstrând controalele fazelor, rulării și capturilor substituite. |
-| P2 | RAG · recepții CLI UTF-8 | În fluxul Windows observat, ieșirea CLI redirecționată implicit corupe titlurile cu diacritice și punctul median. stdout/stderr UTF-8 explicite păstrează etichetele originale; amprentele au contract separat. | Guvernează lansatorul CLI prin fixture Unicode la nivel de proces: cale/titlu cu diacritice, ieșire exactă și conversie UTF-8 strictă dus-întors. Păstrează recepțiile brute istorice neschimbate. |
 | P2 | Documentație · protejarea traducerilor | Poarta bilingvă verifică structura și linkurile, iar proza și exemplele cer în continuare revizuire semantică. | Detectează proza copiată și exemplele schimbate prin cazuri negative țintite, păstrând literalii tehnici și dovezile imuabile. |
 
 ## Registrul diagnostic Native păstrat

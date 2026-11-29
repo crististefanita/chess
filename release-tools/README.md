@@ -35,6 +35,12 @@ RAG citează ghidurile și selectează verificările. Porțile admit dovezi veri
 
 ## Build și comenzi
 
+`ReleaseRag` scrie stdout și stderr ca octeți UTF-8, independent de paginile de cod ale ieșirii JVM. Erorile întorc un cod de ieșire diferit de zero și diagnosticul original UTF-8. Contractul CLI nu înlocuiește fluxurile globale și nu schimbă recuperarea programatică, amprentele citărilor sau recepțiile istorice. Consumatorii trebuie să decodeze UTF-8; redirecționarea nativă este verificată cu PowerShell 7.4 sau mai nou.
+
+[RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) pornește JVM-uri reale cu stdout/stderr implicit Windows-1252 și intrare UTF-8. Verifică titluri și căi Unicode, octeții redirecționați exacți, amprentele citărilor, proiecte/ancore lipsă și documente UTF-8 invalide. Octeții originali ai ieșirii/erorilor și codurile proceselor sunt incluse în Extent. Setează `chess.pwsh` la executabilul PowerShell când nu este în PATH.
+
+Datele de test păstrează argumentele comenzii reprezentabile în pagina de cod nativă Windows și pun textul românesc și Unicode extins în documente UTF-8. Astfel, validarea ieșirii este separată de conversia anterioară a argumentelor în lansator; argumentele arbitrare din afara paginii de cod native nu intră în acest contract al ieșirii.
+
 Construiește într-un worktree extern sub `C:\work\sah`, cu propriul repository Maven. `package` produce JAR-ul simplu și dependența runtime fixată în `target/lib`; manifestul JAR identifică `ReleaseGate` și acea dependență relativă.
 
 ```powershell
