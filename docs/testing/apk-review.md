@@ -1,0 +1,59 @@
+# Paritatea și recuperarea analizei partidei în APK
+
+Android și Web derivă categoriile mutărilor, precizia, comparația jucător–AI, punctele graficului și ramurile din modelul comun `GameReview`. Stockfish Lite furnizează observații exacte liber/jucat la aceeași adâncime completă. Nivelul adversarului Native și politica sa Elo rămân independente; analiza externă incompletă nu este completată cu Native.
+
+## Lucru incremental
+
+```mermaid
+flowchart LR
+    A[ID salvat și istoric complet] -->|Validare identitate| B[Restaurare perechi complete legate de furnizor]
+    B -->|Citire prefix| C{Lipsesc comparații?}
+    C -->|Da| D[Căutări Stockfish liber și jucat]
+    D -->|Colectare iterații exacte| E[Validare linii legale și adâncime comună]
+    E -->|Acceptare pereche completă| F[Confirmare pereche în MatchStore]
+    F -->|Tranzacție reușită| G[Publicare progres]
+    G -->|Următoarea semimutare| C
+    C -->|Nu| H[Agregare categorii, grafic și tabel]
+    H -->|Păstrare identitate arhivă| I[Salvare separată review și cursor]
+```
+
+<details>
+<summary>Legendă — dovezi înainte de progres și categorii</summary>
+
+- Identitatea include partida, istoricul exact și proveniența motorului instalat.
+- Numai perechile complete la adâncime comună trec granița persistenței.
+- Scrierea eșuată oprește progresul și finalizarea.
+- Agregarea folosește observațiile restaurate; nu inițiază altă căutare.
+
+</details>
+
+`StockfishReviewJournal` păstrează CP/mat, WDL, PV-urile legale complete și costul raportat efectiv. Checksum-ul detectează coruperea; buildul/sursa/opțiunile motorului și poziția inițială/istoricul exact determină reutilizarea. Ramificarea păstrează doar prefixul comun. Datele respinse sunt recalculate, nu clasificate. Tranzacția eșuată oprește progresul și finalizarea. ID-urile stabile resping workerii depășiți; colectorul vechi nu poate suprascrie un prefix compatibil mai lung. Lucrul Native și arhivele finale au spații și codec-uri separate.
+
+Colectorul Android din fundal, analiza partidei în curs și cea finală folosesc aceeași pregătire durabilă. Jurnalul complet restaurat verifică identitatea motorului instalat, dar nu trimite căutări UCI. Arhiva finală se deschide direct. Analiza tablei de studiu rămâne la cerere, fără ID de partidă.
+
+## Contract de afișare
+
+- Folosiți antetul comun Înapoi/titlu și tabla pătrată.
+- Păstrați stabile Înapoi, becul, Înainte și momentul-cheie. Pictograma compactă de explicație își păstrează eticheta accesibilă și locul; acțiunile contextuale rămân la capăt.
+- Păstrați cursorul, ramura și semantica scorurilor/categoriilor. Navigarea nu deplasează tabla.
+- Păstrați țintele de 48 dp, centrați comenzile și folosiți alt rând în ferestre foarte înguste. Fontul mărit schimbă înălțimea textului măsurat, nu țintele pictogramelor.
+- Raportul se derulează independent pentru acces la grafic, comparație și istoricul complet. Tabla și comenzile rămân în spațiul lor de analiză.
+
+## Verificări țintite
+
+| Strat | Punct de intrare | Dovezi |
+|---|---|---|
+| Componente | `StockfishReviewPersistenceComponentTest` | Prefix întrerupt, restaurare independentă de proces, sufix lipsă, agregare, ramură, furnizor/corupere, scriere refuzată, worker depășit și adâncime comună |
+| Componente | `ReviewControlsLayoutTest` și testele existente de geometrie/sesiune/istoric/grafic | Ferestre înguste/late, text mărit măsurat, ținte, cursor și model comun |
+| Guvernanță | `AndroidStockfishCoachingTest`, `GameReviewGovernanceTest`, `AndroidReviewParityEvidenceTest` | Rutare exclusiv externă, politică păstrată și import care refuză aserțiuni native lipsă/eșuate |
+| Sanity nativ | `BoardSanity`, fazele `stockfish-review-collect` și `stockfish-review-resume` | Lite împachetat, prefix durabil, restart real, numai căutările lipsă, arhivă și cadrul randat original |
+
+Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity`. Rezervați emulatorul comun. Rulați colectarea, opriți forțat acea aplicație și rulați reluarea cu același ID. Păstrați JSON-urile originale, logurile instrumentării, identitatea APK și captura. Restaurați fontul/setările și eliberați rezervarea în `finally`; nu goliți și nu dezinstalați aplicația principală pentru a forța succesul.
+
+`AndroidReviewParityPublication` importă intrările originale în ATF Extent. Respinge aserțiuni native lipsă/eșuate, fișiere substituite, același proces, istoric schimbat și scoruri fără liniile UCI originale. Raportul include aserțiunile, manifestul, recepțiile/UCI integral și captura; originalele rămân externe pentru replay și controlul integrității.
+
+## Observația curentă
+
+Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `5cba7335a0d6a9e882f69362d31d346c894281f0`.
+
+Este o probă sanity țintită. Nu califică o livrare semnată nouă, toate rotațiile în ambele limbi, TalkBack fizic sau completarea analizei exacte în toate contextele anterior incomplete. Acestea păstrează acceptarea separată în [feedback](../feedback/stockfish-web.md). Linkurile ediției curente identifică în continuare artefactul publicat.

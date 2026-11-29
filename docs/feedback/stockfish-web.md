@@ -26,18 +26,18 @@ Bara folosește proiecția graduală comună în centipioni, independent de satu
 
 ## Lucrul rămas în ordinea priorității
 
-Fiabilitatea adversarului deja corectată și calibrarea relativă la configurație aparțin [protocolului țintit și măsurărilor originale](../testing/lite-opponent.md). Nu închid coaching-ul exact lipsă sau recuperarea review-ului parțial și nu reprezintă Elo pentru Native Hard.
+Fiabilitatea adversarului și calibrarea relativă la configurație aparțin [protocolului și măsurărilor originale](../testing/lite-opponent.md). Nu închid analiza exactă lipsă și nu reprezintă Elo Native Hard. Recuperarea durabilă Android are acum componente și sanity real în două procese; matricea livrării semnate rămâne separată. [Contract și dovezi](../testing/apk-review.md)
 
 | Prioritate | Lipsă | Dovadă de închidere |
 |---|---|---|
-| P1 | Persistența lucrului parțial Android | Salvați și revalidați observațiile liber/jucat după moartea procesului. RAM curent și review complet durabil sunt distincte. Negative pentru lucru lipsă, ramură, scriere eșuată, istoric/furnizor și agregare. |
+| P2 | Livrarea semnată a lucrului durabil | Jurnalul, sufixul lipsă, ramurile/furnizorii schimbați și scrierile refuzate au componente. Sanity API 28 trece 23 de verificări native la font 1.3, după restart real. Includeți schimbarea în următorul APK semnat și păstrați explicit matricea RO/EN/rotație. [Dovezi țintite](../testing/apk-review.md#observația-curentă) |
 | P1 | Completarea coaching exact | Captura erorii și separarea disponibilității sunt implementate. Reproduceți indiciile/review Advanced încă incomplete cu context original, limită și motiv; completați fără a admite decizie neevaluată ca scor. Vechiul 4/6 păstrează domeniul; jocul adversarului nu înlocuiește admiterea la învățare. [Măsurare anterioară](../testing/current-profile-calibration.md#eșecurile-colectorului-și-continuarea-tehnică) |
 | P1 | Calibrarea calității Lite | Comparați contexte/sacrificii/recapturi independente cu profesor mai puternic identificat; CP/mat/WDL și incertitudine. Dimensiunea nu dovedește echivalență Full sau Elo Native. |
 | P2 | Matrice lifecycle/randare | RO/EN, text mărit, rotație, replay deschis și anulare/restart pe APK semnat și Web. Componentele au domeniu propriu. |
 
 ## Dovezi și promovare
 
-[Ediția 0.18.0](../../release/0.18.0/reports/README.md) închide livrarea adversarului Android și ambele opriri: 807 componente, 75 aserțiuni native pe APK-ul exact, Extent randat și descărcări complete public/autentificat/browser din README. Dovezile păstrate pentru 0.17.1 își mențin domeniul original. Matricea extinsă, persistența review-ului parțial și completarea analizei exacte rămân deschise.
+[Ediția 0.18.0](../../release/0.18.0/reports/README.md) închide livrarea adversarului Android și ambele opriri: 807 componente, 75 aserțiuni native pe APK-ul exact, Extent randat și descărcări complete public/autentificat/browser din README. Dovezile 0.17.1 păstrează domeniul original. Corecția ulterioară de review are propriile surse, componente și recepții API 28; nu aparține retroactiv APK-ului publicat. Randarea semnată extinsă și completarea analizei exacte rămân deschise.
 
 Buildurile, UCI brut, recepțiile originale și Extent autonome stau sub `C:\work\sah`. Studiul livrării semnate este `.studii/release-0.18.0`; `.studii/lite-opponent` păstrează colecția fiabilitate/calibrare. Eșecurile Full și compilările anterioare patchului rămân intrări istorice, fără calificare Lite nouă.
 

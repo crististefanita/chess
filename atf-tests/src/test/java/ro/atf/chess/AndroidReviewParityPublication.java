@@ -1,6 +1,7 @@
 package ro.atf.chess;
 
 import atf.reporting.configuration.AtfReportConfigurationLoader;
+import atf.reporting.configuration.ReportingSettings;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.extent.session.ExtentReportSession;
@@ -32,7 +33,8 @@ public final class AndroidReviewParityPublication {
         Path root = Path.of(args[0]).toRealPath(), report = Path.of(args[1]).toAbsolutePath();
         require(!Files.exists(report), "Extent output must be fresh"); Files.createDirectories(report.getParent());
         Exception rejected = null;
-        try (var session = new ExtentReportSession(report, AtfReportConfigurationLoader.load().reportingSettings());
+        var settings = AtfReportConfigurationLoader.load().reportingSettings();
+        try (var session = new ExtentReportSession(report, new ReportingSettings(settings.assertionMaxDisplayCharacters(), ReportingSettings.DISABLE_BODY_DISPLAY_LIMIT));
              var scenario = session.startScenario("ReviewParityProbe", "Resume and navigate the APK Stockfish Game Review", List.of("e2e", "android", "stockfish", "process-restart"));
              var phase = scenario.startPhase("TEST BODY")) {
             try {
@@ -75,6 +77,8 @@ public final class AndroidReviewParityPublication {
                         new ReportField("Run", run), new ReportField("Source commit", manifest.path("sourceCommit").asText()),
                         new ReportField("Scope", "Actual sanity APK, packaged Stockfish, real process restart and review UI; not a signed-release or pixel-parity qualification"),
                         new ReportField("Font scale", resume.path("fontScale").asText()), new ReportField("Original assertions", "23")), List.of(), List.of()));
+                phase.observation(new ReportObservation("Original native exit and byte identities", List.of(),
+                        List.of(new ReportObservation.Body("Original manifest", manifest.toPrettyString(), ReportObservation.Format.TEXT)), List.of()));
                 for (var stage : List.of(collect, resume)) {
                     try (var action = phase.startRequest(stage == collect ? "GIVEN two comparisons are committed before interruption" : "WHEN a new process resumes and navigates the complete review", "ANDROID", "Original native expected/actual/verdict");
                          var validation = action.startValidation("Replayed original native assertions; not re-executed")) {

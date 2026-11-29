@@ -1,6 +1,14 @@
 testChanges:
+  - id: CHESS-APK-REVIEW-DURABLE-ROUTING
+    base: "3beb744c55c829179c8f96881e551978e900dbfe"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+    test: ro.atf.chess.AndroidStockfishCoachingTest#coachingRoutesCannotFallBackToTheNativeOpponentKernel
+    contract: "Require the stable game ID and durable external adapter; retain native-fallback, opponent-isolation and cancellation guards."
+    allowDelete: false
+
   - id: CHESS-APK-REVIEW-RESTART-NATIVE
-    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    base: "3beb744c55c829179c8f96881e551978e900dbfe"
     from: android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
     replacement: atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java
     test: ro.atf.chess.AndroidReviewParityEvidenceTest#missingOrRewrittenNativeAssertionsCannotBecomeAPass

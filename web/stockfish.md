@@ -60,7 +60,7 @@ Căutarea adversarului returnează ENGINE_BESTMOVE fără scor, cu mutarea legal
 
 Colectorul incremental Web păstrează observațiile complete recomandat/jucat pe semimutare într-un spațiu Lite separat. FEN-ul inițial, întregul istoric, buildul motorului și opțiunile guvernează reutilizarea. Analiza finală agregă lucrul complet validat; dovezile lipsă, modificate sau străine nu pot fi salvate drept complete. Arhivele Full și Native păstrează furnizorul inițial până la reanalizare explicită.
 
-Android păstrează momentan 64 de intrări RAM ale căutării, până la 64 de recepții UCI de diagnostic și analize finale durabile. Cache-ul RAM nu este un jurnal durabil pe partidă după moartea procesului. Redeschiderea unui review complet și recuperarea lucrului parțial sunt domenii diferite; ultimul rămâne în feedback. Nu prezentăm această limită ca un contract incremental de persistență încheiat.
+Android păstrează comparațiile complete legate de furnizor în jurnalul separat `stockfish-work` din MatchStore. Perechea este confirmată înaintea progresului; după restart se calculează doar lipsurile. Ramificarea păstrează istoricul comun exact, datele corupte/străine sunt recalculate, iar scrierea eșuată împiedică finalizarea. Cache-ul RAM de 64 de indicii, maximum 64 de recepții UCI și arhivele finale au domenii distincte. [Implementare și recuperare nativă](../docs/testing/apk-review.md)
 
 ## Distribuție
 
@@ -76,7 +76,7 @@ Lite are o rețea mai mică; dimensiunea pachetului nu dovedește aceeași forț
 
 `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` acoperă istorice exacte, adâncimi comune încheiate, cohorte parțiale/cu limite, anulare, progres independent al adversarului, perspectiva WDL, PV legale, proprietari închiși și arhive negative. `StockfishNativeTransportTest` este o probă host activată separat și nu poate califica executabilul Android.
 
-Un audit cu transport simulat și patru semimutări confirmă limita curentă a RAM: anularea după două semimutări costă patru căutări, reluarea în același proprietar adaugă patru, iar un proprietar nou cere opt. Este o probă JVM a ciclului proprietarului, nu un test de moarte a procesului Android. [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) nu are intrare de restaurare durabilă per semimutare. [Testele jurnalului incremental Native](../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java) acoperă alt furnizor și nu închid recuperarea Lite.
+[StockfishReviewPersistenceComponentTest](../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) verifică fațada, jurnalul și adaptorul tranzacțional real, cu procesul și discul simulate. Sanity-ul Android în două procese observă Lite împachetat, recuperarea sufixului și interfața reală la font 1.3. Califică APK-ul de sanity, nu un release semnat nou. [Domeniu și reproducere](../docs/testing/apk-review.md)
 
 APK-ul semnat trebuie să pornească motorul împachetat și să păstreze UCI brut, aserțiuni originale și o captură în Extent. Buildul pachetului și componentele cu mock nu sunt PASS pe dispozitiv. Fontul, rotația și redarea dimensionată după sursă păstrează domeniile existente de verificare. [Procedura de release](../docs/release/README.md#calificare-și-publicare) · [Acceptare restantă](../docs/feedback/stockfish-web.md)
 
