@@ -342,3 +342,9 @@ java -cp "$scratch/release-tools/target/classes" ro.atf.chess.release.ReleaseRag
 ## Revizii distincte pentru aplicație și instrumentare
 
 Păstrează înghețat commit-ul APK-ului și identifică separat revizia instrumentării. O corecție exclusivă a oracolului poate folosi instrumentare semnată nouă pe APK-ul calificat nemodificat, după compararea obiectelor Git pentru codul principal, resurse, Core și configurația Gradle. Păstrează SHA-ul instrumentării, hash-ul APK-ului de test, testele focalizate și dovada identității aplicației. Receiptele indică sursa APK-ului; nu rescrie rezultatele originale și nu prezenta o probă sanity drept instalare a distribuției. Schimbările aplicației cer calificarea noii surse.
+
+## Verificarea cererii Web înainte de push
+
+Rulați parserul de producție pe cererea reală de publicare cu exact două rânduri înainte de commit. Un rând gol suplimentar este respins; păstrați eșecul vizibil și corectați cererea, fără să slăbiți parserul. `WebPublicationRequestTest` execută același parser Node pe fișierul curent și pe cazuri negative LF/CRLF.
+
+`node web/scripts/validate-publication-request.mjs web/publication.request`

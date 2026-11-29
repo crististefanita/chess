@@ -17,6 +17,9 @@ Patchul semnat păstrează comparațiile Stockfish încheiate după restart real
 | [Browser compact](web-compact.html) | 12 observații la 360 × 640 și text 130% în RO/EN; capturi MCP reale, navigare fixă și document fără depășiri. |
 | [Controale negative ale instrumentării](instrumentation-components.html) | Aserțiunile native originale lipsă sau schimbate nu pot deveni PASS; indiciul afișat este legat de cohorta UCI originală validată. |
 
+| [Regresia promovării](promotion-regression.html) · [controale negative noi](promotion-updates.html) | 18 cazuri de regresie și 3 verificări focalizate trecute. Ordinea nativă și formatarea JSON rămân stricte; valorile schimbate și etapele mutate sunt respinse. |
+| [Guvernanța cererii Web](web-request-governance.html) | 2 teste execută parserul real pe cererea curentă și pe cazuri LF/CRLF, rânduri suplimentare, duplicate și intrări incorecte. |
+
 ## Proveniență și audit offline
 
 Producătorul aplicației este `7c71dc5e13eed97193732806634c0b4adb42686e`. Reviziile oracolelor native și instrumentelor de calificare sunt înregistrate separat în recepții. Intrările comune ale aplicației și simbolurile generate ale resurselor țintă sunt identice. [Continuitatea sursei](source-continuity.json) · [Calificare](qualification.json) · [Build](build-artifact.json) · [Continuitatea semnării](signing-transition.json)
@@ -29,4 +32,6 @@ Pachetul semnat exact păstrează certificatul anterior, codul 43, min API 26 ș
 
 ## Publicare
 
-Asset-ul calificat se publică înaintea actualizării README-ului principal. Recepțiile de descărcare publică, autentificată și prin browser se adaugă după parcurgerea rutei reale din README-ul de pe GitHub. Catalogul păstrează 0.18.0 numai pentru comparație offline.
+Ruta README publicată a trecut [HTTP public](public-download.json), [API GitHub autentificat](distribution-verification.json) și [descărcarea reală MCP și inspecția rapoartelor](browser-audit.html). Fiecare fișier complet corespunde APK-ului calificat și trece verificarea ZIP CRC. [Recepția browserului](browser-download.json) distinge browserul anonim observat de API-ul autentificat.
+
+[Recomandările RAG](rag.txt) păstrează domeniile afectate. Prima încercare Pages a respins un rând gol suplimentar înaintea publicării; cererea a fost corectată, iar parserul real are acum un test executabil de guvernanță. Arborele static calificat rămâne identic. Catalogul păstrează 0.18.0 numai pentru comparație offline.
