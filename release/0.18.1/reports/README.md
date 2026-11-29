@@ -16,6 +16,7 @@ Patchul semnat păstrează comparațiile Stockfish încheiate după restart real
 | [Reluarea compactă](android-replay-compact.html) | 12 aserțiuni, RO/EN la font 1,3. Rendererul YAML păstrat este pregătit explicit pentru compatibilitate; intrarea Stockfish actuală este verificată separat mai sus. |
 | [Browser compact](web-compact.html) | 12 observații la 360 × 640 și text 130% în RO/EN; capturi MCP reale, navigare fixă și document fără depășiri. |
 | [Controale negative ale instrumentării](instrumentation-components.html) | Aserțiunile native originale lipsă sau schimbate nu pot deveni PASS; indiciul afișat este legat de cohorta UCI originală validată. |
+| [Guvernanță după publicare EN](publication-governance-en.html) · [RO](publication-governance-ro.html) | 34/34 trecute pe fiecare ramură, inclusiv parserul real, descărcările curente, ediția anterioară, revizuirea Git exactă și contractele Extent. |
 | [Regresia promovării](promotion-regression.html) · [controale negative noi](promotion-updates.html) | 18 cazuri de regresie și 3 verificări focalizate trecute. Ordinea nativă și formatarea JSON rămân stricte; valorile schimbate și etapele mutate sunt respinse. |
 | [Guvernanța cererii Web](web-request-governance.html) | 2 teste execută parserul real pe cererea curentă și pe cazuri LF/CRLF, rânduri suplimentare, duplicate și intrări incorecte. |
 
@@ -34,3 +35,5 @@ Pachetul semnat exact păstrează certificatul anterior, codul 43, min API 26 ș
 Ruta README publicată a trecut [HTTP public](public-download.json), [API GitHub autentificat](distribution-verification.json) și [descărcarea reală MCP și inspecția rapoartelor](browser-audit.html). Fiecare fișier complet corespunde APK-ului calificat și trece verificarea ZIP CRC. [Recepția browserului](browser-download.json) distinge browserul anonim observat de API-ul autentificat.
 
 [Recomandările RAG](rag.txt) păstrează domeniile afectate. Prima încercare Pages a respins un rând gol suplimentar înaintea publicării; cererea a fost corectată, iar parserul real are acum un test executabil de guvernanță. Arborele static calificat rămâne identic. Catalogul păstrează 0.18.0 numai pentru comparație offline.
+
+[Identitățile execuțiilor de publicare](publication-governance-execution.json) păstrează separat sursele documentației/instrumentelor și amprentele probelor înlocuitoare. [Retenția](retention.json) confirmă o singură ediție/etichetă GitHub curentă; asset-ul anterior și metadatele rămân recuperabile în afara proiectului.
