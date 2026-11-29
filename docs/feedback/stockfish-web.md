@@ -26,9 +26,7 @@ Bara folosește proiecția graduală comună în centipioni, independent de satu
 
 ## Lucrul rămas în ordinea priorității
 
-Opririle Catalană/Petroff sunt reproduse din checkpointuri: 200k se termină cu bestmove legal și scor doar limită inferioară. Jocul acceptă ENGINE_BESTMOVE separat, fără scor; indiciile/review resping acel payload. Erorile păstrează context/UCI înainte de închidere. Fixture-urile și proba Web reală aparțin [suitei focalizate](../testing/lite-opponent.md). Se închide defectul adversarului, nu coaching incomplet. Livrarea Android semnată este calificată separat în 0.18.0. Setup/locuri/meniuri păstrează Stockfish Lite/STOCKFISH_LITE.
-
-Calibrarea Lite distinctă are **13 victorii, 9 remize, 8 înfrângeri, 10 neterminate** contra Stockfish 19 desktop UCI_Elo3190/4M. Lite păstrează repertoriul și politica 200k. Performanța pe jocuri rezolvate este **3248**, cu anvelopă descriptivă cluster/cenzurare95% **3101…3411** și sensibilitate **3146…3327**. Prefixele formează trei clustere, nu cinci familii independente. Toate tentativele/piloții însumează **98 jocuri**. Este dovadă Web/WASM relativă la configurație, nu Elo uman/FIDE, Android sau câștig Native. Registrele și rating-clustered.json corectat sunt în .studii/lite-opponent sub C:\work\sah; fitul nominal original rămâne separat. [Metodă și reluare](../testing/lite-opponent.md)
+Fiabilitatea adversarului deja corectată și calibrarea relativă la configurație aparțin [protocolului țintit și măsurărilor originale](../testing/lite-opponent.md). Nu închid coaching-ul exact lipsă sau recuperarea review-ului parțial și nu reprezintă Elo pentru Native Hard.
 
 | Prioritate | Lipsă | Dovadă de închidere |
 |---|---|---|

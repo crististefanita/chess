@@ -28,8 +28,19 @@ Urmează [pașii ordonați de îmbunătățire](../testing/hard-progress.md): co
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P2 | Release · arhiva probei compacte | Dovada compactă declarată este verificată; geometria modificată încă nu o impune la promovare. | Respinge omiterea dovezii obligatorii, păstrând controalele fazelor, rulării și capturilor substituite. |
+| P1 | Release · dovezi UI obligatorii | RAG selectează probe compacte, iar arhiva verifică dovada suplimentară când este declarată. Calificarea standard nu primește diff-ul revizuit sau domeniile obligatorii, deci absența nu este impusă automat. | Leagă baza/candidatul Git revizuit de domeniile obligatorii înaintea promovării. Respinge dovada compactă lipsă, rulările străine și capturile substituite; acceptă un diff doar de unelte fără probe UI suplimentare. Păstrează RAG consultativ și citirea istorică compatibilă. |
 | P2 | Documentație · protejarea traducerilor | Poarta bilingvă verifică structura și linkurile, iar proza și exemplele cer în continuare revizuire semantică. | Detectează proza copiată și exemplele schimbate prin cazuri negative țintite, păstrând literalii tehnici și dovezile imuabile. |
+
+## Priorități de verificare a produsului
+
+Aceste criterii de acceptare rămân deschise. Vorbirea NVDA și extragerea sesiunii Android sunt urmărite o singură dată de [responsabilul Web/platformă](web-parity.md); comportamentul implementat în componente nu dovedește randarea sau restartul.
+
+| Prioritate | Zonă | Observație | Criteriu de închidere |
+|---|---|---|---|
+| P2 | Probleme · focus TalkBack în opțiuni | Opțiunile problemelor mai cer dovada focusului. | Înregistrează traseul focusului în ambele limbi. |
+| P2 | Android · gestul predictiv | Gestul predictiv mai cere un emulator compatibil. | Verifică anularea și reluarea pe API 33+. |
+| P2 | Progres · upgrade Android | Upgrade-ul semnat mai cere o probă de progres. | Păstrează ID-urile, rezolvările și punctele după upgrade și restart. |
+| P2 | Calibrarea problemelor | Benzile de dificultate importate se suprapun. | Verifică timpul și încercările pe un lot amestecat separat. |
 
 ## Registrul diagnostic Native păstrat
 
@@ -48,21 +59,15 @@ Severitățile descriu investigația Native inițială. Sunt martori ai mecanism
 | P1 | Game Review · clasificarea mutărilor | Ultimul corpus cu 106 semimutări are 11 etichete native de eroare pe pierderi sub 50‰ la ambele adâncimi și o pierdere mare omisă. | Izolează modelul de scor și efectele orizontului fără istoric schimbat, Elo inventat sau scoruri ale indiciului puse în locul analizei. |
 | P1 | PV intern nativ · predarea planului | Conversiile efective și liniile publice de indiciu/analiză trec auditul celor două partide, dar 13 replici native ipotetice păstrează pierderi mari stabile, inclusiv Ke6 după schimbul turnurilor. | Compară replica internă cu h4 la același orizont și păstrează acoperirea completă, contraexemplul de opoziție 021cc și apărările libere. Nu modifica partidele observate și nu deduce scor reparat din rădăcina efectivă. [Context](../board/pawn-race.md) |
 | P1 | Game Review · liniile recomandate | Zece din 106 recomandări proaspete pierd cel puțin 150‰ la H17/H19; ambele ramuri ale analizei sunt auditate integral. | Repară comparațiile complete rădăcină/replică la același orizont și păstrează mutările efective bune și istoricul din cache. [Cazuri măsurate](#pierderi-native-din-partide-încheiate-și-martori-de-frontieră) |
-| P2 | Game Review · NVDA | Vorbirea RO repeta poziția și scorul. | Confirmă un singur anunț în RO și EN și revenirea focusului. |
 | P1 | Italiană · schimbul neîncheiat nativ | Recaptura țintită repară perechea H6 izolată, dar decizia completă și martorii regresează. | Rezolvă decizia completă în 200k, păstrând 019/021/022 și transferul independent înainte de duel. |
 | P1 | Indiciu · lider, alternative și replici adverse | Ultimele partide legate de sursă păstrează pierderi mari în 6/106 prime indicii, 11/143 variante și 14/140 prime replici adverse. | Repară continuările evaluate complete la orizonturi comune; toate cele 759 de semimutări ipotetice și recapturile legale de piese importante rămân evaluate independent. |
 | P2 | Audit indicii · transfer mai larg | Încă două partide ajung la mat, cu 106 perechi native/indiciu pre-move, incluzând martorul sacrificiului corect. | Adaugă ascendențe de deschidere excluse și partide efective cu candidatul; rejucarea traseelor inspectate nu dovedește familii noi sau Elo. |
-| P2 | Probleme · focus TalkBack în opțiuni | Opțiunile problemelor mai cer dovada focusului. | Înregistrează traseul focusului în ambele limbi. |
-| P2 | Android · gestul predictiv | Gestul predictiv mai cere un dispozitiv compatibil. | Verifică anularea și reluarea pe API 33+. |
 | P1 | Hard nativ · pierderi în jocuri încheiate | `g4` din Scandinavă este protejat de noua regresie `Ne4`; Franceza `Nc4` este acum protejată de dovada recapturii la H6 complet; Engleza `…Qf6` și Gambitul Damei `…Qa5` rămân. | Compară replicile libere complete la un orizont comun; păstrează catalogul, sacrificiile corecte și Basic/Advanced înainte de promovare. [Pașii următori](#pierderi-native-din-partide-încheiate-și-martori-de-frontieră) |
 | P2 | Frontieră tactică · șah la limită | O frontieră în șah poate încă să se oprească fără evadare legală; extensia generală pierde 13 contracte existente. | Rezolvă cauza precisă în aceeași alocație taxată; păstrează eșecurile benchmark explicite până trec calitatea și transferul. |
 | P1 | Coaching · dovada recapturii ascunse | Verificarea forțată din motor și recepția lucrului sunt implementate; previzualizarea încă arată linia integrală evaluată. | Proiectează prefixul vizibil mai scurt păstrând dovada integrală, recomandarea comună și identitatea după restart. Nu ascunde replici decisive. [Contract](#dovada-tactică-și-liniile-afișate) |
 | P1 | Calibrarea profilurilor AI | Protocolul curent măsoară 12 starturi pereche per profil, cu sensibilitatea neterminatelor; nu măsoară câștigul candidatului sau ratingul unui om. | Compară toate cele trei profiluri native, la alocații neschimbate, pe familii excluse și replicile lor libere, pentru a restrânge incertitudinea; nu număra reluările istorice ca starturi independente noi și nu înlocui reperele aplicației dintr-un pilot mic. [Instantaneu](../testing/hard-status.md#instantaneul-elo-relativ) |
 | P1 | Hard nativ · obiective materiale rămase | Corecția pionului exterior închide training-051 și conversia cu replici libere; rămân 76 de etape neacceptate în 50 de exerciții, cu 188/238 exerciții materiale complete. | Păstrează martorii noi de rege/tempo/opoziție, fiecare etapă acceptată și matele cu toate apărările. Prioritizează prima pierdere WDL efectivă rămasă și cere transfer nou înaintea ΔElo pereche. [Status măsurat](../testing/hard-status.md) |
 | P2 | Studii native · contorul FEN inițial | O partidă nouă din tablă pornește contorul fără progres la zero, iar metadatele FEN ale oracolului păstrează valoarea inițială. | Adaugă inițializare nativă explicită din contorul FEN și cazuri 0/99/149 înainte de a declara paritate de remiză pentru origini compuse arbitrare. |
-| P2 | Progres · upgrade Android | Upgrade-ul semnat mai cere o probă de progres. | Păstrează ID-urile, rezolvările și punctele după upgrade și restart. |
-| P2 | Calibrarea problemelor | Benzile de dificultate importate se suprapun. | Verifică timpul și încercările pe un lot amestecat separat. |
-| P2 | Android · separarea tranzițiilor de ecran | Ecranul Android deține mai multe tranziții de sesiune. | Mută tranzițiile într-un responsabil testabil pe JVM. |
 
 ## Replici adverse slabe în indiciile publice
 
@@ -174,11 +179,11 @@ identitățile originale ale profesorului, niciodată jurnale istorice inventate
 ## Dovezi și verificări de închidere
 
 <details>
-<summary>P2 · Release · arhiva probei compacte</summary>
+<summary>P1 · Release · dovezi UI obligatorii</summary>
 
-Verificatorul arhivei controlează deja fazele compacte declarate, identitatea execuției și amprentele capturilor. Lacuna rămasă este selectarea dovezii obligatorii din schimbare: `ReleaseGate qualification` cere componente și Game Review, fără să impună singur recepția compactă pentru o modificare de geometrie.
+Verificatorul arhivei controlează fazele compacte declarate, identitatea execuției și amprentele capturilor. CLI-ul live acceptă fixture-ul standard componente/Game Review și nu primește legătura dintre diff-ul revizuit și domeniile suplimentare obligatorii. Un control sintetic reproduce această limită; nu invalidează APK-ul publicat.
 
-Respingeți omiterea dovezii compacte obligatorii înaintea promovării, păstrând verificările existente pentru fază lipsă, execuție străină și captură înlocuită. Recepțiile istorice rămân neschimbate. [Procedura promovării](../release/README.md#calificare-și-publicare) · [Verificatorul arhivei](../../atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java)
+Îngheață mai întâi baza/candidatul Git revizuit și derivă determinist domeniile obligatorii în afara recuperării consultative. O schimbare de geometrie, Teoria deschiderilor sau **De ce?** trebuie să ceară dovada compactă RO/EN afectată; o schimbare doar în uneltele de release nu trebuie să capete lucru UI fără legătură. Testează omiterea, APK-ul/commitul/rularea străină, PNG-ul substituit și fazele lipsă, plus ambele controale valide. Păstrează recepțiile și citirea istorică. [Procedura promovării](../release/README.md#calificare-și-publicare) · [Verificatorul arhivei](../../atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java)
 
 </details>
 
@@ -269,14 +274,6 @@ Măsurați timpul și încercările greșite înaintea indiciului pe poziții am
 
 </details>
 
-<details>
-<summary>P2 · Android · separarea tranzițiilor de ecran</summary>
-
-`ChessActivity` deține meniurile, cursorul, salvarea și programarea replicilor. O modificare în reluarea partidei atinge aceeași clasă care orchestrează exercițiile și navigarea.
-
-Extrageți întâi tranzițiile reluare, anulare și rezultat AI întârziat într-un owner testabil JVM. Păstrați componentele pentru restaurare și respingerea replicii vechi; pe Android verificați o singură reluare și ordinea vizibilă. [Partidă și istoric](../testing/README.md#partidă-și-istoric)
-
-</details>
 
 <details>
 <summary>P2 · Documentație · protejarea traducerilor</summary>

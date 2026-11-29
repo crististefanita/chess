@@ -53,6 +53,8 @@ Pentru audit adăugați -Dchess.liteLeague=$collection. Importul reia mutările,
 
 Rezumatul curent este rating-clustered.json. rating.json al producătorului vechi păstrează ajustarea nominală originală și nu este suprascris. LiteOpponentRating plan derivă clusterele, summarize calculează analiza corectată cu clase identificate separat. Niciun pas nu schimbă mutările sau motorul înghețat.
 
+Calibrarea finală păstrată are 40 de partide: 13 victorii, 9 remize, 8 înfrângeri și 10 neterminate, contra Stockfish 19 desktop la UCI_Elo 3190 / 4M noduri solicitate. Lite păstrează repertoriul și politica de 200k. Performanța pe partidele încheiate este 3248, cu anvelopă descriptivă 95% pe clustere/cenzurare de 3101–3411 și sensibilitate toate-pierdute/toate-câștigate pentru neterminate de 3146–3327. Etichetele deschiderilor provin din trei clustere inițiale corelate; fiecare pilot și încercare întreruptă intră în totalul de 98 de partide începute. Colecția originală și `rating-clustered.json` corectat rămân sub `.studii/lite-opponent` în `C:\work\sah`. Rezultatul relativ la configurație nu dovedește execuția Android, Elo uman sau progres pentru Native Hard.
+
 ## Dovezi și livrare
 
 SAH_STUDY_ROOT indică C:\work\sah. Intrarea stabilă este .studii/active-j7-offline-evaluation/README.md, corecția curentă în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.

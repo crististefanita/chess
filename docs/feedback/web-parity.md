@@ -8,7 +8,7 @@ Registrul urmărește diferențele rămase între APK și Web.
 
 ## Afișarea analizei în Deschideri
 
-**P2 · Acceptare randată.** Ambele adaptoare din surse prezintă prima recomandare împreună cu scorul măsurat și reutilizează rezultatul curent la ascunderea/reafișarea AI. Componentele Web simulate acoperă o singură cerere, parcurgerea variantelor, indiciile lecției, erorile și rezultatele expirate; compilarea Android și buildul TeaVM complet trec. Dovada rămasă este o vedere compactă prin MCP și următorul sanity al deschiderilor pe APK semnat: scor, bară și prima linie împreună, același bec și tabla fixă la schimbarea variantei. Inițializarea MCP nu a fost disponibilă în această rundă; nu se declară PASS randat. [Comportamentul deschiderilor](../board/openings.md)
+**P2 · Acceptare randată.** Ambele adaptoare din surse prezintă prima recomandare împreună cu scorul măsurat și reutilizează rezultatul curent la ascunderea/reafișarea AI. Componentele Web simulate acoperă o singură cerere, parcurgerea variantelor, indiciile lecției, erorile și rezultatele expirate; compilarea Android și buildul TeaVM complet trec. Dovada rămasă este o vedere compactă prin MCP și următorul sanity al deschiderilor pe APK semnat: scor, bară și prima linie împreună, același bec și tabla fixă la schimbarea variantei. Acceptarea randată pereche încă lipsește. [Comportamentul deschiderilor](../board/openings.md)
 
 **P2 · Acceptare MultiPV randată pe versiunea curentă.** Corecția adâncimii complete și a rădăcinilor distincte este livrată, nu în așteptarea publicării. Ediția 0.18.0 păstrează contractele Web compilate; runtime-ul publicat cu octeți verificați este identificat de [responsabilul Lite](stockfish-web.md#ediția-verificată). [Observația MCP anterioară](../../release/0.17.1/reports/web-mcp-observation.json) dovedește trei taburi din poziția inițială pe runtime-ul ei, nu contextul ulterior exact `1.e4 c5`. Rămâne deschisă numai captura compactă RO/EN a alegerii variantei, cu identitatea runtime-ului curent servit. Nu redeschideți defectul de agregare implementat.
 
@@ -23,10 +23,7 @@ transportul cu revizii și colectarea dovezilor din browser.
 
 ## WEB-01 · Motor și contract de aplicație
 
-**P1 · Responsabil Chess.** Extrageți treptat tranzițiile de sesiune
-care necesită decizii echivalente în `ChessActivity`, `AnalysisActivity`
-și adaptorul Web. Începeți cu reluarea, anularea și primirea unei replici
-AI întârziate. [Motor și proiecție](../testing/README.md#motor-și-proiecție)
+**P1 · Responsabil Chess.** `ChessActivity` încă deține meniurile, istoricul, salvarea și replicile întârziate; `WebChessGame` consumă deja `ChessGameSession`. Extrage deciziile comune de reluare, anulare și rezultat întârziat din `ChessActivity` și `AnalysisActivity` într-un responsabil testat JVM, păstrând navigarea și politica persistenței. [Motor și proiecție](../testing/README.md#motor-și-proiecție)
 
 **Verificări de închidere**
 
@@ -96,7 +93,7 @@ randată rămâne deschisă.
 
 ## WEB-04 · Calificare și publicare
 
-**P2 · Calificarea ediției.** Legați în RAG commitul, cataloagele și amprentele APK și Web de recepțiile aceleiași ediții. [Criteriul de actualizare](../testing/README.md#actualizarea-pachetului-web)
+**P2 · Continuitatea upgrade-ului Web.** Commitul publicat, cataloagele și octeții APK/Web au deja recepții de livrare identificate. Păstrează doar fluxul de upgrade încă neverificat de mai jos: biblioteca partidelor, analiza arhivată și semimutarea reluată după reload și într-un tab deja deschis. [Criteriul de actualizare](../testing/README.md#actualizarea-pachetului-web)
 
 **Criteriu de închidere.** Porniți proba din **Joacă în browser**, sub
 APK în README, și confirmați manifestul pachetului servit. Verificați
@@ -120,7 +117,7 @@ Identitatea portabilă a workerului și porțile TeaVM/paritate aparțin [ghidul
 - Poarta de componentă acoperă fiecare grup de clasificare, etichetele textuale, vizibilitatea doar la final, blocajele din timpul analizei, accesarea aceleiași perechi identificator/semimutare, redarea liniei cu obiectul de poziție exact, resetarea becului, evacuarea LRU la 64 de poziții, invalidarea la schimbarea partidei și respingerea lucrului incomplet.
 - Închideți doar cu recepții pereche APK/Web pentru rezultatul final și lista colorată în RO/EN, plus o secvență observată Înapoi/Înainte care arată revenirea imediată la o semimutare AI memorată, fără o căutare nouă. Sursa comună singură nu dovedește paritatea randată.
 
-Cache-ul de indicii din proces, descris mai sus, este separat de jurnalul persistent al analizei pe mutare. Contractele componentelor pentru referințe și lucrul incremental sunt acum în [ghidul deschiderilor](../board/openings.md#referințe-măsurate-pentru-deschideri), [ghidul analizei](../board/game-review.md#lucru-persistent-pe-fiecare-mutare) și [matricea de testare](../testing/README.md#componente-pentru-reutilizarea-analizei). Recepția de platformă rămasă: observă referința memorată și agregarea finală după reload/restart real de proces, cu eșecul stocării vizibil, fără succes inventat. Runda aceasta rulează doar componente; randarea pereche rămâne deschisă.
+Cache-ul de indicii din proces, descris mai sus, este separat de jurnalul persistent al analizei pe mutare. Contractele componentelor pentru referințe și lucrul incremental sunt acum în [ghidul deschiderilor](../board/openings.md#referințe-măsurate-pentru-deschideri), [ghidul analizei](../board/game-review.md#lucru-persistent-pe-fiecare-mutare) și [matricea de testare](../testing/README.md#componente-pentru-reutilizarea-analizei). Recepția de platformă rămasă: observă referința memorată și agregarea finală după reload/restart real de proces, cu eșecul stocării vizibil, fără succes inventat. Randarea pereche rămâne deschisă.
 
 ## Etichetele surselor în redarea memorată
 
