@@ -69,6 +69,7 @@ public final class StockfishCoaching implements AutoCloseable {
         var journal = StockfishReviewJournal.restore(match, provider, work == null ? null : work.load(provider));
         audit.recovery(journal.restoration(), journal.completed());
         if (work != null) progress.accept(journal.completed());
+        requireOpen();
         for (int ply = journal.completed() + 1; ply <= match.ply(); ply++) {
             requireOpen();
             var free = search(match, ply - 1, null); var played = search(match, ply - 1, match.moveAt(ply));
@@ -78,9 +79,11 @@ public final class StockfishCoaching implements AutoCloseable {
             journal.append(new ExternalEngineAnalysis.ReviewedTurn(ply, free.completed().get(common), played.completed().get(common)));
             requireOpen();
             if (work != null) work.save(provider, journal.encode());
+            requireOpen();
             progress.accept(ply);
             requireOpen();
         }
+        requireOpen();
         return GameReview.external(match, new ExternalEngineAnalysis.Review(
                 ExternalEngineAnalysis.context(match, match.ply()).contextKey(), journal.turns(), rated));
     }
