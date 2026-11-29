@@ -2997,7 +2997,7 @@ public final class BoardSanity extends Instrumentation {
             checkCompactMatchNavigation(activity, board, liveGeometry, saved);
             checkCompactOpponent(activity, board, true);
         }
-        var hint = observedStockfishHint(saved, 1);
+        var hint = observedStockfishHint(activity, saved, 1);
         hint.revealNext();
         tap(activity.findViewById(R.id.match_hint));
         compare("The historical hint marks its own legal recommendation", true, hintShown(activity, board, hint));
@@ -3091,7 +3091,7 @@ public final class BoardSanity extends Instrumentation {
         View bulb = activity.findViewById(R.id.match_hint);
         TextView panel = activity.findViewById(R.id.match_analysis);
         var position = saved.positionAt(ply);
-        var evaluation = observedStockfishHint(saved, ply).evaluation(position);
+        var evaluation = observedStockfishHint(activity, saved, ply).evaluation(position);
         var boardBounds = screenBounds(board);
         var barBounds = screenBounds(bar);
         var bulbBounds = screenBounds(bulb);
@@ -3117,11 +3117,19 @@ public final class BoardSanity extends Instrumentation {
                         && hasColor(image, above, 0xff262522, 8) && hasColor(image, below, 0xffedeadf, 8));
     }
 
-    /** Rebuild the expectation from the original UCI batch, never from a Native estimate or UI text. */
-    private ro.atf.chess.MatchHint observedStockfishHint(ChessMatch match, int ply) throws Exception {
+    /** Reconcile the published view observation with its exact original UCI batch, including cache reuse. */
+    private ro.atf.chess.MatchHint observedStockfishHint(Activity activity, ChessMatch match, int ply) throws Exception {
+        var field = MatchAnalysisView.class.getDeclaredField("hint");
+        field.setAccessible(true);
+        var published = new ro.atf.chess.MatchHint[1];
+        runOnMainSync(() -> {
+            try { published[0] = (ro.atf.chess.MatchHint) field.get(activity.findViewById(R.id.match_analysis)); }
+            catch (IllegalAccessException failure) { throw new AssertionError("Cannot inspect the published hint", failure); }
+        });
+        if (published[0] == null) throw new AssertionError("No Stockfish observation has been published");
+        var claimed = published[0].external().orElseThrow(() -> new AssertionError("A Native fallback cannot qualify Stockfish"));
         File[] files = new File(getTargetContext().getFilesDir(), "stockfish-audit").listFiles((dir, name) -> name.endsWith(".json"));
         if (files == null) throw new AssertionError("The displayed Stockfish search has no original journal");
-        org.json.JSONObject latest = null;
         for (File file : files) {
             var row = new org.json.JSONObject(new String(stockfishRead(file), java.nio.charset.StandardCharsets.UTF_8));
             if (!"ACTUAL_ANDROID_STOCKFISH_UCI_SEARCH".equals(row.optString("scope"))) continue;
@@ -3133,12 +3141,12 @@ public final class BoardSanity extends Instrumentation {
             String transcript = row.getString("rawUCITranscript");
             if (!stockfishSha(transcript.getBytes(java.nio.charset.StandardCharsets.UTF_8)).equals(row.getString("transcriptSha256"))
                     || !transcript.contains("bestmove ")) throw new AssertionError("Substituted or incomplete hint UCI");
-            if (latest == null || row.getLong("createdAtMillis") > latest.getLong("createdAtMillis")) latest = row;
+            var batch = ro.atf.chess.ExternalEngineAnalysis.batch(match, ply, row.getJSONObject("batch").toString());
+            if (!claimed.equals(batch)) continue;
+            receipt.putString("compactStockfishTranscriptSha256At" + ply, row.getString("transcriptSha256"));
+            return ro.atf.chess.MatchHint.external(match.positionAt(ply), batch);
         }
-        if (latest == null) throw new AssertionError("No actual Stockfish batch matches the displayed position");
-        var batch = ro.atf.chess.ExternalEngineAnalysis.batch(match, ply, latest.getJSONObject("batch").toString());
-        receipt.putString("compactStockfishTranscriptSha256At" + ply, latest.getString("transcriptSha256"));
-        return ro.atf.chess.MatchHint.external(match.positionAt(ply), batch);
+        throw new AssertionError("The published Stockfish batch has no matching original UCI journal");
     }
 
     private void checkHintPreview(Activity activity, String frame, ChessPosition root, ro.atf.chess.MatchHint.Playback expected, ro.atf.chess.ExternalEngineAnalysis.Batch observed) throws Exception {
