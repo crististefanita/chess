@@ -4,6 +4,8 @@
 
 An independent JVM module for planning, qualifying and delivering Chess releases. It produces `chess-release-tools`; Android and the Web game do not consume this JAR. [Release procedure](../docs/release/README.md)
 
+Promotion enforces required compact UI scopes from the reviewed Git diff, independently of advisory RAG. Qualification and publication require the schema-1 request; raw-only verification cannot promote. [UI admission contract and commands](../docs/testing/ui-promotion.md)
+
 ## Responsibilities
 
 | Area | Owns |

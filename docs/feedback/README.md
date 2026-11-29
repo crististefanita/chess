@@ -28,7 +28,6 @@ The [training-060 source/payoff correction](../testing/training-060-curation.md)
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P1 | Release · mandatory UI evidence | RAG selects compact probes, and the archive checks extra evidence when declared. Standard qualification has no reviewed-diff/required-scope input, so absence is not enforced automatically. | Bind the reviewed Git base/candidate to mandatory scopes before promotion. Reject missing compact evidence, foreign runs and substituted captures; accept a tooling-only diff without extra UI probes. Keep RAG advisory and historical readers compatible. |
 | P2 | Documentation · translation safeguards | The paired gate checks structure and links while prose and examples still need semantic review. | Detect copied prose and changed examples with focused negatives while preserving technical literals and immutable evidence. |
 
 ## Product verification priorities

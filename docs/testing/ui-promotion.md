@@ -1,0 +1,64 @@
+# UI evidence at promotion
+
+## Overview
+
+`ReleaseGate qualification` derives mandatory compact UI scopes from the actual reviewed Git diff. RAG remains advisory: it cites affected work but cannot qualify a release or waive a required receipt. The clean candidate, distinct ancestor, preflight executions, APK, component results and original UI observations must agree.
+
+## Scope policy
+
+| Changed owner | Mandatory supplemental scopes |
+|---|---|
+| Android production UI Java or resources | `analysis-compact`, `replay-compact` |
+| Web production Java or static UI | `web-compact` |
+| Shared layout, viewport, chrome, artwork, hint presentation, match controls or opening lesson/theory | All three scopes |
+| Documentation, tooling, tests or engine-only code | No additional scope from this compact policy |
+
+`AndroidStockfish.java` and `ChessProgressStore.java` are excluded from the Android UI owner rule. Shared paths are selected by the explicit suffixes in [PromotionQualification](../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java). A rename evaluates both deleted and added paths. Optional declared scopes are validated too. Unknown scope names fail; no caller-supplied path list or RAG result substitutes for the Git diff.
+
+This is a mandatory compact baseline, not an exhaustive selection of every feature journey. The affected functional, accessibility and engine checks still follow the reviewed change. A tooling-only diff keeps the existing component and Game Review baseline; it does not need extra UI execution.
+
+## Receipt contract
+
+- Native compact scopes use the existing instrumentation and Extent publishers at 720×1280, 320 dpi and font 1.3, in RO and EN. Analysis includes preparation and process restart with geometry format 2. All phases bind source, release APK, qualification run, original rows, receipt hashes and unique captured PNGs. Missing phases, wrong profiles, failed rows and substituted rendered or raw captures block admission.
+- Browser compact evidence uses `ro.json` and `en.json`, a 360×640 viewport and font scale `"1.3"`. Each original driver receipt records `scope`, `sourceCommit`, `runId`, `bundleSha256`, `browser`, distinct `process`, `viewport`, `observations` and `captures`. Observations must cover the ordered IDs `menu-fit`, `game-board-square`, `opening-navigation-stable`, `review-navigation-stable`, `controls-visible`, `no-document-overflow`, with passing expected/actual comparisons. The driver captures `menu.png`, `game.png`, `opening.png`, `review.png`; store files as `ro-menu.png`, etc. Capture maps contain filename-to-SHA-256 values. The bundle fingerprint covers every sorted relative file and its digest. The browser receipt binds the served bundle, not an Android installation.
+- [CompactUiProofPublisher](../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java) validates original browser observations and embeds their comparisons, identities and PNGs in Extent. It renders evidence; it does not execute the browser. Its seven arguments are `version commit APK run raw-root bundle extent`, using the ATF test runtime classpath.
+
+The qualification request is YAML schema 1; JSON is also accepted. Paths resolve relative to the request. Preflight and qualification use separately declared run IDs. The preflight directory contains the three governance suite receipts and the actual `TestChangeReview` receipt for the clean candidate and declared ancestor. Historical release readers keep their original contracts.
+
+```yaml
+schema: 1
+checkout: ../candidate
+reviewBase: <full ancestor SHA>
+governance: preflight/surefire-reports
+preflightRunId: <32 lowercase hex characters>
+components: components/surefire-reports
+componentExtent: components/components.html
+nativeRun: android/game-review
+nativeExtent: android/game-review/android-game-review.html
+ui:
+  analysis-compact:
+    root: android/analysis-compact
+    extent: android/analysis-compact/android-analysis-compact.html
+  replay-compact:
+    root: android/replay-compact
+    extent: android/replay-compact/android-replay-compact.html
+  web-compact:
+    root: browser/compact
+    extent: browser/compact/web-compact.html
+    bundle: browser/qualified-bundle
+```
+
+Use `ui: {}` when the diff requires no supplemental UI evidence. Do not synthesize passing driver observations to satisfy a release gate.
+
+## Commands
+
+```powershell
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification $version $commit $apk $promotionRequest
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate publication $version $commit $apk $tagCommit $readmeCommit $readmeFile $repository $assetUrl $channel $httpStatus $downloadedApk $promotionRequest
+```
+
+Publication repeats the same admission checks. The authenticated download adapter requires `-PromotionRequest` and checks qualification before contacting GitHub. Retain the frozen producer checkout and request until publication completes. An old raw-only qualification/publication command is rejected. `ReleaseGate verify-evidence` retains the former eight-argument raw component/native verification form and explicitly reports `promotion is NOT_RUN`; it cannot qualify or publish.
+
+## Verification
+
+[UiPromotionGateTest](../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) uses real temporary Git repositories and synthetic driver receipts. It verifies no-UI acceptance, omitted scopes/locales, source/APK/run substitution, false counts, failed rows, changed bundles and PNGs, dirty source, renames and old-command bypasses. Actual ATF publishers generate the fixture HTML. These are offline admission tests, not Android or browser rendering acceptance. [Test strategy](README.md)

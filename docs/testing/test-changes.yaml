@@ -2578,3 +2578,27 @@ testChanges:
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
     contract: "Retain the original missing/failing/Git controls; require actual identified governance cases and keep generated signing work outside retired studies."
     allowDelete: false
+
+  - id: CHESS-UI-PROMOTION-RAW-VERIFY
+    base: "6a0f26f8c19366bc22eab9d584ef6fd446006f22"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    test: ro.atf.chess.UiPromotionGateTest#oldRawOnlyCommandsCannotPromoteAndExistingGuardsRemain
+    contract: "Preserve every existing raw component/native assertion guard under evidence-only verification; require reviewed-diff UI admission for qualification and publication."
+    allowDelete: false
+
+  - id: CHESS-UI-PROMOTION-DOWNLOAD
+    base: "6a0f26f8c19366bc22eab9d584ef6fd446006f22"
+    from: release-tools/scripts/verify-authenticated-download.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    test: ro.atf.chess.UiPromotionGateTest#authenticatedAdapterRequiresAdmissionBeforeNetworkUse
+    contract: "Require the same promotion request before credential/network access and at final authenticated publication; preserve full download and identity validation."
+    allowDelete: false
+
+  - id: CHESS-UI-PROMOTION-COMPACT-PUBLISHER
+    base: "6a0f26f8c19366bc22eab9d584ef6fd446006f22"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    test: ro.atf.chess.UiPromotionGateTest#profileAndRawAssertionsMustMatchTheRenderedReport
+    contract: "Bind shared-run compact Extent identities to original receipt bytes, preserving native rows, capture checks and legacy noncompact report contracts."
+    allowDelete: false

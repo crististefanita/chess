@@ -5,6 +5,8 @@
 This guide ties the commit, signed APK, Android probe, and verified download together.
 The [release catalog](../../release/README.md) identifies the available version and its evidence.
 
+Qualification and publication enforce compact UI evidence from the reviewed Git diff. Pass the schema-1 promotion request with the clean producer checkout, distinct ancestor and identified preflight receipts. RAG stays advisory; a diff without UI owners needs no supplemental UI probes. [Required scopes, raw receipts and CLI commands](../testing/ui-promotion.md)
+
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%

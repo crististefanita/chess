@@ -1,0 +1,234 @@
+package ro.atf.chess;
+
+import atf.reporting.configuration.AtfReportConfigurationLoader;
+import atf.reporting.configuration.ReportEnvironmentField;
+import atf.reporting.configuration.ReportEnvironmentSnapshot;
+import atf.reporting.contract.AtfAssertion;
+import atf.reporting.contract.AtfReportStatus;
+import atf.reporting.extent.session.ExtentReportSession;
+import atf.testkit.AtfComponentTest;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+import javax.imageio.ImageIO;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.io.TempDir;
+import ro.atf.chess.release.*;
+
+/** Synthetic receipts test admission policy, not actual device or browser rendering. */
+@AtfComponentTest @Tag("governance") @ExtendWith(ExtentAudit.class)
+class UiPromotionGateTest {
+    private static final String RUN="3".repeat(32), PREFLIGHT="4".repeat(32), MARK="INSTRUMENTATION_RESULT: ";
+    private static final String ANDROID="android/app/src/main/java/ro/atf/chess/android/BoardView.java";
+    private static final String WEB="web/src/main/web/app.js";
+    private final ObjectMapper json=new ObjectMapper();
+    @TempDir Path folder;
+    private Path checkout,apk,request,components,componentExtent,nativeRoot,nativeExtent,gov;
+    private String base,commit; private ReleaseEvidence.Candidate candidate;
+    private ObjectNode data; private int color=1;
+
+    @Test void toolingDiffQualifiesWithoutAdditionalUiAndRagCannotGrantAdmission(Checks check)throws Exception {
+        fixture("release-tools/README.md");
+        var result=verify();
+        check.same("A real clean tooling diff requires no supplemental UI",List.of(),result.requiredUi());
+        check.same("The reviewed commit, base and run survive qualification",List.of(commit,base,RUN),List.of(result.source(),result.base(),result.runId()));
+        ReleaseGate.main(new String[]{"qualification","0.1.0",commit,apk.toString(),request.toString()});
+        check.same("A separate CLI process accepts the no-UI request",0,cli(check,"no-ui"));
+        check.same("The actual CLI accepted the no-UI control",1,result.components());
+        check.same("Unmapped RAG guidance stays advisory",List.of("new/advisory-path"),ReleaseRag.inspect(checkout,List.of("new/advisory-path")).needsReview());
+        check.evidence("Synthetic promotion control",Files.readString(request));
+    }
+    @Test void scopePolicyUsesActualUiOwnersAndKeepsNonUiChangesFree(Checks check) {
+        check.same("Android UI needs compact analysis and replay",List.of("analysis-compact","replay-compact"),PromotionQualification.requiredUi(List.of(ANDROID)));
+        check.same("Web UI needs browser compact evidence",List.of("web-compact"),PromotionQualification.requiredUi(List.of(WEB)));
+        check.same("Shared layout affects both surfaces",List.of("analysis-compact","replay-compact","web-compact"),PromotionQualification.requiredUi(List.of("chess-core/src/main/java/ro/atf/chess/GameReviewLayout.java")));
+        check.same("Docs, tests and engine adapter alone do not require supplemental UI",List.of(),PromotionQualification.requiredUi(List.of("docs/testing/README.md","atf-tests/src/test/java/ExampleTest.java","android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java")));
+    }
+    @Test void androidDiffCannotOmitEitherScopeOrOneLocale(Checks check)throws Exception {
+        fixture(ANDROID);
+        check.rejects("Missing UI scopes block promotion",IOException.class,this::verify);
+        check.same("A separate CLI process rejects absent mandatory UI",true,cli(check,"missing-ui")!=0);
+        addNative("replay-compact");
+        check.rejects("One complete scope cannot replace compact analysis",IOException.class,this::verify);
+        Path analysis=addNative("analysis-compact");
+        Files.move(analysis.resolve("analysis-compact-restore-en"),folder.resolve("withheld-locale"));
+        check.rejects("An absent English restart phase blocks promotion",IOException.class,this::verify);
+    }
+    @Test void completeNativeProofsQualifyTheReviewedAndroidDiff(Checks check)throws Exception {
+        fixture(ANDROID);addNative("analysis-compact");addNative("replay-compact");
+        check.same("Both locale/restart proofs qualify",List.of("analysis-compact","replay-compact"),verify().requiredUi());
+    }
+    @Test void nativeSourceApkRunCountsAndFailureCannotBeReassigned(Checks check)throws Exception {
+        fixture(ANDROID);Path raw=addNative("replay-compact");addNative("analysis-compact");
+        check.same("The unmodified source/APK/run/count control qualifies",2,verify().requiredUi().size());
+        Path manifest=raw.resolve("replay-compact-en/execution.json");String original=Files.readString(manifest);
+        for(String field:List.of("sourceCommit","apkSha256","runId","assertions","status")) {
+            var changed=(ObjectNode)json.readTree(original);
+            if(field.equals("assertions"))changed.put(field,999);else changed.put(field,"foreign");
+            Files.writeString(manifest,changed.toString());
+            check.rejects("Foreign or forged native "+field+" blocks promotion",IOException.class,this::verify);
+        }
+        Files.writeString(manifest,original);check.same("The restored receipt qualifies",2,verify().requiredUi().size());
+    }
+    @Test void rawAndRenderedCapturesCannotBeSubstituted(Checks check)throws Exception {
+        fixture(ANDROID);Path raw=addNative("replay-compact");addNative("analysis-compact");
+        check.same("The unmodified captures qualify",2,verify().requiredUi().size());
+        Path frame=raw.resolve("replay-compact-en/opening-theory.png");byte[] original=Files.readAllBytes(frame);png(frame,720,1280);
+        check.rejects("A substituted raw PNG blocks promotion",IOException.class,this::verify);Files.write(frame,original);
+        Path html=raw.resolve("android-replay-compact.html");String source=Files.readString(html);
+        String first=Base64.getEncoder().encodeToString(Files.readAllBytes(raw.resolve("replay-compact-ro/opening-theory.png")));
+        Files.writeString(html,source.replace(first,Base64.getEncoder().encodeToString(original)));
+        check.rejects("A substituted embedded PNG blocks promotion",IOException.class,this::verify);
+        Files.writeString(html,source.replace("atf-ui-assertions","omitted-assertions"));
+        check.rejects("An otherwise passing compact report without assertion results blocks promotion",IOException.class,this::verify);
+        Files.writeString(html,source);check.same("Original raw and rendered captures agree",2,verify().requiredUi().size());
+    }
+    @Test void profileAndRawAssertionsMustMatchTheRenderedReport(Checks check)throws Exception {
+        fixture(ANDROID);Path raw=addNative("replay-compact");addNative("analysis-compact");
+        check.same("The unmodified native rows and profile qualify",2,verify().requiredUi().size());
+        Path receipt=raw.resolve("replay-compact-en/replay-compact-en.txt");String source=Files.readString(receipt);
+        for(String changed:List.of(source.replace("replayFontScale=1.3","replayFontScale=1.0"),source.replace("\ttrue\ttrue\ttrue","\ttrue\tfalse\tfalse"),source.replace("runId="+RUN,"runId="+PREFLIGHT),source+MARK+"note=changed raw bytes\n")) {
+            Files.writeString(receipt,changed);rehash(receipt);
+            check.rejects("Wrong profile, failed row, foreign run or unrendered receipt hash blocks promotion",IOException.class,this::verify);
+        }
+        Files.writeString(receipt,source);rehash(receipt);check.same("Restored raw receipt qualifies",2,verify().requiredUi().size());
+    }
+    @Test void reviewedSourceCannotBeDirtyForeignOrUseAnEmptyDiff(Checks check)throws Exception {
+        fixture("docs/guide.md");String original=Files.readString(request);
+        check.same("The clean reviewed source qualifies",List.of(),verify().requiredUi());
+        var qualified=candidate;candidate=new ReleaseEvidence.Candidate("0.1.0","0".repeat(40),Files.size(apk),ReleaseEvidence.digest(apk));
+        check.rejects("Another producer cannot use these reviewed receipts",IOException.class,this::verify);candidate=qualified;
+        data.put("reviewBase",commit);save();check.rejects("A self-base cannot hide UI changes",IOException.class,this::verify);
+        Files.writeString(request,original);Files.writeString(checkout.resolve("untracked.txt"),"parallel work");
+        check.rejects("An unreviewed working tree cannot be promoted",IOException.class,this::verify);
+    }
+    @Test void renamedUiFilesStillRequireTheirDeletedOwnerScope(Checks check)throws Exception {
+        fixture(ANDROID);
+        git("mv",ANDROID,"moved.txt");git("commit","-m","Move UI owner");commit=git("rev-parse","HEAD").trim();candidate=new ReleaseEvidence.Candidate("0.1.0",commit,Files.size(apk),ReleaseEvidence.digest(apk));
+        // The base remains the initial commit, whose UI file was already present.
+        governance();
+        check.rejects("Renaming cannot erase the Android UI obligation",IOException.class,this::verify);
+    }
+    @Test void browserDiffRequiresBrowserProofAndExactBundle(Checks check)throws Exception {
+        fixture(WEB);check.rejects("Native baseline cannot replace browser evidence",IOException.class,this::verify);
+        Path bundle=addWeb();check.same("A bound browser receipt qualifies the Web diff",List.of("web-compact"),verify().requiredUi());
+        Files.writeString(bundle.resolve("app.js"),"changed bytes");
+        check.rejects("A different browser bundle blocks promotion",IOException.class,this::verify);
+    }
+    @Test void browserForeignRunAndOmittedObservationAreRejected(Checks check)throws Exception {
+        fixture(WEB);addWeb();Path receipt=folder.resolve("web-ui/en.json");String source=Files.readString(receipt);
+        check.same("The unmodified browser cohort qualifies",List.of("web-compact"),verify().requiredUi());
+        var changed=(ObjectNode)json.readTree(source);changed.put("runId",PREFLIGHT);Files.writeString(receipt,changed.toString());
+        check.rejects("A foreign browser execution blocks promotion",IOException.class,this::verify);
+        changed=(ObjectNode)json.readTree(source);changed.withArray("observations").remove(0);Files.writeString(receipt,changed.toString());
+        check.rejects("An omitted native browser observation blocks promotion",IOException.class,this::verify);
+    }
+    @Test void oldRawOnlyCommandsCannotPromoteAndExistingGuardsRemain(Checks check)throws Exception {
+        fixture("docs/guide.md");
+        check.rejects("The old qualification form cannot omit reviewed UI policy",IllegalArgumentException.class,()->ReleaseGate.main(new String[]{"qualification","0.1.0",commit,apk.toString(),components.toString(),componentExtent.toString(),nativeRoot.toString(),nativeExtent.toString()}));
+        check.rejects("Publication cannot omit the promotion request",IllegalArgumentException.class,()->ReleaseGate.main(new String[]{"publication","0.1.0",commit,apk.toString(),commit,commit,"README","example/chess","url","AUTHENTICATED","200",apk.toString()}));
+        Path old=Files.createDirectories(folder.resolve("legacy-control"));var legacy=new ReleaseGovernanceTest();legacy.folder=old;legacy.fixture();legacy.qualificationRequiresResultsInBothExtentReports(check);
+    }
+    @Test void authenticatedAdapterRequiresAdmissionBeforeNetworkUse(Checks check)throws Exception {
+        String script=Files.readString(ProjectRoot.locate().resolve("release-tools/scripts/verify-authenticated-download.ps1"));
+        check.same("The download adapter requires a promotion request",true,script.contains("[Parameter(Mandatory)][string]$PromotionRequest"));
+        check.same("Qualification precedes credential or network use",true,script.indexOf("ReleaseGate qualification")<script.indexOf("git credential fill"));
+        check.same("Final publication repeats the same request",true,script.contains("$download $PromotionRequest"));
+        var hints=ReleaseRag.inspect(ProjectRoot.locate(),List.of("release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java"));
+        check.same("Advisory guidance cites the owned gate contract",true,hints.citations().stream().anyMatch(c->c.path().equals("docs/testing/ui-promotion.md")));
+    }
+    @Test void requestCannotUseDuplicateKeysUnknownScopesOrAdvisoryWaivers(Checks check)throws Exception {
+        fixture("docs/guide.md");check.same("The schema control qualifies",List.of(),verify().requiredUi());String original=Files.readString(request);
+        Files.writeString(request,"schema: 1\nschema: 1\n");check.rejects("Duplicate YAML keys are rejected",IOException.class,this::verify);
+        Files.writeString(request,original);data.put("schema",2);save();check.rejects("Unknown request schemas are rejected",IOException.class,this::verify);
+        data.put("schema",1);data.put("ragApproved",true);save();check.rejects("RAG cannot grant a caller-supplied waiver",IOException.class,this::verify);
+        data.remove("ragApproved");data.withObject("/ui").putObject("waive-all");save();check.rejects("Unknown UI scopes are rejected",IOException.class,this::verify);
+    }
+
+    private PromotionQualification.Result verify()throws IOException{return PromotionQualification.verify(candidate,apk,request);}
+    private void fixture(String changed)throws Exception {
+        checkout=Files.createDirectory(folder.resolve("checkout"));git("init","-q");git("config","user.email","fixture@example.invalid");git("config","user.name","Synthetic gate test");git("config","commit.gpgsign","false");
+        Path file=checkout.resolve(changed);Files.createDirectories(file.getParent());Files.writeString(file,"before\n");git("add",".");git("commit","-qm","Baseline");base=git("rev-parse","HEAD").trim();
+        Files.writeString(file,"after\n");git("add",".");git("commit","-qm","Candidate");commit=git("rev-parse","HEAD").trim();
+        apk=folder.resolve("ChessLab-0.1.0.apk");try(var zip=new ZipOutputStream(Files.newOutputStream(apk))){for(String name:List.of("AndroidManifest.xml","classes.dex")){zip.putNextEntry(new ZipEntry(name));zip.write(name.getBytes(java.nio.charset.StandardCharsets.UTF_8));zip.closeEntry();}}
+        candidate=new ReleaseEvidence.Candidate("0.1.0",commit,Files.size(apk),ReleaseEvidence.digest(apk));
+        components=Files.createDirectory(folder.resolve("components"));componentExtent=folder.resolve("components.html");
+        String props="<property name=\"test\" value=\"ChessComponentSuite\"/><property name=\"chess.qualification.commit\" value=\""+commit+"\"/><property name=\"chess.qualification.runId\" value=\""+RUN+"\"/>";
+        xml(components,"ro.atf.chess.suites.ChessComponentSuite",props,"");xml(components,"ro.atf.chess.ExampleTest",props,"<testcase classname=\"ro.atf.chess.ExampleTest\" name=\"recordsPosition\"/>");
+        try(var session=new ExtentReportSession(componentExtent,AtfReportConfigurationLoader.load().reportingSettings())) {
+            session.updateEnvironment(ReportEnvironmentSnapshot.builder().put(ReportEnvironmentField.PROFILE,"ChessComponentSuite").put(ReportEnvironmentField.SOURCE_BUILD,commit).put(ReportEnvironmentField.PRECONDITION,RUN).build());
+            try(var scenario=session.startScenario("ExampleTest","recordsPosition",List.of("component"));var phase=scenario.startPhase("TEST BODY");var step=phase.startAssertionStep("Assertions")){step.assertions(List.of(new AtfAssertion("Synthetic position","e4","e4",true)));step.complete(AtfReportStatus.PASS);phase.complete(AtfReportStatus.PASS);scenario.complete(AtfReportStatus.PASS);}
+        }
+        nativeRoot=Files.createDirectory(folder.resolve("native"));AndroidSanityPublication.publishGameReview(AndroidReceiptTest.releaseReviewReceipt(nativeRoot,commit,candidate.apkSha256(),RUN));nativeExtent=nativeRoot.resolve("android-game-review.html");
+        gov=Files.createDirectory(folder.resolve("governance"));governance();
+        request=folder.resolve("promotion.yaml");data=json.createObjectNode();data.put("schema",1).put("checkout",checkout.toString()).put("reviewBase",base).put("governance",gov.toString()).put("preflightRunId",PREFLIGHT).put("components",components.toString()).put("componentExtent",componentExtent.toString()).put("nativeRun",nativeRoot.toString()).put("nativeExtent",nativeExtent.toString());data.putObject("ui");save();
+    }
+    private void governance()throws Exception {
+        String props="<property name=\"chess.preflight.commit\" value=\""+commit+"\"/><property name=\"chess.preflight.runId\" value=\""+PREFLIGHT+"\"/>";
+        for(String name:List.of("DocumentationGovernanceTest","ReleaseGovernanceTest","ExtentGovernanceTest","TestChangeReview")) {
+            String type="ro.atf.chess."+name,method=name.equals("TestChangeReview")?"verifiesReviewedChanges(Checks)":"syntheticControl";
+            String marker=name.equals("TestChangeReview")?"<system-out>J7_TEST_CHANGES "+base+" "+commit+"</system-out>":"";
+            xml(gov,type,props,"<testcase classname=\""+type+"\" name=\""+method+"\">"+marker+"</testcase>");
+        }
+    }
+    private static void xml(Path root,String type,String props,String cases)throws IOException {
+        Files.writeString(root.resolve("TEST-"+type+".xml"),"<testsuite name=\""+type+"\" tests=\""+(cases.isEmpty()?0:1)+"\" failures=\"0\" errors=\"0\" skipped=\"0\"><properties>"+props+"</properties>"+cases+"</testsuite>");
+    }
+    private Path addNative(String scope)throws Exception {
+        Path root=Files.createDirectory(folder.resolve(scope));
+        int pid=100;
+        for(String locale:List.of("ro","en")) {
+            if(scope.equals("replay-compact"))phase(root,"replay-compact-"+locale,locale,++pid,UiPromotionEvidence.REPLAY_CHECKS,List.of("opening-theory.png","review-why.png"));
+            else for(boolean restore:List.of(false,true))phase(root,"analysis-compact-"+(restore?"restore-":"prepare-")+locale,locale,++pid,UiPromotionEvidence.analysisChecks(restore),restore?List.of("match-restored.png"):List.of("match-history-analysis.png","match-analysis.png"));
+        }
+        if(scope.equals("replay-compact"))AndroidSanityPublication.publishReplayCompact(root.resolve("replay-compact-ro/replay-compact-ro.txt"));
+        else AndroidSanityPublication.publishCompactMatchAnalysis(root.resolve("analysis-compact-prepare-ro/analysis-compact-prepare-ro.txt"));
+        data.withObject("/ui").putObject(scope).put("root",root.toString()).put("extent",root.resolve("android-"+scope+".html").toString());save();return root;
+    }
+    private void phase(Path root,String name,String locale,int pid,List<String> checks,List<String> frames)throws Exception {
+        Path dir=Files.createDirectory(root.resolve(name)),receipt=dir.resolve(name+".txt");var text=new StringBuilder(MARK+"phase="+name+"\n"+MARK+"runId="+RUN+"\n"+MARK+"pid="+pid+"\n");
+        for(int i=0;i<checks.size();i++)text.append(MARK).append("check_%02d=%s\ttrue\ttrue\ttrue%n".formatted(i+1,checks.get(i)));
+        for(var e:Map.of("Locale",locale,"FontScale","1.3","Width","720","Height","1280","DensityDpi","320").entrySet())text.append(MARK).append("replay").append(e.getKey()).append('=').append(e.getValue()).append('\n');
+        if(name.startsWith("analysis-compact")) {
+            boolean restore=name.contains("-restore-");String geometry="board:0,0,640,640";
+            for(var e:Map.of("compactAiLayoutVersion","2","compactBoardBudgetPx","640 700","compactBoardSquarePx","640","compactOpponentEllipsis","0","compactOpponentText",(restore?"":"●  ")+"Alex · AI Basic","matchPly",restore?"2":"1","matchCheckpoint","2|analysis|e2e4 e7e5","compactMatchGeometry",geometry,"compactArrowGeometry",String.join(" / ",geometry,geometry,geometry)).entrySet())text.append(MARK).append(e.getKey()).append('=').append(e.getValue()).append('\n');
+        }
+        var metadata=json.createObjectNode().put("status","PASS").put("scope",name).put("variant","release").put("sourceCommit",commit).put("runId",RUN).put("device","synthetic").put("api","28").put("apkSha256",candidate.apkSha256()).put("assertions",checks.size());var hashes=metadata.putObject("captureSha256");
+        for(String frame:frames){Path image=dir.resolve(frame);png(image,720,1280);String sha=ReleaseEvidence.digest(image);hashes.put(frame,sha);text.append(MARK).append("capture_").append(frame.substring(0,frame.length()-4)).append('=').append(sha).append('\n');}
+        text.append(MARK).append("result=PASS\nINSTRUMENTATION_CODE: -1\n");Files.writeString(receipt,text);metadata.put("receiptSha256",ReleaseEvidence.digest(receipt));Files.writeString(dir.resolve("execution.json"),metadata.toString());
+    }
+    private Path addWeb()throws Exception {
+        Path root=Files.createDirectory(folder.resolve("web-ui")),bundle=Files.createDirectory(folder.resolve("bundle"));Files.writeString(bundle.resolve("app.js"),"synthetic bundle");
+        for(String locale:List.of("ro","en")) {
+            var receipt=json.createObjectNode().put("scope","web-compact-"+locale).put("sourceCommit",commit).put("runId",RUN).put("bundleSha256",UiPromotionEvidence.bundleDigest(bundle)).put("browser","Synthetic Chromium").put("process",locale);
+            receipt.putObject("viewport").put("width",360).put("height",640).put("fontScale","1.3").put("locale",locale);
+            var observations=receipt.putArray("observations");for(String id:UiPromotionEvidence.WEB_CHECKS)observations.addObject().put("id",id).put("expected",true).put("actual",true).put("passed",true);
+            var captures=receipt.putObject("captures");for(String frame:UiPromotionEvidence.WEB_FRAMES){Path image=root.resolve(locale+"-"+frame);png(image,360,640);captures.put(frame,ReleaseEvidence.digest(image));}
+            Files.writeString(root.resolve(locale+".json"),receipt.toString());
+        }
+        Path extent=root.resolve("web-compact.html");CompactUiProofPublisher.publish(candidate,RUN,root,bundle,extent);
+        data.withObject("/ui").putObject("web-compact").put("root",root.toString()).put("extent",extent.toString()).put("bundle",bundle.toString());save();return bundle;
+    }
+    private void png(Path path,int width,int height)throws IOException {var image=new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);image.setRGB(0,0,color++);ImageIO.write(image,"png",path.toFile());}
+    private void rehash(Path receipt)throws IOException {Path path=receipt.resolveSibling("execution.json");var manifest=(ObjectNode)json.readTree(path.toFile());manifest.put("receiptSha256",ReleaseEvidence.digest(receipt));Files.writeString(path,manifest.toString());}
+    private void save()throws IOException{Files.writeString(request,json.writerWithDefaultPrettyPrinter().writeValueAsString(data));}
+    private int cli(Checks check,String name)throws Exception {
+        Path output=folder.resolve(name+".out.txt");
+        var process=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-Xmx256m","-XX:ActiveProcessorCount=2","-Djava.io.tmpdir="+folder,"-cp",System.getProperty("java.class.path"),ReleaseGate.class.getName(),"qualification","0.1.0",commit,apk.toString(),request.toString()).redirectErrorStream(true).redirectOutput(output.toFile()).start();
+        if(!process.waitFor(45,java.util.concurrent.TimeUnit.SECONDS)){process.destroyForcibly();throw new IOException("Promotion CLI timed out");}
+        String text=Files.readString(output);check.evidence("Original CLI "+name+" · exit "+process.exitValue(),text);
+        check.same("The CLI reports the expected admission reason for "+name,true,text.contains(name.equals("no-ui")?"QUALIFIED":"Missing mandatory UI evidence"));return process.exitValue();
+    }
+    private String git(String...args)throws Exception {
+        var command=new ArrayList<>(List.of("git","-C",checkout.toString()));command.addAll(List.of(args));var builder=new ProcessBuilder(command).redirectErrorStream(true);
+        builder.environment().keySet().removeIf(key->key.startsWith("GIT_"));var process=builder.start();String output=new String(process.getInputStream().readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);if(process.waitFor()!=0)throw new IOException(output);return output;
+    }
+}

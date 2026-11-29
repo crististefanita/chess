@@ -4,6 +4,8 @@
 
 Choose the lowest test level that can observe the change. Build from an isolated source copy with an external build root.
 
+- [Mandatory UI evidence at promotion](ui-promotion.md) binds the actual reviewed diff to compact native/browser receipts. `UiPromotionGateTest` covers admission negatives and a valid no-UI diff offline; actual rendering remains a separate platform observation.
+
 - [Measured Native Hard status](hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
 - [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
 - [Checked-frontier evidence](native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.

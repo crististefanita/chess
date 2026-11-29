@@ -45,14 +45,21 @@ public final class ReleaseGate {
         var candidate = new ReleaseEvidence.Candidate(args[1], args[2], Files.size(apk), ReleaseEvidence.digest(apk));
         switch (args[0]) {
             case "qualification" -> {
-                if (args.length != 8) throw new IllegalArgumentException("Expected component Surefire directory, component Extent, Android run directory and Android Extent");
+                if (args.length != 5) throw new IllegalArgumentException("Expected qualification <version> <commit> <APK> <promotion request YAML>; raw evidence alone cannot promote");
+                var result = PromotionQualification.verify(candidate, apk, Path.of(args[4]));
+                System.out.printf("QUALIFIED source=%s base=%s runId=%s components=%d android=%d requiredUi=%s%n",
+                        result.source(), result.base(), result.runId(), result.components(), result.nativeAssertions(), result.requiredUi());
+            }
+            case "verify-evidence" -> {
+                if (args.length != 8) throw new IllegalArgumentException("Expected component/native raw receipts and Extent files");
                 ReleaseEvidence.apk(candidate, apk);
                 var android = NativeQualification.verify(candidate, Path.of(args[6]), Path.of(args[7]));
                 int components = ComponentQualification.verify(candidate, android.runId(), Path.of(args[4]), Path.of(args[5]));
-                System.out.printf("QUALIFIED runId=%s components=%d android=%d%n", android.runId(), components, android.assertions());
+                System.out.printf("VERIFIED_EVIDENCE_ONLY runId=%s components=%d android=%d; promotion is NOT_RUN%n", android.runId(), components, android.assertions());
             }
             case "publication" -> {
-                if (args.length != 12) throw new IllegalArgumentException("Expected GitHub tag, README and download receipts");
+                if (args.length != 13) throw new IllegalArgumentException("Expected GitHub tag, README/download receipts and promotion request YAML");
+                PromotionQualification.verify(candidate, apk, Path.of(args[12]));
                 ReleaseEvidence.publication(candidate, new ReleaseEvidence.Download(args[4], args[5], Files.readString(Path.of(args[6])),
                         args[7], args[8], args[9], Integer.parseInt(args[10]), Path.of(args[11])));
             }

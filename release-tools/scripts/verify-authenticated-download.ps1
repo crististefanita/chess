@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$CandidateCommit,
     [Parameter(Mandatory)][string]$QualifiedApk,
+    [Parameter(Mandatory)][string]$PromotionRequest,
     [Alias('Classes')][string]$Classpath,
     [Parameter(Mandatory)][string]$OutputDirectory
 )
@@ -13,6 +14,8 @@ $ErrorActionPreference = 'Stop'
 $workspace = Get-ChessReleaseWorkspace -ScriptDirectory $PSScriptRoot
 $output = Assert-ChessExternalDirectory -Path $OutputDirectory -ProjectRoot $workspace.ProjectRoot -MustBeFresh
 if (!$Classpath) { $Classpath = Get-ChessReleaseClasspath -ModuleRoot $workspace.ModuleRoot }
+& java -cp $Classpath ro.atf.chess.release.ReleaseGate qualification $Version $CandidateCommit $QualifiedApk $PromotionRequest
+if ($LASTEXITCODE) { throw 'Promotion qualification rejected the reviewed source or required UI evidence.' }
 $env:GCM_INTERACTIVE = 'never'
 $env:GIT_TERMINAL_PROMPT = '0'
 $credential = @{}
@@ -52,7 +55,7 @@ if ($size -ne $asset.size) { throw 'Downloaded file size differs from GitHub ass
 $sha = (Get-FileHash -LiteralPath $download).Hash.ToLowerInvariant()
 if ($asset.digest -and $asset.digest -cne "sha256:$sha") { throw 'Downloaded file hash differs from GitHub asset metadata.' }
 & java -cp $Classpath ro.atf.chess.release.ReleaseGate publication $Version $CandidateCommit $QualifiedApk $tagRef.sha $readmeCommit `
-    $readmeFile $Repository $links[1] 'AUTHENTICATED' ([int]$response.StatusCode) $download
+    $readmeFile $Repository $links[1] 'AUTHENTICATED' ([int]$response.StatusCode) $download $PromotionRequest
 if ($LASTEXITCODE) { throw 'Download verification rejected the response.' }
 [ordered]@{
     status = 'PASS'; observedUtc = [datetime]::UtcNow.ToString('o'); account = $account.login; channel = 'GitHub API authenticated'
