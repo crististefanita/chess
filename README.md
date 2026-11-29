@@ -18,6 +18,7 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 
 <a id="overview"></a>
 <a id="pe-scurt"></a>
+<a id="at-a-glance"></a>
 
 | Zonă | Ce oferă |
 |---|---|
@@ -25,6 +26,33 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 | Studiu | Probleme selectate, deschideri, indicii și analiza poziției. |
 | Comportament comun | Reguli Java și resurse YAML compilate pentru JVM, Android și workerul Web. |
 | Verificare | Aserțiuni de componentă, probe explicite de platformă, dovezi Extent și proveniența livrării. |
+
+Stiva de mai jos separă jocul livrat de uneltele de build și verificare. Declarațiile legate dețin versiunile și scope-urile dependențelor.
+
+<a id="technology-stack"></a>
+<a id="tehnologii-folosite"></a>
+<details>
+<summary><strong>Tehnologii folosite — execuție, raportare și verificare</strong></summary>
+
+| Tehnologie | Rol în Chess Lab | Owner sau declarație |
+|---|---|---|
+| Java 21 / Java 17 | JDK 21 construiește uneltele și testele JVM; Android și sursele Web portabile țintesc Java 17. | [POM rădăcină](pom.xml), [opțiuni Android](android/app/build.gradle), [build Web](web/Build-ChessWeb.ps1) |
+| Maven | Reactor: **2** module, `release-tools` și `atf-tests`; JAR de release independent și verificare JVM. | [POM rădăcină](pom.xml), [POM teste](atf-tests/pom.xml) |
+| Gradle / Android SDK | Aplicație nativă și instrumentare; minim API 26, țintă API 36. ADB conduce sanity-ul Android explicit. | [Build Android](android/app/build.gradle), [runner sanity](scripts/run-android-sanity.ps1) |
+| TeaVM | Compilează motorul Java comun în workerul browserului; jocul nu cere un JVM la distanță. | [Dependențe compilator](web/tools/teavm-dependencies.xml), [intrare build](web/Build-ChessWeb.ps1) |
+| Stockfish Lite | Analiză calculată locală și adversarul Stockfish opțional; profilurile Native păstrează căutarea proprie. | [Motor Web fixat](web/src/main/web/stockfish/manifest.json), [împachetare Android](android/stockfish-package.gradle), [contract furnizor](web/stockfish.md) |
+| HTML / CSS / JavaScript | Ecrane Web, mesaje worker și persistență locală; WebAssembly execută motorul Stockfish fixat. | [Surse Web](web/src/main/web), [contract platformă](web/README.md) |
+| SnakeYAML / JSON | YAML definește cataloage și politici; JSON structurat transportă starea, observațiile furnizorului și dovezile. | [Cataloage](chess-core/src/main/resources), [dependențe teste](atf-tests/pom.xml), [dependențe release](release-tools/pom.xml) |
+| ATF Reporting / Test Kit | Aserțiunile și recepțiile consumerului devin HTML Extent/fallback auditabil; scope-ul dependențelor este `test`. | [POM teste](atf-tests/pom.xml), [responsabilitate binare](lib/README.md), [adaptor audit](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
+| ExtentReports / Spark | Rendererul Reporting folosește șabloane FreeMarker și inspecție HTML Jsoup, prin dependența consumată în scope `test`. | [POM Reporting fixat](lib/atf-reporting-1.0.0-j25.pom), [adoptare Reporting](lib/README.Reporting.md) |
+| JUnit 5 / JUnit Platform | Suite de componente, guvernanță și benchmark, cu contracte explicite de aserțiuni și dovezi. | [POM teste](atf-tests/pom.xml), [owneri suite](atf-tests/src/test/java/ro/atf/chess/suites) |
+| Playwright for Java | Interacțiuni browser și verificări Web randate explicite, în scope `test`. Probele Android folosesc ADB/instrumentare. | [POM teste](atf-tests/pom.xml), [strategia de testare](docs/testing/README.md) |
+| Node.js | Componente DOM/worker cu mock, teste de protocol, împachetare și recepții originale importate în Extent. | [Componente Web](web/tests), [punte de aserțiuni](web/tests/support/atf-node.mjs) |
+| Markdown / Mermaid | Ghiduri de owner, hărți de arhitectură, diagrame și legendele lor. | [Reguli de documentație](docs/README.md), [atlas de arhitectură](docs/architecture.md) |
+
+Reporting publică dovezile primite. Componentele protejează granița declarată; randarea browserului și acceptarea ciclului de viață Android cer probele explicite ale platformei.
+
+</details>
 
 <a id="chess-architecture"></a>
 <a id="arhitectura-j7"></a>
@@ -65,14 +93,23 @@ flowchart LR
 
 </details>
 
-| Zonă | Deține | Ghid responsabil |
-|---|---|---|
-| [chess-core](chess-core/src/main) | Reguli, poziții, căutare, cataloage YAML și progres pe identități stabile. | [Tabla și învățarea](docs/board/README.md) · [Evaluarea AI](docs/board/ai-quality.md) |
-| [android](android/app/src/main) | Meniuri, tablă, accesibilitate și adaptorul nativ de persistență. | [Verificări Android](docs/testing/README.md) |
-| [web](web) | UI browser, stocare locală și integrarea workerului de motor. | [Build Web și paritate](web/README.md) · [Stockfish](web/stockfish.md) |
-| [atf-tests](atf-tests) | Componente JVM, guvernanță și publicarea recepțiilor de platformă. | [Strategia de testare](docs/testing/README.md) |
-| [release-tools](release-tools/src/main) | Selecția ghidurilor afectate, identitatea candidatului, calificare și porți de publicare. | [Proces de livrare](docs/release/README.md) |
-| Dependențe | Artefacte ATF versionate, scopuri Maven și proveniență. | [Indexul local al bibliotecilor](lib/README.md) |
+<a id="module-map"></a>
+<a id="harta-modulelor"></a>
+<details>
+<summary><strong>Harta modulelor — responsabilități, builduri și verificare</strong></summary>
+
+Zonele de surse și modulele de build au roluri diferite. Numai cele două rânduri marcate `Maven` sunt module ale reactorului; `chess-core` este un arbore comun de surse, iar Android și Web au puncte proprii de construire.
+
+| Zonă | Deține | Granița de build și verificare | Ghid responsabil |
+|---|---|---|---|
+| [chess-core](chess-core/src/main) | Reguli, poziții, căutare, cataloage YAML și progres pe identități stabile. | Surse comune compilate de cele trei builduri; componentele JVM protejează regulile și tranzițiile. | [Tabla și învățarea](docs/board/README.md) · [Evaluarea AI](docs/board/ai-quality.md) |
+| [android](android/app/src/main) | Meniuri, tablă, accesibilitate și adaptorul nativ de persistență. | Gradle `:app`; recepțiile instrumentării stabilesc comportamentul observat pe Android. | [Verificări Android](docs/testing/README.md) |
+| [web](web) | UI browser, stocare locală, worker de reguli și integrarea analizei Stockfish. | Build TeaVM; componentele cu mock și verificarea workerului împachetat preced acceptarea explicită în browser. | [Build Web și paritate](web/README.md) · [Stockfish](web/stockfish.md) |
+| [atf-tests](atf-tests) | Componente JVM, guvernanță și publicarea recepțiilor de platformă. | Modul `Maven`; suitele și aserțiunile importate păstrează scopul lor de verificare. | [Strategia de testare](docs/testing/README.md) |
+| [release-tools](release-tools/src/main) | Selecția ghidurilor afectate, identitatea candidatului, calificare și porți de publicare. | JAR/CLI `Maven`; guvernanța offline și promovarea candidatului folosesc dovezi separate. | [Proces de livrare](docs/release/README.md) |
+| Dependențe | Artefacte ATF versionate, scope-uri Maven și proveniență. | Adoptare de binare JAR/POM; implementarea bibliotecilor comune rămâne la producător. | [Indexul local al bibliotecilor](lib/README.md) |
+
+</details>
 
 ### Compunerea surselor și dovezile
 
