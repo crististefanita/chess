@@ -27,6 +27,8 @@ The primary teacher queries match the actual native initial quiet counter of zer
 
 ## Relative Elo snapshot
 
+The latest separate replay in `C:\work\sah\.studii\capture-profile\measurement` covers all 1,238 current exercises for each of the four profiles. Native Hard accepts 1,214 first choices and 1,187 complete routes, including all 1,000 mate exercises; the 238 material exercises contain 24 first-choice and 27 later-route gaps. Preserve the raw prefix and classify alternatives with an oracle before calling a rejected authored key a chess error. This refresh does not overwrite the frozen pre-curation snapshot or establish a candidate Delta Elo. [Four-profile method](four-profile-calibration.md)
+
 This retained 72-game snapshot is a measured reference, not an open instruction to repeat the same baseline. The [later three-profile calibration](current-profile-calibration.md) owns its separate 300 games and uncertainty. A new candidate still needs excluded families and paired strength evidence under [Hard’s current gates](../feedback/hard.md), preserving explicit [fixed/adaptive allowances](../board/ai-quality.md#adaptive-foreground-budget). Do not merge these protocols or treat either as human Elo.
 
 The **72 games** use **12 opening pairs / 24 games per profile**, with colors reversed. The anchor is **Stockfish 19, UCI_Elo 1500, 6,000 requested nodes per move, Threads 1, Hash 16 MiB**. These are the project's same 12 frozen starts, not new independent families. A game still active at 220 plies remains unfinished.

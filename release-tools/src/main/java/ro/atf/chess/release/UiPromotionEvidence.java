@@ -80,7 +80,8 @@ public final class UiPromotionEvidence {
         require(new HashSet<>(pids).size()==pids.size(),"UI phases reuse a process");
         var hashes=views.stream().flatMap(v->v.digests().stream()).toList();
         require(new HashSet<>(hashes).size()==hashes.size(),"UI phases repeat a captured frame");
-        if(!scope.equals("web-compact")) require(views.stream().map(v->v.identity().get("DEVICE")+"|"+v.identity().get("ANDROID API")).distinct().count()==1,"UI phases use different devices/APIs");
+        if(!scope.equals("web-compact")) require(views.stream().map(v->List.of(v.identity().get("DEVICE"),v.identity().get("ANDROID API"),
+                v.identity().get("PHYSICAL DISPLAY"),v.identity().get("CAPTURE MODE"))).distinct().count()==1,"UI phases use different devices/APIs/capture profiles");
         return List.copyOf(views);
     }
     public static List<String> analysisChecks(boolean restore) {
@@ -134,10 +135,18 @@ public final class UiPromotionEvidence {
         String device=PromotionDocument.text(metadata,"device"),api=PromotionDocument.text(metadata,"api");require(api.matches("[1-9][0-9]{0,2}"),"Invalid native API");
         var identity=new LinkedHashMap<>(Map.of("PHASE",name,"ANDROID API",api,"DEVICE",device,"VARIANT","release","SOURCE COMMIT",candidate.commit(),
                 "APK SHA-256",candidate.apkSha256(),"ANDROID PROCESS",pid,"RECEIPT SHA-256",sha));
+        int physicalWidth=dimension(lines,"PhysicalWidth"),physicalHeight=dimension(lines,"PhysicalHeight");
+        String captureMode=single(lines,MARK+"replayCaptureMode=");
+        boolean fullFrame=api.equals("28")&&(physicalWidth!=720||physicalHeight!=1280);
+        require(captureMode.equals(fullFrame?"screencap-full":"ui-automation"),"UI capture mode differs from the native API/profile");
+        require(!fullFrame||(long)720*physicalHeight==(long)1280*physicalWidth,"UI physical frame has a foreign aspect ratio");
+        identity.put("PHYSICAL DISPLAY",physicalWidth+"x"+physicalHeight);
+        identity.put("CAPTURE MODE",captureMode);
         var captured=PromotionDocument.map(metadata.get("captureSha256"),"UI capture hashes");require(captured.keySet().equals(Set.copyOf(frames)),"Missing UI capture declaration");
         var paths=new ArrayList<Path>();var hashes=new ArrayList<String>();
         for(String frame:frames) {
-            Path image=file(dir.resolve(frame));String hash=ReleaseEvidence.digest(image);png(image,720,1280);
+            Path image=file(dir.resolve(frame));String hash=ReleaseEvidence.digest(image);
+            png(image,fullFrame?physicalWidth:720,fullFrame?physicalHeight:1280);
             require(hash.equals(captured.get(frame))&&single(lines,MARK+"capture_"+frame.substring(0,frame.length()-4)+"=").equals(hash),"Substituted raw UI PNG");paths.add(image);hashes.add(hash);
         }
         return new View(name,pid,Map.copyOf(identity),List.copyOf(rows.values()),List.copyOf(paths),List.copyOf(hashes));
@@ -177,6 +186,11 @@ public final class UiPromotionEvidence {
     private static void png(Path path,int width,int height)throws IOException {
         NativeQualification.verifyPng(path,path.getFileName().toString());var image=ImageIO.read(path.toFile());
         require(image!=null&&image.getWidth()==width&&image.getHeight()==height,"UI PNG dimensions differ from the declared profile");
+    }
+    private static int dimension(List<String> lines,String field)throws IOException {
+        String value=single(lines,MARK+"replay"+field+"=");
+        require(value.matches("[1-9][0-9]{0,4}"),"Invalid native physical dimension: "+field);
+        int number=Integer.parseInt(value);require(number<=16384,"Native physical dimension is too large: "+field);return number;
     }
     private static Path file(Path path)throws IOException {require(Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS),"Missing or linked UI evidence: "+path);return path;}
     private static String single(List<String> lines,String prefix)throws IOException {var values=lines.stream().filter(s->s.startsWith(prefix)).map(s->s.substring(prefix.length())).toList();require(values.size()==1,"Missing or duplicate UI marker: "+prefix);return values.getFirst();}

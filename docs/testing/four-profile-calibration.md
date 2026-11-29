@@ -34,6 +34,8 @@ Use the repository's documented external build/classpath preparation before invo
 
 The import tests reject changed raw bytes, foreign run IDs and rehashed foreign phases. They replay every move and result and recompute puzzle verdicts and ratings. An audit PASS confirms those observations; it does not mean all exercises were solved, that an Elo increase was measured, or that Web/APK rendering passed.
 
+The current refresh is retained separately under `C:\work\sah\.studii\capture-profile\measurement`, linked by the active evaluation index. Its frozen collector preserves the ordinary product players and all 1,238 authored exercises per profile. The predeclared roster is 96 games, twelve color pairs per profile, on the previously consumed families. Native profiles retain the 1500/6k anchor; Lite uses the previously selected 3190/4M anchor to avoid the old saturated comparison. These are separate relative configurations, not a common human Elo scale or candidate gain. Retain the collector adaptation, source/class identities, original outcomes, unresolved-game sensitivity and structural-family interval alongside the results. Never merge the fresh cohort with an earlier estimate.
+
 ## Opponent result contract
 
 An interrupted Stockfish iteration can restore an earlier root or finish with a bound-only root. Opponent turns use the actual legal UCI `bestmove`, bound to full history and provider, as an unscored `ENGINE_BESTMOVE`. They never borrow another root's score or invent a completed depth. Hints and Game Review retain strict exact-observation rules and reject this unscored payload. The Catalan/Petroff fixtures and compiled Web runtime cover both former stops. [Contract and replay](lite-opponent.md)

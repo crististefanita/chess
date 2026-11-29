@@ -66,6 +66,61 @@ class UiPromotionGateTest {
         fixture(ANDROID);addNative("analysis-compact");addNative("replay-compact");
         check.same("Both locale/restart proofs qualify",List.of("analysis-compact","replay-compact"),verify().requiredUi());
     }
+    @Test void api28FullPhysicalRasterQualifiesWithoutChangingOriginalPngs(Checks check)throws Exception {
+        fixture(ANDROID);addNative("analysis-compact");addNative("replay-compact");
+        nativeGeometry(28,1080,1920,"screencap-full",1080,1920);
+        var policy=new ro.atf.chess.capture.ScreenCaptureGeometry(720,1280,1080,1920);
+        check.same("The native API 28 policy requires the complete physical framebuffer",true,policy.accepts(28,1080,1920)&&!policy.accepts(28,720,1280));
+        var before=captureHashes();
+        check.same("Both compact scopes admit complete physical frames",List.of("analysis-compact","replay-compact"),verify().requiredUi());
+        check.same("Publishing and qualifying leave every original PNG byte unchanged",before,captureHashes());
+        check.evidence("Original physical-frame receipt",Files.readString(folder.resolve("replay-compact/replay-compact-ro/replay-compact-ro.txt")));
+    }
+    @Test void cropsAndForeignNativeProfilesRemainRejectedWithCoherentHashes(Checks check)throws Exception {
+        fixture(ANDROID);addNative("analysis-compact");addNative("replay-compact");
+        // Each publisher and hash is regenerated, so a stale digest cannot mask the geometry cause.
+        for(int[] size:List.of(new int[]{720,1280},new int[]{1080,1919},new int[]{1920,1080})) {
+            nativeGeometry(28,1080,1920,"screencap-full",size[0],size[1]);
+            rejectsGeometry(check,"A crop, truncated frame or rotated raster is rejected", "UI PNG dimensions differ");
+        }
+        nativeGeometry(28,1080,1900,"screencap-full",1080,1900);
+        rejectsGeometry(check,"A physical display with a foreign aspect ratio is rejected","foreign aspect ratio");
+        nativeGeometry(28,1080,1920,"ui-automation",1080,1920);
+        rejectsGeometry(check,"A cropped API 28 capture cannot claim UI Automation","UI capture mode differs");
+        nativeGeometry(29,1080,1920,"screencap-full",1080,1920);
+        rejectsGeometry(check,"Another API cannot opt into the Android 9 workaround","UI capture mode differs");
+        nativeGeometry(29,1080,1920,"ui-automation",1080,1920);
+        rejectsGeometry(check,"Other APIs must retain their logical capture raster","UI PNG dimensions differ");
+        nativeGeometry(29,1080,1920,"ui-automation",720,1280);
+        check.same("The ordinary logical screenshot remains accepted outside API 28",2,verify().requiredUi().size());
+    }
+    @Test void physicalProfileMustBeCompleteUniqueConsistentAndRendered(Checks check)throws Exception {
+        fixture(ANDROID);addNative("analysis-compact");Path raw=addNative("replay-compact");
+        nativeGeometry(28,1080,1920,"screencap-full",1080,1920);
+        Path receipt=raw.resolve("replay-compact-en/replay-compact-en.txt");String source=Files.readString(receipt);
+        for(String changed:List.of(source.replace(MARK+"replayPhysicalWidth=1080\n",""),source+MARK+"replayPhysicalWidth=1080\n",
+                source.replace("replayPhysicalWidth=1080","replayPhysicalWidth=-1080"),
+                source.replace("replayPhysicalWidth=1080","replayPhysicalWidth=999999999999"),
+                source.replace("replayWidth=720","replayWidth=1080"))) {
+            Files.writeString(receipt,changed);rehash(receipt);
+            if(changed.contains(MARK+"replayWidth=1080\n"))
+                check.rejects("The original publisher also rejects a foreign logical profile",org.opentest4j.AssertionFailedError.class,()->republish("replay-compact"));
+            else republish("replay-compact");
+            check.rejects("Absent, duplicate, malformed or foreign logical geometry blocks admission",IOException.class,this::verify);
+        }
+        Files.writeString(receipt,source);rehash(receipt);republish("replay-compact");
+        check.same("Restoring the bound physical receipt restores qualification",2,verify().requiredUi().size());
+        Path html=raw.resolve("android-replay-compact.html");String rendered=Files.readString(html);
+        Files.writeString(html,rendered.replace("1080x1920","720x1280"));
+        check.rejects("Extent cannot render a different physical profile",IOException.class,this::verify);
+        Files.writeString(html,rendered);
+        var before=captureHashes();
+        nativePhaseGeometry(raw.resolve("replay-compact-en"),28,1440,2560,"screencap-full",1440,2560);
+        republish("replay-compact");
+        rejectsGeometry(check,"Locale phases from different physical profiles cannot be combined","different devices/APIs/capture profiles");
+        check.same("The other scope's original captures were not changed",before.entrySet().stream().filter(e->e.getKey().startsWith("analysis-compact/")).toList(),
+                captureHashes().entrySet().stream().filter(e->e.getKey().startsWith("analysis-compact/")).toList());
+    }
     @Test void nativeSourceApkRunCountsAndFailureCannotBeReassigned(Checks check)throws Exception {
         fixture(ANDROID);Path raw=addNative("replay-compact");addNative("analysis-compact");
         check.same("The unmodified source/APK/run/count control qualifies",2,verify().requiredUi().size());
@@ -202,6 +257,8 @@ class UiPromotionGateTest {
         Path dir=Files.createDirectory(root.resolve(name)),receipt=dir.resolve(name+".txt");var text=new StringBuilder(MARK+"phase="+name+"\n"+MARK+"runId="+RUN+"\n"+MARK+"pid="+pid+"\n");
         for(int i=0;i<checks.size();i++)text.append(MARK).append("check_%02d=%s\ttrue\ttrue\ttrue%n".formatted(i+1,checks.get(i)));
         for(var e:Map.of("Locale",locale,"FontScale","1.3","Width","720","Height","1280","DensityDpi","320").entrySet())text.append(MARK).append("replay").append(e.getKey()).append('=').append(e.getValue()).append('\n');
+        text.append(MARK).append("replayPhysicalWidth=720\n").append(MARK).append("replayPhysicalHeight=1280\n")
+                .append(MARK).append("replayCaptureMode=ui-automation\n");
         if(name.startsWith("analysis-compact")) {
             boolean restore=name.contains("-restore-");String geometry="board:0,0,640,640";
             for(var e:Map.of("compactAiLayoutVersion","2","compactBoardBudgetPx","640 700","compactBoardSquarePx","640","compactOpponentEllipsis","0","compactOpponentText",(restore?"":"●  ")+"Alex · AI Basic","matchPly",restore?"2":"1","matchCheckpoint","2|analysis|e2e4 e7e5","compactMatchGeometry",geometry,"compactArrowGeometry",String.join(" / ",geometry,geometry,geometry)).entrySet())text.append(MARK).append(e.getKey()).append('=').append(e.getValue()).append('\n');
@@ -223,6 +280,40 @@ class UiPromotionGateTest {
         data.withObject("/ui").putObject("web-compact").put("root",root.toString()).put("extent",extent.toString()).put("bundle",bundle.toString());save();return bundle;
     }
     private void png(Path path,int width,int height)throws IOException {var image=new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);image.setRGB(0,0,color++);ImageIO.write(image,"png",path.toFile());}
+    private void nativeGeometry(int api,int width,int height,String mode,int pngWidth,int pngHeight)throws Exception {
+        for(String scope:List.of("analysis-compact","replay-compact")) {
+            try(var dirs=Files.list(folder.resolve(scope))) {
+                for(Path dir:dirs.filter(Files::isDirectory).toList())nativePhaseGeometry(dir,api,width,height,mode,pngWidth,pngHeight);
+            }
+            republish(scope);
+        }
+    }
+    private void nativePhaseGeometry(Path dir,int api,int width,int height,String mode,int pngWidth,int pngHeight)throws Exception {
+        Path receipt=dir.resolve(dir.getFileName()+".txt"),manifest=dir.resolve("execution.json");
+        String raw=Files.readString(receipt).replaceAll("replayPhysicalWidth=[^\\n]+","replayPhysicalWidth="+width)
+                .replaceAll("replayPhysicalHeight=[^\\n]+","replayPhysicalHeight="+height).replaceAll("replayCaptureMode=[^\\n]+","replayCaptureMode="+mode);
+        var data=(ObjectNode)json.readTree(manifest.toFile());data.put("api",Integer.toString(api));
+        var hashes=data.withObject("/captureSha256");
+        for(var fields=hashes.fields();fields.hasNext();) {
+            var entry=fields.next();Path image=dir.resolve(entry.getKey());png(image,pngWidth,pngHeight);
+            String digest=ReleaseEvidence.digest(image);raw=raw.replace(entry.getValue().asText(),digest);entry.setValue(json.getNodeFactory().textNode(digest));
+        }
+        Files.writeString(receipt,raw);data.put("receiptSha256",ReleaseEvidence.digest(receipt));Files.writeString(manifest,data.toString());
+    }
+    private void republish(String scope)throws Exception {
+        Path root=folder.resolve(scope);Files.delete(root.resolve("android-"+scope+".html"));
+        if(scope.equals("replay-compact"))AndroidSanityPublication.publishReplayCompact(root.resolve("replay-compact-ro/replay-compact-ro.txt"));
+        else AndroidSanityPublication.publishCompactMatchAnalysis(root.resolve("analysis-compact-prepare-ro/analysis-compact-prepare-ro.txt"));
+    }
+    private Map<String,String> captureHashes()throws IOException {
+        var result=new TreeMap<String,String>();try(var paths=Files.walk(folder)) {
+            for(Path path:paths.filter(p->p.toString().endsWith(".png")).toList())result.put(folder.relativize(path).toString().replace('\\','/'),ReleaseEvidence.digest(path));
+        }return result;
+    }
+    private void rejectsGeometry(Checks check,String title,String reason)throws Exception {
+        check.rejects(title,IOException.class,this::verify);
+        try{verify();}catch(IOException rejected){check.same("The rejection identifies geometry rather than stale hashes",true,rejected.getMessage().contains(reason));}
+    }
     private void rehash(Path receipt)throws IOException {Path path=receipt.resolveSibling("execution.json");var manifest=(ObjectNode)json.readTree(path.toFile());manifest.put("receiptSha256",ReleaseEvidence.digest(receipt));Files.writeString(path,manifest.toString());}
     private void save()throws IOException{Files.writeString(request,json.writerWithDefaultPrettyPrinter().writeValueAsString(data));}
     private int cli(Checks check,String name)throws Exception {
