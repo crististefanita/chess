@@ -16,6 +16,7 @@ The signed patch preserves completed Stockfish comparisons across a real process
 | [Compact replay](android-replay-compact.html) | 12 assertions, RO/EN at font 1.3. The retained YAML renderer is explicitly seeded for compatibility; current Stockfish user entry is covered separately above. |
 | [Browser compact](web-compact.html) | 12 observations at 360 × 640 and text 130% in RO/EN; actual MCP captures, fixed navigation and no document overflow. |
 | [Instrumentation negatives](instrumentation-components.html) | Missing or altered original native assertions cannot become PASS; current displayed hint is matched to its original validated UCI batch. |
+| [Publication governance EN](publication-governance-en.html) · [RO](publication-governance-ro.html) | 34/34 passed per branch, including the real parser, current download evidence, previous comparison, exact Git review and Extent contracts. |
 | [Promotion regression](promotion-regression.html) · [new negatives](promotion-updates.html) | 18 regression cases and 3 focused checks passed. Native row order and JSON preview formatting remain strict; changed values and reordered steps fail. |
 | [Web request governance](web-request-governance.html) | 2 tests execute the production parser against the actual request and LF/CRLF, extra-row, duplicate and malformed-input controls. |
 
@@ -34,3 +35,5 @@ The exact signed package keeps the previous certificate, version code 43, min AP
 The live README route passed [public HTTP](public-download.json), [authenticated GitHub API](distribution-verification.json) and the [actual MCP browser download and report inspection](browser-audit.html). Each complete file matches the qualified APK and passes ZIP CRC validation. [Browser receipt](browser-download.json) distinguishes the observed anonymous browser from the authenticated API.
 
 [RAG guidance](rag.txt) records affected owners. The first Pages attempt rejected an extra blank request row before deployment; the request was corrected and the real parser now has an executable governance test. The qualified static tree is unchanged. The catalog retains 0.18.0 only as an offline comparison.
+
+[Publication execution identities](publication-governance-execution.json) retain the separate document/tool sources and replacement-proof fingerprints. [Retention](retention.json) confirms one current GitHub release/tag; the previous asset and metadata remain recoverable outside the repository.
