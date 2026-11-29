@@ -26,18 +26,18 @@ The vertical bar now uses the shared gradual centipawn projection, independently
 
 ## Remaining work in priority order
 
-Completed opponent reliability and configuration-relative calibration belong to the [focused protocol and original measurements](../testing/lite-opponent.md). They do not close missing exact coaching or partial-review recovery, and they are not Native Hard Elo.
+Completed opponent reliability and configuration-relative calibration belong to the [focused protocol and original measurements](../testing/lite-opponent.md). They do not close missing exact coaching and are not Native Hard Elo. The durable Android review path now has component and real two-process sanity evidence; its signed-delivery matrix remains separate. [Recovery contract and evidence](../testing/apk-review.md)
 
 | Priority | Gap | Closure evidence |
 |---|---|---|
-| P1 | Android durable partial review work | Persist and revalidate completed per-ply free/played observations after process death. Current Android RAM reuse and durable completed reviews are separate scopes. Verify missing work, branches, failed writes, history/provider changes and final aggregation. |
+| P2 | Signed delivery of durable review work | The journal, missing suffix, branch/provider changes and failed writes have component coverage; API 28 sanity passes 23 native checks at font 1.3 after a real process restart. Carry this into the next signed APK and keep the wider RO/EN/rotation matrix explicit. [Focused evidence](../testing/apk-review.md#current-observation) |
 | P1 | Exact coaching completion | Raw failure capture is implemented and opponent availability is separated from scoring. Reproduce the still-incomplete Advanced hints/reviews with their original contexts, preserve the actual bound and stop reason, then complete exact coaching without accepting an unscored move as an evaluation. The earlier 4/6 complete games retain their original scope; the opponent match is not a replacement learning-admission sample. [Earlier measurement](../testing/current-profile-calibration.md#collector-failures-and-technical-continuation) |
 | P1 | Lite quality calibration | Compare fresh independent contexts and sacrifices/recaptures with a separately identified stronger teacher; record CP/mate/WDL disagreements and uncertainty. Package size does not establish Full-equivalent strength or Native Elo. |
 | P2 | Lifecycle and rendering matrix | Complete RO/EN enlarged-text rotation, open replay restoration and cancellation/restart observations on the signed APK and served Web artifact. Components establish their own scope. |
 
 ## Evidence and promotion
 
-[Edition 0.18.0](../../release/0.18.0/reports/README.md) closes Android opponent delivery and both stopped contexts: 807 components, 75 native assertions on the exact APK, rendered Extent and complete public/authenticated/browser downloads from the main README. The retained 0.17.1 evidence keeps its original scope. Broader rendering, partial review persistence and exact-coaching completion remain open.
+[Edition 0.18.0](../../release/0.18.0/reports/README.md) closes Android opponent delivery and both stopped contexts: 807 components, 75 native assertions on the exact APK, rendered Extent and complete public/authenticated/browser downloads from the main README. The retained 0.17.1 evidence keeps its original scope. The later review repair has its own source, components and API 28 sanity receipt; it is not retroactively part of that published APK. Broader signed rendering and exact-coaching completion remain open.
 
 Keep build, raw UCI, original receipts and self-contained Extent under `C:\work\sah`. The current signed-delivery study is `.studii/release-0.18.0`; `.studii/lite-opponent` retains the reliability/calibration collection. Older Full failures and pre-patch compilation attempts remain historical input, not new Lite qualification.
 

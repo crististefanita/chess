@@ -63,7 +63,7 @@ An opponent search returns the typed, unscored `ENGINE_BESTMOVE`. A node-limited
 
 The Web incremental collector stores complete per-ply free/played observations in the Lite-specific namespace. Exact initial FEN, full history, engine build and options govern reuse. Final review aggregates validated complete work; missing, modified or foreign evidence cannot be saved as complete. Old Full and Native archives keep their original provider until explicit reanalysis.
 
-Android currently retains a 64-entry RAM search cache, up to 64 diagnostic UCI receipts and durable completed reviews. The RAM cache is not a durable per-game work journal after process death. Completed-review reopening and partial-work recovery are different acceptance scopes; the latter remains in feedback. This limitation must not be represented as a completed incremental-persistence contract.
+Android also retains provider-bound complete comparisons in MatchStore's separate `stockfish-work` journal. Each pair is committed before progress; process restart resumes only missing work. Branches keep the exact common history, foreign/corrupt evidence is recollected, and failed writes prevent completion. The 64-entry RAM hint cache, at most 64 diagnostic UCI receipts and completed archives remain separate scopes. [Implementation and native recovery evidence](../docs/testing/apk-review.md)
 
 ## Distribution
 
@@ -79,7 +79,7 @@ Lite has a smaller network; package size establishes neither equivalent Full str
 
 `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest` cover exact histories, common completed depths, partial/bounded cohorts, cancellation, independent opponent progress, WDL perspective, legal PVs, closed owners and archive negatives. `StockfishNativeTransportTest` is a separately enabled host-process probe and cannot qualify an Android executable.
 
-A four-ply simulated-transport audit confirms the current RAM boundary: cancellation after two plies costs four searches, resuming on the same owner adds four, and a fresh owner needs eight. This is a JVM owner-lifecycle probe, not an Android process-death test. [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) has no durable per-ply restore input. The [Native incremental journal tests](../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java) cover a different provider and do not close Lite recovery.
+The external durable path is covered by [StockfishReviewPersistenceComponentTest](../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java): actual facade/journal/preference adapter with mocked disk/UCI boundaries. The separate two-process Android sanity observes packaged Lite, durable suffix recovery and the actual review UI at font 1.3; it qualifies the sanity APK, not a new signed release. [Native scope and reproduction](../docs/testing/apk-review.md)
 
 The signed APK must start its packaged engine and retain raw UCI, original assertions and a capture in Extent. Package/build success and mocked components are not a device PASS. Font, rotation and source-sized replay retain their existing component and platform scopes. [Release procedure](../docs/release/README.md#qualification-and-publication) · [Unmet acceptance](../docs/feedback/stockfish-web.md)
 

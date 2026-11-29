@@ -141,7 +141,9 @@ class AndroidStockfishCoachingTest {
         for (String call : List.of("GameReview.analyze(", "GameReview.analyzeLine(", "GameReview.aggregate(", "GameReview.prepare("))
             c.same("No native review fallback: " + call, false, review.contains(call));
         c.same("The incremental collector also uses external coaching", true,
-                game.contains("request -> prepareStockfishReview(request.match()") && !game.contains(".prepareReview("));
+                game.contains("request -> prepareStockfishReview(request.id(), request.match()")
+                        && game.contains("owner.review(snapshot, rated, progress, store.matches().stockfishReviewWork(id, snapshot))")
+                        && !game.contains(".prepareReview("));
         c.same("Hard remains the opponent, independent of coaching", true, game.contains("pending.match().chooseBotMove()"));
         c.same("Cancelling a hint closes only its active owner", true,
                 hint.contains("pending.cancel(true)") && hint.contains("closeCoaching();") && hint.contains("request != currentRequest"));
