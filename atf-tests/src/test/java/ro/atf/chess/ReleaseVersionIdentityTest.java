@@ -24,8 +24,17 @@ class ReleaseVersionIdentityTest {
         String name = field(gradle, "versionName\\s+'([^']+)'");
         int code = Integer.parseInt(field(gradle, "versionCode\\s+(\\d+)"));
         var published = new ObjectMapper().readTree(root.resolve("release/index.json").toFile());
+        String current = published.path("currentVersion").asText();
+        int previousCode = published.path("versionCode").asInt();
+        if (!current.equals(name)) {
+            Path reports = root.resolve("release/" + current + "/reports");
+            Path record = Files.isRegularFile(reports.resolve("qualification.json")) ? reports.resolve("qualification.json") : reports.resolve("build-artifact.json");
+            previousCode = new ObjectMapper().readTree(record.toFile()).path("versionCode").asInt();
+        }
+        c.same("The declared candidate catalog identifies the same Android metadata", true,
+                name.equals(published.path("version").asText()) && code == published.path("versionCode").asInt());
         c.same("The Android package matches the Maven candidate and preserves upgrade order", true,
-                valid(version, name, code, published.path("currentVersion").asText(), published.path("versionCode").asInt()));
+                valid(version, name, code, current, previousCode));
     }
 
     @Test void mixedOrNonUpgradeableMetadataCannotQualify(Checks c) {
