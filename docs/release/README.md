@@ -341,3 +341,7 @@ java -cp "$scratch/release-tools/target/classes" ro.atf.chess.release.ReleaseRag
 - Pass the paths from the Git checkout to the command in TMP. RAG reports each as `COVERED` or `NEEDS_REVIEW`, including mixed lists.
 - Each citation identifies its document, anchor, line, hash and check. **Qualification and Publication** citations also print the steps in order.
 - Keep the output in the release directory. Run qualification and publication checks separately.
+
+## Separate application and instrumentation revisions
+
+Freeze the APK producer and identify the instrumentation revision separately. An oracle-only correction may use newly signed instrumentation on the unchanged qualified APK after comparing Git objects for main code, resources, Core and Gradle configuration. Retain the instrumentation SHA, test APK hash, focused checks and application identity proof. Receipts identify the APK source; never rewrite original results or present a `.sanity` probe as distribution installation. Application changes require qualification of the new source.

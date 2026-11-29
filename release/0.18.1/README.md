@@ -1,15 +1,16 @@
 # Chess Lab 0.18.1
 
-## Download
+## Overview
 
-Candidate qualification is in progress. The main README continues to identify the published edition until this APK is available.
+- [Download APK](https://github.com/crististefanita/chess/releases/download/v0.18.1/ChessLab-0.18.1.apk)
+- [GitHub Release](https://github.com/crististefanita/chess/releases/tag/v0.18.1)
 
-## Improvements
+## Changes
 
-- Resume completed Stockfish comparisons after a process restart and calculate only missing work.
-- Assemble the final analysis from saved observations, preserving the engine, scores and complete lines.
-- Use the shared review header and stable compact navigation; cancellation cannot publish a closed review.
+- Game Review preserves completed Stockfish comparisons and resumes the missing suffix after restart.
+- Final aggregation reuses saved observations without starting another round of searches.
+- The Back header and review navigation are aligned; compact Home and Openings keep their layout with enlarged text.
 
-## Verification
+## Evidence
 
-[Release evidence](reports/README.md) · [Game Review behavior](../../docs/testing/apk-review.md)
+[Qualification, Extent reports and verified download](reports/README.md)

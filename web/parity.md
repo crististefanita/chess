@@ -88,3 +88,9 @@ bytes can close publication.
 [Bundle structure](README.md#web-bundle-identity) ·
 [Test strategy](../docs/testing/README.md#updating-the-web-bundle) ·
 [Release process](../docs/release/README.md)
+
+## Compact boundaries and captures
+
+With enlarged text, Home reduces spacing while preserving 48 px touch targets. The Openings navigation row has a fixed height; the full text stays in the accessible button while long text is visually ellipsized. Review details locally contain visually hidden headings so only the details scroll, rather than the board or header.
+
+The compact Web probe may apply an external qualification sheet with root font at 130%, preserving every runtime file unchanged. Declare the profile and full bundle fingerprint. MCP applies the viewport to the selected tab; verify measured dimensions for every new tab. Retain the original JPEG; conversion for the PNG contract checks identical decoded pixels without resizing. Native captures retain their original bytes.
