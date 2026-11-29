@@ -147,6 +147,20 @@ class StockfishReviewPersistenceComponentTest {
         }
     }
 
+    @Test void cancellationFromRestoredProgressCannotPublishACompleteCachedReview(Checks c) {
+        var disk = new MemoryPreferences(); var store = store(disk); var match = game("e2e4");
+        store.startMatch(1, match, false, false, false); var work = store.stockfishReviewWork(store.archivedId(1), match);
+        try (var first = owner(new Channel())) { first.review(match, false, ignored -> {}, work); }
+        var channel = new Channel();
+        try (var owner = owner(channel)) {
+            c.rejects("Closing during restored-prefix progress cannot publish a cached report", CancellationException.class,
+                    () -> owner.review(match, false, ignored -> owner.close(), work));
+        }
+        c.same("Cancellation on a complete journal performs no new search", 0, channel.searches);
+        c.same("An existing complete durable prefix survives cancellation", 1,
+                StockfishReviewJournal.restore(match, PROVIDER, work.load(PROVIDER)).completed());
+    }
+
     static ChessMatch game(String moves) { return ChessMatch.restore("2|analysis|" + moves); }
     private static MatchStore store(MemoryPreferences disk) { return new MatchStore(disk, Clock.systemUTC()); }
     private static StockfishCoaching owner(Channel channel) { return new StockfishCoaching(() -> new StockfishTransport(channel, PROVIDER, 200000, 3)); }
