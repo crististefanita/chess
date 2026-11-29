@@ -146,6 +146,23 @@ class UiPromotionGateTest {
         check.rejects("An otherwise passing compact report without assertion results blocks promotion",IOException.class,this::verify);
         Files.writeString(html,source);check.same("Original raw and rendered captures agree",2,verify().requiredUi().size());
     }
+    @Test void nativeScalarArraysReconcileWithoutAcceptingChangedValues(Checks check) throws Exception {
+        fixture(ANDROID);Path raw=addNative("replay-compact");addNative("analysis-compact");
+        Path receipt=raw.resolve("replay-compact-ro/replay-compact-ro.txt");
+        String original=Files.readString(receipt);
+        String structured=original.replace("\ttrue\ttrue\ttrue", "\t[3, true, false]\t[3, true, false]\ttrue");
+        Files.writeString(receipt,structured);rehash(receipt);republish("replay-compact");
+        check.same("Original JSON scalar arrays reconcile with ATF's compact preview",2,verify().requiredUi().size());
+        Path html=raw.resolve("android-replay-compact.html");String rendered=Files.readString(html);
+        Files.writeString(html,rendered.replace("[3,true,false]","[3,true,true]"));
+        check.rejects("Changing a scalar cannot be hidden as formatting",IOException.class,this::verify);
+        Files.writeString(html,rendered);
+        String text=original.replace("\ttrue\ttrue\ttrue", "\t[a, b]\t[a, b]\ttrue");
+        Files.writeString(receipt,text);rehash(receipt);republish("replay-compact");
+        check.same("A non-JSON array-like text retains exact spacing",2,verify().requiredUi().size());
+        rendered=Files.readString(html);Files.writeString(html,rendered.replace("[a, b]","[a,b]"));
+        check.rejects("Free-text whitespace is not treated as JSON formatting",IOException.class,this::verify);
+    }
     @Test void compactAnalysisAdmissionKeepsTheNativeObservationSequence(Checks check) throws Exception {
         fixture(ANDROID);Path analysis=addNative("analysis-compact");addNative("replay-compact");
         check.same("The original preparation and restart sequence qualifies",2,verify().requiredUi().size());

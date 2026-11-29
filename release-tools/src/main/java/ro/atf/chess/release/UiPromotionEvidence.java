@@ -65,6 +65,16 @@ public final class UiPromotionEvidence {
             require(digest(Base64.getDecoder().decode(images.get(i).group(1))).equals(wanted.get(i)),"UI Extent substituted a PNG");
         }catch(IllegalArgumentException invalid){throw new IOException("Invalid UI screenshot encoding",invalid);}
     }
+    private static String assertionPreview(String value, int limit) {
+        // ATF renders JSON scalar arrays compactly. Only insignificant JSON spacing may differ;
+        // free text and quoted values retain their exact original whitespace and characters.
+        String scalar = "(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)";
+        if (value.matches("\\[\\s*(?:" + scalar + "(?:\\s*,\\s*" + scalar + ")*)?\\s*\\]")) {
+            value = value.replaceAll("\\s+", "");
+        }
+        return NativeQualification.preview(value, limit);
+    }
+
     public static List<View> read(String scope,ReleaseEvidence.Candidate candidate,String run,Path root,Path bundle)throws IOException {
         require(run.matches("[a-f0-9]{32}"),"Invalid qualification run");Path directory=root.toRealPath();
         var views=new ArrayList<View>();
