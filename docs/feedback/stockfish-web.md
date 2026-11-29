@@ -30,9 +30,9 @@ Fiabilitatea adversarului și calibrarea relativă la configurație aparțin [pr
 
 | Prioritate | Lipsă | Dovadă de închidere |
 |---|---|---|
-| P2 | Livrarea semnată a lucrului durabil | Jurnalul, sufixul lipsă, ramurile/furnizorii schimbați și scrierile refuzate au componente. Sanity API 28 trece 23 de verificări native la font 1.3, după restart real. Includeți schimbarea în următorul APK semnat și păstrați explicit matricea RO/EN/rotație. [Dovezi țintite](../testing/apk-review.md#observația-curentă) |
 | P1 | Completarea coaching exact | Captura erorii și separarea disponibilității sunt implementate. Reproduceți indiciile/review Advanced încă incomplete cu context original, limită și motiv; completați fără a admite decizie neevaluată ca scor. Vechiul 4/6 păstrează domeniul; jocul adversarului nu înlocuiește admiterea la învățare. [Măsurare anterioară](../testing/current-profile-calibration.md#eșecurile-colectorului-și-continuarea-tehnică) |
 | P1 | Calibrarea calității Lite | Comparați contexte/sacrificii/recapturi independente cu profesor mai puternic identificat; CP/mat/WDL și incertitudine. Dimensiunea nu dovedește echivalență Full sau Elo Native. |
+| P2 | Livrarea semnată a lucrului durabil | Jurnalul, sufixul lipsă, ramurile/furnizorii schimbați și scrierile refuzate au componente. Sanity API 28 trece 23 de verificări native la font 1.3, după restart real. Includeți schimbarea în următorul APK semnat și păstrați explicit matricea RO/EN/rotație. [Dovezi țintite](../testing/apk-review.md#observația-curentă) |
 | P2 | Matrice lifecycle/randare | RO/EN, text mărit, rotație, replay deschis și anulare/restart pe APK semnat și Web. Componentele au domeniu propriu. |
 
 ## Dovezi și promovare

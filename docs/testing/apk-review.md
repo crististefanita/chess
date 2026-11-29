@@ -54,6 +54,6 @@ Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity
 
 ## Observația curentă
 
-Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `5cba7335a0d6a9e882f69362d31d346c894281f0`.
+Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 
 Este o probă sanity țintită. Nu califică o livrare semnată nouă, toate rotațiile în ambele limbi, TalkBack fizic sau completarea analizei exacte în toate contextele anterior incomplete. Acestea păstrează acceptarea separată în [feedback](../feedback/stockfish-web.md). Linkurile ediției curente identifică în continuare artefactul publicat.
