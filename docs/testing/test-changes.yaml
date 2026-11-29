@@ -1,4 +1,36 @@
 testChanges:
+  - id: CHESS-0181-VERSION-POM-XML
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Align the patch version across Maven and Android and preserve monotonic package upgrade metadata; retain existing suites, dependencies and signing policy."
+    allowDelete: false
+
+  - id: CHESS-0181-VERSION-RELEASE-TOOLS-POM-XML
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Align the patch version across Maven and Android and preserve monotonic package upgrade metadata; retain existing suites, dependencies and signing policy."
+    allowDelete: false
+
+  - id: CHESS-0181-VERSION-ATF-TESTS-POM-XML
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Align the patch version across Maven and Android and preserve monotonic package upgrade metadata; retain existing suites, dependencies and signing policy."
+    allowDelete: false
+
+  - id: CHESS-0181-VERSION-ANDROID-APP-BUILD-GRADLE
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Align the patch version across Maven and Android and preserve monotonic package upgrade metadata; retain existing suites, dependencies and signing policy."
+    allowDelete: false
+
   - id: CHESS-APK-REVIEW-DURABLE-ROUTING
     base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
     from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
