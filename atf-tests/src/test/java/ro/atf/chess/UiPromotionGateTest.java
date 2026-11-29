@@ -146,6 +146,19 @@ class UiPromotionGateTest {
         check.rejects("An otherwise passing compact report without assertion results blocks promotion",IOException.class,this::verify);
         Files.writeString(html,source);check.same("Original raw and rendered captures agree",2,verify().requiredUi().size());
     }
+    @Test void compactAnalysisAdmissionKeepsTheNativeObservationSequence(Checks check) throws Exception {
+        fixture(ANDROID);Path analysis=addNative("analysis-compact");addNative("replay-compact");
+        check.same("The original preparation and restart sequence qualifies",2,verify().requiredUi().size());
+        Path receipt=analysis.resolve("analysis-compact-prepare-ro/analysis-compact-prepare-ro.txt");
+        String original=Files.readString(receipt);
+        String geometry="The compact game uses the largest available square with the meter and history controls visible";
+        String historical="The saved game opens analysis at the selected historical position";
+        String changed=original.replace(geometry,"TEMP_NATIVE_ROW").replace(historical,geometry).replace("TEMP_NATIVE_ROW",historical);
+        Files.writeString(receipt,changed);rehash(receipt);republish("analysis-compact");
+        check.rejects("Even passing, rehashed and republished rows cannot exchange the observed native steps",IOException.class,this::verify);
+        Files.writeString(receipt,original);rehash(receipt);republish("analysis-compact");
+        check.same("Restoring the original native order restores admission",2,verify().requiredUi().size());
+    }
     @Test void profileAndRawAssertionsMustMatchTheRenderedReport(Checks check)throws Exception {
         fixture(ANDROID);Path raw=addNative("replay-compact");addNative("analysis-compact");
         check.same("The unmodified native rows and profile qualify",2,verify().requiredUi().size());

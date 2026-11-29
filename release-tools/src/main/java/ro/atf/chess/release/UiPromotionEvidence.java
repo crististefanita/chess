@@ -85,16 +85,24 @@ public final class UiPromotionEvidence {
         return List.copyOf(views);
     }
     public static List<String> analysisChecks(boolean restore) {
-        var result=new ArrayList<>(restore?List.of("Compact replay uses the requested locale and enlarged Android display profile",
-                "The enabled setting and two moves survive a process restart","The reopened match analyzes its live position with the hint hidden",
-                "The localized score, left evaluation bar and bulb are rendered at the displayed position"):
-                List.of("Compact replay uses the requested locale and enlarged Android display profile","The saved game opens analysis at the selected historical position",
-                        "The historical hint marks its own legal recommendation","The localized score, left evaluation bar and bulb are rendered at the displayed position",
-                        "Next shows the calculated reply and Previous returns to the first move","The suggested line and its navigation are visible with a fixed preview board",
-                        "Returning to history preserves the selected move and the saved game"));
-        result.add("The compact game uses the largest available square with the meter and history controls visible");
-        if(!restore)result.add("Back and Next preserve the board, evaluation bar and bulb while selecting the correct move");
-        result.add("The opponent name and level are fully visible before any captures");return List.copyOf(result);
+        // Preserve the actual native receipt sequence; never reorder observed rows for admission.
+        return restore ? List.of(
+                "Compact replay uses the requested locale and enlarged Android display profile",
+                "The enabled setting and two moves survive a process restart",
+                "The reopened match analyzes its live position with the hint hidden",
+                "The compact game uses the largest available square with the meter and history controls visible",
+                "The opponent name and level are fully visible before any captures",
+                "The localized score, left evaluation bar and bulb are rendered at the displayed position") : List.of(
+                "Compact replay uses the requested locale and enlarged Android display profile",
+                "The compact game uses the largest available square with the meter and history controls visible",
+                "The saved game opens analysis at the selected historical position",
+                "Back and Next preserve the board, evaluation bar and bulb while selecting the correct move",
+                "The opponent name and level are fully visible before any captures",
+                "The historical hint marks its own legal recommendation",
+                "The localized score, left evaluation bar and bulb are rendered at the displayed position",
+                "Next shows the calculated reply and Previous returns to the first move",
+                "The suggested line and its navigation are visible with a fixed preview board",
+                "Returning to history preserves the selected move and the saved game");
     }
     private static View nativeView(ReleaseEvidence.Candidate candidate,String run,Path root,String name,String locale,List<String> labels,List<String> frames)throws IOException {
         Path dir=root.resolve(name).toRealPath();require(dir.getParent().equals(root),"UI phase escapes its root");
