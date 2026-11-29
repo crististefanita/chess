@@ -28,6 +28,8 @@ Fazele primare ale profesorului potrivesc contorul nativ inițial fără progres
 
 ## Instantaneul Elo relativ
 
+Acest instantaneu păstrat de 72 de partide este un reper măsurat, nu o instrucțiune deschisă de a repeta aceeași bază. [Calibrarea ulterioară a celor trei profiluri](current-profile-calibration.md) deține cele 300 de partide separate și incertitudinea lor. Un candidat nou cere în continuare familii excluse și partide pereche conform [porților Hard curente](../feedback/hard.md), păstrând [bugetele fixe/adaptive](../board/ai-quality.md#buget-adaptiv-în-prim-plan) explicite. Nu combinați protocoalele și nu le tratați drept Elo uman.
+
 Cele **72 de partide** folosesc **12 perechi de deschidere / 24 de partide per profil**, cu culorile inversate. Ancora este **Stockfish 19, UCI_Elo 1500, 6.000 de noduri solicitate pe mutare, Threads 1, Hash 16 MiB**. Sunt aceleași 12 starturi înghețate ale proiectului, nu familii independente noi. O partidă încă activă la 220 de semimutări rămâne neterminată.
 
 | Profil | Estimare locală | Interval 95% pe perechi | V/R/Î/Neterminate | Sensibilitate neterminate: toate pierdute…toate câștigate |
