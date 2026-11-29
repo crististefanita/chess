@@ -20,6 +20,10 @@ class AndroidReviewParityEvidenceTest {
                         && nativeProbe.contains("var evaluation = observedStockfishHint(saved, ply).evaluation(position);")
                         && nativeProbe.contains("Substituted or incomplete hint UCI")
                         && nativeProbe.contains("ExternalEngineAnalysis.batch(match, ply, latest.getJSONObject(\"batch\").toString())"));
+        c.same("The external replay asserts its observed root score and provider instead of a Native leaf delta", true,
+                nativeProbe.contains("rootScore.contentEquals(score.getText())")
+                        && nativeProbe.contains("observed.provider().version(), observed.depth()).contentEquals(summary.getText())")
+                        && !nativeProbe.contains("String.valueOf(score.getText()).contains(\"Δ\")"));
         var json = new ObjectMapper(); var stage = json.createObjectNode(); var rows = stage.putArray("assertions");
         for (String name : AndroidReviewParityPublication.COLLECT) rows.addObject().put("name", name).put("expected", true).put("actual", true).put("passed", true);
         c.same("All original rows are retained in order", 5, AndroidReviewParityPublication.rows(stage, AndroidReviewParityPublication.COLLECT).size());
