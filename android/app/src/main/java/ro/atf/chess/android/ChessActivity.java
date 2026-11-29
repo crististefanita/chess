@@ -142,7 +142,7 @@ public final class ChessActivity extends BackNavigableActivity {
         allIds = chapters.stream().flatMap(chapter -> chapter.ids().stream()).collect(Collectors.toList());
         store = new ChessProgressStore(this);
         reviewCollector = new ro.atf.chess.ReviewCollector(reviewWorker,
-                request -> prepareStockfishReview(request.match(), false, ignored -> { }),
+                request -> prepareStockfishReview(request.id(), request.match(), false, ignored -> { }),
                 failure -> {
                     android.util.Log.e("GameReview", "Stockfish background analysis unavailable", failure);
                     main.post(() -> {
@@ -865,11 +865,12 @@ public final class ChessActivity extends BackNavigableActivity {
         if (snapshot.result() == ChessMatch.Result.IN_PROGRESS) {
             if (!snapshot.analysisEnabled() || snapshot.ply() == 0) return;
             cancelBot();
-            reviewDialog = GameReviewDialog.showLine(this, snapshot, bot, this::notation, GameReviewDialog.Mode.LIVE_MATCH,
+            String id = store.matches().archivedId(matchSlot);
+            reviewDialog = GameReviewDialog.showPreparedLine(this, snapshot, reviewWorker, this::notation, GameReviewDialog.Mode.LIVE_MATCH,
                     blackBelow, humanName(), botName(snapshot.setup()), this::reviewMatch, this::confirmContinuation, () -> {
                         reviewDialog = null;
                         scheduleBot();
-                    });
+                    }, update -> prepareStockfishReview(id, snapshot, false, update));
             return;
         }
         String id = archivedMatch == null ? store.matches().archivedId(matchSlot) : archivedMatch.id();
@@ -884,19 +885,19 @@ public final class ChessActivity extends BackNavigableActivity {
                 }, this::reviewMatch, this::confirmContinuation, () -> {
                     reviewDialog = null;
                     scheduleBot();
-                }, update -> prepareStockfishReview(snapshot, !manualUsed
+                }, update -> prepareStockfishReview(id, snapshot, !manualUsed
                         && snapshot.setup().opponentEngine() == MatchSetup.OpponentEngine.NATIVE, update));
     }
 
     /** Coaching uses a separate owner from the native opponent and from each hint view. */
-    private GameReview prepareStockfishReview(ChessMatch snapshot, boolean rated, java.util.function.IntConsumer progress) {
+    private GameReview prepareStockfishReview(String id, ChessMatch snapshot, boolean rated, java.util.function.IntConsumer progress) {
         ro.atf.chess.StockfishCoaching owner;
         synchronized (this) {
             if (Thread.currentThread().isInterrupted()) throw new java.util.concurrent.CancellationException();
             if (reviewCoaching == null) reviewCoaching = AndroidStockfish.coaching(this);
             owner = reviewCoaching;
         }
-        return owner.review(snapshot, rated, progress);
+        return owner.review(snapshot, rated, progress, store.matches().stockfishReviewWork(id, snapshot));
     }
 
     private void cancelReviewAnalysis() {

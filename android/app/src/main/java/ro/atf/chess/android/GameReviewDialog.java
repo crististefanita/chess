@@ -19,7 +19,6 @@ import android.view.accessibility.AccessibilityManager;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.BaseAdapter;
 import android.widget.Button;
-import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -86,7 +85,7 @@ final class GameReviewDialog {
     private ImageButton nextMove;
     private ImageButton nextKeyMoment;
     private ImageButton showLine;
-    private Button why;
+    private ImageButton why;
     private Button playedBranch;
     private Button recommendedBranch;
     private AnalysisReplayDialog replay;
@@ -114,21 +113,8 @@ final class GameReviewDialog {
         this.rememberSnapshot = rememberSnapshot;
         var screen = column();
         dialog = AnalysisReplayDialog.fullScreen(context, screen);
-        var header = new LinearLayout(context);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(16), 0, dp(4), 0);
-        var title = text(context.getString(mode == Mode.STUDY ? R.string.manual_game_review : R.string.match_game_review), 18, PRIMARY);
-        title.setSingleLine();
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
-        header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        var close = new Button(context, null, android.R.attr.borderlessButtonStyle);
-        close.setAllCaps(false);
-        close.setText(R.string.game_review_close);
-        close.setMinimumHeight(0);
-        close.setMinHeight(dp(48));
-        close.setOnClickListener(view -> dialog.dismiss());
-        header.addView(close, new LinearLayout.LayoutParams(-2, dp(48)));
+        var header = new ChessHeader(context, ro.atf.chess.UiChrome.Page.ANALYSIS, R.id.game_review_return,
+                context.getString(mode == Mode.STUDY ? R.string.manual_game_review : R.string.match_game_review), dialog::dismiss);
         screen.addView(header, new LinearLayout.LayoutParams(-1, -2));
         content = column();
         screen.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -158,6 +144,14 @@ final class GameReviewDialog {
                            IntConsumer showPosition, BiConsumer<Integer, Runnable> continueFrom, Runnable onClose) {
         return open(context, match, null, worker, notation, mode, blackBelow, human, bot,
                 result -> {}, null, snapshot -> {}, showPosition, continueFrom, onClose, null);
+    }
+
+    static Dialog showPreparedLine(Context context, ChessMatch match, ExecutorService worker, Function<Move, String> notation,
+                                   Mode mode, boolean blackBelow, String human, String bot,
+                                   IntConsumer showPosition, BiConsumer<Integer, Runnable> continueFrom, Runnable onClose,
+                                   Function<IntConsumer, GameReview> prepare) {
+        return open(context, match, null, worker, notation, mode, blackBelow, human, bot,
+                result -> {}, null, snapshot -> {}, showPosition, continueFrom, onClose, prepare);
     }
 
     private static Dialog open(Context context, ChessMatch match, GameReview cached, ExecutorService worker,
@@ -280,8 +274,7 @@ final class GameReviewDialog {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) selectedMove.setScreenReaderFocusable(true);
         controls.addView(selectedMove, new LinearLayout.LayoutParams(-1, -2));
 
-        var navigation = row();
-        navigation.setGravity(Gravity.CENTER);
+        var navigation = new ReviewNavigation(context);
         previousMove = icon(R.drawable.match_chevron, R.id.game_review_previous, R.string.game_review_previous);
         previousMove.setScaleX(-1);
         previousMove.setOnClickListener(view -> moveCursor(false));
@@ -296,14 +289,11 @@ final class GameReviewDialog {
         for (var button : List.of(previousMove, showLine, nextMove, nextKeyMoment)) {
             navigation.addView(button, new LinearLayout.LayoutParams(dp(48), dp(48)));
         }
-        why = textAction(R.id.game_review_why, R.string.game_review_why);
+        why = icon(R.drawable.match_explanation, R.id.game_review_why, R.string.game_review_why);
         why.setOnClickListener(view -> openExplanation(result));
-        navigation.addView(why, new LinearLayout.LayoutParams(-2, dp(48)));
+        navigation.addView(why, new LinearLayout.LayoutParams(dp(48), dp(48)));
         navigation.addView(actions, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        var toolbar = new HorizontalScrollView(context);
-        toolbar.setFillViewport(true);
-        toolbar.addView(navigation);
-        controls.addView(toolbar, new LinearLayout.LayoutParams(-1, -2));
+        controls.addView(navigation, new LinearLayout.LayoutParams(-1, -2));
 
         var list = new ListView(context) {
             @Override public boolean performAccessibilityAction(int action, Bundle arguments) {
@@ -377,18 +367,6 @@ final class GameReviewDialog {
         button.setImageTintList(new ColorStateList(
                 new int[][] {{-android.R.attr.state_enabled}, {android.R.attr.state_selected}, {}},
                 new int[] {0xff77766d, 0xff57e0b4, MUTED}));
-        return button;
-    }
-
-    private Button textAction(int id, int label) {
-        var button = new Button(context, null, android.R.attr.borderlessButtonStyle);
-        button.setId(id);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setMinWidth(dp(48));
-        button.setMinHeight(dp(48));
-        button.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {android.R.attr.state_selected}, {}},
-                new int[]{0xff77766d, ACCENT, PRIMARY}));
         return button;
     }
 
@@ -547,7 +525,7 @@ final class GameReviewDialog {
             selectedMove.setContentDescription(null);
             selectedMove.setText(caption);
         }
-        why.setVisibility(selected != null && selected.loss() > 0 ? View.VISIBLE : View.GONE);
+        why.setVisibility(selected != null && selected.loss() > 0 ? View.VISIBLE : View.INVISIBLE);
         why.setSelected(timeline.explanationOpen());
         if (graph != null) graph.select(timeline.ply());
         if (moveRows != null) moveRows.select(timeline.ply());

@@ -121,7 +121,9 @@ public final class BoardSanity extends Instrumentation {
         receipt.putString("pid", Integer.toString(android.os.Process.myPid()));
         if (!runId.isEmpty()) receipt.putString("runId", runId);
         try {
-            if ("stockfish-only".equals(phase)) checkStockfish();
+            if (phase.equals("stockfish-review-collect") || phase.equals("stockfish-review-resume"))
+                receipt.putAll(ReviewParityProbe.run(this, phase, runId));
+            else if ("stockfish-only".equals(phase)) checkStockfish();
             else if ("open-replay-rotation".equals(phase)) checkOpenReplayRotation();
             else if (sourceReplayPhase()) checkSourceSizedReplay();
             else if ("openings".equals(phase)) checkOpenings();

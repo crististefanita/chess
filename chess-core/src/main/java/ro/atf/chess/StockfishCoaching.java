@@ -1,6 +1,5 @@
 package ro.atf.chess;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.IntConsumer;
@@ -12,6 +11,12 @@ public final class StockfishCoaching implements AutoCloseable {
         void observed(String phase, StockfishTransport.Search result);
         default void opponent(StockfishTransport.OpponentSearch result) { }
         default void failed(StockfishTransport.Failure result) { }
+        default void recovery(String state, int completed) { }
+    }
+    /** Storage commits must finish before progress or a completed review can be published. */
+    public interface ReviewWork {
+        String load(ExternalEngineAnalysis.Provider provider);
+        void save(ExternalEngineAnalysis.Provider provider, String encoded);
     }
     private final Supplier<StockfishTransport> factory;
     private final Audit audit;
@@ -53,22 +58,31 @@ public final class StockfishCoaching implements AutoCloseable {
     }
 
     public synchronized GameReview review(ChessMatch match, boolean rated, IntConsumer progress) {
+        return review(match, rated, progress, null);
+    }
+
+    public synchronized GameReview review(ChessMatch match, boolean rated, IntConsumer progress, ReviewWork work) {
         requireOpen();
         if (match.ply() == 0) throw new IllegalArgumentException("Play a move before Game Review");
         if (rated && match.result() == ChessMatch.Result.IN_PROGRESS) throw new IllegalArgumentException("Unfinished analysis is unrated");
-        var turns = new ArrayList<ExternalEngineAnalysis.ReviewedTurn>();
-        for (int ply = 1; ply <= match.ply(); ply++) {
+        var provider = lease().engine().provider();
+        var journal = StockfishReviewJournal.restore(match, provider, work == null ? null : work.load(provider));
+        audit.recovery(journal.restoration(), journal.completed());
+        if (work != null) progress.accept(journal.completed());
+        for (int ply = journal.completed() + 1; ply <= match.ply(); ply++) {
             requireOpen();
             var free = search(match, ply - 1, null); var played = search(match, ply - 1, match.moveAt(ply));
             int common = 0;
             for (Integer depth : free.completed().keySet()) if (played.completed().containsKey(depth)) common = Math.max(common, depth);
             if (common == 0) throw new IllegalStateException("Stockfish has no common completed depth for this move");
-            turns.add(new ExternalEngineAnalysis.ReviewedTurn(ply, free.completed().get(common), played.completed().get(common)));
+            journal.append(new ExternalEngineAnalysis.ReviewedTurn(ply, free.completed().get(common), played.completed().get(common)));
+            requireOpen();
+            if (work != null) work.save(provider, journal.encode());
             progress.accept(ply);
             requireOpen();
         }
         return GameReview.external(match, new ExternalEngineAnalysis.Review(
-                ExternalEngineAnalysis.context(match, match.ply()).contextKey(), turns, rated));
+                ExternalEngineAnalysis.context(match, match.ply()).contextKey(), journal.turns(), rated));
     }
 
     private StockfishTransport.Search search(ChessMatch match, int ply, ChessPosition.Move forced) {

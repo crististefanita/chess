@@ -38,7 +38,7 @@ final class GameReviewWorkspace extends ViewGroup {
         int gutter = dp(8);
         placement = sourceBoardSide > 0
                 ? new GameReviewLayout(false, ReplayBoardLayout.fit(width, height, sourceBoardSide, controls.getMeasuredHeight(), dp(132)).side(), width)
-                : GameReviewLayout.fit(width, height, controls.getMeasuredHeight(), dp(48) * 5, dp(132), dp(248), gutter);
+                : GameReviewLayout.fit(width, height, controls.getMeasuredHeight(), dp(48) * 6, dp(132), dp(248), gutter);
         int side = placement.boardSide();
         controls.measure(exact(placement.panelWidth()), exact(controls.getMeasuredHeight()));
         board.measure(exact(side), exact(side));
