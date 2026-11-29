@@ -38,6 +38,35 @@ The current refresh is retained separately under `C:\work\sah\.studii\capture-pr
 
 The completed refresh exposes a saturated Basic sample and substantial Lite censoring. An all-loss or all-win maximum-likelihood estimate is not a finite rating, and a degenerate bootstrap must not be presented as a reliable confidence interval. Keep the original mathematical output for replay while reporting the estimate as unavailable. Future cohorts need a disjoint pilot with anchor and censoring eligibility fixed before final outcomes. A finite point from a small resolved subset remains diagnostic; neither the cap nor an unfinished outcome may be relabeled after seeing the score.
 
+## Separate anchor refresh
+
+[AnchorCalibration](../../atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java) collects Basic and Lite without changing either player. Its test-only [YAML policy](../../atf-tests/src/test/resources/anchor-refresh.yaml) counts every pilot, fallback and final attempt against the same ceiling of 100 games. The two pilot branches are structurally excluded from the final cohort. Anchor selection sees only pilot outcomes: require at least 75% resolved games and a resolved score from 20% to 80%. Draws are useful pilot information; an all-draw pilot does not imply that a larger final cohort has zero uncertainty. A declared fallback is tried once; an ineligible pilot cannot silently supply a final anchor.
+
+The final roster has twelve Basic and twenty-six Lite color pairs, sampled deterministically from the authored opening catalog. Related labels are grouped by their first two actual plies; they are not independent families. The 400-ply cap is fixed before collection and never converted to a draw. A smaller requested anchor budget changes the measurement conditions, not the player's strength or certified human Elo. Retain reported UCI nodes as well, since the engine may exceed a request while finishing an iteration. Final data does not participate in choosing the anchor, and is never pooled with the pilot or older differently configured cohorts.
+
+Run [AnchorCalibrationSuite](../../atf-tests/src/test/java/ro/atf/chess/suites/AnchorCalibrationSuite.java) with `-Dchess.anchorRefresh=<external-games-directory>` and an external `chess.extent` path. It replays the full original decision history, binds the selected anchor and opening to the frozen plan, rejects foreign phases, changed bytes and invented counts, and recalculates selection, rating and censoring. Extent embeds outcomes, full final PGNs and calculation inputs. Raw per-move UCI/native ledgers remain separate because they support machine replay and exceed a concise human report. An integrity PASS is separate from finite, sufficiently resolved statistical evidence. New results live under `SAH_STUDY_ROOT/.studii/anchor-refresh`, alongside the protocol and source/class identities.
+
+The collector checks the actual JS/WASM bytes and license assets against the product manifest before starting a new run; a provider label alone is insufficient. Component negatives substitute the loader and WASM independently. Prepare the verified classpath and dependencies as described above, then use a fresh external directory:
+
+```powershell
+java -cp $classpath ro.atf.chess.AnchorCalibration $evidence $anchor $lite
+mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
+  "-Dchess.anchorRefresh=$evidence" "-Dchess.extent=$report" `
+  "-DargLine=-Djava.io.tmpdir=$scratch"
+```
+
+Keep `$scratch` beneath `SAH_STUDY_ROOT`. These are calibration PGNs, not automatically admitted learning games: maximum coaching after every ply and full Game Review have their own admission contract. [Stockfish's rating interpretation](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish) explains why an anchor label does not certify human Elo under arbitrary budgets.
+
+The optional fourth collector argument imports a sealed pilot instead of replaying it. This requires an explicit rule amendment before **any** final game, the original source/run identity, a complete file digest manifest and all attempted receipts. Original capped and operationally interrupted diagnostics still count against 100. The selected settings use only the initial pilot, not unused fallback outcomes. Imported attempts and new final games retain separate run IDs and recomputed accounting. The final audit still rejects a zero-width bootstrap or an early final stop; allowing pilot draws does not weaken either rule.
+
+During a frozen measurement, reuse already verified dependencies with a module-only build. The root bootstrap reinstalls private ATF JARs; on Windows it can collide with readers in another measurement JVM. Do not stop unrelated measurements or bypass missing dependencies. A fresh dependency setup must finish first or use a populated isolated repository; the build-reader improvement remains an open infrastructure item.
+
+### Measured separate cohort
+
+With the unchanged 0.18.0 playing core, the separate refresh retains 20 original pilot/diagnostic attempts and 76 final games: **96 attempts total**, including one explicitly stopped unused diagnostic. The rule correction allowing pilot draws was recorded before any final game; all original receipts remain sealed. Basic faces Stockfish 19 at nominal 1320/1,024 requested nodes and finishes 3 wins, 1 draw, 20 losses: relative point **1,013**, family-cluster 95% interval **723–1,218**. Lite faces nominal 3190/250,000 requested nodes and finishes 20 wins, 24 draws, 5 losses, 3 unfinished: point **3,300**, interval **3,221–3,411**, unfinished sensitivity **3,272–3,315**.
+
+Lite censoring falls from 13/24 to 3/52; its descriptive interval width falls from 818 to 190 points. These are different anchor/cap conditions, not a measured engine gain or a shared human scale; app references remain unchanged. Both final intervals are finite and pass the declared resolved-fraction rule. The collection under `SAH_STUDY_ROOT/.studii/anchor-refresh` owns the complete PGNs, 16,335 played plies, 15,663 original decision records, independent chess.js replay, ATF Extent and publication identities. This closes the saturation/censoring measurement gap; it does not close Native playing-quality priorities.
+
 ## Opponent result contract
 
 An interrupted Stockfish iteration can restore an earlier root or finish with a bound-only root. Opponent turns use the actual legal UCI `bestmove`, bound to full history and provider, as an unscored `ENGINE_BESTMOVE`. They never borrow another root's score or invent a completed depth. Hints and Game Review retain strict exact-observation rules and reject this unscored payload. The Catalan/Petroff fixtures and compiled Web runtime cover both former stops. [Contract and replay](lite-opponent.md)
