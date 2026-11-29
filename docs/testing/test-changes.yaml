@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-0181-PROMOTION-ROW-REVIEW
+    base: "3beb744c55c829179c8f96881e551978e900dbfe"
+    from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    test: ro.atf.chess.UiPromotionGateTest#nativeScalarArraysReconcileWithoutAcceptingChangedValues
+    contract: "Păstrează toate controalele negative ale admiterii și adaugă ordinea rândurilor native originale și reconcilierea previzualizării JSON scalare; respinge valorile și spațierea textului liber schimbate fără rescrierea recepțiilor native."
+    allowDelete: false
+
   - id: CHESS-0181-COMPACT-QUALIFICATION-IDENTITY
     base: "3beb744c55c829179c8f96881e551978e900dbfe"
     from: scripts/run-android-sanity.ps1
