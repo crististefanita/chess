@@ -1,6 +1,6 @@
 # Chess Lab 0.18.1
 
-## Prezentare
+## Pe scurt
 
 - [Descarcă APK](https://github.com/crististefanita/chess/releases/download/v0.18.1/ChessLab-0.18.1.apk)
 - [Ediția GitHub](https://github.com/crististefanita/chess/releases/tag/v0.18.1)
