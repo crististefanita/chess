@@ -1220,8 +1220,16 @@ public final class BoardSanity extends Instrumentation {
         playMove(board, match.moveAt(1));
         if (!awaitHiddenAnalysis(study, 1)) throw new AssertionError("Initial analysis did not finish");
         var initialBoard = screenBounds(board);
-        tap(study.findViewById(R.id.match_hint));
-        tap(study.findViewById(R.id.match_analysis));
+        // Compatibility coverage for the retained YAML renderer. The real Stockfish entry is
+        // exercised by analysis-compact; an external hint must never masquerade as YAML theory.
+        var hint = line.hint();
+        hint.revealNext();
+        var authored = hint.theoryPlayback(line.position()).orElseThrow();
+        receipt.putString("theoryEntry", "seeded-yaml-renderer; actual Stockfish entry covered by analysis-compact");
+        runOnMainSync(() -> HintPreviewDialog.showTheory(study, line.position(), authored, false,
+                move -> ChessActivity.notation(study, move), initialBoard.width(),
+                CoachingPresentation.source(match, 1), hint.revealedMove().uci(), hint.number(), null));
+        waitForIdleSync();
         var mode = AnalysisReplayDialog.Mode.THEORY;
         var geometry = compactReplayGeometry(study, mode);
         var choices = List.of(R.id.hint_compare_best, R.id.hint_compare_other, R.id.hint_compare_third);
@@ -1230,9 +1238,7 @@ public final class BoardSanity extends Instrumentation {
         captureFrame("opening-theory", "Opening Theory shows three readable choices, a square board and fixed navigation",
                 image -> replayChoicesReadable(image, geometry, choices, labels));
 
-        var hint = line.hint();
-        hint.revealNext();
-        var paths = hint.theoryPlayback(line.position()).orElseThrow().paths();
+        var paths = authored.paths();
         clickReviewIcon(choices.get(2));
         var third = visibleReviewNode(choices.get(2));
         boolean switched = third != null && third.isSelected() && geometry.equals(compactReplayGeometry(study, mode));
