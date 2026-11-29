@@ -1821,7 +1821,9 @@ public final class BoardSanity extends Instrumentation {
         chooseListEntry(list, 0);
         awaitListTransition(activity);
         if (viaOptions) {
-            clickReviewIcon(R.id.match_actions);
+            // The compact sanity uses a real touch on the current Activity's visible menu.
+            // Accessibility focus/speech acceptance belongs to its separate TalkBack probe.
+            tap(activity.findViewById(R.id.match_actions));
             clickMenuItem(activity.getString(R.string.match_game_review));
         } else clickReviewIcon(R.id.match_status);
         if (reviewNode(R.id.game_review_board, 4500) == null) throw new AssertionError("The archived review did not open");

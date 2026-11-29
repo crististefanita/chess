@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "scope": "analysis-compact",
+  "device": "127.0.0.1:5555",
+  "api": "28",
+  "apkSha256": "be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+  "sourceCommit": "7c71dc5e13eed97193732806634c0b4adb42686e",
+  "variant": "release",
+  "assertions": 32,
+  "receiptSha256": "3d49b557338ab25529c57bf60f9a9aa9bf608f21a68675eb625812e0572a5f5f",
+  "captureSha256": {
+    "match-history-analysis.png": "5bd2e061beaf82eccc85d3bb33985f948bab5811fbd0f75ec9ef11ee9238af06",
+    "match-analysis.png": "3949e1f1db439b43ec4139aee533c727662b454a4a0fc18501e0ce64e20dfc86"
+  },
+  "runId": "17410bdf4909412fb3d8d5203997969b",
+  "phases": {
+    "analysis-compact-prepare-ro": {
+      "status": "PASS",
+      "scope": "analysis-compact-prepare-ro",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+      "sourceCommit": "7c71dc5e13eed97193732806634c0b4adb42686e",
+      "variant": "release",
+      "assertions": 10,
+      "receiptSha256": "3d49b557338ab25529c57bf60f9a9aa9bf608f21a68675eb625812e0572a5f5f",
+      "captureSha256": {
+        "match-history-analysis.png": "5bd2e061beaf82eccc85d3bb33985f948bab5811fbd0f75ec9ef11ee9238af06",
+        "match-analysis.png": "3949e1f1db439b43ec4139aee533c727662b454a4a0fc18501e0ce64e20dfc86"
+      },
+      "runId": "17410bdf4909412fb3d8d5203997969b"
+    },
+    "analysis-compact-restore-ro": {
+      "status": "PASS",
+      "scope": "analysis-compact-restore-ro",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+      "sourceCommit": "7c71dc5e13eed97193732806634c0b4adb42686e",
+      "variant": "release",
+      "assertions": 6,
+      "receiptSha256": "f2284d58a889e10e6e181ba7c0675b3c0f38ffeb47e8415fd41c899b64c583e0",
+      "captureSha256": {
+        "match-restored.png": "c8e26dba2e4421aad5896ccebdf8a565cbaf9d8e44d9289e70f46631c3009b17"
+      },
+      "runId": "17410bdf4909412fb3d8d5203997969b"
+    },
+    "analysis-compact-prepare-en": {
+      "status": "PASS",
+      "scope": "analysis-compact-prepare-en",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+      "sourceCommit": "7c71dc5e13eed97193732806634c0b4adb42686e",
+      "variant": "release",
+      "assertions": 10,
+      "receiptSha256": "01d6208a4d18c88e1f73d7f760cdd796ce9962307dc26b88d9b42594f416f657",
+      "captureSha256": {
+        "match-history-analysis.png": "63c3b8c912c87131427afb69f1a66ac7c45bc99a2fe47a5e0cfb74df038b0380",
+        "match-analysis.png": "a27220411fe053aee3213f3c6314e66878e9e813b2091d5aa34255289fd60442"
+      },
+      "runId": "17410bdf4909412fb3d8d5203997969b"
+    },
+    "analysis-compact-restore-en": {
+      "status": "PASS",
+      "scope": "analysis-compact-restore-en",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+      "sourceCommit": "7c71dc5e13eed97193732806634c0b4adb42686e",
+      "variant": "release",
+      "assertions": 6,
+      "receiptSha256": "bbb8fcd9afc9d923ef1e47e09069de1d711dcfa5e97f5f9424828cff30ec5ec8",
+      "captureSha256": {
+        "match-restored.png": "5ab8fd9278e4d425b172e1c7727abfad794215d2c6847b903dbb136a5159ec5d"
+      },
+      "runId": "17410bdf4909412fb3d8d5203997969b"
+    }
+  },
+  "extentSha256": "95533b99ae58ff0d73ad6a14b27812f15a4779aff6c3ac20dd4d2982f105cd9d"
+}

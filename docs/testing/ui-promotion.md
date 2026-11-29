@@ -68,3 +68,11 @@ Publication repeats the same admission checks. The authenticated download adapte
 ## Verification
 
 [UiPromotionGateTest](../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) uses real temporary Git repositories and synthetic driver receipts. It verifies no-UI acceptance, omitted scopes/locales, source/APK/run substitution, false counts, failed rows, changed bundles and PNGs, dirty source, renames and old-command bypasses. Actual ATF publishers generate the fixture HTML. These are offline admission tests, not Android or browser rendering acceptance. [Test strategy](README.md)
+
+## Native observation order
+
+Compact preparation records geometry before the historical hint; restoration records geometry before the localized score. Admission preserves each original numbered row in that observed order, including its expected value, actual value and verdict. Rehashed or republished rows with exchanged steps still fail. A test fixture generated from the admission labels alone cannot expose a disagreement with the native producer; reconcile the original Android receipt before publication.
+
+For the touch sanity, use the visible View of the current Activity to open the options menu after an Activity transition. The accessibility-root cache on API 28 can be empty at that transition. Do not claim TalkBack activation or speech from a successful touch. Keep those acceptance probes separate.
+
+The reader also reconciles insignificant spacing in JSON scalar arrays with ATF’s compact preview. Changed values and altered spacing in free text remain rejected; original receipts are not rewritten.

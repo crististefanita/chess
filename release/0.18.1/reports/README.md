@@ -2,10 +2,31 @@
 
 ## Overview
 
-The patch preserves the Stockfish analysis policy and adds durable recovery and stable APK review controls. Original completed checks from the [review study](../../../docs/testing/apk-review.md) support the candidate; they retain their original source and APK identities.
+The signed patch preserves completed Stockfish comparisons across a real process restart and aggregates the final review without extra searches. Compact Home, review and Opening navigation keep their controls visible at enlarged text.
 
-## Qualification
+## Acceptance
 
-Qualification is in progress. Current-source preflight, the signed APK, component receipts and the required compact scopes must agree before publication. This page will link only the original accepted reports and download receipts.
+| Evidence | Result and scope |
+|---|---|
+| [Components](components.html) | 828 passed, zero failures or skips; original frozen application source. |
+| [Preflight governance](governance.html) | 61 passed; document/release rules, source review and negative receipt controls. |
+| [Android Game Review](android-game-review.html) | 30 original assertions, including Why and real process restoration on API 28. |
+| [Signed review recovery](signed-review.html) | 23 assertions on the exact distribution APK: two committed comparisons before interruption, recovered prefix, suffix-only searches and final aggregation without new searches. |
+| [Compact Stockfish analysis](android-analysis-compact.html) | 32 assertions, RO/EN at font 1.3, historical hints, maximal square, navigation and distinct-process restoration. |
+| [Compact replay](android-replay-compact.html) | 12 assertions, RO/EN at font 1.3. The retained YAML renderer is explicitly seeded for compatibility; current Stockfish user entry is covered separately above. |
+| [Browser compact](web-compact.html) | 12 observations at 360 × 640 and text 130% in RO/EN; actual MCP captures, fixed navigation and no document overflow. |
+| [Instrumentation negatives](instrumentation-components.html) | Missing or altered original native assertions cannot become PASS; current displayed hint is matched to its original validated UCI batch. |
 
-[Release procedure](../../../docs/release/README.md#qualification-and-publication)
+## Provenance and offline audit
+
+The application producer is `7c71dc5e13eed97193732806634c0b4adb42686e`. Native test-oracle and qualification-tool revisions are recorded separately in the receipts. Shared application inputs and generated target resource symbols are byte-identical. [Source continuity](source-continuity.json) · [Qualification](qualification.json) · [Build](build-artifact.json) · [Signing continuity](signing-transition.json)
+
+The exact signed package keeps the previous certificate, version code 43, min API 26 and target API 36. [Original signed execution](signed-review-execution.json) identifies the actual installed APK and two processes. Earlier studies retain their own source and package identities and are not relabeled as this release.
+
+- Read the self-contained Extent reports first; original captures, expected/actual values and diagnostics are embedded.
+- Use the [archive inventory](receipt-archives.json) for independent offline reconciliation: [JVM XML](component-receipts.zip), [native receipts](native-receipts.zip) and [browser observations](web-receipts.zip). The APK is downloaded separately from the release asset and supplies `distribution.apk` when replaying the signed collection.
+- [Preflight gate](preflight-gate.txt) · [Qualification gate](qualification-gate.txt) · [Release procedure](../../../docs/release/README.md). Failed attempts remain external under `C:\work\sah\.studii\release-0.18.1`; they are not admitted as passing evidence.
+
+## Publication
+
+The qualified asset is published before updating the main README. Public, authenticated and browser download receipts are added after following the actual remote README route. The catalog retains 0.18.0 only as an offline comparison.

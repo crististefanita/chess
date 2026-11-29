@@ -1,0 +1,9 @@
+{
+  "observedSource": "7c71dc5e13eed97193732806634c0b4adb42686e",
+  "qualifiedSource": "7c71dc5e13eed97193732806634c0b4adb42686e",
+  "bundleSha256": "ffac50bf030a044cb387cf4573af58897ee8126b83e5ef55bd556c743e72276d",
+  "trees": {
+    "web": "93abfb5fa6ccf09e06accc18b2d41c14b4033250",
+    "chess-core": "84eb56ab9f0bf957e188b4ba36371dcb0cbd9023"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "qualifiedProducer": "7c71dc5e13eed97193732806634c0b4adb42686e",
+  "qualificationToolsCommit": "dac749d5468b341d5568d3de5627d01597650e44",
+  "sharedApplicationInputs": {
+    "android/app/src/main": "d92d20172607442ae02b8c01eff3b8c2a3489438",
+    "chess-core": "84eb56ab9f0bf957e188b4ba36371dcb0cbd9023",
+    "android/app/build.gradle": "d00ee92c4edefc10ddf930cc3ff70e5e565a1055",
+    "android/stockfish-package.gradle": "422c17a35bbe0d44a7ea92c39d0411af53161049",
+    "android/settings.gradle": "e905dd613ca06c13dce8b9126687b61fb9b769d6"
+  },
+  "changedToolPaths": [
+    "android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java",
+    "atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java"
+  ],
+  "apkSha256": "be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+  "testApkSha256": "b67c2bafc04a8306a6077466a1392eef93f2a1db1e913354b053644307a05b7a",
+  "meaning": "Distribution APK is copied byte for byte from the frozen qualified producer; only separate instrumentation and its test oracle differ.",
+  "targetResourceSymbolsSha256": "deafb25389602d0a41e23ef9190f216bed88e7c2c064f18fea7a521eaf51288a"
+}
