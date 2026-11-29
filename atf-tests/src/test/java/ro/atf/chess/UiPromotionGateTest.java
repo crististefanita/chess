@@ -111,10 +111,9 @@ class UiPromotionGateTest {
         check.rejects("An unreviewed working tree cannot be promoted",IOException.class,this::verify);
     }
     @Test void renamedUiFilesStillRequireTheirDeletedOwnerScope(Checks check)throws Exception {
-        fixture(ANDROID);
-        git("mv",ANDROID,"moved.txt");git("commit","-m","Move UI owner");commit=git("rev-parse","HEAD").trim();candidate=new ReleaseEvidence.Candidate("0.1.0",commit,Files.size(apk),ReleaseEvidence.digest(apk));
-        // The base remains the initial commit, whose UI file was already present.
-        governance();
+        fixture(ANDROID,true);
+        check.same("The fixture contains a pure, unchanged-content Git rename",true,
+                git("diff","--find-renames=100%","--name-status",base,commit).startsWith("R100"));
         check.rejects("Renaming cannot erase the Android UI obligation",IOException.class,this::verify);
     }
     @Test void browserDiffRequiresBrowserProofAndExactBundle(Checks check)throws Exception {
@@ -147,7 +146,9 @@ class UiPromotionGateTest {
     }
     @Test void requestCannotUseDuplicateKeysUnknownScopesOrAdvisoryWaivers(Checks check)throws Exception {
         fixture("docs/guide.md");check.same("The schema control qualifies",List.of(),verify().requiredUi());String original=Files.readString(request);
-        Files.writeString(request,"schema: 1\nschema: 1\n");check.rejects("Duplicate YAML keys are rejected",IOException.class,this::verify);
+        String duplicate=original.replaceFirst("\"schema\"\\s*:\\s*1,","\"schema\":1,\"schema\":1,");
+        check.same("Duplicate-key fixture retains the complete valid request",false,duplicate.equals(original));
+        Files.writeString(request,duplicate);check.rejects("Duplicate YAML keys are rejected",IOException.class,this::verify);
         Files.writeString(request,original);data.put("schema",2);save();check.rejects("Unknown request schemas are rejected",IOException.class,this::verify);
         data.put("schema",1);data.put("ragApproved",true);save();check.rejects("RAG cannot grant a caller-supplied waiver",IOException.class,this::verify);
         data.remove("ragApproved");data.withObject("/ui").putObject("waive-all");save();check.rejects("Unknown UI scopes are rejected",IOException.class,this::verify);
@@ -155,9 +156,13 @@ class UiPromotionGateTest {
 
     private PromotionQualification.Result verify()throws IOException{return PromotionQualification.verify(candidate,apk,request);}
     private void fixture(String changed)throws Exception {
+        fixture(changed,false);
+    }
+    private void fixture(String changed,boolean rename)throws Exception {
         checkout=Files.createDirectory(folder.resolve("checkout"));git("init","-q");git("config","user.email","fixture@example.invalid");git("config","user.name","Synthetic gate test");git("config","commit.gpgsign","false");
         Path file=checkout.resolve(changed);Files.createDirectories(file.getParent());Files.writeString(file,"before\n");git("add",".");git("commit","-qm","Baseline");base=git("rev-parse","HEAD").trim();
         Files.writeString(file,"after\n");git("add",".");git("commit","-qm","Candidate");commit=git("rev-parse","HEAD").trim();
+        if(rename){base=commit;git("mv",changed,"moved.txt");git("commit","-qm","Move UI owner");commit=git("rev-parse","HEAD").trim();}
         apk=folder.resolve("ChessLab-0.1.0.apk");try(var zip=new ZipOutputStream(Files.newOutputStream(apk))){for(String name:List.of("AndroidManifest.xml","classes.dex")){zip.putNextEntry(new ZipEntry(name));zip.write(name.getBytes(java.nio.charset.StandardCharsets.UTF_8));zip.closeEntry();}}
         candidate=new ReleaseEvidence.Candidate("0.1.0",commit,Files.size(apk),ReleaseEvidence.digest(apk));
         components=Files.createDirectory(folder.resolve("components"));componentExtent=folder.resolve("components.html");
