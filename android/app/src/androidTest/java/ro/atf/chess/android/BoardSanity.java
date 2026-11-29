@@ -1190,6 +1190,9 @@ public final class BoardSanity extends Instrumentation {
         receipt.putString("replayWidth", Integer.toString(replayCapture.logicalWidth()));
         receipt.putString("replayHeight", Integer.toString(replayCapture.logicalHeight()));
         receipt.putString("replayDensityDpi", Integer.toString(density));
+        receipt.putString("replayPhysicalWidth", Integer.toString(replayCapture.physicalWidth()));
+        receipt.putString("replayPhysicalHeight", Integer.toString(replayCapture.physicalHeight()));
+        receipt.putString("replayCaptureMode", replayCapture.useFullDisplay(Build.VERSION.SDK_INT) ? "screencap-full" : "ui-automation");
         compare("Compact replay uses the requested locale and enlarged Android display profile",
                 List.of(locale.locale().getLanguage(), 1.3f, 720, 1280, 320),
                 List.of(language, config.fontScale, replayCapture.logicalWidth(), replayCapture.logicalHeight(), density));

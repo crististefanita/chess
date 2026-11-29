@@ -28,6 +28,8 @@ Fazele primare ale profesorului potrivesc contorul nativ inițial fără progres
 
 ## Instantaneul Elo relativ
 
+Rejucarea separată cea mai nouă, în `C:\work\sah\.studii\capture-profile\measurement`, acoperă toate cele 1.238 de exerciții curente pentru fiecare dintre cele patru profiluri. Hard Native acceptă 1.214 prime alegeri și 1.187 de trasee complete, inclusiv toate cele 1.000 de exerciții de mat; cele 238 de exerciții materiale au 24 de lacune la prima alegere și 27 ulterior. Păstrați prefixul brut și clasificați alternativele cu un oracol înainte de a numi eroare șahistă respingerea unei chei scrise. Reevaluarea nu suprascrie instantaneul înghețat dinaintea curării și nu demonstrează ΔElo al unui candidat. [Metoda celor patru profiluri](four-profile-calibration.md)
+
 Acest instantaneu păstrat de 72 de partide este un reper măsurat, nu o instrucțiune deschisă de a repeta aceeași bază. [Calibrarea ulterioară a celor trei profiluri](current-profile-calibration.md) deține cele 300 de partide separate și incertitudinea lor. Un candidat nou cere în continuare familii excluse și partide pereche conform [porților Hard curente](../feedback/hard.md), păstrând [bugetele fixe/adaptive](../board/ai-quality.md#buget-adaptiv-în-prim-plan) explicite. Nu combinați protocoalele și nu le tratați drept Elo uman.
 
 Cele **72 de partide** folosesc **12 perechi de deschidere / 24 de partide per profil**, cu culorile inversate. Ancora este **Stockfish 19, UCI_Elo 1500, 6.000 de noduri solicitate pe mutare, Threads 1, Hash 16 MiB**. Sunt aceleași 12 starturi înghețate ale proiectului, nu familii independente noi. O partidă încă activă la 220 de semimutări rămâne neterminată.

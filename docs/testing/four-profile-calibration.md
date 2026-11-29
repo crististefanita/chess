@@ -34,6 +34,8 @@ Pregătiți buildul extern și classpathul documentat. league, puzzles și summa
 
 Importul respinge octeți modificați, rulări străine și faze străine cu hash recalculat. Rejoacă mutările și rezultatele, apoi recalculează problemele și ratingul. PASS validează observațiile, nu rezolvarea tuturor problemelor, creșterea Elo sau randarea.
 
+Reevaluarea curentă se păstrează separat în `C:\work\sah\.studii\capture-profile\measurement`, legată din indexul evaluării active. Colectorul înghețat păstrează jucătorii obișnuiți ai produsului și toate cele 1.238 de probleme ale fiecărui profil. Lotul declarat înainte conține 96 de partide, douăsprezece perechi cu culorile inversate pentru fiecare profil, pe familiile folosite anterior. Profilurile Native păstrează ancora 1500/6k; Lite folosește ancora 3190/4M aleasă anterior pentru a evita comparația saturată. Sunt configurații relative distincte, nu aceeași scară Elo umană ori un câștig al candidatului. Păstrați adaptarea colectorului, identitățile sursei/claselor, rezultatele originale, sensibilitatea la partide neterminate și intervalul pe familii structurale lângă rezultate. Nu combinați lotul nou cu estimări anterioare.
+
 ## Contractul rezultatului adversarului
 
 O iterație întreruptă poate restaura o rădăcină anterioară sau termina doar cu o limită. Jocul folosește bestmove legal real, legat de istoric și furnizor, ca ENGINE_BESTMOVE fără scor. Nu împrumută scorul altei rădăcini sau adâncimea. Indiciile și Game Review cer în continuare observații exacte. Cazurile Catalană/Petroff și runtime-ul Web compilat reproduc opririle. [Contract și reluare](lite-opponent.md)

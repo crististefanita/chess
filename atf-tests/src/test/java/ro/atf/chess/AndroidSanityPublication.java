@@ -442,6 +442,16 @@ class AndroidSanityPublication {
             if (showRunId) audit.add(new ReportField("Run ID", run.execution().path("runId").asText()));
             audit.add(new ReportField("Android process", run.evidence().pid()));
             if (!showRunId) audit.add(new ReportField("Receipt SHA-256", sha256(Files.readAllBytes(run.receipt()))));
+            if (run.scope().startsWith("analysis-compact-") || run.scope().startsWith("replay-compact-")) {
+                var width = replayValues(run.nativeMarkers(), "PhysicalWidth");
+                var height = replayValues(run.nativeMarkers(), "PhysicalHeight");
+                var mode = replayValues(run.nativeMarkers(), "CaptureMode");
+                // Historical publishers remain readable; new promotion requires all bound fields.
+                if (width.size() == 1 && height.size() == 1 && mode.size() == 1) {
+                    audit.add(new ReportField("Physical display", width.getFirst() + "x" + height.getFirst()));
+                    audit.add(new ReportField("Capture mode", mode.getFirst()));
+                }
+            }
             phase.observation(new ReportObservation(run.scope() + " execution identity", audit, List.of(), List.of()));
         }
         publish(phase, run.title(), run.evidence().rows(), run.evidence().passed());
