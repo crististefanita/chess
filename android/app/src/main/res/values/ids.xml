@@ -1,4 +1,5 @@
 <resources>
+    <item type="id" name="game_review_return" />
     <item type="id" name="game_review_workspace" />
     <item type="id" name="game_review_board" />
     <item type="id" name="game_review_selection" />

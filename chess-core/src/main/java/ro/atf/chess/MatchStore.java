@@ -197,7 +197,10 @@ public final class MatchStore {
                 .putBoolean(RESUME_MATCH, true).remove(RESUME_CHAPTER);
         if (fresh) {
             String previousId = preferences.getString(idKey, null);
-            if (previousId != null && !hasArchived(previousId)) edit.remove(archiveKey(previousId, "work"));
+            if (previousId != null && !hasArchived(previousId)) {
+                edit.remove(archiveKey(previousId, "work"));
+                edit.remove(archiveKey(previousId, "stockfish-work"));
+            }
             if (effectiveOrigin != GameOrigin.LOCAL && match.openingChoice() > 0) {
                 edit.putLong(AI_OPENING_SEQUENCE, Math.max(preferences.getLong(AI_OPENING_SEQUENCE, 0), match.openingChoice()));
             }
@@ -233,7 +236,7 @@ public final class MatchStore {
                 .putBoolean(archiveKey(id, "manual-used"), manualUsed).putLong(archiveKey(id, "finished-at"), finishedAt);
         if (origin != null) edit.putBoolean(archiveKey(id, ARCHIVE_USES_AI), origin == GameOrigin.AI);
         for (var previous : retention.evicted()) {
-            for (var field : List.of("checkpoint", "black-below", "manual-used", ARCHIVE_USES_AI, "finished-at", "review", "work", REVIEW_BOOKMARK)) {
+            for (var field : List.of("checkpoint", "black-below", "manual-used", ARCHIVE_USES_AI, "finished-at", "review", "work", "stockfish-work", REVIEW_BOOKMARK)) {
                 edit.remove(archiveKey(previous, field));
             }
         }
@@ -288,6 +291,36 @@ public final class MatchStore {
 
     public String archivedId(int slot) { return preferences.getString(MatchSlots.key(MATCH_ID, slot), null); }
     public boolean hasArchived(String id) { return id != null && preferences.contains(archiveKey(id, "checkpoint")); }
+
+    /** Separate from native work and completed archives; an obsolete worker cannot write into a replacement game. */
+    public StockfishCoaching.ReviewWork stockfishReviewWork(String id, ChessMatch snapshot) {
+        return new StockfishCoaching.ReviewWork() {
+            public String load(ExternalEngineAnalysis.Provider provider) {
+                synchronized (MatchStore.this) {
+                    requireReviewSource(id, snapshot);
+                    return readArchiveText(id, "stockfish-work");
+                }
+            }
+            public void save(ExternalEngineAnalysis.Provider provider, String encoded) {
+                synchronized (MatchStore.this) {
+                    var current = requireReviewSource(id, snapshot);
+                    var next = StockfishReviewJournal.restore(snapshot, provider, encoded);
+                    if ("REJECTED".equals(next.restoration())) throw new IllegalArgumentException("Invalid Stockfish review work");
+                    var previous = StockfishReviewJournal.restore(current, provider, readArchiveText(id, "stockfish-work"));
+                    if (previous.completed() > next.completed()) return;
+                    if (!preferences.edit().putString(archiveKey(id, "stockfish-work"), encoded).commit())
+                        throw new IllegalStateException("Stockfish review progress could not be saved");
+                }
+            }
+        };
+    }
+
+    private ChessMatch requireReviewSource(String id, ChessMatch snapshot) {
+        var current = sourceForId(id);
+        if (current == null || !prefixOf(snapshot, current))
+            throw new java.util.concurrent.CancellationException("Stockfish review source replaced");
+        return current;
+    }
 
     public synchronized ReviewJournal readReviewWork(String id, ChessMatch match) {
         return ReviewJournal.restore(match, id == null ? null : readArchiveText(id, "work"));

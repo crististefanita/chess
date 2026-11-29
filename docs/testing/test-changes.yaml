@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-APK-REVIEW-RESTART-NATIVE
+    base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java
+    test: ro.atf.chess.AndroidReviewParityEvidenceTest#missingOrRewrittenNativeAssertionsCannotBecomeAPass
+    contract: "Add isolated Stockfish review collection/restart phases without replacing legacy native scenarios; require original assertions, history, UCI, APK, process identity and screenshot before Extent PASS."
+    allowDelete: false
+
   - id: CHESS-PAGES-EXACT-RECEIPT
     base: "ba517de143c320a245bf19fd1b2d1fadbd02b4f2"
     from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
