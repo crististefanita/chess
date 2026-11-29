@@ -441,6 +441,7 @@ class AndroidSanityPublication {
             var audit = new ArrayList<>(run.identity());
             if (showRunId) audit.add(new ReportField("Run ID", run.execution().path("runId").asText()));
             audit.add(new ReportField("Android process", run.evidence().pid()));
+            if (!showRunId) audit.add(new ReportField("Receipt SHA-256", sha256(Files.readAllBytes(run.receipt()))));
             phase.observation(new ReportObservation(run.scope() + " execution identity", audit, List.of(), List.of()));
         }
         publish(phase, run.title(), run.evidence().rows(), run.evidence().passed());
@@ -721,7 +722,11 @@ class AndroidSanityPublication {
     private static final String COMPACT_OPPONENT = "The opponent name and level are fully visible before any captures";
 
     @Test void publishCompactMatchAnalysisSanity() throws Exception {
-        Path romanianReceipt = Path.of(System.getProperty("chess.android.receipt")).toAbsolutePath();
+        publishCompactMatchAnalysis(Path.of(System.getProperty("chess.android.receipt")));
+    }
+
+    static void publishCompactMatchAnalysis(Path romanianReceipt) throws Exception {
+        romanianReceipt = romanianReceipt.toAbsolutePath();
         Path root = romanianReceipt.getParent().getParent();
         var geometryVersion = markerValues(Files.readAllLines(romanianReceipt), COMPACT_GEOMETRY);
         var runs = new ArrayList<BoundRun>();

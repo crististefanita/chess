@@ -28,7 +28,6 @@ Urmează [pașii ordonați de îmbunătățire](../testing/hard-progress.md): co
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P1 | Release · dovezi UI obligatorii | RAG selectează probe compacte, iar arhiva verifică dovada suplimentară când este declarată. Calificarea standard nu primește diff-ul revizuit sau domeniile obligatorii, deci absența nu este impusă automat. | Leagă baza/candidatul Git revizuit de domeniile obligatorii înaintea promovării. Respinge dovada compactă lipsă, rulările străine și capturile substituite; acceptă un diff doar de unelte fără probe UI suplimentare. Păstrează RAG consultativ și citirea istorică compatibilă. |
 | P2 | Documentație · protejarea traducerilor | Poarta bilingvă verifică structura și linkurile, iar proza și exemplele cer în continuare revizuire semantică. | Detectează proza copiată și exemplele schimbate prin cazuri negative țintite, păstrând literalii tehnici și dovezile imuabile. |
 
 ## Priorități de verificare a produsului

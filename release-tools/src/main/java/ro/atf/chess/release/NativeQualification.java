@@ -23,13 +23,13 @@ final class NativeQualification {
     private static final String RESULT = "INSTRUMENTATION_RESULT: ";
     private static final Pattern CHECK = Pattern.compile(RESULT + "check_([0-9]{2})=(.*)");
     private static final Pattern SCENARIO = Pattern.compile("<li class=\"test-item\"\\s+status=\"([^\"]+)\"");
-    private static final Pattern ASSERTION_TABLE = Pattern.compile("(?s)<div class=\"atf-ui-assertions\"[^>]*"
+    static final Pattern ASSERTION_TABLE = Pattern.compile("(?s)<div class=\"atf-ui-assertions\"[^>]*"
             + "data-atf-evidence-status=\"([^\"]+)\"[^>]*data-atf-preview-limit=\"([1-9][0-9]{0,8})\"[^>]*>"
             + "<div class=\"atf-validation-table-wrap\"[^>]*>" + tableMarkup("helm-evidence-table helm-validation-table"));
-    private static final Pattern OBSERVATION_TABLE = table("helm-evidence-table");
+    static final Pattern OBSERVATION_TABLE = table("helm-evidence-table");
     private static final Pattern ROW = Pattern.compile("(?s)<tr>(.*?)</tr>");
     private static final Pattern CELL = Pattern.compile("(?s)<td>(.*?)</td>");
-    private static final Pattern CAPTURE = Pattern.compile("<a class=\"atf-ui-action-screenshot-link\"[^>]+?href=\"data:image/png;base64,([A-Za-z0-9+/=]+)\"");
+    static final Pattern CAPTURE = Pattern.compile("<a class=\"atf-ui-action-screenshot-link\"[^>]+?href=\"data:image/png;base64,([A-Za-z0-9+/=]+)\"");
     private static final Pattern ENTITY = Pattern.compile("&(amp|lt|gt|quot|apos|#(?:[0-9]{1,7}|x[0-9a-fA-F]{1,6}));");
     private static final List<Scope> SCOPES = List.of(
             new Scope("", "game-review", 23,
@@ -134,7 +134,7 @@ final class NativeQualification {
         return List.copyOf(digests);
     }
 
-    private static void verifyPng(Path image, String name) throws IOException {
+    static void verifyPng(Path image, String name) throws IOException {
         try (var stream = ImageIO.createImageInputStream(image.toFile())) {
             var readers = ImageIO.getImageReaders(stream);
             require(readers.hasNext(), "Invalid Android PNG: " + name);
@@ -228,14 +228,14 @@ final class NativeQualification {
                 .toList());
     }
 
-    private static String preview(String value, int limit) {
+    static String preview(String value, int limit) {
         if (value.length() <= limit) return value;
         int end = limit - 1;
         if (end > 0 && Character.isHighSurrogate(value.charAt(end - 1))) end--;
         return value.substring(0, end) + "…";
     }
 
-    private static List<List<String>> rows(String tableBody) {
+    static List<List<String>> rows(String tableBody) {
         var result = new ArrayList<List<String>>();
         var row = ROW.matcher(tableBody);
         while (row.find()) {

@@ -5,6 +5,8 @@
 Acest ghid leagă commitul, APK-ul semnat, proba Android și descărcarea verificată.
 [Catalogul edițiilor](../../release/README.md) indică versiunea disponibilă și dovezile ei.
 
+Calificarea și publicarea impun dovezile UI compacte din diff-ul Git revizuit. Transmiteți cererea de promovare cu schema 1, checkout-ul curat al producătorului, strămoșul distinct și recepțiile preflight identificate. RAG rămâne consultativ; un diff fără proprietari UI nu cere probe UI suplimentare. [Domenii obligatorii, recepții brute și comenzi CLI](../testing/ui-promotion.md)
+
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%

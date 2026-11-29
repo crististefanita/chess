@@ -813,7 +813,7 @@ class ReleaseGovernanceTest {
     }
 
     private void qualify(QualificationFixture evidence) throws IOException {
-        ReleaseGate.main(new String[]{"qualification", candidate.version(), candidate.commit(), apk.toString(), evidence.components().toString(),
+        ReleaseGate.main(new String[]{"verify-evidence", candidate.version(), candidate.commit(), apk.toString(), evidence.components().toString(),
                 evidence.componentExtent().toString(), evidence.nativeRun().toString(), evidence.nativeExtent().toString()});
     }
 

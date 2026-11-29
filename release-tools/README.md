@@ -4,6 +4,8 @@
 
 Modul JVM independent pentru planificarea, calificarea și livrarea edițiilor Chess. Produce `chess-release-tools`; Android și jocul Web nu consumă acest JAR. [Procesul de release](../docs/release/README.md)
 
+Promovarea impune domeniile UI compacte obligatorii din diff-ul Git revizuit, independent de RAG consultativ. Calificarea și publicarea cer solicitarea cu schema 1; verificarea doar a recepțiilor brute nu poate promova. [Contractul și comenzile de admitere UI](../docs/testing/ui-promotion.md)
+
 ## Responsabilități
 
 | Zonă | Deține |

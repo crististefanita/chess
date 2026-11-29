@@ -4,6 +4,8 @@
 
 Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți dintr-o copie a sursei în TMP.
 
+- [Dovezile UI obligatorii la promovare](ui-promotion.md) leagă diff-ul efectiv revizuit de recepțiile compacte native/browser. `UiPromotionGateTest` acoperă offline respingerile și un diff valid fără UI; randarea efectivă rămâne o observație separată de platformă.
+
 - [Statusul Native Hard](hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
 - [Native A/B și Elo](hard-ab-elo.md) guvernează viteza/forța, observațiile profesorului, transferul și ratingul; algoritmul, bugetul și timpul sunt experimente separate.
 - [Frontiera în șah](native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
