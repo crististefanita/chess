@@ -79,6 +79,8 @@ Lite has a smaller network; package size establishes neither equivalent Full str
 
 `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest` cover exact histories, common completed depths, partial/bounded cohorts, cancellation, independent opponent progress, WDL perspective, legal PVs, closed owners and archive negatives. `StockfishNativeTransportTest` is a separately enabled host-process probe and cannot qualify an Android executable.
 
+A four-ply simulated-transport audit confirms the current RAM boundary: cancellation after two plies costs four searches, resuming on the same owner adds four, and a fresh owner needs eight. This is a JVM owner-lifecycle probe, not an Android process-death test. [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) has no durable per-ply restore input. The [Native incremental journal tests](../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java) cover a different provider and do not close Lite recovery.
+
 The signed APK must start its packaged engine and retain raw UCI, original assertions and a capture in Extent. Package/build success and mocked components are not a device PASS. Font, rotation and source-sized replay retain their existing component and platform scopes. [Release procedure](../docs/release/README.md#qualification-and-publication) · [Unmet acceptance](../docs/feedback/stockfish-web.md)
 
 TeaVM targets Java 17 even when tests run on Java 21. The portability guard rejects Java 21-only collection methods. Keep native diagnostic benchmarks separate from the production Stockfish provider, and retain explicit skips rather than calling them PASS.
