@@ -1,0 +1,23 @@
+schema: 2
+allow-drawn-pilot: true
+max-attempted-games: 100
+max-plies: 400
+pilot-pairs-per-setting: 2
+eligible-resolved-fraction: 0.75
+eligible-score-low: 0.20
+eligible-score-high: 0.80
+bootstrap-samples: 20000
+bootstrap-seed: 73129
+profiles:
+  BASIC:
+    anchor-elo: 1320
+    pilot-nodes: [256, 1024]
+    fallback-low: 64
+    fallback-high: 4096
+    final-pairs: 12
+  STOCKFISH_LITE:
+    anchor-elo: 3190
+    pilot-nodes: [250000, 1000000]
+    fallback-low: 64000
+    fallback-high: 2000000
+    final-pairs: 26

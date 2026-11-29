@@ -43,7 +43,6 @@ Aceste criterii de acceptare rămân deschise. Vorbirea NVDA și extragerea sesi
 | P2 | Android · gestul predictiv | Gestul predictiv mai cere un emulator compatibil. | Verifică anularea și reluarea pe API 33+. |
 | P2 | Progres · upgrade Android | Upgrade-ul semnat mai cere o probă de progres. | Păstrează ID-urile, rezolvările și punctele după upgrade și restart. |
 | P2 | Calibrarea problemelor | Benzile de dificultate importate se suprapun. | Verifică timpul și încercările pe un lot amestecat separat. |
-| P2 | Calibrarea profilurilor · saturație și cenzurare | Reevaluarea completă de 96 de partide are Basic la 0/24 și Lite cu 13/24 partide încă active la plafonul declarat. Basic nu are estimare finită de performanță; bootstrapul empiric degenerat nu este interval 95% utilizabil. Punctul finit Lite rămâne diagnostic cu incertitudine mare. | Testează ancorele într-un pilot pe familii separate înaintea înghețării lotului nou, cu eligibilitate explicită pentru saturație și cenzurare. Păstrează rezultatele brute și limitele neterminatelor; nu înlocui reperele aplicației și nu inventa Elo finit Basic din acest lot. [Metodă](../testing/four-profile-calibration.md) |
 
 ## Registrul diagnostic Native păstrat
 

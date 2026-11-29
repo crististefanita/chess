@@ -11,6 +11,7 @@ Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți
 - [Frontiera în șah](native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
 - [Diagnosticul celor patru profiluri](four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
 - [Fiabilitatea și calibrarea adversarului Lite](lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
+- [Recalibrarea separată a ancorei](four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
 - [Studiul celor șase copii](hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
 - [Cache pe decizie](hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
 - [Curarea training-060](training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
