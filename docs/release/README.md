@@ -66,7 +66,7 @@ Publication also delivers the current edition to the developer checkout's `relea
 git fetch origin
 $publication = git rev-parse origin/main_RO
 $destination = Join-Path $developmentCheckout 'release'
-$work = 'C:\work\sah\studii\release-sync'
+$work = 'C:\work\sah\.studii\release-sync'
 ./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
@@ -191,10 +191,15 @@ release, and Extent controls.
 
 
 ```powershell
-mvn test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent"
-mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase
+$preflightCommit = git rev-parse HEAD
+$preflightRun = [guid]::NewGuid().ToString('N')
+$identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
+mvn test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
+mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
+
+Preflight requires the expected source commit and a declared execution ID in all three governance receipts and the Git review receipt. XML headers do not establish execution: nonempty, unique testcases must match the suite and count, with no failure/error/skipped descendants. Missing, duplicate or foreign identity fails admission. The CLI requires the run ID; old header-only inputs are not new-run evidence. Historical archive readers remain unchanged. The preflight source is the tested Git candidate, not an APK producer from another explicitly identified stage.
 
 - Run the suites from the same TMP checkout and choose fresh report paths.
 - Save the fresh component Surefire directory before the Android publisher writes other XML files there.

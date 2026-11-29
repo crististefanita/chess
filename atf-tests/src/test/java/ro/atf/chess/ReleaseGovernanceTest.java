@@ -290,19 +290,86 @@ class ReleaseGovernanceTest {
     }
 
     @Test void signingPreflightRejectsMissingAndNonPassingGovernanceReceipts(Checks check) throws IOException {
-        String xml = "<testsuite name=\"ro.atf.chess.%s\" tests=\"2\" failures=\"0\" errors=\"0\" skipped=\"0\"/>";
-        String documentation = "DocumentationGovernanceTest";
-        check.rejects("Missing documentation execution blocks signing", IllegalStateException.class, () -> ReleaseGate.preflight(folder));
-        for (String name : List.of(documentation, "ReleaseGovernanceTest", "ExtentGovernanceTest")) {
-            Files.writeString(folder.resolve("TEST-ro.atf.chess." + name + ".xml"), xml.formatted(name));
-        }
-        check.same("Three passing governance classes allow signing", "accepted", decision(() -> ReleaseGate.preflight(folder)));
-        String extent = "ExtentGovernanceTest";
-        Path receipt = folder.resolve("TEST-ro.atf.chess." + extent + ".xml");
+        check.rejects("Missing documentation execution blocks signing", IOException.class,
+                () -> ReleaseGate.preflight(folder, SOURCE, RUN_ID));
+        writeGovernanceReceipts();
+        check.same("Three real passing governance executions allow signing", "accepted",
+                decision(() -> ReleaseGate.preflight(folder, SOURCE, RUN_ID)));
+        check.rejects("The legacy unidentified API fails with an explicit migration requirement", IOException.class,
+                () -> ReleaseGate.preflight(folder));
         for (String field : List.of("failures", "errors", "skipped")) {
-            Files.writeString(receipt, xml.formatted(extent).replace(field + "=\"0\"", field + "=\"1\""));
-            check.rejects("Signing rejects " + field + " in the Extent checks", IllegalStateException.class, () -> ReleaseGate.preflight(folder));
+            writeGovernance("ExtentGovernanceTest", governanceReceipt("ExtentGovernanceTest").replace(field + "=\"0\"", field + "=\"1\""));
+            check.rejects("Signing rejects " + field + " in the Extent checks", IOException.class,
+                    () -> ReleaseGate.preflight(folder, SOURCE, RUN_ID));
         }
+    }
+
+    @Test void preflightRejectsForeignMissingAndDuplicateIdentities(Checks check) throws IOException {
+        writeGovernanceReceipts();
+        for (String name : List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest", "ExtentGovernanceTest")) {
+            String valid = governanceReceipt(name);
+            String commit = "<property name=\"chess.preflight.commit\" value=\"" + SOURCE + "\"/>";
+            String run = "<property name=\"chess.preflight.runId\" value=\"" + RUN_ID + "\"/>";
+            List<String> invalid = List.of(valid.replace(SOURCE, OTHER), valid.replace(RUN_ID, FOREIGN_RUN_ID),
+                    valid.replace(commit, ""), valid.replace(run, ""), valid.replace(commit, commit + commit),
+                    valid.replace(run, run + run));
+            for (int i = 0; i < invalid.size(); i++) {
+                writeGovernance(name, invalid.get(i));
+                check.rejects(name + " rejects identity substitution/missing/duplicate case " + i, IOException.class,
+                        () -> ReleaseGate.preflight(folder, SOURCE, RUN_ID));
+            }
+            writeGovernance(name, valid);
+        }
+        check.same("The complete valid identity control remains accepted", "accepted",
+                decision(() -> ReleaseGate.preflight(folder, SOURCE, RUN_ID)));
+        check.rejects("The caller must declare a real expected commit", IOException.class,
+                () -> ReleaseGate.preflight(folder, "", RUN_ID));
+        check.rejects("The caller must declare the expected run", IOException.class,
+                () -> ReleaseGate.preflight(folder, SOURCE, ""));
+    }
+
+    @Test void preflightRejectsInventedCountsAndHiddenCaseFailures(Checks check) throws IOException {
+        writeGovernanceReceipts();
+        for (String name : List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest", "ExtentGovernanceTest")) {
+            String valid = governanceReceipt(name);
+            String test = "<testcase classname=\"ro.atf.chess." + name + "\" name=\"actualPassingCase\"/>";
+            var invalid = new java.util.ArrayList<String>();
+            invalid.add(valid.replace("tests=\"1\"", "tests=\"999\"").replace(test, ""));
+            invalid.add(valid.replace(test, ""));
+            invalid.add(valid.replace("tests=\"1\"", "tests=\"0\"").replace(test, ""));
+            invalid.add(valid.replace("tests=\"1\"", "tests=\"2\"").replace(test, test + test));
+            invalid.add(valid.replace(test, test.replace(name, "UnrelatedTest")));
+            invalid.add(valid.replace("name=\"actualPassingCase\"", "name=\" \""));
+            invalid.add(valid.replace(test, "<wrapper>" + test + "</wrapper>"));
+            for (String tag : List.of("failure", "error", "skipped")) {
+                invalid.add(valid.replace(test, test.replace("/>", "><" + tag + "/>" + "</testcase>")));
+                invalid.add(valid.replace(test, test.replace("/>", "><wrapper><" + tag + "/></wrapper></testcase>")));
+            }
+            for (int i = 0; i < invalid.size(); i++) {
+                writeGovernance(name, invalid.get(i));
+                check.rejects(name + " rejects false counts or hidden results case " + i, IOException.class,
+                        () -> ReleaseGate.preflight(folder, SOURCE, RUN_ID));
+            }
+            writeGovernance(name, valid);
+        }
+        check.same("Actual cases with complete valid provenance are still accepted", "accepted",
+                decision(() -> ReleaseGate.preflight(folder, SOURCE, RUN_ID)));
+    }
+
+    private void writeGovernanceReceipts() throws IOException {
+        for (String name : List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest", "ExtentGovernanceTest"))
+            writeGovernance(name, governanceReceipt(name));
+    }
+
+    private void writeGovernance(String name, String xml) throws IOException {
+        Files.writeString(folder.resolve("TEST-ro.atf.chess." + name + ".xml"), xml);
+    }
+
+    private static String governanceReceipt(String name) {
+        return "<testsuite name=\"ro.atf.chess." + name + "\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\">"
+                + "<properties><property name=\"chess.preflight.commit\" value=\"" + SOURCE + "\"/>"
+                + "<property name=\"chess.preflight.runId\" value=\"" + RUN_ID + "\"/></properties>"
+                + "<testcase classname=\"ro.atf.chess." + name + "\" name=\"actualPassingCase\"/></testsuite>";
     }
 
     @Test void downloadMustBeginAtTheCanonicalReadmeRouteAndFinishWithAllBytes(Checks check) throws IOException {

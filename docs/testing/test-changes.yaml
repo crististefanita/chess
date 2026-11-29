@@ -2546,3 +2546,35 @@ testChanges:
     test: ro.atf.chess.MainMenuLayoutTest#theTwoDropdownsPresentChoicesInTheOrderTheMatchConsumesThem
     contract: "Preserve pinned legacy receipt hashes and explicit engine identity while testing all four actual opponent choices"
     allowDelete: false
+
+  - id: CHESS-PREFLIGHT-RESULTS
+    base: "1e21ab65af6e84acea4a10f237f8ad49cec0a1e2"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#preflightRejectsInventedCountsAndHiddenCaseFailures
+    contract: "Retain the original missing/failing/Git controls; require actual identified governance cases and keep generated signing work outside retired studies."
+    allowDelete: false
+
+  - id: CHESS-PREFLIGHT-IDENTITY
+    base: "1e21ab65af6e84acea4a10f237f8ad49cec0a1e2"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#preflightRejectsForeignMissingAndDuplicateIdentities
+    contract: "Retain the original missing/failing/Git controls; require actual identified governance cases and keep generated signing work outside retired studies."
+    allowDelete: false
+
+  - id: CHESS-PREFLIGHT-MODULE
+    base: "1e21ab65af6e84acea4a10f237f8ad49cec0a1e2"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Retain the original missing/failing/Git controls; require actual identified governance cases and keep generated signing work outside retired studies."
+    allowDelete: false
+
+  - id: CHESS-PREFLIGHT-SIGNING-WORK
+    base: "1e21ab65af6e84acea4a10f237f8ad49cec0a1e2"
+    from: release-tools/scripts/Initialize-J7Signing.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Retain the original missing/failing/Git controls; require actual identified governance cases and keep generated signing work outside retired studies."
+    allowDelete: false

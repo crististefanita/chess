@@ -715,6 +715,8 @@ mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dche
 
 ## Extent Reporting
 
+The external study root is `C:\work\sah`; current runs use `.studii`, and useful completed-study evidence is aggregated under `.studii/retained`. Keep irreplaceable producer sources, PGN/UCI, receipts and protected signing identity. Remove regenerable Maven/Gradle caches after inventory and preservation of required local libraries. Moving worktrees requires Git link repair and verification; a historical path map does not rewrite original receipts.
+
 - An audited JVM test that completes normally must evaluate at least one assertion in **TEST BODY**. A comparison made only in setup or teardown produces FAIL in JUnit and Extent.
 - Existing failures and interruptions retain their diagnostics. `ExtentGovernanceTest` checks direct and suite execution.
 
