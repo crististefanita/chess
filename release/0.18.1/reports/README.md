@@ -14,6 +14,7 @@ The signed patch preserves completed Stockfish comparisons across a real process
 | [Signed review recovery](signed-review.html) | 23 assertions on the exact distribution APK: two committed comparisons before interruption, recovered prefix, suffix-only searches and final aggregation without new searches. |
 | [Compact Stockfish analysis](android-analysis-compact.html) | 32 assertions, RO/EN at font 1.3, historical hints, maximal square, navigation and distinct-process restoration. |
 | [Compact replay](android-replay-compact.html) | 12 assertions, RO/EN at font 1.3. The retained YAML renderer is explicitly seeded for compatibility; current Stockfish user entry is covered separately above. |
+| [Served Web](served-web.html) · [HTTP manifest](served-web.json) | 47/47 current public files match the qualified production bundle, including worker, engine, WASM and licenses. |
 | [Browser compact](web-compact.html) | 12 observations at 360 × 640 and text 130% in RO/EN; actual MCP captures, fixed navigation and no document overflow. |
 | [Instrumentation negatives](instrumentation-components.html) | Missing or altered original native assertions cannot become PASS; current displayed hint is matched to its original validated UCI batch. |
 | [Publication governance EN](publication-governance-en.html) · [RO](publication-governance-ro.html) | 34/34 passed per branch, including the real parser, current download evidence, previous comparison, exact Git review and Extent contracts. |
@@ -37,3 +38,5 @@ The live README route passed [public HTTP](public-download.json), [authenticated
 [RAG guidance](rag.txt) records affected owners. The first Pages attempt rejected an extra blank request row before deployment; the request was corrected and the real parser now has an executable governance test. The qualified static tree is unchanged. The catalog retains 0.18.0 only as an offline comparison.
 
 [Publication execution identities](publication-governance-execution.json) retain the separate document/tool sources and replacement-proof fingerprints. [Retention](retention.json) confirms one current GitHub release/tag; the previous asset and metadata remain recoverable outside the repository.
+
+[Successful Pages run](https://github.com/crististefanita/chess/actions/runs/46317502470) deployed the same qualified static tree after the earlier provider failure and timeout. A fresh run used the final main identity; this success does not establish the cause of those earlier failures.

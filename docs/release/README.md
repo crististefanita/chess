@@ -32,7 +32,7 @@ Check the available version in the README from `origin/main`. If the local branc
 
 1. Investigate the changes from the latest tag and run `ReleaseRag` with the modified paths. Open the cited documents and record the risks, affected suites, and acceptance criteria.
 2. Select the version from the 0.x series. A fix increments the patch, and a new feature or contract change increments the minor version. Align `versionName`, `versionCode`, the Maven version, and the APK name. In `release/index.json`, `currentVersion` is the current release, and `versions` contains the current release followed by one previous release for comparison. The candidate remains separate until publication. [Release catalog](../../release/README.md)
-3. Update the notes and affected guides on both branches. Move confirmed rules from feedback into the owning guide. In `main` use **Play** and **Published Release**. In `main_RO` use **Jocul** and **Ediția publicată**. Place the APK and browser links under the play heading in that order. Place the GitHub notes below the architecture. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
+3. Update the notes and affected guides on both branches. Move confirmed rules from feedback into the owning guide. In `main` use **Game** and **Published Release**. In `main_RO` use **Jocul** and **Ediția publicată**. Place the APK and browser links under the play heading in that order. Place the GitHub notes below the architecture. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
 4. Create the candidate commit in a clean Git worktree in TMP. Declare the SHA of the review baseline, a distinct ancestor of the candidate. Run DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview, and ReleaseGate preflight before signing. Keep the reports and Git review receipt. Enable the AI probes when the diff affects the engine or corpus. [JVM suites](../testing/README.md#jvm-suites) · [Test changes](../testing/README.md#test-changes-against-a-git-baseline)
 5. Load the identity by dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; an existing encrypted project record is detected automatically. For a new key after a published release, use `-StartNewIdentity` explicitly. The script rejects implicit rotation and protects the key with ACL and DPAPI. Build the APK and Android tests with Gradle, then verify the signature, `versionCode`, and compatibility through `release-tools/scripts/verify-signing-continuity.ps1`. Run the flow that covers the change on the emulator and keep the installed APK hash and Extent report. If the signing identity changed and the emulator still has the old release, preserve the installation containing valuable data. A sanity APK with a different `applicationId` supplies supplementary evidence and cannot qualify the distribution binary.
 6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Pass the APK, commit, raw receipt directories, and Extent reports through `ReleaseGate qualification`. Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3× font scale in RO and EN for the same APK and commit. [Shared replay](../testing/README.md#shared-replay-on-a-compact-screen) [Extent audit criteria](../testing/README.md#extent-reporting)
@@ -313,13 +313,14 @@ If the release also changes the board or hints, run the analysis flow with `-Ana
 
 - `ReleaseGate` exposes Java qualification and publication checks. For a private release, read the README on `main` with an authenticated account, reconcile the link with the tagged asset's `browser_download_url`, and download through the authenticated API. Record the route, status, commit, hash, and CRC result in the release directory. The README link remains the browser route for signed-in users. [GitHub release assets API](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
 
-- To audit a historical publication, use the verifier from the release's qualified commit and the README identified in the publication receipt. New releases use the current **Play** section format.
+- To audit a historical publication, use the verifier from the release's qualified commit and the README identified in the publication receipt. New releases use the current **Game** section format.
 
 - After publication, run verification with the existing GitHub authentication in Git Credential Manager. The output directory is fresh and stays in TMP.
 
 ```powershell
 ./release-tools/scripts/verify-authenticated-download.ps1 -Repository crististefanita/chess `
   -Version <version> -CandidateCommit <sha> -QualifiedApk <qualified-apk> `
+  -PromotionRequest <schema-1-promotion-yaml> `
   -OutputDirectory <new-external-study-directory>
 ```
 
@@ -351,3 +352,5 @@ Freeze the APK producer and identify the instrumentation revision separately. An
 Run the production parser against the actual two-line publication request before committing. An extra blank row is rejected; keep that failure visible and correct the request rather than weakening its parser. `WebPublicationRequestTest` executes the same Node parser on the current file and negative LF/CRLF fixtures.
 
 `node web/scripts/validate-publication-request.mjs web/publication.request`
+
+A provider deployment failure does not invalidate the separately verified APK. Keep the qualified static commit and manifest unchanged, retain the failed run, and use a fresh workflow from the current main identity after the earlier attempt finishes. Verify served bytes before closing Web publication; a recovered run alone does not identify the original cause.

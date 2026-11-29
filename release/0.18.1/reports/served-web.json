@@ -1,0 +1,487 @@
+{
+  "status": "PASS",
+  "scope": "All current public application, runtime, engine and license assets; original production bytes without enlarged-text test fixture",
+  "siteCommit": "8ac0fc2d3c980fe826d0c9c868c7906d38cd72c3",
+  "treeManifestSha256": "62eab4828564652decc18a257b95386f0335d72458e100ed4d08618876251e45",
+  "workflowId": 46317502470,
+  "workflowUrl": "https://github.com/crististefanita/chess/actions/runs/46317502470",
+  "publicationSourceCommit": "f9674e5e37ddacd9784979033747e4d4b13e78cf",
+  "servedFiles": 47,
+  "unservedPackagingControls": [
+    ".gitattributes",
+    ".nojekyll"
+  ],
+  "observedUtc": "2026-11-29T22:25:16.637Z",
+  "files": [
+    {
+      "path": "index.html",
+      "url": "https://crististefanita.github.io/chess/index.html",
+      "httpStatus": 200,
+      "expectedBytes": 17490,
+      "observedBytes": 17490,
+      "expectedSha256": "769637907949a3096734ea0ee99f0f165de6d45d40b776353dc800d3a2583e44",
+      "observedSha256": "769637907949a3096734ea0ee99f0f165de6d45d40b776353dc800d3a2583e44",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/board-layout.css",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/board-layout.css",
+      "httpStatus": 200,
+      "expectedBytes": 648,
+      "observedBytes": 648,
+      "expectedSha256": "75bb5b1c5ca16a46c105f7d223666a2c429e8cafc4aa3863d5542603f7829f04",
+      "observedSha256": "75bb5b1c5ca16a46c105f7d223666a2c429e8cafc4aa3863d5542603f7829f04",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/chess-controls.css",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/chess-controls.css",
+      "httpStatus": 200,
+      "expectedBytes": 2706,
+      "observedBytes": 2706,
+      "expectedSha256": "e9533a25ab87b7bf9e9ed385e2525f56e7f6605e057fbe76b9d95a326919e1a2",
+      "observedSha256": "e9533a25ab87b7bf9e9ed385e2525f56e7f6605e057fbe76b9d95a326919e1a2",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/chess-engine.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/chess-engine.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 2057741,
+      "observedBytes": 2057741,
+      "expectedSha256": "f69050e453d3ae08046135b6f9acf5564c866bc2185948046d461df66e9b5c10",
+      "observedSha256": "f69050e453d3ae08046135b6f9acf5564c866bc2185948046d461df66e9b5c10",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/chrome-contract.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/chrome-contract.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 777,
+      "observedBytes": 777,
+      "expectedSha256": "7bbee5c6b62d526bd75873898b8bc36349db9749c135de24eaceec7d9b39514f",
+      "observedSha256": "7bbee5c6b62d526bd75873898b8bc36349db9749c135de24eaceec7d9b39514f",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/engine-worker.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/engine-worker.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 13331,
+      "observedBytes": 13331,
+      "expectedSha256": "8c6c29c45c598ef460f49c8ab2618581e57e1fd0ae3dccd8f1f7e1cb653a36c7",
+      "observedSha256": "8c6c29c45c598ef460f49c8ab2618581e57e1fd0ae3dccd8f1f7e1cb653a36c7",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/game-review.css",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/game-review.css",
+      "httpStatus": 200,
+      "expectedBytes": 26856,
+      "observedBytes": 26856,
+      "expectedSha256": "d4542b2c8773b3fb52fe6f7a655ee74f83319c757ed133ee954f681dd23204a2",
+      "observedSha256": "d4542b2c8773b3fb52fe6f7a655ee74f83319c757ed133ee954f681dd23204a2",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/game-review.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/game-review.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 84798,
+      "observedBytes": 84798,
+      "expectedSha256": "5b89b7a6d537a0521a0f1fd4b3994ce3581870f2eb7edab643b0a6969e490d04",
+      "observedSha256": "5b89b7a6d537a0521a0f1fd4b3994ce3581870f2eb7edab643b0a6969e490d04",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/hint-arrow.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/hint-arrow.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 671,
+      "observedBytes": 671,
+      "expectedSha256": "b8983e57cfe83d51dd6520f1be9ae64d89a3aaacbc818441e3e7dba7d3e8a995",
+      "observedSha256": "b8983e57cfe83d51dd6520f1be9ae64d89a3aaacbc818441e3e7dba7d3e8a995",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/home-menu.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/home-menu.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 5980,
+      "observedBytes": 5980,
+      "expectedSha256": "5b00bfad09cd74619611fee226ff55b02cbb1fc91d78b4b9ee79b327b0068270",
+      "observedSha256": "5b00bfad09cd74619611fee226ff55b02cbb1fc91d78b4b9ee79b327b0068270",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/line-navigation.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/line-navigation.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 769,
+      "observedBytes": 769,
+      "expectedSha256": "039b89390eca8e6c3921b3e4f9f2b785292b7526109825c40c0196dfa7f441e5",
+      "observedSha256": "039b89390eca8e6c3921b3e4f9f2b785292b7526109825c40c0196dfa7f441e5",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-bot-timer.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-bot-timer.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 926,
+      "observedBytes": 926,
+      "expectedSha256": "b93822b55dad538b27d8efcc764149046097516e7ebb87bd30e43bbd0472e2fb",
+      "observedSha256": "b93822b55dad538b27d8efcc764149046097516e7ebb87bd30e43bbd0472e2fb",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-captures.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-captures.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 2974,
+      "observedBytes": 2974,
+      "expectedSha256": "d3a83ff7aaede15f3ae0626a806a76d5ddd8b6c7afb001a01ddc3044795d0ce8",
+      "observedSha256": "d3a83ff7aaede15f3ae0626a806a76d5ddd8b6c7afb001a01ddc3044795d0ce8",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-history.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-history.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 2542,
+      "observedBytes": 2542,
+      "expectedSha256": "11ebf17135fe9d41808843485f54d3d3c04530d4ed081e291a2cebb91a237be8",
+      "observedSha256": "11ebf17135fe9d41808843485f54d3d3c04530d4ed081e291a2cebb91a237be8",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-inline-analysis.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-inline-analysis.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 9185,
+      "observedBytes": 9185,
+      "expectedSha256": "7610f3002e866f7526d79779786a7e7a1e7601131cd1c45cedf7f5f6b685a46c",
+      "observedSha256": "7610f3002e866f7526d79779786a7e7a1e7601131cd1c45cedf7f5f6b685a46c",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-list-row.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-list-row.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 593,
+      "observedBytes": 593,
+      "expectedSha256": "9102eac61d74996a8dac2b49af98c56ec0bc775f33b8fcf56872238c88f054c8",
+      "observedSha256": "9102eac61d74996a8dac2b49af98c56ec0bc775f33b8fcf56872238c88f054c8",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-seats.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/match-seats.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 1259,
+      "observedBytes": 1259,
+      "expectedSha256": "4e56cb49753416603bf452fc08817ac7f09cbace0f38078db837c35d42dd293a",
+      "observedSha256": "4e56cb49753416603bf452fc08817ac7f09cbace0f38078db837c35d42dd293a",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/options-menu.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/options-menu.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 4989,
+      "observedBytes": 4989,
+      "expectedSha256": "542ea2c23b424e8cf7434cd3683677f00bd8965dd436199693c4da6e5b62d5db",
+      "observedSha256": "542ea2c23b424e8cf7434cd3683677f00bd8965dd436199693c4da6e5b62d5db",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/player-profile.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/player-profile.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 846,
+      "observedBytes": 846,
+      "expectedSha256": "1cd7dd603ff911f1f0e612a398a3a1da60fdb75855ca1c03a7fccdc33c524445",
+      "observedSha256": "1cd7dd603ff911f1f0e612a398a3a1da60fdb75855ca1c03a7fccdc33c524445",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-announcement.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-announcement.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 2277,
+      "observedBytes": 2277,
+      "expectedSha256": "3149bda4c8360ea6792507f12461034d2280783c8e156140968663255eee3f78",
+      "observedSha256": "3149bda4c8360ea6792507f12461034d2280783c8e156140968663255eee3f78",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-focus.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-focus.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 1424,
+      "observedBytes": 1424,
+      "expectedSha256": "7b9837924b9c746fd6bfb2893afe56e21e521f4672413fceeb1ae6b8aeab0342",
+      "observedSha256": "7b9837924b9c746fd6bfb2893afe56e21e521f4672413fceeb1ae6b8aeab0342",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-import.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-import.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 726,
+      "observedBytes": 726,
+      "expectedSha256": "8596da86a325260f458a85089b716a1182abf0ab8fcdc25eaf46e9b750413ed8",
+      "observedSha256": "8596da86a325260f458a85089b716a1182abf0ab8fcdc25eaf46e9b750413ed8",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-presentation.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-presentation.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 848,
+      "observedBytes": 848,
+      "expectedSha256": "0245d2763f73aa69ee6e1ac7881b169daee5b2bc3f42d3349e9730ee8b328ea5",
+      "observedSha256": "0245d2763f73aa69ee6e1ac7881b169daee5b2bc3f42d3349e9730ee8b328ea5",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-progress.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-progress.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 4002,
+      "observedBytes": 4002,
+      "expectedSha256": "8c89a65d62f0c478f373b96a24e308378720d0912e55da2c64be092d1a955966",
+      "observedSha256": "8c89a65d62f0c478f373b96a24e308378720d0912e55da2c64be092d1a955966",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-workspace.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/review-workspace.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 17099,
+      "observedBytes": 17099,
+      "expectedSha256": "5c18f973a48af6c1472456966975e348af3bdf5e2f2b8d3fbd8596ee6e756fc0",
+      "observedSha256": "5c18f973a48af6c1472456966975e348af3bdf5e2f2b8d3fbd8596ee6e756fc0",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/screen-chrome.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/screen-chrome.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 1784,
+      "observedBytes": 1784,
+      "expectedSha256": "98843bbc4fbcc7bd705fc1abbdea72819ce104a4f91c93d179b8a2ce20bdddd2",
+      "observedSha256": "98843bbc4fbcc7bd705fc1abbdea72819ce104a4f91c93d179b8a2ce20bdddd2",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-analysis.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-analysis.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 10872,
+      "observedBytes": 10872,
+      "expectedSha256": "ab60babd8ab00f04491155a0300e93e6bc74e0a296880f3072a30fa41ccbe992",
+      "observedSha256": "ab60babd8ab00f04491155a0300e93e6bc74e0a296880f3072a30fa41ccbe992",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-broker.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-broker.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 7529,
+      "observedBytes": 7529,
+      "expectedSha256": "b2b4439deabfa77f48e8288467471633950899b6d6aa3f7010fbdb507a49c9b2",
+      "observedSha256": "b2b4439deabfa77f48e8288467471633950899b6d6aa3f7010fbdb507a49c9b2",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-client.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-client.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 15290,
+      "observedBytes": 15290,
+      "expectedSha256": "2f8d6e911fd0b8c61228a313305c300fc5c89eb866310382c72102689871ae1d",
+      "observedSha256": "2f8d6e911fd0b8c61228a313305c300fc5c89eb866310382c72102689871ae1d",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-journal.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-journal.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 2618,
+      "observedBytes": 2618,
+      "expectedSha256": "379408d1e82727711876146ee9a168bb1058edffceb500d96e3460c7bfff3efd",
+      "observedSha256": "379408d1e82727711876146ee9a168bb1058edffceb500d96e3460c7bfff3efd",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-label.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-label.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 406,
+      "observedBytes": 406,
+      "expectedSha256": "ca1bc3554e1cc3b548599c33c04005a5016d9285f7fd6187a2367a32e9469d38",
+      "observedSha256": "ca1bc3554e1cc3b548599c33c04005a5016d9285f7fd6187a2367a32e9469d38",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-protocol.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish-protocol.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 10759,
+      "observedBytes": 10759,
+      "expectedSha256": "9135b99f3372e2aaf523ec4cff14b544efb3e18deea0187b5d758002a76d2152",
+      "observedSha256": "9135b99f3372e2aaf523ec4cff14b544efb3e18deea0187b5d758002a76d2152",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/AUTHORS",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/AUTHORS",
+      "httpStatus": 200,
+      "expectedBytes": 6881,
+      "observedBytes": 6881,
+      "expectedSha256": "f81e7d74c350626766382ec67fa262c38cda00cb8b501790f95cdebb526006c1",
+      "observedSha256": "f81e7d74c350626766382ec67fa262c38cda00cb8b501790f95cdebb526006c1",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/COPYING.txt",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/COPYING.txt",
+      "httpStatus": 200,
+      "expectedBytes": 35821,
+      "observedBytes": 35821,
+      "expectedSha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "observedSha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/manifest.json",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/manifest.json",
+      "httpStatus": 200,
+      "expectedBytes": 1003,
+      "observedBytes": 1003,
+      "expectedSha256": "7b7fb222f7869bd3aceb2fc9a68fce117dcb5323c05c4f1f9f36ed248bf58f03",
+      "observedSha256": "7b7fb222f7869bd3aceb2fc9a68fce117dcb5323c05c4f1f9f36ed248bf58f03",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/README.md",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/README.md",
+      "httpStatus": 200,
+      "expectedBytes": 1612,
+      "observedBytes": 1612,
+      "expectedSha256": "34f761efdca26fcbd45e94169302ffeceebca66e7d81908685a5d1c8cd12270b",
+      "observedSha256": "34f761efdca26fcbd45e94169302ffeceebca66e7d81908685a5d1c8cd12270b",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/stockfish-19-lite-single.js",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/stockfish-19-lite-single.js",
+      "httpStatus": 200,
+      "expectedBytes": 28230,
+      "observedBytes": 28230,
+      "expectedSha256": "ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a",
+      "observedSha256": "ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/stockfish-19-lite-single.wasm",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/stockfish/stockfish-19-lite-single.wasm",
+      "httpStatus": 200,
+      "expectedBytes": 1845971,
+      "observedBytes": 1845971,
+      "expectedSha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+      "observedSha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-analysis.css",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-analysis.css",
+      "httpStatus": 200,
+      "expectedBytes": 6638,
+      "observedBytes": 6638,
+      "expectedSha256": "4c9b33b669b56c8c3857efe478d7e44b07d8f54721c278e9cc879ee821f30a6b",
+      "observedSha256": "4c9b33b669b56c8c3857efe478d7e44b07d8f54721c278e9cc879ee821f30a6b",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-analysis.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-analysis.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 31092,
+      "observedBytes": 31092,
+      "expectedSha256": "a23a460cc893aceeec5485c051dde04480a8211118d55fd2a5d938f75de42646",
+      "observedSha256": "a23a460cc893aceeec5485c051dde04480a8211118d55fd2a5d938f75de42646",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-board-size.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-board-size.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 396,
+      "observedBytes": 396,
+      "expectedSha256": "a42df1838489da374a4b9fd9a0b482d1292df571c0947d80f3c1b3ae048f3ebe",
+      "observedSha256": "a42df1838489da374a4b9fd9a0b482d1292df571c0947d80f3c1b3ae048f3ebe",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-board.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-board.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 4266,
+      "observedBytes": 4266,
+      "expectedSha256": "4ee478f72e403cdc446ffaabdc8ab0cde7981aea4272f63694474457894f9b19",
+      "observedSha256": "4ee478f72e403cdc446ffaabdc8ab0cde7981aea4272f63694474457894f9b19",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-navigation.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-navigation.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 2841,
+      "observedBytes": 2841,
+      "expectedSha256": "6cbe840f661d629b3ec4481ec1af3d1d8faf0e79ffb68afd1cead3ad7bae75d1",
+      "observedSha256": "6cbe840f661d629b3ec4481ec1af3d1d8faf0e79ffb68afd1cead3ad7bae75d1",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-openings.css",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-openings.css",
+      "httpStatus": 200,
+      "expectedBytes": 9476,
+      "observedBytes": 9476,
+      "expectedSha256": "6e8f972709bbf19ed39b01011101c98f899afb73281944dd29b7bf17c17c8e73",
+      "observedSha256": "6e8f972709bbf19ed39b01011101c98f899afb73281944dd29b7bf17c17c8e73",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-openings.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-openings.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 30036,
+      "observedBytes": 30036,
+      "expectedSha256": "709f7cf02935327d83261fd1e2aa27ba67e70eea3985a129b2041690dea5ae06",
+      "observedSha256": "709f7cf02935327d83261fd1e2aa27ba67e70eea3985a129b2041690dea5ae06",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-quests.css",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-quests.css",
+      "httpStatus": 200,
+      "expectedBytes": 8904,
+      "observedBytes": 8904,
+      "expectedSha256": "d532a1208b3c503f3e9b38ab332d19a0a542382807ec6bffdd2c8f0ed0346eb3",
+      "observedSha256": "d532a1208b3c503f3e9b38ab332d19a0a542382807ec6bffdd2c8f0ed0346eb3",
+      "passed": true
+    },
+    {
+      "path": "runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-quests.mjs",
+      "url": "https://crististefanita.github.io/chess/runtime/aaf96006dd541ca5939189c58143a529c2aaf2f184012d337a32c9f6aefd04dc/study-quests.mjs",
+      "httpStatus": 200,
+      "expectedBytes": 44121,
+      "observedBytes": 44121,
+      "expectedSha256": "ab39fb44a004a490bfde1f2e24902e4e4380334eb2364261d09ea98a709c2be7",
+      "observedSha256": "ab39fb44a004a490bfde1f2e24902e4e4380334eb2364261d09ea98a709c2be7",
+      "passed": true
+    }
+  ]
+}
