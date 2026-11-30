@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-LIB-PROVENANCE-LOCATION
+    base: "de5324e6900685ff2c5526ada0dfd297739fd2ab"
+    from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#publishedPairsKeepTheProducerBytes
+    contract: "Păstrează un singur manifest în lib și respinge o copie la rădăcina proiectului; menține verificările SHA-256 ale celor zece fișiere și ale POM-urilor incluse."
+    allowDelete: false
+
+  - id: CHESS-LIB-PROVENANCE-RAG
+    base: "de5324e6900685ff2c5526ada0dfd297739fd2ab"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#libraryPackagingMetadataRoutesToItsLocalAuditOwner
+    contract: "Dirijează manifestul din lib către guvernanța bibliotecilor și proveniența binară și semnalează vechea cale de la rădăcină pentru revizuire, fără citări depășite."
+    allowDelete: false
+
   - id: CHESS-0181-PROMOTION-ROW-REVIEW
     base: "3beb744c55c829179c8f96881e551978e900dbfe"
     from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java

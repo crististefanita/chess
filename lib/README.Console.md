@@ -42,7 +42,7 @@ Console depinde de Core; Kit este opțional pentru legătura JUnit. Proiecția r
 
 ---
 
-Înainte de o versiune nouă, verificați compatibilitatea locală cu `PlatformLibraryProvenanceTest` și randarea diagnosticelor cu `ExtentGovernanceTest`. Păstrați coordonatele, hash-urile și notele de integrare sincronizate cu `library-provenance.json`.
+Înainte de o versiune nouă, verificați compatibilitatea locală cu `PlatformLibraryProvenanceTest` și randarea diagnosticelor cu `ExtentGovernanceTest`. Păstrați coordonatele, hash-urile și notele de integrare sincronizate cu [library-provenance.json](library-provenance.json).
 
 <a id="shared-library-source"></a>
 

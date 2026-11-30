@@ -10,8 +10,8 @@ Implementarea și regresiile generice aparțin J0; J7 verifică integrarea propr
 ## Proveniență
 
 - [POM-ul rădăcină](../pom.xml) instalează cele cinci perechi JAR/POM în
-  depozitul Maven de build. [Proveniența](../library-provenance.json)
-  fixează identitatea fișierelor livrate.
+  depozitul Maven de build. [Proveniența](library-provenance.json)
+  fixează identitatea fișierelor livrate și rămâne lângă perechi în `lib`, ca manifest unic.
 - [POM-ul testelor](../atf-tests/pom.xml) declară Reporting și Test Kit
   direct, cu scope `test`. Android împachetează motorul și interfața jocului.
 - [Proba de proveniență](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)

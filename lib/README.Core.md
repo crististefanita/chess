@@ -41,7 +41,7 @@ var total = body.path("total").decimalValue();
 
 ---
 
-Înainte de o versiune nouă, verificați compatibilitatea locală cu `PlatformLibraryProvenanceTest` și contractele folosite de Chess Lab. Păstrați coordonatele, hash-urile și notele de integrare sincronizate cu `library-provenance.json`.
+Înainte de o versiune nouă, verificați compatibilitatea locală cu `PlatformLibraryProvenanceTest` și contractele folosite de Chess Lab. Păstrați coordonatele, hash-urile și notele de integrare sincronizate cu [library-provenance.json](library-provenance.json).
 
 <a id="shared-library-source"></a>
 

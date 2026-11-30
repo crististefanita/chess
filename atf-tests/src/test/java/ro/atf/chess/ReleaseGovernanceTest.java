@@ -107,11 +107,14 @@ class ReleaseGovernanceTest {
     }
 
     @Test void libraryPackagingMetadataRoutesToItsLocalAuditOwner(Checks check) throws IOException {
-        var paths = List.of(".gitattributes", "library-provenance.json");
+        var paths = List.of(".gitattributes", "lib/library-provenance.json");
         var result = ReleaseRag.inspect(ProjectRoot.locate(), paths);
         check.same("Both packaging metadata files are covered", paths, result.covered());
-        check.same("Byte and provenance rules share one deduplicated audit route", List.of("PlatformLibraryProvenanceTest"),
+        check.same("Library governance and byte provenance retain their deduplicated audit owners", List.of("ReleaseGovernanceTest", "PlatformLibraryProvenanceTest"),
                 result.citations().stream().map(ReleaseRag.Citation::check).toList());
+        var retired = ReleaseRag.inspect(ProjectRoot.locate(), List.of("library-provenance.json"));
+        check.same("The retired root path requires review", List.of("library-provenance.json"), retired.needsReview());
+        check.same("The retired root path has no stale guidance", List.of(), retired.citations());
     }
     private static final String SOURCE = "1".repeat(40);
     private static final String OTHER = "2".repeat(40);

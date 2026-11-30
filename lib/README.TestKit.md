@@ -35,7 +35,7 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 
 ---
 
-Verificați contractele locale cu `PlatformLibraryProvenanceTest` și `SuiteGovernanceTest`. Păstrați coordonatele, hash-urile și notele de integrare sincronizate cu `library-provenance.json`.
+Verificați contractele locale cu `PlatformLibraryProvenanceTest` și `SuiteGovernanceTest`. Păstrați coordonatele, hash-urile și notele de integrare sincronizate cu [library-provenance.json](library-provenance.json).
 
 <a id="shared-library-source"></a>
 
