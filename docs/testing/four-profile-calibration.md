@@ -21,7 +21,7 @@ The original broad Lite MultiPV 3 collection exposed an opponent-routing failure
 
 ## Replay and evidence
 
-Set `SAH_STUDY_ROOT` to `C:\work\sah`. The stable entry is `.studii/active-j7-offline-evaluation/README.md`; it links the current four-profile collection and older retained studies. The collection's `ratings.json`, original game ledgers and PGNs, complete per-profile puzzle ledgers, and ATF Extent are the evidence. This guide owns the method; numerical outcomes and unresolved quality goals stay in that collection's README and the project feedback.
+Set `SAH_STUDY_ROOT` to `C:\work\sah`. Follow the [archive admission contract](learning-archive.md) to locate the source-qualified collection through its external README. The collection's `ratings.json`, original game ledgers and PGNs, complete per-profile puzzle ledgers, and ATF Extent are the evidence. This guide owns the method; numerical outcomes and unresolved quality goals stay in that collection's README and the project feedback.
 
 Run the suite after collection:
 

@@ -81,7 +81,7 @@ Check information ownership, example fidelity, rendering, and command results.
 <details>
 <summary>What the documentation guards prove</summary>
 
-- `ProjectDocumentationIdentityTest` checks current guides and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
+- `ProjectDocumentationIdentityTest` rejects former project labels in current prose, routes and anchors, and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
 - `AiDocumentationBudgetTest` compares the hint overview and ordinary-budget table with the YAML ordinary and proof-reserve limits.
 - [ReadmeStackGovernanceTest](../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compares the collapsed technology and owner maps with live Java/Android targets, reactor modules and test scopes; negative cases reject stale declarations and invented module ownership.
 - Opaque signing/protocol identifiers and immutable release receipts retain their original names.

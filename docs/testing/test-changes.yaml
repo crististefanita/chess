@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-DOCUMENTATION-PROJECT-NAME
+    base: "3913c948d7fced5526a10c10a16b78ecce7d8d96"
+    from: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+    test: ro.atf.chess.ProjectDocumentationIdentityTest#activeGuidesUseTheCurrentRepositoryIdentity
+    contract: "Current guides use chess or Chess Lab in prose, routes and anchors; reject former repository names and standalone project labels while preserving opaque signing identifiers and immutable evidence."
+    allowDelete: false
+
   - id: CHESS-LIB-PROVENANCE-LOCATION
     base: "150deb5c7d49ccb151007717ede10c76b181ce55"
     from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java

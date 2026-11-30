@@ -4,7 +4,7 @@
 
 ## Corrected behavior
 
-`training-060` keeps its ID, original source FEN, `Kxf2` key, difficulty slot and saved awards. The former three-ply payoff ended with greedy `Kxg2`, which loses according to the retained unrestricted Stockfish H17/H19 comparisons. The correction uses the original seven-ply Lichess solution, `Kxf2 b5 e4 b6 e3 b7 e2`, followed by a separately reviewed twenty-ply extension. That extension is J7 curation; it is not attributed to Lichess.
+`training-060` keeps its ID, original source FEN, `Kxf2` key, difficulty slot and saved awards. The former three-ply payoff ended with greedy `Kxg2`, which loses according to the retained unrestricted Stockfish H17/H19 comparisons. The correction uses the original seven-ply Lichess solution, `Kxf2 b5 e4 b6 e3 b7 e2`, followed by a separately reviewed twenty-ply extension. That extension is Chess Lab curation; it is not attributed to Lichess.
 
 Both queens promote before the lesson finishes. White's promotion temporarily reverses the visible material count; Black's promotion restores only a one-pawn surplus. The playable lesson therefore continues through the queen ending to `...Kg3`, where Black has an actual **+200 centipawn material gain**. That gain survives every immediate legal White reply, and those replies still leave a playable position. The general closed-material objective remains unchanged.
 

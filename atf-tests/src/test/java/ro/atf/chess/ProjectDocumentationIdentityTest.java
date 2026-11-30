@@ -16,7 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class ProjectDocumentationIdentityTest {
-    private static final Pattern LEGACY_NAME = Pattern.compile("atf[-_]j7", Pattern.CASE_INSENSITIVE);
+    private static final Pattern LEGACY_NAME = Pattern.compile("atf[-_]j7|\\bj7\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern ARTIFACT = Pattern.compile(
             "https://github\\.com/crististefanita/chess/blob/([\\w.-]+)/([^\\s)#?]+)");
 
@@ -37,7 +37,9 @@ class ProjectDocumentationIdentityTest {
 
     @Test void legacyRoutesAreRejectedWhileTechnicalIdentifiersAndEvidenceKeepTheirMeaning(Checks check) {
         for (String text : List.of("https://github.com/crististefanita/atf_j7/blob/main/README.md",
-                "C:/work/1/atf-j7/docs", "C:\\work\\1\\ATF_J7\\README.md")) {
+                "C:/work/1/atf-j7/docs", "C:\\work\\1\\ATF_J7\\README.md",
+                "J7 verifies its integration", "certified j7 answers",
+                "#arhitectura-j7", "active-j7-offline-evaluation")) {
             check.same("A former route is rejected: " + text, true, LEGACY_NAME.matcher(text).find());
         }
         check.same("Current routes and the existing signing protocol remain valid", false,

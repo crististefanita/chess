@@ -55,7 +55,7 @@ Reporting publishes supplied evidence. Components protect their declared boundar
 </details>
 
 <a id="chess-architecture"></a>
-<a id="arhitectura-j7"></a>
+<a id="arhitectura-chess"></a>
 
 ## Chess Architecture
 

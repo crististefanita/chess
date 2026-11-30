@@ -192,7 +192,7 @@ The retained `learned-0007` (`Rb1`, gain) and `learned-0015` (`Qxb5 …axb5`, lo
 <details>
 <summary>Historical linear study and completed league</summary>
 
-Source-qualified study identifier: `2026-11-17-j7-hard-learned-order`. Preserve its original engine, model, start positions and color assignments.
+Source-qualified study: Chess Lab learned ordering, 2026-11-17. Keep the original identifier in the experiment metadata. Preserve its original engine, model, start positions and color assignments.
 
 The nine-feature linear model was fitted to 58 confirmed alternatives from 30
 opening families. Leave-one-family-out validation prefers the labelled alternative

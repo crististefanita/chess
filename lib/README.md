@@ -3,7 +3,7 @@
 ## Overview
 
 This directory documents ATF library adoption in the Chess Lab tests.
-J0 owns implementation and generic regressions; J7 verifies its own integration.
+J0 owns implementation and generic regressions; Chess Lab verifies its own integration.
 
 <a id="verification"></a>
 <a id="verificare"></a>
@@ -16,7 +16,7 @@ J0 owns implementation and generic regressions; J7 verifies its own integration.
   directly with `test` scope. Android packages the game engine and interface.
 - The [provenance probe](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)
   verifies the pairs. [Extent governance](../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
-  verifies the HTML produced in J7, including diagnostics and negative controls.
+  verifies the HTML produced in Chess Lab, including diagnostics and negative controls.
 
 ## Usage guides
 
@@ -30,7 +30,7 @@ J0 owns implementation and generic regressions; J7 verifies its own integration.
 
 ## Maintenance and feedback
 
-Report Chess Lab integration issues in [J7 feedback](../docs/feedback/README.md).
+Report Chess Lab integration issues in [Chess Lab feedback](../docs/feedback/README.md).
 For a library defect, isolate the reproduction with the J0 owner and repeat
 consumer acceptance after replacing the pair.
 

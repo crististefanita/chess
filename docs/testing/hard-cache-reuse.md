@@ -10,7 +10,7 @@ The table lives for one complete decision. Its owner retains the root, full prio
 
 Entries retain EXACT, LOWER or UPPER information. A bound may answer only a sufficient requested window; it never becomes an exact score or a displayed replacement PV. Keys preserve position/rights/en passant, remaining depth, mate distance, objective, extension flags and the ordinary versus forcing frontier. Incomplete frames publish no result; completed child frames may remain usable. Every visited cache hit is still charged as a visit, and all confirmation work remains within the inherited declared extra-node ceiling.
 
-The source references are Stockfish 19's [transposition contract](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/tt.h) and [search implementation](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp). Their ideas motivate the experiment; their pruning constants and deeper-horizon values are not copied as certified J7 answers.
+The source references are Stockfish 19's [transposition contract](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/tt.h) and [search implementation](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp). Their ideas motivate the experiment; their pruning constants and deeper-horizon values are not copied as certified Chess Lab answers.
 
 ## Measured first prototype
 

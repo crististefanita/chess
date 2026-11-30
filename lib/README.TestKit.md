@@ -27,7 +27,7 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 
 ## Scope and integration
 
-- J7 declares `atf.api:atf-test-kit` with `test` scope and an explicit version in the [test POM](../atf-tests/pom.xml). Where a project provides test support in `main`, `compile` scope belongs to that support module. The J7 APK contains game code.
+- Chess Lab declares `atf.api:atf-test-kit` with `test` scope and an explicit version in the [test POM](../atf-tests/pom.xml). Where a project provides test support in `main`, `compile` scope belongs to that support module. The Chess Lab APK contains game code.
 - JUnit Jupiter API and Jackson are transitive. The runner declares the `junit-jupiter-engine` and its selection; the level annotation does not replace `@Test` or the consumer extension.
 - For Extent: the adapter sends checks to `AssertionAuditReport`; `AssertionAuditRun` owns the shared session. Kit does not copy the renderer. [Reporting integration](README.Reporting.md#scope-and-integration).
 - Inject the sanitizer through `AssertionValueDisplay` before preview. The comparison runs once; stored values are bounded and are not a complete archive. Pure units keep their own policy.
