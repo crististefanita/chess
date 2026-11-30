@@ -4,7 +4,7 @@
 
 ## Comportament corectat
 
-training-060 păstrează ID-ul, FEN-ul, cheia Kxf2, poziția în dificultate și recompensele salvate. Vechiul final de trei semimutări Kxg2 pierde conform comparațiilor H17/H19 păstrate. Corecția folosește soluția Lichess originală de șapte semimutări, Kxf2 b5 e4 b6 e3 b7 e2, apoi o extensie J7 de douăzeci de semimutări verificată separat; extensia nu este atribuită Lichess.
+training-060 păstrează ID-ul, FEN-ul, cheia Kxf2, poziția în dificultate și recompensele salvate. Vechiul final de trei semimutări Kxg2 pierde conform comparațiilor H17/H19 păstrate. Corecția folosește soluția Lichess originală de șapte semimutări, Kxf2 b5 e4 b6 e3 b7 e2, apoi o extensie Chess Lab de douăzeci de semimutări verificată separat; extensia nu este atribuită Lichess.
 
 Ambele tabere promovează. Promovarea albului inversează temporar materialul; cea neagră restaurează doar un pion. Lecția continuă în finalul de dame până la ...Kg3 și **+200 cp material real**, păstrat după orice replică albă legală imediată, cu jocul încă activ. Obiectivul general material închis rămâne.
 

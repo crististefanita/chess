@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-DOCUMENTATION-PROJECT-NAME
+    base: "d62bbf01ed7fda8611c149a1ab5b88a33593bb76"
+    from: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+    test: ro.atf.chess.ProjectDocumentationIdentityTest#activeGuidesUseTheCurrentRepositoryIdentity
+    contract: "Ghidurile curente folosesc chess sau Chess Lab în text, rute și ancore; resping vechile nume de depozit și etichetele de proiect, păstrând identificatorii opaci de semnare și dovezile imuabile."
+    allowDelete: false
+
   - id: CHESS-LIB-PROVENANCE-LOCATION
     base: "de5324e6900685ff2c5526ada0dfd297739fd2ab"
     from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java

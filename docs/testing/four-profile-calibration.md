@@ -21,7 +21,7 @@ Colecția Lite inițială MultiPV 3 a expus o eroare de rutare și este exclusă
 
 ## Reluare și dovezi
 
-SAH_STUDY_ROOT indică C:\work\sah. Intrarea stabilă este .studii/active-j7-offline-evaluation/README.md. Colecția păstrează ratings.json, registrele și PGN-urile, încercările tuturor problemelor și Extent. Ghidul deține metoda; rezultatele și obiectivele deschise rămân în colecție și feedback.
+SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern. Colecția păstrează ratings.json, registrele și PGN-urile, încercările tuturor problemelor și Extent. Ghidul deține metoda; rezultatele și obiectivele deschise rămân în colecție și feedback.
 
 Rulați suita după colectare:
 

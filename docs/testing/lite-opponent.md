@@ -57,6 +57,6 @@ Calibrarea finală păstrată are 40 de partide: 13 victorii, 9 remize, 8 înfr�
 
 ## Dovezi și livrare
 
-SAH_STUDY_ROOT indică C:\work\sah. Intrarea stabilă este .studii/active-j7-offline-evaluation/README.md, corecția curentă în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
+SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern; corecția curentă este în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
 
 Pentru fiecare ediție, construiți și semnați sursa integrată, rulați sanity limitat și verificați descărcarea README→asset prin RAG. [Ediția 0.18.0](../../release/0.18.0/reports/README.md) păstrează calificarea APK-ului semnat exact: 807 componente și 75 aserțiuni native, inclusiv ambele contexte anterior blocate. Domeniile execuțiilor originale rămân distincte de studiul anterior de calibrare.

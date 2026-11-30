@@ -10,7 +10,7 @@ Proprietarul păstrează rădăcina, istoricul complet, ceasul, repetițiile și
 
 Intrările sunt EXACT/LOWER/UPPER. O limită răspunde doar unei ferestre suficiente și nu devine scor exact sau PV afișat. Cheile păstrează poziția/drepturile/en passant, orizontul, distanța la mat, obiectivul, extensiile și frontiera statică/forțată. Cadrele incomplete nu publică rezultat; copiii terminați rămân utilizabili. Cache hit este taxat ca vizită; toate confirmările respectă plafonul moștenit.
 
-Referințele sunt [contractul de transpoziție](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/tt.h) și [căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp). Ideile motivează experimentul; constantele și valorile altui orizont nu devin răspunsuri certificate J7.
+Referințele sunt [contractul de transpoziție](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/tt.h) și [căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp). Ideile motivează experimentul; constantele și valorile altui orizont nu devin răspunsuri certificate Chess Lab.
 
 ## Primul prototip măsurat
 

@@ -199,7 +199,7 @@ Comparațiile păstrate learned-0007 (Rb1, câștig) și learned-0015 (Qxb5 …a
 <details>
 <summary>Studiul liniar istoric și liga încheiată</summary>
 
-Identificatorul studiului cu sursă verificată: `2026-11-17-j7-hard-learned-order`. Păstrați motorul, modelul, pozițiile de start și culorile originale.
+Studiu cu sursă verificată: ordonarea învățată Chess Lab, 2026-11-17. Păstrați identificatorul original în metadatele experimentului. Păstrați motorul, modelul, pozițiile de start și culorile originale.
 
 Modelul liniar cu nouă trăsături a fost ajustat pe 58 de alternative confirmate
 din 30 de familii de deschidere. Validarea cu o familie exclusă pe rând preferă

@@ -81,7 +81,7 @@ rezultatul comenzilor. [Calificare](release/README.md#calificare-și-publicare)
 <details>
 <summary>Ce demonstrează verificările documentației</summary>
 
-- `ProjectDocumentationIdentityTest` verifică ghidurile curente și rezolvă local dovezile Chess fixate în obiectele Git indicate. Păstrați tagurile/commiturile citate; un arbore exportat singur nu demonstrează proveniența istorică.
+- `ProjectDocumentationIdentityTest` respinge vechile denumiri din textul, rutele și ancorele ghidurilor curente și rezolvă local dovezile Chess fixate în obiectele Git indicate. Păstrați tagurile/commiturile citate; un arbore exportat singur nu demonstrează proveniența istorică.
 - `AiDocumentationBudgetTest` compară introducerea indiciului și tabelul bugetului ordinar cu limitele YAML pentru căutarea ordinară și rezerva de dovadă.
 - [ReadmeStackGovernanceTest](../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compară hărțile colapsate cu țintele Java/Android, modulele reactorului și scope-urile de test reale; cazurile negative resping declarații învechite și responsabilități de modul inventate.
 - Identificatorii opaci de semnare/protocol și recepțiile imuabile ale edițiilor își păstrează numele originale.

@@ -27,7 +27,7 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 
 ## Scope și integrare
 
-- J7 declară `atf.api:atf-test-kit` cu scope `test` și cu versiunea explicită în [POM-ul testelor](../atf-tests/pom.xml). În proiectele cu suport de test în `main`, scope-ul `compile` aparține modulului de suport. APK-ul J7 include codul jocului.
+- Chess Lab declară `atf.api:atf-test-kit` cu scope `test` și cu versiunea explicită în [POM-ul testelor](../atf-tests/pom.xml). În proiectele cu suport de test în `main`, scope-ul `compile` aparține modulului de suport. APK-ul Chess Lab include codul jocului.
 - JUnit Jupiter API și Jackson sunt tranzitive. Runnerul declară motorul `junit-jupiter-engine` și selecția sa; adnotarea de nivel nu înlocuiește `@Test` ori extensia consumerului.
 - Pentru Extent: adaptorul trimite checks către `AssertionAuditReport`; `AssertionAuditRun` deține sesiunea comună. Kit nu copiază rendererul. [Integrare Reporting](README.Reporting.md#scope-și-integrare).
 - Sanitizer-ul se injectează prin `AssertionValueDisplay` înainte de preview. Comparația rulează o dată; valorile stocate sunt limitate și nu constituie arhivă integrală. Unitățile pure își păstrează politica proprie.

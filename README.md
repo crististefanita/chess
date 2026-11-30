@@ -55,7 +55,7 @@ Reporting publică dovezile primite. Componentele protejează granița declarat�
 </details>
 
 <a id="chess-architecture"></a>
-<a id="arhitectura-j7"></a>
+<a id="arhitectura-chess"></a>
 
 ## Arhitectura Chess
 

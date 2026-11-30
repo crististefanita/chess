@@ -3,7 +3,7 @@
 ## Pe scurt
 
 Acest director documentează adoptarea bibliotecilor ATF în testele Chess Lab.
-Implementarea și regresiile generice aparțin J0; J7 verifică integrarea proprie.
+Implementarea și regresiile generice aparțin J0; Chess Lab verifică integrarea proprie.
 
 <a id="verification"></a>
 <a id="verificare"></a>
@@ -16,7 +16,7 @@ Implementarea și regresiile generice aparțin J0; J7 verifică integrarea propr
   direct, cu scope `test`. Android împachetează motorul și interfața jocului.
 - [Proba de proveniență](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)
   verifică perechile. [Guvernanța Extent](../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
-  verifică HTML-ul produs în J7, inclusiv diagnosticul și probele negative.
+  verifică HTML-ul produs în Chess Lab, inclusiv diagnosticul și probele negative.
 
 ## Ghiduri de utilizare
 
@@ -30,7 +30,7 @@ Implementarea și regresiile generice aparțin J0; J7 verifică integrarea propr
 
 ## Mentenanță și feedback
 
-Raportați integrarea Chess Lab în [feedback-ul J7](../docs/feedback/README.md).
+Raportați integrarea Chess Lab în [feedback-ul Chess Lab](../docs/feedback/README.md).
 Pentru un defect al bibliotecii, izolați proba la ownerul J0 și repetați
 acceptanța consumatorului după înlocuirea perechii.
 
