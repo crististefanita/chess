@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-LIB-PROVENANCE-LOCATION
+    base: "150deb5c7d49ccb151007717ede10c76b181ce55"
+    from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#publishedPairsKeepTheProducerBytes
+    contract: "Keep one canonical manifest in lib and reject a duplicate at the project root; retain all ten producer SHA-256 and embedded POM checks."
+    allowDelete: false
+
+  - id: CHESS-LIB-PROVENANCE-RAG
+    base: "150deb5c7d49ccb151007717ede10c76b181ce55"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#libraryPackagingMetadataRoutesToItsLocalAuditOwner
+    contract: "Route the canonical lib manifest to library governance and byte provenance, and expose the retired root path for review without stale citations."
+    allowDelete: false
+
   - id: CHESS-0181-PROMOTION-ROW-REVIEW
     base: "fbe85026f954060ed4a95883deac6ee3a32418c4"
     from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java

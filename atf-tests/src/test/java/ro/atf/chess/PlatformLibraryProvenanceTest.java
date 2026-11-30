@@ -20,7 +20,10 @@ class PlatformLibraryProvenanceTest {
     @Test void publishedPairsKeepTheProducerBytes(Checks check) throws Exception {
         Path root = ProjectRoot.locate();
         Path libraries = root.resolve("lib");
-        var provenance = new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile());
+        Path manifest = libraries.resolve("library-provenance.json");
+        check.same("Provenance is stored beside the delivered libraries", true, Files.isRegularFile(manifest));
+        check.same("The retired root manifest is absent", false, Files.exists(root.resolve("library-provenance.json")));
+        var provenance = new ObjectMapper().readTree(manifest.toFile());
         var files = new TreeMap<String, String>();
         for (var entry : provenance.required("files")) {
             String file = entry.required("file").textValue();

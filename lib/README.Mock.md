@@ -45,7 +45,7 @@ var response = mock.send(ApiRequest.of("GET", "/health"),
 
 ---
 
-Before a new release, verify local compatibility with `PlatformLibraryProvenanceTest` and the simulated contracts used by Chess Lab. Keep coordinates, hashes and integration notes aligned with `library-provenance.json`.
+Before a new release, verify local compatibility with `PlatformLibraryProvenanceTest` and the simulated contracts used by Chess Lab. Keep coordinates, hashes and integration notes aligned with [library-provenance.json](library-provenance.json).
 
 <a id="shared-library-source"></a>
 

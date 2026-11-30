@@ -36,7 +36,7 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 
 ---
 
-Verify local contracts with `PlatformLibraryProvenanceTest` and `SuiteGovernanceTest`. Keep coordinates, hashes and integration notes aligned with `library-provenance.json`.
+Verify local contracts with `PlatformLibraryProvenanceTest` and `SuiteGovernanceTest`. Keep coordinates, hashes and integration notes aligned with [library-provenance.json](library-provenance.json).
 
 <a id="shared-library-source"></a>
 

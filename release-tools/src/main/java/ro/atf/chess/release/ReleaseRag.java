@@ -222,7 +222,7 @@ public final class ReleaseRag {
                     "DocumentationGovernanceTest and review of open criteria"),
             new Route("lib/", "lib/README.md", "## Provenance", "ReleaseGovernanceTest"),
             new Route(".gitattributes", "lib/README.md", "## Provenance", "PlatformLibraryProvenanceTest"),
-            new Route("library-provenance.json", "lib/README.md", "## Provenance", "PlatformLibraryProvenanceTest"),
+            new Route("lib/library-provenance.json", "lib/README.md", "## Provenance", "PlatformLibraryProvenanceTest"),
             new Route("release/", "docs/release/README.md", "## Local published release", "PublishedReleaseArchiveTest and PublishedReleaseArchive verify"),
             new Route("release-tools/scripts/sync-published-release.ps1", "docs/release/README.md", "## Local published release", "PublishedReleaseArchiveTest and PublishedReleaseArchive verify"),
             new Route("release-tools/src/main/java/ro/atf/chess/release/PublishedReleaseArchive.java", "docs/release/README.md",

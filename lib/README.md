@@ -10,8 +10,8 @@ J0 owns implementation and generic regressions; J7 verifies its own integration.
 ## Provenance
 
 - The [root POM](../pom.xml) installs the five JAR/POM pairs into the
-  build's Maven repository. [Provenance](../library-provenance.json)
-  records the identity of the delivered files.
+  build's Maven repository. [Provenance](library-provenance.json)
+  records the identity of the delivered files and stays beside the pairs in `lib` as the single manifest.
 - The [test POM](../atf-tests/pom.xml) declares Reporting and Test Kit
   directly with `test` scope. Android packages the game engine and interface.
 - The [provenance probe](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)
