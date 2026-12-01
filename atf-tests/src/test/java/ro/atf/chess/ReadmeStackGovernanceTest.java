@@ -21,6 +21,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class ReadmeStackGovernanceTest {
+    private static final Map<String, List<String>> AUTOMATION_DECLARATIONS = Map.of(
+            "GitHub Actions / GitHub Pages", List.of(".github/workflows/chess-pages.yml", "web/publication.request"),
+            "PowerShell", List.of("web/Build-ChessWeb.ps1", "release-tools/scripts/ReleaseWorkspace.ps1"),
+            "Git / GitHub Releases", List.of("docs/release/README.md", "release-tools/scripts/verify-authenticated-download.ps1"));
+
     @Test void rootStackAndOwnerMapAgreeWithTheActualBuildDeclarations(Checks c) throws IOException {
         var root = ProjectRoot.locate();
         c.same("Collapsed technology and ownership claims match their live declarations", List.of(),
@@ -60,8 +65,25 @@ class ReadmeStackGovernanceTest {
                         .contains("Reporting renderer declaration"));
     }
 
+    @Test void guardRejectsMissingAutomationAndSubstitutedPublicationOwners(Checks c) throws IOException {
+        var root = ProjectRoot.locate();
+        var facts = facts(root);
+        String readme = Files.readString(root.resolve("README.md"));
+        for (var technology : AUTOMATION_DECLARATIONS.entrySet()) {
+            String omitted = readme.lines().filter(line -> !line.startsWith("| " + technology.getKey() + " |")).collect(java.util.stream.Collectors.joining("\n"));
+            c.same(technology.getKey() + " remains in the technology inventory", true,
+                    drift(omitted, facts).contains("technology inventory and Java targets"));
+            for (String owner : technology.getValue()) {
+                c.same(technology.getKey() + " cannot substitute its declaration " + owner, true,
+                        drift(readme.replace("(" + owner + ")", "(pom.xml)"), facts)
+                                .contains(technology.getKey() + " declaration " + owner));
+            }
+        }
+    }
+
     private record Facts(String jvm, String portable, String webTarget, String minimum, String target,
-                         Set<String> modules, String tests, String reportingVersion, String reporting) { }
+                         Set<String> modules, String tests, String reportingVersion, String reporting,
+                         Set<String> automationFiles) { }
 
     private static Facts facts(Path root) throws IOException {
         String pom = Files.readString(root.resolve("pom.xml"));
@@ -71,11 +93,15 @@ class ReadmeStackGovernanceTest {
         var modules = new LinkedHashSet<String>();
         var matcher = Pattern.compile("<module>\\s*([^<]+?)\\s*</module>").matcher(pom);
         while (matcher.find()) modules.add(matcher.group(1));
+        var automationFiles = new LinkedHashSet<String>();
+        for (var paths : AUTOMATION_DECLARATIONS.values()) {
+            for (String path : paths) if (Files.isRegularFile(root.resolve(path))) automationFiles.add(path);
+        }
         return new Facts(value(pom, "<maven.compiler.release>([0-9]+)</maven.compiler.release>"),
                 value(android, "sourceCompatibility JavaVersion.VERSION_([0-9]+)"),
                 value(Files.readString(root.resolve("web/Build-ChessWeb.ps1")), "javac --release ([0-9]+)"),
                 value(android, "minSdk ([0-9]+)"), value(android, "targetSdk ([0-9]+)"), modules, tests,
-                reportingVersion, Files.readString(root.resolve("lib/atf-reporting-" + reportingVersion + ".pom")));
+                reportingVersion, Files.readString(root.resolve("lib/atf-reporting-" + reportingVersion + ".pom")), automationFiles);
     }
 
     private static List<String> drift(String readme, Facts facts) {
@@ -87,13 +113,21 @@ class ReadmeStackGovernanceTest {
         var rows = rows(stack, 3);
         var expected = Set.of("Java " + facts.jvm() + " / Java " + facts.portable(), "Maven", "Gradle / Android SDK", "TeaVM",
                 "Stockfish Lite", "HTML / CSS / JavaScript", "SnakeYAML / JSON", "ATF Reporting / Test Kit", "ExtentReports / Spark",
-                "JUnit 5 / JUnit Platform", "Playwright for Java", "Node.js", "Markdown / Mermaid");
+                "JUnit 5 / JUnit Platform", "Playwright for Java", "Node.js", "Markdown / Mermaid",
+                "PowerShell", "Git / GitHub Releases", "GitHub Actions / GitHub Pages");
         if (!rows.keySet().equals(expected)) errors.add("technology inventory and Java targets");
         if (!facts.portable().equals(facts.webTarget())) errors.add("portable Web Java target");
         if (!row(rows, "Maven").contains("**" + facts.modules().size() + "**")) errors.add("reactor size");
         String sdk = row(rows, "Gradle / Android SDK");
         if (!sdk.contains("API " + facts.minimum()) || !sdk.contains("API " + facts.target())) errors.add("Android SDK levels");
         if (!row(rows, "TeaVM").contains("(web/tools/teavm-dependencies.xml)")) errors.add("TeaVM declaration");
+        AUTOMATION_DECLARATIONS.forEach((technology, paths) -> {
+            for (String path : paths) {
+                if (!facts.automationFiles().contains(path) || !row(rows, technology).contains("(" + path + ")")) {
+                    errors.add(technology + " declaration " + path);
+                }
+            }
+        });
         for (String technology : List.of("ATF Reporting / Test Kit", "Playwright for Java")) {
             if (!row(rows, technology).contains("`test`") || !row(rows, technology).contains("(atf-tests/pom.xml)")) errors.add(technology + " scope");
         }
