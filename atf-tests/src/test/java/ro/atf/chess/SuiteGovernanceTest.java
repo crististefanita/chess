@@ -9,6 +9,7 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.platform.engine.discovery.ClassNameFilter;
 import org.junit.platform.engine.support.descriptor.MethodSource;
@@ -100,13 +101,42 @@ class SuiteGovernanceTest {
         check.same("The primary suites cover the independent discovery inventory", expected, memberships.keySet());
         check.same("Each method belongs to one primary suite", List.of(),
                 memberships.entrySet().stream().filter(entry -> entry.getValue() != 1).toList());
-        check.same("The Maven suite discovers exactly the same methods once", List.copyOf(expected), selection(ChessJvmSuite.class));
+        var defaultMethods = new TreeSet<String>(selection(ChessComponentSuite.class));
+        defaultMethods.addAll(selection(ChessGovernanceSuite.class));
+        check.same("The default Maven suite contains ordinary components and governance only",
+                List.copyOf(defaultMethods), selection(ChessJvmSuite.class));
+        var benchmarkMethods = new TreeSet<String>(selection(ChessBenchmarkSuite.class));
+        check.same("Evidence-backed benchmarks stay out of the default Maven run", List.of(),
+                selection(ChessJvmSuite.class).stream().filter(benchmarkMethods::contains).toList());
+        check.same("Hard hint receipts gate on their external output directory", "chess.hardHintStudy.output",
+                gate(HardHintStudyBenchmarkTest.class.getAnnotation(EnabledIfSystemProperty.class)));
+        check.same("Hard puzzle receipts gate on their external output directory", "chess.puzzleStudy.output",
+                gate(HardPuzzleStudyBenchmarkTest.class.getAnnotation(EnabledIfSystemProperty.class)));
+        check.same("Learning archive receipts gate on their external output directory", "chess.learning.output",
+                gate(LearningArchiveBenchmarkTest.class.getAnnotation(EnabledIfSystemProperty.class)));
+        check.same("Postgame receipts gate on their external output directory", "chess.learning.output",
+                gate(LearningPostgameBenchmarkTest.class.getAnnotation(EnabledIfSystemProperty.class)));
+        check.same("Hard league publication is method-gated on its receipt directory", "chess.hardLeague.output",
+                gate(method(HardLeagueAuditTest.class, "publishesEveryNativeMoveAndThePairedHardRating")
+                        .getAnnotation(EnabledIfSystemProperty.class)));
+        check.same("Hint-audit collection is method-gated on its output directory", "chess.hintAudit.output",
+                gate(method(HintAuditSessionTest.class, "collectsShortRankedPathsAndAnIdenticalPositionBudgetGrid")
+                        .getAnnotation(EnabledIfSystemProperty.class)));
     }
 
     private static List<String> selection(Class<?> suite) {
         var plan = LauncherFactory.create().discover(LauncherDiscoveryRequestBuilder.request()
                 .selectors(selectClass(suite)).filters(EngineFilter.includeEngines("junit-platform-suite")).build());
         return methods(plan).stream().map(test -> name((MethodSource) test.getSource().orElseThrow())).sorted().toList();
+    }
+
+    private static String gate(EnabledIfSystemProperty condition) {
+        return condition == null ? "" : condition.named();
+    }
+
+    private static java.lang.reflect.Method method(Class<?> type, String name) {
+        return Arrays.stream(type.getDeclaredMethods()).filter(candidate -> candidate.getName().equals(name))
+                .findFirst().orElseThrow();
     }
 
     private static List<TestIdentifier> methods(TestPlan plan) {

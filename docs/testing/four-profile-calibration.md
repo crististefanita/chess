@@ -34,9 +34,37 @@ Use the repository's documented external build/classpath preparation before invo
 
 The import tests reject changed raw bytes, foreign run IDs and rehashed foreign phases. They replay every move and result and recompute puzzle verdicts and ratings. An audit PASS confirms those observations; it does not mean all exercises were solved, that an Elo increase was measured, or that Web/APK rendering passed.
 
-The current refresh is retained separately under `C:\work\sah\.studii\capture-profile\measurement`, linked by the active evaluation index. Its frozen collector preserves the ordinary product players and all 1,238 authored exercises per profile. The predeclared roster is 96 games, twelve color pairs per profile, on the previously consumed families. Native profiles retain the 1500/6k anchor; Lite uses the previously selected 3190/4M anchor to avoid the old saturated comparison. These are separate relative configurations, not a common human Elo scale or candidate gain. Retain the collector adaptation, source/class identities, original outcomes, unresolved-game sensitivity and structural-family interval alongside the results. Never merge the fresh cohort with an earlier estimate.
+The **historical 0.18.0 refresh** is retained separately under `C:\work\sah\.studii\capture-profile\measurement`, linked by the evaluation index. That cohort used its then-frozen 1500/6k Native and 3190/4M Lite anchors. It is not the current 0.18.1 measurement and must not be merged with later evidence.
 
-The completed refresh exposes a saturated Basic sample and substantial Lite censoring. An all-loss or all-win maximum-likelihood estimate is not a finite rating, and a degenerate bootstrap must not be presented as a reliable confidence interval. Keep the original mathematical output for replay while reporting the estimate as unavailable. Future cohorts need a disjoint pilot with anchor and censoring eligibility fixed before final outcomes. A finite point from a small resolved subset remains diagnostic; neither the cap nor an unfinished outcome may be relabeled after seeing the score.
+### Current 0.18.1 source run
+
+The source-qualified refresh from 2026-12-01 uses published `main` commit `17c402eed06f59a5c120376dbbd4b02c20092790`. Its complete raw receipts, per-profile puzzle ledgers, file identities and reports are in `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/README.md`, outside the source checkout. The roster is 96 games: 12 previously consumed opening families, each played with reversed colors for all four profiles. Native players face Stockfish 19 at nominal UCI_Elo 1500/6,000 nodes; Stockfish Lite faces the same executable at nominal 2600/6,000 nodes while using the pinned Lite WASM player at 200,000 requested nodes. These are separate anchor configurations, not a common human Elo scale.
+
+| Profile | Resolved W/D/L | Unfinished | Anchor-relative point | 95% family interval |
+|---|---:|---:|---:|---:|
+| Basic | 1 / 0 / 22 | 1 | 963 | −∞…1,268 |
+| Advanced | 8 / 0 / 14 | 2 | 1,403 | 1,220…1,589 |
+| Hard | 9 / 1 / 7 | 7 | 1,541 | 1,268…1,780 |
+| Stockfish Lite | 24 / 0 / 0 | 0 | saturated | no finite estimate |
+
+The 24/24 Lite wins show that its selected anchor is too weak to produce a finite estimate. Do not report infinity as a meaningful rating or compare it directly with Native Hard. Hard's point estimate is close to the prior 1,553 reference; its broad interval and 7/24 unfinished games do not establish an increase. Treat all four points as diagnostic only.
+
+The same commit attempted the full 1,238-item authored catalog per profile. First-move acceptance and full canonical-route completion are distinct measures:
+
+| Profile | First move accepted | Full route completed |
+|---|---:|---:|
+| Basic | 853 / 1,238 | 772 / 1,238 |
+| Advanced | 1,114 / 1,238 | 1,066 / 1,238 |
+| Hard | 1,214 / 1,238 | 1,187 / 1,238 |
+| Stockfish Lite | 1,236 / 1,238 | 1,221 / 1,238 |
+
+Puzzle attempts use the ordinary player decision before reading the authored key, then follow only the catalog's canonical defense and stop at the first missed stage. They do not prove best play against every legal defense. Hard missed the first authored move in 24 cases (5 tactics, 19 training); Lite found the catalog move in 23 of those 24. This is a frozen diagnostic cohort for transferable pattern work, not permission to add ID-to-move lookup rules.
+
+A follow-up audited all **17 Lite catalog-route divergences** from that run against Stockfish 19 using each receipt's exact FEN and move prefix (depth 14, MultiPV 4, one thread, Hash 128 MiB). The authored move appeared in the engine's top three for 16/17. At depth 18, Stockfish ranks `tactic-056`'s authored move first (+524 cp, WDL 1000/0/0); it scores `training-007`'s authored defense as winning (+269 cp, WDL 1000/0/0) but ranks it sixth behind a stronger move. Neither result proves that any puzzle is unsolvable. No catalog entry was removed, and the original **1,221/1,238** figure remains the canonical-route score from the frozen source run. The updated component contract accepts a root alternative only when its immediate net material gain reaches the authored positive target and the target survives every legal reply; it preserves the authored intermediate line otherwise. The targeted result and raw UCI are retained at `SAH_STUDY_ROOT/.studii/puzzle-oracle-feedback-20261201/README.md`. A fresh profile puzzle run is required before reporting new acceptance counts.
+
+The [`FourProfileCalibrationSuite`](../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) passed 69 checks, with 0 failures/errors and 2 optional native checks skipped. It replayed all 96 match histories and recomputed every puzzle verdict/rating. The separate current-main regression collection is `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/reports/current-main-regressions.html`; its historical run recorded seven open quality assertions across King's Indian, Scotch, Ruy Lopez comparison and Review navigation, while its 18 documentation-governance assertions passed. The Review inset assertion is closed by the shared header insets and focused `NavigationGovernanceTest`; the full historical matrix has not been rerun. The default `ChessJvmSuite` now runs component and governance checks only; externally backed benchmark probes are explicitly gated and belong to `ChessBenchmarkSuite`. After updating the live feedback and strategy, a final 23-check documentation/RAG run also passed; its Extent is `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/reports/final-documentation-governance.html`. The broad default JVM suite was stopped during the long UI-promotion gate and is **not** a full-suite PASS. The checked-in test report should always name this distinction.
+
+The historical 0.18.0 refresh exposed a saturated Basic sample and substantial Lite censoring. An all-loss or all-win maximum-likelihood estimate is not a finite rating, and a degenerate bootstrap must not be presented as a reliable confidence interval. Keep the original mathematical output for replay while reporting the estimate as unavailable. Future cohorts need a disjoint pilot with anchor and censoring eligibility fixed before final outcomes. A finite point from a small resolved subset remains diagnostic; neither the cap nor an unfinished outcome may be relabeled after seeing the score.
 
 ## Separate anchor refresh
 

@@ -22,7 +22,8 @@ class QuestPayoffTest {
         var progress = QuestProgress.restore(quest.id(), Set.of(), List.of(quest.id(), "fixture-002"));
         check.same("The first correct move schedules the authored defense without unlocking Next", List.of(true, false, false),
                 List.of(first.continues(), first.solved(), progress.canAdvance(0, 2)));
-        check.same("A different legal move cannot skip the first stage", false, quest.assess(Move.fromUci("h2h7")).solved());
+        check.same("An immediate capture that already secures the payoff can finish at the root", true,
+                quest.assess(Move.fromUci("h2h7")).solved());
         var pending = QuestStep.restore(1, quest);
         var ready = QuestStep.restore(2, quest);
         check.same("An interrupted defense is resumed from the position after the actual first move", true,

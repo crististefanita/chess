@@ -5,7 +5,8 @@ public final class UiChrome {
     public static final int TARGET = 48;
     public static final int TITLE = 19;
     public static final int GAP = 6;
-    public static final int INSET = 8;
+    public static final int INSET = 16;
+    public static final int REVIEW_TRAILING_INSET = 4;
     public static final int NAVIGATION_MAX = 384;
     public static final int COMPACT_WIDTH = 600;
 

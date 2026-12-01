@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -58,7 +59,8 @@ class HardLeagueAuditTest {
         check.rejects("Rewriting the received manifest cannot replace the external trust anchor",IllegalArgumentException.class,()->HardLeagueAudit.trustedManifest(folder,trusted,"1".repeat(40)));
     }
 
-    @Test @Tag("benchmark") void publishesEveryNativeMoveAndThePairedHardRating(Checks check) throws Exception {
+    @Test @Tag("benchmark") @EnabledIfSystemProperty(named="chess.hardLeague.output",matches=".+")
+    void publishesEveryNativeMoveAndThePairedHardRating(Checks check) throws Exception {
         String location=System.getProperty("chess.hardLeague.output","");
         check.same("Actual native calibration needs an explicit external bundle",true,!location.isBlank());
         var folder=Path.of(location).toAbsolutePath();

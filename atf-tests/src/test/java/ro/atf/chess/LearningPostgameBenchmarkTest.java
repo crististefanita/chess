@@ -11,11 +11,13 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 @AtfComponentTest
 @Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
+@EnabledIfSystemProperty(named="chess.learning.output",matches=".+")
 class LearningPostgameBenchmarkTest {
     private static final com.fasterxml.jackson.databind.ObjectMapper JSON=LearningGameAudit.mapper();
     private record Grade(int exposedBadTails,int recommendedBadRoots) { }

@@ -114,7 +114,8 @@ final class GameReviewDialog {
         var screen = column();
         dialog = AnalysisReplayDialog.fullScreen(context, screen);
         var header = new ChessHeader(context, ro.atf.chess.UiChrome.Page.ANALYSIS, R.id.game_review_return,
-                context.getString(mode == Mode.STUDY ? R.string.manual_game_review : R.string.match_game_review), dialog::dismiss);
+                context.getString(mode == Mode.STUDY ? R.string.manual_game_review : R.string.match_game_review), dialog::dismiss,
+                ro.atf.chess.UiChrome.REVIEW_TRAILING_INSET);
         screen.addView(header, new LinearLayout.LayoutParams(-1, -2));
         content = column();
         screen.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));

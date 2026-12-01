@@ -22,6 +22,7 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 | P2 | Android · predictive Back gesture | Cancellation and resumption still need a compatible emulator. | Verify both paths on API 33+ with original lifecycle evidence. |
 | P2 | Progress · Android upgrade | A signed-upgrade progress probe remains outstanding. | Preserve IDs, solutions and points across upgrade and restart. |
 | P2 | Puzzle calibration | Imported difficulty bands overlap. | Compare attempts and time on a separately frozen shuffled set. |
+| P2 | Puzzle calibration · refreshed contract counts | Historical four-profile puzzle counts use the canonical-route contract. The 17 audited Lite divergences did not prove any puzzle invalid, and material acceptance now admits safe noncanonical finishes. | Freeze a new complete catalog run after the payoff-aware contract, report first move/full route by chapter and profile, and compare with the immutable 0.18.1 source receipts. Replace an entry only if exact-history analysis proves its objective invalid; preserve difficulty band, provenance and regression coverage. |
 
 ## Diagnostic ownership
 

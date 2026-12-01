@@ -664,7 +664,21 @@ does not replace independent Stockfish quality checks or paired-game Elo measure
 | `ChessComponentSuite` | Rules, positions and puzzles, progress, games, openings, hints, and geometry verified in the JVM. Includes Web accessibility contracts run through Node.js. Runs offline. |
 | `ChessGovernanceSuite` | Production source boundaries, suite inventory, Extent results and diagnostics, local documentation links, AI policy, and release qualification. |
 | `ChessBenchmarkSuite` | Stockfish, the offline league, and the Elo anchor. Each probe starts when given its documented inputs. |
-| `ChessJvmSuite` | The default Maven entry point. Combines the three selections in one report. |
+| `ChessJvmSuite` | The default Maven entry point. Runs components and governance; evidence-backed benchmarks stay opt-in. |
+
+### External-evidence gates
+
+`ChessJvmSuite` excludes benchmark-tagged methods, so a clean Maven run never tries to open a developer's external study directory. In `ChessBenchmarkSuite`, receipt-backed probes are enabled only when their evidence output property is nonblank; with no directory they appear as skipped, not as passing assertions. Once enabled, the probe still requires its separately pinned revision and digest properties and fails on missing, foreign, or altered receipts.
+
+| Probe | Opt-in property |
+|---|---|
+| Hard hint audit | `chess.hardHintStudy.output` |
+| Hard league publication | `chess.hardLeague.output` |
+| Native puzzle study | `chess.puzzleStudy.output` |
+| Hint-audit collection | `chess.hintAudit.output` |
+| Learning archive and postgame audit | `chess.learning.output` |
+
+`SuiteGovernanceTest` verifies the default/benchmark suite boundary and these input gates. The targeted clean-input run also invokes the receipt-backed classes without properties and asserts that their benchmark cases are skipped. The individual study protocols own the additional revision and digest arguments.
 
 From the TMP copy, with JDK 21, Maven, and Node.js available on PATH, run the suite you need.
 
@@ -675,10 +689,10 @@ mvn test '-Dtest=ChessGovernanceSuite' '-Dchess.extent=target/governance.html'
 ```
 
 - In the IDE, run the suite class as a JUnit test. For a single case, use its class or method directly, for example `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.
-- Use a fresh Extent file for each run. For a combined report, run `ChessJvmSuite`.
+- Use a fresh Extent file for each run. `ChessJvmSuite` is the safe default report and excludes every `benchmark`-tagged test. Run `ChessBenchmarkSuite` separately with its documented inputs to collect or replay external evidence.
 - [JUnit entry points](../../atf-tests/src/test/java/ro/atf/chess/suites)
 
-JUnit marks benchmark probes skipped when their inputs are missing. [Setting up Stockfish, the league, and the Elo anchor](../board/ai-quality.md#checks-for-every-change)
+JUnit marks external-evidence probes skipped when their output/receipt directory is absent; the gate is attached to each evidence-backed class or method and verified by `SuiteGovernanceTest`. Supplying an output path opts into the probe, after which missing or changed receipts fail normally. The default Maven run never executes benchmark-tagged methods. [Setting up Stockfish, the league, and the Elo anchor](../board/ai-quality.md#checks-for-every-change)
 
 `AiLeagueBenchmarkTest` plays the 72 league games in a pool of at most three workers and independently verifies replay of each result. Use a fresh TSV path in `-Dchess.league` and a fresh Extent report. This covers concurrent searches and retention of each game's checkpoints.
 
