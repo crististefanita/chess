@@ -126,7 +126,7 @@ final class DocumentationPair {
         paths.addAll(en.files().keySet());
         paths.addAll(ro.files().keySet());
         for (String path : paths) {
-            if (isMarkdown(path) || LOCALIZED_NON_MARKDOWN.contains(path)) continue;
+            if (requiresLocalizedPair(path)) continue;
             Entry first = en.files().get(path);
             String boundary = path.startsWith("release/") ? "Release evidence" : "Shared file";
             require(first != null && first.equals(ro.files().get(path)), boundary + " differs between branches: " + path);
@@ -233,6 +233,10 @@ final class DocumentationPair {
 
     static boolean isMarkdown(String path) {
         return path.toLowerCase(Locale.ROOT).endsWith(".md");
+    }
+
+    static boolean requiresLocalizedPair(String path) {
+        return isMarkdown(path) || LOCALIZED_NON_MARKDOWN.contains(path);
     }
 
     private static void require(boolean condition, String message) throws IOException {

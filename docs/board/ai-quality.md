@@ -1195,7 +1195,7 @@ The public hint and Game Review keep their independent ordinary policies. The sh
 counterplay repair below replaces weak `…Nd7` and stops grading `Bb5+` BEST. The former
 benchmark goals now run in the regular component suite. Dynamic frontier verification
 is implemented below. A shorter visible prefix with a separately browsable hidden proof
-remains [presentation work](../feedback/README.md#tactical-proof-and-displayed-lines).
+remains [presentation work](../testing/native-diagnostics.md#tactical-proof-and-displayed-lines).
 
 ## Dynamic coaching frontier
 

@@ -60,6 +60,8 @@ topology. This guide owns only the change-review rules below.
 | Links, anchors, Markdown, and diagrams remain navigable | `DocumentationGovernanceTest`, `MarkdownDiagramGovernanceTest` | Translation meaning or rendered Android/Web pixels |
 | Each JVM test has one primary suite and an Extent audit | `SuiteGovernanceTest`, `ExtentGovernanceTest` | Native or browser rendering |
 | English and Romanian documents keep paired inventory and structure | `DocumentationPairGovernanceTest` | Semantic equivalence of rewritten prose and examples |
+| [Active feedback lifecycle](testing/documentation-lifecycle.md) | `FeedbackLifecycleTest` | Actual repair or playing-strength qualification |
+| [Hard and localized RAG planning](testing/documentation-lifecycle.md) | `HardRagGovernanceTest`, `RagLocaleGovernanceTest` | Completed tests, semantic translation or measured Elo |
 
 Run the project governance suite from a clean TMP source copy:
 

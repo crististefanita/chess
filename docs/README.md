@@ -88,3 +88,5 @@ Check information ownership, example fidelity, rendering, and command results.
 - Prose meaning, translation fidelity and foreign external links still need review; these guards do not certify them.
 
 </details>
+
+[Documentation lifecycle](testing/documentation-lifecycle.md) governs feedback cleanup, historical paths and the separate authority of source, tests, RAG and execution evidence.

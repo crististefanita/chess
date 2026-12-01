@@ -38,12 +38,30 @@ public final class ReleaseRag {
         }
 
         public boolean documentationPairRequired() {
-            return Stream.concat(covered.stream(), needsReview.stream()).anyMatch(DocumentationPair::isMarkdown);
+            return Stream.concat(covered.stream(), needsReview.stream()).anyMatch(DocumentationPair::requiresLocalizedPair);
         }
     }
 
     private static final Route RELEASE = new Route("release-tools/", "docs/release/README.md", "## Qualification and Publication",
             "DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest");
+    private static final Route CORE = new Route("chess-core/", "docs/testing/README.md", "## Engine and projection",
+            "ChessComponentTest and QuestCatalogTest");
+    private static final List<String> HARD_PATHS = Stream.concat(
+            Stream.of("TacticalAnalysis.java", "HardMaster.java", "HardMasterPolicy.java", "HardCandidateSearch.java",
+                    "HardCandidateEvaluation.java", "HardCollections.java", "HardMateCertificate.java", "HardQuestSolver.java",
+                    "HardAdaptivePolicy.java", "HardSearchExperiment.java")
+                    .map(name -> "chess-core/src/main/java/ro/atf/chess/" + name),
+            Stream.of("hard-runtime.yaml", "hard-master.yaml", "hard-next.yaml", "hard-adaptive.yaml", "match-ai.yaml", "ai-repertoire.yaml")
+                    .map(name -> "chess-core/src/main/resources/" + name)).toList();
+    private static final List<Route> HARD_ROUTES = HARD_PATHS.stream().flatMap(path -> Stream.of(
+            new Route(path, "docs/feedback/hard.md", "## Current priorities",
+                    "HardDocumentationTest: current runtime selector, active strength priority and independent coaching owner", "## Priorități curente"),
+            new Route(path, "docs/testing/hard-ab-elo.md", "## Components before large campaigns",
+                    "HardCandidateSearchTest, NativeHorizonGuardTest, HardQuestTransferBenchmarkTest; Basic/Advanced move, depth and work parity; excluded-family transfer",
+                    "## Componente înaintea campaniilor mari"),
+            new Route(path, "docs/testing/hard-ab-elo.md", "## Paired games and Elo",
+                    "AiLeagueBenchmarkTest, AiAnchorBenchmarkTest, HardLeagueAuditTest; paired 95% interval, unfinished sensitivity and p95; Delta Elo NOT_MEASURED until actual games",
+                    "## Partide pereche și Elo"))).toList();
     private static final List<Route> ROUTES = List.of(
             new Route("release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java", "release-tools/README.md", "## Build and commands",
                     "RagCliEncodingTest: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives"),
@@ -77,7 +95,7 @@ public final class ReleaseRag {
             webStockfish("web/stockfish.md"),
             hintPresentation("android/app/src/main/java/ro/atf/chess/android/HintPreviewDialog.java"),
             hintPresentation("android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java"),
-            new Route("chess-core/", "docs/testing/README.md", "## Engine and projection", "ChessComponentTest and QuestCatalogTest"),
+            CORE,
             ai("chess-core/src/main/resources/ai-repertoire.yaml"),
             ai("chess-core/src/main/resources/match-ai.yaml"),
             ai("chess-core/src/main/resources/hard-adaptive.yaml"),
@@ -216,6 +234,12 @@ public final class ReleaseRag {
             new Route("docs/README.md", "docs/README.md", "## Documentation Checks", "DocumentationGovernanceTest and ReleaseGovernanceTest"),
             new Route("docs/code-quality.md", "docs/code-quality.md", "## Executable governance",
                     "SourceBoundaryGovernanceTest and DocumentationGovernanceTest", "## Guvernanță executabilă"),
+            new Route("docs/testing/documentation-lifecycle.md", "docs/testing/documentation-lifecycle.md", "## Feedback lifecycle",
+                    "FeedbackLifecycleTest, DocumentationGovernanceTest and DocumentationPairGovernanceTest", "## Ciclul feedbackului"),
+            new Route("atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycle.java", "docs/testing/documentation-lifecycle.md", "## Feedback lifecycle",
+                    "FeedbackLifecycleTest: EN/RO closed markers, source lines, open failures and literal fences", "## Ciclul feedbackului"),
+            new Route("atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java", "docs/testing/documentation-lifecycle.md", "## Feedback lifecycle",
+                    "FeedbackLifecycleTest: EN/RO closed markers, source lines, open failures and literal fences", "## Ciclul feedbackului"),
             new Route("docs/architecture.md", "docs/architecture.md", "## Overview", "DocumentationGovernanceTest, MarkdownDiagramGovernanceTest and DocumentationPairGovernanceTest"),
             new Route("docs/board/", "docs/testing/README.md", "## Engine and projection", "BoardPanelLayoutTest and QuestHintTest"),
             new Route("docs/feedback/", "docs/feedback/README.md", "# Feedback · Chess Lab",
@@ -243,6 +267,11 @@ public final class ReleaseRag {
             new Route("README.md", RELEASE.document(), RELEASE.heading(), RELEASE.check()), RELEASE);
 
     private ReleaseRag() { }
+
+    private static boolean hardFamily(String path) {
+        return HARD_PATHS.contains(path) || path.startsWith("chess-core/src/main/java/ro/atf/chess/Hard")
+                || path.startsWith("chess-core/src/main/resources/hard-");
+    }
 
     private static Route geometry(String path) {
         return new Route(path, "docs/testing/README.md", "### Shared board geometry",
@@ -331,8 +360,9 @@ public final class ReleaseRag {
         var covered = new java.util.HashSet<String>();
         var result = new ArrayList<Citation>();
         var documents = new HashMap<String, Guidance>();
-        for (var route : ROUTES) {
+        for (var route : Stream.concat(HARD_ROUTES.stream(), ROUTES.stream()).toList()) {
             var matches = paths.stream().filter(route::matches).toList();
+            if (route == CORE) matches = matches.stream().filter(path -> !hardFamily(path)).toList();
             if (matches.isEmpty()) continue;
             covered.addAll(matches);
             var document = documents.get(route.document());

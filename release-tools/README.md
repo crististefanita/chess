@@ -60,3 +60,9 @@ The PowerShell adapters resolve the checkout from layout markers rather than the
 The record moved from the repository root into this module without changing the encrypted key, DPAPI envelope, certificate or relative manifest. Do not create another identity to repair a path. The initializer rejects partial records and a remaining legacy root record before loading credentials; missing published keys still require explicit recovery.
 
 Signing logs and generated certificates use an external `-WorkRoot`; downloads require a fresh external directory. Published APKs and original evidence stay in the [release area](../release/README.md). This source-layout refactoring does not rebuild or requalify the unchanged game APK.
+
+## Hard and feedback planning
+
+Known Hard files cite the [active priority](../docs/feedback/hard.md) and the [component, transfer and paired-Elo protocol](../docs/testing/hard-ab-elo.md) before generic board guidance. Distinct affected inputs share one citation per contract; absent owners or headings fail instead of borrowing another paragraph.
+
+RAG is advisory. Coverage is navigation, not completed qualification or measured Elo. The [documentation lifecycle](../docs/testing/documentation-lifecycle.md) keeps completed receipts out of active feedback; unknown files still require review. HardRagGovernanceTest and FeedbackLifecycleTest exercise these boundaries offline.
