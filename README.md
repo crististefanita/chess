@@ -37,7 +37,7 @@ The stack below separates the delivered game from build tools and verification. 
 | Technology | Purpose in Chess Lab | Owner or declaration |
 |---|---|---|
 | Java 21 / Java 17 | JDK 21 builds the JVM tools and tests; Android and the portable Web sources target Java 17. | [Root POM](pom.xml), [Android compile options](android/app/build.gradle), [Web build](web/Build-ChessWeb.ps1) |
-| Maven | Reactor: **2** modules, `release-tools` and `atf-tests`; independent release JAR and JVM verification. | [Root POM](pom.xml), [test POM](atf-tests/pom.xml) |
+| Maven | Reactor: **2** modules, `release-tools` and `atf-tests`; independent release JAR (RAG / ReleaseGate) and JVM verification. | [Root POM](pom.xml), [test POM](atf-tests/pom.xml) |
 | Gradle / Android SDK | Native application and instrumentation; API 26 minimum, target API 36. ADB drives explicit Android sanity. | [Android build](android/app/build.gradle), [sanity runner](scripts/run-android-sanity.ps1) |
 | TeaVM | Compiles the shared Java engine into the browser worker; the game does not require a remote JVM. | [Compiler dependencies](web/tools/teavm-dependencies.xml), [build entry](web/Build-ChessWeb.ps1) |
 | Stockfish Lite | Local calculated coaching and the optional Stockfish opponent; Native AI profiles keep their own search. | [Pinned Web engine](web/src/main/web/stockfish/manifest.json), [Android packaging](android/stockfish-package.gradle), [provider contract](web/stockfish.md) |
@@ -48,6 +48,9 @@ The stack below separates the delivered game from build tools and verification. 
 | JUnit 5 / JUnit Platform | Component, governance and benchmark suites with explicit assertion and evidence contracts. | [Test POM](atf-tests/pom.xml), [suite owners](atf-tests/src/test/java/ro/atf/chess/suites) |
 | Playwright for Java | Explicit browser interactions and rendered-Web checks, in `test` scope. Android probes use ADB/instrumentation. | [Test POM](atf-tests/pom.xml), [test strategy](docs/testing/README.md) |
 | Node.js | Mock DOM/worker components, protocol tests, packaging and native assertion receipts imported into Extent. | [Web components](web/tests), [assertion bridge](web/tests/support/atf-node.mjs) |
+| PowerShell | External Web builds, workspace preparation and focused Android sanity. | [Web build](web/Build-ChessWeb.ps1), [release workspace](release-tools/scripts/ReleaseWorkspace.ps1) |
+| Git / GitHub Releases | Versioned source, paired documentation branches and signed APK assets with complete download verification. | [Release process](docs/release/README.md), [authenticated download verifier](release-tools/scripts/verify-authenticated-download.ps1) |
+| GitHub Actions / GitHub Pages | Publishes the qualified Web commit after validating the request and static tree identity. | [Pages workflow](.github/workflows/chess-pages.yml), [publication request](web/publication.request), [Actions runs](https://github.com/crististefanita/chess/actions) |
 | Markdown / Mermaid | Owner guides, architecture maps, diagrams and their legends. | [Documentation rules](docs/README.md), [architecture atlas](docs/architecture.md) |
 
 Reporting publishes supplied evidence. Components protect their declared boundary; browser rendering and Android lifecycle acceptance belong to their explicit platform probes.

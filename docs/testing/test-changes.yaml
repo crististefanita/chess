@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-AUTOMATION-STACK-OWNERS
+    base: "c963f9a22593fc237faa09259e3ec789fa4782d2"
+    from: atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java
+    test: ro.atf.chess.ReadmeStackGovernanceTest#rootStackAndOwnerMapAgreeWithTheActualBuildDeclarations
+    contract: "Document PowerShell, Git/Releases and Actions/Pages from their actual source declarations; reject omitted technologies and substituted workflow, request and delivery owners while retaining all build and dependency checks."
+    allowDelete: false
+
   - id: CHESS-DOCUMENTATION-PROJECT-NAME
     base: "3913c948d7fced5526a10c10a16b78ecce7d8d96"
     from: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java

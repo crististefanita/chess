@@ -83,7 +83,7 @@ Check information ownership, example fidelity, rendering, and command results.
 
 - `ProjectDocumentationIdentityTest` rejects former project labels in current prose, routes and anchors, and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
 - `AiDocumentationBudgetTest` compares the hint overview and ordinary-budget table with the YAML ordinary and proof-reserve limits.
-- [ReadmeStackGovernanceTest](../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compares the collapsed technology and owner maps with live Java/Android targets, reactor modules and test scopes; negative cases reject stale declarations and invented module ownership.
+- [ReadmeStackGovernanceTest](../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compares the collapsed technology and owner maps with live Java/Android targets, reactor modules, test scopes and automation owners; negative cases reject stale declarations and invented module ownership.
 - Opaque signing/protocol identifiers and immutable release receipts retain their original names.
 - Prose meaning, translation fidelity and foreign external links still need review; these guards do not certify them.
 

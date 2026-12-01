@@ -136,6 +136,8 @@ leave pending/in-progress deployments untouched during cleanup. Historical
 comparison receipts keep their original bytes and full source SHA; use that SHA
 instead of a retired tag. [Web publication](../../web/parity.md#publishing-the-link)
 
+After successful Web publication, explicitly requested Actions cleanup may retain only the latest successful completed run. Save the retired-run inventory and any needed diagnostic logs under `C:\work\sah` before deletion. Leave active executions and the current Pages deployment untouched; APK and Extent evidence keep their own retention. [Workflow-run deletion](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
+
 ## Strict Exception for Installing the Exact APK
 
 - `ReleaseGate qualification` compares Surefire cases with Extent assertion tables and the three Android receipts, metadata and PNGs.
@@ -353,4 +355,4 @@ Run the production parser against the actual two-line publication request before
 
 `node web/scripts/validate-publication-request.mjs web/publication.request`
 
-A provider deployment failure does not invalidate the separately verified APK. Keep the qualified static commit and manifest unchanged, retain the failed run, and use a fresh workflow from the current main identity after the earlier attempt finishes. Verify served bytes before closing Web publication; a recovered run alone does not identify the original cause.
+A provider deployment failure does not invalidate the separately verified APK. Keep the qualified static commit and manifest unchanged, retain the failed run during diagnosis, and use a fresh workflow from the current main identity after the earlier attempt finishes. Verify served bytes before closing Web publication; a recovered run alone does not identify the original cause.
