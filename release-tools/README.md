@@ -60,3 +60,9 @@ Adaptoarele PowerShell rezolvă checkout-ul după markerii structurii, independe
 Identitatea s-a mutat din rădăcina repository-ului în acest modul fără schimbarea cheii criptate, a anvelopei DPAPI, a certificatului sau a manifestului relativ. Nu crea altă identitate pentru a repara o cale. Inițializatorul respinge înregistrările parțiale și un director vechi rămas în rădăcină înaintea încărcării credențialelor; cheia publicată lipsă cere în continuare recuperare explicită.
 
 Logurile semnării și certificatele generate folosesc un `-WorkRoot` extern; downloadul cere un director extern nou. APK-urile publicate și dovezile originale rămân în [zona de release](../release/README.md). Această refactorizare a structurii surselor nu reconstruiește și nu recalifică APK-ul jocului neschimbat.
+
+## Planificarea Hard și feedback
+
+Fișierele Hard cunoscute citează [prioritatea activă](../docs/feedback/hard.md) și [protocolul componentelor, transferului și Elo pereche](../docs/testing/hard-ab-elo.md) înaintea gărzilor generice ale tablei. Intrările distincte afectate folosesc o singură citare pentru fiecare contract; proprietarii sau titlurile absente produc eroare în locul împrumutării altui paragraf.
+
+RAG este consultativ. Acoperirea înseamnă navigare, nu calificare încheiată sau Elo măsurat. [Ciclul documentației](../docs/testing/documentation-lifecycle.md) ține recepțiile încheiate în afara feedbackului activ; fișierele necunoscute necesită încă revizie. HardRagGovernanceTest și FeedbackLifecycleTest verifică aceste granițe offline.

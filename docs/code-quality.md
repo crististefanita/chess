@@ -65,6 +65,8 @@ topologiei build-ului. Acest ghid deține doar regulile de revizie de mai jos.
 | Linkurile, ancorele, Markdown-ul și diagramele rămân navigabile | `DocumentationGovernanceTest`, `MarkdownDiagramGovernanceTest` | Sensul traducerii sau pixelii randării Android/Web |
 | Fiecare test JVM aparține unei singure suite primare și are audit Extent | `SuiteGovernanceTest`, `ExtentGovernanceTest` | Randarea nativă sau în browser |
 | Documentele în engleză și română păstrează inventarul și structura pereche | `DocumentationPairGovernanceTest` | Echivalența semantică a prozei și exemplelor reformulate |
+| [Ciclul feedbackului activ](testing/documentation-lifecycle.md) | `FeedbackLifecycleTest` | Reparația efectivă sau calificarea forței de joc |
+| [Planificarea Hard și RAG localizat](testing/documentation-lifecycle.md) | `HardRagGovernanceTest`, `RagLocaleGovernanceTest` | Teste executate, traducere semantică sau Elo măsurat |
 
 Rulați suita de guvernanță a proiectului dintr-o copie curată în TMP:
 

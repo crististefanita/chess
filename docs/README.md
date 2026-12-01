@@ -88,3 +88,5 @@ rezultatul comenzilor. [Calificare](release/README.md#calificare-și-publicare)
 - Sensul prozei, fidelitatea traducerii și linkurile externe străine cer în continuare revizuire; aceste verificări nu le certifică.
 
 </details>
+
+[Ciclul documentației](testing/documentation-lifecycle.md) guvernează curățarea feedbackului, căile istorice și autoritatea distinctă a sursei, testelor, RAG și dovezilor de execuție.
