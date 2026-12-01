@@ -137,7 +137,7 @@ activ și nu atingeți rulările în așteptare sau în curs. Recepțiile istori
 comparație își păstrează octeții originali și SHA-ul complet al sursei; folosiți
 acel SHA în locul tagului retras. [Publicarea Web](../../web/parity.md#publicarea-linkului)
 
-După publicarea Web reușită, curățarea Actions cerută explicit poate păstra numai ultima rulare reușită și încheiată. Salvați inventarul rulărilor retrase și logurile necesare diagnosticării în `C:\work\sah` înainte de ștergere. Nu atingeți execuțiile active sau deployment-ul Pages curent; dovezile APK și Extent au retenția lor proprie. [Ștergerea unei rulări workflow](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
+După publicarea Web reușită, curățarea Actions cerută explicit poate păstra numai ultima rulare reușită și încheiată. Salvați inventarul rulărilor retrase și logurile necesare diagnosticării în `C:\work\sah` înainte de ștergere. Nu atingeți execuțiile active sau deployment-ul Pages curent; dovezile APK și Extent au retenția lor proprie. În ghidurile active, înlocuiți linkurile rulărilor retrase cu sursa calificată fixată; recepțiile originale de release își păstrează octeții. [Ștergerea unei rulări workflow](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
 
 ## Excepție strictă pentru instalarea APK-ului exact
 
