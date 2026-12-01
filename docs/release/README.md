@@ -136,7 +136,7 @@ leave pending/in-progress deployments untouched during cleanup. Historical
 comparison receipts keep their original bytes and full source SHA; use that SHA
 instead of a retired tag. [Web publication](../../web/parity.md#publishing-the-link)
 
-After successful Web publication, explicitly requested Actions cleanup may retain only the latest successful completed run. Save the retired-run inventory and any needed diagnostic logs under `C:\work\sah` before deletion. Leave active executions and the current Pages deployment untouched; APK and Extent evidence keep their own retention. [Workflow-run deletion](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
+After successful Web publication, explicitly requested Actions cleanup may retain only the latest successful completed run. Save the retired-run inventory and any needed diagnostic logs under `C:\work\sah` before deletion. Leave active executions and the current Pages deployment untouched; APK and Extent evidence keep their own retention. In active guides, replace retired-run links with pinned qualified source links; original release receipts retain their bytes. [Workflow-run deletion](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
 
 ## Strict Exception for Installing the Exact APK
 
