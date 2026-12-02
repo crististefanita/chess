@@ -27,6 +27,10 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 class AuditApiComponentTest {
     @Test void recordsComparisonsRejectionsAndOriginalVerdicts(Checks check) {
         var actual = new Checks();
+        check.same("Compatibility names cannot replace the recording operations", List.of(),
+                java.util.Arrays.stream(Checks.class.getDeclaredMethods())
+                        .filter(m -> java.lang.reflect.Modifier.isPublic(m.getModifiers()) && !java.lang.reflect.Modifier.isFinal(m.getModifiers()))
+                        .map(java.lang.reflect.Method::getName).toList());
         actual.same("Value", 7, 7);
         actual.rejects("Expected rejection", IllegalStateException.class, () -> { throw new IllegalStateException("original"); });
         actual.observed("Native observation", "expected", "actual", true);

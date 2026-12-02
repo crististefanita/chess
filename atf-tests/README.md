@@ -22,7 +22,7 @@ flowchart LR
 <details>
 <summary>Legend — test owners and reporting boundary</summary>
 
-- Both test populations share one audit implementation and one report-session owner per JUnit root. The adapters preserve existing selectors and parameter types.
+- Both test populations share one audit implementation and one report-session owner per JUnit root. Existing root-package consumers keep their selectors and parameter types; moved diagram classes have an explicit package migration.
 - The diagram package owns Markdown and legend policy, not game rules. Its public visual inspector is also consumed by the wider documentation scan.
 - Extent records actual assertion values, verdicts and phases. A JVM fixture does not establish native or browser rendering.
 
