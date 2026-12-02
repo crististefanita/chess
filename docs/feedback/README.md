@@ -13,6 +13,7 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 | P2 | Build · cititori simultani Windows | Bootstrapul Maven repetat reinstalează dependențe neschimbate în timp ce JVM-urile de măsurare le țin deschise. | Refolosiți JAR/POM identice verificate sau izolați repository-ul; testați cititori activi, intrări schimbate și dependențe absente fără oprirea măsurării. |
 | P2 | Documentație · protecția traducerii | Guvernanța perechii verifică structura și linkurile; proza copiată și exemplele schimbate necesită încă revizie semantică. | Adăugați negative pentru exemple schimbate și proză copiată, păstrând literalii tehnici și dovezile imuabile. |
 | P2 | Pages · diagnosticul publicării | Jurnalele de eșec/timeout omit ID-ul deploymentului returnat și ultima stare a furnizorului. | Păstrați ID, stare, durată și rezultatul anulării fără credențiale; acoperiți eșecul/timeoutul prin componentele workflowului. |
+| P2 | Verificare · responsabilitatea pachetelor | Componentele, guvernanța și benchmarkurile împart un pachet mare și ajutoare de audit cu acces de pachet. | Extrageți un API de audit cu responsabilitate clară, mutați o suită coerentă cu aceleași selecții și aserțiuni, apoi comparați inventarul, lipsa intrărilor și diagnosticul Extent. Păstrați acceptarea nativă separat; evitați mutările mecanice pentru cote de clase. |
 
 ## Priorități de verificare a produsului
 
@@ -22,6 +23,8 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 | P2 | Android · gest Back predictiv | Anularea și reluarea necesită încă un emulator compatibil. | Verificați ambele trasee pe API 33+ cu dovezi originale ale ciclului de viață. |
 | P2 | Progres · upgrade Android | Proba progresului la upgrade semnat rămâne deschisă. | Păstrați ID-uri, soluții și puncte după upgrade și restart. |
 | P2 | Calibrarea problemelor | Benzile dificultăților importate se suprapun. | Comparați încercările și timpul pe un lot amestecat înghețat separat. |
+
+| P2 | Calibrarea problemelor · numerele contractului actualizat | Numerele istorice ale celor patru profiluri folosesc traseul canonic. Cele 17 divergențe Lite auditate nu dovedesc probleme invalide, iar contractul material admite acum finaluri alternative sigure. | Fixați o nouă rulare a catalogului complet după schimbarea contractului, raportați prima mutare/traseul pe capitol și profil și comparați cu recepțiile imuabile 0.18.1. Înlocuiți numai obiective invalidate de analiza cu istoric exact; păstrați dificultatea, proveniența și regresia. |
 
 ## Responsabilitatea diagnosticelor
 

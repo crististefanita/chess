@@ -34,8 +34,12 @@ class NavigationGovernanceTest {
                 source("game-review.css").contains(".review-active main > [data-chess-header] { inline-size: 100%; max-inline-size: none; margin-inline: 0; }"));
         String nativeReview = Files.readString(ProjectRoot.locate().resolve(
                 "android/app/src/main/java/ro/atf/chess/android/GameReviewDialog.java"));
-        check.same("Both adapters start the Review title at the leading inset", true,
-                nativeReview.contains("header.setPadding(dp(16), 0, dp(4), 0)")
+        String nativeHeader = Files.readString(ProjectRoot.locate().resolve(
+                "android/app/src/main/java/ro/atf/chess/android/ChessHeader.java"));
+        check.same("Both Review adapters use the shared 16px leading and 4px trailing title insets", true,
+                UiChrome.INSET == 16 && UiChrome.REVIEW_TRAILING_INSET == 4
+                        && nativeHeader.contains("setPadding(dp(UiChrome.INSET), 0, dp(trailingInset), 0)")
+                        && nativeReview.contains("UiChrome.REVIEW_TRAILING_INSET")
                         && source("game-review.css").contains(".review-active header { min-height: 48px; padding-inline: 16px 4px;"));
         check.same("Continuation reserves space even while hidden so browsing cannot shift the document", true,
                 source("chess-controls.css").contains(".match-actions { min-block-size: var(--play-action-size); }"));

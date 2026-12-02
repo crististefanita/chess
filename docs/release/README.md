@@ -22,7 +22,9 @@ flowchart LR
 <details>
 <summary>Legendă — identitatea candidatului, calificare și publicare</summary>
 
-Poarta reconciliază candidatul și dovezile necesare; un build reușit sau un raport existent nu califică singur livrarea. RAG selectează verificările și documentația afectate, iar poarta perechii EN/RO imuabile verifică edițiile revizuite. Procedura de mai jos deține semnarea, excepțiile de instalare, verificarea accesului și ordinea exactă a publicării.
+- Poarta reconciliază candidatul și dovezile necesare; un build reușit sau un raport existent nu califică singur livrarea.
+- RAG selectează verificările și documentația afectate, iar poarta perechii EN/RO imuabile verifică edițiile revizuite.
+- Procedura de mai jos deține semnarea, excepțiile de instalare, verificarea accesului și ordinea exactă a publicării.
 
 </details>
 

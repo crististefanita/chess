@@ -9,11 +9,13 @@ import java.util.HashMap;
 import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 @AtfComponentTest
 @Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
+@EnabledIfSystemProperty(named="chess.learning.output",matches=".+")
 class LearningArchiveBenchmarkTest {
     private static final com.fasterxml.jackson.databind.ObjectMapper JSON=LearningGameAudit.mapper();
 

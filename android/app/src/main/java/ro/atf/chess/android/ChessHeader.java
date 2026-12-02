@@ -20,12 +20,17 @@ final class ChessHeader extends LinearLayout {
     private final ImageButton leading;
 
     ChessHeader(Context context, UiChrome.Page page, int backId, CharSequence text, Runnable back) {
+        this(context, page, backId, text, back, UiChrome.INSET);
+    }
+
+    ChessHeader(Context context, UiChrome.Page page, int backId, CharSequence text, Runnable back, int trailingInset) {
         super(context);
         this.page = page;
         setGravity(Gravity.CENTER_VERTICAL);
         setBaselineAligned(false);
         setMinimumHeight(dp(UiChrome.TARGET));
-        setPadding(dp(UiChrome.INSET), 0, dp(UiChrome.INSET), 0);
+        if (trailingInset < 0) throw new IllegalArgumentException("Negative header trailing inset");
+        setPadding(dp(UiChrome.INSET), 0, dp(trailingInset), 0);
         leading = action(context, backId, R.drawable.match_chevron, backLabel(page.back()), view -> back.run());
         leading.setScaleX(-1);
         addView(leading, new LayoutParams(dp(UiChrome.TARGET), dp(UiChrome.TARGET)));

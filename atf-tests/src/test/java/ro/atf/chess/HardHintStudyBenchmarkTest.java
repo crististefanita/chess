@@ -13,12 +13,14 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 /** Offline receipt replay: evidence integrity and measured hint quality are separate verdicts. */
 @AtfComponentTest
 @Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
+@EnabledIfSystemProperty(named = "chess.hardHintStudy.output", matches = ".+")
 class HardHintStudyBenchmarkTest {
     private static final ObjectMapper JSON = new ObjectMapper();
     record Grade(int steps, int oracleQueries, int firstHintLarge, int offeredLarge, int replyLarge) { }

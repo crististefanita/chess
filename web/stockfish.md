@@ -36,7 +36,13 @@ sequenceDiagram
 <details>
 <summary>Legendă — calcul și stare independente</summary>
 
-Android folosește executori diferiți pentru adversar, analiza afișată și review. Web are un worker dedicat mutării Native și consumatori independenți de analiză serviți de brokerul Stockfish. O analiză în așteptare sau eșuată nu poate furniza mutarea adversarului sau bloca acel calcul. Schimbarea poziției afișate anulează proprietarul analizei; răspunsurile vechi nu pot suprascrie bara nouă. Componentele blochează analiza în timp ce compară decizia Native efectivă, orizontul și costul.
+- Android separă responsabilii adversarului Native, adversarului Stockfish, analizei afișate și analizei finale.
+- Web folosește un worker al mutării legat de revizie și brokerul Stockfish.
+- În modul Stockfish, rădăcina aleasă este verificată față de același checkpoint și lista Java de mutări legale înainte de aplicare.
+- Erorile opresc mutarea și expun reîncercarea; nu înlocuiesc implicit motorul cu Native Hard.
+- Alegerile Native independente rămân neschimbate.
+- Înlocuirea poziției analizate anulează responsabilul calculului; răspunsurile vechi nu pot suprascrie bara nouă.
+- Componentele compară independent traseul și deciziile fiecărui mod.
 
 </details>
 

@@ -9,12 +9,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 /** Replays objective-blind native decisions; canonical stage success is not a free-defense game proof. */
 @AtfComponentTest
 @Tag("benchmark")
 @ExtendWith(ExtentAudit.class)
+@EnabledIfSystemProperty(named="chess.puzzleStudy.output",matches=".+")
 class HardPuzzleStudyBenchmarkTest {
     private static final ObjectMapper JSON=new ObjectMapper();
     private record Chapter(String name,List<QuestCatalog.Quest> quests) { }

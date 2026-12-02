@@ -2,11 +2,17 @@
 
 Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaților](../board/hard-candidates.md), apoi [pașii ordonați](../testing/hard-progress.md) și [protocolul A/B](../testing/hard-ab-elo.md). Creșterea demonstrată a forței de joc are prioritate față de șlefuirea scorului unui puzzle deja inspectat.
 
+
+## Responsabilii dovezilor
+
+- [Calibrarea sursei curente](../testing/four-profile-calibration.md#rularea-sursei-curente-0181) deține ratingurile, numerele primei mutări/traseului și limitele lor. Sunt observații legate de sursă, nu un motor nou calificat.
+- Același ghid deține auditul celor 17 trasee cu Stockfish și contractul alternativelor materiale. Recepțiile originale rămân externe; numerele actualizate sunt încă o [poartă deschisă a catalogului](README.md#priorități-de-verificare-a-produsului).
+
 ## Priorități curente
 
 | Prioritate | Pas deschis | Criteriu de închidere |
 |---|---|---|
-| P1 | HARD-03 · calificarea unei reparații generale de joc | Pregătiți [reparația selectivă măsurată](../testing/hard-selective-repair.md) printr-o politică explicită de nominalizare/confirmare. Păstrați valorile implicite vechi, comparațiile exacte/limitate/întrerupte, sacrificiile corecte și martorii continuărilor. Înghețați familii-sursă noi înainte de reglaj; cereți activarea reală a mecanismului, apărări libere și conversie. [Investigația încrederii la rădăcină](../testing/hard-stockfish-lessons.md) rămâne în această poartă. Un alt buget este un braț separat, nu un câștig algoritmic la cost egal. |
+| P1 | HARD-03 · calificarea unei reparații generale de joc | Pregătiți [reparația selectivă măsurată](../testing/hard-selective-repair.md) prin politici explicite de nominalizare/confirmare. Închideți întâi aserțiunile deschise din Indiana regelui, Scoțiană și Ruy Lopez. Fixați cele 24 de chei Hard ratate ca lot diagnostic; extrageți tipare cu apărări optime verificate independent și contraexemple, apoi măsurați linia completă pe familii disjuncte. Păstrați valorile implicite, comparațiile exacte/limitate/incomplete, sacrificiile corecte și continuările. Cereți activarea mecanismului, apărări libere și conversie. [Investigația încrederii rădăcinii](../testing/hard-stockfish-lessons.md) rămâne parte din poartă. Un buget diferit este braț separat, nu câștig algoritmic la buget egal. |
 | P1 | HARD-03 · confirmarea transferului în partide | După regresia comună și transfer independent, executați [protocolul partidelor pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo). Raportați Delta Elo candidat–live, interval de 95% pe perechi, V/R/Î/neterminate, sensibilitate la neterminate și p95. Comparați aceeași ancoră Stockfish identificată înaintea schimbării reperului absolut. Lipsa unui duel calificat încheiat înseamnă NOT_MEASURED. |
 | P1 | HARD-04 · admiterea completă la învățare | [Completarea îndrumării](stockfish-web.md) încă nu are observații/analize exacte pentru fiecare partidă declarată. Cereți observații efective înainte de fiecare mutare pe ambele culori și analiză finală completă. Observațiile eșuate sau reconstruite retrospectiv rămân explicite; PGN-urile de rating nu devin automat date de învățare. |
 | P2 | HARD-06 · calificarea reutilizării căutării | [Copia cu cache](../testing/hard-cache-reuse.md) încă nu are comparația pereche completă înghețată separat, iar pierderea cunoscută training-090 rămâne regresie. Păstrați contextul exact, limitele tipizate, istoricul și contabilizarea nodurilor. Nu reluați un lot oprit și nu moșteniți Elo-ul altei copii. |

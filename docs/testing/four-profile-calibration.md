@@ -34,9 +34,37 @@ Pregătiți buildul extern și classpathul documentat. league, puzzles și summa
 
 Importul respinge octeți modificați, rulări străine și faze străine cu hash recalculat. Rejoacă mutările și rezultatele, apoi recalculează problemele și ratingul. PASS validează observațiile, nu rezolvarea tuturor problemelor, creșterea Elo sau randarea.
 
-Reevaluarea curentă se păstrează separat în `C:\work\sah\.studii\capture-profile\measurement`, legată din indexul evaluării active. Colectorul înghețat păstrează jucătorii obișnuiți ai produsului și toate cele 1.238 de probleme ale fiecărui profil. Lotul declarat înainte conține 96 de partide, douăsprezece perechi cu culorile inversate pentru fiecare profil, pe familiile folosite anterior. Profilurile Native păstrează ancora 1500/6k; Lite folosește ancora 3190/4M aleasă anterior pentru a evita comparația saturată. Sunt configurații relative distincte, nu aceeași scară Elo umană ori un câștig al candidatului. Păstrați adaptarea colectorului, identitățile sursei/claselor, rezultatele originale, sensibilitatea la partide neterminate și intervalul pe familii structurale lângă rezultate. Nu combinați lotul nou cu estimări anterioare.
+Recalibrarea istorică 0.18.0 rămâne în `C:\work\sah\.studii\capture-profile\measurement`; folosește ancorele originale 1500/6k Native și 3190/4M Lite și nu se combină cu măsurarea 0.18.1.
 
-Reevaluarea încheiată arată saturație la Basic și multe partide Lite cenzurate. Estimarea de verosimilitate maximă cu numai înfrângeri sau numai victorii nu este rating finit, iar bootstrapul degenerat nu se prezintă ca interval de încredere fiabil. Păstrați ieșirea matematică originală pentru replay, afișând estimarea ca indisponibilă. Loturile viitoare cer pilot separat, cu eligibilitatea ancorei și cenzurării stabilită înaintea rezultatelor finale. Punctul finit calculat dintr-un subset mic încheiat rămâne diagnostic; plafonul și rezultatele neterminate nu se reetichetează după observarea scorului.
+### Rularea sursei curente 0.18.1
+
+Recalibrarea din 2026-12-01 folosește commitul publicat `17c402eed06f59a5c120376dbbd4b02c20092790`. Recepțiile brute, registrele puzzle, identitățile și rapoartele sunt în `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/README.md`. Lotul are 96 de partide: 12 familii de deschideri deja consultate, cu culori inversate pentru toate cele patru profiluri. Native joacă împotriva Stockfish 19 la UCI_Elo nominal 1500/6.000 noduri; Lite folosește WASM fixat la 200.000 noduri solicitate contra aceluiași executabil la 2600/6.000 noduri. Sunt ancore relative distincte, nu o scară Elo umană comună.
+
+| Profil | V/R/Î finalizate | Neterminate | Punct relativ la ancoră | Interval 95% pe familii |
+|---|---:|---:|---:|---:|
+| Basic | 1 / 0 / 22 | 1 | 963 | −∞…1.268 |
+| Advanced | 8 / 0 / 14 | 2 | 1.403 | 1.220…1.589 |
+| Hard | 9 / 1 / 7 | 7 | 1.541 | 1.268…1.780 |
+| Stockfish Lite | 24 / 0 / 0 | 0 | saturat | fără estimare finită |
+
+Cele 24/24 victorii Lite arată că ancora este prea slabă pentru o estimare finită. Nu raportați infinitul ca rating și nu îl comparați direct cu Hard Native. Punctul Hard este apropiat de vechiul 1.553; intervalul larg și 7/24 neterminate nu demonstrează creștere. Toate estimările sunt diagnostice.
+
+Același commit a încercat catalogul complet de 1.238 de probleme pe profil. Acceptarea primei mutări și încheierea traseului canonic sunt măsuri distincte:
+
+| Profil | Prima mutare acceptată | Traseu complet |
+|---|---:|---:|
+| Basic | 853 / 1.238 | 772 / 1.238 |
+| Advanced | 1.114 / 1.238 | 1.066 / 1.238 |
+| Hard | 1.214 / 1.238 | 1.187 / 1.238 |
+| Stockfish Lite | 1.236 / 1.238 | 1.221 / 1.238 |
+
+Jucătorul obișnuit decide înainte să citească soluția, apoi urmează doar apărarea canonică și se oprește la prima etapă ratată. Nu este dovadă contra tuturor apărărilor legale. Hard ratează 24 de chei (5 tactică, 19 antrenament); Lite găsește cheia în 23/24. Lotul fixat servește lecțiilor transferabile, nu mapării ID–mutare.
+
+Cele 17 divergențe Lite au fost redate cu Stockfish 19, FEN și prefix exacte, adâncime 14, MultiPV 4, un fir și Hash 128 MiB. Mutarea redactată este în primele trei în 16/17 cazuri. La adâncime 18, `tactic-056` este prima (+524 cp, WDL 1000/0/0), iar apărarea `training-007` câștigă (+269 cp, WDL 1000/0/0), deși alta este mai bună (+423 cp). Nicio problemă nu a fost dovedită imposibilă sau eliminată. Cifra veche 1.221/1.238 rămâne scorul traseului canonic. Componenta admite acum alternativa numai când câștigul material net imediat atinge ținta pozitivă redactată și rezistă fiecărei replici legale; altfel păstrează etapele intermediare. Dovezile sunt în `SAH_STUDY_ROOT/.studii/puzzle-oracle-feedback-20261201/README.md`; numere noi cer o rulare nouă.
+
+[`FourProfileCalibrationSuite`](../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) a trecut 69 verificări, fără eșecuri/erori, cu 2 probe native opționale omise. A redat cele 96 de istorii și recalculat puzzle-urile/ratingurile. Matricea separată `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/reports/current-main-regressions.html` consemnează șapte aserțiuni deschise în Indiana regelui, Scoțiană, Ruy Lopez și navigarea analizei; 18 aserțiuni de documentație au trecut. Insetul titlului este reparat prin politica comună și `NavigationGovernanceTest`, dar matricea completă nu a fost rerulată. Maven implicit rulează componente/guvernanță; benchmarkurile externe sunt activate explicit în `ChessBenchmarkSuite`. Cele 23 de verificări finale sunt în `reports/final-documentation-governance.html` din aceeași colecție. Suita JVM amplă a fost oprită la poarta UI și nu constituie PASS complet.
+
+O probă cu toate rezultatele câștigate sau pierdute nu are estimare maxim-verosimilă finită; păstrați ieșirea matematică brută, dar marcați ratingul indisponibil. Loturile viitoare cer pilot separat, ancoră și criteriu de neterminare fixate înainte de rezultate.
 
 ## Recalibrarea separată a ancorei
 

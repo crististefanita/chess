@@ -60,7 +60,9 @@ public final class QuestCatalog {
 
         public boolean solves(Move attempt) {
             var after = position.play(attempt);
-            return objective == Objective.MATERIAL ? solution().equals(attempt) : after.isCheckmate();
+            return objective == Objective.MATERIAL
+                    ? solution().equals(attempt) || acceptsMaterialFinish(0, attempt, after)
+                    : after.isCheckmate();
         }
 
         public Attempt assess(Move move) { return assess(move, 0); }
@@ -71,7 +73,9 @@ public final class QuestCatalog {
             }
             var after = positionAt(stage).play(move);
             if (objective == Objective.MATERIAL) {
-                boolean solved = stage == playerMoves() - 1 && (playerMove(stage).equals(move) || preservesPayoff(after));
+                // Accept a different move only when it already secures the catalogued material floor
+                // against every legal reply. This prevents rejecting a sound, stronger engine line.
+                boolean solved = acceptsMaterialFinish(stage, move, after);
                 return new Attempt(after, after.outcome(), null, false, solved, null);
             }
             if (!after.isCheck()) return new Attempt(after, after.outcome(), null, false, false, null);
@@ -96,7 +100,7 @@ public final class QuestCatalog {
                 if (stage == playerMoves() - 1 && move.equals(finishingMove())) return this;
                 var after = positionAt(stage).play(move);
                 boolean accepted = objective == Objective.MATE ? after.isCheckmate()
-                        : stage == playerMoves() - 1 && preservesPayoff(after);
+                        : acceptsMaterialFinish(stage, move, after);
                 if (!accepted) return this;
                 var completedLine = new ArrayList<>(line.subList(0, stage * 2));
                 completedLine.add(move);
@@ -116,6 +120,17 @@ public final class QuestCatalog {
                 if (terminal(next.outcome()) || QuestPayoff.balance(next, side) < floor) return false;
             }
             return true;
+        }
+
+        private boolean acceptsMaterialFinish(int stage, Move move, ChessPosition after) {
+            if (stage == playerMoves() - 1 && playerMove(stage).equals(move)) return true;
+            var before = positionAt(stage);
+            int immediateGain = QuestPayoff.balance(after, before.turn())
+                    - QuestPayoff.balance(before, before.turn());
+            if (stage < playerMoves() - 1
+                    && !(stage == 0 && materialChange() > 0
+                    && immediateGain >= materialChange())) return false;
+            return preservesPayoff(after);
         }
 
         private static boolean terminal(ChessPosition.Outcome outcome) {

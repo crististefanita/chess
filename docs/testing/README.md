@@ -2,9 +2,21 @@
 
 ## Pe scurt
 
+| Schimbare | Începeți aici |
+|---|---|
+| Stare de domeniu sau contract de adapter | [Alegeți nivelul](#alegerea-nivelului) · [Suite JVM](#suite-jvm) |
+| Forța Native Hard | [Pași ordonați](hard-progress.md) · [Feedback curent](../feedback/hard.md) · [Transfer independent și Elo](hard-ab-elo.md) |
+| Raportare sau modificarea testelor | [Extent](#raportare-extent) · [Reper revizuit](#schimbarea-testelor-față-de-o-bază-git) |
+| Documentație | [Politică și gărzi](../governance/README.md) · [Ciclu](documentation-lifecycle.md) |
+| Distribuție | [Responsabilul release-ului](../release/README.md#calificare-și-publicare) |
+
+
 Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți dintr-o copie a sursei în TMP.
 
 - [Dovezile UI obligatorii la promovare](ui-promotion.md) leagă diff-ul efectiv revizuit de recepțiile compacte native/browser. `UiPromotionGateTest` acoperă offline respingerile și un diff valid fără UI; randarea efectivă rămâne o observație separată de platformă.
+
+<details>
+<summary>Native Hard și Lite — protocoalele măsurării</summary>
 
 - [Statusul Native Hard](hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
 - [Native A/B și Elo](hard-ab-elo.md) guvernează viteza/forța, observațiile profesorului, transferul și ratingul; algoritmul, bugetul și timpul sunt experimente separate.
@@ -15,6 +27,9 @@ Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți
 - [Studiul celor șase copii](hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
 - [Cache pe decizie](hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
 - [Curarea training-060](training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
+
+</details>
+
 - [Suite JVM](#suite-jvm) verifică regulile, adaptoarele și guvernanța fără emulator.
 - [Sanity Android](#sanity-android) și [paritate Web](#paritatea-web-a-motorului) verifică randarea, lifecycle și accesibilitatea reală.
 - [Dovezile Extent](#raportare-extent) leagă aserțiunile de rulare. [Calificarea](../release/README.md#calificare-și-publicare) guvernează promovarea.
@@ -44,7 +59,9 @@ flowchart LR
 <details>
 <summary>Legendă — nivelul testului și dovezile sunt alegeri separate</summary>
 
-Componentele exercită contracte de producție prin intrări controlate. Probele pe dispozitiv, worker împachetat și browser randat observă propriile limite; importul unei recepții nu execută din nou acea probă. Extent păstrează comparațiile și capturile efective, iar acceptanța revizuiește sursa, selecția și domeniul observat.
+- Componentele exercită contracte de producție prin intrări controlate.
+- Probele pe dispozitiv, worker împachetat și browser randat observă propriile limite; importul unei recepții nu execută din nou acea probă.
+- Extent păstrează comparațiile și capturile efective, iar acceptanța revizuiește sursa, selecția și domeniul observat.
 
 </details>
 
@@ -667,7 +684,22 @@ nu exista; citirea nu fabrică o calificare curentă. O frontieră tactică înc
 | `ChessComponentSuite` | Regulile, pozițiile și problemele, progresul, partida, deschiderile, indiciile și geometria verificată în JVM. Include contractele de accesibilitate Web rulate prin Node.js. Rulează offline. |
 | `ChessGovernanceSuite` | Boundary-urile surselor de producție, inventarul suitelor, rezultatele și diagnosticul din Extent, legăturile locale din documentație, politica AI și calificarea release-ului. |
 | `ChessBenchmarkSuite` | Stockfish, liga offline și ancora Elo. Fiecare probă pornește când primește intrările documentate. |
-| `ChessJvmSuite` | Intrarea Maven implicită. Reunește cele trei selecții într-un raport. |
+| `ChessJvmSuite` | Intrarea Maven implicită. Rulează componentele și guvernanța; benchmarkurile cu dovezi externe rămân opționale. |
+
+
+### Porțile dovezilor externe
+
+`ChessJvmSuite` exclude metodele etichetate benchmark, astfel încât rularea curată nu deschide directorul personal de studiu. În `ChessBenchmarkSuite`, probele bazate pe recepții sunt activate numai dacă proprietatea directorului de ieșire nu este goală; altfel apar ca omise, nu ca aserțiuni trecute. Odată activată, proba cere revizia și amprentele fixate separat și respinge recepțiile lipsă, străine sau modificate.
+
+| Probă | Proprietate de activare |
+|---|---|
+| Audit indicii Hard | `chess.hardHintStudy.output` |
+| Publicare ligă Hard | `chess.hardLeague.output` |
+| Studiu puzzle nativ | `chess.puzzleStudy.output` |
+| Colecția auditului indiciilor | `chess.hintAudit.output` |
+| Arhiva învățării și auditul final | `chess.learning.output` |
+
+`SuiteGovernanceTest` verifică separarea suitei implicite de benchmarkuri și porțile intrărilor. Proba fără intrări invocă și clasele cu recepții, fără proprietăți, și cere omiterea cazurilor benchmark. Protocoalele studiilor dețin argumentele suplimentare de revizie și amprentă.
 
 Din copia TMP, cu JDK 21, Maven și Node.js disponibil în PATH, rulați suita necesară.
 
@@ -678,10 +710,10 @@ mvn test '-Dtest=ChessGovernanceSuite' '-Dchess.extent=target/governance.html'
 ```
 
 - În IDE, porniți clasa suitei ca test JUnit. Pentru un singur caz, folosiți clasa sau metoda direct, de exemplu `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.
-- Folosiți un fișier Extent nou la fiecare lansare. Pentru un raport cumulat, porniți `ChessJvmSuite`.
+- Folosiți un fișier Extent nou la fiecare rulare. `ChessJvmSuite` exclude toate cazurile `benchmark`; rulați `ChessBenchmarkSuite` separat, cu intrările documentate pentru colectarea sau replay-ul dovezilor externe.
 - [Intrările JUnit](../../atf-tests/src/test/java/ro/atf/chess/suites)
 
-JUnit marchează probele de benchmark ca omise când lipsesc intrările lor. [Configurarea Stockfish, a ligii și a ancorei Elo](../board/ai-quality.md#control-la-fiecare-schimbare)
+JUnit omite probele cu dovezi externe când directorul lor de ieșire/recepții lipsește; `SuiteGovernanceTest` verifică poarta fiecărei clase sau metode. Furnizarea directorului activează proba, iar recepțiile lipsă sau modificate eșuează normal. Maven implicit nu execută metode benchmark. [Configurarea Stockfish, ligii și ancorei Elo](../board/ai-quality.md#control-la-fiecare-schimbare)
 
 `AiLeagueBenchmarkTest` joacă cele 72 de partide ale ligii într-un pool de cel mult trei workeri și verifică separat replay-ul fiecărui rezultat; folosiți o cale TSV nouă în `-Dchess.league` și un Extent nou. Astfel, testul acoperă căutările simultane și păstrarea checkpoint-urilor fiecărui joc.
 
@@ -1065,7 +1097,9 @@ flowchart LR
 <details>
 <summary>Legendă — politică comună și dovezi din adaptere</summary>
 
-Politica furnizează dimensiuni și destinații. Cazurile comune verifică ambele proiecții; capturile native și MCP verifică randarea. Regulile jocului, bugetele AI și salvarea rămân la responsabilii existenți.
+- Politica furnizează dimensiuni și destinații.
+- Cazurile comune verifică ambele proiecții; capturile native și MCP verifică randarea.
+- Regulile jocului, bugetele AI și salvarea rămân la responsabilii existenți.
 
 </details>
 

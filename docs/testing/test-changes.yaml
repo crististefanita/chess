@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-SCHEMATIC-DIAGRAM-LEGENDS
+    base: "43078942be5c82993bd04dd6ca58f76a774b3be8"
+    from: atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.MarkdownDiagramGovernanceTest#supportedDiagramsRetainTheirExplainedExecutableContent
+    contract: "Întăriți fixture-urile valide prin bullets de responsabilitate; păstrați tipurile, conținutul, etichetele și legendele adiacente. Adăugați negative independente pentru legende goale, neînchise, imbricate și în proză, cu linia sursei."
+    allowDelete: false
+
   - id: CHESS-AUTOMATION-STACK-OWNERS
     base: "3055e956a94b0207352e50ac441591c5a5196ab5"
     from: atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java

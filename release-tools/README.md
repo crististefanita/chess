@@ -31,7 +31,10 @@ flowchart LR
 <details>
 <summary>Legendă — autoritate și responsabilități</summary>
 
-RAG citează ghidurile și selectează verificările. Porțile admit dovezi verificate; scripturile execută pașii expliciți de livrare. Identitatea de semnare este încărcată neschimbată. Integrarea testelor oferă aserțiuni Extent originale fără ca JAR-ul de producție să depindă de joc sau de raportarea ATF.
+- RAG citează ghidurile și selectează verificările.
+- Porțile admit dovezi verificate; scripturile execută pașii expliciți de livrare.
+- Identitatea de semnare este încărcată neschimbată.
+- Integrarea testelor oferă aserțiuni Extent originale fără ca JAR-ul de producție să depindă de joc sau de raportarea ATF.
 
 </details>
 

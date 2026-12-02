@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import ro.atf.chess.ChessPosition.Move;
@@ -193,7 +194,7 @@ class HintAuditSessionTest {
         check.same("The PGN retains standard SAN and honestly marks an unfinished study", true, opening.pgn().contains("1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *"));
     }
 
-    @Test @Tag("benchmark")
+    @Test @Tag("benchmark") @EnabledIfSystemProperty(named="chess.hintAudit.output",matches=".+")
     void collectsShortRankedPathsAndAnIdenticalPositionBudgetGrid(Checks check) throws Exception {
         var policy = HintAuditPolicy.load(ChessYaml.resource("hint-audit.yaml"));
         String configured = System.getProperty("chess.hintAudit.output", "");

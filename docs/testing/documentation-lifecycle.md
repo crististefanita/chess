@@ -1,5 +1,7 @@
 # Ciclul documentației și al dovezilor
 
+[Regulile de redactare și navigare](../governance/README.md) dețin forma documentelor; acest ghid deține ciclul și autoritatea informației.
+
 ## Scop și autoritate
 
 Folosiți sursa live pentru comportament, un document proprietar pentru contract, o gardă executabilă pentru verificare și dovezi originale pentru execuție. Un raport generat, o structură tradusă sau o citare RAG consultativă nu înlocuiește altă verigă a acestui lanț.

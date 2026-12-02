@@ -37,7 +37,11 @@ flowchart LR
 <details>
 <summary>Legendă — analiză calculată și cunoașterea catalogului</summary>
 
-Diagrama separă analiza calculată de catalog. Web rulează local motorul fixat la cerere; adaptorul Android este validat față de propriii pini ai executabilului și datelor. Java validează redarea legală pentru ambele transporturi. Referințele memorate păstrează adâncimea și sursa inițială, fără a fi redenumite căutări noi. Verificarea Native a catalogului pe bază de dovezi este independentă de furnizorul analizei.
+- Diagrama separă analiza calculată de catalog.
+- Web rulează local motorul fixat la cerere; adaptorul Android este validat față de propriii pini ai executabilului și datelor.
+- Java validează redarea legală pentru ambele transporturi.
+- Referințele memorate păstrează adâncimea și sursa inițială, fără a fi redenumite căutări noi.
+- Verificarea Native a catalogului pe bază de dovezi este independentă de furnizorul analizei.
 
 </details>
 

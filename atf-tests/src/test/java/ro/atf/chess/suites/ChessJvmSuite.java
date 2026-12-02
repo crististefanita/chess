@@ -8,12 +8,12 @@ import org.junit.platform.suite.api.IncludeTags;
 import org.junit.platform.suite.api.SelectPackages;
 import org.junit.platform.suite.api.Suite;
 
-/** Maven entry point. Benchmarks activate only with their documented inputs. */
+/** Default Maven entry point: component and governance checks, never evidence-backed benchmarks. */
 @Suite
 @SelectPackages("ro.atf.chess")
 @IncludeClassNamePatterns("^[^$]+Test$")
 @IncludeEngines("junit-jupiter")
-@IncludeTags("component")
+@IncludeTags("component & !benchmark")
 @ConfigurationParameter(key = TestRunScope.CONFIGURATION_PARAMETER, value = "suite")
 @ConfigurationParameter(key = "chess.suite", value = "ChessJvmSuite")
 public class ChessJvmSuite { }
