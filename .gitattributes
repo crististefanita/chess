@@ -18,3 +18,4 @@ android/app/src/main/assets/stockfish/** -text whitespace=cr-at-eol
 android/app/src/main/assets/stockfish/source/*.patch -whitespace
 # The build guard compares this recipe byte-for-byte with its packaged copy.
 android/tools/Build-Stockfish.ps1 -text
+release/** -linguist-detectable
