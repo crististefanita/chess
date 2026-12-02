@@ -232,6 +232,12 @@ public final class ReleaseRag {
             new Route("atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java", RELEASE.document(), RELEASE.heading(), RELEASE.check()),
             new Route("docs/testing/README.md", "docs/testing/README.md", "## JVM suites", "ChessJvmSuite and ChessGovernanceSuite"),
             new Route("docs/README.md", "docs/README.md", "## Documentation Checks", "DocumentationGovernanceTest and ReleaseGovernanceTest"),
+            documentationRules("docs/governance/"),
+            documentationRules("atf-tests/src/test/java/ro/atf/chess/MarkdownVisualContract.java"),
+            documentationRules("atf-tests/src/test/java/ro/atf/chess/DiagramLegendContract.java"),
+            documentationRules("atf-tests/src/test/java/ro/atf/chess/DiagramLegendContractTest.java"),
+            documentationRules("atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java"),
+            documentationRules("atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java"),
             new Route("docs/code-quality.md", "docs/code-quality.md", "## Executable governance",
                     "SourceBoundaryGovernanceTest and DocumentationGovernanceTest", "## Guvernanță executabilă"),
             new Route("docs/testing/documentation-lifecycle.md", "docs/testing/documentation-lifecycle.md", "## Feedback lifecycle",
@@ -301,6 +307,12 @@ public final class ReleaseRag {
     private static Route questProgress(String path) {
         return new Route(path, "docs/testing/README.md", "## Puzzle progress",
                 "QuestStoreTest, AndroidReceiptTest and BoardSanity after restart");
+    }
+
+    private static Route documentationRules(String path) {
+        return new Route(path, "docs/governance/README.md", "## Documentation Checks",
+                "DiagramLegendContractTest, MarkdownDiagramGovernanceTest, DocumentationRoutingTest and DocumentationGovernanceTest",
+                "## Verificarea documentației");
     }
 
     private static Route audit(String path) {

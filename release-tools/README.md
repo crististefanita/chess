@@ -31,7 +31,10 @@ flowchart LR
 <details>
 <summary>Legend — authority and ownership</summary>
 
-RAG cites guidance and selects checks. Gates admit verified evidence; scripts perform explicit delivery steps. The signing identity is loaded unchanged. Test integration supplies original Extent assertions without making the production JAR depend on the game or ATF reporting.
+- RAG cites guidance and selects checks.
+- Gates admit verified evidence; scripts perform explicit delivery steps.
+- The signing identity is loaded unchanged.
+- Test integration supplies original Extent assertions without making the production JAR depend on the game or ATF reporting.
 
 </details>
 

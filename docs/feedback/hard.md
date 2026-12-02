@@ -2,17 +2,11 @@
 
 The live selector is `LEGACY`. Read the [runtime and candidate contract](../board/hard-candidates.md), then the [ordered improvement steps](../testing/hard-progress.md) and [A/B protocol](../testing/hard-ab-elo.md). Improving measured playing strength has priority over polishing an already inspected puzzle score.
 
-## Baseline review · 2026-12-01 · main 0.18.1
 
-The source-bound [four-profile refresh](../testing/four-profile-calibration.md#current-0181-source-run) measured **Hard 1,541** relative to the 1,500 Native anchor (family interval **1,268–1,780**); 7/24 games were unfinished. This does not establish an increase over the prior 1,553 point. On the 1,238 authored catalog, Hard accepted 1,214 first moves and completed 1,187 canonical routes. It missed 24 first moves: 5 tactics and 19 training. Stockfish Lite found the catalog move in 23 of those 24 positions, but that is diagnostic evidence, not a license to memorize puzzle IDs.
+## Evidence owners
 
-Fresh component benchmarks still show open playing targets: King's Indian `e6` is missed by both public hint and native Hard (chooses `Bd7`); the Scotch `Re8+` root is omitted/underrated and Review prefers a pawn grab; one Ruy Lopez comparison still presents a weak reply as an optimal playable line. These are explicit failing assertions, not a completed repair. The earlier Review-title inset defect is closed by the shared 16 dp leading/4 dp trailing inset in both adapters; `NavigationGovernanceTest` now verifies the shared contract. The complete historical regression matrix has not been rerun.
-
-## Puzzle oracle follow-up · 2026-12-01
-
-The 17 Stockfish Lite catalog-route divergences were replayed with Stockfish 19 on the exact frozen FEN and prefix at depth 14, MultiPV 4. The authored move appeared among the engine's top three for **16/17** positions. At depth 18, Stockfish ranks `tactic-056`'s authored move first (+524 cp, WDL 1000/0/0); it scores `training-007`'s authored defense as winning (+269 cp, WDL 1000/0/0), although another defense scores higher (+423 cp). No entry is proven unsolvable, so none was removed or replaced. The old **1,221/1,238** Lite completion figure remains a canonical-route receipt, not a Stockfish accuracy or validity score. Replay and raw evidence: `SAH_STUDY_ROOT/.studii/puzzle-oracle-feedback-20261201/README.md`.
-
-Material-puzzle judging now accepts a noncanonical finish only if it preserves the authored positive material target against every legal immediate reply. Before the final authored stage, only a root move whose immediate net material gain reaches that target can close the exercise; all other intermediate routes remain locked. This preserves the promotion-race regression. The focused component run passed **51/51 tests**, including all 238 canonical material routes and the saved-finish contract. A fresh four-profile puzzle replay is still needed before reporting new acceptance counts. Any future replacement needs exact-history Stockfish adjudication, difficulty-band matching, source/license provenance, and an independent catalog regression. A higher puzzle completion count alone is not Hard Elo progress. Replay and raw evidence: `SAH_STUDY_ROOT/.studii/puzzle-oracle-feedback-20261201/README.md`.
+- [Current source-qualified calibration](../testing/four-profile-calibration.md#current-0181-source-run) owns the measured ratings, first-move/full-route counts and their limits. These are source-bound observations, not a new qualified engine.
+- The same guide owns the 17-route Stockfish audit and material-alternative judging contract. The original receipts remain external; the refreshed acceptance counts are still an [open catalog gate](README.md#product-verification-priorities).
 
 ## Current priorities
 

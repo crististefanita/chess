@@ -1,5 +1,7 @@
 # Documentation and evidence lifecycle
 
+[Writing and navigation rules](../governance/README.md) own document shape; this guide owns the lifecycle and authority of its information.
+
 ## Purpose and authority
 
 Use the live source to identify behavior, one owner document to state its contract, an executable guard to test it, and original evidence to record an execution. A generated report, a translated outline or an advisory RAG citation cannot replace another link in that chain.

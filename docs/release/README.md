@@ -22,7 +22,9 @@ flowchart LR
 <details>
 <summary>Legend — candidate identity, qualification and publication</summary>
 
-The gate reconciles the candidate and required evidence; a successful build or existing report alone does not qualify a release. RAG selects affected checks and documentation, while the immutable EN/RO pair gate checks the reviewed editions. The procedure below owns signing, installation exceptions, access verification and the exact publication sequence.
+- The gate reconciles the candidate and required evidence; a successful build or existing report alone does not qualify a release.
+- RAG selects affected checks and documentation, while the immutable EN/RO pair gate checks the reviewed editions.
+- The procedure below owns signing, installation exceptions, access verification and the exact publication sequence.
 
 </details>
 

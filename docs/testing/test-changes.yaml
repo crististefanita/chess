@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-SCHEMATIC-DIAGRAM-LEGENDS
+    base: "43078942be5c82993bd04dd6ca58f76a774b3be8"
+    from: atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.MarkdownDiagramGovernanceTest#supportedDiagramsRetainTheirExplainedExecutableContent
+    contract: "Strengthen valid diagram fixtures to schematic ownership bullets; preserve supported types, content, edge labels and adjacent legends. Add independent negatives for empty, unclosed, nested and prose legends with actual source lines."
+    allowDelete: false
+
   - id: CHESS-AUTOMATION-STACK-OWNERS
     base: "c963f9a22593fc237faa09259e3ec789fa4782d2"
     from: atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java

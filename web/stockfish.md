@@ -39,7 +39,13 @@ sequenceDiagram
 <details>
 <summary>Legend — independent computation and state</summary>
 
-Android uses separate owners for the Native opponent, Stockfish opponent, displayed coaching and review. Web uses a revision-bound turn worker and the Stockfish broker. In Stockfish mode, the selected search root is checked against the same checkpoint and Java legal-move list before it is applied. Errors fail the bot turn closed and expose retry; they never silently substitute Native Hard. The independent Native choices remain unchanged. Replacing a displayed analysis position cancels its coaching owner; old replies cannot overwrite the new bar. Components compare each mode's route and decisions independently.
+- Android uses separate owners for the Native opponent, Stockfish opponent, displayed coaching and review.
+- Web uses a revision-bound turn worker and the Stockfish broker.
+- In Stockfish mode, the selected search root is checked against the same checkpoint and Java legal-move list before it is applied.
+- Errors fail the bot turn closed and expose retry; they never silently substitute Native Hard.
+- The independent Native choices remain unchanged.
+- Replacing a displayed analysis position cancels its coaching owner; old replies cannot overwrite the new bar.
+- Components compare each mode's route and decisions independently.
 
 </details>
 

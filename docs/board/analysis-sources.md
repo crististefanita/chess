@@ -37,7 +37,11 @@ flowchart LR
 <details>
 <summary>Legend — calculated coaching and catalog knowledge</summary>
 
-The diagram describes calculated coaching separately from catalog knowledge. Web runs its pinned engine locally on demand; the Android Stockfish adapter is validated against its own executable and data pins. Java validates legal replay for both transports. Stored references keep their original measured depth and source; they are not relabelled as new live searches. Native proof-based catalog checking is independent of the coaching provider.
+- The diagram describes calculated coaching separately from catalog knowledge.
+- Web runs its pinned engine locally on demand; the Android Stockfish adapter is validated against its own executable and data pins.
+- Java validates legal replay for both transports.
+- Stored references keep their original measured depth and source; they are not relabelled as new live searches.
+- Native proof-based catalog checking is independent of the coaching provider.
 
 </details>
 

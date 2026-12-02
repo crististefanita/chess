@@ -2,9 +2,21 @@
 
 ## Overview
 
+| Change | Start here |
+|---|---|
+| Domain state or adapter contract | [Choose the level](#choosing-the-test-level) · [JVM suites](#jvm-suites) |
+| Native Hard strength | [Ordered steps](hard-progress.md) · [Current feedback](../feedback/hard.md) · [Independent transfer and Elo](hard-ab-elo.md) |
+| Reporting or test changes | [Extent](#extent-reporting) · [Reviewed baseline](#test-changes-against-a-git-baseline) |
+| Documentation | [Policy and guards](../governance/README.md) · [Lifecycle](documentation-lifecycle.md) |
+| Distribution | [Release owner](../release/README.md#qualification-and-publication) |
+
+
 Choose the lowest test level that can observe the change. Build from an isolated source copy with an external build root.
 
 - [Mandatory UI evidence at promotion](ui-promotion.md) binds the actual reviewed diff to compact native/browser receipts. `UiPromotionGateTest` covers admission negatives and a valid no-UI diff offline; actual rendering remains a separate platform observation.
+
+<details>
+<summary>Native Hard and Lite — measurement protocols</summary>
 
 - [Measured Native Hard status](hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
 - [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
@@ -15,6 +27,9 @@ Choose the lowest test level that can observe the change. Build from an isolated
 - [Six-copy continuation study](hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
 - [Decision-local cache reuse](hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
 - [Training-060 curation](training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
+
+</details>
+
 - [JVM suites](#jvm-suites) check rules, adapters, and governance without an emulator.
 - [Android sanity](#android-sanity) and [Web parity](#web-engine-parity) cover rendering, lifecycle, and real assistive technology when needed.
 - [Extent evidence](#extent-reporting) ties assertions to the run. [Qualification](../release/README.md#qualification-and-publication) governs promotion.
@@ -44,7 +59,9 @@ flowchart LR
 <details>
 <summary>Legend — test level and evidence are separate choices</summary>
 
-Components exercise production contracts through controlled inputs. Device, packaged-worker and rendered-browser probes observe their own boundaries; importing a receipt does not execute that probe again. Extent retains actual comparisons and captures, while acceptance reviews the source, selection and observed scope.
+- Components exercise production contracts through controlled inputs.
+- Device, packaged-worker and rendered-browser probes observe their own boundaries; importing a receipt does not execute that probe again.
+- Extent retains actual comparisons and captures, while acceptance reviews the source, selection and observed scope.
 
 </details>
 
@@ -1079,7 +1096,9 @@ flowchart LR
 <details>
 <summary>Legend — shared policy and adapter evidence</summary>
 
-The policy supplies dimensions and destinations. Shared cases check both projections; native and MCP captures verify the rendered result. Game rules, AI budgets and storage remain with their existing owners.
+- The policy supplies dimensions and destinations.
+- Shared cases check both projections; native and MCP captures verify the rendered result.
+- Game rules, AI budgets and storage remain with their existing owners.
 
 </details>
 
