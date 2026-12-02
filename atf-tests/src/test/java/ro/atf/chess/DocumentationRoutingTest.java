@@ -30,9 +30,9 @@ class DocumentationRoutingTest {
     }
 
     @Test void diagramChangesSelectTheSameGuardAsTheProjectScan(Checks check) throws IOException {
-        for (String path : List.of(OWNER, "atf-tests/src/test/java/ro/atf/chess/DiagramLegendContract.java",
-                "atf-tests/src/test/java/ro/atf/chess/DiagramLegendContractTest.java",
-                "atf-tests/src/test/java/ro/atf/chess/MarkdownVisualContract.java")) {
+        for (String path : List.of(OWNER, "atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java",
+                "atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java",
+                "atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java")) {
             var inventory = ReleaseRag.inspect(ProjectRoot.locate(), List.of(path));
             check.same("The declared input has an advisory route: " + path, List.of(), inventory.needsReview());
             check.same("The exact owner names focused and project-wide legend checks", true,

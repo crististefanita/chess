@@ -66,7 +66,7 @@ final class TestChangeProof {
             }
             var owner = match.source().getJavaClass();
             if (Arrays.stream(owner.getAnnotationsByType(ExtendWith.class))
-                    .flatMap(extension -> Arrays.stream(extension.value())).noneMatch(ExtentAudit.class::equals)) {
+                    .flatMap(extension -> Arrays.stream(extension.value())).noneMatch(ro.atf.chess.audit.ExtentAudit.class::isAssignableFrom)) {
                 throw new IOException("Proof method is missing ExtentAudit: " + method);
             }
             selectors.add(selectMethod(owner, match.source().getJavaMethod()));

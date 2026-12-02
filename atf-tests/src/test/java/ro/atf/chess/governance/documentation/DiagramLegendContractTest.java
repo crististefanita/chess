@@ -1,6 +1,8 @@
-package ro.atf.chess;
+package ro.atf.chess.governance.documentation;
 
 import atf.testkit.AtfComponentTest;
+import ro.atf.chess.audit.Checks;
+import ro.atf.chess.audit.ExtentAudit;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Tag;

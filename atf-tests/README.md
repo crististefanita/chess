@@ -1,0 +1,50 @@
+# Verificarea Chess
+
+## Pe scurt
+
+Acest consumator Maven compilează nucleul comun și rulează componente JVM, guvernanță și benchmarkuri selectate explicit. ATF Reporting și Test Kit rămân biblioteci de test. [Strategie](../docs/testing/README.md) · [Arhitectură](../docs/architecture.md)
+
+## API-ul public de audit
+
+- [`audit.Checks`](src/test/java/ro/atf/chess/audit/Checks.java) înregistrează comparații, respingeri așteptate și verdicte observate originale. Aserțiunile aruncă în continuare la eșec; snapshoturile sunt imuabile, iar dovezile integrale păstrează limita existentă.
+- [`audit.ExtentAudit`](src/test/java/ro/atf/chess/audit/ExtentAudit.java) deține injectarea parametrului, fazele reale de pregătire/corp/curățare, diagnosticul și sesiunea comună. O observație sau o aserțiune numai la curățare nu califică un corp gol.
+- Pachetele noi importă aceste tipuri publice. Nu importă ajutoare din pachetul rădăcină sau tipuri de joc pentru a publica aserțiuni. Este un API local de suport pentru teste, nu o dependență a aplicației sau o bibliotecă distribuită nouă.
+- Vechile `Checks` și `ExtentAudit` din rădăcină sunt adaptoare compatibile. Nu adaugă implementări ale comparațiilor, fazelor sau publicării; extensia furnizează doar tipul și instanța parametrului vechi. Eliminați-le după migrarea ultimului consumator.
+
+```mermaid
+flowchart LR
+    Old["Teste existente din rădăcină"] -->|folosesc nume compatibile| Adapter["Adaptoare subțiri"]
+    Adapter -->|deleagă auditul| Audit["API public de audit"]
+    Docs["Guvernanța diagramelor"] -->|importă| Audit
+    Audit -->|publică comparațiile originale| Extent["ATF Reporting"]
+```
+
+<details>
+<summary>Legendă — responsabilii testelor și limita raportării</summary>
+
+- Ambele populații folosesc aceeași implementare a auditului și un singur responsabil al sesiunii pentru fiecare rădăcină JUnit. Adaptoarele păstrează selecțiile și tipurile parametrilor existenți.
+- Pachetul diagramelor deține politica Markdown și a legendelor, nu regulile jocului. Inspectorul vizual public este folosit și de verificarea amplă a documentației.
+- Extent păstrează valorile, verdictele și fazele reale. Un fixture JVM nu dovedește randarea nativă sau în browser.
+
+</details>
+
+## Suita de guvernanță focalizată
+
+`ChessDiagramGovernanceSuite` selectează cele două clase pentru diagrame și cele douăsprezece metode originale din `ro.atf.chess.governance.documentation`. Este un subset focalizat; `ChessGovernanceSuite` rămâne proprietarul primar unic, iar `ChessJvmSuite` le descoperă prin acesta.
+
+Din checkout-ul izolat, cu JDK 21, depozit Maven pregătit și un director extern de lucru:
+
+```powershell
+mvn -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/diagram-governance.html"
+```
+
+Folosiți o cale de raport nouă. Rularea subsetului și a suitei primare înseamnă două execuții cu teste suprapuse, nu acoperire suplimentară. Benchmarkurile și publicatorii nativi/browser păstrează porțile separate ale intrărilor.
+
+## Verificări de conservare
+
+- `AuditApiComponentTest` consumă API-ul din alt pachet și verifică eșecurile înregistrate, snapshoturile imuabile, limitele dovezilor, fazele reale și respingerea PASS fals.
+- `ExtentGovernanceTest` păstrează consumatorul vechi și negativele recepțiilor. Rularea consumatorilor vechi și noi în aceeași colecție verifică și sesiunea comună.
+- `SuiteGovernanceTest` verifică identitatea suitei primare, separarea benchmarkurilor și subsetul focalizat. `AuditBoundaryGovernanceTest` analizează dependențele Java, respinge sursa invalidă și exercită admiterea dovezii de înlocuire prin extensia publică.
+- Dovezile extragerii compară inventarul și rândurile originale expected/actual/verdict înainte și după mutare. Păstrați metodele și etichetele, normalizați numai schimbările declarate de pachet/parametru și respingeți orice metodă pierdută nejustificat.
+
+[Politica documentației](../docs/governance/README.md) · [Lucrul rămas](../docs/feedback/README.md)

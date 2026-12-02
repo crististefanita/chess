@@ -94,7 +94,7 @@ flowchart LR
 <details>
 <summary>Legendă — sursa, verdictul și dovada randată</summary>
 
-- [`Checks`](../atf-tests/src/test/java/ro/atf/chess/Checks.java) și [`ExtentAudit`](../atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) păstrează valorile așteptate/observate, eșecurile și fazele reale ale ciclului de viață. Pașii de aserțiuni nu sunt request-uri HTTP sau acțiuni browser sintetice.
+- [`Checks`](../atf-tests/src/test/java/ro/atf/chess/audit/Checks.java) și [`ExtentAudit`](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java) păstrează valorile așteptate/observate, eșecurile și fazele reale ale ciclului de viață. Pașii de aserțiuni nu sunt request-uri HTTP sau acțiuni browser sintetice.
 - Reporting și Test Kit sunt dependențe binare din `lib`; implementările și guvernanța lor nativă rămân la ownerul bibliotecii.
 - `ComponentQualification` verifică commitul, rularea, suita și setul exact de cazuri în Surefire și Extent. Calificarea nativă leagă suplimentar APK-ul semnat, fazele dispozitivului și PNG-urile capturate.
 - Inspecția statică a artefactului cere un profil de dovezi declarat independent. Probele browser urmăresc ownerul și disclosure-ul selectat live, nu template-urile ascunse sau altă proiecție.
@@ -122,3 +122,5 @@ flowchart LR
 3. Construiți într-un staging TMP nou. Legați de candidat recepțiile brute, selecția exactă de teste și auditul rezultat.
 4. Revizuiți sensul diagramelor, exemplele și legăturile în engleză și română. Poarta perechii protejează structura; revizuirea semantică păstrează responsabilitatea traducerii corecte.
 5. Promovați numai sursa și dovezile calificate. Mutați regula stabilă în ghidul ownerului înainte de a elimina feedback-ul închis.
+
+[API-ul public de audit și guvernanța focalizată](../atf-tests/README.md) dețin raportarea testelor între pachete.

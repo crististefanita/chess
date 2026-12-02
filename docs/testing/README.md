@@ -683,6 +683,7 @@ nu exista; citirea nu fabrică o calificare curentă. O frontieră tactică înc
 |---|---|
 | `ChessComponentSuite` | Regulile, pozițiile și problemele, progresul, partida, deschiderile, indiciile și geometria verificată în JVM. Include contractele de accesibilitate Web rulate prin Node.js. Rulează offline. |
 | `ChessGovernanceSuite` | Boundary-urile surselor de producție, inventarul suitelor, rezultatele și diagnosticul din Extent, legăturile locale din documentație, politica AI și calificarea release-ului. |
+| `ChessDiagramGovernanceSuite` | Subset Markdown/diagrame în pachet propriu, prin API-ul public de audit. Cele douăsprezece metode aparțin în continuare numai suitei primare `ChessGovernanceSuite`; nu combinați subsetul cu părintele pentru a număra o execuție suplimentară. |
 | `ChessBenchmarkSuite` | Stockfish, liga offline și ancora Elo. Fiecare probă pornește când primește intrările documentate. |
 | `ChessJvmSuite` | Intrarea Maven implicită. Rulează componentele și guvernanța; benchmarkurile cu dovezi externe rămân opționale. |
 
@@ -1128,3 +1129,5 @@ mvn -pl atf-tests -am test '-Dtest=OpeningReferenceComponentTest,HintSelectableL
 ```
 
 Compilează Android și TeaVM după modificarea codului comun. Recepțiile componentelor și compilării acoperă propriile limite; randarea APK/Web, restartul fizic și cota reală a browserului cer probe de platformă selectate separat. [Datele deschiderilor](../board/openings.md#referințe-măsurate-pentru-deschideri) · [Contractul jurnalului](../board/game-review.md#lucru-persistent-pe-fiecare-mutare)
+
+[API-ul de audit și extragerea pachetelor](../../atf-tests/README.md) definesc limita compatibilității și rularea suitei focalizate.

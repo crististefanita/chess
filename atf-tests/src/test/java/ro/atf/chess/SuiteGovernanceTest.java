@@ -62,7 +62,7 @@ class SuiteGovernanceTest {
             }
 
             var extensions = source.getJavaClass().getAnnotationsByType(ExtendWith.class);
-            if (Arrays.stream(extensions).flatMap(annotation -> Arrays.stream(annotation.value())).noneMatch(ExtentAudit.class::equals)) {
+            if (Arrays.stream(extensions).flatMap(annotation -> Arrays.stream(annotation.value())).noneMatch(ro.atf.chess.audit.ExtentAudit.class::isAssignableFrom)) {
                 unaudited.add(name(source));
             }
             if (tags.contains("web-parity")) {
@@ -105,6 +105,10 @@ class SuiteGovernanceTest {
         defaultMethods.addAll(selection(ChessGovernanceSuite.class));
         check.same("The default Maven suite contains ordinary components and governance only",
                 List.copyOf(defaultMethods), selection(ChessJvmSuite.class));
+        var focused = selection(ro.atf.chess.suites.ChessDiagramGovernanceSuite.class);
+        check.same("The focused diagram suite is a subset of its sole primary governance suite", focused,
+                selection(ChessGovernanceSuite.class).stream().filter(focused::contains).toList());
+        check.same("The focused selection retains exactly the moved methods", 12, focused.size());
         var benchmarkMethods = new TreeSet<String>(selection(ChessBenchmarkSuite.class));
         check.same("Evidence-backed benchmarks stay out of the default Maven run", List.of(),
                 selection(ChessJvmSuite.class).stream().filter(benchmarkMethods::contains).toList());
