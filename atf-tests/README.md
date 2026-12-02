@@ -1,0 +1,50 @@
+# Chess verification
+
+## Overview
+
+This Maven consumer compiles the shared game core and runs JVM components, governance and explicitly selected benchmarks. ATF Reporting and Test Kit remain test-scoped libraries. [Strategy](../docs/testing/README.md) · [Architecture](../docs/architecture.md)
+
+## Public audit API
+
+- [`audit.Checks`](src/test/java/ro/atf/chess/audit/Checks.java) records comparisons, expected rejections and original observed verdicts. Assertions still throw on failure; snapshots are immutable and full evidence retains its existing bound.
+- [`audit.ExtentAudit`](src/test/java/ro/atf/chess/audit/ExtentAudit.java) owns parameter injection, real setup/body/teardown phases, diagnostics and the shared report session. An observation or cleanup-only assertion cannot qualify an empty test body.
+- New test packages import these public types. They do not import root-package helpers or game types to publish an assertion. This is a local test-support API, not an application dependency or a new distributed library.
+- The old root-package `Checks` and `ExtentAudit` are compatibility adapters. They add no comparison, phase or publishing implementation; the extension supplies only the legacy parameter type and instance. Remove them after their last consumer migrates.
+
+```mermaid
+flowchart LR
+    Old["Existing root tests"] -->|use compatibility names| Adapter["Thin adapters"]
+    Adapter -->|delegate audit behavior| Audit["Public audit API"]
+    Docs["Diagram governance"] -->|imports| Audit
+    Audit -->|publishes original comparisons| Extent["ATF Reporting"]
+```
+
+<details>
+<summary>Legend — test owners and reporting boundary</summary>
+
+- Both test populations share one audit implementation and one report-session owner per JUnit root. The adapters preserve existing selectors and parameter types.
+- The diagram package owns Markdown and legend policy, not game rules. Its public visual inspector is also consumed by the wider documentation scan.
+- Extent records actual assertion values, verdicts and phases. A JVM fixture does not establish native or browser rendering.
+
+</details>
+
+## Focused governance suite
+
+`ChessDiagramGovernanceSuite` selects the two diagram test classes and their twelve original methods in `ro.atf.chess.governance.documentation`. It is a focused subset; `ChessGovernanceSuite` remains their sole primary owner, and `ChessJvmSuite` discovers them through that owner.
+
+From an isolated checkout with JDK 21, a prepared Maven repository and an external work directory:
+
+```powershell
+mvn -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/diagram-governance.html"
+```
+
+Use a fresh report path. Running the focused subset and its primary suite is two executions with overlapping tests, not additional coverage. Benchmarks and native/browser publishers retain their existing separate input gates.
+
+## Preservation checks
+
+- `AuditApiComponentTest` consumes the API from a foreign package and checks recorded failures, read-only snapshots, evidence bounds, real lifecycle phases and false-PASS rejection.
+- `ExtentGovernanceTest` retains the legacy consumer and receipt-negative assertions. Running old and new consumers in one collection also checks their shared session ownership.
+- `SuiteGovernanceTest` checks primary-suite identity, default/benchmark separation and the focused subset. `AuditBoundaryGovernanceTest` parses Java dependencies, rejects malformed source and exercises replacement-proof admission through the public extension.
+- Extraction evidence compares discovered methods and the original expected/actual/verdict rows before and after relocation. Preserve method names and tags, normalize only the declared package/parameter changes, and reject any unaccounted method loss.
+
+[Documentation policy](../docs/governance/README.md) · [Remaining work](../docs/feedback/README.md)

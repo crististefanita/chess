@@ -1,4 +1,4 @@
-package ro.atf.chess;
+package ro.atf.chess.governance.documentation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Renderer-neutral documentation checks derived from the ATF J0 style and diagram rules. */
-final class MarkdownVisualContract {
+public final class MarkdownVisualContract {
     private static final Pattern FENCE = Pattern.compile("^(`{3,}|~{3,})(.*)$");
     private static final Pattern LANGUAGE = Pattern.compile("[A-Za-z][A-Za-z0-9_-]*");
     private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:font|h[1-6]|span|div)\\b|\\bstyle\\s*=");
@@ -16,7 +16,7 @@ final class MarkdownVisualContract {
 
     private MarkdownVisualContract() { }
 
-    static List<String> inspect(List<String> lines) {
+    public static List<String> inspect(List<String> lines) {
         var failures = new ArrayList<String>();
         for (int index = 0; index < lines.size(); index++) {
             String line = lines.get(index).strip();

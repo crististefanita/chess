@@ -1,4 +1,84 @@
 testChanges:
+  - id: CHESS-AUDIT-EXTRACTION-01
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/Checks.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/contract/AuditApiComponentTest.java
+    test: ro.atf.chess.audit.contract.AuditApiComponentTest#recordsComparisonsRejectionsAndOriginalVerdicts
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: false
+
+  - id: CHESS-AUDIT-EXTRACTION-02
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    test: ro.atf.chess.ExtentGovernanceTest#extentReflectsRealJUnitOutcomesAndKeepsTheAssertionRows
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: false
+
+  - id: CHESS-AUDIT-EXTRACTION-03
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/MarkdownVisualContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: true
+
+  - id: CHESS-AUDIT-EXTRACTION-04
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/DiagramLegendContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#rejectsEmptyOrStructurallyIncompleteLegends
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: true
+
+  - id: CHESS-AUDIT-EXTRACTION-05
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#supportedDiagramsRetainTheirExplainedExecutableContent
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: true
+
+  - id: CHESS-AUDIT-EXTRACTION-06
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/DiagramLegendContractTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#rejectsProseTablesAndCodeAtTheirActualSourceLine
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: true
+
+  - id: CHESS-AUDIT-EXTRACTION-07
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#currentDocumentationResolvesEveryLocalTargetAndHeading
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: false
+
+  - id: CHESS-AUDIT-EXTRACTION-08
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java
+    test: ro.atf.chess.DocumentationRoutingTest#diagramChangesSelectTheSameGuardAsTheProjectScan
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: false
+
+  - id: CHESS-AUDIT-EXTRACTION-09
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: false
+
+  - id: CHESS-AUDIT-EXTRACTION-10
+    base: "560383072ac8820fffadc0fc2f8de1f05d83b3fa"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeProof.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java
+    test: ro.atf.chess.AuditBoundaryGovernanceTest#replacementProofCanUseAPublicAuditConsumer
+    contract: "Preserve original assertions and Extent lifecycle while extracting the public audit boundary and diagram governance; keep twelve moved methods in their sole primary suite, and verify public/legacy failure and replacement-proof behavior."
+    allowDelete: false
+
   - id: CHESS-SCHEMATIC-DIAGRAM-LEGENDS
     base: "43078942be5c82993bd04dd6ca58f76a774b3be8"
     from: atf-tests/src/test/java/ro/atf/chess/MarkdownDiagramGovernanceTest.java

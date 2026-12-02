@@ -1,4 +1,4 @@
-package ro.atf.chess;
+package ro.atf.chess.governance.documentation;
 
 import java.util.List;
 import java.util.regex.Pattern;

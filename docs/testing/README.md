@@ -680,6 +680,7 @@ does not replace independent Stockfish quality checks or paired-game Elo measure
 |---|---|
 | `ChessComponentSuite` | Rules, positions and puzzles, progress, games, openings, hints, and geometry verified in the JVM. Includes Web accessibility contracts run through Node.js. Runs offline. |
 | `ChessGovernanceSuite` | Production source boundaries, suite inventory, Extent results and diagnostics, local documentation links, AI policy, and release qualification. |
+| `ChessDiagramGovernanceSuite` | Focused Markdown/diagram subset in its own package, through the public audit API. Its twelve methods still belong only to the primary `ChessGovernanceSuite`; do not combine this subset with its parent to count another execution. |
 | `ChessBenchmarkSuite` | Stockfish, the offline league, and the Elo anchor. Each probe starts when given its documented inputs. |
 | `ChessJvmSuite` | The default Maven entry point. Runs components and governance; evidence-backed benchmarks stay opt-in. |
 
@@ -1127,3 +1128,5 @@ mvn -pl atf-tests -am test '-Dtest=OpeningReferenceComponentTest,HintSelectableL
 ```
 
 Compile both Android and TeaVM after shared-code changes. Component and compilation receipts establish their own boundaries; APK/Web rendering, physical restart and quota behavior in a real browser require separately selected platform evidence. [Opening data](../board/openings.md#measured-opening-references) · [Journal contract](../board/game-review.md#persistent-per-move-work)
+
+[Audit API and package extraction](../../atf-tests/README.md) define the compatibility boundary and focused-suite execution.

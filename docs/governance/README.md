@@ -62,4 +62,4 @@ Check information ownership, example fidelity, rendering, and command results.
 
 [Documentation lifecycle](../testing/documentation-lifecycle.md) governs feedback cleanup, historical paths and the separate authority of source, tests, RAG and execution evidence.
 
-[DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/DiagramLegendContractTest.java) preserves localized bullet legends, source-line diagnostics, matching fences and read-only inspection. Negative cases cover empty, expanded, nested and unclosed legends, prose, tables and code. `DocumentationGovernanceTest` applies the same contract to authored guides; it does not inspect immutable historical release receipts.
+[DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) preserves localized bullet legends, source-line diagnostics, matching fences and read-only inspection. Negative cases cover empty, expanded, nested and unclosed legends, prose, tables and code. `DocumentationGovernanceTest` applies the same contract to authored guides; it does not inspect immutable historical release receipts.

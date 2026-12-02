@@ -1,6 +1,7 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import ro.atf.chess.governance.documentation.MarkdownVisualContract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
@@ -44,7 +45,7 @@ class DocumentationGovernanceTest {
     @Test void currentDocumentationResolvesEveryLocalTargetAndHeading(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
         Path readme = root.resolve("README.md");
-        var documents = new ArrayList<>(List.of(readme, root.resolve("release/README.md"), root.resolve("release-tools/README.md"),
+        var documents = new ArrayList<>(List.of(readme, root.resolve("atf-tests/README.md"), root.resolve("release/README.md"), root.resolve("release-tools/README.md"),
                 root.resolve("release-tools/.atf-signing/README.md")));
         WEB_GUIDES.stream().map(root::resolve).forEach(documents::add);
         try (var libraries = Files.newDirectoryStream(root.resolve("lib"), "README*.md")) {
@@ -75,7 +76,7 @@ class DocumentationGovernanceTest {
 
     @Test void authoredGuidesKeepPortableMarkdownAndExplainedDiagrams(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
-        var documents = new ArrayList<>(List.of(root.resolve("README.md"), root.resolve("release-tools/README.md"),
+        var documents = new ArrayList<>(List.of(root.resolve("README.md"), root.resolve("atf-tests/README.md"), root.resolve("release-tools/README.md"),
                 root.resolve("release-tools/.atf-signing/README.md")));
         WEB_GUIDES.stream().map(root::resolve).forEach(documents::add);
         for (String directory : List.of("docs", "lib")) {

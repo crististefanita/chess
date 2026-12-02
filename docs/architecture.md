@@ -94,7 +94,7 @@ flowchart LR
 <details>
 <summary>Legend — source, verdict and rendered evidence</summary>
 
-- [`Checks`](../atf-tests/src/test/java/ro/atf/chess/Checks.java) and [`ExtentAudit`](../atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) retain expected/actual values, failures and the real lifecycle phases. Assertion steps are not synthetic HTTP requests or browser actions.
+- [`Checks`](../atf-tests/src/test/java/ro/atf/chess/audit/Checks.java) and [`ExtentAudit`](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java) retain expected/actual values, failures and the real lifecycle phases. Assertion steps are not synthetic HTTP requests or browser actions.
 - Reporting and Test Kit are binary dependencies from `lib`; their implementations and native governance remain at their library owner.
 - `ComponentQualification` checks commit, run, suite and the exact testcase set in Surefire and Extent. Native qualification additionally binds the signed APK, device phases and captured PNGs.
 - Static artifact inspection needs an independently declared evidence profile. Browser checks address the live selected owner and disclosure, not hidden templates or another projected view.
@@ -122,3 +122,5 @@ flowchart LR
 3. Build in a fresh TMP staging area. Keep raw receipts, the exact test selection and audit output tied to that candidate.
 4. Review diagram meaning, examples and links in English and Romanian. The paired gate protects structure; semantic review still owns translation accuracy.
 5. Promote only qualified source and evidence. Move a stable rule into its owner guide before removing the resolved feedback item.
+
+[Public audit API and focused governance](../atf-tests/README.md) own cross-package test reporting.
