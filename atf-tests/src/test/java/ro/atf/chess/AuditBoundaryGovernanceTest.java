@@ -38,7 +38,7 @@ class AuditBoundaryGovernanceTest {
         for (String area : List.of("audit", "governance/documentation")) {
             try (var files = Files.walk(root.resolve(area))) {
                 var sources = files.filter(p -> p.toString().endsWith(".java"))
-                        .filter(p -> !area.equals("audit") || p.getParent().equals(root.resolve(area))).toList();
+                        .filter(p -> !area.equals("audit") || !p.startsWith(root.resolve("audit/contract"))).toList();
                 check.same("The boundary has actual Java sources: " + area, true, sources.size() >= 2);
                 for (var file : sources) {
                     for (String dependency : dependencies(Files.readString(file), area.equals("audit"))) {
@@ -48,6 +48,11 @@ class AuditBoundaryGovernanceTest {
             }
         }
         check.same("Public audit and extracted governance are independent of root helpers and game types", List.of(), failures);
+        var guidance = ro.atf.chess.release.ReleaseRag.inspect(ProjectRoot.locate(),
+                List.of("atf-tests/src/test/java/ro/atf/chess/audit/Checks.java"));
+        check.same("Audit changes cite the public owner and both consumer proofs", true, guidance.citations().stream()
+                .anyMatch(c -> c.path().equals("atf-tests/README.md") && c.check().contains("AuditApiComponentTest")
+                        && c.check().contains("ExtentGovernanceTest")));
     }
 
     @Test void dependencyInspectionRejectsImportsAndQualifiedTypesButIgnoresText(Checks check) throws IOException {
