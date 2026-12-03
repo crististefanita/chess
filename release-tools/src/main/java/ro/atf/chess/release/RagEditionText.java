@@ -40,6 +40,12 @@ final class RagEditionText {
                     "## Paired games and Elo",
                     "{}, {}, {}. Jocuri pereche, interval de 95%, sensibilitate la partidele neterminate și p95. Delta Elo rămâne {} până la partide jucate",
                     "## Partide pereche și Elo");
+            case MAVEN_REPOSITORY -> new Wording(
+                    "## Build și comenzi",
+                    "{} și inițializare Maven izolată cu un cititor activ al cache-ului");
+            case NODE_RECEIPTS -> new Wording(
+                    "## API-ul public de audit",
+                    "{} pentru datele TAP originale, {} și {} pentru recepțiile rulărilor");
             case RAG_CLI -> new Wording(
                     "## Build și comenzi",
                     "{}: ieșire Unicode verificată separat în JVM și PowerShell, stderr și cazuri negative cu intrări invalide");

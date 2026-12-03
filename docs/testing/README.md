@@ -704,12 +704,12 @@ nu exista; citirea nu fabrică o calificare curentă. O frontieră tactică înc
 
 `SuiteGovernanceTest` verifică separarea suitei implicite de benchmarkuri și porțile intrărilor. Proba fără intrări invocă și clasele cu recepții, fără proprietăți, și cere omiterea cazurilor benchmark. Protocoalele studiilor dețin argumentele suplimentare de revizie și amprentă.
 
-Din copia TMP, cu JDK 21, Maven și Node.js disponibil în PATH, rulați suita necesară.
+Din copia TMP, cu JDK 21, Maven și Node.js disponibil în PATH, rulați suita necesară. Alocă `$mavenRepo` separat în fiecare checkout paralel. [Configurarea depozitului privat](../../release-tools/README.md#build-și-comenzi)
 
 ```powershell
-mvn test '-Dmaven.repo.local=target/maven-repo' '-Dchess.extent=target/jvm.html'
-mvn test '-Dtest=ChessComponentSuite' '-Dchess.extent=target/components.html'
-mvn test '-Dtest=ChessGovernanceSuite' '-Dchess.extent=target/governance.html'
+mvn @mavenRepo test "-Dchess.extent=$workRoot/jvm.html"
+mvn @mavenRepo test '-Dtest=ChessComponentSuite' "-Dchess.extent=$workRoot/components.html"
+mvn @mavenRepo test '-Dtest=ChessGovernanceSuite' "-Dchess.extent=$workRoot/governance.html"
 ```
 
 - În IDE, porniți clasa suitei ca test JUnit. Pentru un singur caz, folosiți clasa sau metoda direct, de exemplu `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.

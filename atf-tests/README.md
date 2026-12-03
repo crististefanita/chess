@@ -8,6 +8,7 @@ Acest consumator Maven compilează nucleul comun și rulează componente JVM, gu
 
 - [`audit.Checks`](src/test/java/ro/atf/chess/audit/Checks.java) înregistrează comparații, respingeri așteptate și verdicte observate originale. Aserțiunile aruncă în continuare la eșec; snapshoturile sunt imuabile, iar dovezile integrale păstrează limita existentă.
 - [`audit.ExtentAudit`](src/test/java/ro/atf/chess/audit/ExtentAudit.java) deține injectarea parametrului, fazele reale de pregătire/corp/curățare, diagnosticul și sesiunea comună. O observație sau o aserțiune numai la curățare nu califică un corp gol.
+- [`audit.node.NodeTapReceipt`](src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java) validează aserțiunile Node brute pentru Stockfish, Pages, layoutul analizei și bara de evaluare. [Testele unitare](src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java) verifică verdictele originale și recepțiile nevalide fără a porni Node. Rulările verifică în continuare codul de ieșire, cazurile planificate și dovezile reale de randare sau workflow.
 - Pachetele noi importă aceste tipuri publice. Nu importă ajutoare din pachetul rădăcină sau tipuri de joc pentru a publica aserțiuni. Este un API local de suport pentru teste, nu o dependență a aplicației sau o bibliotecă distribuită nouă.
 - Vechile `Checks` și `ExtentAudit` din rădăcină sunt adaptoare compatibile. Nu adaugă implementări ale comparațiilor, fazelor sau publicării; extensia furnizează doar tipul și instanța parametrului vechi. Eliminați-le după migrarea ultimului consumator.
 

@@ -1,12 +1,10 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import ro.atf.chess.audit.node.NodeTapReceipt;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,7 +21,6 @@ import org.junit.jupiter.api.io.TempDir;
 @ExtendWith(ExtentAudit.class)
 class ChessWebStockfishTransportTest {
     @TempDir Path output;
-    static final ObjectMapper JSON = new ObjectMapper();
     static final List<String> SCRIPTS = List.of("stockfish-client.test.mjs", "stockfish-broker.test.mjs", "stockfish-analysis.test.mjs", "stockfish-presentation.test.mjs", "stockfish-journal.test.mjs");
 
     @Test void nativeNodeAssertionsAreAuditableInExtent(Checks c) throws Exception {
@@ -44,29 +41,10 @@ class ChessWebStockfishTransportTest {
         c.same("Native runner completes within its bounded timeout", true, finished);
         var tap = Files.readString(output.resolve("transport.tap"));
         c.same("Original Node process exit", 0, process.exitValue());
-        var rows = read(tap, run, inventory);
+        var rows = NodeTapReceipt.read(tap, run, inventory);
         c.same("Native assertion evidence is nonempty", true, !rows.isEmpty());
         for (var row : rows) c.observed(row.get("case").asText() + " · " + row.get("name").asText()
                 + " · " + row.get("location").asText(), row.get("expected").asText(), row.get("actual").asText(), row.get("passed").booleanValue());
-    }
-
-    static List<JsonNode> read(String tap, String run, Set<String> expectedCases) throws Exception {
-        var rows = new ArrayList<JsonNode>(); var counts = new HashMap<String, Integer>(); var passed = new LinkedHashSet<String>();
-        for (String text : tap.split("\\R")) {
-            if (text.matches("^ok [0-9]+ - .+$")) passed.add(text.replaceFirst("^ok [0-9]+ - ", ""));
-            int at = text.indexOf("# ATF_ASSERT "); if (at < 0) continue;
-            var row = JSON.readTree(text.substring(at + "# ATF_ASSERT ".length()).replaceAll("\\\\([\\\\#])", "$1"));
-            String name = row.path("case").asText(); int next = counts.getOrDefault(name, 0) + 1;
-            if (row.path("schema").asInt() != 1 || !run.equals(row.path("runId").asText()) || !expectedCases.contains(name)
-                    || !row.path("index").isIntegralNumber() || row.path("index").asInt() != next
-                    || !row.path("expected").isTextual() || !row.path("actual").isTextual() || !row.path("passed").isBoolean()
-                    || !row.path("name").isTextual() || !row.path("location").isTextual() || row.path("location").asText().isBlank())
-                throw new IllegalArgumentException("Foreign, missing or duplicate assertion evidence");
-            rows.add(row); counts.put(name, next);
-        }
-        if (!counts.keySet().equals(expectedCases) || !passed.equals(expectedCases))
-            throw new IllegalArgumentException("A required native case has no assertion evidence or did not pass");
-        return List.copyOf(rows);
     }
 
     @Test
@@ -82,7 +60,7 @@ class ChessWebStockfishTransportTest {
         if (!done) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS); }
         c.same("Real compiled Web integration completes", true, done);
         c.same("Real WASM runner exits successfully", 0, process.exitValue());
-        for (var row : read(Files.readString(log), run, Set.of("Compiled Web ports use the real pinned WASM for hints, openings and persisted review")))
+        for (var row : NodeTapReceipt.read(Files.readString(log), run, Set.of("Compiled Web ports use the real pinned WASM for hints, openings and persisted review")))
             c.observed(row.get("case").asText() + " · " + row.get("name").asText() + " · " + row.get("location").asText(),
                     row.get("expected").asText(), row.get("actual").asText(), row.get("passed").booleanValue());
     }
@@ -90,11 +68,11 @@ class ChessWebStockfishTransportTest {
     @Test void refusesForeignEmptyAndReplacedReceipts(Checks c) throws Exception {
         String row = "# ATF_ASSERT {\"schema\":1,\"runId\":\"run\",\"case\":\"fixture\",\"index\":1,\"name\":\"comparison\",\"location\":\"fixture.test.mjs:4\",\"expected\":\"a\\#b\",\"actual\":\"a\\#b\",\"passed\":true}";
         String good = "ok 1 - fixture\n" + row;
-        c.same("TAP hash escaping is decoded once", "a#b", read(good, "run", Set.of("fixture")).get(0).get("actual").asText());
+        c.same("TAP hash escaping is decoded once", "a#b", NodeTapReceipt.read(good, "run", Set.of("fixture")).get(0).get("actual").asText());
         for (String bad : List.of("ok 1 - fixture", good.replace("\"run\"", "\"other\""), good + "\n" + row,
                 good.replace("\"index\":1", "\"index\":2"), good.replace("\"passed\":true", "\"passed\":\"true\"")))
-            c.rejects("No zero-assertion or substituted green receipt", IllegalArgumentException.class, () -> read(bad, "run", Set.of("fixture")));
-        var falseRow = read(good.replace("\"passed\":true", "\"passed\":false"), "run", Set.of("fixture")).get(0);
+            c.rejects("No zero-assertion or substituted green receipt", IllegalArgumentException.class, () -> NodeTapReceipt.read(bad, "run", Set.of("fixture")));
+        var falseRow = NodeTapReceipt.read(good.replace("\"passed\":true", "\"passed\":false"), "run", Set.of("fixture")).get(0);
         c.same("A native failure is never recomputed from matching display strings", false, falseRow.get("passed").booleanValue());
     }
 

@@ -106,7 +106,7 @@ rescrieți un artefact calificat.
    Când se schimbă ediția, verificați APK-ul complet din README-ul EN de pe
    `main` și confirmați că ruta RO indică aceeași ediție.
 
-Construiți cele două worktree-uri secvențial când folosesc același depozit Maven local: inițializarea de la root instalează binarele ATF, iar Windows poate bloca un JAR deja încărcat de celălalt JVM. Directoarele target independente nu izolează acel depozit. Buildurile paralele cer depozite locale pregătite separat și proveniență verificată a bibliotecilor.
+Alocă un [depozit Maven privat](../../release-tools/README.md#build-și-comenzi) pentru fiecare worktree candidat înaintea comenzilor secvențiale. Checkout-urile pot citi simultan același cache populat, iar fiecare instalează bibliotecile ATF în depozitul său privat.
 
 ```powershell
 java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
@@ -200,8 +200,8 @@ pentru controalele de documentație, release și Extent.
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
-mvn test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
-mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+mvn @mavenRepo test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
+mvn @mavenRepo test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
 java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
 
@@ -215,7 +215,7 @@ Preflight cere commitul sursei așteptate și ID-ul execuției declarat în cele
 $runId = [guid]::NewGuid().ToString('N')
 $commit = git rev-parse HEAD
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot (Join-Path $env:TEMP "chess-web-qualification-$runId")
-mvn -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
+mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
   "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" `
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Mutați recepțiile Surefire ale suitei în $componentReceipts înainte de publicarea Android.

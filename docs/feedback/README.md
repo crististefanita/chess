@@ -10,8 +10,7 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P2 | Build · cititori simultani Windows | Bootstrapul Maven repetat reinstalează dependențe neschimbate în timp ce JVM-urile de măsurare le țin deschise. | Refolosiți JAR/POM identice verificate sau izolați repository-ul; testați cititori activi, intrări schimbate și dependențe absente fără oprirea măsurării. |
-| P2 | Verificare · responsabilitățile rămase ale pachetelor | Domeniile rămase în pachetul rădăcină încă împart adaptoare compatibile și ajutoare locale. | Extrageți următorul domeniu coerent, păstrați selecțiile/aserțiunile și comportamentul fără intrări și comparați rândurile Extent originale. Eliminați adaptorul doar după migrarea ultimului consumator; acceptarea nativă rămâne separată. |
+| P2 | Verificare · proprietarii scenariilor rămase | Cititorul de recepții Node are propriul pachet de audit. Adaptoarele browser și JVM încă folosesc descoperirea rădăcinii și ajutoare specifice rulării. | Extrage următorul domeniu coerent cu aceiași selectori, aceleași dovezi native și același comportament la intrări opționale. Păstrează adaptoarele până migrează ultimul consumator. |
 
 ## Priorități de verificare a produsului
 

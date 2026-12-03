@@ -48,8 +48,12 @@ Datele de test păstrează argumentele comenzii reprezentabile în pagina de cod
 
 Construiește într-un worktree extern sub `C:\work\sah`, cu propriul repository Maven. `package` produce JAR-ul simplu și dependența runtime fixată în `target/lib`; manifestul JAR identifică `ReleaseGate` și acea dependență relativă.
 
+Folosește câte un depozit Maven nou și inscriptibil pentru fiecare checkout paralel. Maven 3.9+ poate citi un cache existent ca rezervă și scrie în depozitul privat. Folosește `-o` doar cu un cache deja populat. Omite `-CacheRepository` dacă pornești fără cache local. Bootstrapul din rădăcină instalează în continuare JAR-urile și POM-urile urmărite din `lib/` în depozitul privat. Un artefact urmărit lipsă blochează buildul chiar dacă depozitul de rezervă are o copie mai veche. Refolosește aceleași argumente pentru comenzile secvențiale din același checkout. [Teste de argumente](scripts/tests/MavenRepositoryArguments.Tests.ps1)
+
 ```powershell
-mvn -pl release-tools -am package
+$cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
+$mavenRepo = @(./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot -CacheRepository $cache)
+mvn @mavenRepo -pl release-tools -am package
 $version = ([xml](Get-Content -Raw pom.xml)).project.version
 $releaseJar = "release-tools/target/chess-release-tools-$version.jar"
 java -jar $releaseJar links README.md
