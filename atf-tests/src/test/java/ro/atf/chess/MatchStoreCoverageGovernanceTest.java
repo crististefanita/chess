@@ -2,7 +2,7 @@ package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
 import java.util.List;
-import javax.xml.parsers.DocumentBuilderFactory;
+import atf.governance.xml.XmlDocuments;
 import javax.xml.xpath.XPathFactory;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -15,9 +15,7 @@ import ro.atf.chess.audit.ExtentAudit;
 @ExtendWith(ExtentAudit.class)
 class MatchStoreCoverageGovernanceTest {
     @Test void checkedInProfileKeepsThePersistenceMeasureOptInAndOwned(Checks check) throws Exception {
-        var parser = DocumentBuilderFactory.newDefaultInstance();
-        parser.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        var pom = parser.newDocumentBuilder().parse(ProjectRoot.locate().resolve("atf-tests/pom.xml").toFile());
+        var pom = XmlDocuments.parse(ProjectRoot.locate().resolve("atf-tests/pom.xml"), XmlDocuments.DtdPolicy.REJECT);
         var xpath = XPathFactory.newInstance().newXPath();
         String plugin = "/project/build/plugins/plugin[artifactId='maven-surefire-plugin']/configuration";
         String profile = "/project/profiles/profile[id='coverage-audit']";
