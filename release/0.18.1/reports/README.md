@@ -6,6 +6,8 @@ The signed patch preserves completed Stockfish comparisons across a real process
 
 ## Acceptance
 
+Download the relevant Extent HTML from GitHub and open it locally. In **TEST BODY → Assertions**, read the expected value, observed value and verdict. Open the linked execution or original receipt archive when reconciling identity or replaying the observation offline.
+
 | Evidence | Result and scope |
 |---|---|
 | [Components](components.html) | 828 passed, zero failures or skips; original frozen application source. |
@@ -21,6 +23,16 @@ The signed patch preserves completed Stockfish comparisons across a real process
 | [Promotion regression](promotion-regression.html) · [new negatives](promotion-updates.html) | 18 regression cases and 3 focused checks passed. Native row order and JSON preview formatting remain strict; changed values and reordered steps fail. |
 | [Web request governance](web-request-governance.html) | 2 tests execute the production parser against the actual request and LF/CRLF, extra-row, duplicate and malformed-input controls. |
 
+### Execution identities and replacement proofs
+
+| Evidence | What it records |
+|---|---|
+| [Preflight execution](governance-execution.json) · [replacement proof](governance.html.proof.html) | The reviewed Git baseline, changed-test decisions and the specific replacement methods that ran. |
+| [Game Review execution](game-review-execution.json) · [signed recovery execution](signed-review-execution.json) | Native phase and process identity, including the separately observed signed APK. |
+| [Analysis execution](analysis-compact-execution.json) · [tool source](analysis-tool-source.json) · [replay execution](replay-compact-execution.json) | Compact Android collection identities and the source of the audit tooling. |
+| [Web profile](web-profile.json) · [source equivalence](web-source-equivalence.json) | Browser viewport and text profile plus the relationship to the served production bundle. |
+| [Publication execution](publication-governance-execution.json) · [EN proof](publication-governance-en.html.proof.html) · [RO proof](publication-governance-ro.html.proof.html) | The checked publication revisions and the comparison rows behind the Git review in each edition. |
+
 ## Provenance and offline audit
 
 The application producer is `7c71dc5e13eed97193732806634c0b4adb42686e`. Native test-oracle and qualification-tool revisions are recorded separately in the receipts. Shared application inputs and generated target resource symbols are byte-identical. [Source continuity](source-continuity.json) · [Qualification](qualification.json) · [Build](build-artifact.json) · [Signing continuity](signing-transition.json)
@@ -29,7 +41,8 @@ The exact signed package keeps the previous certificate, version code 43, min AP
 
 - Read the self-contained Extent reports first; original captures, expected/actual values and diagnostics are embedded.
 - Use the [archive inventory](receipt-archives.json) for independent offline reconciliation: [JVM XML](component-receipts.zip), [native receipts](native-receipts.zip) and [browser observations](web-receipts.zip). The APK is downloaded separately from the release asset and supplies `distribution.apk` when replaying the signed collection.
-- [Preflight gate](preflight-gate.txt) · [Qualification gate](qualification-gate.txt) · [Release procedure](../../../docs/release/README.md). Failed attempts remain external under `C:\work\sah\.studii\release-0.18.1`; they are not admitted as passing evidence.
+- The [GitHub release receipt](github-release.json) records the tag, source commit and published asset identity.
+- [Preflight gate](preflight-gate.txt) · [Qualification gate](qualification-gate.txt) · [Release procedure](../../../docs/release/README.md). Only accepted evidence belongs in this edition.
 
 ## Publication
 

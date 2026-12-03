@@ -215,5 +215,6 @@ flowchart LR
 | How do the engine, adapters and sessions fit together? | [Architecture atlas](docs/architecture.md) |
 | How are rules, puzzles and learning state defined? | [Board and learning](docs/board/README.md) |
 | Which checks and receipts establish acceptance? | [Testing strategy](docs/testing/README.md) · [Web build and parity](web/README.md) |
-| How are artifacts qualified and published? | [Release process](docs/release/README.md) · [Release catalog](release/README.md) |
+| How are artifacts qualified and published? | [Release process](docs/release/README.md) |
+| Which artifacts are published and where can I audit them? | [Current edition and Extent reports](release/README.md) |
 | Where are standards and open gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |

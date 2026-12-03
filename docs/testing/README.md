@@ -9,6 +9,7 @@
 | Reporting or test changes | [Extent](#extent-reporting) · [Reviewed baseline](#test-changes-against-a-git-baseline) |
 | Documentation | [Policy and guards](../governance/README.md) · [Lifecycle](documentation-lifecycle.md) |
 | Distribution | [Release owner](../release/README.md#qualification-and-publication) |
+| Published evidence | [Current edition and reports](../../release/README.md#published-release) |
 
 
 Choose the lowest test level that can observe the change. Build from an isolated source copy with an external build root.
@@ -67,14 +68,16 @@ flowchart LR
 
 ## Choosing the Test Level
 
-- **Component** for rules, progress, persistence, ordering, and measurable layout. Use the real store with in-memory preferences and assert observable values.
-- **Governance** for structural rules, provenance, reporting contracts, and publication. Include a negative probe when an incomplete artifact could pass.
-- **Android sanity** when behavior depends on an Activity, Android preferences, processes, native rendering, or accessibility. Keep the flow that verifies the integration missing from component coverage.
-- **Benchmark** only for comparisons with Stockfish, bot calibration, or timing measurements. Hold inputs fixed and report optional results separately.
+Start with a fixed position, a small state transition or a controlled adapter input. Reuse the exact component selector from the feature guide. Play through a complete game only when a named measurement needs its final result.
 
-Choose the lowest level that can observe the contract. Verify the rules in the
-JVM, and verify native integration and an actual process restart on Android.
-In Extent, follow the assertion, diagnostic, and checkpoint capture where needed.
+| Level | What it establishes | Typical evidence |
+|---|---|---|
+| Unit and JVM component | Legal moves, hint and replay state, recovery, lists, and layout calculations | Expected and observed values for one contract in [JVM suites](#jvm-suites) |
+| Governance | Link and edition parity, source/run identity and rejection of incomplete evidence | Positive and negative cases with [reviewed Git baseline](#test-changes-against-a-git-baseline) |
+| Android or Web sanity | Packaging, real process restart, rendered controls and actual accessibility | Small platform probe with original receipts and captures. [UI qualification](ui-promotion.md) |
+| Strength or performance | Transfer to new positions, paired Elo or timing | Declared budget, independent reference and complete measurement scope. [A/B and Elo](hard-ab-elo.md) |
+
+Use the feature guide to select a focused check and find its exact **TEST BODY → Assertions** rows. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
 ## Engine and projection
 
@@ -932,12 +935,7 @@ Verify matches, storage, and review in components. Use Android sanity for proces
 - For geometry, `GameReviewLayoutTest` checks the largest square, fixed controls, and space left for the explanation on compact and wide portrait profiles, including larger text. The same calculation positions the board in opening theory and **Why?**.
 - `GameReviewGraphLayoutTest` checks selection at each point's center on narrow graphs and long games, rounding between points, endpoints, and cases with no usable width. `GameReviewTimelineTest` checks alignment with the game, the opening label disappearing after the first navigation action, cursor bounds, jumping to a key moment, replaying the variation, and returning to the played position with history preserved.
 
-- For native integration, run `run-android-sanity.ps1 -GameReviewOnly` after building the `sanity` variant. To qualify the APK, use `-Distribution -GameReviewOnly -SourceCommit <sha>`.
-- The first phase has 23 assertions and five captures, including selection of ply 184 in the 185-ply game. The **Why?** and restore phases add seven assertions and four captures.
-- They check the full-screen window, the fixed board in both lines, and both evaluations with their depth. **Back** preserves the move and visible area of history.
-- The probe also checks cancellation, reopening after process termination, and a separate continuation with the archive intact. Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`.
-- Keep receipts and captures from all three phases together. Extent checks the common run ID, distinct PIDs on resumption, APK and device identity, and each capture fingerprint.
-- [Signing and qualification](../release/README.md#qualification-and-publication) · [Review behavior](../board/game-review.md#review-navigation-and-recommended-lines)
+- The native probe, exact APK qualification flags and Extent publication are in [Android Game Review qualification](apk-review.md#android-game-review-qualification).
 
 `GameReviewTimelineTest` covers allowed and missed mate, promotion to queen and rook, a decisive capture, a compensated exchange, unequal horizons, and invalid older lines. `MatchStoreTest` verifies bookmark restoration after reopening storage, separate continuation, and invalidation when identity changes. `AndroidReceiptTest` rejects a substituted capture, phase taken from another run, and a reported restart with the same PID.
 
