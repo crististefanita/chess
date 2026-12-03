@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-PUZZLE-FLOW-DOCUMENTATION
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#thePuzzleGuideNamesTheSmallHintAndNextComparisons
+    contract: "Verify the paired puzzle steps and their exact component selectors and Extent labels using the existing board guide guard."
+    allowDelete: false
+
+  - id: CHESS-PUZZLE-NEXT-ISOLATED-PROOF
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java
+    test: ro.atf.chess.QuestProgressTest#unlocksNextOnlyForTheCurrentSolve
+    contract: "Verify Next with four puzzle IDs, including an unrelated solve and a fresh lock after selecting the next puzzle."
+    allowDelete: false
+
   - id: CHESS-MATCH-STORE-ARCHIVE-RECOVERY
     base: "7c2ad44f939c2b160af1c66474fdd82f7b1895b4"
     from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
