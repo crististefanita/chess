@@ -6,6 +6,8 @@ Patchul semnat păstrează comparațiile Stockfish încheiate după restart real
 
 ## Acceptare
 
+Descărcați de pe GitHub raportul Extent relevant și deschideți fișierul HTML local. În **TEST BODY → Assertions** găsiți valoarea așteptată, valoarea observată și verdictul. Pentru verificarea identității sau reluarea offline, folosiți execuția asociată și arhiva recepțiilor originale.
+
 | Dovadă | Rezultat și domeniu |
 |---|---|
 | [Componente](components.html) | 828 trecute, fără eșecuri sau omiteri; sursa aplicației înghețate păstrează identitatea originală. |
@@ -21,6 +23,16 @@ Patchul semnat păstrează comparațiile Stockfish încheiate după restart real
 | [Regresia promovării](promotion-regression.html) · [controale negative noi](promotion-updates.html) | 18 cazuri de regresie și 3 verificări focalizate trecute. Ordinea nativă și formatarea JSON rămân stricte; valorile schimbate și etapele mutate sunt respinse. |
 | [Guvernanța cererii Web](web-request-governance.html) | 2 teste execută parserul real pe cererea curentă și pe cazuri LF/CRLF, rânduri suplimentare, duplicate și intrări incorecte. |
 
+### Identitățile execuțiilor și probele înlocuitoare
+
+| Dovadă | Ce conține |
+|---|---|
+| [Execuția preflight](governance-execution.json) · [probele înlocuitoare](governance.html.proof.html) | Baza Git revizuită, deciziile pentru testele schimbate și metodele înlocuitoare executate. |
+| [Execuția analizei partidei](game-review-execution.json) · [execuția recuperării semnate](signed-review-execution.json) | Identitatea fazelor și a proceselor Android, inclusiv observația separată pe APK-ul semnat. |
+| [Execuția analizei compacte](analysis-compact-execution.json) · [sursa instrumentelor](analysis-tool-source.json) · [execuția reluării](replay-compact-execution.json) | Identitatea probelor compacte Android și revizia instrumentelor de audit. |
+| [Profilul Web](web-profile.json) · [echivalența sursei](web-source-equivalence.json) | Rezoluția și mărimea textului din browser, alături de legătura cu pachetul de producție servit. |
+| [Execuția publicării](publication-governance-execution.json) · [proba EN](publication-governance-en.html.proof.html) · [proba RO](publication-governance-ro.html.proof.html) | Reviziile verificate la publicare și comparațiile din revizuirea Git pentru fiecare ediție. |
+
 ## Proveniență și audit offline
 
 Producătorul aplicației este `7c71dc5e13eed97193732806634c0b4adb42686e`. Reviziile oracolelor native și instrumentelor de calificare sunt înregistrate separat în recepții. Intrările comune ale aplicației și simbolurile generate ale resurselor țintă sunt identice. [Continuitatea sursei](source-continuity.json) · [Calificare](qualification.json) · [Build](build-artifact.json) · [Continuitatea semnării](signing-transition.json)
@@ -29,7 +41,8 @@ Pachetul semnat exact păstrează certificatul anterior, codul 43, min API 26 ș
 
 - Citiți întâi rapoartele Extent autonome; capturile originale, valorile așteptate/efective și diagnosticul sunt incluse.
 - Folosiți [inventarul arhivelor](receipt-archives.json) pentru reconciliere offline independentă: [XML JVM](component-receipts.zip), [recepții native](native-receipts.zip) și [observații browser](web-receipts.zip). APK-ul se descarcă separat din asset-ul ediției și furnizează `distribution.apk` la reluarea colecției semnate.
-- [Poarta înainte de build](preflight-gate.txt) · [Poarta calificării](qualification-gate.txt) · [Procesul de release](../../../docs/release/README.md). Încercările eșuate rămân externe sub `C:\work\sah\.studii\release-0.18.1`; nu sunt admise ca dovezi trecute.
+- [Recepția release-ului GitHub](github-release.json) consemnează tagul, commitul sursă și identitatea APK-ului publicat.
+- [Poarta înainte de build](preflight-gate.txt) · [Poarta calificării](qualification-gate.txt) · [Procesul de release](../../../docs/release/README.md). Dosarul ediției păstrează dovezile acceptate.
 
 ## Publicare
 

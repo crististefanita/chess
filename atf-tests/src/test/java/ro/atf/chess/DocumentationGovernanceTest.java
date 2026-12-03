@@ -342,6 +342,30 @@ class DocumentationGovernanceTest {
         }
     }
 
+    @Test void publishedEditionIndexesEveryRetainedEvidenceFile(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        var catalog = root.resolve("release/index.json");
+        String current = new ObjectMapper().readTree(catalog.toFile()).path("currentVersion").asText();
+        if (!current.matches("[0-9]+\\.[0-9]+\\.[0-9]+")) throw new IOException("Invalid published edition: " + current);
+
+        var edition = catalog.resolveSibling(current);
+        var reports = edition.resolve("reports");
+        check.same("The release catalog links the current evidence index", true,
+                linksTo(prose(catalog.resolveSibling("README.md")), current + "/reports/README.md"));
+        check.same("The edition notes link their own evidence index", true,
+                linksTo(prose(edition.resolve("README.md")), "reports/README.md"));
+
+        var evidenceLinks = prose(reports.resolve("README.md"));
+        try (var files = Files.list(reports)) {
+            var artifacts = files.filter(Files::isRegularFile).map(path -> path.getFileName().toString())
+                    .filter(name -> !name.equals("README.md")).sorted().toList();
+            check.same("The current evidence directory contains original Extent reports", true,
+                    artifacts.stream().anyMatch(name -> name.endsWith(".html")));
+            check.same("Every retained evidence file is linked from the edition index", List.of(),
+                    artifacts.stream().filter(name -> !linksTo(evidenceLinks, name)).toList());
+        }
+    }
+
     @Test void releaseAndTestingGuidesLeadToTheirEvidenceOwners(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
         var release = prose(root.resolve("docs/release/README.md"));
