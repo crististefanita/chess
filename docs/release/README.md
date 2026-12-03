@@ -227,8 +227,10 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification `
-  $version $commit $apk $componentReceipts $componentExtent $nativeRun $nativeExtent
+  $version $commit $apk $promotionRequest
 ```
+
+Construiește `$promotionRequest` folosind [contractul de promovare UI](../testing/ui-promotion.md). Acesta identifică recepțiile, fișierele Extent și subiecții calificării.
 
 `$nativeRun` este dosarul cu `game-review.txt`, `execution.json` și subdirectoarele
 `why` și `why-restore`. Arhivați în dosarul ediției HTML-urile și amprentele
