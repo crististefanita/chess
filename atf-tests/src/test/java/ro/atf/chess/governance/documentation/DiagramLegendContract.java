@@ -11,7 +11,11 @@ import java.util.stream.IntStream;
 /** Chess's strict localized legend grammar uses shared disclosure and physical body facts. */
 final class DiagramLegendContract {
     private static final Pattern SUMMARY = Pattern.compile("<summary>(?:Legendă|Legend)(?=[\\s·—:<])[^<]*</summary>");
-    private static final LegendBodyRules.Profile BODY = new LegendBodyRules.Profile(false, false, false, false);
+    private static final LegendBodyRules.Profile BODY = new LegendBodyRules.Profile(false, false, true, false);
+
+    // The local grammar treats headings, HTML, tables and fences as blocks at any indentation.
+    // Inline code at the beginning of an attached continuation remains part of its bullet.
+    private static final Pattern BLOCK = Pattern.compile("^(?:[<#|>]|`{3}|~{3}).*");
 
     private DiagramLegendContract() { }
 
@@ -32,7 +36,9 @@ final class DiagramLegendContract {
                 && lines.get(disclosure.end() - 1).strip().equals("</details>");
         int end = closed ? disclosure.end() - 1 : lines.size();
         var reader = new MarkdownSource.Reader();
-        String body = lines.subList(summary + 1, end).stream().map(reader::visible).collect(Collectors.joining("\n"));
+        String body = lines.subList(summary + 1, end).stream().map(reader::visible)
+                .map(line -> BLOCK.matcher(line.stripLeading()).matches() ? line.stripLeading() : line)
+                .collect(Collectors.joining("\n"));
         var analysis = LegendBodyRules.analyze(body, BODY, Set.of("-"));
         for (int relative : analysis.findings().stream().map(LegendBodyRules.BodyFinding::line).distinct().toList()) {
             int index = summary + relative;

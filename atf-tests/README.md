@@ -44,6 +44,22 @@ mvn -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.fail
 
 Folosiți o cale de raport nouă. Rularea subsetului și a suitei primare înseamnă două execuții cu teste suprapuse, nu acoperire suplimentară. Benchmarkurile și publicatorii nativi/browser păstrează porțile separate ale intrărilor.
 
+## Acoperirea persistenței
+
+Rulați dintr-un snapshot extern al sursei, cu JDK 21 și un `$workRoot` extern deja creat. Alegeți o cale Extent nouă pentru fiecare execuție.
+
+<!-- chess-pair: example -->
+```powershell
+$flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
+mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-store.html" clean verify
+```
+
+- Selecția implicită include `MatchStoreTest`, `MatchLedgerReviewTest` și `MatchStoreRecoveryTest`. Profilul folosește un singur proces Surefire și păstrează opțiunile JVM ale apelantului. `verify` aplică pragul măsurat de 167 de ramuri și 168 de linii executate în `MatchStore`.
+- Pentru a măsura un lot de comparație mai mic, setați `-Dchess.coverage.tests=<selector>` și rulați `clean test jacoco:report@match-store-coverage-report`. Pentru poarta de acoperire folosiți `clean verify` cu selecția implicită.
+- Păstrați XML-ul Surefire, Extent, timpul, fișierul `atf-tests/target/coverage/jacoco.exec`, rapoartele HTML/XML/CSV din `coverage/report` și SHA-256 pentru `target/classes/ro/atf/chess/MatchStore.class`. Comparați selectorii exacți și clasele cu octeți identici. Profilul măsoară clasa `MatchStore` propriu-zisă. Clasele imbricate, ceilalți adaptori și procesele fiu au verificări separate.
+- Cereți fișierul de execuție, clasa corespunzătoare, inventarul testelor selectate și verificarea JaCoCo reușită în jurnalul buildului. O verificare omisă înseamnă o rulare incompletă. Comparați octeți identici în probele de paritate. Când se schimbă persistența, raportați diferențele pe metode împreună cu identitățile clasei vechi și noi.
+- Componentele de recuperare acoperă scrierile refuzate, reîncercarea după redeschidere, câmpurile de arhivă corupte și reluarea unei partide cu ordine ilizibilă. Contorul de ramuri exclude tratarea excepțiilor. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java) · [Contoare JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Verificarea Maven](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html)
+
 ## Verificări de conservare
 
 - `AuditApiComponentTest` consumă API-ul din alt pachet și verifică eșecurile înregistrate, snapshoturile imuabile, limitele dovezilor, fazele reale și respingerea PASS fals.
