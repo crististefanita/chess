@@ -69,3 +69,37 @@ Logurile semnării și certificatele generate folosesc un `-WorkRoot` extern; do
 Fișierele Hard cunoscute citează [prioritatea activă](../docs/feedback/hard.md) și [protocolul componentelor, transferului și Elo pereche](../docs/testing/hard-ab-elo.md) înaintea gărzilor generice ale tablei. Intrările distincte afectate folosesc o singură citare pentru fiecare contract; proprietarii sau titlurile absente produc eroare în locul împrumutării altui paragraf.
 
 RAG este consultativ. Acoperirea înseamnă navigare, nu calificare încheiată sau Elo măsurat. [Ciclul documentației](../docs/testing/documentation-lifecycle.md) ține recepțiile încheiate în afara feedbackului activ; fișierele necunoscute necesită încă revizie. HardRagGovernanceTest și FeedbackLifecycleTest verifică aceste granițe offline.
+
+## Dovezi consultative
+
+`ReleaseRag --evidence` recalculează indicațiile din diferența Git revizuită a candidatului curat. Leagă octeții exacți din `build-artifact.json`, planul și execuția JVM înregistrată. Comanda obișnuită care primește căi rămâne disponibilă. [Testele verificării consultative](../atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java)
+
+Îngheață planul înainte de execuție. Folosește SHA-256-ul recepției de build existente, strămoșul revizuit complet și un ID nou de execuție cu 32 de caractere hexazecimale mici. Listează numele complete ale claselor JUnit selectate de RAG pentru diferența respectivă. Rulează lista completă cu `-Dtest=<clase complet calificate, separate prin virgule, în ordinea planului>`. Surefire trebuie să înregistreze selectorul exact și să producă un XML pentru fiecare clasă planificată.
+
+```yaml
+schema: 1
+candidateReceiptSha256: "<SHA-256 al fișierului build-artifact.json>"
+reviewBase: "<commitul strămoș revizuit>"
+runId: "<32 de caractere hexazecimale mici>"
+checks:
+  - ro.atf.chess.DocumentationGovernanceTest
+```
+
+Transmite commitul candidatului și ID-ul de execuție declarat prin `chess.preflight.commit` și `chess.preflight.runId` la rularea claselor selectate. Transmite și `-Dchess.rag.planSha256=<SHA-256 al fișierului exact al planului>`, astfel încât Surefire să înregistreze planul în XML-ul original. Păstrează planul și rezultatele în directoarele externe de verificare.
+
+Pune indexul recepțiilor lângă fișierele `TEST-*.xml` corespunzătoare. Înregistrează SHA-256-ul planului și al octeților compleți din fiecare recepție brută.
+
+```yaml
+schema: 1
+planSha256: "<SHA-256 al fișierului exact al planului>"
+receipts:
+  ro.atf.chess.DocumentationGovernanceTest: "<SHA-256 al recepției Surefire XML brute>"
+```
+
+```powershell
+java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
+```
+
+- `RECEIPT_MATCHED` identifică o clasă planificată ai cărei octeți originali, sursă, ID de execuție, plan și cazuri trecute coincid. Legarea candidatului consemnează și identitatea APK-ului declarată în recepția de build.
+- `OTHER_GUIDANCE | NOT_OBSERVED` acoperă recomandările rămase, inclusiv execuțiile native și comenzile din afara dovezilor JVM atașate.
+- `ADVISORY_ONLY` se aplică întregului rezultat. `ReleaseGate` deține calificarea și publicarea, inclusiv verificarea octeților APK și a dovezilor obligatorii de platformă.

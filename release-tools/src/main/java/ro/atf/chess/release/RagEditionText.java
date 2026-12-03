@@ -43,6 +43,9 @@ final class RagEditionText {
             case RAG_CLI -> new Wording(
                     "## Build și comenzi",
                     "{}: ieșire Unicode verificată separat în JVM și PowerShell, stderr și cazuri negative cu intrări invalide");
+            case RAG_EVIDENCE -> new Wording(
+                    "## Dovezi consultative",
+                    "{} și {}");
             case RAG_CATALOG -> new Wording(
                     "## Autoritatea Hard și RAG",
                     "{}, {} și {}");

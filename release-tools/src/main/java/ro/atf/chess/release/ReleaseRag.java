@@ -10,6 +10,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HexFormat;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -37,6 +38,13 @@ public final class ReleaseRag {
     }
 
     public static Inventory inspect(Path root, List<String> changedPaths) throws IOException {
+        return select(root, changedPaths).inventory();
+    }
+
+    record Selection(Inventory inventory, List<String> checks) { }
+
+    static Selection select(Path root, List<String> changedPaths) throws IOException {
+        var checks = new LinkedHashSet<String>();
         var paths = changedPaths.stream().map(path -> path.replace('\\', '/')).distinct().toList();
         var covered = new java.util.HashSet<String>();
         var result = new ArrayList<Citation>();
@@ -46,6 +54,7 @@ public final class ReleaseRag {
             if (matches.isEmpty()) continue;
             covered.addAll(matches);
             var topic = route.topic();
+            checks.addAll(topic.checks());
             String owner = topic.document();
             var document = documents.get(owner);
             if (document == null) {
@@ -59,8 +68,9 @@ public final class ReleaseRag {
             var citation = new Citation(owner, line, heading, document.sha256(), topic.render(wording.template()));
             if (!result.contains(citation)) result.add(citation);
         }
-        return new Inventory(result, paths.stream().filter(covered::contains).toList(),
+        var inventory = new Inventory(result, paths.stream().filter(covered::contains).toList(),
                 paths.stream().filter(path -> !covered.contains(path)).toList());
+        return new Selection(inventory, List.copyOf(checks));
     }
 
     private record Guidance(List<String> lines, String sha256) {
@@ -90,10 +100,27 @@ public final class ReleaseRag {
         }
     }
 
-    private static void print(String[] args, PrintWriter output) throws IOException {
+    static void print(String[] args, PrintWriter output) throws IOException {
+        if (args.length > 0 && args[0].equals("--evidence")) {
+            if (args.length != 5) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
+                    + "ReleaseRag --evidence <source-root> <build-receipt> <plan> <receipt-index>");
+            Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
+            var review = RagEvidenceReview.verify(root, Path.of(args[2]), Path.of(args[3]), Path.of(args[4]));
+            printInventory(root, review.guidance(), output);
+            output.printf("RAG_EVIDENCE | source=%s base=%s candidateReceiptSha256=%s apkSha256=%s planSha256=%s runId=%s%n",
+                    review.candidate().commit(), review.reviewBase(), review.candidateReceiptSha256(),
+                    review.candidate().apkSha256(), review.planSha256(), review.runId());
+            review.receipts().forEach(receipt -> output.printf("RECEIPT_MATCHED | %s sha256=%s cases=%d%n",
+                    receipt.suite(), receipt.sha256(), receipt.cases()));
+            output.println("OTHER_GUIDANCE | NOT_OBSERVED");
+            return;
+        }
         if (args.length < 2) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS + "ReleaseRag <source-root> <changed-path>...");
         Path sourceRoot = ReleaseWorkspace.locate(Path.of(args[0])).root();
-        var inventory = inspect(sourceRoot, List.of(args).subList(1, args.length));
+        printInventory(sourceRoot, inspect(sourceRoot, List.of(args).subList(1, args.length)), output);
+    }
+
+    private static void printInventory(Path sourceRoot, Inventory inventory, PrintWriter output) throws IOException {
         var citations = inventory.citations();
         output.println("ADVISORY_ONLY | " + RagEditionText.ADVISORY);
         if (inventory.documentationPairRequired()) {

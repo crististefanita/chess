@@ -44,7 +44,7 @@ public final class PromotionQualification {
         var before = reviewed(checkout, base, candidate.commit());
         ReleaseGate.preflight(PromotionDocument.path(parent,data,"governance"), checkout, base,
                 PromotionDocument.text(data,"preflightRunId"));
-        List<String> changed = paths(checkout, base, candidate.commit());
+        List<String> changed = GitTestChanges.changedPaths(checkout, base, candidate.commit());
         List<String> required = requiredUi(changed);
         var ui = PromotionDocument.map(data.get("ui"), "UI evidence");
         PromotionDocument.require(Set.of("analysis-compact", "replay-compact", "web-compact").containsAll(ui.keySet()),
@@ -63,7 +63,7 @@ public final class PromotionQualification {
                     PromotionDocument.path(parent,input,"extent"), scope.equals("web-compact") ? PromotionDocument.path(parent,input,"bundle") : null);
         }
         var after = reviewed(checkout, base, candidate.commit());
-        PromotionDocument.require(before.equals(after) && changed.equals(paths(checkout,base,candidate.commit())),
+        PromotionDocument.require(before.equals(after) && changed.equals(GitTestChanges.changedPaths(checkout, base, candidate.commit())),
                 "Reviewed source changed during promotion");
         ReleaseEvidence.apk(candidate, apk);
         return new Result(candidate.commit(), base, nativeResult.runId(), components, nativeResult.assertions(), changed, required);
@@ -73,10 +73,5 @@ public final class PromotionQualification {
         PromotionDocument.require(snapshot.clean() && snapshot.head().equals(commit) && !base.equals(commit),
                 "Promotion needs the clean qualified source and a distinct reviewed ancestor");
         return snapshot;
-    }
-    private static List<String> paths(Path root,String base,String commit) throws IOException {
-        // No renames: both the deletion and addition participate in scope selection.
-        return GitTestChanges.fields(GitTestChanges.command(root,"diff","--no-ext-diff","--no-textconv","--no-relative",
-                "--no-renames","--name-only","-z",base,commit,"--")).stream().distinct().sorted().toList();
     }
 }

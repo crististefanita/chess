@@ -18,14 +18,18 @@ final class PromotionDocument {
     static Map<String,Object> read(Path path) throws IOException {
         require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) && Files.size(path) <= 8 * 1024 * 1024,
                 "Missing, linked or oversized promotion input: " + path);
+        return parse(Files.readString(path, StandardCharsets.UTF_8), path.toString());
+    }
+
+    static Map<String,Object> parse(String text, String label) throws IOException {
         var options = new LoaderOptions();
         options.setAllowDuplicateKeys(false);
         options.setMaxAliasesForCollections(0);
         options.setNestingDepthLimit(24);
         options.setCodePointLimit(8 * 1024 * 1024);
         try {
-            return map(new Yaml(new SafeConstructor(options)).load(Files.readString(path, StandardCharsets.UTF_8)), path.toString());
-        } catch (RuntimeException invalid) { throw new IOException("Invalid promotion document: " + path, invalid); }
+            return map(new Yaml(new SafeConstructor(options)).load(text), label);
+        } catch (RuntimeException invalid) { throw new IOException("Invalid promotion document: " + label, invalid); }
     }
     static Map<String,Object> map(Object value, String label) throws IOException {
         require(value instanceof Map<?,?>, "Expected an object: " + label);
