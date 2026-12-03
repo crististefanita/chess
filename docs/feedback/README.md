@@ -10,7 +10,7 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P2 | Verificare · proprietarii scenariilor rămase | Cititorul de recepții Node are propriul pachet de audit. Adaptoarele browser și JVM încă folosesc descoperirea rădăcinii și ajutoare specifice rulării. | Extrage următorul domeniu coerent cu aceiași selectori, aceleași dovezi native și același comportament la intrări opționale. Păstrează adaptoarele până migrează ultimul consumator. |
+| P3 | Verificare · procesul Node pentru Stockfish | Transportul Stockfish are încă un lansator propriu și reguli specifice de intrare și captură. | Compară dovezile PASS, FAIL și cazurile cu intrări opționale înainte de a reutiliza runnerul comun. Păstrează diagnosticul original, limita de execuție și selectorul. |
 
 ## Priorități de verificare a produsului
 
