@@ -7,6 +7,7 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 
 - [Current source-qualified calibration](../testing/four-profile-calibration.md#current-0181-source-run) owns the measured ratings, first-move/full-route counts and their limits. These are source-bound observations, not a new qualified engine.
 - The same guide owns the 17-route Stockfish audit and material-alternative judging contract. The original receipts remain external; the refreshed acceptance counts are still an [open catalog gate](README.md#product-verification-priorities).
+- The [quiet history experiment](../testing/hard-stockfish-lessons.md#quiet-history-ab--2026-12-03) narrows the next target. Compare the first opposing replies and leaf values after `…e6` versus `…Bd7`, and `…Re8+` versus `…dxc3`, at the same horizon. Check a near counterexample before trying a new evaluation or frontier rule. Track the Ruy Lopez compared-reply assertion on the hint path.
 
 ## Current priorities
 
