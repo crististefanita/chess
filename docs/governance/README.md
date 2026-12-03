@@ -11,6 +11,7 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
   către testare, release și feedback. Legați tehnologiile de declarațiile POM,
   Gradle sau compilator reale; separați zonele de surse de modulele reactorului
   și dependențele runtime de uneltele de verificare.
+- **README de modul.** Fiecare modul declarat în Maven sau Gradle și fiecare zonă de surse întreținută are un `README.md` local. Descrie responsabilitățile, punctele de intrare și verificările care probează comportamentul. Leagă direct ghidul din harta de proprietari.
 - **Ghidul zonei:** responsabilitate, intrări, rezultat și limite. Puneți
   comanda lângă prerechizite și indicați dovada care confirmă rezultatul.
 - **Format:** un titlu, Markdown semantic și blocuri cu limbaj declarat.
@@ -54,6 +55,7 @@ rezultatul comenzilor. [Calificare](../release/README.md#calificare-și-publicar
 
 - `ProjectDocumentationIdentityTest` respinge vechile denumiri din textul, rutele și ancorele ghidurilor curente și rezolvă local dovezile Chess fixate în obiectele Git indicate. Păstrați tagurile/commiturile citate; un arbore exportat singur nu demonstrează proveniența istorică.
 - `AiDocumentationBudgetTest` compară introducerea indiciului și tabelul bugetului ordinar cu limitele YAML pentru căutarea ordinară și rezerva de dovadă.
+- [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java) derivă reactorul Maven și căile declarate literal în Gradle, apoi include zonele menținute Android, Chess Core și Web. Verifică numele exact, introducerea de modul și linkurile locale.
 - [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compară hărțile colapsate cu țintele Java/Android, modulele reactorului, scope-urile de test și sursele automatizării; cazurile negative resping declarații învechite și responsabilități de modul inventate.
 - Identificatorii opaci de semnare/protocol și recepțiile imuabile ale edițiilor își păstrează numele originale.
 - Sensul prozei, fidelitatea traducerii și linkurile externe străine cer în continuare revizuire; aceste verificări nu le certifică.

@@ -105,11 +105,11 @@ Zonele de surse și modulele de build au roluri diferite. Numai cele două rând
 
 | Zonă | Deține | Granița de build și verificare | Ghid responsabil |
 |---|---|---|---|
-| [chess-core](chess-core/src/main) | Reguli, poziții, căutare, cataloage YAML și progres pe identități stabile. | Surse comune compilate de cele trei builduri; componentele JVM protejează regulile și tranzițiile. | [Tabla și învățarea](docs/board/README.md) · [Evaluarea AI](docs/board/ai-quality.md) |
-| [android](android/app/src/main) | Meniuri, tablă, accesibilitate și adaptorul nativ de persistență. | Gradle `:app`; recepțiile instrumentării stabilesc comportamentul observat pe Android. | [Verificări Android](docs/testing/README.md) |
+| [chess-core](chess-core/src/main) | Reguli, poziții, căutare, cataloage YAML și progres pe identități stabile. | Surse comune compilate de cele trei builduri; componentele JVM protejează regulile și tranzițiile. | [Ghidul motorului](chess-core/README.md) · [Tabla și învățarea](docs/board/README.md) · [Evaluarea AI](docs/board/ai-quality.md) |
+| [android](android/app/src/main) | Meniuri, tablă, accesibilitate și adaptorul nativ de persistență. | Gradle `:app`; recepțiile instrumentării stabilesc comportamentul observat pe Android. | [Ghidul buildului Android](android/README.md) · [Modulul aplicației](android/app/README.md) · [Verificări Android](docs/testing/README.md) |
 | [web](web) | UI browser, stocare locală, worker de reguli și integrarea analizei Stockfish. | Build TeaVM; componentele cu mock și verificarea workerului împachetat preced acceptarea explicită în browser. | [Build Web și paritate](web/README.md) · [Stockfish](web/stockfish.md) |
-| [atf-tests](atf-tests) | Componente JVM, guvernanță și publicarea recepțiilor de platformă. | Modul `Maven`; suitele și aserțiunile importate păstrează scopul lor de verificare. | [Strategia de testare](docs/testing/README.md) |
-| [release-tools](release-tools/src/main) | Selecția ghidurilor afectate, identitatea candidatului, calificare și porți de publicare. | JAR/CLI `Maven`; guvernanța offline și promovarea candidatului folosesc dovezi separate. | [Proces de livrare](docs/release/README.md) |
+| [atf-tests](atf-tests) | Componente JVM, guvernanță și publicarea recepțiilor de platformă. | Modul `Maven`; suitele și aserțiunile importate păstrează scopul lor de verificare. | [Ghidul modulului](atf-tests/README.md) · [Strategia de testare](docs/testing/README.md) |
+| [release-tools](release-tools/src/main) | Selecția ghidurilor afectate, identitatea candidatului, calificare și porți de publicare. | JAR/CLI `Maven`; guvernanța offline și promovarea candidatului folosesc dovezi separate. | [Ghidul modulului](release-tools/README.md) · [Proces de livrare](docs/release/README.md) |
 | Dependențe | Artefacte ATF versionate, scope-uri Maven și proveniență. | Adoptare de binare JAR/POM; implementarea bibliotecilor comune rămâne la producător. | [Indexul local al bibliotecilor](lib/README.md) |
 
 </details>
