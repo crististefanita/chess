@@ -144,7 +144,7 @@ flowchart LR
 
 - **Gradle** declară `:app` și include `chess-core/src/main/java` și `chess-core/src/main/resources` în buildul Android.
 - **Maven** declară `release-tools` și `atf-tests`; compilează `release-tools/src/main/java` într-un JAR independent. Consumatorul compilează `chess-core/src/main/java` și încarcă `chess-core/src/main/resources`.
-- **Biblioteci ATF** oferă raportare, integrare JUnit și guvernanță comună în scope `test`. Governance Kit și nucleul neutru Core susțin și validatorul independent de release; nu intră în joc. [POM-ul testelor](atf-tests/pom.xml) · [POM release](release-tools/pom.xml) · [Gradle Android](android/app/build.gradle)
+- **Biblioteci ATF** oferă `atf-reporting`, `atf-test-kit`, `atf-governance-kit` și `atf-core` cu scope `test` în consumatorul de teste. Validatorul independent de release folosește și mecanismele comune de guvernanță; aceste dependențe nu intră în codul jocului. [POM-ul testelor](atf-tests/pom.xml) · [POM release](release-tools/pom.xml) · [Gradle Android](android/app/build.gradle)
 - Buildul Web pregătește aceleași resurse de catalog pentru TeaVM. Paritatea workerului compară comportamentul pachetului efectiv cu așteptările JVM; este o verificare explicită, fără a fi dedusă din sursele comune.
 - Extent înregistrează aserțiunile selectate și dovezile de platformă importate. Recepțiile absente, străine sau incomplete nu trebuie transformate în rezultate acceptate de dispozitiv/browser.
 - `ReleaseGate` verifică identitatea candidatului și dovezile publicării. Un fișier de raport nu califică singur o livrare. [Contract de livrare](docs/release/README.md)

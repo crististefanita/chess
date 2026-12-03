@@ -2794,7 +2794,7 @@ testChanges:
     contract: "Preserve paired verification for the retriever and cover both the new shared catalog and the localized text."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-01
+  - id: CHESS-SHARED-GOVERNANCE-EN-01
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/pom.xml
     replacement: atf-tests/pom.xml
@@ -2802,7 +2802,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-02
+  - id: CHESS-SHARED-GOVERNANCE-EN-02
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
@@ -2810,7 +2810,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-03
+  - id: CHESS-SHARED-GOVERNANCE-EN-03
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
@@ -2818,7 +2818,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-04
+  - id: CHESS-SHARED-GOVERNANCE-EN-04
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
@@ -2826,7 +2826,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-05
+  - id: CHESS-SHARED-GOVERNANCE-EN-05
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
@@ -2834,7 +2834,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-06
+  - id: CHESS-SHARED-GOVERNANCE-EN-06
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
@@ -2842,7 +2842,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-07
+  - id: CHESS-SHARED-GOVERNANCE-EN-07
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
@@ -2850,7 +2850,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-08
+  - id: CHESS-SHARED-GOVERNANCE-EN-08
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
@@ -2858,7 +2858,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-09
+  - id: CHESS-SHARED-GOVERNANCE-EN-09
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
@@ -2866,7 +2866,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-10
+  - id: CHESS-SHARED-GOVERNANCE-EN-10
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
@@ -2874,7 +2874,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-11
+  - id: CHESS-SHARED-GOVERNANCE-EN-11
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
@@ -2882,7 +2882,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-12
+  - id: CHESS-SHARED-GOVERNANCE-EN-12
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
@@ -2890,7 +2890,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-13
+  - id: CHESS-SHARED-GOVERNANCE-EN-13
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
@@ -2898,7 +2898,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-14
+  - id: CHESS-SHARED-GOVERNANCE-EN-14
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
@@ -2906,7 +2906,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-15
+  - id: CHESS-SHARED-GOVERNANCE-EN-15
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
@@ -2914,7 +2914,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-16
+  - id: CHESS-SHARED-GOVERNANCE-EN-16
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: pom.xml
     replacement: pom.xml
@@ -2922,7 +2922,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-17
+  - id: CHESS-SHARED-GOVERNANCE-EN-17
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: release-tools/pom.xml
     replacement: release-tools/pom.xml
@@ -2930,7 +2930,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-EN-18
+  - id: CHESS-SHARED-GOVERNANCE-EN-18
     base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
     from: release-tools/scripts/ReleaseWorkspace.ps1
     replacement: release-tools/scripts/ReleaseWorkspace.ps1
@@ -2938,7 +2938,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-01
+  - id: CHESS-SHARED-GOVERNANCE-RO-01
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/pom.xml
     replacement: atf-tests/pom.xml
@@ -2946,7 +2946,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-02
+  - id: CHESS-SHARED-GOVERNANCE-RO-02
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
@@ -2954,7 +2954,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-03
+  - id: CHESS-SHARED-GOVERNANCE-RO-03
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
@@ -2962,7 +2962,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-04
+  - id: CHESS-SHARED-GOVERNANCE-RO-04
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
@@ -2970,7 +2970,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-05
+  - id: CHESS-SHARED-GOVERNANCE-RO-05
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
@@ -2978,7 +2978,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-06
+  - id: CHESS-SHARED-GOVERNANCE-RO-06
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
@@ -2986,7 +2986,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-07
+  - id: CHESS-SHARED-GOVERNANCE-RO-07
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
@@ -2994,7 +2994,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-08
+  - id: CHESS-SHARED-GOVERNANCE-RO-08
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
@@ -3002,7 +3002,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-09
+  - id: CHESS-SHARED-GOVERNANCE-RO-09
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
@@ -3010,7 +3010,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-10
+  - id: CHESS-SHARED-GOVERNANCE-RO-10
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
@@ -3018,7 +3018,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-11
+  - id: CHESS-SHARED-GOVERNANCE-RO-11
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
@@ -3026,7 +3026,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-12
+  - id: CHESS-SHARED-GOVERNANCE-RO-12
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
@@ -3034,7 +3034,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-13
+  - id: CHESS-SHARED-GOVERNANCE-RO-13
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
@@ -3042,7 +3042,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-14
+  - id: CHESS-SHARED-GOVERNANCE-RO-14
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
@@ -3050,7 +3050,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-15
+  - id: CHESS-SHARED-GOVERNANCE-RO-15
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
@@ -3058,7 +3058,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-16
+  - id: CHESS-SHARED-GOVERNANCE-RO-16
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: pom.xml
     replacement: pom.xml
@@ -3066,7 +3066,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-17
+  - id: CHESS-SHARED-GOVERNANCE-RO-17
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: release-tools/pom.xml
     replacement: release-tools/pom.xml
@@ -3074,7 +3074,7 @@ testChanges:
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
 
-  - id: CHESS-GOVKIT-G5-RO-18
+  - id: CHESS-SHARED-GOVERNANCE-RO-18
     base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
     from: release-tools/scripts/ReleaseWorkspace.ps1
     replacement: release-tools/scripts/ReleaseWorkspace.ps1

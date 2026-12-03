@@ -479,10 +479,11 @@ class DocumentationGovernanceTest {
                 + "[*[local-name()='groupId']='org.codehaus.mojo' and *[local-name()='artifactId']='build-helper-maven-plugin']"
                 + "/*[local-name()='executions']/*[local-name()='execution'][*[local-name()='goals']/*[local-name()='goal']='add-source']"
                 + "/*[local-name()='configuration']/*[local-name()='sources']/*[local-name()='source']";
-        for (var source : xpath.evaluateExpression(build + "/*[local-name()='sourceDirectory'] | " + build
-                + "/*[local-name()='resources']/*[local-name()='resource']/*[local-name()='directory'] | " + addedSources,
-                tests.document(), XPathNodes.class)) {
-            maven.add(repositoryPath("atf-tests", source.getTextContent()));
+        for (String selection : List.of(build + "/*[local-name()='sourceDirectory']", build
+                + "/*[local-name()='resources']/*[local-name()='resource']/*[local-name()='directory']", addedSources)) {
+            for (var source : xpath.evaluateExpression(selection, tests.document(), XPathNodes.class)) {
+                maven.add(repositoryPath("atf-tests", source.getTextContent()));
+            }
         }
 
         var releaseDependencies = tests.dependencies().stream().filter(dependency -> dependency.groupId().equals("ro.atf")
