@@ -40,6 +40,7 @@ record MarkdownOutline(List<Block> blocks, List<String> headings, Map<String, In
         for (var target : MarkdownLinkSyntax.extract(parsed.visibleLines(), MarkdownLinkSyntax.Mode.REFERENCES, true, false).targets()) {
             scanner.links.add(new Link(target.destination(), target.line()));
         }
+        scanner.links.sort(java.util.Comparator.comparingInt(Link::line));
         return new MarkdownOutline(List.copyOf(scanner.blocks), List.copyOf(scanner.headings),
                 Map.copyOf(scanner.anchors), List.copyOf(scanner.links), PairedMarkdownContent.samples(path, source, scanner.blocks));
     }

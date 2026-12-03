@@ -58,6 +58,18 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,Platform
 
 ## Granițe locale deliberate
 
+<details>
+<summary>Java specific edițiilor existent</summary>
+
+Adoptarea păstrează patru diferențe Java localizate preexistente; adaptoarele comune noi sunt identice în ambele ediții.
+
+- [Roluri și fixture-uri de documentație localizate](../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java).
+- [Fixture-uri pentru documentația release-ului](../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java).
+- [Fixture-uri ale aprobărilor localizate](../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java).
+- [Ghidaj RAG tradus](../release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java).
+
+</details>
+
 Chess păstrează decodorul schema-1 al aserțiunilor Node: ID-urile de rulare, indicii rândurilor și escaparea aparțin protocolului său. Promovarea release-ului, identitatea APK, contractele bilingve cu ordinale/exemple și reconcilierea Extent sunt autoritate locală. Consumatorii lor folosesc parsarea comună; deciziile de politică nu sunt delegate.
 
 Proba Android API păstrează visitorul AST deoarece setul API acceptat este specific Chess. Compilatorul și capturile surselor sunt comune. Compilatorul replay Web creează un artifact real; nu dublează motorul de analiză a surselor.
