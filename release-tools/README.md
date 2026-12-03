@@ -76,38 +76,38 @@ RAG is advisory. Coverage is navigation, not completed qualification or measured
 
 ## Advisory evidence
 
-`ReleaseRag --evidence` recomputes the guidance from the reviewed Git diff of a clean candidate checkout. It links the exact `build-artifact.json` bytes, the plan and the recorded JVM execution. The ordinary path-only command still works. [Advisory verification tests](../atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java)
+`ReleaseRag --plan` derives the schema 2 JVM plan from the committed Git diff between the reviewed ancestor and the clean checkout identified by the existing build receipt. It resolves the catalog’s direct test classes to tracked, unambiguous owners in catalog order. The same candidate, base and run ID produce identical plan bytes. [Plan and index tests](../atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java)
 
-Freeze the plan before execution. Use the SHA-256 of the existing build receipt, the full reviewed ancestor and a new 32-character lowercase hexadecimal run ID. List the fully qualified JUnit classes that RAG selects for that diff. Run the entire list with `-Dtest=<fully qualified classes joined by commas in plan order>`. Surefire must record that exact selector and produce an XML file for each planned class.
-
-```yaml
-schema: 1
-candidateReceiptSha256: "<SHA-256 of build-artifact.json>"
-reviewBase: "<reviewed ancestor commit>"
-runId: "<32 lowercase hexadecimal characters>"
-checks:
-  - ro.atf.chess.DocumentationGovernanceTest
-```
-
-Pass the candidate commit and the declared run ID through `chess.preflight.commit` and `chess.preflight.runId` when executing the selected classes. Also pass `-Dchess.rag.planSha256=<SHA-256 of the exact plan file>` so Surefire records the plan in the original XML. Keep the plan and outputs in the external verification workspace.
-
-<!-- chess-pair: translated -->
-Place the receipt index beside the matching `TEST-*.xml` files. Record the SHA-256 of the unchanged plan and the full bytes of each raw receipt.
-
-```yaml
-schema: 1
-planSha256: "<SHA-256 of the exact plan file>"
-receipts:
-  ro.atf.chess.DocumentationGovernanceTest: "<SHA-256 of its raw Surefire XML>"
-```
+Run from a fresh external candidate checkout with an existing build receipt and a full reviewed ancestor in `$base`. Prepare the external `$workRoot` and an empty external `$receipts` directory. Run the exact `JVM_SELECTOR` with its commit, run ID and plan hash. `SEPARATE_CHECK` identifies suite entry points, benchmark classes and commands whose evidence is managed separately. `NEEDS_REVIEW` identifies unmapped paths.
 
 <!-- chess-pair: example -->
 ```powershell
+$run = [guid]::NewGuid().ToString('N')
+$plan = Join-Path $workRoot 'rag-plan.yaml'
+$receiptIndex = Join-Path $receipts 'rag-index.yaml'
+$guidance = java -cp $releaseJar ro.atf.chess.release.ReleaseRag --plan $checkout $buildReceipt $base $run $plan
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$guidance
+$selector = ($guidance | Where-Object { $_.StartsWith('JVM_SELECTOR | ') }).Substring('JVM_SELECTOR | '.Length)
+$planSha = (Get-FileHash -LiteralPath $plan -Algorithm SHA256).Hash.ToLowerInvariant()
+$commit = (git -C $checkout rev-parse HEAD).Trim()
+$proofArgs = @(
+    "-Dtest=$selector", '-Dsurefire.failIfNoSpecifiedTests=false',
+    "-Dchess.preflight.commit=$commit", "-Dchess.preflight.runId=$run",
+    "-Dchess.rag.planSha256=$planSha", "-Dchess.extent=$workRoot/rag-components.html"
+)
+mvn @mavenRepo -pl atf-tests -am test @proofArgs
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+Copy-Item -Path 'atf-tests/target/surefire-reports/TEST-*.xml' -Destination $receipts
+java -cp $releaseJar ro.atf.chess.release.ReleaseRag --index $checkout $buildReceipt $plan $receiptIndex
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
 ```
 
-- `RECEIPT_MATCHED` identifies a planned class whose original bytes, source, execution ID, plan and passing test cases agree. The candidate binding also records the APK identity declared by the build receipt.
-- `OTHER_GUIDANCE | NOT_OBSERVED` covers the remaining recommendations, including native runs and commands outside the attached JVM scope.
-- `ADVISORY_ONLY` applies to the whole result. `ReleaseGate` owns qualification and publication, including verification of the APK bytes and the required platform evidence.
+<!-- chess-pair: translated -->
+`--index` reads a schema 2 plan and checks the original Surefire XML alongside the destination index. It requires the complete planned inventory and verifies each XML’s original source, run ID, plan hash, whole selector and successful cases before recording the raw file hashes. Each output file must have a fresh path. Keep the original plan bytes to replay `--evidence`.
+
+- `RECEIPT_MATCHED` records actual matching JVM evidence. Schema 1 manual plans and the path-only command remain supported. For schema 2, both `--index` and `--evidence` recompute the full ordered check list from Git.
+- `ADVISORY_ONLY` applies to the whole result. `OTHER_GUIDANCE | NOT_OBSERVED` covers remaining recommendations. `ReleaseGate` owns qualification and publication, including verification of APK bytes and platform evidence.
 
 Pair review guards the marked example byte for byte after line-ending normalization and rejects copied prose in the marked paragraph, even when code spans or wrapping change. Put `<!-- chess-pair: example -->` immediately before a typed fence whose contents must match, or `<!-- chess-pair: translated -->` immediately before a paragraph that must be localized. Review translated meaning separately. [Focused component](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)
