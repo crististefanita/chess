@@ -35,6 +35,18 @@ class PagesWorkflowComponentTest {
         c.same("The upload exposes its exact artifact receipt", "pages-artifact", upload.getFirst().get("id"));
         c.same("Deployment receives that receipt rather than searching an artifact list", "${{ steps.pages-artifact.outputs.artifact_id }}",
                 ((Map<?, ?>) deploy.getFirst().get("env")).get("CHESS_PAGES_ARTIFACT_ID"));
+        var source = steps.stream().map(Map.class::cast)
+                .filter(row -> "Check out the deployment workflow source".equals(row.get("name"))).findFirst().orElseThrow();
+        c.same("Dispatch and push both load code from the workflow source", false, source.containsKey("if"));
+        c.same("Static site data cannot substitute for workflow deployment code", "request-source",
+                ((Map<?, ?>) source.get("with")).get("path"));
+        String script = ((Map<?, ?>) deploy.getFirst().get("with")).get("script").toString().strip();
+        c.same("The workflow calls the same Pages policy covered by Node", """
+                const { pathToFileURL } = require('node:url');
+                const script = pathToFileURL(process.env.GITHUB_WORKSPACE + '/request-source/web/scripts/deploy-pages.mjs');
+                const { deployPages } = await import(script.href);
+                await deployPages({ github, core, context, uploadId: process.env.CHESS_PAGES_ARTIFACT_ID });
+                """.strip(), script);
         var configuration = (Map<?, ?>) upload.getFirst().get("with");
         c.same("Only the independently verified extracted tree is uploaded", "${{ runner.temp }}/chess-site", configuration.get("path"));
         c.same("The new uploader explicitly preserves qualified dotfiles", true, configuration.get("include-hidden-files"));
@@ -45,26 +57,23 @@ class PagesWorkflowComponentTest {
 
     @Test void actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess(Checks c) throws Exception {
         var root = ProjectRoot.locate();
-        Map<?, ?> workflow = new Yaml(new SafeConstructor(new LoaderOptions())).load(Files.readString(root.resolve(".github/workflows/chess-pages.yml")));
-        var steps = (List<?>) ((Map<?, ?>) ((Map<?, ?>) workflow.get("jobs")).get("publish")).get("steps");
-        var deployment = steps.stream().map(Map.class::cast).filter(row -> "deployment".equals(row.get("id"))).findFirst().orElseThrow();
-        var script = output.resolve("deployment.js");
-        Files.writeString(script, (String) ((Map<?, ?>) deployment.get("with")).get("script"));
         var log = output.resolve("pages.tap");
         String run = UUID.randomUUID().toString();
         var builder = new ProcessBuilder("node", "--test", "--test-reporter=tap", root.resolve("web/tests/pages-deployment.test.mjs").toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
         builder.environment().put("ATF_NODE_RUN_ID", run);
-        builder.environment().put("CHESS_PAGES_SCRIPT", script.toString());
         var process = builder.start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();
-        c.same("The extracted real workflow script completes its component cases", true, finished);
+        c.same("The real deployment policy completes its component cases", true, finished);
         c.same("The original Node process succeeds", 0, process.exitValue());
         var rows = ChessWebStockfishTransportTest.read(Files.readString(log), run, Set.of(
                 "Pages deploys the exact current upload with OIDC and waits for confirmed success",
                 "Missing foreign or expired upload receipts cannot create a deployment",
-                "Failure timeout and malformed deployment receipts never publish a success URL"));
+                "Failure timeout and malformed deployment receipts never publish a success URL",
+                "Terminal failure retains ID status elapsed time and cancellation",
+                "Timeout retains the last safe status and reports rejected cancellation",
+                "Transport failures keep the last status and never expose provider payloads"));
         for (var row : rows) c.observed(row.get("case").asText() + " / " + row.get("name").asText(),
                 row.get("expected").asText(), row.get("actual").asText(), row.get("passed").booleanValue());
     }

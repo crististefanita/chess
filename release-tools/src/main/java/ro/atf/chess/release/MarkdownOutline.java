@@ -9,7 +9,8 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /** Language-independent outline of the Markdown features used by the tracked guides. */
-record MarkdownOutline(List<Block> blocks, List<String> headings, Map<String, Integer> anchors, List<Link> links) {
+record MarkdownOutline(List<Block> blocks, List<String> headings, Map<String, Integer> anchors, List<Link> links,
+                       List<PairedMarkdownContent.Sample> samples) {
     private static final Pattern FENCE = Pattern.compile("^\\h*([`]{3,}|~{3,})(.*)$");
     private static final Pattern HEADING = Pattern.compile("^ {0,3}(#{1,6})\\h+(.+)$");
     private static final Pattern LIST = Pattern.compile("^(\\h*)([-+*]|[0-9]{1,9}[.)])\\h+.*$");
@@ -34,7 +35,7 @@ record MarkdownOutline(List<Block> blocks, List<String> headings, Map<String, In
         for (int index = 0; index < lines.size(); index++) scanner.line(lines.get(index), index + 1);
         if (scanner.fence != null) throw new IOException(path + ":" + scanner.fence.line() + " has an unclosed Markdown fence");
         return new MarkdownOutline(List.copyOf(scanner.blocks), List.copyOf(scanner.headings),
-                Map.copyOf(scanner.anchors), List.copyOf(scanner.links));
+                Map.copyOf(scanner.anchors), List.copyOf(scanner.links), PairedMarkdownContent.samples(path, source, scanner.blocks));
     }
 
     private static final class Scanner {
@@ -85,6 +86,10 @@ record MarkdownOutline(List<Block> blocks, List<String> headings, Map<String, In
                 return;
             }
             var content = line.strip();
+            if (content.equals(PairedMarkdownContent.SHARED) || content.equals(PairedMarkdownContent.TRANSLATED)) {
+                blocks.add(new Block(content, number));
+                return;
+            }
             if (content.startsWith("|") && content.endsWith("|")) {
                 var separator = TABLE_DIVIDER.matcher(content).matches();
                 var columns = TABLE_PIPE.matcher(content).results().count() - 1;

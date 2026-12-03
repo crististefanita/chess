@@ -87,6 +87,7 @@ checks:
 
 Transmite commitul candidatului și ID-ul de execuție declarat prin `chess.preflight.commit` și `chess.preflight.runId` la rularea claselor selectate. Transmite și `-Dchess.rag.planSha256=<SHA-256 al fișierului exact al planului>`, astfel încât Surefire să înregistreze planul în XML-ul original. Păstrează planul și rezultatele în directoarele externe de verificare.
 
+<!-- chess-pair: translated -->
 Pune indexul recepțiilor lângă fișierele `TEST-*.xml` corespunzătoare. Înregistrează SHA-256-ul planului și al octeților compleți din fiecare recepție brută.
 
 ```yaml
@@ -96,6 +97,7 @@ receipts:
   ro.atf.chess.DocumentationGovernanceTest: "<SHA-256 al recepției Surefire XML brute>"
 ```
 
+<!-- chess-pair: example -->
 ```powershell
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
 ```
@@ -103,3 +105,5 @@ java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $build
 - `RECEIPT_MATCHED` identifică o clasă planificată ai cărei octeți originali, sursă, ID de execuție, plan și cazuri trecute coincid. Legarea candidatului consemnează și identitatea APK-ului declarată în recepția de build.
 - `OTHER_GUIDANCE | NOT_OBSERVED` acoperă recomandările rămase, inclusiv execuțiile native și comenzile din afara dovezilor JVM atașate.
 - `ADVISORY_ONLY` se aplică întregului rezultat. `ReleaseGate` deține calificarea și publicarea, inclusiv verificarea octeților APK și a dovezilor obligatorii de platformă.
+
+Verificarea perechii protejează exemplul marcat octet cu octet după normalizarea terminatorilor de linie și respinge proza copiată din paragraful marcat, chiar dacă se schimbă codul inline sau împărțirea pe rânduri. Pune `<!-- chess-pair: example -->` imediat înainte de un bloc tipizat al cărui conținut trebuie să coincidă sau `<!-- chess-pair: translated -->` imediat înainte de paragraful de localizat. Verifică separat sensul traducerii. [Componentă dedicată](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)

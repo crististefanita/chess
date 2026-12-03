@@ -671,6 +671,8 @@ node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezz
 
 ## Suite JVM
 
+Când muți acoperirea mai devreme, păstrează o probă la granița fiecărui adaptor folosit în producție și exercită ramurile de decizie în teste unitare directe. Compară A (suita live), B (candidatul cu verificările existente) și C (candidatul cu teste unitare directe) pe aceleași fixture-uri. În studiile JVM folosește contoarele JaCoCo de ramuri și linii doar pentru clasele de producție vizate, cu fișiere de execuție noi și octeții claselor corespunzătoare. Exercită explicit erorile deoarece JaCoCo nu le numără ca ramuri. Raportează separat rezultatele, mutațiile negative deliberate și acoperirea. [Contoare JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+
 Verificarea dinamică de coaching aparține componentelor: `CoachingProofTest`,
 `CoachingProofOracleTest` și `CoachingStabilityTest` acoperă șirurile forțate legale,
 contabilizarea rezervei comune, dovezile întrerupte, compatibilitatea cache-ului și

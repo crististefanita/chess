@@ -80,6 +80,7 @@ final class DocumentationPair {
             var first = english.documents().get(path).outline();
             var second = romanian.documents().get(path).outline();
             verifyShape(path, first, second);
+            PairedMarkdownContent.verify(path, first.samples(), second.samples());
             require(first.links().size() == second.links().size(), "Markdown link count differs in " + path
                     + ": EN " + first.links().size() + ", RO " + second.links().size());
             for (int index = 0; index < first.links().size(); index++) {

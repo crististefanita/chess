@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-PAGES-UNIT-DIAGNOSTICS
+    base: "c8ea197d0bdb2300cecc729f04edb21ec552d540"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
+    contract: "Keep exact upload identity, pins, timeouts and cancellation. Execute direct Node policy tests and admit their original assertion rows into Extent, with bounded and secret-safe failure details."
+    allowDelete: false
+
   - id: CHESS-AUDIT-EXTRACTION-01
     base: "3bfdf5a73482058d378d025bb34101dcd6a82465"
     from: atf-tests/src/test/java/ro/atf/chess/Checks.java

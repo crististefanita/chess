@@ -46,6 +46,12 @@ final class RagEditionText {
             case RAG_EVIDENCE -> new Wording(
                     "## Dovezi consultative",
                     "{} și {}");
+            case PAIRED_CONTENT -> new Wording(
+                    "## Dovezi consultative",
+                    "{} și {}: cazuri negative pe conținut și perechea Git imuabilă");
+            case PAGES_DEPLOY -> new Wording(
+                    "## Publicarea linkului",
+                    "{}: upload exact și diagnostic sigur la eșec, timeout și anulare");
             case RAG_CATALOG -> new Wording(
                     "## Autoritatea Hard și RAG",
                     "{}, {} și {}");

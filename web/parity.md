@@ -70,11 +70,15 @@ altei încercări. Fluxul curent păstrează ID-ul exact al artefactului încăr
 verifică prin REST numele, expirarea și rularea curentă, apoi folosește OIDC cu
 [API-ul oficial Pages](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153).
 Nu redescoperă recepția prin lista de artefacte limitată la contextul runtime.
-Upload-pages-artifact 5.0.0 fixat include explicit fișierele ascunse, păstrând
-`.nojekyll` calificat; github-script 8 fixat execută deploy-ul limitat și anularea.
-[Componentele](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
-execută chiar corpul scriptului din workflow, cu răspunsuri API controlate,
-inclusiv recepții străine, eroare și timeout. Reparația păstrează commitul static
+Upload-pages-artifact 5.0.0 fixat păstrează .nojekyll calificat. Github-script
+8 fixat apelează aceeași [politică de publicare](scripts/deploy-pages.mjs) la push
+și la lansarea manuală. [Componenta de workflow](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+verifică legarea uploadului și preia aserțiunile Node. Politica are
+[teste unitare directe](tests/pages-deployment.test.mjs) pentru succes, eșec și
+timeout. După creare, diagnosticul de eșec include ID-ul validat, ultima stare
+recunoscută, timpul în milisecunde și rezultatul anulării. Datele brute ale
+furnizorului și OIDC rămân în afara diagnosticului.
+Reparația păstrează commitul static
 și amprenta arborelui. Actualizarea versiunilor clienților singură nu a rezolvat
 eroarea listei runtime în studiul 2026-11-26; numai deploy-ul confirmat și octeții
 serviți pot închide publicarea.

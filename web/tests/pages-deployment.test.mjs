@@ -1,23 +1,33 @@
 import {assert, test} from './support/atf-node.mjs';
-import {readFileSync} from 'node:fs';
-
-const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
-const deploy = new AsyncFunction('github', 'core', 'context', 'process', 'setTimeout', readFileSync(process.env.CHESS_PAGES_SCRIPT, 'utf8'));
+import {deployPages} from '../scripts/deploy-pages.mjs';
 function fixture(overrides={}) {
     const calls=[], outputs=[], waits=[];
+    let elapsed = 0;
     const artifact={id:123, name:'github-pages', expired:false, workflow_run:{id:456}, ...overrides.artifact};
     const created={id:'deployment-1',page_url:'https://example.github.io/chess/',...overrides.created};
     const states=[...(overrides.states??['deployment_in_progress','succeed'])];
-    const github={rest:{actions:{getArtifact:async input=>{calls.push(['artifact',input]);return {data:artifact}}}},
+    const github={rest:{actions:{getArtifact:async input=>{
+        calls.push(['artifact',input]);
+        if (overrides.artifactError) throw new Error(overrides.artifactError);
+        return {data:artifact};
+    }}},
         request:async (route,input)=>{
             calls.push([route,input]);
-            if(route==='POST /repos/{owner}/{repo}/pages/deployments') return {data:created};
-            if(route.startsWith('GET ')) return {data:{status:states.length>1?states.shift():states[0]}};
+            if (route === 'POST /repos/{owner}/{repo}/pages/deployments') {
+                if (overrides.createError) throw new Error(overrides.createError);
+                return {data:created};
+            }
+            if (route.startsWith('GET ')) {
+                if (overrides.pollError && states.length === 1) throw new Error(overrides.pollError);
+                return {data:{status:states.length>1?states.shift():states[0]}};
+            }
+            if (overrides.cancelError) throw new Error(overrides.cancelError);
             return {data:{}};
         }};
     const core={getIDToken:async()=>{calls.push(['OIDC']);return 'test-only-token'},setOutput:(...v)=>outputs.push(v)};
-    const execute=()=>deploy(github,core,{repo:{owner:'example',repo:'chess'},runId:456,sha:'a'.repeat(40)},
-        {env:{CHESS_PAGES_ARTIFACT_ID:overrides.receipt??'123'}},(callback,delay)=>{waits.push(delay);callback()});
+    const context = {repo:{owner:'example',repo:'chess'},runId:456,sha:'a'.repeat(40)};
+    const execute = () => deployPages({github, core, context, uploadId:overrides.receipt??'123',
+        now: () => elapsed, pause: async milliseconds => { waits.push(milliseconds); elapsed += milliseconds; }});
     return {calls,outputs,waits,execute};
 }
 
@@ -30,6 +40,46 @@ test('Pages deploys the exact current upload with OIDC and waits for confirmed s
     assert.deepEqual(f.waits,[5000]);
     assert.deepEqual(f.outputs,[['page_url','https://example.github.io/chess/']]);
     assert.equal(f.calls.some(([route])=>/list|cancel/.test(route)),false);
+});
+
+test('Terminal failure retains ID status elapsed time and cancellation', async () => {
+    const f = fixture({ states: ['deployment_queued', 'deployment_content_failed'] });
+    await assert.rejects(f.execute(), {
+        message: 'Pages deployment reported terminal failure (id=deployment-1, status=deployment_content_failed, elapsedMs=5000, cancellation=accepted)'
+    });
+    assert.deepEqual(f.calls.at(-1), ['POST /repos/{owner}/{repo}/pages/deployments/{deploymentId}/cancel',
+        { owner: 'example', repo: 'chess', deploymentId: 'deployment-1' }]);
+    assert.deepEqual(f.outputs, []);
+});
+
+test('Timeout retains the last safe status and reports rejected cancellation', async () => {
+    const f = fixture({ states: ['deployment_in_progress'], cancelError: 'private cancellation payload' });
+    await assert.rejects(f.execute(), {
+        message: 'Pages deployment timed out (id=deployment-1, status=deployment_in_progress, elapsedMs=600000, cancellation=failed)'
+    });
+    assert.equal(f.waits.length, 120);
+    assert.deepEqual(f.outputs, []);
+    const unknown = fixture({ states: ['private status payload'] });
+    await assert.rejects(unknown.execute(), {
+        message: 'Pages deployment timed out (id=deployment-1, status=unknown_status, elapsedMs=600000, cancellation=accepted)'
+    });
+});
+
+test('Transport failures keep the last status and never expose provider payloads', async () => {
+    const f = fixture({ states: ['deployment_queued', 'unused'], pollError: 'private request payload' });
+    await assert.rejects(f.execute(), {
+        message: 'Pages deployment status request failed (id=deployment-1, status=deployment_queued, elapsedMs=5000, cancellation=accepted)'
+    });
+    assert.deepEqual(f.outputs, []);
+    await assert.rejects(fixture({ artifactError: 'private request payload' }).execute(),
+        { message: 'Pages artifact lookup failed' });
+    await assert.rejects(fixture({ createError: 'private OIDC payload' }).execute(),
+        { message: 'Pages deployment creation failed' });
+    await assert.rejects(fixture({ created: { id: 'opaque\n::error::private' } }).execute(),
+        { message: 'Missing Pages deployment receipt' });
+    await assert.rejects(fixture({ created: { id: 12345, page_url: '' } }).execute(), {
+        message: 'Pages deployment receipt has no page URL (id=12345, status=not_observed, elapsedMs=0, cancellation=accepted)'
+    });
 });
 
 test('Missing foreign or expired upload receipts cannot create a deployment',async()=>{
