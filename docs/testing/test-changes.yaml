@@ -2875,7 +2875,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-01
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
@@ -2883,7 +2883,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-02
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     test: ro.atf.chess.DocumentationGovernanceTest#currentDocumentationResolvesEveryLocalTargetAndHeading
@@ -2891,7 +2891,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-03
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
     test: ro.atf.chess.HardAndroidApiTest#theScannerRejectsModernFactoriesAndSequencedCallsButIgnoresExamples
@@ -2899,7 +2899,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-04
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
     test: ro.atf.chess.MainMenuLayoutTest#offersChaptersAndLocalPlayInBothLanguages
@@ -2907,7 +2907,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-05
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
     test: ro.atf.chess.MatchToolbarResourcesTest#sharesOneRowAndLetsLocalizedAutomationWrapInsideTheRemainingWidth
@@ -2915,7 +2915,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-06
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
     test: ro.atf.chess.PlatformLibraryProvenanceTest#publishedPairsKeepTheProducerBytes
@@ -2923,7 +2923,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-07
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
     test: ro.atf.chess.PuzzleChromePresentationComponentTest#keepsTheBulbQuietAndItsTouchTargetAccessibleOnBothAdapters
@@ -2931,7 +2931,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-08
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
     test: ro.atf.chess.PuzzleChromeResourcesTest#exposesStableLocalizedPuzzleOptionsAndNavigation
@@ -2939,7 +2939,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-09
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
     test: ro.atf.chess.PuzzleExplainLayoutTest#keepsTheFullWidthReplayBodyBetweenTheHeaderAndTheFixedControls
@@ -2947,7 +2947,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-10
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#outputAndClasspathChecksFailBeforeCredentialsAreUsed
@@ -2955,7 +2955,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-11
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
@@ -2963,7 +2963,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-12
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
     test: ro.atf.chess.SourceBoundaryGovernanceTest#forbiddenImportsFailInNegativeFixturesAndDomainImportsRemainAllowed
@@ -2971,7 +2971,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-13
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
     test: ro.atf.chess.StockfishOpponentModeComponentTest#AndroidAndWebExposeThePlayableModeAndRouteItToStockfish
@@ -2979,7 +2979,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-14
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
     test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#rejectsProseTablesAndCodeAtTheirActualSourceLine
@@ -2987,7 +2987,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-15
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
     test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
@@ -2995,7 +2995,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-16
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
@@ -3003,7 +3003,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-17
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: release-tools/pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
@@ -3011,7 +3011,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-18
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: release-tools/scripts/ReleaseWorkspace.ps1
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#outputAndClasspathChecksFailBeforeCredentialsAreUsed
@@ -3019,7 +3019,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-01
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
@@ -3027,7 +3027,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-02
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     test: ro.atf.chess.DocumentationGovernanceTest#currentDocumentationResolvesEveryLocalTargetAndHeading
@@ -3035,7 +3035,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-03
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
     test: ro.atf.chess.HardAndroidApiTest#theScannerRejectsModernFactoriesAndSequencedCallsButIgnoresExamples
@@ -3043,7 +3043,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-04
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
     test: ro.atf.chess.MainMenuLayoutTest#offersChaptersAndLocalPlayInBothLanguages
@@ -3051,7 +3051,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-05
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
     test: ro.atf.chess.MatchToolbarResourcesTest#sharesOneRowAndLetsLocalizedAutomationWrapInsideTheRemainingWidth
@@ -3059,7 +3059,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-06
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
     test: ro.atf.chess.PlatformLibraryProvenanceTest#publishedPairsKeepTheProducerBytes
@@ -3067,7 +3067,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-07
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
     test: ro.atf.chess.PuzzleChromePresentationComponentTest#keepsTheBulbQuietAndItsTouchTargetAccessibleOnBothAdapters
@@ -3075,7 +3075,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-08
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
     test: ro.atf.chess.PuzzleChromeResourcesTest#exposesStableLocalizedPuzzleOptionsAndNavigation
@@ -3083,7 +3083,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-09
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
     test: ro.atf.chess.PuzzleExplainLayoutTest#keepsTheFullWidthReplayBodyBetweenTheHeaderAndTheFixedControls
@@ -3091,7 +3091,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-10
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#outputAndClasspathChecksFailBeforeCredentialsAreUsed
@@ -3099,7 +3099,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-11
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
@@ -3107,7 +3107,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-12
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
     test: ro.atf.chess.SourceBoundaryGovernanceTest#forbiddenImportsFailInNegativeFixturesAndDomainImportsRemainAllowed
@@ -3115,7 +3115,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-13
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
     test: ro.atf.chess.StockfishOpponentModeComponentTest#AndroidAndWebExposeThePlayableModeAndRouteItToStockfish
@@ -3123,7 +3123,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-14
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
     test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#rejectsProseTablesAndCodeAtTheirActualSourceLine
@@ -3131,7 +3131,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-15
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
     test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
@@ -3139,7 +3139,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-16
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
@@ -3147,7 +3147,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-17
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: release-tools/pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
@@ -3155,7 +3155,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-18
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: release-tools/scripts/ReleaseWorkspace.ps1
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#outputAndClasspathChecksFailBeforeCredentialsAreUsed
@@ -3163,7 +3163,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-EN-19
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
     test: ro.atf.chess.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
@@ -3171,7 +3171,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-GOVERNANCE-RO-19
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
     test: ro.atf.chess.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
@@ -3179,7 +3179,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-LEGEND-EN-01
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
     test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#acceptsBothLanguagesAndWrappedResponsibilityBullets
@@ -3187,7 +3187,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-LEGEND-RO-01
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
     test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#acceptsBothLanguagesAndWrappedResponsibilityBullets
@@ -3195,7 +3195,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-COVERAGE-XML-EN-01
-    base: "412eed9b7532821afc25cb0920740fde6e99ebd6"
+    base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
@@ -3203,7 +3203,7 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-SHARED-COVERAGE-XML-RO-01
-    base: "5dcdeaa5a0ed904b94b4519a300f5f1d65121625"
+    base: "1ccf5c74e45182d8bb1788b26d7420daf5f7f6dc"
     from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned

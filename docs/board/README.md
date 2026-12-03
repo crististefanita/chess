@@ -164,6 +164,38 @@ flowchart LR
 
 - Eticheta discretă de la baza rândului arată ziua și ora locală. În **Partide salvate** apare momentul începerii, iar în **Partide încheiate** momentul terminării. Pentru partidele vechi a căror dată lipsește, rândul afișează titlul și mutările.
 
+### Dovezi pentru fluxul partidei
+
+[Partidă nouă](#pornire-reluare-și-navigare) → [Partide salvate și încheiate](#partide-salvate-și-încheiate) → [Analiza partidei](#analiza-partidei-și-indiciile).
+
+Selectează componenta pentru regula pe care o verifici. Proba de deschidere se oprește după răspunsul albului. Persistența pornește din checkpointuri, o capitulare sau un rezultat deja arhivat. Pentru navigare pe dispozitiv, randare și reluarea după restart de proces, consultă [cerințele de dovezi pe platforme](../testing/ui-promotion.md).
+
+<details>
+<summary>Selectorii JUnit și comparațiile exacte Extent</summary>
+
+Deschide `TEST BODY → Assertions` în Extent pentru metoda indicată. Linia de după fiecare selector este eticheta exactă a comparației.
+
+<!-- chess-pair: example -->
+```text
+new-game
+ro.atf.chess.MatchSetupTest#resumesAfterTheComputersWhiteOpeningForABlackPlayer(ro.atf.chess.Checks)
+The same match resumes on the human's Black turn
+
+saved-games
+ro.atf.chess.MatchStoreRecoveryTest#damagedSavedGameOrderStillLetsThePlayerResumeTheExactGame(ro.atf.chess.audit.Checks)
+A new store resumes the same game, position and orientation
+
+finished-games
+ro.atf.chess.MatchStoreTest#movesCompletedGamesOutOfSavedAfterCommitAndRestart(ro.atf.chess.Checks)
+Restart keeps active and finished games in disjoint menus
+
+game-review
+ro.atf.chess.MatchStoreTest#reopensAnArchivedReviewBookmarkWithoutRewritingTheGameOrReport(ro.atf.chess.Checks)
+Reopening with a new store restores the exact branch and step
+```
+
+</details>
+
 ### Comenzi și preferințe
 
 - Numele și configurarea unei partide noi sunt disponibile din meniul principal.
