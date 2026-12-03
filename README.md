@@ -43,7 +43,7 @@ Stiva de mai jos separă jocul livrat de uneltele de build și verificare. Decla
 | Stockfish Lite | Analiză calculată locală și adversarul Stockfish opțional; profilurile Native păstrează căutarea proprie. | [Motor Web fixat](web/src/main/web/stockfish/manifest.json), [împachetare Android](android/stockfish-package.gradle), [contract furnizor](web/stockfish.md) |
 | HTML / CSS / JavaScript | Ecrane Web, mesaje worker și persistență locală; WebAssembly execută motorul Stockfish fixat. | [Surse Web](web/src/main/web), [contract platformă](web/README.md) |
 | SnakeYAML / JSON | YAML definește cataloage și politici; JSON structurat transportă starea, observațiile furnizorului și dovezile. | [Cataloage](chess-core/src/main/resources), [dependențe teste](atf-tests/pom.xml), [dependențe release](release-tools/pom.xml) |
-| ATF Reporting / Test Kit | Aserțiunile și recepțiile consumerului devin HTML Extent/fallback auditabil; scope-ul dependențelor este `test`. | [POM teste](atf-tests/pom.xml), [responsabilitate binare](lib/README.md), [adaptor audit](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
+| ATF Reporting / Test Kit | ATF Reporting publică aserțiunile în HTML Extent/fallback. Test Kit integrează JUnit, iar Governance Kit verifică surse Java și publicații binare. Toate trei au scope `test`. | [POM teste](atf-tests/pom.xml), [responsabilitate binare](lib/README.md), [adaptor audit](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
 | ExtentReports / Spark | Rendererul Reporting folosește șabloane FreeMarker și inspecție HTML Jsoup, prin dependența consumată în scope `test`. | [POM Reporting fixat](lib/atf-reporting-1.0.0-j25.pom), [adoptare Reporting](lib/README.Reporting.md) |
 | JUnit 5 / JUnit Platform | Suite de componente, guvernanță și benchmark, cu contracte explicite de aserțiuni și dovezi. | [POM teste](atf-tests/pom.xml), [owneri suite](atf-tests/src/test/java/ro/atf/chess/suites) |
 | Playwright for Java | Interacțiuni browser și verificări Web randate explicite, în scope `test`. Probele Android folosesc ADB/instrumentare. | [POM teste](atf-tests/pom.xml), [strategia de testare](docs/testing/README.md) |
@@ -144,7 +144,7 @@ flowchart LR
 
 - **Gradle** declară `:app` și include `chess-core/src/main/java` și `chess-core/src/main/resources` în buildul Android.
 - **Maven** declară `release-tools` și `atf-tests`; compilează `release-tools/src/main/java` într-un JAR independent. Consumatorul compilează `chess-core/src/main/java` și încarcă `chess-core/src/main/resources`.
-- **Biblioteci ATF** oferă `atf-reporting` și `atf-test-kit` cu scope `test`. [POM-ul testelor](atf-tests/pom.xml) · [Gradle Android](android/app/build.gradle)
+- **Biblioteci ATF** oferă `atf-reporting`, `atf-test-kit` `atf-governance-kit` și `atf-core` cu scope `test`. [POM-ul testelor](atf-tests/pom.xml) · [Gradle Android](android/app/build.gradle)
 - Buildul Web pregătește aceleași resurse de catalog pentru TeaVM. Paritatea workerului compară comportamentul pachetului efectiv cu așteptările JVM; este o verificare explicită, fără a fi dedusă din sursele comune.
 - Extent înregistrează aserțiunile selectate și dovezile de platformă importate. Recepțiile absente, străine sau incomplete nu trebuie transformate în rezultate acceptate de dispozitiv/browser.
 - `ReleaseGate` verifică identitatea candidatului și dovezile publicării. Un fișier de raport nu califică singur o livrare. [Contract de livrare](docs/release/README.md)

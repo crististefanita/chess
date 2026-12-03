@@ -2673,3 +2673,43 @@ testChanges:
     test: ro.atf.chess.MainMenuLayoutTest#compactWebHomeKeepsEnlargedTextAndAccessibleTargets
     contract: "Preserve all Android home contracts and enlarged text; constrain compact Web spacing without clipping actions or reducing touch targets."
     allowDelete: false
+
+  - id: CHESS-GOVKIT-BOOTSTRAP
+    base: "42c813267360c157d08ae50c1ad703a464c423e3"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#publishedPairsKeepTheProducerBytes
+    contract: "Bootstrap only original published pairs and verify their physical bytes and coordinates using shared governance."
+    allowDelete: false
+
+  - id: CHESS-GOVKIT-TEST-SCOPE
+    base: "42c813267360c157d08ae50c1ad703a464c423e3"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
+    contract: "Select Governance Kit g3 and Core c6 in test scope and reject wrong metadata or a mismatched loaded archive."
+    allowDelete: false
+
+  - id: CHESS-GOVKIT-PROVENANCE
+    base: "42c813267360c157d08ae50c1ad703a464c423e3"
+    from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#publishedPairsKeepTheProducerBytes
+    contract: "Preserve the exact delivered inventory, producer digests and embedded POM bytes with the shared publication verifier."
+    allowDelete: false
+
+  - id: CHESS-GOVKIT-AUDIT-BOUNDARY
+    base: "42c813267360c157d08ae50c1ad703a464c423e3"
+    from: atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java
+    test: ro.atf.chess.AuditBoundaryGovernanceTest#auditAndDiagramPackagesDoNotImportRootTests
+    contract: "Preserve the inventory and package dependency policy while parsing the required Java sources with the shared syntax analyzer."
+    allowDelete: false
+
+  - id: CHESS-GOVKIT-ARCHITECTURE-DOCS
+    base: "42c813267360c157d08ae50c1ad703a464c423e3"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#documentedArchitectureRejectsMissingSourcesExtraModulesAndScopeDrift
+    contract: "Check every direct ATF dependency against the architecture summary and preserve Maven, Gradle and test-scope negatives."
+    allowDelete: false

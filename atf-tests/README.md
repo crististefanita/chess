@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Acest consumator Maven compilează nucleul comun și rulează componente JVM, guvernanță și benchmarkuri selectate explicit. ATF Reporting și Test Kit rămân biblioteci de test. [Strategie](../docs/testing/README.md) · [Arhitectură](../docs/architecture.md)
+Acest consumator Maven compilează nucleul comun și rulează componente JVM, guvernanță și benchmarkuri selectate explicit. ATF Reporting, Test Kit și Governance Kit sunt biblioteci de test. [Strategie](../docs/testing/README.md) · [Arhitectură](../docs/architecture.md)
 
 ## API-ul public de audit
 
@@ -44,7 +44,7 @@ Folosiți o cale de raport nouă. Rularea subsetului și a suitei primare însea
 
 - `AuditApiComponentTest` consumă API-ul din alt pachet și verifică eșecurile înregistrate, snapshoturile imuabile, limitele dovezilor, fazele reale și respingerea PASS fals.
 - `ExtentGovernanceTest` păstrează consumatorul vechi și negativele recepțiilor. Rularea consumatorilor vechi și noi în aceeași colecție verifică și sesiunea comună.
-- `SuiteGovernanceTest` verifică identitatea suitei primare, separarea benchmarkurilor și subsetul focalizat. `AuditBoundaryGovernanceTest` analizează dependențele Java, respinge sursa invalidă și exercită admiterea dovezii de înlocuire prin extensia publică.
+- `SuiteGovernanceTest` verifică identitatea suitei primare, separarea benchmarkurilor și subsetul focalizat. `AuditBoundaryGovernanceTest` analizează dependențele Java, respinge sursa invalidă și exercită admiterea dovezii de înlocuire prin extensia publică. Governance Kit furnizează analiza sintactică și verificarea publicațiilor. Chess deține inventarul și verdictul. [Contractul bibliotecii](../lib/README.Governance.md)
 - Dovezile extragerii compară inventarul și rândurile originale expected/actual/verdict înainte și după mutare. Păstrați metodele și etichetele, normalizați numai schimbările declarate de pachet/parametru și respingeți orice metodă pierdută nejustificat.
 
 [Politica documentației](../docs/governance/README.md) · [Lucrul rămas](../docs/feedback/README.md)
