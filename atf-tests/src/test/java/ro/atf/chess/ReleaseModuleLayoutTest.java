@@ -132,8 +132,11 @@ class ReleaseModuleLayoutTest {
         check.same("Every moved responsibility has an advisory owner", List.of(), result.needsReview());
         check.same("The module selects its component boundary checks", true,
                 result.citations().stream().anyMatch(citation -> citation.check().contains("ReleaseModuleLayoutTest")));
-        check.same("Identity changes retain the signer-continuity gate", true,
-                result.citations().stream().anyMatch(citation -> citation.check().contains("signer continuity")));
+        boolean romanian = Files.readString(ProjectRoot.locate().resolve("README.md"))
+                .lines().anyMatch("## Jocul"::equals);
+        String continuity = romanian ? "continuitatea identității de semnare" : "signer continuity";
+        check.same("Identity changes retain the localized signer-continuity guidance", true,
+                result.citations().stream().anyMatch(citation -> citation.check().contains(continuity)));
     }
 
     @Test void gitPipesCompleteWithOneVirtualThreadCarrier(Checks check) throws Exception {

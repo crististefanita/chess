@@ -46,6 +46,15 @@ class RagCliEncodingTest {
         check.same("The middle-dot feedback heading survives", true, text.contains("# Feedback · Chess Lab"));
         check.same("The Romanian citation heading survives", true, text.contains(HEADING));
         check.same("The bilingual instruction keeps Romanian diacritics", true, text.contains("Documentație bilingvă"));
+        boolean romanian = Files.readString(ProjectRoot.locate().resolve("README.md"), StandardCharsets.UTF_8)
+                .lines().anyMatch("## Jocul"::equals);
+        check.same("The advisory explanation follows the edition", true,
+                text.contains(romanian ? "Calificarea și publicarea au starea NOT_RUN."
+                        : "Qualification and publication are NOT_RUN by this command."));
+        check.same("Localization keeps the executable pair command and argument order", true,
+                text.contains("ReleaseGate documentation-pair <Git root> <EN ref> <RO ref>"));
+        check.same("The verification label follows the edition", true,
+                text.contains(romanian ? "\n  Verifică " : "\n  Verify "));
         String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(DOCUMENT.replace("\r\n", "\n").getBytes(StandardCharsets.UTF_8)));
         check.same("The cited hash still uses the original UTF-8/LF document", true, text.contains("SHA-256 " + hash));
