@@ -10,7 +10,7 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P2 | Verification · remaining scenario owners | The Node receipt reader now has its own audit owner. Browser and JVM wrappers still share project-root discovery and test-specific runner concerns. | Extract the next coherent runner domain with the same test selectors, native evidence and optional-input behavior. Keep the compatibility adapters until their last consumer migrates. |
+| P3 | Verification · Stockfish Node process | Stockfish transport still owns a separate launcher and its input and capture rules. | Compare its current PASS, FAIL and optional-input evidence before reusing the shared lifecycle. Retain the original diagnostics, process limit and selector. |
 
 ## Product verification priorities
 

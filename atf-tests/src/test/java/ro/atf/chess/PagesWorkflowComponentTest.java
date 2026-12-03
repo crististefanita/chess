@@ -1,13 +1,13 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import ro.atf.chess.audit.node.NodeComponentRun;
 import ro.atf.chess.audit.node.NodeTapReceipt;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -60,15 +60,9 @@ class PagesWorkflowComponentTest {
         var root = ProjectRoot.locate();
         var log = output.resolve("pages.tap");
         String run = UUID.randomUUID().toString();
-        var builder = new ProcessBuilder("node", "--test", "--test-reporter=tap", root.resolve("web/tests/pages-deployment.test.mjs").toString())
-                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
-        builder.environment().put("ATF_NODE_RUN_ID", run);
-        var process = builder.start();
-        boolean finished = process.waitFor(30, TimeUnit.SECONDS);
-        if (!finished) process.destroyForcibly();
-        c.same("The real deployment policy completes its component cases", true, finished);
-        c.same("The original Node process succeeds", 0, process.exitValue());
-        var rows = NodeTapReceipt.read(Files.readString(log), run, Set.of(
+        String tap = NodeComponentRun.run(c, root, "web/tests/pages-deployment.test.mjs", log, run,
+                "The real deployment policy completes its component cases", "The original Node process succeeds");
+        var rows = NodeTapReceipt.read(tap, run, Set.of(
                 "Pages deploys the exact current upload with OIDC and waits for confirmed success",
                 "Missing foreign or expired upload receipts cannot create a deployment",
                 "Failure timeout and malformed deployment receipts never publish a success URL",
