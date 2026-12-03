@@ -51,6 +51,44 @@
 
 - Modelul de ajutor în două trepte pornește de la Daily Puzzle. Explicația rămâne o acțiune separată, la fel ca dezvăluirea explicită a soluției în antrenamentul Lichess. [Chess.com Daily Puzzle](https://support.chess.com/en/articles/8708990-how-does-the-daily-puzzle-work) · [Lichess Puzzle Training](https://lichess.org/training/daily)
 
+### Dovezi pentru fluxul problemelor
+
+[Probleme](#tactică-și-puncte) → [Indiciu](#comenzile-de-indiciu-și-explicație) → [Următoarea problemă](#dificultate-și-progres).
+
+Verificările JVM folosesc ID-uri salvate și o singură mutare fixă. Acoperă reluarea problemei, comenzile pentru piesă, mutare și explicație, pătratele dezvăluite de indiciu și deblocarea după rezolvarea problemei curente. [Cerințele de dovezi pe platforme](../testing/ui-promotion.md) acoperă comenzile randate și gesturile.
+
+<details>
+<summary>Selectorii JUnit și comparațiile exacte Extent</summary>
+
+Deschide `TEST BODY → Assertions` în Extent pentru metoda indicată. Liniile de după selector sunt etichetele exacte ale comparațiilor.
+
+<!-- chess-pair: example -->
+```text
+puzzles
+ro.atf.chess.QuestProgressTest#restartAndReorderRetainCurrentAndAllSolvedIdentities(ro.atf.chess.Checks)
+Resume the same quest now at a different index
+The selected unfinished quest remains unfinished
+
+hint-levels
+ro.atf.chess.QuestHintTest#labelsTheNextActionWithoutChangingTheHintStage(ro.atf.chess.Checks)
+The visible action names what the next press will reveal
+A completed puzzle always offers the explanation
+The pending defense disables guidance at every level
+
+hint-squares
+ro.atf.chess.QuestHintTest#displayMappingPreservesHintRolesInBothOrientations(ro.atf.chess.Checks)
+The piece-only hint leaves no destination after a flip
+White below anchors the same piece at row 1 column 4 and destination at row 5 column 8
+
+next-puzzle
+ro.atf.chess.QuestProgressTest#unlocksNextOnlyForTheCurrentSolve(ro.atf.chess.Checks)
+A solve outside the chapter leaves Next locked
+Solving the current puzzle unlocks the following position
+Opening the next puzzle requires its own solve
+```
+
+</details>
+
 ### Redare la dimensiunea sursei
 
 Linia calculată, Linia de mat și previzualizările AI/teorie capturează pătratul
