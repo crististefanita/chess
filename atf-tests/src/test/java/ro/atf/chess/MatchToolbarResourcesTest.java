@@ -3,7 +3,7 @@ package ro.atf.chess;
 import atf.testkit.AtfComponentTest;
 import java.nio.file.Path;
 import java.util.List;
-import javax.xml.parsers.DocumentBuilderFactory;
+import ro.atf.chess.governance.xml.ChessXmlDocuments;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.w3c.dom.Document;
@@ -49,9 +49,7 @@ class MatchToolbarResourcesTest {
     }
 
     private static Document resource(String file) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setNamespaceAware(true);
-        return factory.newDocumentBuilder().parse(RES.resolve(file).toFile());
+        return ChessXmlDocuments.read(RES.resolve(file));
     }
 
     private static String attr(Element view, String name) { return view.getAttributeNS(ANDROID, name); }

@@ -149,12 +149,10 @@ class StockfishOpponentModeComponentTest {
 
     @Test void stockfishNameIsConsistentAcrossSetupLocalesAndDocumentation(Checks c) throws Exception {
         var root = ProjectRoot.locate();
-        var factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         var xpath = javax.xml.xpath.XPathFactory.newInstance().newXPath();
         for (String locale : List.of("values", "values-ro")) {
             var file = root.resolve("android/app/src/main/res/" + locale + "/strings.xml");
-            var xml = factory.newDocumentBuilder().parse(file.toFile());
+            var xml = ro.atf.chess.governance.xml.ChessXmlDocuments.read(file);
             c.same("Android " + locale + " defines the name only once", "1",
                     xpath.evaluate("count(/resources/string[@name='match_stockfish_lite'])", xml));
             c.same("Android " + locale + " uses the canonical opponent name", "Stockfish Lite",

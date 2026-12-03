@@ -1,62 +1,54 @@
 package ro.atf.chess.governance.documentation;
 
+import atf.governance.documentation.profiled.DiagramSupportRules;
+import atf.governance.markdown.MarkdownChecks;
+import atf.governance.markdown.MarkdownSource;
+import atf.governance.markdown.MermaidGraph;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/** Renderer-neutral documentation checks derived from the ATF J0 style and diagram rules. */
+/** Chess keeps approved diagram kinds and native hints; shared rules own source interpretation. */
 public final class MarkdownVisualContract {
-    private static final Pattern FENCE = Pattern.compile("^(`{3,}|~{3,})(.*)$");
-    private static final Pattern LANGUAGE = Pattern.compile("[A-Za-z][A-Za-z0-9_-]*");
     private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:font|h[1-6]|span|div)\\b|\\bstyle\\s*=");
-    private static final Pattern RELATION = Pattern.compile("-->|-\\.->");
-    private static final Pattern LABELLED = Pattern.compile("(?:-->|-\\.->)\\s*\\|[^|]+\\|");
-    private static final Set<String> DIAGRAMS = Set.of("sequenceDiagram", "stateDiagram-v2", "classDiagram");
+    private static final Set<String> DIAGRAMS = Set.of("flowchart", "sequenceDiagram", "stateDiagram-v2", "classDiagram");
+    private static final DiagramSupportRules.FlowProfile FLOW = new DiagramSupportRules.FlowProfile(
+            Set.of("flowchart"), Set.of("LR"), 0, 0, 0, true);
+    private record Diagnostic(int position, String message) { }
 
     private MarkdownVisualContract() { }
 
     public static List<String> inspect(List<String> lines) {
-        var failures = new ArrayList<String>();
-        for (int index = 0; index < lines.size(); index++) {
-            String line = lines.get(index).strip();
-            var opening = FENCE.matcher(line);
-            if (opening.matches()) {
-                String language = opening.group(2).strip();
-                int closing = endOfFence(lines, index + 1, opening.group(1));
-                if (!LANGUAGE.matcher(language).matches()) failures.add((index + 1) + " fence needs a language");
-                if (closing == lines.size()) {
-                    failures.add((index + 1) + " fence must close");
-                    break;
-                }
-                if (language.equals("mermaid")) inspectDiagram(lines, index, closing, failures);
-                index = closing;
-            } else if (PRESENTATION.matcher(line).find()) failures.add((index + 1) + " use Markdown for presentation");
+        var source = MarkdownSource.parse(String.join("\n", lines));
+        var failures = new ArrayList<Diagnostic>();
+        for (var check : MarkdownChecks.typedFences(source)) {
+            String message = check.code().equals("DOC-FENCE-LANGUAGE") ? " fence needs a language" : " fence must close";
+            failures.add(new Diagnostic(check.line(), check.line() + message));
         }
-        return failures;
-    }
-
-    private static int endOfFence(List<String> lines, int start, String delimiter) {
-        for (int index = start; index < lines.size(); index++) {
-            var fence = FENCE.matcher(lines.get(index).strip());
-            if (fence.matches() && fence.group(1).startsWith(delimiter) && fence.group(2).isBlank()) return index;
+        for (var check : MarkdownChecks.presentation(source, PRESENTATION))
+            failures.add(new Diagnostic(check.line(), check.line() + " use Markdown for presentation"));
+        for (var block : source.blocks()) {
+            if (!block.language().equals("mermaid") || !block.closed()) continue;
+            var statements = MermaidGraph.statements(block.body());
+            var graph = MermaidGraph.parse(block.body());
+            if (statements.size() < 2)
+                failures.add(new Diagnostic(block.start(), block.start() + " diagram needs executable content"));
+            if (!DIAGRAMS.contains(graph.type()))
+                failures.add(new Diagnostic(block.start(), block.start() + " diagram needs a supported type"));
+            if (graph.type().equals("flowchart")) {
+                var checks = DiagramSupportRules.flow(graph, block.start(), FLOW);
+                if (statements.isEmpty() || !statements.getFirst().text().equals("flowchart LR")
+                        || checks.stream().anyMatch(check -> check.code().equals("DOC-DIRECTION")))
+                    failures.add(new Diagnostic(block.start(), block.start() + " flowchart must use LR"));
+                if (checks.stream().anyMatch(check -> check.code().equals("DOC-DIAGRAM-EDGE")))
+                    failures.add(new Diagnostic(block.start(), block.start() + " diagram edge needs a label"));
+            }
+            var legend = new ArrayList<String>();
+            DiagramLegendContract.inspect(source, lines, block.end() - 1, legend);
+            legend.forEach(message -> failures.add(new Diagnostic(block.end(), message)));
         }
-        return lines.size();
-    }
-
-    private static void inspectDiagram(List<String> lines, int opening, int closing, List<String> failures) {
-        var statements = lines.subList(opening + 1, closing).stream().map(String::strip)
-                .filter(line -> !line.isBlank() && !line.startsWith("%%")).toList();
-        String type = statements.isEmpty() ? "" : statements.getFirst();
-        if (statements.size() < 2) failures.add((opening + 1) + " diagram needs executable content");
-        if (!type.startsWith("flowchart") && !DIAGRAMS.contains(type)) {
-            failures.add((opening + 1) + " diagram needs a supported type");
-        }
-        if (type.startsWith("flowchart")) {
-            if (!type.equals("flowchart LR")) failures.add((opening + 1) + " flowchart must use LR");
-            if (statements.stream().anyMatch(line -> RELATION.matcher(line).results().count()
-                    > LABELLED.matcher(line).results().count())) failures.add((opening + 1) + " diagram edge needs a label");
-        }
-        DiagramLegendContract.inspect(lines, closing, failures);
+        return failures.stream().sorted(Comparator.comparingInt(Diagnostic::position)).map(Diagnostic::message).toList();
     }
 }

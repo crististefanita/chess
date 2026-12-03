@@ -2,19 +2,63 @@
 
 ## Domeniu
 
-Chess folosește publicația J0 `atf.api:atf-governance-kit:1.0.0-g3`.
-J1 oferă un exemplu pentru aceeași repartizare între reguli comune și acceptanță locală.
+Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g5`.
+Biblioteca deține mecanismele reutilizabile. Chess deține intrările admise, politica modulelor și deciziile asupra dovezilor.
 
-| Responsabilitate | API comun | Verificare Chess |
+```mermaid
+flowchart LR
+    Sources["Surse admise"] -->|furnizează intrări| Kit["Mecanisme comune"]
+    Kit -->|returnează fapte| Policy["Politica Chess"]
+    Policy -->|consemnează verdicte| Evidence["JUnit și Extent"]
+```
+
+<details>
+<summary>Legendă — responsabilitatea implementării și politicii</summary>
+
+- Inventarul admite intrări locale exacte; rădăcinile obligatorii lipsă sunt refuzate.
+- Biblioteca parsează intrarea și returnează fapte tipate sau diagnostice.
+- Chess selectează profilul și păstrează aserțiunile negative originale.
+- JUnit și Extent consemnează verificările executate; adoptarea bibliotecii nu califică jocul sau release-ul.
+
+</details>
+
+| Mecanism | API comun | Responsabilitate locală |
 |---|---|---|
-| Captura surselor Java, sintaxă și referințe calificate | `JavaSourceContext`, `JavaSourceFacts` | [Granițele auditului](../atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java) păstrează inventarul și dependențele permise între pachete. |
-| Octeți JAR/POM, coordonate, POM inclus și arhivă încărcată | `PublishedLibrary`, `LibraryIdentity` | [Acceptanța publicației](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java) verifică toate perechile livrate și versiunile Governance Kit și Core încărcate. |
+| Inventar și sintaxă Java | `SourceInventory`, `JavaSourceContext`, `JavaSourceFacts` | Module obligatorii, importuri interzise și politica Android API 26. |
+| Markdown și diagrame | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Tipuri acceptate, relații LR, rezumate localizate și legende strict cu bullets. |
+| Linkuri și fapte Maven | `MarkdownLinkSyntax`, `MarkdownAnchorIndex`, `MavenProject` | Rute obligatorii, graful modulelor și interogări restrânse ale declarațiilor de surse. |
+| Documente și rapoarte XML | `XmlDocuments`, `NativeXmlReports` | Schema recepțiilor Chess, identitatea sursei/rulării și reconcilierea Extent. |
+| Admiterea binarelor | `PublishedLibrary`, `LibraryIdentity` | Coordonate exacte, sigiliul surselor și amprentele arhivelor fizice/încărcate. |
+| Responsabilitatea implementării | `LegacyImplementationRules` | Căi explicite ale fațadelor și ținte delegate efectiv; fără motor comun copiat. |
+
+[Politica surselor](../docs/code-quality.md) · [Responsabilitățile testelor](../atf-tests/README.md)
 
 ## Build și dovezi
 
-- [POM-ul rădăcină](../pom.xml) instalează JAR-ul și POM-ul original. [POM-ul testelor](../atf-tests/pom.xml) selectează Governance Kit g3 și Core c6 cu scope `test`. Perechea Core c4 rămâne pentru descriptorii publicați ai dependențelor existente.
-- [Manifestul](library-provenance.json) consemnează revizia producătoare, amprenta surselor și amprentele fișierelor livrate. Perechile calificate ale producătorului și consumerului sunt identice la nivel de octet.
-- Chess păstrează gramatica legendei colapsabile și aserțiunile originale pentru diagrame. [Responsabilitate diagrame](../atf-tests/README.md)
-- Ambele verificări intră în `ChessGovernanceSuite`. Biblioteca furnizează fapte despre surse și diagnostice de publicare. Chess deține selectorii JUnit, aserțiunile și raportul Extent. [Strategia de testare](../docs/testing/README.md)
+[POM-ul rădăcină](../pom.xml) centralizează versiunea selectată și instalează JAR-ul/POM-ul autonom livrat. [Manifestul](library-provenance.json) păstrează sigiliul surselor și 136 de teste executate de producător. Acest rezultat nu înlocuiește acceptanța consumatorului Chess.
 
-[Surse și calificare în J0](https://github.com/crististefanita/atf_j0/tree/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit) · [Ghidul consumerului în J1](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/lib/README.Governance.md)
+[POM-ul testelor](../atf-tests/pom.xml) selectează Governance Kit și nucleul neutru Core c6 cu scope test. [Validatorul independent de release](../release-tools/pom.xml) le folosește ca dependențe de tooling la execuție. Nu intră în codul jocului Android sau Web. Core c4 și generațiile existente Console, Mock, Reporting și Test Kit își păstrează descriptorii și identitatea originală a octeților.
+
+[Adaptorul PowerShell](../release-tools/scripts/ReleaseWorkspace.ps1) validează binarele auxiliare selectate față de manifest înainte să lanseze Java. Binarele ATF lipsă, modificate sau învechite sunt refuzate cu indicația de reconstruire. Nu folosește clasele testelor consumatorului ca alternativă.
+
+<details>
+<summary>Rularea controalelor focalizate ale bibliotecii comune</summary>
+
+Folosiți un JDK 21 complet, Maven și un director temporar extern deținut. Rezolvați normal dependențele înainte de a selecta modul offline.
+
+```powershell
+mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
+```
+
+</details>
+
+`SharedGovernanceAdoptionTest` respinge un namespace care imită biblioteca și o fațadă fără apelul comun obligatoriu, apoi verifică reparațiile. `PlatformLibraryProvenanceTest` leagă toate cele șapte perechi și arhivele Governance Kit/Core încărcate. `ReleaseModuleLayoutTest` verifică binare lipsă sau modificate și preflight-ul autonom real, fără semnare ori publicare.
+
+## Granițe locale deliberate
+
+Chess păstrează decodorul schema-1 al aserțiunilor Node: ID-urile de rulare, indicii rândurilor și escaparea aparțin protocolului său. Promovarea release-ului, identitatea APK, contractele bilingve cu ordinale/exemple și reconcilierea Extent sunt autoritate locală. Consumatorii lor folosesc parsarea comună; deciziile de politică nu sunt delegate.
+
+Proba Android API păstrează visitorul AST deoarece setul API acceptat este specific Chess. Compilatorul și capturile surselor sunt comune. Compilatorul replay Web creează un artifact real; nu dublează motorul de analiză a surselor.
+
+Adoptarea nu introduce E2E noi, generare Atlas, emulator sau algoritmi de produs. [Strategia de acceptanță](../docs/testing/README.md)
+

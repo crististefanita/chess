@@ -32,15 +32,6 @@
       "sha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba"
     },
     {
-      "file": "atf-governance-kit-1.0.0-g3.jar",
-      "sha256": "b52ac8134cea9632827074d89143a5401fd4a371a17b555d5c579841a3b0aaa5",
-      "coordinate": "atf.api:atf-governance-kit:1.0.0-g3"
-    },
-    {
-      "file": "atf-governance-kit-1.0.0-g3.pom",
-      "sha256": "c15985358cf4e60b6d2db710341f708d65689893cc459ff572d0ceb4d9bad2f4"
-    },
-    {
       "file": "atf-mock-1.0.0-m2.jar",
       "sha256": "0ae87d84905e3d3177e60a3c3ac2db6d0775852eb88162476f554ba247456704",
       "coordinate": "atf.api:atf-mock:1.0.0-m2"
@@ -66,6 +57,15 @@
     {
       "file": "atf-test-kit-1.0.0-k2.pom",
       "sha256": "c9454ddebf72bcf22bd0e1cb1528cb50161b5b1619a4fcdd770db148f4905a2a"
+    },
+    {
+      "file": "atf-governance-kit-1.0.0-g5.jar",
+      "sha256": "522225f36a17b1da1723dac869a59fba06f5f556fe2bb18d6a4a5ee2538b0c76",
+      "coordinate": "atf.api:atf-governance-kit:1.0.0-g5"
+    },
+    {
+      "file": "atf-governance-kit-1.0.0-g5.pom",
+      "sha256": "4ce81fae9e245556c8f81fac58f3741c0a86d87f424eb52b0627e07b3874c95f"
     }
   ],
   "reportingRelease": {
@@ -247,9 +247,656 @@
     }
   },
   "governanceKit": {
-    "producerCommit": "efb945f81e8703c3b957bdcb1720464aa6b5f106",
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g5",
+    "jar": "lib/atf-governance-kit-1.0.0-g5.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g5.pom",
+    "jarSha256": "522225f36a17b1da1723dac869a59fba06f5f556fe2bb18d6a4a5ee2538b0c76",
+    "pomSha256": "4ce81fae9e245556c8f81fac58f3741c0a86d87f424eb52b0627e07b3874c95f",
     "producerModule": "atf-governance-kit",
-    "producerSourceInputsSha256": "3def7666262fd8f75d290af213be032e8f4f9a8eeeeafb82f8e0305982cfd156",
-    "nativeTests": 128
+    "producerSourceInputsSha256": "1bd9293e7665a49480f0a2eb83bad9026aeac248ed4c2f13481d73026a4ce833",
+    "producerInputFiles": [
+      {
+        "path": ".gitattributes",
+        "sha256": "0c9c3e8c770232de235b6f60a56347cbf49b7ebf4d0eb20681f8faeec654bfc1"
+      },
+      {
+        "path": "README.md",
+        "sha256": "5b0f1331a2cdfd9c1256a73f00b001ef760041d0d771a175d0d0ad778a1f009f"
+      },
+      {
+        "path": "pom.xml",
+        "sha256": "4ce81fae9e245556c8f81fac58f3741c0a86d87f424eb52b0627e07b3874c95f"
+      },
+      {
+        "path": "src/main/java/atf/governance/Admission.java",
+        "sha256": "8354afe1b50cf5207b74b79a80bd4583542ed36e1b51b11711c5abbd07a0289d"
+      },
+      {
+        "path": "src/main/java/atf/governance/LibraryIdentity.java",
+        "sha256": "e93ab955f8f9c299d35248802604e9b8237e41ab41412f5314cedb177da8520d"
+      },
+      {
+        "path": "src/main/java/atf/governance/ProjectScope.java",
+        "sha256": "7f33f035f27289449eef3b60e535eee3d95ffa168092a88e10e655893943c43b"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationGovernance.java",
+        "sha256": "92fc52f5398edd5075cd652c9ffd3474f2515898528f14436ac97944bb95b5ab"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationGovernanceSupport.java",
+        "sha256": "9281b9d31c6d3afb53a72b5c014245eb46cc06817679b40eee96f28ef1d5b98e"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationPathRules.java",
+        "sha256": "33dcd981310eff3912f2a8384f7ad6fc2ec4060806a5dedcc798bb37c3ae2d34"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationProfile.java",
+        "sha256": "5d116ac8e5c005bcebbec670046fd8d4e210c32146b25f438571e434d92e2bb2"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationProseRules.java",
+        "sha256": "d6217f3755db9e82633b3c11c41de4a27ab8ecf0d26e7822e9fab7518d089a39"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationReadmeStructureRules.java",
+        "sha256": "2bde5addc8099b6c14b6097af39ff4c82b2fe949ddf51a26b3fd59c28bf1f059"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/DocumentationStyleRules.java",
+        "sha256": "32be831d50afe307be6c1460d5309bcc3116f60da108c5026af17c22c1f1a3c0"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/diagram/DiagramPresentationRules.java",
+        "sha256": "69a6001a98205e809a173eb8105e97e3eda13c2042cbc5d651b8a71024e85d92"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/diagram/DocumentationCompositeLegendRules.java",
+        "sha256": "7916edf9870c212404ccc938d2a1f76de490ef2e3b6268a25edf1e90f86a8cec"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/diagram/DocumentationDiagramRules.java",
+        "sha256": "8dfa3a16e241d581c59154f5717c969d976ff553619369fde0588f772af89958"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/diagram/DocumentationLegendRules.java",
+        "sha256": "62d5f5e71785d83782e8d913c0416d73f9411e507c37e8b0dd0992ae1dd5a238"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java",
+        "sha256": "2c946c742d510b625a37c6803a8c01e6cf2d76e6960549c0cf32bee1d2681a4b"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/diagram/WordLegendRules.java",
+        "sha256": "4020c6b6d2fba021fd31d4b4cd7b5c51b5c435360bab5f32298db5547b6a6cc2"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/html/EditionFiles.java",
+        "sha256": "cdab906ca584479e8082b7cbb2bbad8ffc528b98259374e9dcff721aa543230e"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/html/EditionProjection.java",
+        "sha256": "8100dbc6a307a903fd011eddbcd6ede7610bc7eec0ccb6a784543d71efb5921b"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/html/HtmlEditionRules.java",
+        "sha256": "ce43b3ad5ad23650118e3651483bfac70ae2ffe93a3d96f966e8b8f54b85611e"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/html/HtmlFacts.java",
+        "sha256": "cee9779923983d4ee3d6a6f730f149e2abae3dc0ea72cf8f3a45025bf7f41996"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/html/TranslationProjection.java",
+        "sha256": "6f23d395ec49c20485f094019ad4fcd874acc3cf17eccf82be213e4a66fe5b29"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/html/TranslationReviewRules.java",
+        "sha256": "b0542b99440da982a8a3c36cc84b908310b936c3c2f6bb4f8fb1ea2b109807c1"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/links/DocumentationLinkTargets.java",
+        "sha256": "0682715bbaf79dcc0c666e5240391984c70dc18b994b7c905676165e806a1513"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/links/DocumentationLocalLinks.java",
+        "sha256": "493f90c0b393c840357c5d735e8fdcc6778af28c6baec5de2b1d301ffc3ffaf4"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/links/MarkdownAnchorIndex.java",
+        "sha256": "b51115cbc897c764a6873d111ce68e00668f5843951ac0ed6323636c17108d3a"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/links/MarkdownLinkSyntax.java",
+        "sha256": "8c5a3229408c1523a537d908a3d6f2af4e9baadfc53dca5fa3c6daf5ab6a7ed7"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/DiagramSupportRules.java",
+        "sha256": "cdc0f47455a28a89111ba48b88de4785b5167b80b2da1ae7588e50edfddd03fb"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/DocumentationOwnerRegistry.java",
+        "sha256": "48bce3fe3254f533d0908c5a72faf968dd61abbd604167a698da8e751e3ea0a7"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/DocumentationParityRules.java",
+        "sha256": "1e8629dd14e1eda844fc7586f374f6907744556cfe2bef8ed53c0a07b5311187"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/DocumentationProjection.java",
+        "sha256": "f441cc1623138a84c15d823ae7cb1b3885c516da561bc43d291b0d6bcd6ccf3d"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/EditionLanguageRules.java",
+        "sha256": "93f2f964458b8fdc3ebd691e5561a44787450c5f63852c895f1046133ba7b636"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/FeedbackTableRules.java",
+        "sha256": "41dce4dae5ad82dd36db708c8d0d4644af8764ee7e3efb150f676e858cfe256d"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/TechnologyOverviewRules.java",
+        "sha256": "0a888df2670b226f620440530cc3cbae70659760fb08f66f8065f33266562422"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/profiled/TextIdentityRules.java",
+        "sha256": "db7f73166666865ba053f5f61284c96f5a4e234c6a4f4bb40fe76f8e45efd935"
+      },
+      {
+        "path": "src/main/java/atf/governance/documentation/readability/ReadabilityRules.java",
+        "sha256": "ebfd5eaa2cc4b1828b0dedea2da1f1ed574d744e2920812f66dc9d87815b418c"
+      },
+      {
+        "path": "src/main/java/atf/governance/evidence/CanonicalFiles.java",
+        "sha256": "96d902ef34c85e686f4544f8bf5929e5a19313e025471e68803e02174fae7f29"
+      },
+      {
+        "path": "src/main/java/atf/governance/evidence/CohortRules.java",
+        "sha256": "2871e8efef5e61c1f3e350885cca74e946de259e6007cacc7fec2cc822f433ab"
+      },
+      {
+        "path": "src/main/java/atf/governance/evidence/GitPinnedFiles.java",
+        "sha256": "2d8cdd1572ce61e431858d7c27c259cb4bac6d5311cff3a2dc74290aaf73ff49"
+      },
+      {
+        "path": "src/main/java/atf/governance/graph/DirectedGraphs.java",
+        "sha256": "13235a38bdc5e668a7e95558efd3ccd689c2cc2414b310c4b5092aa57c8b1143"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaDeclarationSpacing.java",
+        "sha256": "7e01bdf58cc876bf4e890d47f3aae9f832a7b66641581aabe1a42b3126ca27de"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaLexicalFacts.java",
+        "sha256": "319fbabe0615f66f04a43438facb9edd30b2d282d544190ac4c7edd6f811d043"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaSourceContext.java",
+        "sha256": "9cad0ac5d1d318d2068db15a638fd942357140a46f5b2edde7e4c97f6f464c82"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaSourceFacts.java",
+        "sha256": "f504d5d604b15fda867b492c3cf89dcce799c84809f613d1fdfbc72049c44705"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaSourceParser.java",
+        "sha256": "4d38c6d17685343f32c3f53c6d9ae062ef52d9fb674d185eadd65f8ca4367019"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaSourceRules.java",
+        "sha256": "cc6a865cb0a239ff583c646c1378b1dee402cfd107edb0fe662d8a4114c32615"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/JavaTestDeclarations.java",
+        "sha256": "5ea64817290e1b37f4bf58a7ee6ee156a0d19178cbe18d0350acad070626279d"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/NamespaceOwnershipRules.java",
+        "sha256": "6a2e8393913963f366e718aed66d8a0d8acf095ac7d9b494cd19e85d9a41eb73"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/ReviewedTestMethods.java",
+        "sha256": "a66e4f0f404dbe7801a2e0edcb20371bbbb8794bcc8152a1cb1ad9da16ef1734"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/layers/JavaLayerRules.java",
+        "sha256": "97ab1ad241556ef155f7ec04afd4c35f50434105d327d16689e2e47e0dca4520"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/layers/JavaSourceReachability.java",
+        "sha256": "8706db4f698c79ee570b9a3647e8f6ad8b9c4e8d9173eaaff2790b1e6e753045"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/references/JdkExecutionFacts.java",
+        "sha256": "b5d5b6412506cdc118dbff81321ce886ec75d82b70a259944673f720dcdb345f"
+      },
+      {
+        "path": "src/main/java/atf/governance/jvm/references/ScopedJavaReferences.java",
+        "sha256": "ef8c3e4202aba21484a6d6ce6d857db978e46de4e4b69d3a9d0de7ec74a802a5"
+      },
+      {
+        "path": "src/main/java/atf/governance/markdown/MarkdownChecks.java",
+        "sha256": "a24128456c9b05a92d625996017e6aa21eb23701af7d2895e14c100c81fa2899"
+      },
+      {
+        "path": "src/main/java/atf/governance/markdown/MarkdownCodeSpans.java",
+        "sha256": "719c1f6b71e4b4caeded03fc86f8099d70b3b81c0d30115789a6bdf85828d271"
+      },
+      {
+        "path": "src/main/java/atf/governance/markdown/MarkdownSource.java",
+        "sha256": "5f9e12d09f20d6e26ea7d40a22fc975e5707c0a3b2bed725a933cc41324464ba"
+      },
+      {
+        "path": "src/main/java/atf/governance/markdown/MermaidGraph.java",
+        "sha256": "0d9483c04ffd065c430ee1a5cd033a7d7cb4bfa40cbaa7a4e0b40cba20713e3e"
+      },
+      {
+        "path": "src/main/java/atf/governance/maven/MavenAuditBootstrap.java",
+        "sha256": "4ead9ad71e1e784c0bf46fa324647b2b6c2cebf1827568c8b8e436a6e43aecc9"
+      },
+      {
+        "path": "src/main/java/atf/governance/maven/MavenDependencyRules.java",
+        "sha256": "ffefc73833a16e0bb3c3a26daca57726dad97342aac005cf29a27e529a5828e0"
+      },
+      {
+        "path": "src/main/java/atf/governance/maven/MavenPolicyRules.java",
+        "sha256": "50269b9c5ec40ccd6f79ee923afe0b88563c63b6fd0097b0670bc3a8cc53cf6a"
+      },
+      {
+        "path": "src/main/java/atf/governance/maven/MavenProject.java",
+        "sha256": "a9b27e499727ab68848dea408ebf276e1cfd067380d04228d0aa23518d9a56fc"
+      },
+      {
+        "path": "src/main/java/atf/governance/ownership/JavaStructureFingerprint.java",
+        "sha256": "1fdbc92ed1483882ca07e2ec33399405a5c62b7946f22c6228d9b19b4180293e"
+      },
+      {
+        "path": "src/main/java/atf/governance/ownership/LegacyImplementationRules.java",
+        "sha256": "bdc3055ac701137d07bc118199b69b979486c05047af4aab55bb1a296923d04a"
+      },
+      {
+        "path": "src/main/java/atf/governance/packages/PackageCohesionRules.java",
+        "sha256": "b9932f29b31cb5d23b46125ec7a038b18af6302f31ee7d7d7333fc8f30034aa8"
+      },
+      {
+        "path": "src/main/java/atf/governance/publication/PublishedLibrary.java",
+        "sha256": "df54ef35769399ff0595b997fa7f2db9644d3878bdbe615bca050d825082fa38"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/NativeAnalyzerDocument.java",
+        "sha256": "689c2a3c1713c7f5336334b6d8551fff55a1c495ef488998d2426e81c98069ce"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/NativeAnalyzerReports.java",
+        "sha256": "1923186923e25f08f6baeeebf9fbf58f27c1d7652950dd84784692b3f84973eb"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/NativeSourceLocations.java",
+        "sha256": "180c4f2f2fca5fc459c13ebecb595837f51ff314079f5411b3f3cf590026547e"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/NativeTestDocument.java",
+        "sha256": "09cfe8c6e0496d96fb7e0b859f0fc239baea869fc02316eb2b0ab8b78b171951"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/NativeTestReports.java",
+        "sha256": "5b24bf2852571d9226b826b2c84402fb1135828988ac196d41384145aee07c2e"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/NativeXmlReports.java",
+        "sha256": "3ec38f58eda625645d5d1d93fba81826f83061f1504ea29acba26bdddb149169"
+      },
+      {
+        "path": "src/main/java/atf/governance/sources/SourceInventory.java",
+        "sha256": "5220c8a756a49fa8e1238f147019965ab7cbf1ecd923e5ee159fcda703d08017"
+      },
+      {
+        "path": "src/main/java/atf/governance/sources/SourceRoot.java",
+        "sha256": "fcce066af2d663e758ff76354a2f6d2d94c87ec7a9d7f5a600f2bb014ab353d1"
+      },
+      {
+        "path": "src/main/java/atf/governance/xml/XmlDocuments.java",
+        "sha256": "adf2ffdcc23a5c92fc4ff3e68a1f546061cb80f4e7e9a23cab09d445eb405347"
+      },
+      {
+        "path": "src/main/resources/atf/governance/legacy-implementation-sources.properties",
+        "sha256": "b9f8c21d95c9f02510fecbfcd04af18d03031e93453549b81680e386279d7dbd"
+      },
+      {
+        "path": "src/main/resources/atf/governance/legacy-implementations.properties",
+        "sha256": "7e489032cbcb32ff09900247d4b6017628c5fcaae3c2e81ff6ef6627e4e090e5"
+      },
+      {
+        "path": "src/test/java/atf/governance/BinaryConsumerTest.java",
+        "sha256": "4632be51d16171b7ceb259bae36e23b26ac584f6d005ff01e7bfccebcec7c9b3"
+      },
+      {
+        "path": "src/test/java/atf/governance/GovernanceKitTest.java",
+        "sha256": "dfad79ac4ba8aa3a138040856757d5ea3b8a86a3ee281176f19e8f517b980bb2"
+      },
+      {
+        "path": "src/test/java/atf/governance/MavenDependencyRulesTest.java",
+        "sha256": "038024348ae6cbde2351db5885856246bd4b0ab29b0c3960928ea2bef43aecc2"
+      },
+      {
+        "path": "src/test/java/atf/governance/PublishedLibraryPairTest.java",
+        "sha256": "2258795a64ddb636ab651ea1d159134f04c74b86f290fb09804bb6a8f765e21a"
+      },
+      {
+        "path": "src/test/java/atf/governance/SourceInventoryTest.java",
+        "sha256": "cf1d8428d8cb3dc6489f70eaaf974a549505f25f313a8762489bba6f84176067"
+      },
+      {
+        "path": "src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java",
+        "sha256": "dabf051592ae66e1f01793e85e7bbd2115046deaf907f68bb93bf11d0b011cd4"
+      },
+      {
+        "path": "src/test/java/atf/governance/documentation/html/EditionRulesTest.java",
+        "sha256": "b75bda63c154be7eab23bf4375d55f713a3795f8aac68b8072bfafea93133b59"
+      },
+      {
+        "path": "src/test/java/atf/governance/documentation/links/MarkdownLinkSyntaxTest.java",
+        "sha256": "49e1857426642185626d85935fab7e0118432eb0600db5e97b18216709f3a1a9"
+      },
+      {
+        "path": "src/test/java/atf/governance/documentation/profiled/DocumentationOwnerRegistryTest.java",
+        "sha256": "04e1367679848c3fb78809796dd4937b4a03762d37d067e6feff251a9054ac06"
+      },
+      {
+        "path": "src/test/java/atf/governance/documentation/profiled/ProfiledDocumentationTest.java",
+        "sha256": "6b5557b68daddedff4e163292ac4b05a3f3853c0318d6d776acef563c3eae402"
+      },
+      {
+        "path": "src/test/java/atf/governance/documentation/readability/ReadabilityRulesTest.java",
+        "sha256": "c26d46bca8a2d6b49847e5416325a0195d3a8c2e21c1ef507fa5c2430dd94e31"
+      },
+      {
+        "path": "src/test/java/atf/governance/evidence/EvidenceChecksTest.java",
+        "sha256": "f5aa445bb67ef0fd40db61b3f372cd5ed16252875bf4214a7f03803c0bec26f3"
+      },
+      {
+        "path": "src/test/java/atf/governance/graph/DirectedGraphsTest.java",
+        "sha256": "9f1f97151b32b9c45cd95015b19f924049a1d5d5952ea4009ab5f4629f0b1d97"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java",
+        "sha256": "40daf9f0f27aa1e8b562c92a88dcf80f0ed4627ea8536f453610dddcbcd92b78"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/JavaLexicalFactsTest.java",
+        "sha256": "0fdf686a7e4c5c1028d929ddbf5220f8f0992962d7b9858359ebe04467d45edd"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/JavaSourceContextTest.java",
+        "sha256": "f4cddfb76daa1fa6c945dedf4e3be5db511f432ac20d6db0a292c40267e81c26"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/JavaSourceRulesTest.java",
+        "sha256": "5a7388bb858ab30216c285beded9ebc0d65abf75396bd318b4b10a669ca5979a"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/JavaTestDeclarationsTest.java",
+        "sha256": "6fcad1de52a11e4927220ae9bee68804bf5e72791f7847e642ee91774e133cb7"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/NamespaceOwnershipRulesTest.java",
+        "sha256": "c6b9320510bb2efb9065f7bb29b3a3edf14a8e2b343cb2985927d71b2a258ac3"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/layers/JavaLayerRulesTest.java",
+        "sha256": "33b35617ebdacff815ec4777701c4cb0e0eb3ba4d9ce7fb4107b0cfbb3421de8"
+      },
+      {
+        "path": "src/test/java/atf/governance/jvm/references/JavaReferenceFactsTest.java",
+        "sha256": "a1ad01236d3e8af9efaa669d50cf716694ee2bfe6193c04e53586a76075532a4"
+      },
+      {
+        "path": "src/test/java/atf/governance/markdown/MarkdownCodeSpansTest.java",
+        "sha256": "05bc2796b8ab26d0c28736f64521c564b997ee380ab2b5151ba4df73f0dd3ecc"
+      },
+      {
+        "path": "src/test/java/atf/governance/maven/MavenPolicyRulesTest.java",
+        "sha256": "480a397444aa1c9c32b4f56345785cd909e7b3f079ca5b156e3833c79c326ce7"
+      },
+      {
+        "path": "src/test/java/atf/governance/ownership/LegacyImplementationRulesTest.java",
+        "sha256": "6363056991f81a66f890f1bc90130017b6d89151af36129388a46a7259bff1ee"
+      },
+      {
+        "path": "src/test/java/atf/governance/packages/PackageCohesionRulesTest.java",
+        "sha256": "5bc7702b65e80711e606a17577a0abc58281f87b77dc61c41fb16344f8cc753c"
+      },
+      {
+        "path": "src/test/java/atf/governance/reports/NativeAnalyzerReportsTest.java",
+        "sha256": "dffbe6c581d8e3239c672f85400c0fc665f06c51ff5b0246041a69f396a0659e"
+      },
+      {
+        "path": "src/test/java/atf/governance/reports/NativeTestReportsTest.java",
+        "sha256": "9d2c635d380fe728185cacc9dd715e6465860e1efa779b3b811353319b13f532"
+      },
+      {
+        "path": "src/test/java/atf/governance/reports/QualityEvidenceContractsTest.java",
+        "sha256": "7e26c756944ac606512ed9434f6fd35dca8143e1eab5f04b0058696e09fde040"
+      },
+      {
+        "path": "src/test/java/atf/governance/xml/XmlDocumentsTest.java",
+        "sha256": "3ece0b46e6cb40fbb2ce32a372515263ef6e06c540a0f24d6e521f777461e03e"
+      },
+      {
+        "path": "src/test/resources/atf/governance/legacy-maven-rules.java.fixture",
+        "sha256": "eb20d16972ba466879e1db32c2483862a1889bfc4238242b973312ba02cc8543"
+      },
+      {
+        "path": "src/test/resources/atf/governance/legacy-method-spacing.java.fixture",
+        "sha256": "c60c74ec33ee92ad93db110a20764284fd96cc86bc0cf9ecba1bdeeed3bd0a17"
+      },
+      {
+        "path": "toolkit/README.md",
+        "sha256": "865f9a53c4c94d3ef0549221d2efdbfd46cbb69329c13ea179a1aa189858b52d"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/Report_Contract.md",
+        "sha256": "a76d4b8478a92a3e96062a41ff4efa41f1e416e1e58755ec5f2b2f22f769ba31"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/assets/atlas.css",
+        "sha256": "37205956ec71a5a5570e120c68d7920c5ab7f31303a267c18cf77e32c50e9707"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/assets/construction-extent.css",
+        "sha256": "81e841c06cdf90019e2585adb58f83a8325606ee82bf9a31664a6305792d8037"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/diagrams/diagram-density.mjs",
+        "sha256": "05794bc5cd2019b830076f3a86be75d84bfafaca47d7fb06f1074430dbb0264a"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/diagrams/diagram-layout.mjs",
+        "sha256": "b85d64bdf68ccbfeae5e8f017bf72fe51ff8b24e55f2a57b64900d140f473bce"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/diagrams/diagram-routing.mjs",
+        "sha256": "0a51bb2f14622ce6c3d12f1314438ff72ae21c90a3747d744b5870c7c2a31224"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/diagrams/diagram-style.mjs",
+        "sha256": "07fbf7a4a38e7009c06d51d2174cf4b48597246ffd6647541da620e943f33862"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/evidence/extent.mjs",
+        "sha256": "3d0347abcf085f3ae17550cfb0163c21b4bbde125a6bce95209330c40b62e0c1"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/evidence/questions.mjs",
+        "sha256": "a815e770f3bca2e87ff85ec1740f38ac6bebe538938ec83149c15fb86c6b09af"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/evidence/reading.mjs",
+        "sha256": "dc917562b5aa90394ff4b2c4126f2f57c0d3dfe6b14e16e071e41c429dd355ed"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/governance/evidence/trace.mjs",
+        "sha256": "5c8c5745dba905ac1404ba61e2e29cf8e0dac56534c4c1b5aefe79930e099771"
+      },
+      {
+        "path": "toolkit/bundle/atf-atlas/knowledge/atlas-contracts.json",
+        "sha256": "74e58a8e42c0a2ebd5df445cd51e167b82635f579b9cadf9e46cc4f96ace2a7c"
+      },
+      {
+        "path": "toolkit/bundle/atf-governance/tools/readme-rendering.mjs",
+        "sha256": "b5d8d259e4afab661f227c7748df9ad49827e95b95cc43adb08d9e453ee0e1d4"
+      },
+      {
+        "path": "toolkit/bundle/runtime/context.mjs",
+        "sha256": "9b584dc510da1caf6a51c001bb1c5afb2c06d1da6b78152231c5a9d99cf6b811"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/analysis/atlas-behavior.mjs",
+        "sha256": "cd43496bc5013021ab6904ef6a0997259f3ebe7bca08d66fe87ef0729d2f92b9"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/analysis/atlas-knowledge.mjs",
+        "sha256": "854535bd100b582354f3a57bbe925179159165b518ed82069e59d910be24291d"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/analysis/atlas-semantics.mjs",
+        "sha256": "9544b5893d2271ae4a47ffc2d94dd73e9b420f02141b9ced84e78264e5af6267"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/analysis/atlas-understanding.mjs",
+        "sha256": "68597f482521d1d667a4b4eec62e1df98b1adde17a90a9dec64585713187b489"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/calibration/atlas-calibration.mjs",
+        "sha256": "c68108fbe57f2a2a76983900614fac23e58b312ab5f03b3f15213e75266073ba"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/calibration/atlas-reference.mjs",
+        "sha256": "e25cc700dd0f07aa111abd888199db38e1e3b92defe897261036bee25c64ff5f"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/publication/atlas-bundle.mjs",
+        "sha256": "9cf3f48a99e8b19fea6eb36a8467e576110cd5fbc1bb66142f5a91a44d23c83b"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/publication/atlas-diagnostics.mjs",
+        "sha256": "32813ae776c296ac696d1b87e77370507c0c884aba0c9b2baaadcc0951fe2ce7"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/publication/atlas-execution.mjs",
+        "sha256": "50fa0e0a9e974b44f76b332d85ff978dc9a05f5fa7695ca291b279a0c31609ea"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/publication/atlas-report.mjs",
+        "sha256": "ad49214a6c5046399f5a8df0f18316dd0a830c47b344e22685190c335f733e49"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/reader/atlas-presentation.mjs",
+        "sha256": "60cc9ba4ba82e1e11ccadae77ddcd074f59603fb0acfd63d9622ca40665084e8"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/reader/atlas-reader-graphs.mjs",
+        "sha256": "435a6ce8e8736fbceb06735e92c889ee1c0dc554f51695408284bd7cb33d4d94"
+      },
+      {
+        "path": "toolkit/bundle/tools/atlas/reader/atlas-reader.mjs",
+        "sha256": "c92bae1dd57950633c076867eb2579ea1b78515d50679e3aedb7e727e47810f2"
+      },
+      {
+        "path": "toolkit/bundle/tools/collect-artifacts.mjs",
+        "sha256": "e606f77f0e43fe5ead94d113890e1131a5163730b80bfd8f1f5f800e0cc5bb7f"
+      },
+      {
+        "path": "toolkit/bundle/tools/publication/extent-publication.mjs",
+        "sha256": "92763b132429d5545efdbeda390832c22f7d144214cd4777afa7ff6ca74dd2c9"
+      },
+      {
+        "path": "toolkit/bundle/tools/verify-atlas.mjs",
+        "sha256": "0c087cbcf65c4986b1fd91f86abe085205aca23f286d97e1d704b1b949190f01"
+      },
+      {
+        "path": "toolkit/bundle/tools/verify-ui-e2e-audit.mjs",
+        "sha256": "7964daf18ab8182109049dde8bd4f6b848eb8548175e8a7980e30fda4142e339"
+      },
+      {
+        "path": "toolkit/pack-toolkit.mjs",
+        "sha256": "729bdeaa12e0b3953f7c2d190eb4152665bce424c10ea034554aff8913e3a6ab"
+      },
+      {
+        "path": "toolkit/toolkit.test.mjs",
+        "sha256": "9f14107025ce38ebd0ddc6a12363f32f9858d52206ae29565e0c675d5f21c9a1"
+      },
+      {
+        "path": "toolkit/tools-loader.mjs",
+        "sha256": "adf1bb12f8a4eba253b05e4eb1897a411449c5143e8a3d315648f004fb79fc28"
+      },
+      {
+        "path": "tools/SourceAnalysisBenchmark.java",
+        "sha256": "340db590ad5653d68569e9300cbb7ad0525a74b30024e1b5580da96500971043"
+      },
+      {
+        "path": "tools/Source_Analysis_Benchmark.md",
+        "sha256": "bf8bd8b7f7ed96e805a9f3dfe303ddf7d443708b7e10c0d471d022146f6af3ca"
+      },
+      {
+        "path": "tools/publish.mjs",
+        "sha256": "591ca113bb7071fd26b3d573e42317a74d03fa3234e8e898398a701c5c25e5e0"
+      },
+      {
+        "path": "tools/publish.test.mjs",
+        "sha256": "a1a2d838ebe89a90e0918704d2cdce8d2da6af122f7c3994848e47945cdf883b"
+      }
+    ],
+    "nativeQualification": {
+      "tests": 136,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportFiles": [
+        "TEST-atf.governance.BinaryConsumerTest.xml",
+        "TEST-atf.governance.GovernanceKitTest.xml",
+        "TEST-atf.governance.MavenDependencyRulesTest.xml",
+        "TEST-atf.governance.PublishedLibraryPairTest.xml",
+        "TEST-atf.governance.SourceInventoryTest.xml",
+        "TEST-atf.governance.documentation.diagram.DiagramProfilesTest.xml",
+        "TEST-atf.governance.documentation.html.EditionRulesTest.xml",
+        "TEST-atf.governance.documentation.links.MarkdownLinkSyntaxTest.xml",
+        "TEST-atf.governance.documentation.profiled.DocumentationOwnerRegistryTest.xml",
+        "TEST-atf.governance.documentation.profiled.ProfiledDocumentationTest.xml",
+        "TEST-atf.governance.documentation.readability.ReadabilityRulesTest.xml",
+        "TEST-atf.governance.evidence.EvidenceChecksTest.xml",
+        "TEST-atf.governance.graph.DirectedGraphsTest.xml",
+        "TEST-atf.governance.jvm.JavaDeclarationSpacingTest.xml",
+        "TEST-atf.governance.jvm.JavaLexicalFactsTest.xml",
+        "TEST-atf.governance.jvm.JavaSourceContextTest.xml",
+        "TEST-atf.governance.jvm.JavaSourceRulesTest.xml",
+        "TEST-atf.governance.jvm.JavaTestDeclarationsTest.xml",
+        "TEST-atf.governance.jvm.NamespaceOwnershipRulesTest.xml",
+        "TEST-atf.governance.jvm.layers.JavaLayerRulesTest.xml",
+        "TEST-atf.governance.jvm.references.JavaReferenceFactsTest.xml",
+        "TEST-atf.governance.markdown.MarkdownCodeSpansTest.xml",
+        "TEST-atf.governance.maven.MavenPolicyRulesTest.xml",
+        "TEST-atf.governance.ownership.LegacyImplementationRulesTest.xml",
+        "TEST-atf.governance.packages.PackageCohesionRulesTest.xml",
+        "TEST-atf.governance.reports.NativeAnalyzerReportsTest.xml",
+        "TEST-atf.governance.reports.NativeTestReportsTest.xml",
+        "TEST-atf.governance.reports.QualityEvidenceContractsTest.xml",
+        "TEST-atf.governance.xml.XmlDocumentsTest.xml"
+      ],
+      "sealedAt": "2026-12-03T15:30:58.005Z"
+    },
+    "sourceIncluded": false,
+    "policySchema": 1,
+    "dependencies": [
+      {
+        "coordinate": "atf.api:atf-core:1.0.0-c6",
+        "jar": "lib/atf-core-1.0.0-c6.jar",
+        "pom": "lib/atf-core-1.0.0-c6.pom",
+        "jarSha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6",
+        "pomSha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba",
+        "role": "Qualified neutral lexical dependency; 313 producer native tests, independent byte-identical production rebuild, no removed c5 protected/public signatures."
+      }
+    ]
   }
 }

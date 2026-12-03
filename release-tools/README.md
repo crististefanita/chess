@@ -1,5 +1,13 @@
 # Instrumentele de release Chess
 
+## Mecanisme comune și runtime autonom
+
+Validatorul folosește binarele calificate Governance Kit și nucleul neutru Core pentru XML securizat, fapte despre rapoartele native și parsare Markdown. Chess păstrează identitatea recepțiilor, reconcilierea Extent, contractele bilingve cu ordinale/exemple și autoritatea promovării. [Harta responsabilităților](../lib/README.Governance.md)
+
+Maven copiază dependențele runtime în `target/lib`; manifestul JAR și adaptorul PowerShell folosesc acel classpath independent. `Get-ChessReleaseClasspath` rezolvă rolurile ATF selectate din `lib/library-provenance.json` și verifică octeții înainte să pornească Java. Binarele lipsă, modificate sau învechite cer reconstruire. Nu este permisă folosirea alternativă a claselor testelor consumatorului. Artifactele jocului Android și Web nu primesc aceste dependențe.
+
+`ReleaseModuleLayoutTest` verifică tooling-ul relocat, respingerea binarelor lipsă/modificate, reparația și preflight-ul XML autonom original. Folosește intrări controlate fără credențiale, semnare, upload sau E2E de produs.
+
 ## Pe scurt
 
 Modul JVM independent pentru planificarea, calificarea și livrarea edițiilor Chess. Produce `chess-release-tools`; Android și jocul Web nu consumă acest JAR. [Procesul de release](../docs/release/README.md)

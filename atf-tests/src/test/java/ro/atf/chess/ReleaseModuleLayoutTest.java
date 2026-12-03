@@ -1,6 +1,7 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import atf.governance.maven.MavenProject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.StringReader;
@@ -10,8 +11,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPathFactory;
 import javax.xml.xpath.XPathNodes;
 import org.junit.jupiter.api.Tag;
@@ -123,6 +122,42 @@ class ReleaseModuleLayoutTest {
         var missing = powershell(". " + quote(helper()) + "; Get-ChessReleaseClasspath -ModuleRoot " + quote(root.resolve("release-tools")));
         check.same("Unbuilt tools cannot fall back to the consumer's stale classes", true,
                 missing.exit() != 0 && missing.output().contains("Build the release-tools module"));
+        Path project = ProjectRoot.locate();
+        Path module = root.resolve("release-tools");
+        copyTree(project.resolve("release-tools/target/classes"), module.resolve("target/classes"));
+        copyTree(project.resolve("release-tools/target/lib"), module.resolve("target/lib"));
+        Files.createDirectories(root.resolve("lib"));
+        Files.copy(project.resolve("lib/library-provenance.json"), root.resolve("lib/library-provenance.json"));
+        String classpath = ". " + quote(helper()) + "; $cp = Get-ChessReleaseClasspath -ModuleRoot " + quote(module);
+        var admitted = powershell(classpath + "; Write-Output 'PINNED_RUNTIME_ACCEPTED'");
+        check.same("The relocated tool admits the actual pinned runtime", true,
+                admitted.exit() == 0 && admitted.output().contains("PINNED_RUNTIME_ACCEPTED"));
+        var manifest = new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile());
+        Path selected = module.resolve("target/lib").resolve(Path.of(manifest.required("governanceKit").required("jar").asText()).getFileName());
+        byte[] binary = Files.readAllBytes(selected);
+        Files.writeString(selected, "changed runtime");
+        var tampered = powershell(classpath);
+        check.same("A changed shared binary fails before any delivery command", true,
+                tampered.exit() != 0 && tampered.output().contains("Selected runtime binary is missing or changed"));
+        Files.write(selected, binary);
+        Files.delete(selected);
+        var absent = powershell(classpath);
+        check.same("A missing shared binary cannot use an arbitrary cached implementation", true,
+                absent.exit() != 0 && absent.output().contains("Selected runtime binary is missing or changed"));
+        Files.write(selected, binary);
+        Path notes = Files.writeString(folder.resolve("standalone-links.md"), "No public package is declared.");
+        var standalone = powershell(classpath + "; & " + quote(Path.of(System.getProperty("java.home"), "bin", "java.exe"))
+                + " -cp $cp ro.atf.chess.release.ReleaseGate links " + quote(notes) + "; exit $LASTEXITCODE");
+        check.same("The repaired standalone tool starts without consumer test classes", 0, standalone.exit());
+        Path receipts = Files.createDirectory(folder.resolve("external-xml"));
+        Files.writeString(receipts.resolve("TEST-ro.atf.chess.DocumentationGovernanceTest.xml"),
+                "<!DOCTYPE testsuite [<!ENTITY x SYSTEM 'file:///must-not-be-read'>]><testsuite/>");
+        var blocked = powershell(classpath + "; $base = git -C " + quote(project) + " rev-parse HEAD^; & "
+                + quote(Path.of(System.getProperty("java.home"), "bin", "java.exe"))
+                + " -cp $cp ro.atf.chess.release.ReleaseGate preflight " + quote(receipts) + " "
+                + quote(project) + " $base " + "'11111111111111111111111111111111'; exit $LASTEXITCODE");
+        check.same("The original standalone preflight reaches shared XML admission and rejects a declaration", true,
+                blocked.exit() != 0 && blocked.output().contains("GOV-XML") && !blocked.output().contains("NoClassDefFoundError"));
     }
 
     @Test void ragCoversTheModuleIdentityAndDeliveryScripts(Checks check) throws Exception {
@@ -168,6 +203,16 @@ class ReleaseModuleLayoutTest {
     }
 
     private Path helper() { return ProjectRoot.locate().resolve("release-tools/scripts/ReleaseWorkspace.ps1"); }
+
+    private static void copyTree(Path source, Path target) throws IOException {
+        try (var paths = Files.walk(source)) {
+            for (Path path : paths.toList()) {
+                Path copy = target.resolve(source.relativize(path));
+                if (Files.isDirectory(path)) Files.createDirectories(copy);
+                else Files.copy(path, copy);
+            }
+        }
+    }
     private String quote(Path value) { return "'" + value.toString().replace("'", "''") + "'"; }
     private record Execution(int exit, String output) { }
 
@@ -185,26 +230,27 @@ class ReleaseModuleLayoutTest {
     }
 
     private static List<String> topology(String reactor, String consumer, String module) throws Exception {
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        var builder = factory.newDocumentBuilder();
         var xpath = XPathFactory.newInstance().newXPath();
-        var parent = builder.parse(new InputSource(new StringReader(reactor)));
-        var tests = builder.parse(new InputSource(new StringReader(consumer)));
-        var release = builder.parse(new InputSource(new StringReader(module)));
+        var parent = MavenProject.parse(reactor);
+        var tests = MavenProject.parse(consumer);
+        var release = MavenProject.parse(module);
         var errors = new ArrayList<String>();
-        var modules = new ArrayList<String>();
-        for (var node : xpath.evaluateExpression("/project/modules/module", parent, XPathNodes.class)) modules.add(node.getTextContent().strip());
-        if (!modules.equals(List.of("release-tools", "atf-tests"))) errors.add("reactor");
-        String dependency = "/project/dependencies/dependency[groupId='ro.atf' and artifactId='chess-release-tools']";
-        if (xpath.evaluateExpression(dependency, tests, XPathNodes.class).size() != 1
-                || !List.of("", "compile").contains(xpath.evaluate(dependency + "/scope", tests).strip())
-                || !xpath.evaluate(dependency + "/version", tests).strip().equals("${project.version}")) errors.add("dependency");
-        if (xpath.evaluateExpression("//plugin[artifactId='build-helper-maven-plugin']", tests, XPathNodes.class).size() != 0) errors.add("source merger");
-        var dependencies = xpath.evaluateExpression("/project/dependencies/dependency[not(scope='test')]", release, XPathNodes.class);
-        if (dependencies.size() != 1 || !xpath.evaluate("/project/artifactId", release).equals("chess-release-tools")
-                || !xpath.evaluate("/project/dependencies/dependency/artifactId", release).equals("snakeyaml")) errors.add("module dependencies");
+        if (!parent.modules().equals(List.of("release-tools", "atf-tests"))) errors.add("reactor");
+        var selected = tests.dependencies().stream().filter(dependency -> dependency.groupId().equals("ro.atf")
+                && dependency.artifactId().equals("chess-release-tools")).toList();
+        if (selected.size() != 1 || !List.of("", "compile").contains(selected.getFirst().scope())
+                || !selected.getFirst().version().equals("${project.version}")) errors.add("dependency");
+        if (xpath.evaluateExpression("//*[local-name()='plugin'][*[local-name()='artifactId']='build-helper-maven-plugin']",
+                tests.document(), XPathNodes.class).size() != 0) errors.add("source merger");
+        var dependencies = release.dependencies().stream().filter(dependency -> !dependency.scope().equals("test")).toList();
+        var coordinates = dependencies.stream().map(dependency -> dependency.groupId() + ":" + dependency.artifactId())
+                .collect(java.util.stream.Collectors.toSet());
+        var governance = dependencies.stream().filter(dependency -> dependency.groupId().equals("atf.api")
+                && dependency.artifactId().equals("atf-governance-kit")).toList();
+        if (dependencies.size() != 2 || !release.artifactId().equals("chess-release-tools")
+                || !coordinates.equals(java.util.Set.of("org.yaml:snakeyaml", "atf.api:atf-governance-kit"))
+                || governance.size() != 1 || !governance.getFirst().version().equals("${atf.governance.version}"))
+            errors.add("module dependencies");
         return errors;
     }
 }

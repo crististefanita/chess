@@ -4,12 +4,15 @@ import atf.core.files.AtfJavaSourceReferences;
 import atf.governance.LibraryIdentity;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.maven.MavenProject;
+import atf.governance.maven.MavenDependencyRules;
 import atf.governance.publication.PublishedLibrary;
 import atf.governance.publication.PublishedLibrary.Code;
 import atf.governance.publication.PublishedLibrary.Pair;
 import atf.governance.publication.PublishedLibrary.PublicationException;
 import atf.testkit.AtfComponentTest;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -24,15 +27,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class PlatformLibraryProvenanceTest {
-    private static final String KIT = "atf.api:atf-governance-kit:1.0.0-g3";
-    private static final String CORE = "atf.api:atf-core:1.0.0-c6";
-    private static final Map<String, Class<?>> LOADED = Map.of(
-            KIT, JavaSourceContext.class, CORE, AtfJavaSourceReferences.class);
 
     @Test void publishedPairsKeepTheProducerBytes(Checks check) throws Exception {
         Path root = ProjectRoot.locate();
         Path libraries = root.resolve("lib");
         Path manifest = libraries.resolve("library-provenance.json");
+        var loaded = loaded(root);
         check.same("Provenance is stored beside the delivered libraries", true, Files.isRegularFile(manifest));
         check.same("The retired root manifest is absent", false, Files.exists(root.resolve("library-provenance.json")));
         var files = new TreeMap<String, String>();
@@ -53,35 +53,81 @@ class PlatformLibraryProvenanceTest {
                 coordinates.keySet().stream()
                         .flatMap(jar -> java.util.stream.Stream.of(jar, pomName(jar))).sorted().toList());
         check.same("Both governed runtime identities are in the manifest", true,
-                coordinates.values().containsAll(LOADED.keySet()));
+                coordinates.values().containsAll(loaded.keySet()));
         for (var item : coordinates.entrySet()) {
             String jar = item.getKey();
             String pom = pomName(jar);
             String coordinate = item.getValue();
             var pair = new Pair(coordinate, "lib/" + jar, "lib/" + pom, files.get(jar), files.get(pom));
-            Class<?> anchor = LOADED.get(coordinate);
+            Class<?> anchor = loaded.get(coordinate);
             check.same("Producer bytes, coordinate and embedded POM for " + jar,
                     null, rejection(root, pair, anchor).map(Throwable::getMessage).orElse(null));
         }
+        var identity = PublishedLibrary.verify(root, descriptor(root), LibraryIdentity.loaded(JavaSourceContext.class));
+        check.same("The publication retains its source-input seal and actual nonempty producer qualification", true,
+                identity.nativeTests() > 0 && identity.coordinate().equals(descriptor(root).coordinate()));
     }
 
     @Test void governanceKitIsTestScopedAndRejectsMismatchedPublication(Checks check) throws Exception {
         Path root = ProjectRoot.locate();
-        var deps = MavenProject.read(root.resolve("atf-tests/pom.xml")).dependencies();
+        var model = inherited(root, "atf-tests");
+        var deps = model.dependencies();
+        var kit = descriptor(root);
+        String core = coreCoordinate(root);
         check.same("Governance uses the producer's selected versions in test scope",
-                List.of(CORE + ":test", KIT + ":test"), deps.stream().filter(dep -> dep.groupId().equals("atf.api"))
+                List.of(core + ":test", kit.coordinate() + ":test"), deps.stream().filter(dep -> dep.groupId().equals("atf.api"))
                         .filter(dep -> dep.artifactId().equals("atf-core") || dep.artifactId().equals("atf-governance-kit"))
-                        .map(dep -> dep.groupId() + ":" + dep.artifactId() + ":" + dep.version() + ":" + dep.scope()).sorted().toList());
-        String jar = "lib/atf-governance-kit-1.0.0-g3.jar";
-        String pom = "lib/atf-governance-kit-1.0.0-g3.pom";
+                        .map(dep -> dep.groupId() + ":" + dep.artifactId() + ":"
+                                + MavenDependencyRules.selectedVersion(model, MavenProject.DependencyRegion.DIRECT,
+                                        dep.groupId(), dep.artifactId()) + ":" + dep.scope()).sorted().toList());
+        var tooling = inherited(root, "release-tools");
+        check.same("The independent validator consumes only the selected neutral Governance Kit in compile scope",
+                kit.coordinate(), "atf.api:atf-governance-kit:" + MavenDependencyRules.selectedVersion(tooling,
+                        MavenProject.DependencyRegion.DIRECT, "atf.api", "atf-governance-kit"));
+        check.same("Release tooling keeps the shared mechanism outside test-only code", true,
+                MavenDependencyRules.allHaveScope(tooling, "atf.api", "atf-governance-kit", "compile"));
+        String jar = kit.jar();
+        String pom = kit.pom();
         String jarDigest = PublishedLibrary.sha256(root.resolve(jar));
         String pomDigest = PublishedLibrary.sha256(root.resolve(pom));
         check.same("A wrong POM digest is rejected before trusting its metadata", Code.HASH_POM,
-                rejection(root, new Pair(KIT, jar, pom, jarDigest, "0".repeat(64)), JavaSourceContext.class)
+                rejection(root, new Pair(kit.coordinate(), jar, pom, jarDigest, "0".repeat(64)), JavaSourceContext.class)
                         .map(PublicationException::code).orElse(null));
         check.same("A different JVM archive cannot qualify as the selected Governance Kit", Code.LOADED_IDENTITY,
-                rejection(root, new Pair(KIT, jar, pom, jarDigest, pomDigest), AtfJavaSourceReferences.class)
+                rejection(root, new Pair(kit.coordinate(), jar, pom, jarDigest, pomDigest), AtfJavaSourceReferences.class)
                         .map(PublicationException::code).orElse(null));
+    }
+
+    private static JsonNode role(Path root) throws Exception {
+        return new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).required("governanceKit");
+    }
+
+    private static PublishedLibrary.Descriptor descriptor(Path root) throws Exception {
+        return new ObjectMapper().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .treeToValue(role(root), PublishedLibrary.Descriptor.class);
+    }
+
+    private static String coreCoordinate(Path root) throws Exception {
+        var matches = new java.util.ArrayList<String>();
+        for (var dependency : role(root).required("dependencies")) {
+            String coordinate = dependency.required("coordinate").asText();
+            if (coordinate.startsWith("atf.api:atf-core:")) matches.add(coordinate);
+        }
+        if (matches.size() != 1) throw new IllegalArgumentException("The selected Governance Kit needs one explicit neutral Core dependency.");
+        return matches.getFirst();
+    }
+
+    private static Map<String, Class<?>> loaded(Path root) throws Exception {
+        return Map.of(descriptor(root).coordinate(), JavaSourceContext.class, coreCoordinate(root), AtfJavaSourceReferences.class);
+    }
+
+    private static MavenProject inherited(Path root, String module) throws Exception {
+        var parent = MavenProject.read(root.resolve("pom.xml"));
+        var model = MavenProject.read(root.resolve(module + "/pom.xml"));
+        var properties = new TreeMap<>(parent.properties());
+        properties.putAll(model.properties());
+        return new MavenProject(model.groupId(), model.artifactId(), model.version(), model.modules(), properties,
+                model.dependencies(), model.sourceDirectory(), model.testSourceDirectory(), model.document());
     }
 
     private static String pomName(String jar) {

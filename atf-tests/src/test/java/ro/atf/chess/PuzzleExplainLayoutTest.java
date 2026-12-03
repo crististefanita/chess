@@ -4,7 +4,7 @@ import atf.testkit.AtfComponentTest;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import javax.xml.parsers.DocumentBuilderFactory;
+import ro.atf.chess.governance.xml.ChessXmlDocuments;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.w3c.dom.Element;
@@ -81,8 +81,6 @@ class PuzzleExplainLayoutTest {
     }
 
     private static Element read(String path) throws Exception {
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setNamespaceAware(true);
-        return factory.newDocumentBuilder().parse(RES.resolve(path).toFile()).getDocumentElement();
+        return ChessXmlDocuments.read(RES.resolve(path)).getDocumentElement();
     }
 }

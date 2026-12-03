@@ -10,6 +10,7 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <atf.governance.version>1.0.0-g5</atf.governance.version>
     </properties>
     <build>
         <plugins>
@@ -38,12 +39,12 @@
                         </configuration>
                     </execution>
                     <execution>
-                        <id>bootstrap-atf-governance-kit-g3</id>
+                        <id>bootstrap-atf-governance-kit</id>
                         <phase>initialize</phase>
                         <goals><goal>install-file</goal></goals>
                         <configuration>
-                            <file>${project.basedir}/lib/atf-governance-kit-1.0.0-g3.jar</file>
-                            <pomFile>${project.basedir}/lib/atf-governance-kit-1.0.0-g3.pom</pomFile>
+                            <file>${project.basedir}/lib/atf-governance-kit-${atf.governance.version}.jar</file>
+                            <pomFile>${project.basedir}/lib/atf-governance-kit-${atf.governance.version}.pom</pomFile>
                         </configuration>
                     </execution>
                     <execution>

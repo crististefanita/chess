@@ -3,7 +3,7 @@ package ro.atf.chess;
 import atf.testkit.AtfComponentTest;
 import java.nio.file.Files;
 import java.util.List;
-import javax.xml.parsers.DocumentBuilderFactory;
+import ro.atf.chess.governance.xml.ChessXmlDocuments;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -14,10 +14,7 @@ class PuzzleChromePresentationComponentTest {
 
     @Test void keepsTheBulbQuietAndItsTouchTargetAccessibleOnBothAdapters(Checks check) throws Exception {
         var root = ProjectRoot.locate();
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setNamespaceAware(true);
-        var guidance = factory.newDocumentBuilder()
-                .parse(root.resolve("android/app/src/main/res/layout/quest_guidance.xml").toFile()).getDocumentElement();
+        var guidance = ChessXmlDocuments.read(root.resolve("android/app/src/main/res/layout/quest_guidance.xml")).getDocumentElement();
         String android = Files.readString(root.resolve("android/app/src/main/java/ro/atf/chess/android/PuzzleChrome.java"));
         String web = Files.readString(root.resolve("web/src/main/web/study-quests.css"));
 

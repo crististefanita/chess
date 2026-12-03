@@ -61,6 +61,7 @@ topologiei build-ului. Acest ghid deține doar regulile de revizie de mai jos.
 | Contract | Guard | Ce nu demonstrează |
 |---|---|---|
 | Importurile surselor de producție respectă limitele platformelor | `SourceBoundaryGovernanceTest` | Reflecție, bytecode generat și comportament runtime |
+| Parserele comune rămân la producător, iar fațadele execută apelurile declarate | `SharedGovernanceAdoptionTest` | Corectitudinea fiecărei decizii de politică specifice proiectului |
 | Arhitectura din README corespunde declarațiilor Maven și Gradle | `DocumentationGovernanceTest` | Dacă proza explică fiecare clasă |
 | Linkurile, ancorele, Markdown-ul și diagramele rămân navigabile | `DocumentationGovernanceTest`, `MarkdownDiagramGovernanceTest`, `DiagramLegendContractTest` | Sensul traducerii sau pixelii randării Android/Web |
 | Fiecare test JVM aparține unei singure suite primare și are audit Extent | `SuiteGovernanceTest`, `ExtentGovernanceTest` | Randarea nativă sau în browser |

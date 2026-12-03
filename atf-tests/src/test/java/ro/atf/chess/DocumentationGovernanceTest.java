@@ -1,12 +1,16 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import atf.governance.maven.MavenProject;
+import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
+import atf.governance.documentation.links.DocumentationLinkTargets;
+import atf.governance.documentation.links.DocumentationLocalLinks;
+import atf.governance.documentation.links.MarkdownAnchorIndex;
+import atf.governance.documentation.links.MarkdownLinkSyntax;
 import ro.atf.chess.governance.documentation.MarkdownVisualContract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
-import java.io.StringReader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -15,15 +19,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPathFactory;
 import javax.xml.xpath.XPathNodes;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
-import org.xml.sax.InputSource;
 import ro.atf.chess.release.ReleaseEvidence;
 
 @AtfComponentTest
@@ -31,10 +32,6 @@ import ro.atf.chess.release.ReleaseEvidence;
 @ExtendWith(ExtentAudit.class)
 class DocumentationGovernanceTest {
     private static final List<String> WEB_GUIDES = List.of("web/README.md", "web/parity.md");
-    private static final Pattern LINK = Pattern.compile("\\]\\(([^)\\s]+)\\)");
-    private static final Pattern HEADING = Pattern.compile("^#{1,6}\\s+(.+)$");
-    private static final Pattern HTML_ANCHOR = Pattern.compile("^<a\\s+id=\"([^\"]+)\"\\s*>\\s*</a>$", Pattern.CASE_INSENSITIVE);
-    private static final Pattern FENCE = Pattern.compile("^(`{3,}|~{3,})(.*)$");
     private static final Pattern CODE_SPAN = Pattern.compile("`([^`]+)`");
     private static final Pattern GRADLE_INCLUDE = Pattern.compile("(?m)^\\h*include\\h*\\(?([^\\r\\n]*)");
     private static final Pattern GRADLE_SOURCE = Pattern.compile("(?m)^\\h*sourceSets\\.main\\.(java|resources)\\.srcDir\\h*(['\"])([^'\"]+)\\2\\h*$");
@@ -473,28 +470,25 @@ class DocumentationGovernanceTest {
     private static List<String> architectureDrift(List<String> readme, BuildDeclarations declarations) throws Exception {
         var architecture = readme.stream().dropWhile(line -> !line.equals("## Arhitectura Chess")).skip(1)
                 .takeWhile(line -> !line.startsWith("## ")).toList();
-        var parser = DocumentBuilderFactory.newDefaultInstance();
-        parser.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        parser.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        var builder = parser.newDocumentBuilder();
-        var reactor = builder.parse(new InputSource(new StringReader(declarations.reactorPom())));
-        var tests = builder.parse(new InputSource(new StringReader(declarations.testsPom())));
+        var reactor = MavenProject.parse(declarations.reactorPom());
+        var tests = MavenProject.parse(declarations.testsPom());
         var xpath = XPathFactory.newInstance().newXPath();
-        var maven = new HashSet<String>();
-        for (var module : xpath.evaluateExpression("/project/modules/module", reactor, XPathNodes.class)) {
-            maven.add(module.getTextContent().strip());
-        }
-        String addedSources = "/project/build/plugins/plugin[groupId='org.codehaus.mojo' and artifactId='build-helper-maven-plugin']"
-                + "/executions/execution[goals/goal='add-source']/configuration/sources/source";
-        for (var source : xpath.evaluateExpression("/project/build/sourceDirectory | /project/build/resources/resource/directory | "
-                + addedSources, tests, XPathNodes.class)) {
+        var maven = new HashSet<>(reactor.modules());
+        String build = "/*[local-name()='project']/*[local-name()='build']";
+        String addedSources = build + "/*[local-name()='plugins']/*[local-name()='plugin']"
+                + "[*[local-name()='groupId']='org.codehaus.mojo' and *[local-name()='artifactId']='build-helper-maven-plugin']"
+                + "/*[local-name()='executions']/*[local-name()='execution'][*[local-name()='goals']/*[local-name()='goal']='add-source']"
+                + "/*[local-name()='configuration']/*[local-name()='sources']/*[local-name()='source']";
+        for (var source : xpath.evaluateExpression(build + "/*[local-name()='sourceDirectory'] | " + build
+                + "/*[local-name()='resources']/*[local-name()='resource']/*[local-name()='directory'] | " + addedSources,
+                tests.document(), XPathNodes.class)) {
             maven.add(repositoryPath("atf-tests", source.getTextContent()));
         }
 
-        String releaseDependency = "/project/dependencies/dependency[groupId='ro.atf' and artifactId='chess-release-tools']";
-        String releaseScope = xpath.evaluate(releaseDependency + "/scope", tests).strip();
-        if (maven.contains("release-tools") && xpath.evaluateExpression(releaseDependency, tests, XPathNodes.class).size() == 1
-                && List.of("", "compile").contains(releaseScope)) maven.add("release-tools/src/main/java");
+        var releaseDependencies = tests.dependencies().stream().filter(dependency -> dependency.groupId().equals("ro.atf")
+                && dependency.artifactId().equals("chess-release-tools")).toList();
+        if (maven.contains("release-tools") && releaseDependencies.size() == 1
+                && List.of("", "compile").contains(releaseDependencies.getFirst().scope())) maven.add("release-tools/src/main/java");
 
         var gradle = new HashSet<String>();
         for (var include : GRADLE_INCLUDE.matcher(declarations.gradleSettings()).results().toList()) {
@@ -508,11 +502,10 @@ class DocumentationGovernanceTest {
         }
 
         var libraries = new HashSet<String>();
-        var atfDependencies = xpath.evaluateExpression("/project/dependencies/dependency[groupId='atf.api']", tests, XPathNodes.class);
+        var atfDependencies = tests.dependencies().stream().filter(dependency -> dependency.groupId().equals("atf.api")).toList();
         boolean distinctTestDependencies = true;
         for (var dependency : atfDependencies) {
-            String name = xpath.evaluate("artifactId", dependency).strip();
-            distinctTestDependencies &= libraries.add(name) && xpath.evaluate("scope", dependency).strip().equals("test");
+            distinctTestDependencies &= libraries.add(dependency.artifactId()) && dependency.scope().equals("test");
         }
         boolean requiredLibrariesPresent = libraries.containsAll(Set.of("atf-reporting", "atf-test-kit"));
         libraries.add("test");
@@ -566,8 +559,8 @@ class DocumentationGovernanceTest {
     }
 
     private static boolean linksTo(List<String> lines, String destination) {
-        return lines.stream().flatMap(line -> LINK.matcher(line).results())
-                .map(link -> link.group(1).split("#", 2)[0]).anyMatch(destination::equals);
+        return MarkdownLinkSyntax.extract(lines, MarkdownLinkSyntax.Mode.INLINE_ONLY, true, false).targets().stream()
+                .map(link -> link.destination().split("#", 2)[0]).anyMatch(destination::equals);
     }
 
     @Test void feedbackKeepsOpenCriteriaAndReportsStayWithTheirEdition(Checks check) throws IOException {
@@ -612,55 +605,29 @@ class DocumentationGovernanceTest {
 
     private static List<String> brokenLinks(Path root, Path source) throws IOException {
         var broken = new ArrayList<String>();
-        for (String line : prose(source)) {
-            var links = LINK.matcher(line);
-            while (links.find()) {
-                String link = links.group(1);
-                if (link.startsWith("https://") || link.startsWith("http://")) continue;
-                var parts = link.split("#", 2);
-                Path target = parts[0].isEmpty() ? source : source.getParent().resolve(decode(parts[0])).normalize();
-                if (!target.startsWith(root) || !(Files.isRegularFile(target) || parts.length == 1 && Files.isDirectory(target))
-                        || parts.length == 2 && target.toString().endsWith(".md") && !anchors(target).contains(decode(parts[1]))) {
-                    broken.add(link);
-                }
+        var profile = new DocumentationLocalLinks.Profile(MarkdownLinkSyntax.Mode.INLINE_ONLY, true, false, false);
+        var inventory = MarkdownLinkSyntax.extract(Files.readAllLines(source), profile.mode(), profile.includeImages(), profile.maskInlineCode());
+        for (var link : inventory.targets()) {
+            var diagnostics = new ArrayList<Violation>();
+            DocumentationLocalLinks.validateTarget(source, root, link.line(), link.destination(), profile, diagnostics);
+            if (!diagnostics.isEmpty()) {
+                broken.add(link.destination());
+                continue;
             }
+            var target = DocumentationLinkTargets.resolve(root, source, link.destination());
+            if (target.isPresent() && !Files.isRegularFile(target.get().file())
+                    && (!target.get().anchor().isEmpty() || !Files.isDirectory(target.get().file())))
+                broken.add(link.destination());
         }
         return broken;
     }
 
     private static Set<String> anchors(Path document) throws IOException {
-        var result = new HashSet<String>();
-        for (String line : prose(document)) {
-            var explicit = HTML_ANCHOR.matcher(line);
-            if (explicit.matches()) {
-                result.add(decode(explicit.group(1)));
-                continue;
-            }
-            var heading = HEADING.matcher(line);
-            if (!heading.matches()) continue;
-            String slug = heading.group(1).strip().toLowerCase(Locale.ROOT)
-                    .replaceAll("[^\\p{L}\\p{M}\\p{N} _-]", "").replace(' ', '-');
-            String candidate = slug;
-            for (int occurrence = 1; !result.add(candidate); occurrence++) candidate = slug + "-" + occurrence;
-        }
-        return result;
+        return MarkdownAnchorIndex.anchors(Files.readAllLines(document));
     }
 
     private static List<String> prose(Path document) throws IOException {
-        var lines = new ArrayList<String>();
-        String open = "";
-        for (String line : Files.readAllLines(document)) {
-            var fence = FENCE.matcher(line.stripLeading());
-            if (fence.matches()) {
-                if (open.isEmpty()) open = fence.group(1);
-                else if (fence.group(1).startsWith(open) && fence.group(2).isBlank()) open = "";
-            } else if (open.isEmpty()) lines.add(line);
-        }
-        return lines;
-    }
-
-    private static String decode(String value) {
-        return java.net.URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8);
+        return MarkdownAnchorIndex.withoutFences(Files.readAllLines(document));
     }
 
     private static String jsonValue(String source, String name) {

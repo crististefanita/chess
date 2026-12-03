@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.regex.Pattern;
-import javax.xml.parsers.DocumentBuilderFactory;
+import ro.atf.chess.governance.xml.ChessXmlDocuments;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -57,9 +57,7 @@ class ReleaseVersionIdentityTest {
         return match.group(1);
     }
     private static String version(Path pom, boolean parent) throws Exception {
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        var root = factory.newDocumentBuilder().parse(pom.toFile()).getDocumentElement();
+        var root = ChessXmlDocuments.read(pom).getDocumentElement();
         if (parent) root = (org.w3c.dom.Element) root.getElementsByTagName("parent").item(0);
         for (var child = root.getFirstChild(); child != null; child = child.getNextSibling())
             if (child.getNodeName().equals("version")) return child.getTextContent().trim();

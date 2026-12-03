@@ -4,6 +4,8 @@
 
 Acest consumator Maven compilează nucleul comun și rulează componente JVM, guvernanță și benchmarkuri selectate explicit. ATF Reporting, Test Kit și Governance Kit sunt biblioteci de test. [Strategie](../docs/testing/README.md) · [Arhitectură](../docs/architecture.md)
 
+Mecanismele comune pentru surse, Markdown, Maven și XML sunt executate de Governance Kit; Chess păstrează politicile țintite pentru module, diagrame și recepții. `SharedGovernanceAdoptionTest` respinge apelurile delegate lipsă și namespace-urile care imită biblioteca. Validatorul independent de release consumă și el binarul comun în afara acestui scope de test. [Harta responsabilităților](../lib/README.Governance.md)
+
 ## API-ul public de audit
 
 - [`audit.Checks`](src/test/java/ro/atf/chess/audit/Checks.java) înregistrează comparații, respingeri așteptate și verdicte observate originale. Aserțiunile aruncă în continuare la eșec; snapshoturile sunt imuabile, iar dovezile integrale păstrează limita existentă.

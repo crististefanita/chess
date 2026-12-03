@@ -1,5 +1,8 @@
 package ro.atf.chess.release;
 
+import atf.governance.reports.NativeXmlReports;
+import atf.governance.xml.XmlDocuments;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -8,12 +11,7 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.stream.IntStream;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Element;
-import org.xml.sax.SAXException;
 
 /** Admission of actual governance executions, independent of historical archive readers. */
 final class GovernancePreflight {
@@ -26,14 +24,13 @@ final class GovernancePreflight {
                 "Declare the expected preflight commit and 32-character execution ID");
         require(Files.isDirectory(reports, LinkOption.NOFOLLOW_LINKS), "Missing governance receipt directory");
         try {
-            var parser = parser();
             for (String name : suites) {
                 String suite = "ro.atf.chess." + name;
                 Path file = reports.resolve("TEST-" + suite + ".xml");
                 require(Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS), "Missing governance receipt: " + name);
-                verifySuite(parser.parse(file.toFile()).getDocumentElement(), suite, name, commit, runId);
+                verifySuite(NativeXmlReports.root(file, "testsuite"), suite, name, commit, runId);
             }
-        } catch (ParserConfigurationException | SAXException invalid) {
+        } catch (NativeXmlReports.InvalidReport invalid) {
             throw new IOException("Cannot read governance receipts", invalid);
         }
     }
@@ -41,24 +38,16 @@ final class GovernancePreflight {
     static int verifyRagReceipt(byte[] bytes, String suite, String commit, String runId, String planSha256,
                                 String selector) throws IOException {
         try {
-            var result = parser().parse(new ByteArrayInputStream(bytes)).getDocumentElement();
+            var result = XmlDocuments.parse(bytes, XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
             int cases = verifySuite(result, suite, suite, commit, runId);
             require(property(result, "chess.rag.planSha256").equals(planSha256),
                     "RAG execution receipt belongs to another exact plan: " + suite);
             require(property(result, "test").equals(selector),
                     "RAG execution did not select the whole planned suite list: " + suite);
             return cases;
-        } catch (ParserConfigurationException | SAXException invalid) {
+        } catch (NativeXmlReports.InvalidReport invalid) {
             throw new IOException("Cannot read RAG receipt: " + suite, invalid);
         }
-    }
-
-    private static DocumentBuilder parser() throws ParserConfigurationException {
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder();
     }
 
     private static int verifySuite(Element result, String suite, String name, String commit, String runId) throws IOException {
@@ -94,10 +83,8 @@ final class GovernancePreflight {
         return values.getFirst().getAttribute("value");
     }
 
-    private static List<Element> children(Element parent, String tag) {
-        var nodes = parent.getChildNodes();
-        return IntStream.range(0, nodes.getLength()).mapToObj(nodes::item).filter(Element.class::isInstance)
-                .map(Element.class::cast).filter(child -> child.getTagName().equals(tag)).toList();
+    private static List<Element> children(Element parent, String tag) throws IOException {
+        return NativeXmlReports.children(parent, tag);
     }
 
     private static void require(boolean condition, String reason) throws IOException {

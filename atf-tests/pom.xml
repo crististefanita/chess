@@ -34,7 +34,7 @@
         <dependency>
             <groupId>atf.api</groupId>
             <artifactId>atf-governance-kit</artifactId>
-            <version>1.0.0-g3</version>
+            <version>${atf.governance.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>

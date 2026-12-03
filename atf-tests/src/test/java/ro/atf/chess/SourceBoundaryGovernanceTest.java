@@ -1,6 +1,9 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,8 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-import java.util.regex.Pattern;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,12 +21,12 @@ import ro.atf.chess.release.ReleaseRag;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class SourceBoundaryGovernanceTest {
-    private static final Pattern IMPORT = Pattern.compile("^\\s*import\\s+(?:static\\s+)?([\\w.$*]+)\\s*;.*$");
     private static final Map<String, List<String>> FORBIDDEN = Map.of(
             "chess-core", List.of("android.", "ro.atf.chess.android.", "ro.atf.chess.web.", "org.junit.", "atf."),
             "web", List.of("android.", "ro.atf.chess.android.", "org.junit.", "atf."),
             "android/app", List.of("ro.atf.chess.web.", "org.junit.", "atf."),
             "release-tools", List.of("android.", "ro.atf.chess.android.", "ro.atf.chess.web.", "org.junit.", "atf."));
+    private static final Map<String, List<String>> ALLOWED = Map.of("release-tools", List.of("atf.governance."));
 
     @TempDir Path folder;
 
@@ -57,6 +58,35 @@ class SourceBoundaryGovernanceTest {
                 "release-tools/src/main/java/ro/atf/chess/release/LeakyRelease.java:2 forbidden import atf.reporting.contract.AtfAssertion",
                 "release-tools/src/main/java/ro/atf/chess/release/LeakyTest.java:2 forbidden import org.junit.jupiter.api.Test",
                 "web/src/main/java/ro/atf/chess/LeakyWeb.java:2 forbidden import ro.atf.chess.android.BoardView"), actual);
+
+        fixture(root, "chess-core", "ro/atf/chess/AllowedText.java", """
+                package ro.atf.chess;
+                /*
+                import android.view.View;
+                */
+                class AllowedText { String example = "import android.view.View;"; }
+                """);
+        check.same("Comments and quoted examples cannot create a production dependency", actual, violations(root));
+        fixture(root, "chess-core", "ro/atf/chess/UnicodeImport.java",
+                "package ro.atf.chess;\n\\u0069mport android.view.View;\nclass UnicodeImport {}");
+        check.same("Java Unicode escapes cannot hide an actual forbidden import", true, violations(root)
+                .contains("chess-core/src/main/java/ro/atf/chess/UnicodeImport.java:2 forbidden import android.view.View"));
+        Files.delete(root.resolve("chess-core/src/main/java/ro/atf/chess/UnicodeImport.java"));
+        check.same("Removing the actual dependency restores the original verdict", actual, violations(root));
+
+        fixture(root, "release-tools", "ro/atf/chess/release/SharedValidator.java",
+                "package ro.atf.chess.release;\nimport atf.governance.xml.XmlDocuments;\nclass SharedValidator {}");
+        check.same("Independent validation tooling can consume only its neutral governance namespace", actual, violations(root));
+        fixture(root, "chess-core", "ro/atf/chess/LeakyGovernance.java",
+                "package ro.atf.chess;\nimport atf.governance.xml.XmlDocuments;\nclass LeakyGovernance {}");
+        check.same("Tooling permission cannot leak into the delivered game", true, violations(root)
+                .contains("chess-core/src/main/java/ro/atf/chess/LeakyGovernance.java:2 forbidden import atf.governance.xml.XmlDocuments"));
+        Files.delete(root.resolve("chess-core/src/main/java/ro/atf/chess/LeakyGovernance.java"));
+        check.same("Moving the shared validator back to tooling restores the boundary", actual, violations(root));
+
+        Path empty = folder.resolve("empty-inventory");
+        for (String module : FORBIDDEN.keySet()) Files.createDirectories(empty.resolve(module).resolve("src/main/java"));
+        check.same("Required empty source roots cannot become a successful scan", FORBIDDEN.size(), violations(empty).size());
     }
 
     @Test void ragRejectsAQualityGuideWithoutItsExecutableGovernanceAnchor(Checks check) throws IOException {
@@ -87,22 +117,31 @@ class SourceBoundaryGovernanceTest {
 
     private static List<String> violations(Path root) throws IOException {
         var found = new TreeSet<String>();
+        var files = new ArrayList<Path>();
         for (var entry : FORBIDDEN.entrySet()) {
             Path source = root.resolve(entry.getKey()).resolve("src/main/java");
             if (!Files.isDirectory(source)) {
                 found.add(entry.getKey() + "/src/main/java missing");
                 continue;
             }
-            try (Stream<Path> paths = Files.walk(source)) {
-                for (Path file : paths.filter(path -> path.toString().endsWith(".java")).toList()) {
-                    var lines = Files.readAllLines(file);
-                    String relative = root.relativize(file).toString().replace('\\', '/');
-                    for (int index = 0; index < lines.size(); index++) {
-                        var imported = IMPORT.matcher(lines.get(index));
-                        if (!imported.matches()) continue;
-                        String name = imported.group(1);
-                        if (entry.getValue().stream().anyMatch(name::startsWith)) {
-                            found.add(relative + ":" + (index + 1) + " forbidden import " + name);
+            try {
+                var admitted = SourceRoot.admit(root, root.resolve(entry.getKey()), "src/main/java", false);
+                files.addAll(SourceInventory.requireFiles(root, List.of(admitted)));
+            } catch (IOException invalid) {
+                found.add(entry.getKey() + "/src/main/java cannot be admitted: " + invalid.getMessage());
+            }
+        }
+        if (!files.isEmpty()) {
+            try (var context = JavaSourceContext.analyze(root, files)) {
+                for (var source : context.sources()) {
+                    String relative = source.relativePath().toString().replace('\\', '/');
+                    var owner = FORBIDDEN.entrySet().stream()
+                            .filter(entry -> relative.startsWith(entry.getKey() + "/src/main/java/")).findFirst().orElseThrow();
+                    for (var imported : source.facts().importFacts()) {
+                        boolean sharedTooling = ALLOWED.getOrDefault(owner.getKey(), List.of()).stream()
+                                .anyMatch(imported.qualifiedName()::startsWith);
+                        if (!sharedTooling && owner.getValue().stream().anyMatch(imported.qualifiedName()::startsWith)) {
+                            found.add(relative + ":" + imported.line() + " forbidden import " + imported.qualifiedName());
                         }
                     }
                 }

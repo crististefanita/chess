@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import javax.xml.parsers.DocumentBuilderFactory;
+import ro.atf.chess.governance.xml.ChessXmlDocuments;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.w3c.dom.Element;
@@ -85,9 +85,7 @@ class PuzzleChromeResourcesTest {
     private record Chapter(String id, String resource, String english, String romanian) { }
 
     private static Element read(String path) throws Exception {
-        var factory = DocumentBuilderFactory.newDefaultInstance();
-        factory.setNamespaceAware(true);
-        return factory.newDocumentBuilder().parse(RES.resolve(path).toFile()).getDocumentElement();
+        return ChessXmlDocuments.read(RES.resolve(path)).getDocumentElement();
     }
 
     private static Stream<Element> elements(Element root, String tag) {
