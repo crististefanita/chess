@@ -65,6 +65,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 
 - [Dovezile fluxului partidei](../docs/board/README.md#dovezi-pentru-fluxul-partidei) indică patru metode JVM existente și comparațiile lor exacte în Extent. Selectați direct metoda afectată. `GameFlowDocumentationGovernanceTest` verifică legătura dintre ghid și corpul testului. Ghidul acceptă terminatori de linie LF și CRLF. O linie goală separă înregistrările de dovezi.
 - [Dovezile fluxului problemelor](../docs/board/README.md#dovezi-pentru-fluxul-problemelor) indică verificările JVM mici pentru reluare, nivelurile indiciului și deblocarea următoarei probleme. `GameFlowDocumentationGovernanceTest` verifică etichetele exacte în metodele indicate.
+- [Dovezile fluxului deschiderilor](../docs/board/openings.md#dovezi-pentru-fluxul-deschiderilor) leagă lecția, marcajele indiciului și rejucarea de trei metode JVM mici și de comparațiile exacte din Extent.
 
 - `AuditApiComponentTest` consumă API-ul din alt pachet și verifică eșecurile înregistrate, snapshoturile imuabile, limitele dovezilor, fazele reale și respingerea PASS fals.
 - `ExtentGovernanceTest` păstrează consumatorul vechi și negativele recepțiilor. Rularea consumatorilor vechi și noi în aceeași colecție verifică și sesiunea comună.

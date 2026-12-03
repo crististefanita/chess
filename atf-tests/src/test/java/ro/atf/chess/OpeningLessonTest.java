@@ -1,6 +1,8 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import ro.atf.chess.ChessPosition.Move;
@@ -61,8 +63,31 @@ class OpeningLessonTest {
         }
     }
 
+    @Test void onlyTheAuthoredMoveStartsTheLessonReply(Checks check) {
+        var start = lessonStart();
+        var e4 = Move.fromUci("e2e4");
+        var d4 = Move.fromUci("d2d4");
+
+        check.same("A legal move outside the lesson is identified", OpeningPractice.Attempt.OFF_LINE, start.practice().check(d4));
+        check.rejects("A legal alternative cannot advance the lesson", IllegalArgumentException.class, () -> start.play(d4));
+        var pending = start.play(e4);
+        check.same("The authored move commits the first position", e4, pending.practice().previous());
+        check.same("The authored move makes the scripted reply available", true, pending.canAutoReply());
+    }
+
+    @Test void lessonHintCuesRevealThePieceThenTheAuthoredMove(Checks check) {
+        var expected = lessonStart().practice().next().move();
+        int e2 = BoardSquare.parse("e2");
+        int e4 = BoardSquare.parse("e4");
+        var piece = QuestHint.NONE.advance();
+        var move = piece.advance();
+
+        check.same("The first lesson hint reveals only e2", new QuestHint.Cue(e2, -1), piece.cue(expected));
+        check.same("Show move reveals the e2 to e4 arrow", new QuestHint.Cue(e2, e4), move.cue(expected));
+    }
+
     @Test void reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(Checks check) {
-        var start = new OpeningLesson(new OpeningPractice(OpeningCatalog.load().getFirst(), Side.WHITE, 0));
+        var start = lessonStart();
         var e4 = Move.fromUci("e2e4");
         var pending = start.play(e4);
         check.same("A player move queues the scripted reply", true, pending.canAutoReply());
@@ -79,5 +104,21 @@ class OpeningLessonTest {
         var replay = resumed.show(0).replay();
         check.same("Replaying clears the later moves from active practice", start, replay);
         check.same("The learner can play e4 again from the restored position", pending, replay.play(e4));
+
+        var nf3 = Move.fromUci("g1f3");
+        var advanced = resumed.play(nf3);
+        var replayed = advanced.show(2).replay();
+        check.same("Replaying from the middle preserves the selected two-move prefix", resumed, replayed);
+        check.same("The learner can replay Nf3 from the restored prefix", advanced, replayed.play(nf3));
+    }
+
+    private static OpeningLesson lessonStart() {
+        var label = Map.of("en", "Lesson fixture", "ro", "Lecție de test");
+        var line = List.of("e2e4", "e7e5", "g1f3", "b8c6").stream()
+                .map(uci -> Map.of("move", uci, "idea", label)).toList();
+        var row = Map.of("id", "lesson-fixture", "eco", "C44", "source", "https://example.test/lesson",
+                "title", label, "variation", label, "plan", label, "line", line);
+        var opening = OpeningCatalog.read(Map.of("schema", 1, "openings", List.of(row))).getFirst();
+        return new OpeningLesson(new OpeningPractice(opening, Side.WHITE, 0));
     }
 }
