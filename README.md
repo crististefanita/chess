@@ -104,11 +104,11 @@ Source areas and build modules have different roles. Only the two rows marked `M
 
 | Area | Owns | Build and verification boundary | Owner guide |
 |---|---|---|---|
-| [chess-core](chess-core/src/main) | Rules, positions, search, YAML catalogs and progress by stable identity. | Shared sources compiled by all three builds; JVM components protect rules and transitions. | [Board and learning](docs/board/README.md) · [AI evaluation](docs/board/ai-quality.md) |
-| [android](android/app/src/main) | Menus, board, accessibility and the native persistence adapter. | Gradle `:app`; instrumentation receipts establish observed Android behavior. | [Android checks](docs/testing/README.md) |
+| [chess-core](chess-core/src/main) | Rules, positions, search, YAML catalogs and progress by stable identity. | Shared sources compiled by all three builds; JVM components protect rules and transitions. | [Core guide](chess-core/README.md) · [Board and learning](docs/board/README.md) · [AI evaluation](docs/board/ai-quality.md) |
+| [android](android/app/src/main) | Menus, board, accessibility and the native persistence adapter. | Gradle `:app`; instrumentation receipts establish observed Android behavior. | [Android build guide](android/README.md) · [App module](android/app/README.md) · [Android checks](docs/testing/README.md) |
 | [web](web) | Browser UI, local storage, rules worker and Stockfish analysis integration. | TeaVM build; mock components and packaged-worker checks precede explicit browser acceptance. | [Web build and parity](web/README.md) · [Stockfish](web/stockfish.md) |
-| [atf-tests](atf-tests) | JVM components, governance and publication of platform receipts. | `Maven` module; suites and imported platform assertions retain their own scope. | [Test strategy](docs/testing/README.md) |
-| [release-tools](release-tools/src/main) | Affected-guide selection, candidate identity, qualification and publication gates. | `Maven` JAR/CLI; offline governance and candidate promotion use separate evidence. | [Release process](docs/release/README.md) |
+| [atf-tests](atf-tests) | JVM components, governance and publication of platform receipts. | `Maven` module; suites and imported platform assertions retain their own scope. | [Module guide](atf-tests/README.md) · [Test strategy](docs/testing/README.md) |
+| [release-tools](release-tools/src/main) | Affected-guide selection, candidate identity, qualification and publication gates. | `Maven` JAR/CLI; offline governance and candidate promotion use separate evidence. | [Module guide](release-tools/README.md) · [Release process](docs/release/README.md) |
 | Dependencies | Versioned ATF artifacts, Maven scopes and provenance. | Binary JAR/POM adoption; shared-library implementation stays at its producer. | [Local library index](lib/README.md) |
 
 </details>
