@@ -11,8 +11,6 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
 | P2 | Build · shared Windows dependency readers | A repeated Maven bootstrap attempts to reinstall unchanged dependencies while measurement JVMs hold them open. | Reuse verified identical JAR/POM bytes or isolate the repository; test active readers, changed inputs and missing dependencies without stopping a measurement. |
-| P2 | Documentation · translation safeguards | Paired governance checks structure and links; copied prose and changed examples still require semantic review. | Add focused negatives for changed examples and copied prose while preserving technical literals and immutable evidence. |
-| P2 | Pages · deployment diagnostics | Failure/timeout logs omit the returned deployment ID and last provider status. | Preserve ID, status, elapsed time and cancellation outcome without credentials; cover failure/timeout in workflow components. |
 | P2 | Verification · remaining package responsibilities | The remaining root-package test domains still share compatibility adapters and local helpers. | Extract the next coherent domain, preserve every selector/assertion and no-input behavior, and compare original Extent rows. Remove each compatibility adapter only after its last consumer migrates; native acceptance remains separate. |
 
 ## Product verification priorities

@@ -668,6 +668,8 @@ node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezz
 
 ## JVM suites
 
+For a shift-left change, keep one boundary check for each deployed adapter and exercise decision branches in direct units. Compare A (live suite), B (candidate with the existing checks) and C (candidate with direct units) on the same fixtures. In JVM studies use JaCoCo branch and line counters scoped to the production classes, with fresh execution files and the matching class bytes. Exercise exception paths explicitly because JaCoCo does not count them as branches. Report outcomes and deliberate negative mutations independently of coverage. [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+
 Dynamic coaching verification belongs in components: `CoachingProofTest`,
 `CoachingProofOracleTest` and `CoachingStabilityTest` cover legal forcing chains,
 shared reserve accounting, interrupted evidence, cache compatibility and the qualified

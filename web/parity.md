@@ -76,11 +76,15 @@ attempt. The current pipeline preserves the upload's exact artifact ID, validate
 its name, expiry and current run through REST, then uses OIDC with the official
 [Pages deployment API](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153).
 It does not rediscover the receipt through the runtime-scoped artifact list.
-Pinned upload-pages-artifact 5.0.0 includes hidden files explicitly, preserving
-the qualified `.nojekyll`; pinned github-script 8 executes the bounded deploy and
-cancel policy. [Components](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
-execute that exact workflow body with controlled API replies, including foreign
-receipts, failure and timeout. Keep the static commit and tree digest unchanged
+Pinned upload-pages-artifact 5.0.0 preserves the qualified .nojekyll. Pinned
+github-script 8 invokes the same [deployment policy](scripts/deploy-pages.mjs)
+on push and dispatch. The [workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+checks the upload wiring and consumes the native Node assertions. The policy
+has direct [unit cases](tests/pages-deployment.test.mjs) for success, failure and
+timeout. After creation, failure reports include the validated deployment ID,
+last recognized provider status, elapsed milliseconds and cancellation outcome.
+Provider payloads and OIDC stay out of those diagnostics.
+Keep the static commit and tree digest unchanged
 when repairing delivery. A client-version update alone did not resolve the
 runtime-list failure in the 2026-11-26 study; only confirmed deployment and served
 bytes can close publication.

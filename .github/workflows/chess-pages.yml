@@ -34,8 +34,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out the publication request
-        if: github.event_name == 'push'
+      - name: Check out the deployment workflow source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
@@ -93,26 +92,7 @@ jobs:
           CHESS_PAGES_ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
         with:
           script: |
-            const artifactId = Number(process.env.CHESS_PAGES_ARTIFACT_ID);
-            if (!Number.isSafeInteger(artifactId) || artifactId < 1) throw new Error('Missing exact upload receipt');
-            const scope = { owner: context.repo.owner, repo: context.repo.repo };
-            const artifact = (await github.rest.actions.getArtifact({ ...scope, artifact_id: artifactId })).data;
-            if (artifact.id !== artifactId || artifact.name !== 'github-pages' || artifact.expired
-                || artifact.workflow_run?.id !== context.runId) throw new Error('Foreign or expired Pages artifact');
-            const created = (await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
-              ...scope, artifact_id: artifactId, pages_build_version: context.sha, oidc_token: await core.getIDToken()
-            })).data;
-            if (!created.id || !created.page_url) throw new Error('Missing Pages deployment receipt');
-            const deployment = { ...scope, deploymentId: created.id };
-            try {
-              for (let attempt = 0; attempt < 120; attempt++) {
-                const observed = (await github.request('GET /repos/{owner}/{repo}/pages/deployments/{deploymentId}', deployment)).data;
-                if (observed.status === 'succeed') { core.setOutput('page_url', created.page_url); return; }
-                if (/failed|cancelled|lost|purged/.test(observed.status ?? '')) throw new Error('Pages deployment: ' + observed.status);
-                await new Promise(resolve => setTimeout(resolve, 5000));
-              }
-              throw new Error('Pages deployment timed out');
-            } catch (failure) {
-              await github.request('POST /repos/{owner}/{repo}/pages/deployments/{deploymentId}/cancel', deployment).catch(() => {});
-              throw failure;
-            }
+            const { pathToFileURL } = require('node:url');
+            const script = pathToFileURL(process.env.GITHUB_WORKSPACE + '/request-source/web/scripts/deploy-pages.mjs');
+            const { deployPages } = await import(script.href);
+            await deployPages({ github, core, context, uploadId: process.env.CHESS_PAGES_ARTIFACT_ID });

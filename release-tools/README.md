@@ -87,6 +87,7 @@ checks:
 
 Pass the candidate commit and the declared run ID through `chess.preflight.commit` and `chess.preflight.runId` when executing the selected classes. Also pass `-Dchess.rag.planSha256=<SHA-256 of the exact plan file>` so Surefire records the plan in the original XML. Keep the plan and outputs in the external verification workspace.
 
+<!-- chess-pair: translated -->
 Place the receipt index beside the matching `TEST-*.xml` files. Record the SHA-256 of the unchanged plan and the full bytes of each raw receipt.
 
 ```yaml
@@ -96,6 +97,7 @@ receipts:
   ro.atf.chess.DocumentationGovernanceTest: "<SHA-256 of its raw Surefire XML>"
 ```
 
+<!-- chess-pair: example -->
 ```powershell
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
 ```
@@ -103,3 +105,5 @@ java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $build
 - `RECEIPT_MATCHED` identifies a planned class whose original bytes, source, execution ID, plan and passing test cases agree. The candidate binding also records the APK identity declared by the build receipt.
 - `OTHER_GUIDANCE | NOT_OBSERVED` covers the remaining recommendations, including native runs and commands outside the attached JVM scope.
 - `ADVISORY_ONLY` applies to the whole result. `ReleaseGate` owns qualification and publication, including verification of the APK bytes and the required platform evidence.
+
+Pair review guards the marked example byte for byte after line-ending normalization and rejects copied prose in the marked paragraph, even when code spans or wrapping change. Put `<!-- chess-pair: example -->` immediately before a typed fence whose contents must match, or `<!-- chess-pair: translated -->` immediately before a paragraph that must be localized. Review translated meaning separately. [Focused component](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)

@@ -46,6 +46,12 @@ final class RagEditionText {
             case RAG_EVIDENCE -> new Wording(
                     "## Advisory evidence",
                     "{} and {}");
+            case PAIRED_CONTENT -> new Wording(
+                    "## Advisory evidence",
+                    "{} and {}: content negatives and immutable Git pair");
+            case PAGES_DEPLOY -> new Wording(
+                    "## Publishing the link",
+                    "{}: exact upload and safe failure, timeout and cancellation details");
             case RAG_CATALOG -> new Wording(
                     "## Hard and RAG authority",
                     "{}, {} and {}");
