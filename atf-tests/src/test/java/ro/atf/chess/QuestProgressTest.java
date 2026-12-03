@@ -35,6 +35,20 @@ class QuestProgressTest {
         check.same("Repeated solve retains one stable ID", Set.of("a"), solved.solveCurrent().solvedIds());
     }
 
+    @Test void unlocksNextOnlyForTheCurrentSolve(Checks check) {
+        var chapter = List.of("previous", "current", "next", "later");
+        var unsolved = QuestProgress.restore("current", Set.of("other-chapter"), chapter);
+        check.same("A solve outside the chapter leaves Next locked", -1, unsolved.nextIndex(1, chapter));
+
+        var solved = unsolved.solveCurrent();
+        int nextIndex = solved.nextIndex(1, chapter);
+        check.same("Solving the current puzzle unlocks the following position", 2, nextIndex);
+
+        var next = solved.select(chapter.get(nextIndex));
+        check.same("Opening the next puzzle requires its own solve", List.of(false, -1),
+                List.of(next.currentSolved(), next.nextIndex(nextIndex, chapter)));
+    }
+
     @Test void completedCatalogEndOffersTheFirstUnsolvedAfterAnExpansion(Checks check) {
         var chapters = List.of(QuestCatalog.load(), QuestCatalog.loadMateInTwo(), QuestCatalog.loadMateInThree());
         var formerFinals = List.of("mate-129", "mate2-024nn", "mate3-02YEp");

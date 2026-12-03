@@ -10,7 +10,6 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P3 | Executable product documentation · puzzles | The puzzle guide describes hints and chapter progression. The exact proof for Puzzles → Hint → Next is still spread across the component tests. | Follow the [game flow model](../board/README.md#game-flow-evidence). Link hint tiers and Next unlocking to the smallest existing selectors and original Extent labels. Verify the EN/RO mapping and keep platform gestures in their own evidence. |
 | P2 | Puzzles · TalkBack focus in options | Option-focus speech evidence is still incomplete. | Capture the menu focus path in both languages; components alone do not close speech acceptance. |
 | P2 | Android · predictive Back gesture | Cancellation and resumption still need a compatible emulator. | Verify both paths on API 33+ with original lifecycle evidence. |
 | P2 | Progress · Android upgrade | A signed-upgrade progress probe remains outstanding. | Preserve IDs, solutions and points across upgrade and restart. |

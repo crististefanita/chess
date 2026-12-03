@@ -51,6 +51,44 @@ The [analysis source map](analysis-sources.md) distinguishes stored opening refe
 
 - The two-step hint model follows Daily Puzzle. The explanation remains a separate action, as does explicitly revealing the solution in Lichess Training. [Chess.com Daily Puzzle](https://support.chess.com/en/articles/8708990-how-does-the-daily-puzzle-work) · [Lichess Puzzle Training](https://lichess.org/training/daily)
 
+### Puzzle flow evidence
+
+[Puzzles](#tactics-and-points) → [Hint](#hint-and-explanation-controls) → [Next](#difficulty-and-progress).
+
+The JVM checks use saved IDs and a single fixed move. They cover resuming a puzzle, the piece/move/explanation actions, the squares revealed by each hint, and the Next lock before and after the current solve. [Platform evidence requirements](../testing/ui-promotion.md) cover rendered controls and gestures.
+
+<details>
+<summary>Exact JUnit selectors and Extent comparisons</summary>
+
+Open `TEST BODY → Assertions` for the named method in Extent. The lines after the selector are the exact comparison labels.
+
+<!-- chess-pair: example -->
+```text
+puzzles
+ro.atf.chess.QuestProgressTest#restartAndReorderRetainCurrentAndAllSolvedIdentities(ro.atf.chess.Checks)
+Resume the same quest now at a different index
+The selected unfinished quest remains unfinished
+
+hint-levels
+ro.atf.chess.QuestHintTest#labelsTheNextActionWithoutChangingTheHintStage(ro.atf.chess.Checks)
+The visible action names what the next press will reveal
+A completed puzzle always offers the explanation
+The pending defense disables guidance at every level
+
+hint-squares
+ro.atf.chess.QuestHintTest#displayMappingPreservesHintRolesInBothOrientations(ro.atf.chess.Checks)
+The piece-only hint leaves no destination after a flip
+White below anchors the same piece at row 1 column 4 and destination at row 5 column 8
+
+next-puzzle
+ro.atf.chess.QuestProgressTest#unlocksNextOnlyForTheCurrentSolve(ro.atf.chess.Checks)
+A solve outside the chapter leaves Next locked
+Solving the current puzzle unlocks the following position
+Opening the next puzzle requires its own solve
+```
+
+</details>
+
 ### Source-sized replay
 
 Calculated line, Mating line and AI/theory previews capture the visible source

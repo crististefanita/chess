@@ -31,16 +31,14 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectMetho
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class GameFlowDocumentationGovernanceTest {
-    private static final Pattern EVIDENCE = Pattern.compile(
-            "(?ms)^<!-- chess-pair: example -->\\R```text\\R(new-game\\R.*?)^```\\h*$");
     private static final Set<String> COMPARISONS = Set.of("same", "rejects");
     private static final Set<String> EXCLUDED = Set.of("governance", "benchmark", "e2e");
 
-    private record Proof(String step, String selector, String comparison) { }
+    private record Proof(String step, String selector, List<String> comparisons) { }
 
     @Test void theGuideNamesFourIndependentAuditedComparisons(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var proofs = readProofs(root);
+        var proofs = readProofs(root, "new-game");
         check.same("The guide puts the four independent game checks in player order",
                 List.of("new-game", "saved-games", "finished-games", "game-review"),
                 proofs.stream().map(Proof::step).toList());
@@ -48,40 +46,67 @@ class GameFlowDocumentationGovernanceTest {
                 proofs.stream().map(Proof::selector).distinct().count());
         for (var proof : proofs) {
             check.same(proof.step() + " names one comparison within its exact JVM test body",
-                    1L, documentedComparisons(root, proof));
+                    List.of(1L), documentedComparisons(root, proof));
+        }
+    }
+
+    @Test void thePuzzleGuideNamesTheSmallHintAndNextComparisons(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        var proofs = readProofs(root, "puzzles");
+        check.same("The puzzle guide maps restore, hint actions, hint cues and Next in order",
+                List.of("puzzles", "hint-levels", "hint-squares", "next-puzzle"), proofs.stream().map(Proof::step).toList());
+        check.same("Each puzzle step selects a different JVM method", 4L,
+                proofs.stream().map(Proof::selector).distinct().count());
+        check.same("The guide retains both sides of the hint and Next boundaries",
+                List.of(2, 3, 2, 3), proofs.stream().map(proof -> proof.comparisons().size()).toList());
+        for (var proof : proofs) {
+            check.same(proof.step() + " names each comparison once in its exact JVM test body",
+                    java.util.Collections.nCopies(proof.comparisons().size(), 1L), documentedComparisons(root, proof));
         }
     }
 
     @Test void rejectsARetiredSelectorAndALabelBorrowedFromAnotherStep(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var proofs = readProofs(root);
+        var proofs = readProofs(root, "new-game");
         var first = proofs.getFirst();
-        var stale = new Proof(first.step(), first.selector().replace("#", "#retired"), first.comparison());
+        var stale = new Proof(first.step(), first.selector().replace("#", "#retired"), first.comparisons());
         check.rejects("A retired method is a broken executable reference", IOException.class,
                 () -> documentedComparisons(root, stale));
         var finished = proofs.get(2);
-        var borrowed = new Proof(finished.step(), finished.selector(), proofs.getLast().comparison());
+        var borrowed = new Proof(finished.step(), finished.selector(), proofs.getLast().comparisons());
         check.same("A valid Extent label in another method of the same class cannot qualify this step",
-                0L, documentedComparisons(root, borrowed));
+                List.of(0L), documentedComparisons(root, borrowed));
+        var puzzles = readProofs(root, "puzzles");
+        var hint = puzzles.get(1);
+        var wrongHint = new Proof(hint.step(), hint.selector(),
+                List.of(hint.comparisons().getFirst(), puzzles.get(2).comparisons().getFirst()));
+        check.same("A valid first hint comparison cannot mask a label from another method",
+                List.of(1L, 0L), documentedComparisons(root, wrongHint));
     }
 
-    private static List<Proof> readProofs(Path root) throws IOException {
-        var block = EVIDENCE.matcher(Files.readString(root.resolve("docs/board/README.md")));
-        if (!block.find()) throw new IOException("Missing shared game flow evidence in the board guide");
+    private static List<Proof> readProofs(Path root, String firstStep) throws IOException {
+        var evidence = Pattern.compile("(?ms)^<!-- chess-pair: example -->\\R```text\\R("
+                + Pattern.quote(firstStep) + "\\R.*?)^```\\h*$");
+        var block = evidence.matcher(Files.readString(root.resolve("docs/board/README.md")));
+        if (!block.find()) throw new IOException("Missing shared evidence for " + firstStep + " in the board guide");
         String body = block.group(1).strip();
-        if (block.find()) throw new IOException("Multiple game flow evidence blocks in the board guide");
+        if (block.find()) throw new IOException("Multiple evidence blocks for " + firstStep + " in the board guide");
         var proofs = new ArrayList<Proof>();
         for (String item : body.split("\\R\\h*\\R")) {
             var fields = item.lines().toList();
-            if (fields.size() != 3 || fields.stream().anyMatch(String::isBlank)) {
-                throw new IOException("A game flow entry needs one step, selector and Extent comparison");
+            if (fields.size() < 3 || fields.stream().anyMatch(String::isBlank)) {
+                throw new IOException("A flow entry needs one step, one selector and at least one Extent comparison");
             }
-            proofs.add(new Proof(fields.get(0), fields.get(1), fields.get(2)));
+            var comparisons = fields.subList(2, fields.size());
+            if (Set.copyOf(comparisons).size() != comparisons.size()) {
+                throw new IOException("Duplicate Extent comparison in " + fields.getFirst());
+            }
+            proofs.add(new Proof(fields.getFirst(), fields.get(1), List.copyOf(comparisons)));
         }
         return List.copyOf(proofs);
     }
 
-    private static long documentedComparisons(Path root, Proof proof) throws IOException {
+    private static List<Long> documentedComparisons(Path root, Proof proof) throws IOException {
         try {
             var method = selectMethod(proof.selector()).getJavaMethod();
             var owner = method.getDeclaringClass();
@@ -102,7 +127,8 @@ class GameFlowDocumentationGovernanceTest {
             if (declarations.size() != 1) throw new IOException("Expected one method body for " + proof.step());
             var declaration = declarations.getFirst();
             String receiver = declaration.getParameters().getFirst().getName().toString();
-            return comparisonLabels(declaration, receiver).stream().filter(proof.comparison()::equals).count();
+            var labels = comparisonLabels(declaration, receiver);
+            return proof.comparisons().stream().map(label -> labels.stream().filter(label::equals).count()).toList();
         } catch (JUnitException invalid) {
             throw new IOException("Invalid JUnit selector for " + proof.step() + ": " + proof.selector(), invalid);
         }
