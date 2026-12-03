@@ -1,6 +1,7 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import ro.atf.chess.audit.node.NodeTapReceipt;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -94,7 +95,7 @@ class EvaluationBarScaleTest {
         if (!finished) process.destroyForcibly();
         c.same("The real Web rendering component completes within its timeout", true, finished);
         c.same("The original Node runner exits successfully", 0, process.exitValue());
-        var rows = ChessWebStockfishTransportTest.read(Files.readString(log), run, Set.of(
+        var rows = NodeTapReceipt.read(Files.readString(log), run, Set.of(
                 "Moderate analysis keeps its share through both board orientations",
                 "A finite large advantage cannot round the rendered track to a terminal endpoint",
                 "Mate endpoints and unavailable analysis retain their separate display states"));

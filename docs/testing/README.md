@@ -700,12 +700,12 @@ does not replace independent Stockfish quality checks or paired-game Elo measure
 
 `SuiteGovernanceTest` verifies the default/benchmark suite boundary and these input gates. The targeted clean-input run also invokes the receipt-backed classes without properties and asserts that their benchmark cases are skipped. The individual study protocols own the additional revision and digest arguments.
 
-From the TMP copy, with JDK 21, Maven, and Node.js available on PATH, run the suite you need.
+From the TMP copy, with JDK 21, Maven, and Node.js available on PATH, run the suite you need. Allocate `$mavenRepo` separately in each parallel checkout. [Private repository setup](../../release-tools/README.md#build-and-commands)
 
 ```powershell
-mvn test '-Dmaven.repo.local=target/maven-repo' '-Dchess.extent=target/jvm.html'
-mvn test '-Dtest=ChessComponentSuite' '-Dchess.extent=target/components.html'
-mvn test '-Dtest=ChessGovernanceSuite' '-Dchess.extent=target/governance.html'
+mvn @mavenRepo test "-Dchess.extent=$workRoot/jvm.html"
+mvn @mavenRepo test '-Dtest=ChessComponentSuite' "-Dchess.extent=$workRoot/components.html"
+mvn @mavenRepo test '-Dtest=ChessGovernanceSuite' "-Dchess.extent=$workRoot/governance.html"
 ```
 
 - In the IDE, run the suite class as a JUnit test. For a single case, use its class or method directly, for example `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.

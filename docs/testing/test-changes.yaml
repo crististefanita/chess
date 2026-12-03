@@ -1,4 +1,36 @@
 testChanges:
+  - id: CHESS-NODE-RECEIPT-TRANSPORT
+    base: "7a14afda77a398e69fd0a0fed150c0b9b04cc270"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#refusesForeignEmptyAndReplacedReceipts
+    contract: "Keep original case selectors, TAP rows, process outcomes and optional evidence while moving the receipt reader into its audit package."
+    allowDelete: false
+
+  - id: CHESS-NODE-RECEIPT-LAYOUT
+    base: "7a14afda77a398e69fd0a0fed150c0b9b04cc270"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    test: ro.atf.chess.ChessWebAnalysisLayoutTest#analysisKeepsItsBoardAndControlsTogether
+    contract: "Keep original case selectors, TAP rows, process outcomes and optional evidence while moving the receipt reader into its audit package."
+    allowDelete: false
+
+  - id: CHESS-NODE-RECEIPT-BAR
+    base: "7a14afda77a398e69fd0a0fed150c0b9b04cc270"
+    from: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    test: ro.atf.chess.EvaluationBarScaleTest#renderedWebTrackPreservesTheScaleAndOrientationWithAuditedAssertions
+    contract: "Keep original case selectors, TAP rows, process outcomes and optional evidence while moving the receipt reader into its audit package."
+    allowDelete: false
+
+  - id: CHESS-NODE-RECEIPT-PAGES
+    base: "7a14afda77a398e69fd0a0fed150c0b9b04cc270"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
+    contract: "Keep original case selectors, TAP rows, process outcomes and optional evidence while moving the receipt reader into its audit package."
+    allowDelete: false
+
   - id: CHESS-PAGES-UNIT-DIAGNOSTICS
     base: "9b081db361e176f887c79f679e684c40efdec059"
     from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java

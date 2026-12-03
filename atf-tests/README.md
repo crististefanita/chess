@@ -8,6 +8,7 @@ This Maven consumer compiles the shared game core and runs JVM components, gover
 
 - [`audit.Checks`](src/test/java/ro/atf/chess/audit/Checks.java) records comparisons, expected rejections and original observed verdicts. Assertions still throw on failure; snapshots are immutable and full evidence retains its existing bound.
 - [`audit.ExtentAudit`](src/test/java/ro/atf/chess/audit/ExtentAudit.java) owns parameter injection, real setup/body/teardown phases, diagnostics and the shared report session. An observation or cleanup-only assertion cannot qualify an empty test body.
+- [`audit.node.NodeTapReceipt`](src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java) owns raw Node assertion admission for Stockfish, Pages, analysis layout and the evaluation bar. Its [unit tests](src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java) check original verdicts and malformed receipts without starting Node. The runners still verify process exit, planned cases and real rendered or workflow evidence.
 - New test packages import these public types. They do not import root-package helpers or game types to publish an assertion. This is a local test-support API, not an application dependency or a new distributed library.
 - The old root-package `Checks` and `ExtentAudit` are compatibility adapters. They add no comparison, phase or publishing implementation; the extension supplies only the legacy parameter type and instance. Remove them after their last consumer migrates.
 

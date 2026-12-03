@@ -243,7 +243,7 @@ The historical Chess Lab native Italian study (2026-11-18) has been retired from
 4. When a regression occurs, open the positions with the greatest losses in Extent and check whether the move lost points because of the horizon, a tie, or an exhausted budget. Keep thresholds fixed during the experiment and justify any revision to the set or thresholds separately.
 
 ```powershell
-mvn test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" '-Dchess.extent=target/match-ai-benchmark.html'
+mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" '-Dchess.extent=target/match-ai-benchmark.html'
 ```
 
 - Set `$stockfish` to the Stockfish 19 executable. The check starts one search at the depth fixed in YAML for the full position and another for the Chess move, with one thread, 16 MiB of hash, and memory reset between searches. The Stockfish expected score is `W + D/2` per thousand. The difference between searches is floored at zero when the restricted search finds a better evaluation. The report also shows the UCI score for each move to expose mates or differences when the expected score is already saturated. [Set and thresholds](../../atf-tests/src/test/resources/match-ai-benchmark.yaml) · [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19) · [Stockfish WDL scores](https://official-stockfish.github.io/docs/stockfish-wiki/Useful-data.html)
@@ -294,11 +294,11 @@ rejected before league play.
 
 - The external anchor uses Stockfish 19, `UCI_Elo 1500`, one thread, and a request for 6,000 nodes per move, reversing colors in the same 12 openings. The result is the performance against that configuration. Stockfish calibrates its Elo option under a different time protocol, and limited-strength selection introduces variation across runs. [Anchor set](../../atf-tests/src/test/resources/ai-anchor.yaml) · [Stockfish option calibration](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish)
 
-- From a TMP checkout, use new paths for each report and replay file. For parallel Maven runs, use a separate local TMP repository per run so ATF library installation does not write to the same files concurrently.
+- Use a fresh report and replay path in each TMP checkout. The [private Maven repository](../../release-tools/README.md#build-and-commands) lets simultaneous measurements read a warm dependency cache while installing their own ATF artifacts separately.
 
 ```powershell
-mvn test '-Dtest=ChessBenchmarkSuite' "-Dchess.league=$leagueTsv" "-Dchess.extent=$leagueHtml"
-mvn test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish" "-Dchess.anchor=$anchorTsv" "-Dchess.extent=$anchorHtml"
+mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.league=$leagueTsv" "-Dchess.extent=$leagueHtml"
+mvn @mavenRepo test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish" "-Dchess.anchor=$anchorTsv" "-Dchess.extent=$anchorHtml"
 ```
 
 - Extent records the paired results, while the TSV preserves the complete UCI sequences. To compare style, look at captures and checks per move, castling by seat, and average completed depth. Use the same openings and cap for every comparison.

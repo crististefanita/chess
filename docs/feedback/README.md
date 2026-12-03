@@ -10,8 +10,7 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P2 | Build · shared Windows dependency readers | A repeated Maven bootstrap attempts to reinstall unchanged dependencies while measurement JVMs hold them open. | Reuse verified identical JAR/POM bytes or isolate the repository; test active readers, changed inputs and missing dependencies without stopping a measurement. |
-| P2 | Verification · remaining package responsibilities | The remaining root-package test domains still share compatibility adapters and local helpers. | Extract the next coherent domain, preserve every selector/assertion and no-input behavior, and compare original Extent rows. Remove each compatibility adapter only after its last consumer migrates; native acceptance remains separate. |
+| P2 | Verification · remaining scenario owners | The Node receipt reader now has its own audit owner. Browser and JVM wrappers still share project-root discovery and test-specific runner concerns. | Extract the next coherent runner domain with the same test selectors, native evidence and optional-input behavior. Keep the compatibility adapters until their last consumer migrates. |
 
 ## Product verification priorities
 

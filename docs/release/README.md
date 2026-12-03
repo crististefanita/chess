@@ -105,7 +105,7 @@ that explains the evidence, rather than rewriting a qualified artifact.
    When the edition changes, verify the complete APK from the English README
    on `main` and confirm the Romanian route points at the same release.
 
-Build the two worktrees sequentially when their Maven local repository is shared: root bootstrap installs the ATF binaries and Windows may lock a JAR already loaded by the other JVM. Independent target directories do not isolate that repository. Parallel builds require independently prepared local repositories and verified library provenance.
+Allocate one [private Maven repository](../../release-tools/README.md#build-and-commands) per candidate worktree before running sequential commands. Each checkout can read the same warm cache without reinstalling its ATF files into another JVM’s repository.
 
 ```powershell
 java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
@@ -200,8 +200,8 @@ release, and Extent controls.
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
-mvn test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
-mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+mvn @mavenRepo test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
+mvn @mavenRepo test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
 java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
 
@@ -215,7 +215,7 @@ Preflight requires the expected source commit and a declared execution ID in all
 $runId = [guid]::NewGuid().ToString('N')
 $commit = git rev-parse HEAD
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot (Join-Path $env:TEMP "chess-web-qualification-$runId")
-mvn -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
+mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
   "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" `
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Move the suite's Surefire receipts to $componentReceipts before Android publication.

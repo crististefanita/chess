@@ -48,8 +48,12 @@ Process fixtures keep command arguments representable in the Windows native code
 
 Build in an external worktree under `C:\work\sah`, with its own Maven repository. `package` produces the thin JAR and its pinned runtime dependency in `target/lib`; the JAR manifest identifies `ReleaseGate` and that relative dependency.
 
+Use a fresh writable Maven repository per parallel checkout. Maven 3.9+ can read an existing cache as a fallback and keeps writes in the private repository. Use `-o` only with a warm fallback. Omit `-CacheRepository` when starting without a local cache. The root bootstrap still installs the checked-in JARs and POMs from `lib/` into the private repository. An absent checked-in artifact blocks the build even if the fallback has an older copy. Reuse the same arguments for sequential commands in one checkout. [Argument tests](scripts/tests/MavenRepositoryArguments.Tests.ps1)
+
 ```powershell
-mvn -pl release-tools -am package
+$cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
+$mavenRepo = @(./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot -CacheRepository $cache)
+mvn @mavenRepo -pl release-tools -am package
 $version = ([xml](Get-Content -Raw pom.xml)).project.version
 $releaseJar = "release-tools/target/chess-release-tools-$version.jar"
 java -jar $releaseJar links README.md
