@@ -29,6 +29,24 @@
                         </configuration>
                     </execution>
                     <execution>
+                        <id>bootstrap-atf-core-c6</id>
+                        <phase>initialize</phase>
+                        <goals><goal>install-file</goal></goals>
+                        <configuration>
+                            <file>${project.basedir}/lib/atf-core-1.0.0-c6.jar</file>
+                            <pomFile>${project.basedir}/lib/atf-core-1.0.0-c6.pom</pomFile>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>bootstrap-atf-governance-kit-g3</id>
+                        <phase>initialize</phase>
+                        <goals><goal>install-file</goal></goals>
+                        <configuration>
+                            <file>${project.basedir}/lib/atf-governance-kit-1.0.0-g3.jar</file>
+                            <pomFile>${project.basedir}/lib/atf-governance-kit-1.0.0-g3.pom</pomFile>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>bootstrap-atf-reporting</id>
                         <phase>initialize</phase>
                         <goals><goal>install-file</goal></goals>

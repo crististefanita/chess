@@ -43,7 +43,7 @@ The stack below separates the delivered game from build tools and verification. 
 | Stockfish Lite | Local calculated coaching and the optional Stockfish opponent; Native AI profiles keep their own search. | [Pinned Web engine](web/src/main/web/stockfish/manifest.json), [Android packaging](android/stockfish-package.gradle), [provider contract](web/stockfish.md) |
 | HTML / CSS / JavaScript | Browser screens, worker messages and local persistence; WebAssembly executes the pinned Stockfish engine. | [Web sources](web/src/main/web), [platform contract](web/README.md) |
 | SnakeYAML / JSON | YAML defines catalogs and policies; structured JSON carries state, provider observations and evidence. | [Catalogs](chess-core/src/main/resources), [test dependencies](atf-tests/pom.xml), [release dependencies](release-tools/pom.xml) |
-| ATF Reporting / Test Kit | Consumer-owned assertions and receipts become auditable Extent/fallback HTML; dependency scope is `test`. | [Test POM](atf-tests/pom.xml), [binary ownership](lib/README.md), [audit adapter](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
+| ATF Reporting / Test Kit | ATF Reporting publishes consumer assertions as Extent/fallback HTML. Test Kit provides JUnit integration; Governance Kit supplies Java source and publication checks. All three use the `test` scope. | [Test POM](atf-tests/pom.xml), [binary ownership](lib/README.md), [audit adapter](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
 | ExtentReports / Spark | Reporting's renderer uses FreeMarker templates and Jsoup HTML inspection, through the consumed `test` dependency. | [Pinned Reporting POM](lib/atf-reporting-1.0.0-j25.pom), [Reporting adoption](lib/README.Reporting.md) |
 | JUnit 5 / JUnit Platform | Component, governance and benchmark suites with explicit assertion and evidence contracts. | [Test POM](atf-tests/pom.xml), [suite owners](atf-tests/src/test/java/ro/atf/chess/suites) |
 | Playwright for Java | Explicit browser interactions and rendered-Web checks, in `test` scope. Android probes use ADB/instrumentation. | [Test POM](atf-tests/pom.xml), [test strategy](docs/testing/README.md) |
@@ -143,7 +143,7 @@ flowchart LR
 
 - **Gradle** declares `:app` and includes `chess-core/src/main/java` and `chess-core/src/main/resources` in the Android build.
 - **Maven** declares `release-tools` and `atf-tests`; it compiles `release-tools/src/main/java` into an independent JAR. The consumer compiles `chess-core/src/main/java` and loads `chess-core/src/main/resources`.
-- **ATF libraries** supply `atf-reporting` and `atf-test-kit` with `test` scope. [Test POM](atf-tests/pom.xml) · [Android Gradle](android/app/build.gradle)
+- **ATF libraries** supply `atf-reporting`, `atf-test-kit` `atf-governance-kit` and `atf-core` with `test` scope. [Test POM](atf-tests/pom.xml) · [Android Gradle](android/app/build.gradle)
 - The Web build prepares the same catalog resources for TeaVM. Worker parity compares actual packaged behavior with JVM expectations; it is an explicit check, not an inference from source sharing.
 - Extent records the selected assertions and imported platform evidence. Missing, foreign or incomplete receipts must not become accepted device/browser results.
 - `ReleaseGate` checks the identified candidate and publication evidence. A report file by itself does not qualify a release. [Release contract](docs/release/README.md)

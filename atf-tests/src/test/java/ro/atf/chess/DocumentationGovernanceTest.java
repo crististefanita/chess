@@ -457,6 +457,15 @@ class DocumentationGovernanceTest {
                 architectureDrift(readme, new BuildDeclarations(reactor, tests, settings, wrongSourceSets)));
         check.same("A compile-scoped ATF dependency changes the documented boundary", List.of("ATF libraries"), architectureDrift(readme,
                 new BuildDeclarations(reactor, tests.replace("atf-test-kit</artifactId><scope>test", "atf-test-kit</artifactId><scope>compile"), settings, gradle)));
+        String extendedTests = tests.replace("</dependencies>",
+                "<dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId>"
+                        + "<scope>test</scope></dependency></dependencies>");
+        var extended = new BuildDeclarations(reactor, extendedTests, settings, gradle);
+        check.same("A new direct ATF test dependency must appear in the architecture summary", List.of("ATF libraries"),
+                architectureDrift(readme, extended));
+        var updatedReadme = readme.stream().map(line -> line.contains("**ATF libraries**")
+                ? line.replace("`atf-test-kit`", "`atf-test-kit`, `atf-governance-kit`") : line).toList();
+        check.same("The updated summary follows the actual test dependencies", List.of(), architectureDrift(updatedReadme, extended));
     }
 
     private record BuildDeclarations(String reactorPom, String testsPom, String gradleSettings, String gradleApp) { }
@@ -499,19 +508,19 @@ class DocumentationGovernanceTest {
         }
 
         var libraries = new HashSet<String>();
-        var scopes = new ArrayList<String>();
-        for (String library : List.of("atf-reporting", "atf-test-kit")) {
-            String selector = "/project/dependencies/dependency[groupId='atf.api' and artifactId='" + library + "']";
-            if (xpath.evaluateExpression(selector, tests, XPathNodes.class).size() == 1) {
-                libraries.add(library);
-                scopes.add(xpath.evaluate(selector + "/scope", tests).strip());
-            }
+        var atfDependencies = xpath.evaluateExpression("/project/dependencies/dependency[groupId='atf.api']", tests, XPathNodes.class);
+        boolean distinctTestDependencies = true;
+        for (var dependency : atfDependencies) {
+            String name = xpath.evaluate("artifactId", dependency).strip();
+            distinctTestDependencies &= libraries.add(name) && xpath.evaluate("scope", dependency).strip().equals("test");
         }
-        libraries.addAll(scopes);
+        boolean requiredLibrariesPresent = libraries.containsAll(Set.of("atf-reporting", "atf-test-kit"));
+        libraries.add("test");
         var drift = new ArrayList<String>();
         if (!maven.equals(documentedTokens(architecture, "Maven"))) drift.add("Maven");
         if (!sourceKinds.equals(Set.of("java", "resources")) || !gradle.equals(documentedTokens(architecture, "Gradle"))) drift.add("Gradle");
-        if (!scopes.equals(List.of("test", "test")) || !libraries.equals(documentedTokens(architecture, "ATF libraries"))) drift.add("ATF libraries");
+        if (!requiredLibrariesPresent || !distinctTestDependencies
+                || !libraries.equals(documentedTokens(architecture, "ATF libraries"))) drift.add("ATF libraries");
         return drift;
     }
 

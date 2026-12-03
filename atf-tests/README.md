@@ -2,7 +2,7 @@
 
 ## Overview
 
-This Maven consumer compiles the shared game core and runs JVM components, governance and explicitly selected benchmarks. ATF Reporting and Test Kit remain test-scoped libraries. [Strategy](../docs/testing/README.md) · [Architecture](../docs/architecture.md)
+This Maven consumer compiles the shared game core and runs JVM components, governance and explicitly selected benchmarks. ATF Reporting, Test Kit and Governance Kit are test-scoped libraries. [Strategy](../docs/testing/README.md) · [Architecture](../docs/architecture.md)
 
 ## Public audit API
 
@@ -44,7 +44,7 @@ Use a fresh report path. Running the focused subset and its primary suite is two
 
 - `AuditApiComponentTest` consumes the API from a foreign package and checks recorded failures, read-only snapshots, evidence bounds, real lifecycle phases and false-PASS rejection.
 - `ExtentGovernanceTest` retains the legacy consumer and receipt-negative assertions. Running old and new consumers in one collection also checks their shared session ownership.
-- `SuiteGovernanceTest` checks primary-suite identity, default/benchmark separation and the focused subset. `AuditBoundaryGovernanceTest` parses Java dependencies, rejects malformed source and exercises replacement-proof admission through the public extension.
+- `SuiteGovernanceTest` checks primary-suite identity, default/benchmark separation and the focused subset. `AuditBoundaryGovernanceTest` parses Java dependencies, rejects malformed source and exercises replacement-proof admission through the public extension. Governance Kit provides syntax and publication checks. Chess owns the selected inventory and verdicts. [Library contract](../lib/README.Governance.md)
 - Extraction evidence compares discovered methods and the original expected/actual/verdict rows before and after relocation. Preserve method names and tags, normalize only the declared package/parameter changes, and reject any unaccounted method loss.
 
 [Documentation policy](../docs/governance/README.md) · [Remaining work](../docs/feedback/README.md)

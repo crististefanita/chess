@@ -9,10 +9,10 @@ J0 owns implementation and generic regressions; Chess Lab verifies its own integ
 <a id="verificare"></a>
 ## Provenance
 
-- The [root POM](../pom.xml) installs the five JAR/POM pairs into the
+- The [root POM](../pom.xml) installs the declared JAR/POM pairs into the
   build's Maven repository. [Provenance](library-provenance.json)
   records the identity of the delivered files and stays beside the pairs in `lib` as the single manifest.
-- The [test POM](../atf-tests/pom.xml) declares Reporting and Test Kit
+- The [test POM](../atf-tests/pom.xml) declares Reporting, Test Kit, Governance Kit and the selected Core
   directly with `test` scope. Android packages the game engine and interface.
 - The [provenance probe](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)
   verifies the pairs. [Extent governance](../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
@@ -27,6 +27,7 @@ J0 owns implementation and generic regressions; Chess Lab verifies its own integ
 | [Console](README.Console.md) | Events and diagnostics in Maven and IntelliJ. |
 | [Mock](README.Mock.md) | Deterministic HTTP contracts with a local catalog. |
 | [Test Kit](README.TestKit.md) | JUnit lifecycle and audit. |
+| [Governance Kit](README.Governance.md) | Syntax facts and publication verification, with Chess acceptance in JUnit. |
 
 ## Maintenance and feedback
 
