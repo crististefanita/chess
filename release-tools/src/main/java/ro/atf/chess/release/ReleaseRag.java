@@ -304,7 +304,7 @@ public final class ReleaseRag {
 
     private static Route testChanges(String path) {
         return new Route(path, "docs/testing/README.md", "## Schimbarea testelor față de o bază Git",
-                "TestChangeReview with the explicit Git baseline and ReleaseGate preflight");
+                "TestChangeReview cu baza Git explicită și ReleaseGate preflight");
     }
 
     private static Route questProgress(String path) {
