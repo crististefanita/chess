@@ -39,6 +39,11 @@ final class WebQuestPreferences implements QuestStore.Preferences {
     }
     @Override public long getLong(String key, long fallback) { return ledger.getLong(key, fallback); }
     @Override public boolean contains(String key) { return positionKey(key) ? positions.containsKey(key) : ledger.contains(key); }
+    @Override public Set<String> keys() {
+        var keys = new HashSet<>(ledger.keys());
+        keys.addAll(positions.keySet());
+        return Set.copyOf(keys);
+    }
 
     @Override public Set<String> getStringSet(String key, Set<String> fallback) {
         String value = getString(key, null);

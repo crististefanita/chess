@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-MATCH-STORE-ARCHIVE-RECOVERY
+    base: "7c2ad44f939c2b160af1c66474fdd82f7b1895b4"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Exercise portable archive recovery after index damage without discarding the original records and verify retry and retention."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVE-KEY-SNAPSHOT
+    base: "7c2ad44f939c2b160af1c66474fdd82f7b1895b4"
+    from: atf-tests/src/test/java/ro/atf/chess/MemoryPreferences.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#aRejectedArchiveRepairPreservesAllResultsForRetry
+    contract: "Read the preference-key snapshot when listing and retrying an archive whose index is unreadable."
+    allowDelete: false
+
   - id: CHESS-MATCH-STORE-COVERAGE-PROFILE
     base: "6a5df749d14a3168bd4cce2f1c1bbbac1e1e03a4"
     from: atf-tests/pom.xml
