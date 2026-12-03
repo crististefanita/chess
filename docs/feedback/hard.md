@@ -7,6 +7,7 @@ Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaț
 
 - [Calibrarea sursei curente](../testing/four-profile-calibration.md#rularea-sursei-curente-0181) deține ratingurile, numerele primei mutări/traseului și limitele lor. Sunt observații legate de sursă, nu un motor nou calificat.
 - Același ghid deține auditul celor 17 trasee cu Stockfish și contractul alternativelor materiale. Recepțiile originale rămân externe; numerele actualizate sunt încă o [poartă deschisă a catalogului](README.md#priorități-de-verificare-a-produsului).
+- [Experimentul istoricului mutărilor liniștite](../testing/hard-stockfish-lessons.md#istoricul-mutărilor-liniștite-ab--2026-12-03) restrânge următoarea probă. Comparați primele replici adverse și evaluările frunzelor după `…e6` față de `…Bd7` și `…Re8+` față de `…dxc3`, la același orizont. Verificați un contraexemplu apropiat înaintea unei noi reguli de evaluare sau de frontieră. Urmăriți aserțiunea replicii comparate din Ruy Lopez în fluxul indiciilor.
 
 ## Priorități curente
 
