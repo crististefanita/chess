@@ -76,7 +76,7 @@ $work = 'C:\work\sah\.studii\release-sync'
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
 ```
 
-The workspace must already exist. The classpath contains the compiled release tools and pinned SnakeYAML dependency. `PublishedReleaseArchiveTest` runs offline, with auditable negative cases for a stale README, retagged producer, truncated APK, changed Extent, missing download evidence and unsafe destinations. This adopts Whist's verified local-delivery boundary without coupling the two games' release schemas or qualifying the source checkout by association.
+The workspace must already exist. The classpath resolver reads the selected Governance Kit and Core pins and includes the runtime libraries copied by Maven. `PublishedReleaseArchiveTest` runs offline, with auditable negative cases for a stale README, retagged producer, truncated APK, changed Extent, missing download evidence and unsafe destinations. This adopts Whist's verified local-delivery boundary without coupling the two games' release schemas or qualifying the source checkout by association.
 
 ## Bilingual Documentation
 
@@ -108,7 +108,9 @@ that explains the evidence, rather than rewriting a qualified artifact.
 Allocate one [private Maven repository](../../release-tools/README.md#build-and-commands) per candidate worktree before running sequential commands. Each checkout can read the same warm cache without reinstalling its ATF files into another JVM’s repository.
 
 ```powershell
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
 git push --atomic origin "${enCommit}:refs/heads/main" "${roCommit}:refs/heads/main_RO"
 ```
 
@@ -202,7 +204,9 @@ $preflightRun = [guid]::NewGuid().ToString('N')
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
 mvn @mavenRepo test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
 mvn @mavenRepo test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
 
 Preflight requires the expected source commit and a declared execution ID in all three governance receipts and the Git review receipt. XML headers do not establish execution: nonempty, unique testcases must match the suite and count, with no failure/error/skipped descendants. Missing, duplicate or foreign identity fails admission. The CLI requires the run ID; old header-only inputs are not new-run evidence. Historical archive readers remain unchanged. The preflight source is the tested Git candidate, not an APK producer from another explicitly identified stage.
@@ -220,7 +224,9 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Move the suite's Surefire receipts to $componentReceipts before Android publication.
   # Run signed sanity with -SourceCommit $commit -QualificationRunId $runId.
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate qualification `
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification `
   $version $commit $apk $componentReceipts $componentExtent $nativeRun $nativeExtent
 ```
 
@@ -340,7 +346,9 @@ After compilation, call `ReleaseRag` from the TMP copy with the source root and 
 
 ```powershell
 $paths = @(git -C $checkout diff --name-only $previousSource $candidateCommit)
-java -cp "$scratch/release-tools/target/classes" ro.atf.chess.release.ReleaseRag $scratch @paths
+. "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 ```
 
 - Pass the paths from the Git checkout to the command in TMP. RAG reports each as `COVERED` or `NEEDS_REVIEW`, including mixed lists.

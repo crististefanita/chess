@@ -23,7 +23,7 @@ Promotion enforces required compact UI scopes from the reviewed Git diff, indepe
 | [`.atf-signing`](.atf-signing/README.md) | The existing protected identity, public certificate and relative manifest. |
 | [ATF components](../atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java) | Module boundaries, relocated paths, recovery negatives and execution through the compiled dependency. |
 
-The module depends only on pinned SnakeYAML. `atf-tests` consumes its artifact through Maven; the old source merger is removed. Integration tests remain in the existing ATF suites so each run has one auditable Extent publisher. Signing files and delivery scripts are outside the JAR's resources.
+The module uses the pinned Governance Kit and SnakeYAML. The kit supplies the shared Markdown and XML mechanisms and loads the neutral ATF Core. `atf-tests` consumes its artifact through Maven; the old source merger is removed. Integration tests remain in the existing ATF suites so each run has one auditable Extent publisher. Signing files and delivery scripts are outside the JAR's resources.
 
 Git pipe readers and the input writer use independent daemon threads. Components verify a large input and repeated binary batches with one virtual-thread carrier; the existing 20-second process deadline is unchanged. This prevents a blocked stream reader from starving the writer on a small JVM.
 
@@ -54,7 +54,7 @@ flowchart LR
 
 Process fixtures keep command arguments representable in the Windows native codepage and put Romanian and wider Unicode in UTF-8 documents. This separates output validation from the launcher's earlier argv conversion; arbitrary non-native-codepage command arguments are outside this output contract.
 
-Build in an external worktree under `C:\work\sah`, with its own Maven repository. `package` produces the thin JAR and its pinned runtime dependency in `target/lib`; the JAR manifest identifies `ReleaseGate` and that relative dependency.
+Build in an external worktree under `C:\work\sah`, with its own Maven repository. `package` produces the thin JAR and its runtime libraries in `target/lib`. The manifest names `ReleaseGate` and records those libraries with relative paths.
 
 Use a fresh writable Maven repository per parallel checkout. Maven 3.9+ can read an existing cache as a fallback and keeps writes in the private repository. Use `-o` only with a warm fallback. Omit `-CacheRepository` when starting without a local cache. The root bootstrap still installs the checked-in JARs and POMs from `lib/` into the private repository. An absent checked-in artifact blocks the build even if the fallback has an older copy. Reuse the same arguments for sequential commands in one checkout. [Argument tests](scripts/tests/MavenRepositoryArguments.Tests.ps1)
 
