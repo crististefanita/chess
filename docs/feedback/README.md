@@ -10,6 +10,7 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
+| P2 | Governance · shared mechanisms | Governance Kit is already pinned, but import, Markdown and XML checks still retain independent generic parsing. | Delegate the mechanisms to the qualified shared publication, retain Chess's boundaries and legend policy, and preserve the original native selectors and audited negative/repair evidence in both documentation editions. |
 | P2 | Verification · remaining scenario owners | The Node receipt reader now has its own audit owner. Browser and JVM wrappers still share project-root discovery and test-specific runner concerns. | Extract the next coherent runner domain with the same test selectors, native evidence and optional-input behavior. Keep the compatibility adapters until their last consumer migrates. |
 
 ## Product verification priorities

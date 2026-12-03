@@ -1,16 +1,25 @@
 package ro.atf.chess.governance.documentation;
 
+import atf.governance.documentation.diagram.LegendBodyRules;
+import atf.governance.markdown.MarkdownSource;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
-/** Structure only: the author still reviews whether each bullet explains its actual diagram. */
+/** Chess's strict localized legend grammar uses shared disclosure and physical body facts. */
 final class DiagramLegendContract {
     private static final Pattern SUMMARY = Pattern.compile("<summary>(?:Legendă|Legend)(?=[\\s·—:<])[^<]*</summary>");
-    private static final Pattern BULLET = Pattern.compile("^-\\s+\\S.*");
+    private static final LegendBodyRules.Profile BODY = new LegendBodyRules.Profile(false, false, false, false);
 
     private DiagramLegendContract() { }
 
     static void inspect(List<String> lines, int diagramEnd, List<String> failures) {
+        inspect(MarkdownSource.parse(String.join("\n", lines)), lines, diagramEnd, failures);
+    }
+
+    static void inspect(MarkdownSource source, List<String> lines, int diagramEnd, List<String> failures) {
         int opening = nextContent(lines, diagramEnd + 1);
         int summary = nextContent(lines, opening + 1);
         if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>")
@@ -18,35 +27,32 @@ final class DiagramLegendContract {
             failures.add((diagramEnd + 1) + " diagram needs an adjacent collapsed legend");
             return;
         }
-        boolean hasBullet = false;
-        boolean continuation = false;
-        for (int index = summary + 1; index < lines.size(); index++) {
-            String line = lines.get(index);
-            String content = line.strip();
-            if (content.equals("</details>")) {
-                if (!hasBullet) failures.add((summary + 1) + " legend needs explanatory bullets");
-                return;
-            }
+        var disclosure = source.disclosures().stream().filter(item -> item.start() == opening + 1).findFirst().orElse(null);
+        boolean closed = disclosure != null && disclosure.closed()
+                && lines.get(disclosure.end() - 1).strip().equals("</details>");
+        int end = closed ? disclosure.end() - 1 : lines.size();
+        var reader = new MarkdownSource.Reader();
+        String body = lines.subList(summary + 1, end).stream().map(reader::visible).collect(Collectors.joining("\n"));
+        var analysis = LegendBodyRules.analyze(body, BODY, Set.of("-"));
+        for (int relative : analysis.findings().stream().map(LegendBodyRules.BodyFinding::line).distinct().toList()) {
+            int index = summary + relative;
+            String content = lines.get(index).strip();
+            if (content.equals("</details>")) continue;
             if (content.startsWith("<details") || content.startsWith("<summary") || content.startsWith("#")) {
                 failures.add((index + 1) + " legend must close without nested sections");
                 return;
             }
-            if (content.isEmpty()) {
-                continuation = false;
-            } else if (BULLET.matcher(line).matches()) {
-                hasBullet = true;
-                continuation = true;
-            } else if (!(continuation && line.startsWith("  ") && !content.startsWith("<")
-                    && !content.startsWith("|") && !content.startsWith("```") && !content.startsWith("~~~"))) {
-                failures.add((index + 1) + " legend explanation needs '- ' bullets");
-                continuation = false;
-            }
+            failures.add((index + 1) + " legend explanation needs '- ' bullets");
         }
-        failures.add((opening + 1) + " legend must close without nested sections");
+        if (!closed || disclosure.open() || disclosure.nested()) {
+            failures.add((opening + 1) + " legend must close without nested sections");
+            return;
+        }
+        if (analysis.projection().items().isEmpty()) failures.add((summary + 1) + " legend needs explanatory bullets");
     }
 
     private static int nextContent(List<String> lines, int start) {
-        while (start < lines.size() && lines.get(start).isBlank()) start++;
-        return start;
+        return IntStream.range(Math.min(start, lines.size()), lines.size()).filter(index -> !lines.get(index).isBlank())
+                .findFirst().orElse(lines.size());
     }
 }

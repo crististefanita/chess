@@ -1,21 +1,17 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.jvm.JavaSourceFacts;
 import com.sun.source.tree.IdentifierTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.VariableTree;
-import com.sun.source.util.JavacTask;
 import com.sun.source.util.TreeScanner;
-import java.net.URI;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
-import javax.tools.JavaFileObject;
-import javax.tools.SimpleJavaFileObject;
-import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,9 +25,13 @@ class HardAndroidApiTest {
 
     @Test void theNewExperimentalSourcesAvoidPostApi26CollectionCalls(Checks check) throws Exception {
         var failures = new ArrayList<String>();
-        for (String name : CLASSES) {
-            var file = ProjectRoot.locate().resolve("chess-core/src/main/java/ro/atf/chess/" + name + ".java");
-            for (String issue : unsupported(Files.readString(file))) failures.add(name + ":" + issue);
+        var root = ProjectRoot.locate();
+        var files = CLASSES.stream().map(name -> root.resolve("chess-core/src/main/java/ro/atf/chess/" + name + ".java")).toList();
+        try (var context = JavaSourceContext.analyze(root, files)) {
+            for (var source : context.sources()) {
+                String name = source.path().getFileName().toString().replace(".java", "");
+                for (String issue : unsupported(source.facts())) failures.add(name + ":" + issue);
+            }
         }
         check.same("All nine experimental runtime classes use API26-compatible collection calls", List.of(), failures);
     }
@@ -67,11 +67,11 @@ class HardAndroidApiTest {
     }
 
     private static List<String> unsupported(String source) throws Exception {
-        var file = new SimpleJavaFileObject(URI.create("string:///Probe.java"), JavaFileObject.Kind.SOURCE) {
-            @Override public CharSequence getCharContent(boolean ignored) { return source; }
-        };
+        return unsupported(JavaSourceFacts.parse(source));
+    }
+
+    private static List<String> unsupported(JavaSourceFacts source) {
         var found = new ArrayList<String>();
-        var task = (JavacTask) ToolProvider.getSystemJavaCompiler().getTask(null, null, diagnostic -> { }, List.of("-proc:none"), null, List.of(file));
         var sequenced = Set.of("SequencedCollection", "SequencedSet", "SequencedMap");
         var modern = Set.of("getFirst", "getLast", "addFirst", "addLast", "removeFirst", "removeLast", "reversed");
         var factories = Set.of("List", "Set", "Map", "java.util.List", "java.util.Set", "java.util.Map");
@@ -102,7 +102,7 @@ class HardAndroidApiTest {
                 return super.visitIdentifier(name, ignored);
             }
         };
-        for (var unit : task.parse()) scan.scan(unit, null);
+        scan.scan(source.tree(), null);
         return List.copyOf(found);
     }
 }

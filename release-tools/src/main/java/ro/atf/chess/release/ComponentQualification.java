@@ -1,5 +1,7 @@
 package ro.atf.chess.release;
 
+import atf.governance.reports.NativeXmlReports;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -9,12 +11,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Element;
-import org.xml.sax.SAXException;
 
 /** Reconciles the dedicated Surefire execution with its rendered Extent cases. */
 final class ComponentQualification {
@@ -51,10 +48,9 @@ final class ComponentQualification {
         var cases = new HashSet<Case>();
         boolean marker = false;
         try (var files = Files.list(directory)) {
-            var parser = parser();
             for (Path path : files.filter(file -> file.getFileName().toString().matches("TEST-.+\\.xml")).sorted().toList()) {
                 require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS), "Invalid Surefire receipt: " + path.getFileName());
-                Element result = parser.parse(path.toFile()).getDocumentElement();
+                Element result = NativeXmlReports.root(path, "testsuite");
                 String owner = result.getAttribute("name");
                 require(result.getTagName().equals("testsuite") && owner.matches("ro\\.atf\\.chess\\.[A-Za-z0-9_.$]+")
                         && path.getFileName().toString().equals("TEST-" + owner + ".xml"), "Unexpected Surefire suite: " + path.getFileName());
@@ -73,39 +69,31 @@ final class ComponentQualification {
                 for (Element test : tests) {
                     String name = test.getAttribute("name");
                     var key = new Case(owner.substring(owner.lastIndexOf('.') + 1), name);
+                    boolean passing = true;
+                    for (String tag : List.of("failure", "error", "skipped")) passing &= children(test, tag).isEmpty();
                     require(test.getAttribute("classname").equals(owner) && !name.isBlank()
-                            && List.of("failure", "error", "skipped").stream().allMatch(tag -> children(test, tag).isEmpty())
+                            && passing
                             && cases.add(key), "Invalid or duplicate Surefire testcase: " + key.description());
                 }
             }
-        } catch (SAXException invalid) {
+        } catch (NativeXmlReports.InvalidReport invalid) {
             throw new IOException("Cannot read component Surefire receipts", invalid);
         }
         require(marker && !cases.isEmpty(), "Missing component suite marker or passing Surefire testcases");
         return cases;
     }
 
-    private static DocumentBuilder parser() throws IOException {
-        try {
-            var factory = DocumentBuilderFactory.newDefaultInstance();
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-            return factory.newDocumentBuilder();
-        } catch (ParserConfigurationException invalid) {
-            throw new IOException("Cannot initialize the Surefire receipt reader", invalid);
-        }
-    }
-
-    private static List<Element> children(Element parent, String tag) {
-        var nodes = parent.getChildNodes();
-        return IntStream.range(0, nodes.getLength()).mapToObj(nodes::item).filter(Element.class::isInstance)
-                .map(Element.class::cast).filter(child -> child.getTagName().equals(tag)).toList();
+    private static List<Element> children(Element parent, String tag) throws IOException {
+        return NativeXmlReports.children(parent, tag);
     }
 
     private static String property(Element suite, String name) throws IOException {
-        var values = children(suite, "properties").stream().flatMap(node -> children(node, "property").stream())
-                .filter(node -> node.getAttribute("name").equals(name)).map(node -> node.getAttribute("value")).toList();
+        var values = new java.util.ArrayList<String>();
+        for (Element properties : children(suite, "properties")) {
+            for (Element property : children(properties, "property")) {
+                if (property.getAttribute("name").equals(name)) values.add(property.getAttribute("value"));
+            }
+        }
         require(values.size() == 1, "Missing or duplicate Surefire property: " + name);
         return values.getFirst();
     }

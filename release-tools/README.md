@@ -1,5 +1,13 @@
 # Chess release tools
 
+## Shared mechanisms and standalone runtime
+
+The validator uses the qualified Governance Kit and neutral Core binary for secure XML, native report facts and Markdown parsing. Chess retains receipt identities, Extent reconciliation, bilingual ordinal/sample contracts and promotion authority. [Responsibility map](../lib/README.Governance.md)
+
+Maven copies runtime dependencies into `target/lib`; the JAR manifest and PowerShell adapter use that independent classpath. `Get-ChessReleaseClasspath` resolves selected ATF roles from `lib/library-provenance.json` and verifies their bytes before Java starts. Missing, changed or stale sidecars require a rebuild. No consumer test-class fallback is permitted. Android and Web game artifacts do not acquire these dependencies.
+
+`ReleaseModuleLayoutTest` exercises relocated tooling, missing/tampered binary rejection, repair and the original standalone XML preflight. It uses controlled inputs without credentials, signing, upload or product E2E.
+
 ## Overview
 
 An independent JVM module for planning, qualifying and delivering Chess releases. It produces `chess-release-tools`; Android and the Web game do not consume this JAR. [Release procedure](../docs/release/README.md)

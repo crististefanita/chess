@@ -1,16 +1,14 @@
 package ro.atf.chess.release;
 
+import atf.governance.reports.NativeXmlReports;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.IntStream;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Element;
-import org.xml.sax.SAXException;
 
 final class TestChangeReceipt {
     private static final String SUITE = "ro.atf.chess.TestChangeReview";
@@ -24,11 +22,7 @@ final class TestChangeReceipt {
             throw new IOException("Missing TestChangeReview receipt");
         }
         try {
-            var factory = DocumentBuilderFactory.newDefaultInstance();
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-            Element suite = factory.newDocumentBuilder().parse(receipt.toFile()).getDocumentElement();
+            Element suite = NativeXmlReports.root(receipt, "testsuite");
             var cases = children(suite, "testcase");
             if (!suite.getTagName().equals("testsuite") || !suite.getAttribute("name").equals(SUITE)
                     || !suite.getAttribute("tests").equals("1") || cases.size() != 1
@@ -39,19 +33,19 @@ final class TestChangeReceipt {
             String marker = "J7_TEST_CHANGES " + snapshot.base() + " " + snapshot.head();
             var markers = children(proof, "system-out").stream().flatMap(output -> output.getTextContent().lines())
                     .filter(line -> line.startsWith("J7_TEST_CHANGES ")).toList();
+            boolean passing = true;
+            for (String tag : List.of("failure", "error", "skipped")) passing &= children(proof, tag).isEmpty();
             if (!proof.getAttribute("name").equals(CASE) || !proof.getAttribute("classname").equals(SUITE)
-                    || !List.of("failure", "error", "skipped").stream().allMatch(tag -> children(proof, tag).isEmpty())
+                    || !passing
                     || !markers.equals(List.of(marker))) {
                 throw new IOException("TestChangeReview belongs to another Git base or candidate, or has no verified result");
             }
-        } catch (ParserConfigurationException | SAXException invalid) {
+        } catch (NativeXmlReports.InvalidReport invalid) {
             throw new IOException("Cannot read TestChangeReview receipt", invalid);
         }
     }
 
-    private static List<Element> children(Element parent, String tag) {
-        var nodes = parent.getChildNodes();
-        return IntStream.range(0, nodes.getLength()).mapToObj(nodes::item).filter(Element.class::isInstance)
-                .map(Element.class::cast).filter(child -> child.getTagName().equals(tag)).toList();
+    private static List<Element> children(Element parent, String tag) throws IOException {
+        return NativeXmlReports.children(parent, tag);
     }
 }
