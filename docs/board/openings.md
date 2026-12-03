@@ -36,6 +36,35 @@ See [analysis sources and selectable lines](analysis-sources.md) for the Stockfi
 
 - **AI analysis** evaluates the displayed position, including positions in history and at the end of the lesson. The score, bar and first recommendation appear together from one completed analysis. The monochrome lightbulb uses the AI game’s active green tint and cycles through its available continuations without starting another search. Hiding and showing AI at the same position reuses that result; changing position clears it, and a late result cannot replace the new frame. Lesson guidance keeps its own highlighted move. When the AI suggestion matches your lesson move, you can play it by tapping the destination. A different suggestion is labeled as an AI variation. [AI hint policy](ai-quality.md)
 
+## Opening flow evidence
+
+- **Openings.** A legal move from another line leaves the lesson unchanged. The authored move records the first position and enables the scripted reply.
+- **Lesson hint.** The first reveal marks the source square. **Show move** adds the destination for the authored move.
+- **Play from here.** Browsing freezes the pending reply and prevents live play. Explicit replay from history preserves the selected prefix and lets the learner play its next move again.
+
+Select the JVM method for the affected behavior and find its exact rows under **TEST BODY → Assertions** in the original Extent report. The focused fixture uses four authored plies and checks at most three. For rendered controls and lifecycle evidence, see [platform qualification](../testing/ui-promotion.md).
+
+<!-- chess-pair: example -->
+```text
+opening-lesson
+ro.atf.chess.OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply(ro.atf.chess.Checks)
+A legal alternative cannot advance the lesson
+The authored move commits the first position
+The authored move makes the scripted reply available
+
+lesson-hint
+ro.atf.chess.OpeningLessonTest#lessonHintCuesRevealThePieceThenTheAuthoredMove(ro.atf.chess.Checks)
+The first lesson hint reveals only e2
+Show move reveals the e2 to e4 arrow
+
+lesson-replay
+ro.atf.chess.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(ro.atf.chess.Checks)
+A reviewed position requires explicit replay
+A queued reply cannot fire while reviewing
+Replaying from the middle preserves the selected two-move prefix
+The learner can replay Nf3 from the restored prefix
+```
+
 ## Lesson configuration
 
 - **Order and identity.** The order in `openings.yaml` sets menu order. Each lesson has a stable ID, an ECO code, an HTTPS source, and a title, a variation, and a plan in Romanian and English.

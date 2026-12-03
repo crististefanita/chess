@@ -65,6 +65,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 
 - The [game flow evidence](../docs/board/README.md#game-flow-evidence) names four existing JVM methods and their exact Extent comparisons. Select the affected method directly. `GameFlowDocumentationGovernanceTest` verifies the mapping from the guide to the test body. The guide accepts LF and CRLF line endings. A blank line separates evidence records.
 - The [puzzle flow evidence](../docs/board/README.md#puzzle-flow-evidence) selects the small JVM checks for reopening a puzzle, revealing hints and unlocking Next. `GameFlowDocumentationGovernanceTest` checks their exact comparison labels within the named methods.
+- The [opening flow evidence](../docs/board/openings.md#opening-flow-evidence) maps the lesson, hint cues and replay to three focused JVM methods and their exact Extent comparisons.
 
 - `AuditApiComponentTest` consumes the API from a foreign package and checks recorded failures, read-only snapshots, evidence bounds, real lifecycle phases and false-PASS rejection.
 - `ExtentGovernanceTest` retains the legacy consumer and receipt-negative assertions. Running old and new consumers in one collection also checks their shared session ownership.
