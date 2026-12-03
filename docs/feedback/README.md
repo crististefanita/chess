@@ -6,12 +6,6 @@ This backlog keeps unmet criteria. Native Hard strength is the first development
 
 The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](stockfish-web.md) owns calculated coaching and [platform parity](web-parity.md) owns rendered/lifecycle acceptance. Historical Native hint failures do not become Stockfish failures after changing the teacher.
 
-## Release and documentation priorities
-
-| Priority | Area | Observation | Closure Criterion |
-|---|---|---|---|
-| P3 | Verification · Stockfish Node process | Stockfish transport still owns a separate launcher and its input and capture rules. | Compare its current PASS, FAIL and optional-input evidence before reusing the shared lifecycle. Retain the original diagnostics, process limit and selector. |
-
 ## Product verification priorities
 
 | Priority | Area | Observation | Closure Criterion |

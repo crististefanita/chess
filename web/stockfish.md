@@ -81,7 +81,7 @@ Lite has a smaller network; package size establishes neither equivalent Full str
 
 ## Verification
 
-`ChessWebStockfishTransportTest` imports the original Node expected/actual/verdict rows into Extent. With `chess.stockfish.bundle`, it also executes the real pinned WASM through the compiled Java projection: hints, complete top-three batches, openings, journals, old archives and substituted-PV rejection. Rendered Browser MCP acceptance remains a separate observation. [Test strategy](../docs/testing/README.md)
+`ChessWebStockfishTransportTest` imports the original Node expected, actual and verdict rows into Extent. The shared runner gives the five transport scripts 60 seconds and the compiled WASM selector 210 seconds. The compiled selector stays disabled when `chess.stockfish.bundle` is absent or empty. A supplied path reaches Node verbatim through `J7_STOCKFISH_BUNDLE`. An invalid path fails with the original Node exit and bounded TAP diagnostics. [Test strategy](../docs/testing/README.md)
 
 `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest` cover exact histories, common completed depths, partial/bounded cohorts, cancellation, independent opponent progress, WDL perspective, legal PVs, closed owners and archive negatives. `StockfishNativeTransportTest` is a separately enabled host-process probe and cannot qualify an Android executable.
 

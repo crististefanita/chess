@@ -7,7 +7,10 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
@@ -32,6 +35,32 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class NodeComponentRunTest {
     private static final Duration BUDGET = Duration.ofNanos(100);
     @TempDir Path output;
+
+    @Test void preparesOrderedScriptsAndPreservesTheOptionalBundleArgument(Checks checks) {
+        Path root = output.resolve("source tree");
+        Path log = output.resolve("original.tap");
+        String bundle = output.resolve("compiled Web site").toString();
+        var scripts = new ArrayList<>(List.of("web/tests/first.test.mjs", "web/tests/second.test.mjs"));
+        var environment = new HashMap<>(Map.of("J7_STOCKFISH_BUNDLE", bundle, "ATF_NODE_RUN_ID", "foreign"));
+        var invocation = new NodeComponentRun.Invocation(scripts, environment, Duration.ofSeconds(210));
+        scripts.clear();
+        environment.clear();
+
+        var builder = NodeComponentRun.builder(root, invocation, log, "the current run");
+        checks.same("Node receives each test as a separate argument in the original order",
+                List.of("node", "--test", "--test-reporter=tap", root.resolve("web/tests/first.test.mjs").toString(),
+                        root.resolve("web/tests/second.test.mjs").toString()), builder.command());
+        checks.same("The optional bundle path including spaces reaches the child verbatim", bundle,
+                builder.environment().get("J7_STOCKFISH_BUNDLE"));
+        checks.same("Caller environment cannot replace the original receipt identity", "the current run",
+                builder.environment().get("ATF_NODE_RUN_ID"));
+        checks.same("The original working directory and merged TAP destination are retained",
+                List.of(root.toFile(), log.toFile(), true),
+                List.of(builder.directory(), builder.redirectOutput().file(), builder.redirectErrorStream()));
+        checks.same("The compiled engine keeps its original process budget", Duration.ofSeconds(210), invocation.budget());
+        checks.rejects("An empty selector cannot start Node test discovery in the checkout", IllegalArgumentException.class,
+                () -> new NodeComponentRun.Invocation(List.of(), Map.of(), BUDGET));
+    }
 
     @Test void launchAndExitShareOneDeadlineAndPreserveTheOriginalTap(Checks checks) throws Exception {
         var clock = new AtomicLong();
