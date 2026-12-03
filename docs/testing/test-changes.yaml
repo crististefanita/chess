@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-MATCH-STORE-COVERAGE-PROFILE
+    base: "4cd2851282c9298f94510720b3d3ac943a0c6ad8"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Păstrează suita implicită și guvernează lotul MatchStore opțional, clasa exactă, datele proaspete și pragul de acoperire."
+    allowDelete: false
+
   - id: CHESS-STOCKFISH-NODE-LIFECYCLE
     base: "de51c176db58504ff265628da5c5f1e550d318f1"
     from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
