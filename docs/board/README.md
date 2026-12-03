@@ -164,6 +164,38 @@ flowchart LR
 
 - The subtle label at the bottom of the row shows the local day and time. **Saved games** shows the start time, and **Finished games** shows the finish time. For older games without a date, the row shows the title and move count.
 
+### Game flow evidence
+
+[New game](#start-resume-and-navigate) → [Saved games and Finished games](#browse-saved-and-finished-games) → [Game Review](#game-review-and-hints).
+
+Select the component for the rule you are checking. The opening fixture stops after White's reply. Persistence starts from saved checkpoints, a resignation or an already archived result. For device navigation, rendering and process recovery, consult the [platform evidence requirements](../testing/ui-promotion.md).
+
+<details>
+<summary>Exact JUnit selectors and Extent comparisons</summary>
+
+Open `TEST BODY → Assertions` for the named method in Extent. The line after each selector is the exact comparison label.
+
+<!-- chess-pair: example -->
+```text
+new-game
+ro.atf.chess.MatchSetupTest#resumesAfterTheComputersWhiteOpeningForABlackPlayer(ro.atf.chess.Checks)
+The same match resumes on the human's Black turn
+
+saved-games
+ro.atf.chess.MatchStoreRecoveryTest#damagedSavedGameOrderStillLetsThePlayerResumeTheExactGame(ro.atf.chess.audit.Checks)
+A new store resumes the same game, position and orientation
+
+finished-games
+ro.atf.chess.MatchStoreTest#movesCompletedGamesOutOfSavedAfterCommitAndRestart(ro.atf.chess.Checks)
+Restart keeps active and finished games in disjoint menus
+
+game-review
+ro.atf.chess.MatchStoreTest#reopensAnArchivedReviewBookmarkWithoutRewritingTheGameOrReport(ro.atf.chess.Checks)
+Reopening with a new store restores the exact branch and step
+```
+
+</details>
+
 ### Game controls and preferences
 
 - Name and new-game setup are available from the main menu. The game toolbar

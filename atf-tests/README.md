@@ -63,6 +63,8 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 
 ## Preservation checks
 
+- The [game flow evidence](../docs/board/README.md#game-flow-evidence) names four existing JVM methods and their exact Extent comparisons. Select the affected method directly. `GameFlowDocumentationGovernanceTest` verifies the mapping from the guide to the test body.
+
 - `AuditApiComponentTest` consumes the API from a foreign package and checks recorded failures, read-only snapshots, evidence bounds, real lifecycle phases and false-PASS rejection.
 - `ExtentGovernanceTest` retains the legacy consumer and receipt-negative assertions. Running old and new consumers in one collection also checks their shared session ownership.
 - `SuiteGovernanceTest` checks primary-suite identity, default/benchmark separation and the focused subset. `AuditBoundaryGovernanceTest` parses Java dependencies, rejects malformed source and exercises replacement-proof admission through the public extension. Governance Kit provides syntax and publication checks. Chess owns the selected inventory and verdicts. [Library contract](../lib/README.Governance.md)
