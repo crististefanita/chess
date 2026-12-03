@@ -42,6 +42,22 @@ mvn -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.fail
 
 Use a fresh report path. Running the focused subset and its primary suite is two executions with overlapping tests, not additional coverage. Benchmarks and native/browser publishers retain their existing separate input gates.
 
+## Persistence coverage
+
+Run from an external source snapshot with JDK 21 and an existing external `$workRoot`. Use a fresh Extent path for every execution.
+
+<!-- chess-pair: example -->
+```powershell
+$flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
+mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-store.html" clean verify
+```
+
+- The default selection contains `MatchStoreTest`, `MatchLedgerReviewTest` and `MatchStoreRecoveryTest`. The profile uses one Surefire fork and preserves caller JVM flags. `verify` enforces the measured floor of 167 executed branches and 168 executed lines in `MatchStore`.
+- To measure a smaller comparison cohort, set `-Dchess.coverage.tests=<selector>` and run `clean test jacoco:report@match-store-coverage-report`. Use the default `clean verify` for the coverage gate.
+- Keep the Surefire XML, Extent, elapsed time, `atf-tests/target/coverage/jacoco.exec`, the `coverage/report` HTML/XML/CSV and the SHA-256 of `target/classes/ro/atf/chess/MatchStore.class`. Compare matching class bytes and exact method selectors. The profile measures the outer `MatchStore` class. Nested classes, other adapters and child processes are outside this cohort.
+- Require the execution file, the matching class, the selected test inventory and the successful JaCoCo check in the build log. A skipped check is incomplete. Compare matching class bytes for parity experiments. When the store changes, report method counter changes alongside the old and new class identities.
+- Recovery components cover refused writes, retry after reopening, damaged archive fields and a playable save with unreadable order. Branch counters omit exception handlers. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java) · [Coverage counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Maven check](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html)
+
 ## Preservation checks
 
 - `AuditApiComponentTest` consumes the API from a foreign package and checks recorded failures, read-only snapshots, evidence bounds, real lifecycle phases and false-PASS rejection.

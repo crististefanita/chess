@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-MATCH-STORE-COVERAGE-PROFILE
+    base: "6a5df749d14a3168bd4cce2f1c1bbbac1e1e03a4"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Keep the default suite and govern the opt-in MatchStore cohort, exact class scope, clean data and coverage floor."
+    allowDelete: false
+
   - id: CHESS-STOCKFISH-NODE-LIFECYCLE
     base: "64832cb99a145ab1e27a196025c1d0f288f77028"
     from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
