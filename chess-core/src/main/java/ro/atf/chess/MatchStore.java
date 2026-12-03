@@ -98,7 +98,13 @@ public final class MatchStore {
         return Collections.unmodifiableSet(names);
     }
 
-    private long matchCreationOrder(int slot) { return preferences.getLong(MatchSlots.key(MATCH_CREATION, slot), slot); }
+    private long matchCreationOrder(int slot) {
+        try {
+            return preferences.getLong(MatchSlots.key(MATCH_CREATION, slot), slot);
+        } catch (ClassCastException invalid) {
+            return slot;
+        }
+    }
 
     public long startedAt(int slot) { return preferences.getLong(MatchSlots.key(MATCH_STARTED_AT, slot), 0); }
 

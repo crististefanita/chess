@@ -17,7 +17,8 @@ class DiagramLegendContractTest {
     @Test void acceptsBothLanguagesAndWrappedResponsibilityBullets(Checks check) {
         for (String summary : List.of("Legend: scope", "Legendă — responsabilități")) {
             check.same("A collapsed localized legend explains ownership and limits", List.of(), inspect(summary,
-                    "- The session owns the decision.", "  The adapter presents its result.", "",
+                    "- The session owns the decision.", "  The adapter presents its result.", "  `View` renders the state.",
+                    "  [Adapter](adapter.md) identifies the implementation.", "",
                     "- Structural acceptance does not prove rendered pixels."));
         }
     }
@@ -58,6 +59,12 @@ class DiagramLegendContractTest {
                     inspect("Legend: scope", "- Owner.", "", body).stream()
                             .anyMatch(x -> x.contains("legend explanation needs '- ' bullets")));
         }
+        for (String block : List.of("  ```text", "  ~~~text", "  | Heading |", "  <p>Body</p>", "  # Heading")) {
+            check.same("A wrapped bullet cannot absorb a structural block: " + block, true,
+                    !inspect("Legend: scope", "- Owner.", block).isEmpty());
+        }
+        check.same("A blank line detaches even an inline code span", true,
+                !inspect("Legend: scope", "- Owner.", "", "  `View` is detached.").isEmpty());
     }
 
     @Test void literalExamplesDoNotBecomeRealDiagrams(Checks check) {
