@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /** Binds advisory guidance to identified JVM receipts. Release admission remains with ReleaseGate. */
 final class RagEvidenceReview {
@@ -24,6 +26,8 @@ final class RagEvidenceReview {
     private RagEvidenceReview() { }
 
     record Receipt(String suite, String sha256, int cases) { }
+    record Prepared(ReleaseRag.Inventory guidance, String commit, String reviewBase, String sha256,
+                    String runId, RagPlanChecks checks) { }
     record Result(ReleaseRag.Inventory guidance, ReleaseEvidence.Candidate candidate, String candidateReceiptSha256,
                   String reviewBase, String planSha256, String runId, List<Receipt> receipts) {
         Result {
@@ -31,44 +35,153 @@ final class RagEvidenceReview {
         }
     }
 
+    static Prepared prepare(Path checkout, Path candidateFile, String base, String runId, Path output) throws IOException {
+        checkRunId(runId);
+        var candidateDocument = document(candidateFile);
+        var candidate = candidate(candidateDocument.fields());
+        Path destination = externalOutput(checkout, output);
+        var source = source(checkout, candidate, base);
+        var checks = RagPlanChecks.select(checkout, candidate.commit(), source.selection().checks());
+        var plan = new StringBuilder("""
+                schema: 2
+                candidateReceiptSha256: "%s"
+                reviewBase: "%s"
+                runId: "%s"
+                checks:
+                """.formatted(candidateDocument.sha256(), source.snapshot().base(), runId));
+        checks.suites().forEach(suite -> plan.append("  - ").append(suite).append('\n'));
+        unchanged(checkout, source);
+        byte[] bytes = plan.toString().getBytes(StandardCharsets.UTF_8);
+        Files.write(destination, bytes, StandardOpenOption.CREATE_NEW);
+        return new Prepared(source.selection().inventory(), candidate.commit(), source.snapshot().base(), sha256(bytes), runId, checks);
+    }
+
+    static Result index(Path checkout, Path candidateFile, Path planFile, Path receiptIndex) throws IOException {
+        Path destination = externalOutput(checkout, receiptIndex);
+        require(!isReceiptName(destination.getFileName().toString()), "RAG index cannot use a Surefire XML name");
+        var plan = bind(checkout, candidateFile, planFile);
+        require(plan.generated(), "RAG index generation requires a schema 2 plan");
+        Path directory = destination.getParent();
+        verifyInventory(directory, plan.suites());
+        var receipts = receipts(plan, directory, Map.of());
+        unchanged(checkout, plan.source());
+        var index = new StringBuilder("""
+                schema: 1
+                planSha256: "%s"
+                receipts:
+                """.formatted(plan.sha256()));
+        receipts.forEach(receipt -> index.append("  ").append(receipt.suite()).append(": \"")
+                .append(receipt.sha256()).append("\"\n"));
+        Files.writeString(destination, index, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW);
+        return result(plan, receipts);
+    }
+
     static Result verify(Path checkout, Path candidateFile, Path planFile, Path receiptIndex) throws IOException {
+        var plan = bind(checkout, candidateFile, planFile);
+        var index = document(receiptIndex);
+        PromotionDocument.keys(index.fields(), Set.of("schema", "planSha256", "receipts"), "RAG receipt index");
+        require(Integer.valueOf(1).equals(index.fields().get("schema")), "Unsupported RAG receipt index schema");
+        require(plan.sha256().equals(PromotionDocument.text(index.fields(), "planSha256")),
+                "RAG receipt index belongs to another exact plan");
+        var digests = PromotionDocument.map(index.fields().get("receipts"), "RAG receipt digests");
+        require(digests.keySet().equals(Set.copyOf(plan.suites())), "Missing or unexpected receipts for the RAG plan");
+        Path directory = receiptIndex.toAbsolutePath().normalize().getParent();
+        if (plan.generated()) verifyInventory(directory, plan.suites());
+        var receipts = receipts(plan, directory, digests);
+        unchanged(checkout, plan.source());
+        return result(plan, receipts);
+    }
+
+    private static List<Receipt> receipts(BoundPlan plan, Path directory, Map<String,Object> digests) throws IOException {
+        String selector = String.join(",", plan.suites());
+        var receipts = new ArrayList<Receipt>();
+        for (String suite : plan.suites()) {
+            byte[] bytes = read(directory.resolve(receiptName(suite)));
+            String digest = sha256(bytes);
+            if (!digests.isEmpty()) require(digest.equals(PromotionDocument.text(digests, suite)), "RAG receipt digest mismatch: " + suite);
+            int cases = GovernancePreflight.verifyRagReceipt(bytes, suite, plan.candidate().commit(), plan.runId(), plan.sha256(), selector);
+            receipts.add(new Receipt(suite, digest, cases));
+        }
+        return List.copyOf(receipts);
+    }
+
+    private static String receiptName(String suite) { return "TEST-" + suite + ".xml"; }
+
+    private static boolean isReceiptName(String name) { return name.startsWith("TEST-") && name.endsWith(".xml"); }
+
+    private static void verifyInventory(Path directory, List<String> suites) throws IOException {
+        var expected = suites.stream().map(RagEvidenceReview::receiptName).collect(Collectors.toSet());
+        try (var files = Files.list(directory)) {
+            var present = files.map(file -> file.getFileName().toString())
+                    .filter(RagEvidenceReview::isReceiptName).collect(Collectors.toSet());
+            var missing = expected.stream().filter(name -> !present.contains(name)).sorted().toList();
+            var extra = present.stream().filter(name -> !expected.contains(name)).sorted().toList();
+            require(missing.isEmpty() && extra.isEmpty(), "RAG receipt files differ from plan; missing=" + missing + " unexpected=" + extra);
+        }
+    }
+
+    private static BoundPlan bind(Path checkout, Path candidateFile, Path planFile) throws IOException {
         var candidateDocument = document(candidateFile);
         var candidate = candidate(candidateDocument.fields());
         var plan = document(planFile);
-        keys(plan.fields(), Set.of("schema", "candidateReceiptSha256", "reviewBase", "runId", "checks"), "RAG plan");
+        PromotionDocument.keys(plan.fields(), Set.of("schema", "candidateReceiptSha256", "reviewBase", "runId", "checks"), "RAG plan");
+        boolean generated = Integer.valueOf(2).equals(plan.fields().get("schema"));
+        require(generated || Integer.valueOf(1).equals(plan.fields().get("schema")), "Unsupported RAG plan schema");
         require(candidateDocument.sha256().equals(PromotionDocument.text(plan.fields(), "candidateReceiptSha256")),
                 "RAG plan belongs to another candidate receipt");
         String base = PromotionDocument.text(plan.fields(), "reviewBase");
         String runId = PromotionDocument.text(plan.fields(), "runId");
-        require(runId.matches("[a-f0-9]{32}"), "RAG plan needs a 32-character execution ID");
+        checkRunId(runId);
         var suites = suites(plan.fields().get("checks"));
-        String selector = String.join(",", suites);
-        var index = document(receiptIndex);
-        keys(index.fields(), Set.of("schema", "planSha256", "receipts"), "RAG receipt index");
-        require(plan.sha256().equals(PromotionDocument.text(index.fields(), "planSha256")),
-                "RAG receipt index belongs to another exact plan");
-        var digests = PromotionDocument.map(index.fields().get("receipts"), "RAG receipt digests");
-        require(digests.keySet().equals(Set.copyOf(suites)), "Missing or unexpected receipts for the RAG plan");
-
-        var before = GitTestChanges.read(checkout, base);
-        require(before.clean() && before.head().equals(candidate.commit()) && !before.base().equals(before.head()),
-                "RAG evidence needs the clean candidate source and a distinct reviewed ancestor");
-        var selection = ReleaseRag.select(checkout, GitTestChanges.changedPaths(checkout, before.base(), before.head()));
-        var receipts = new ArrayList<Receipt>();
-        Path directory = receiptIndex.toAbsolutePath().normalize().getParent();
-        for (String suite : suites) {
-            String name = suite.substring(suite.lastIndexOf('.') + 1);
-            require(selection.checks().contains(name), "RAG did not select this verification: " + suite);
-            verifyOwner(checkout.resolve("atf-tests/src/test/java"), suite, name);
-            byte[] bytes = read(directory.resolve("TEST-" + suite + ".xml"));
-            String digest = sha256(bytes);
-            require(digest.equals(PromotionDocument.text(digests, suite)), "RAG receipt digest mismatch: " + suite);
-            int cases = GovernancePreflight.verifyRagReceipt(bytes, suite, candidate.commit(), runId, plan.sha256(), selector);
-            receipts.add(new Receipt(suite, digest, cases));
+        var source = source(checkout, candidate, base);
+        if (generated) {
+            var checks = RagPlanChecks.select(checkout, candidate.commit(), source.selection().checks());
+            require(checks.suites().equals(suites), "Generated RAG plan checks differ from the exact reviewed diff");
+        } else {
+            for (String suite : suites) {
+                String name = suite.substring(suite.lastIndexOf('.') + 1);
+                require(source.selection().checks().contains(name), "RAG did not select this verification: " + suite);
+                verifyOwner(checkout.resolve("atf-tests/src/test/java"), suite, name);
+            }
         }
-        require(before.equals(GitTestChanges.read(checkout, base)), "Reviewed source changed during RAG evidence verification");
-        return new Result(selection.inventory(), candidate, candidateDocument.sha256(), before.base(),
-                plan.sha256(), runId, receipts);
+        return new BoundPlan(candidate, candidateDocument.sha256(), source, plan.sha256(), runId, suites, generated);
+    }
+
+    private record Source(GitTestChanges.Snapshot snapshot, ReleaseRag.Selection selection) { }
+    private record BoundPlan(ReleaseEvidence.Candidate candidate, String candidateSha256, Source source, String sha256,
+                             String runId, List<String> suites, boolean generated) { }
+
+    private static Source source(Path checkout, ReleaseEvidence.Candidate candidate, String base) throws IOException {
+        var snapshot = GitTestChanges.read(checkout, base);
+        require(snapshot.clean() && snapshot.head().equals(candidate.commit()) && !snapshot.base().equals(snapshot.head()),
+                "RAG evidence needs the clean candidate source and a distinct reviewed ancestor");
+        return new Source(snapshot, ReleaseRag.select(checkout, GitTestChanges.changedPaths(checkout, snapshot.base(), snapshot.head())));
+    }
+
+    private static Result result(BoundPlan plan, List<Receipt> receipts) {
+        var source = plan.source();
+        return new Result(source.selection().inventory(), plan.candidate(), plan.candidateSha256(), source.snapshot().base(),
+                plan.sha256(), plan.runId(), receipts);
+    }
+
+    private static void unchanged(Path checkout, Source source) throws IOException {
+        require(source.snapshot().equals(GitTestChanges.read(checkout, source.snapshot().base())),
+                "Reviewed source changed during RAG evidence verification");
+    }
+
+    private static Path externalOutput(Path checkout, Path output) throws IOException {
+        Path absolute = output.toAbsolutePath().normalize();
+        require(absolute.getParent() != null, "RAG output needs an existing external parent directory");
+        Path parent = absolute.getParent().toRealPath();
+        require(Files.isDirectory(parent) && !parent.startsWith(checkout.toRealPath()),
+                "RAG output must be outside the reviewed checkout");
+        Path destination = parent.resolve(absolute.getFileName());
+        require(!Files.exists(destination, LinkOption.NOFOLLOW_LINKS), "RAG output already exists: " + destination);
+        return destination;
+    }
+
+    private static void checkRunId(String runId) throws IOException {
+        require(runId.matches("[a-f0-9]{32}"), "RAG plan needs a 32-character execution ID");
     }
 
     private static void verifyOwner(Path sources, String suite, String simpleName) throws IOException {
@@ -85,7 +198,7 @@ final class RagEvidenceReview {
         var unique = new HashSet<String>();
         var result = new ArrayList<String>();
         for (Object item : (List<?>) value) {
-            require(item instanceof String suite && suite.matches("ro\\.atf\\.chess(?:\\.[a-z][a-z0-9_]*)*\\.[A-Z][A-Za-z0-9_]*"),
+            require(item instanceof String suite && suite.matches(RagPlanChecks.JVM_CLASS),
                     "RAG evidence requires fully qualified Chess JUnit class names");
             String suite = (String) item;
             require(unique.add(suite), "Duplicate RAG verification: " + suite);
@@ -101,11 +214,6 @@ final class RagEvidenceReview {
         return new ReleaseEvidence.Candidate(PromotionDocument.text(fields, "version"),
                 PromotionDocument.text(fields, "sourceCommit"), ((Number) size).longValue(),
                 PromotionDocument.text(fields, "apkSha256"));
-    }
-
-    private static void keys(Map<String,Object> fields, Set<String> expected, String label) throws IOException {
-        PromotionDocument.keys(fields, expected, label);
-        require(Integer.valueOf(1).equals(fields.get("schema")), "Unsupported " + label + " schema");
     }
 
     private record Document(Map<String,Object> fields, String sha256) { }
