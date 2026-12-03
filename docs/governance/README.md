@@ -11,6 +11,7 @@ This guide owns the writing, navigation and review rules. The [documentation ind
   notes, and routes to testing, releases and feedback. Link technologies to their
   actual POM, Gradle or compiler declarations; distinguish source areas from
   reactor modules and runtime dependencies from verification tools.
+- **Module README.** Each declared Maven or Gradle module and each maintained source area has a local `README.md`. Describe ownership, build or source entry points and the checks that establish behavior. Put its direct link in the owner map.
 - **Area guide.** Ownership, inputs, outcomes, and boundaries. Put commands next to
   their prerequisites and identify the evidence that confirms the result.
 - **Format.** One title, semantic Markdown, and language tags on fenced blocks.
@@ -54,6 +55,7 @@ Check information ownership, example fidelity, rendering, and command results.
 
 - `ProjectDocumentationIdentityTest` rejects former project labels in current prose, routes and anchors, and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
 - `AiDocumentationBudgetTest` compares the hint overview and ordinary-budget table with the YAML ordinary and proof-reserve limits.
+- [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java) derives the Maven reactor and literal Gradle module paths, then adds the maintained Android, Chess Core and Web areas. It checks case-sensitive names, owner introductions and local links.
 - [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compares the collapsed technology and owner maps with live Java/Android targets, reactor modules, test scopes and automation owners; negative cases reject stale declarations and invented module ownership.
 - Opaque signing/protocol identifiers and immutable release receipts retain their original names.
 - Prose meaning, translation fidelity and foreign external links still need review; these guards do not certify them.
