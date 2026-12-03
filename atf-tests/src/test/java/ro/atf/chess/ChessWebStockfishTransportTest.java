@@ -1,15 +1,16 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import ro.atf.chess.audit.node.NodeComponentRun;
 import ro.atf.chess.audit.node.NodeTapReceipt;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.time.Duration;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -25,22 +26,17 @@ class ChessWebStockfishTransportTest {
 
     @Test void nativeNodeAssertionsAreAuditableInExtent(Checks c) throws Exception {
         Path root = ProjectRoot.locate(); String run = UUID.randomUUID().toString();
-        var command = new ArrayList<>(List.of("node", "--test", "--test-reporter=tap"));
+        var scripts = SCRIPTS.stream().map(script -> "web/tests/" + script).toList();
         var inventory = new LinkedHashSet<String>();
         var pattern = Pattern.compile("(?m)^test\\('([^']+)'[,)]");
-        for (String script : SCRIPTS) {
-            var path = root.resolve("web/tests/" + script); command.add(path.toString());
-            var names = pattern.matcher(Files.readString(path));
+        for (String script : scripts) {
+            var names = pattern.matcher(Files.readString(root.resolve(script)));
             while (names.find()) if (!inventory.add(names.group(1))) throw new IllegalArgumentException("Duplicate native case name");
         }
         c.same("The native transport inventory retains all 44 fixtures", 44, inventory.size());
-        var pb = new ProcessBuilder(command).directory(root.toFile()).redirectErrorStream(true).redirectOutput(output.resolve("transport.tap").toFile());
-        pb.environment().put("ATF_NODE_RUN_ID", run);
-        var process = pb.start(); boolean finished = process.waitFor(60, TimeUnit.SECONDS);
-        if (!finished) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS); }
-        c.same("Native runner completes within its bounded timeout", true, finished);
-        var tap = Files.readString(output.resolve("transport.tap"));
-        c.same("Original Node process exit", 0, process.exitValue());
+        var invocation = new NodeComponentRun.Invocation(scripts, Map.of(), Duration.ofSeconds(60));
+        var tap = NodeComponentRun.run(c, root, invocation, output.resolve("transport.tap"), run,
+                "Native runner completes within its bounded timeout", "Original Node process exit");
         var rows = NodeTapReceipt.read(tap, run, inventory);
         c.same("Native assertion evidence is nonempty", true, !rows.isEmpty());
         for (var row : rows) c.observed(row.get("case").asText() + " · " + row.get("name").asText()
@@ -51,16 +47,11 @@ class ChessWebStockfishTransportTest {
     @EnabledIfSystemProperty(named = "chess.stockfish.bundle", matches = ".+")
     void compiledPortsRunTheRealShippedEngine(Checks c) throws Exception {
         String run = UUID.randomUUID().toString(); Path log = output.resolve("compiled-stockfish.tap");
-        var pb = new ProcessBuilder("node", "--test", "--test-reporter=tap",
-                ProjectRoot.locate().resolve("web/tests/stockfish-integration.test.mjs").toString())
-                .directory(ProjectRoot.locate().toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
-        pb.environment().put("ATF_NODE_RUN_ID", run);
-        pb.environment().put("J7_STOCKFISH_BUNDLE", System.getProperty("chess.stockfish.bundle"));
-        var process = pb.start(); boolean done = process.waitFor(210, TimeUnit.SECONDS);
-        if (!done) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS); }
-        c.same("Real compiled Web integration completes", true, done);
-        c.same("Real WASM runner exits successfully", 0, process.exitValue());
-        for (var row : NodeTapReceipt.read(Files.readString(log), run, Set.of("Compiled Web ports use the real pinned WASM for hints, openings and persisted review")))
+        var invocation = new NodeComponentRun.Invocation(List.of("web/tests/stockfish-integration.test.mjs"),
+                Map.of("J7_STOCKFISH_BUNDLE", System.getProperty("chess.stockfish.bundle")), Duration.ofSeconds(210));
+        var tap = NodeComponentRun.run(c, ProjectRoot.locate(), invocation, log, run,
+                "Real compiled Web integration completes", "Real WASM runner exits successfully");
+        for (var row : NodeTapReceipt.read(tap, run, Set.of("Compiled Web ports use the real pinned WASM for hints, openings and persisted review")))
             c.observed(row.get("case").asText() + " · " + row.get("name").asText() + " · " + row.get("location").asText(),
                     row.get("expected").asText(), row.get("actual").asText(), row.get("passed").booleanValue());
     }

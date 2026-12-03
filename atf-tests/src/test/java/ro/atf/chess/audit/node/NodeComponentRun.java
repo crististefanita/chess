@@ -5,7 +5,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
@@ -22,13 +24,34 @@ public final class NodeComponentRun {
 
     private NodeComponentRun() { }
 
+    public record Invocation(List<String> scripts, Map<String, String> environment, Duration budget) {
+        public Invocation {
+            scripts = List.copyOf(scripts);
+            environment = Map.copyOf(environment);
+            if (scripts.isEmpty()) throw new IllegalArgumentException("Select at least one Node test script");
+        }
+    }
+
     public static String run(Checks checks, Path root, String script, Path log, String run,
                              String completion, String exit) throws IOException, InterruptedException {
-        var builder = new ProcessBuilder("node", "--test", "--test-reporter=tap", root.resolve(script).toString())
-                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
-        builder.environment().put("ATF_NODE_RUN_ID", run);
-        return audited(checks, log, completion, exit, builder::start, RUN_BUDGET, System::nanoTime,
+        return run(checks, root, new Invocation(List.of(script), Map.of(), RUN_BUDGET), log, run, completion, exit);
+    }
+
+    public static String run(Checks checks, Path root, Invocation invocation, Path log, String run,
+                             String completion, String exit) throws IOException, InterruptedException {
+        var builder = builder(root, invocation, log, run);
+        return audited(checks, log, completion, exit, builder::start, invocation.budget(), System::nanoTime,
                 Thread::startVirtualThread);
+    }
+
+    static ProcessBuilder builder(Path root, Invocation invocation, Path log, String run) {
+        var command = new ArrayList<>(List.of("node", "--test", "--test-reporter=tap"));
+        invocation.scripts().forEach(script -> command.add(root.resolve(script).toString()));
+        var builder = new ProcessBuilder(command).directory(root.toFile())
+                .redirectErrorStream(true).redirectOutput(log.toFile());
+        builder.environment().putAll(invocation.environment());
+        builder.environment().put("ATF_NODE_RUN_ID", run);
+        return builder;
     }
 
     static String audited(Checks checks, Path log, String completion, String exit, Starter starter,
