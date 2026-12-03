@@ -14,10 +14,13 @@ import ro.atf.chess.release.ReleaseRag;
 @ExtendWith(ExtentAudit.class)
 class RagLocaleGovernanceTest {
     @Test void localizedGuidanceSourceRequiresBothEditionsWithoutAMarkdownDiff(Checks check) throws IOException {
-        String path = "release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java";
-        var result = ReleaseRag.inspect(ProjectRoot.locate(), List.of(path.replace('/', '\\')));
-        check.same("Windows input is normalized before checking the localized owner", List.of(path), result.covered());
-        check.same("Translated Java guidance requires the EN/RO check", true, result.documentationPairRequired());
+        String owner = "release-tools/src/main/java/ro/atf/chess/release/";
+        for (String file : List.of("ReleaseRag.java", "RagRouteCatalog.java", "RagEditionText.java")) {
+            String path = owner + file;
+            var result = ReleaseRag.inspect(ProjectRoot.locate(), List.of(path.replace('/', '\\')));
+            check.same(file + " has a defined advisory owner", List.of(path), result.covered());
+            check.same(file + " requires verification in both editions", true, result.documentationPairRequired());
+        }
     }
 
     @Test void aMissingAdvisoryRouteCannotHideTheLocalizedMetadataObligation(Checks check) {

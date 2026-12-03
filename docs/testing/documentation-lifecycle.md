@@ -29,6 +29,8 @@ RAG rămâne consultativ: alege documentația, nu un test trecut sau un motor pr
 
 Metadatele localizate din afara Markdown cer și ele verificarea EN/RO, inclusiv îndrumarea Java și registrul tradus al schimbării testelor. RAG reutilizează inventarul de fișiere localizate al porții perechii. [RagLocaleGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java) păstrează obligația chiar dacă fișierul nu are încă rută consultativă revizuită; codul comun obișnuit nu devine cod tradus.
 
+Catalogul comun RAG deține selectorii, căile documentelor și identificatorii de verificare în ordine. Textul ediției furnizează titlurile și proza, cu un substituent pentru fiecare identificator. Verificarea perechii compară octeții catalogului și ai retrieverului în ambele ramuri. Testele resping un substituent lipsă și verifică respingerea unei schimbări de responsabil sau de comandă într-o singură ediție. [Catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java) · [Testele catalogului](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
+
 ## Stocarea dovezilor și căile arhivate
 
 Buildurile și măsurătorile originale sunt în `C:\work\sah`, în afara checkout-ului sursă. Fiecare rulare identifică sursa, dependențele, configurația, aserțiunile originale și datele PGN/UCI necesare. Extent deține auditul uman; fișierele brute separate rămân doar dacă ajută replay-ul sau diagnosticul dincolo de raport.

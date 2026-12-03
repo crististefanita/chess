@@ -2737,3 +2737,19 @@ testChanges:
     test: ro.atf.chess.ReleaseModuleLayoutTest#ragCoversTheModuleIdentityAndDeliveryScripts
     contract: "Keep the signing-continuity hint in the language of the edition without changing the signing commands or ownership."
     allowDelete: false
+
+  - id: CHESS-RAG-SHARED-CATALOG-PAIR
+    base: "137b9ecda6c3f8511923d39f83115bd6fff522e9"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    test: ro.atf.chess.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
+    contract: "Only the edition text can vary. Reject an owner or command change made in one shared RAG catalog."
+    allowDelete: false
+
+  - id: CHESS-RAG-SHARED-CATALOG-ROUTING
+    base: "137b9ecda6c3f8511923d39f83115bd6fff522e9"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java
+    test: ro.atf.chess.RagLocaleGovernanceTest#localizedGuidanceSourceRequiresBothEditionsWithoutAMarkdownDiff
+    contract: "Preserve paired verification for the retriever and cover both the new shared catalog and the localized text."
+    allowDelete: false
