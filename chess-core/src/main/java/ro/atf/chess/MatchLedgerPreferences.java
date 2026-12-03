@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /** An atomic, portable snapshot of the MatchStore preferences for a browser profile. */
 final class MatchLedgerPreferences implements MatchStore.Preferences {
@@ -85,6 +86,7 @@ final class MatchLedgerPreferences implements MatchStore.Preferences {
     @Override public int getInt(String key, int fallback) { return (Integer) values.getOrDefault(key, fallback); }
     @Override public long getLong(String key, long fallback) { return (Long) values.getOrDefault(key, fallback); }
     @Override public boolean contains(String key) { return values.containsKey(key); }
+    @Override public Set<String> keys() { return Set.copyOf(values.keySet()); }
     @Override public MatchStore.Editor edit() { return new Transaction(values); }
 
     private final class Transaction implements MatchStore.Editor {

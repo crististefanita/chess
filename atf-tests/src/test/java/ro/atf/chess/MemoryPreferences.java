@@ -15,6 +15,7 @@ final class MemoryPreferences implements QuestStore.Preferences {
     @Override public int getInt(String key, int fallback) { return (int) data.getOrDefault(key, fallback); }
     @Override public long getLong(String key, long fallback) { return (long) data.getOrDefault(key, fallback); }
     @Override public boolean contains(String key) { return data.containsKey(key); }
+    @Override public Set<String> keys() { return Set.copyOf(data.keySet()); }
     @Override public QuestStore.Editor edit() { return new Transaction(); }
 
     @Override public Set<String> getStringSet(String key, Set<String> fallback) {

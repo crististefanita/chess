@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-MATCH-STORE-ARCHIVE-RECOVERY
+    base: "c6627ec8b012b07f9fcc9f3c9a82524d55723206"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea arhivei portabile după coruperea indexului, păstrarea intrărilor și repetarea scrierii cu limita de retenție."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVE-KEY-SNAPSHOT
+    base: "c6627ec8b012b07f9fcc9f3c9a82524d55723206"
+    from: atf-tests/src/test/java/ro/atf/chess/MemoryPreferences.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#aRejectedArchiveRepairPreservesAllResultsForRetry
+    contract: "Citește snapshotul cheilor de preferințe la listarea și reîncercarea unei arhive cu index ilizibil."
+    allowDelete: false
+
   - id: CHESS-MATCH-STORE-COVERAGE-PROFILE
     base: "4cd2851282c9298f94510720b3d3ac943a0c6ad8"
     from: atf-tests/pom.xml

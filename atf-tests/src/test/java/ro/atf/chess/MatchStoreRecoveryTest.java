@@ -1,9 +1,11 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import ro.atf.chess.GameReviewTimeline.Branch;
@@ -133,7 +135,119 @@ class MatchStoreRecoveryTest {
                         resumed.readMatch().checkpoint(), resumed.matchBlackBelow()));
     }
 
-    private static MatchStore store(MemoryPreferences disk, AtomicInteger ids) {
+    @Test void reopensPortableArchivesWhenTheIndexIsMissingOrDamaged(Checks check) {
+        var disk = new MatchLedgerPreferences();
+        var ids = new AtomicInteger();
+        var time = new AtomicLong();
+        var original = new MatchStore(disk, time::incrementAndGet, () -> "game-" + ids.incrementAndGet());
+        var mate = ChessMatch.restore(MATE);
+        var draw = ChessMatch.start().offerDraw();
+        original.startMatch(1, mate, true, false, false);
+        String first = original.archivedId(1);
+        original.startMatch(1, draw, false, true, true);
+        String second = original.archivedId(1);
+        original.startMatch(1, ChessMatch.start(), false, false, false);
+        disk.edit().putString("match-archive-unfinished-work", "not an archive")
+                .putString("match-archive-checkpoint", "missing identity").commit();
+        String intact = disk.snapshot();
+        var expected = List.of(
+                List.of(second, draw.checkpoint(), ChessMatch.Result.AGREED_DRAW, false, true, 2L),
+                List.of(first, MATE, ChessMatch.Result.BLACK_WINS, true, false, 1L));
+        record Damage(String name, String order) { }
+        for (var damage : List.of(new Damage("missing", null), new Damage("wrong type", ""),
+                new Damage("empty", ""), new Damage("truncated", second),
+                new Damage("duplicate", second + "," + second), new Damage("stale", second + ",retired"),
+                new Damage("trailing separator", second + "," + first + ","))) {
+            var stored = new MatchLedgerPreferences(intact);
+            var corrupted = stored.edit();
+            if (damage.order() == null) corrupted.remove("match-archive-order");
+            else if (damage.name().equals("wrong type")) corrupted.putInt("match-archive-order", 42);
+            else corrupted.putString("match-archive-order", damage.order());
+            corrupted.commit();
+            String snapshot = stored.snapshot();
+
+            var reopened = new MatchLedgerPreferences(snapshot);
+            var matches = store(reopened, ids);
+            var observed = matches.archivedMatches().stream().map(entry -> List.of(entry.id(), entry.match().checkpoint(),
+                    entry.match().result(), entry.blackBelow(), entry.manualUsed(), entry.finishedAt())).toList();
+            check.same("A " + damage.name() + " index preserves both results after a portable reopen", expected, observed);
+            check.same("Recovery reads keep the " + damage.name() + " snapshot byte for byte", snapshot, reopened.snapshot());
+        }
+
+        var undated = new MatchLedgerPreferences(intact);
+        undated.edit().remove("match-archive-order").remove("match-archive-" + first + "-finished-at")
+                .putLong("match-archive-" + second + "-finished-at", 0)
+                .putString("match-archive-mistyped-date-checkpoint", MATE)
+                .putInt("match-archive-mistyped-date-finished-at", 42).commit();
+        String oldSnapshot = undated.snapshot();
+        var legacy = new MatchLedgerPreferences(oldSnapshot);
+        check.same("Missing finish dates use stable ID order and an unreadable archive is isolated",
+                List.of(first, second), archiveIds(store(legacy, ids)));
+        check.same("Recovery leaves both unknown dates and damaged archive bytes available",
+                oldSnapshot, legacy.snapshot());
+    }
+
+    @Test void aRejectedArchiveRepairPreservesAllResultsForRetry(Checks check) {
+        var disk = new MemoryPreferences();
+        var sequence = new AtomicLong();
+        var ids = new AtomicInteger();
+        var original = new MatchStore(disk, sequence::incrementAndGet, () -> "game-" + ids.incrementAndGet());
+        var mate = ChessMatch.restore(MATE);
+        var finished = new ArrayList<String>();
+        for (int i = 0; i < MatchArchive.LIMIT; i++) {
+            original.startMatch(1, mate, false, false, false);
+            finished.addFirst(original.archivedId(1));
+        }
+        var kept = finished.getFirst();
+        var oldest = finished.getLast();
+        var review = GameReview.analyze(mate, ignored -> { });
+        var bookmark = new Snapshot(2, Branch.HISTORY, 0);
+        check.same("The retained game has a saved review and cursor", List.of(true, true),
+                List.of(original.saveReview(kept, mate, review), original.saveReviewBookmark(kept, mate, bookmark)));
+        var active = mate.continueFrom(mate.ply() - 1);
+        original.startMatch(1, active, true, false, false);
+        String next = original.archivedId(1);
+        disk.data.put("match-archive-order", false);
+        disk.data.put("match-archive-damaged-checkpoint", "unreadable board");
+        disk.data.put("match-archive-damaged-finished-at", sequence.get() + 1);
+        var before = Map.copyOf(disk.data);
+        int attempts = disk.commitAttempts;
+
+        disk.rejectCommit = true;
+        var rejected = store(disk, ids);
+        check.same("The refused transaction rejects both the result and repaired index", false,
+                rejected.saveMatch(1, mate, true, false, false));
+        check.same("Refusal leaves the original bytes intact and attempts one commit",
+                List.of(before, attempts + 1), List.of(disk.data, disk.commitAttempts));
+        var reopened = new MatchStore(disk, () -> sequence.get() - 1, () -> "game-" + ids.incrementAndGet());
+        check.same("Reopening recovers all ten original results and the same unfinished game",
+                List.of(finished, next, active.checkpoint()),
+                List.of(archiveIds(reopened), reopened.archivedId(1), reopened.readSavedMatch(1).checkpoint()));
+
+        disk.rejectCommit = false;
+        check.same("Retry commits the completed game and repaired index together", true,
+                reopened.saveMatch(1, mate, true, false, false));
+        var expected = new ArrayList<>(finished.subList(0, finished.size() - 1));
+        expected.addFirst(next);
+        var recovered = store(disk, ids);
+        check.same("The repaired index preserves completion order even when finish times tie",
+                expected, archiveIds(recovered));
+        check.same("The stored index contains only those IDs in the recovered order",
+                String.join(",", expected), disk.data.get("match-archive-order"));
+        check.same("Only the oldest result is evicted and the retained game keeps its review and cursor",
+                List.of(false, review, bookmark), List.of(recovered.hasArchived(oldest),
+                        recovered.readReview(kept, mate), recovered.readReviewBookmark(kept, mate)));
+        check.same("Unreadable records take no place in retention and their bytes remain available",
+                "unreadable board", disk.data.get("match-archive-damaged-checkpoint"));
+        check.same("Repeating a saved completion leaves the same archive with no duplicate ID", true,
+                recovered.saveMatch(1, mate, true, false, false) && archiveIds(store(disk, ids)).equals(expected));
+    }
+
+    private static List<String> archiveIds(MatchStore store) {
+        return store.archivedMatches().stream().map(MatchStore.ArchivedMatch::id).toList();
+    }
+
+    private static MatchStore store(MatchStore.Preferences disk, AtomicInteger ids) {
         return new MatchStore(disk, () -> 1_794_830_400_000L, () -> "archive-" + ids.incrementAndGet());
     }
 }

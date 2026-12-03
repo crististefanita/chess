@@ -10,6 +10,7 @@ record AndroidGamePreferences(SharedPreferences delegate) implements QuestStore.
     @Override public int getInt(String key, int fallback) { return delegate.getInt(key, fallback); }
     @Override public long getLong(String key, long fallback) { return delegate.getLong(key, fallback); }
     @Override public boolean contains(String key) { return delegate.contains(key); }
+    @Override public Set<String> keys() { return Set.copyOf(delegate.getAll().keySet()); }
     @Override public Set<String> getStringSet(String key, Set<String> fallback) { return delegate.getStringSet(key, fallback); }
     @Override public QuestStore.Editor edit() { return new Transaction(delegate.edit()); }
 
