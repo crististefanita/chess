@@ -143,7 +143,7 @@ flowchart LR
 
 - **Gradle** declares `:app` and includes `chess-core/src/main/java` and `chess-core/src/main/resources` in the Android build.
 - **Maven** declares `release-tools` and `atf-tests`; it compiles `release-tools/src/main/java` into an independent JAR. The consumer compiles `chess-core/src/main/java` and loads `chess-core/src/main/resources`.
-- **ATF libraries** supply reporting, JUnit integration and common governance in `test` scope. Governance Kit and neutral Core also support the independent release validator; they do not enter the game. [Test POM](atf-tests/pom.xml) · [Release POM](release-tools/pom.xml) · [Android Gradle](android/app/build.gradle)
+- **ATF libraries** supply `atf-reporting`, `atf-test-kit`, `atf-governance-kit` and `atf-core` with `test` scope in the test consumer. The independent release validator also uses common governance mechanisms; those dependencies do not enter game code. [Test POM](atf-tests/pom.xml) · [Release POM](release-tools/pom.xml) · [Android Gradle](android/app/build.gradle)
 - The Web build prepares the same catalog resources for TeaVM. Worker parity compares actual packaged behavior with JVM expectations; it is an explicit check, not an inference from source sharing.
 - Extent records the selected assertions and imported platform evidence. Missing, foreign or incomplete receipts must not become accepted device/browser results.
 - `ReleaseGate` checks the identified candidate and publication evidence. A report file by itself does not qualify a release. [Release contract](docs/release/README.md)

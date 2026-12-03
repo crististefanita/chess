@@ -31,6 +31,9 @@ class SharedGovernanceAdoptionTest {
                 SourceRoot.admit(root, root.resolve("release-tools"), "src/main/java", false));
         var files = SourceInventory.requireFiles(root, roots);
         check.same("The common ownership gate admits a nonempty source inventory", true, !files.isEmpty());
+        for (Facade facade : profile().facades()) {
+            check.same("Restore the required adapter source: " + facade.file(), true, files.contains(root.resolve(facade.file())));
+        }
         try (var context = JavaSourceContext.analyze(root, files)) {
             check.same("All admitted files use one compiler task", 1, context.taskCount());
             check.same("Restore shared calls instead of a copied parser; findings include the repair hint",
@@ -75,6 +78,9 @@ class SharedGovernanceAdoptionTest {
         facades.add(facade(TESTS + "governance/documentation/DiagramLegendContract.java",
                 "ro.atf.chess.governance.documentation.DiagramLegendContract",
                 "atf.governance.documentation.diagram.LegendBodyRules"));
+        facades.add(facade(TOOLS + "MarkdownOutline.java", "ro.atf.chess.release.MarkdownOutline",
+                "atf.governance.markdown.MarkdownSource", "atf.governance.documentation.links.MarkdownLinkSyntax",
+                "atf.governance.documentation.links.MarkdownAnchorIndex"));
         for (String name : List.of("GovernancePreflight", "ComponentQualification", "TestChangeReceipt")) {
             facades.add(facade(TOOLS + name + ".java", "ro.atf.chess.release." + name,
                     "atf.governance.reports.NativeXmlReports"));

@@ -145,10 +145,10 @@ class ReleaseModuleLayoutTest {
         check.same("A missing shared binary cannot use an arbitrary cached implementation", true,
                 absent.exit() != 0 && absent.output().contains("Selected runtime binary is missing or changed"));
         Files.write(selected, binary);
-        Path notes = Files.writeString(folder.resolve("standalone-links.md"), "No public package is declared.");
+        Path notes = Files.copy(project.resolve("README.md"), folder.resolve("standalone-links.md"));
         var standalone = powershell(classpath + "; & " + quote(Path.of(System.getProperty("java.home"), "bin", "java.exe"))
                 + " -cp $cp ro.atf.chess.release.ReleaseGate links " + quote(notes) + "; exit $LASTEXITCODE");
-        check.same("The repaired standalone tool starts without consumer test classes", 0, standalone.exit());
+        check.same("The repaired standalone tool starts without consumer test classes: " + standalone.output(), 0, standalone.exit());
         Path receipts = Files.createDirectory(folder.resolve("external-xml"));
         Files.writeString(receipts.resolve("TEST-ro.atf.chess.DocumentationGovernanceTest.xml"),
                 "<!DOCTYPE testsuite [<!ENTITY x SYSTEM 'file:///must-not-be-read'>]><testsuite/>");

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g5`.
+Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g6`.
 The library owns reusable mechanisms. Chess owns admitted inputs, module policy and evidence decisions.
 
 ```mermaid
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Build and evidence
 
-The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 136 executed producer tests. That result does not replace Chess consumer acceptance.
+The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 137 executed producer tests. That result does not replace Chess consumer acceptance.
 
 The [test POM](../atf-tests/pom.xml) selects Governance Kit and neutral Core c6 in test scope. The independent [release validator](../release-tools/pom.xml) uses them as runtime tooling dependencies. They do not enter Android or Web game code. Core c4 and the existing Console, Mock, Reporting and Test Kit generations retain their original descriptor and byte identities.
 
@@ -47,7 +47,9 @@ The [PowerShell adapter](../release-tools/scripts/ReleaseWorkspace.ps1) validate
 Use a complete JDK 21, Maven and an owned external temporary directory. Resolve dependencies normally before selecting offline mode.
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
+$workRoot = Join-Path (Split-Path (Get-Location).Path -Parent) ('chess-verification-' + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory -Path $workRoot | Out-Null
+mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,MarkdownDiagramGovernanceTest,DiagramLegendContractTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
 ```
 
 </details>
