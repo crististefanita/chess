@@ -2713,3 +2713,27 @@ testChanges:
     test: ro.atf.chess.DocumentationGovernanceTest#documentedArchitectureRejectsMissingSourcesExtraModulesAndScopeDrift
     contract: "Check every direct ATF dependency against the architecture summary and preserve Maven, Gradle and test-scope negatives."
     allowDelete: false
+
+  - id: CHESS-RAG-LOCALIZED-CLI
+    base: "77ee7272e6ae5b488b7d85e8bf10d0d56b3b4db6"
+    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    test: ro.atf.chess.RagCliEncodingTest#redirectedStdoutPreservesUnicodeAndCitationHashesUnderLegacyCodepages
+    contract: "Preserve the UTF-8 process contract and assert edition prose while keeping the pair command and argument order."
+    allowDelete: false
+
+  - id: CHESS-RAG-LOCALIZED-ROUTES
+    base: "77ee7272e6ae5b488b7d85e8bf10d0d56b3b4db6"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
+    contract: "Match localized instructions and diagnostics while preserving owner anchors, checks, flags and workflow order."
+    allowDelete: false
+
+  - id: CHESS-RAG-LOCALIZED-SIGNING
+    base: "77ee7272e6ae5b488b7d85e8bf10d0d56b3b4db6"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#ragCoversTheModuleIdentityAndDeliveryScripts
+    contract: "Keep the signing-continuity hint in the language of the edition without changing the signing commands or ownership."
+    allowDelete: false

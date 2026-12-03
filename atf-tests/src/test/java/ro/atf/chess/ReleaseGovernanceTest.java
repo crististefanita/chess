@@ -530,12 +530,12 @@ class ReleaseGovernanceTest {
         var hints = ReleaseRag.retrieve(root, List.of("chess-core/src/main/java/ro/atf/chess/MatchHint.java",
                 "android/app/src/main/java/ro/atf/chess/android/MatchAnalysisView.java"));
         check.same("Shared hints cite both signed Android journeys once",
-                List.of("MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest and BoardSanity -AnalysisOnly -IncludeManualAnalysis"),
+                List.of("MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest și BoardSanity -AnalysisOnly -IncludeManualAnalysis"),
                 hints.stream().filter(item -> item.heading().equals("## Partidă și istoric")).map(ReleaseRag.Citation::check).toList());
         var tactics = ReleaseRag.retrieve(root, List.of("chess-core/src/main/resources/tactics.yaml",
                 "chess-core/src/main/java/ro/atf/chess/QuestRewards.java"));
         check.same("The new catalog and reward policy cite their specific verification",
-                List.of("TacticsCatalogTest and verify-tactics.cjs", "QuestRewardsTest and MainMenuLayoutTest"),
+                List.of("TacticsCatalogTest și verify-tactics.cjs", "QuestRewardsTest și MainMenuLayoutTest"),
                 tactics.stream().filter(item -> item.heading().equals("## Tactică și punctaj")).map(ReleaseRag.Citation::check).toList());
         var steps = ReleaseRag.workflow(root);
         check.same("The release workflow includes all nine required steps", List.of(1, 2, 3, 4, 5, 6, 7, 8, 9),
@@ -545,7 +545,7 @@ class ReleaseGovernanceTest {
         check.same("A path outside the route table has no citation", List.of(), ReleaseRag.retrieve(root, List.of("unknown/foo")));
         Path missing = Files.createDirectories(folder.resolve("docs/testing")).resolve("README.md");
         Files.writeString(missing, "# No known anchor");
-        check.same("A missing anchor fails with the source", "Missing citation anchor: docs/testing/README.md ## Sanity Android",
+        check.same("A missing anchor fails with the source", "Lipsește ancora citării: docs/testing/README.md ## Sanity Android",
                 decision(() -> ReleaseRag.retrieve(folder, List.of("android/app/build.gradle"))));
     }
 
@@ -557,7 +557,7 @@ class ReleaseGovernanceTest {
         check.same("Every changed Stockfish source, fixture and guide has an explicit RAG owner", paths, inventory.covered());
         check.same("The Stockfish routes leave no unresolved paths", List.of(), inventory.needsReview());
         check.same("The route cites protocol, real-WASM and separate browser checks",
-                List.of("web/stockfish.md|## Verificare|ChessWebStockfishTransportTest, node --test web/tests/stockfish*.test.mjs with the pinned WASM, and a separate Browser MCP rendered check"),
+                List.of("web/stockfish.md|## Verificare|ChessWebStockfishTransportTest, node --test web/tests/stockfish*.test.mjs cu WASM-ul fixat și verificare separată a randării în Browser MCP"),
                 inventory.citations().stream().map(item -> item.path() + "|" + item.heading() + "|" + item.check()).toList());
     }
 
@@ -583,7 +583,7 @@ class ReleaseGovernanceTest {
             var citations = ReleaseRag.retrieve(root, List.of(source));
             var ai = citations.stream().filter(citation -> citation.path().equals("docs/board/ai-quality.md")).toList();
             check.same(source + " cites Hard-transfer, history and external AI controls",
-                    List.of("HardQuestTransferBenchmarkTest, RookEndgameHistoryTest and ChessBenchmarkSuite: Stockfish and the offline league"),
+                    List.of("HardQuestTransferBenchmarkTest, RookEndgameHistoryTest și ChessBenchmarkSuite: Stockfish și liga offline"),
                     ai.stream().map(ReleaseRag.Citation::check).toList());
         }
         check.same("A multi-file AI diff cites the protocol once", 1L,
@@ -599,7 +599,7 @@ class ReleaseGovernanceTest {
             var result = ReleaseRag.retrieve(root, List.of(path));
             check.same(path + " indică verificările bugetului adaptiv", true,
                     result.stream().anyMatch(citation -> citation.path().equals("docs/testing/README.md")
-                            && citation.check().equals("HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest and RookEndgameHistoryTest")));
+                            && citation.check().equals("HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest și RookEndgameHistoryTest")));
             check.same(path + " cere și verificarea externă a forței de joc", true,
                     result.stream().anyMatch(citation -> citation.path().equals("docs/board/ai-quality.md")));
         }
@@ -639,7 +639,7 @@ class ReleaseGovernanceTest {
         var citations = ReleaseRag.retrieve(ProjectRoot.locate(), paths).stream()
                 .filter(citation -> citation.heading().equals("## Deschideri")).toList();
         check.same("Opening changes cite the component and Android release tests once",
-                List.of("OpeningLessonTest and BoardSanity -IncludeOpenings"),
+                List.of("OpeningLessonTest și BoardSanity -IncludeOpenings"),
                 citations.stream().map(ReleaseRag.Citation::check).toList());
     }
 
@@ -661,7 +661,7 @@ class ReleaseGovernanceTest {
                 "android/app/src/main/java/ro/atf/chess/android/GameReviewWorkspace.java", nativeHarness);
         var root = ProjectRoot.locate();
         String reviewCheck = "GameReviewTest, GameReviewTimelineTest, GameReviewLayoutTest, GameReviewGraphLayoutTest, "
-                + "GameReviewGovernanceTest, MatchStoreTest and BoardSanity -Distribution -GameReviewOnly";
+                + "GameReviewGovernanceTest, MatchStoreTest și BoardSanity -Distribution -GameReviewOnly";
         for (var path : paths) {
             check.same(path + " reaches the Game Review verification by itself", 1L,
                     ReleaseRag.retrieve(root, List.of(path)).stream()
@@ -687,11 +687,11 @@ class ReleaseGovernanceTest {
                         && citation.check().contains("GameReviewTimelineTest, GameReviewLayoutTest")
                         && citation.check().contains("BoardSanity -Distribution -GameReviewOnly")));
         check.same("The analysis-board route names theory, geometry and the signed manual probe",
-                List.of("OpeningTheoryTest, GameReviewLayoutTest and BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis"),
+                List.of("OpeningTheoryTest, GameReviewLayoutTest și BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis"),
                 inventory.citations().stream().filter(citation -> citation.heading().equals("## Tablă de analiză"))
                         .map(ReleaseRag.Citation::check).toList());
         check.same("The shared surface also requires the signed compact language probe",
-                List.of("GameReviewLayoutTest and BoardSanity -Distribution -ReplayCompactOnly"),
+                List.of("GameReviewLayoutTest și BoardSanity -Distribution -ReplayCompactOnly"),
                 inventory.citations().stream().filter(citation -> citation.heading().equals("## Redare comună pe ecran compact"))
                         .map(ReleaseRag.Citation::check).toList());
     }
@@ -703,7 +703,7 @@ class ReleaseGovernanceTest {
         for (var path : paths) {
             var citations = ReleaseRag.retrieve(root, List.of(path));
             check.same(path + " cites the independent tactical corpus owner and tests",
-                    List.of("QuestCatalogTest, TacticsCatalogTest and HardQuestTransferBenchmarkTest"),
+                    List.of("QuestCatalogTest, TacticsCatalogTest și HardQuestTransferBenchmarkTest"),
                     citations.stream().filter(citation -> citation.path().equals("docs/board/quest-curation.md")
                             && citation.heading().equals("## Antrenament tactic și lot de verificare"))
                             .map(ReleaseRag.Citation::check).toList());
@@ -722,7 +722,7 @@ class ReleaseGovernanceTest {
         var result = ReleaseRag.inspect(ProjectRoot.locate(), paths);
         check.same("Both storage layers have release guidance", paths, result.covered());
         check.same("The progress contract selects the component, receipt and restart probes",
-                List.of("QuestStoreTest, AndroidReceiptTest and BoardSanity after restart"),
+                List.of("QuestStoreTest, AndroidReceiptTest și BoardSanity după repornire"),
                 result.citations().stream().filter(citation -> citation.heading().equals("## Progresul problemelor"))
                         .map(ReleaseRag.Citation::check).toList());
     }
@@ -735,13 +735,13 @@ class ReleaseGovernanceTest {
                 "atf-tests/src/test/resources/ai-anchor.yaml", "atf-tests/src/test/resources/ai-anchor-observations.yaml");
         var citations = ReleaseRag.retrieve(ProjectRoot.locate(), paths);
         check.same("Manual board changes require the native and component checks once",
-                List.of("AnalysisLineTest, MainMenuLayoutTest and BoardSanity -ManualAnalysisOnly"),
+                List.of("AnalysisLineTest, MainMenuLayoutTest și BoardSanity -ManualAnalysisOnly"),
                 citations.stream().filter(item -> item.heading().equals("## Tablă de analiză")).map(ReleaseRag.Citation::check).toList());
         check.same("Anchor observations and protocol changes cite the same independent calibration",
-                List.of("AiAnchorBenchmarkTest and GameReviewGovernanceTest"),
+                List.of("AiAnchorBenchmarkTest și GameReviewGovernanceTest"),
                 citations.stream().filter(item -> item.heading().equals("### Rezultatele ancorei externe")).map(ReleaseRag.Citation::check).toList());
         check.same("Progress changes cite their component and native restart evidence",
-                List.of("QuestStoreTest, AndroidReceiptTest and BoardSanity after restart"),
+                List.of("QuestStoreTest, AndroidReceiptTest și BoardSanity după repornire"),
                 citations.stream().filter(item -> item.heading().equals("## Progresul problemelor")).map(ReleaseRag.Citation::check).toList());
     }
 
