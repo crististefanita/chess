@@ -227,8 +227,10 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification `
-  $version $commit $apk $componentReceipts $componentExtent $nativeRun $nativeExtent
+  $version $commit $apk $promotionRequest
 ```
+
+Build `$promotionRequest` from the [UI promotion contract](../testing/ui-promotion.md). It identifies the receipts, Extent files and subjects for this qualification.
 
 `$nativeRun` is the directory containing `game-review.txt`, `execution.json`,
 and the `why` and `why-restore` subdirectories. Archive the HTML files and
