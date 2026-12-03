@@ -38,7 +38,7 @@ class GameFlowDocumentationGovernanceTest {
 
     @Test void theGuideNamesFourIndependentAuditedComparisons(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var proofs = readProofs(root, "new-game");
+        var proofs = readProofs(root.resolve("docs/board/README.md"), "new-game");
         check.same("The guide puts the four independent game checks in player order",
                 List.of("new-game", "saved-games", "finished-games", "game-review"),
                 proofs.stream().map(Proof::step).toList());
@@ -52,7 +52,7 @@ class GameFlowDocumentationGovernanceTest {
 
     @Test void thePuzzleGuideNamesTheSmallHintAndNextComparisons(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var proofs = readProofs(root, "puzzles");
+        var proofs = readProofs(root.resolve("docs/board/README.md"), "puzzles");
         check.same("The puzzle guide maps restore, hint actions, hint cues and Next in order",
                 List.of("puzzles", "hint-levels", "hint-squares", "next-puzzle"), proofs.stream().map(Proof::step).toList());
         check.same("Each puzzle step selects a different JVM method", 4L,
@@ -65,9 +65,24 @@ class GameFlowDocumentationGovernanceTest {
         }
     }
 
+    @Test void theOpeningGuideNamesTheSmallHintAndReplayComparisons(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        var proofs = readProofs(root.resolve("docs/board/openings.md"), "opening-lesson");
+        check.same("The opening guide maps entry, the lesson hint and replay in order",
+                List.of("opening-lesson", "lesson-hint", "lesson-replay"), proofs.stream().map(Proof::step).toList());
+        check.same("Each opening step selects a different JVM method", 3L,
+                proofs.stream().map(Proof::selector).distinct().count());
+        check.same("The opening guide retains the move, cue and replay boundaries",
+                List.of(3, 2, 4), proofs.stream().map(proof -> proof.comparisons().size()).toList());
+        for (var proof : proofs) {
+            check.same(proof.step() + " names each comparison once in its exact JVM test body",
+                    java.util.Collections.nCopies(proof.comparisons().size(), 1L), documentedComparisons(root, proof));
+        }
+    }
+
     @Test void rejectsARetiredSelectorAndALabelBorrowedFromAnotherStep(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var proofs = readProofs(root, "new-game");
+        var proofs = readProofs(root.resolve("docs/board/README.md"), "new-game");
         var first = proofs.getFirst();
         var stale = new Proof(first.step(), first.selector().replace("#", "#retired"), first.comparisons());
         check.rejects("A retired method is a broken executable reference", IOException.class,
@@ -76,7 +91,7 @@ class GameFlowDocumentationGovernanceTest {
         var borrowed = new Proof(finished.step(), finished.selector(), proofs.getLast().comparisons());
         check.same("A valid Extent label in another method of the same class cannot qualify this step",
                 List.of(0L), documentedComparisons(root, borrowed));
-        var puzzles = readProofs(root, "puzzles");
+        var puzzles = readProofs(root.resolve("docs/board/README.md"), "puzzles");
         var hint = puzzles.get(1);
         var wrongHint = new Proof(hint.step(), hint.selector(),
                 List.of(hint.comparisons().getFirst(), puzzles.get(2).comparisons().getFirst()));
@@ -84,15 +99,15 @@ class GameFlowDocumentationGovernanceTest {
                 List.of(1L, 0L), documentedComparisons(root, wrongHint));
     }
 
-    private static List<Proof> readProofs(Path root, String firstStep) throws IOException {
+    private static List<Proof> readProofs(Path guide, String firstStep) throws IOException {
         var evidence = Pattern.compile("(?ms)^<!-- chess-pair: example -->\\R```text\\R("
                 + Pattern.quote(firstStep) + "\\R.*?)^```\\h*$");
-        var block = evidence.matcher(Files.readString(root.resolve("docs/board/README.md")));
-        if (!block.find()) throw new IOException("Missing shared evidence for " + firstStep + " in the board guide");
+        var block = evidence.matcher(Files.readString(guide));
+        if (!block.find()) throw new IOException("Missing shared evidence for " + firstStep + " in " + guide);
         String body = block.group(1).strip();
-        if (block.find()) throw new IOException("Multiple evidence blocks for " + firstStep + " in the board guide");
+        if (block.find()) throw new IOException("Multiple evidence blocks for " + firstStep + " in " + guide);
         var proofs = new ArrayList<Proof>();
-        for (String item : body.split("\\R\\h*\\R")) {
+        for (String item : body.split("\\r?\\n\\h*\\r?\\n")) {
             var fields = item.lines().toList();
             if (fields.size() < 3 || fields.stream().anyMatch(String::isBlank)) {
                 throw new IOException("A flow entry needs one step, one selector and at least one Extent comparison");

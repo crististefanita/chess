@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-OPENING-FLOW-DOCUMENTATION
+    base: "7b8a9b6bbe4fedd5ab9cc0ec36bbce9a11bcf3c3"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theOpeningGuideNamesTheSmallHintAndReplayComparisons
+    contract: "Check the three paired opening selectors and their literal Extent assertions in the owning methods."
+    allowDelete: false
+
+  - id: CHESS-OPENING-REPLAY-ISOLATED-PROOF
+    base: "7b8a9b6bbe4fedd5ab9cc0ec36bbce9a11bcf3c3"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningLessonTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/OpeningLessonTest.java
+    test: ro.atf.chess.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition
+    contract: "Retain the pending-reply assertions and verify replay from a nonzero ply on a minimal lesson fixture."
+    allowDelete: false
+
   - id: CHESS-PUZZLE-FLOW-DOCUMENTATION
     base: "11044ac16f1b61b2c19268716950e43ef3073d1f"
     from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java

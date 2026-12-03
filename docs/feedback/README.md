@@ -4,7 +4,7 @@
 
 This backlog keeps unmet criteria. Native Hard strength is the first development priority; [Hard priorities](hard.md) own its ordered steps. [RAG and documentation rules](../testing/documentation-lifecycle.md) keep navigation separate from qualification.
 
-The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](stockfish-web.md) owns calculated coaching and [platform parity](web-parity.md) owns rendered/lifecycle acceptance. Historical Native hint failures do not become Stockfish failures after changing the teacher.
+The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](stockfish-web.md) owns calculated coaching and [platform parity](web-parity.md) owns rendered/lifecycle acceptance. Historical Native hint failures do not become Stockfish failures after changing the teacher. Use the [opening flow evidence](../board/openings.md#opening-flow-evidence) to diagnose lesson hints and replay at JVM level.
 
 ## Product verification priorities
 
