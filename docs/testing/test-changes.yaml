@@ -1,4 +1,28 @@
 testChanges:
+  - id: CHESS-STOCKFISH-NODE-LIFECYCLE
+    base: "de51c176db58504ff265628da5c5f1e550d318f1"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#nativeNodeAssertionsAreAuditableInExtent
+    contract: "Keep the original Stockfish case inventory, JVM selectors, optional bundle guard, deadlines, TAP rows and original process outcomes."
+    allowDelete: false
+
+  - id: CHESS-NODE-INVOCATION-CONFIG
+    base: "de51c176db58504ff265628da5c5f1e550d318f1"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRun.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Pass ordered script arguments and the optional bundle value verbatim while the run ID and redirected output stay owned by the shared runner."
+    allowDelete: false
+
+  - id: CHESS-NODE-OPTIONAL-INPUT-COMPONENT
+    base: "de51c176db58504ff265628da5c5f1e550d318f1"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Keep a direct component check for ordered scripts, optional environment, run identity and capture."
+    allowDelete: false
+
   - id: CHESS-NODE-LIFECYCLE-LAYOUT
     base: "642edd8a0bd9898d78a5b0136ba8176e61b9d4cc"
     from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java

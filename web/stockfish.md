@@ -78,7 +78,7 @@ Lite are o rețea mai mică; dimensiunea pachetului nu dovedește aceeași forț
 
 ## Verificare
 
-`ChessWebStockfishTransportTest` importă în Extent valorile originale Node așteptat/observat/verdict. Cu `chess.stockfish.bundle`, execută și WASM-ul fixat prin proiecția Java compilată: indicii, loturi complete de trei linii, deschideri, jurnale, arhive vechi și respingerea unei PV substituite. Acceptarea randării prin Browser MCP rămâne o observație separată. [Strategia de testare](../docs/testing/README.md)
+`ChessWebStockfishTransportTest` importă în Extent valorile originale Node așteptat, observat și verdict. Runnerul comun alocă 60 de secunde celor cinci scripturi de transport și 210 secunde selectorului WASM compilat. Selectorul compilat rămâne dezactivat când `chess.stockfish.bundle` lipsește sau este gol. Calea furnizată ajunge în Node fără modificări prin `J7_STOCKFISH_BUNDLE`. O cale invalidă produce FAIL cu ieșirea Node originală și diagnosticul TAP limitat. [Strategia de testare](../docs/testing/README.md)
 
 `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` acoperă istorice exacte, adâncimi comune încheiate, cohorte parțiale/cu limite, anulare, progres independent al adversarului, perspectiva WDL, PV legale, proprietari închiși și arhive negative. `StockfishNativeTransportTest` este o probă host activată separat și nu poate califica executabilul Android.
 

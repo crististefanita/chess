@@ -6,12 +6,6 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 [Ghidul tablei](../board/README.md) deține comportamentul produsului. [Stockfish Lite](stockfish-web.md) deține îndrumarea calculată, iar [paritatea platformelor](web-parity.md) deține acceptarea randării și ciclului de viață. Eșecurile istorice ale indiciilor Native nu devin defecte Stockfish prin schimbarea profesorului.
 
-## Priorități de release și documentație
-
-| Prioritate | Zonă | Observație | Criteriu de închidere |
-|---|---|---|---|
-| P3 | Verificare · procesul Node pentru Stockfish | Transportul Stockfish are încă un lansator propriu și reguli specifice de intrare și captură. | Compară dovezile PASS, FAIL și cazurile cu intrări opționale înainte de a reutiliza runnerul comun. Păstrează diagnosticul original, limita de execuție și selectorul. |
-
 ## Priorități de verificare a produsului
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
