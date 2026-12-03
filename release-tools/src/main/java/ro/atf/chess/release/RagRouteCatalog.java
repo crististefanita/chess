@@ -21,6 +21,7 @@ final class RagRouteCatalog {
                 "HardLeagueAuditTest",
                 "NOT_MEASURED"),
         RAG_CLI("release-tools/README.md", "RagCliEncodingTest"),
+        RAG_EVIDENCE("release-tools/README.md", "RagEvidenceReviewTest", "ReleaseRag --evidence"),
         RAG_CATALOG("docs/testing/documentation-lifecycle.md",
                 "RagRouteCatalogTest", "DocumentationPairGovernanceTest", "RagCliEncodingTest"),
         CHROME(TEST_GUIDE,
@@ -154,6 +155,10 @@ final class RagRouteCatalog {
             return document;
         }
 
+        List<String> checks() {
+            return checks;
+        }
+
         String render(String template) {
             String[] parts = template.split("\\{\\}", -1);
             if (parts.length != checks.size() + 1) {
@@ -200,6 +205,9 @@ final class RagRouteCatalog {
                     bind(Topic.RAG_CLI,
                             "release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java",
                             "atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java"),
+                    bind(Topic.RAG_EVIDENCE,
+                            "release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java",
+                            "atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java"),
                     bind(Topic.RAG_CATALOG,
                             "release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java",
                             "release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java",

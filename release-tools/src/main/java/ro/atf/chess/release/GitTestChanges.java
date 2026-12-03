@@ -112,6 +112,12 @@ public final class GitTestChanges {
         return !paths.isEmpty();
     }
 
+    static List<String> changedPaths(Path root, String base, String commit) throws IOException {
+        // No renames: both the deletion and addition participate in scope selection.
+        return fields(command(root, "diff", "--no-ext-diff", "--no-textconv", "--no-relative",
+                "--no-renames", "--name-only", "-z", base, commit, "--")).stream().distinct().sorted().toList();
+    }
+
     static List<String> fields(String value) throws IOException {
         if (value.isEmpty()) return List.of();
         if (value.charAt(value.length() - 1) != 0) throw new IOException("Git output is missing its NUL terminator");

@@ -69,3 +69,37 @@ Signing logs and generated certificates use an external `-WorkRoot`; downloads r
 Known Hard files cite the [active priority](../docs/feedback/hard.md) and the [component, transfer and paired-Elo protocol](../docs/testing/hard-ab-elo.md) before generic board guidance. Distinct affected inputs share one citation per contract; absent owners or headings fail instead of borrowing another paragraph.
 
 RAG is advisory. Coverage is navigation, not completed qualification or measured Elo. The [documentation lifecycle](../docs/testing/documentation-lifecycle.md) keeps completed receipts out of active feedback; unknown files still require review. HardRagGovernanceTest and FeedbackLifecycleTest exercise these boundaries offline.
+
+## Advisory evidence
+
+`ReleaseRag --evidence` recomputes the guidance from the reviewed Git diff of a clean candidate checkout. It links the exact `build-artifact.json` bytes, the plan and the recorded JVM execution. The ordinary path-only command still works. [Advisory verification tests](../atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java)
+
+Freeze the plan before execution. Use the SHA-256 of the existing build receipt, the full reviewed ancestor and a new 32-character lowercase hexadecimal run ID. List the fully qualified JUnit classes that RAG selects for that diff. Run the entire list with `-Dtest=<fully qualified classes joined by commas in plan order>`. Surefire must record that exact selector and produce an XML file for each planned class.
+
+```yaml
+schema: 1
+candidateReceiptSha256: "<SHA-256 of build-artifact.json>"
+reviewBase: "<reviewed ancestor commit>"
+runId: "<32 lowercase hexadecimal characters>"
+checks:
+  - ro.atf.chess.DocumentationGovernanceTest
+```
+
+Pass the candidate commit and the declared run ID through `chess.preflight.commit` and `chess.preflight.runId` when executing the selected classes. Also pass `-Dchess.rag.planSha256=<SHA-256 of the exact plan file>` so Surefire records the plan in the original XML. Keep the plan and outputs in the external verification workspace.
+
+Place the receipt index beside the matching `TEST-*.xml` files. Record the SHA-256 of the unchanged plan and the full bytes of each raw receipt.
+
+```yaml
+schema: 1
+planSha256: "<SHA-256 of the exact plan file>"
+receipts:
+  ro.atf.chess.DocumentationGovernanceTest: "<SHA-256 of its raw Surefire XML>"
+```
+
+```powershell
+java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
+```
+
+- `RECEIPT_MATCHED` identifies a planned class whose original bytes, source, execution ID, plan and passing test cases agree. The candidate binding also records the APK identity declared by the build receipt.
+- `OTHER_GUIDANCE | NOT_OBSERVED` covers the remaining recommendations, including native runs and commands outside the attached JVM scope.
+- `ADVISORY_ONLY` applies to the whole result. `ReleaseGate` owns qualification and publication, including verification of the APK bytes and the required platform evidence.

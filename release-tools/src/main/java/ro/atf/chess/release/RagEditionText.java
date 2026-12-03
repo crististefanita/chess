@@ -43,6 +43,9 @@ final class RagEditionText {
             case RAG_CLI -> new Wording(
                     "## Build and commands",
                     "{}: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives");
+            case RAG_EVIDENCE -> new Wording(
+                    "## Advisory evidence",
+                    "{} and {}");
             case RAG_CATALOG -> new Wording(
                     "## Hard and RAG authority",
                     "{}, {} and {}");
