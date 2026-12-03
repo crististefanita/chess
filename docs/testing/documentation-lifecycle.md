@@ -29,6 +29,8 @@ RAG remains advisory: it selects guidance, not a passed test or a promoted engin
 
 Localized non-Markdown metadata also requires the EN/RO check, including Java guidance and the translated test-change registry. RAG reuses the pair gate's own localized-file inventory. [RagLocaleGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java) preserves that obligation even when a file has no reviewed advisory route; ordinary shared code does not become translated code.
 
+The shared RAG catalog owns selectors, document paths and ordered verification identifiers. Edition text supplies headings and prose with one placeholder for each identifier. Pair verification checks the bytes of the catalog and retriever in both branches. The locale checks reject missing placeholders and test that a changed owner or command breaks the pair. [Catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java) · [Catalog tests](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
+
 ## Evidence storage and archived paths
 
 Builds and original measurements live under `C:\work\sah`, outside the source checkout. Each run identifies the source, dependencies, configuration, original assertions and necessary PGN/UCI data. Extent owns the human audit; separate raw files remain only when they support replay or diagnosis beyond the report.

@@ -26,7 +26,10 @@ class DocumentationPairGovernanceTest {
     private static final String RECEIPT = "release/0.15.3/reports/public-download.json";
     private static final String GUIDE = "guide.md";
     private static final String SHARED_SOURCE = "chess-core/src/main/java/example/Shared.java";
-    private static final String LOCALIZED_SOURCE = "release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java";
+    private static final String LOCALIZED_SOURCE = "release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java";
+    private static final String ROUTE_CATALOG = "release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java";
+    private static final String ROUTE = "docs/testing/README.md -> BoardSanity -AnalysisOnly\n";
+    private static final String RETRIEVER = "release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java";
 
     @TempDir
     static Path repository;
@@ -48,6 +51,11 @@ class DocumentationPairGovernanceTest {
         add(importer, "receipt-drift", with(ro, RECEIPT, "{\"status\":404}\n"));
         add(importer, "source-drift", with(ro, SHARED_SOURCE, "package example; class Changed {}\n"));
         add(importer, "source-deleted", without(ro, SHARED_SOURCE));
+        add(importer, "rag-owner-drift", with(ro, ROUTE_CATALOG, ROUTE.replace("docs/testing", "docs/release")));
+        add(importer, "rag-command-drift", with(ro, ROUTE_CATALOG, ROUTE.replace("-AnalysisOnly", "-IncludeOpenings")));
+        add(importer, "rag-edition-missing", without(ro, LOCALIZED_SOURCE));
+        add(importer, "legacy-rag-en", with(without(without(en, ROUTE_CATALOG), LOCALIZED_SOURCE), RETRIEVER, "heading=Game\n"));
+        add(importer, "legacy-rag-ro", with(without(without(ro, ROUTE_CATALOG), LOCALIZED_SOURCE), RETRIEVER, "heading=Jocul\n"));
         git(importer.toString(), "fast-import", "--quiet");
     }
 
@@ -82,6 +90,13 @@ class DocumentationPairGovernanceTest {
                 result("main", "source-drift").contains("Shared file differs between branches: " + SHARED_SOURCE));
         check.same("Missing shared source is rejected with its path", true,
                 result("main", "source-deleted").contains("Shared file differs between branches: " + SHARED_SOURCE));
+        check.same("A RAG owner redirected in one edition is rejected", true,
+                result("main", "rag-owner-drift").contains("Shared file differs between branches: " + ROUTE_CATALOG));
+        check.same("A RAG command changed in one edition is rejected", true,
+                result("main", "rag-command-drift").contains("Shared file differs between branches: " + ROUTE_CATALOG));
+        check.same("A missing RAG edition cannot qualify the split catalog", true,
+                result("main", "rag-edition-missing").contains("RAG edition text is required in both branches"));
+        check.same("Historical pairs keep the inline RAG translations", "PASS", result("legacy-rag-en", "legacy-rag-ro"));
     }
 
     @Test
@@ -135,7 +150,8 @@ class DocumentationPairGovernanceTest {
                 GUIDE, guide,
                 RECEIPT, "{\"status\":200}\n",
                 SHARED_SOURCE, "package example; class Shared {}\n",
-                LOCALIZED_SOURCE, "route=" + play + "\n");
+                ROUTE_CATALOG, ROUTE,
+                LOCALIZED_SOURCE, "heading=" + play + "\n");
     }
 
     private static Map<String, String> with(Map<String, String> snapshot, String path, String contents) {

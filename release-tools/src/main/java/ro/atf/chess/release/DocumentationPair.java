@@ -24,13 +24,17 @@ final class DocumentationPair {
     private static final Pattern EXTERNAL = Pattern.compile("^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)");
     private static final String README = "README.md";
     private static final String RELEASE_GUIDE = "docs/release/README.md";
+    private static final String RAG_RETRIEVER = "release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java";
+    private static final String RAG_CATALOG = "release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java";
+    private static final String RAG_EDITION_TEXT = "release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java";
     private static final Set<String> LOCALIZED_NON_MARKDOWN = Set.of(
             "atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java",
             "atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java",
             "atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java",
             "docs/testing/test-changes.yaml",
             "release-tools/src/main/java/ro/atf/chess/release/ReleaseEvidence.java",
-            "release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java");
+            RAG_EDITION_TEXT);
+    private static final Set<String> SHARED_RAG = Set.of(RAG_RETRIEVER, RAG_CATALOG);
     private static final Role ENGLISH = new Role("main", "## Game", "## Published Release", "## Overview", "## Qualification and Publication");
     private static final Role ROMANIAN = new Role("main_RO", "## Jocul", "## Ediția publicată", "## Pe scurt", "## Calificare și publicare");
 
@@ -125,8 +129,13 @@ final class DocumentationPair {
         var paths = new TreeSet<String>();
         paths.addAll(en.files().keySet());
         paths.addAll(ro.files().keySet());
+        boolean splitRag = paths.contains(RAG_CATALOG) || paths.contains(RAG_EDITION_TEXT);
+        if (splitRag) {
+            require(en.files().containsKey(RAG_EDITION_TEXT) && ro.files().containsKey(RAG_EDITION_TEXT),
+                    "RAG edition text is required in both branches: " + RAG_EDITION_TEXT);
+        }
         for (String path : paths) {
-            if (requiresLocalizedPair(path)) continue;
+            if (hasLocalizedContents(path) || (!splitRag && path.equals(RAG_RETRIEVER))) continue;
             Entry first = en.files().get(path);
             String boundary = path.startsWith("release/") ? "Release evidence" : "Shared file";
             require(first != null && first.equals(ro.files().get(path)), boundary + " differs between branches: " + path);
@@ -236,6 +245,10 @@ final class DocumentationPair {
     }
 
     static boolean requiresLocalizedPair(String path) {
+        return hasLocalizedContents(path) || SHARED_RAG.contains(path);
+    }
+
+    private static boolean hasLocalizedContents(String path) {
         return isMarkdown(path) || LOCALIZED_NON_MARKDOWN.contains(path);
     }
 

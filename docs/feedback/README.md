@@ -10,7 +10,6 @@ The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](st
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P2 | RAG · bilingual guidance definitions | The two Java catalogs duplicate route structure and commands alongside local text. The localization audit verified current citations and executable literals. | Share the route descriptors and key the edition prose separately. Reject a missing hint, a redirected owner and a changed command or test token with independent EN/RO fixtures. |
 | P2 | RAG · evidence scope | Guidance cites the affected owner and document hash. The existing qualification gate checks actual receipts separately. | Following the Whist evidence manifest, add an offline advisory link from the selected checks to exact candidate and plan receipts. Test stale commit, foreign plan and missing receipt with no promotion authority. |
 | P2 | Build · shared Windows dependency readers | A repeated Maven bootstrap attempts to reinstall unchanged dependencies while measurement JVMs hold them open. | Reuse verified identical JAR/POM bytes or isolate the repository; test active readers, changed inputs and missing dependencies without stopping a measurement. |
 | P2 | Documentation · translation safeguards | Paired governance checks structure and links; copied prose and changed examples still require semantic review. | Add focused negatives for changed examples and copied prose while preserving technical literals and immutable evidence. |
