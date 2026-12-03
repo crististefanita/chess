@@ -58,7 +58,10 @@ Use `ui: {}` when the diff requires no supplemental UI evidence. Do not synthesi
 
 ## Commands
 
+<!-- chess-pair: example -->
 ```powershell
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification $version $commit $apk $promotionRequest
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate publication $version $commit $apk $tagCommit $readmeCommit $readmeFile $repository $assetUrl $channel $httpStatus $downloadedApk $promotionRequest
 ```

@@ -52,6 +52,14 @@ The native phases use a fresh run ID and an isolated preference file in the `.sa
 
 `AndroidReviewParityPublication` imports those original inputs into ATF Extent. It rejects missing/failed native assertions, substituted files, a reused process, changed history and review scores without their original UCI lines. The report embeds the native assertions, manifest, full receipts/UCI and screenshot; the original files remain external for replay and integrity checks.
 
+## Android Game Review qualification
+
+1. For a development probe, build the `sanity` variant and run `scripts/run-android-sanity.ps1 -GameReviewOnly`. For the signed distribution package, use `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. If the diff also affects the base flows, use `-IncludeGameReview` and take the review receipt from the `game-review` subdirectory.
+2. Use the existing archived-game fixture and sample only the required moves. Check the full-screen layout, fixed board, both evaluations and depth in **Why?**, restoration of the move and visible history on Back, cancellation, process restart, and a separate continuation with the archive intact.
+3. Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep the native phases and captures together. Extent checks the common run ID, distinct PIDs at restart, APK and device identity, and capture fingerprints.
+
+Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../release/README.md#published-release).
+
 ## Current observation
 
 The 2026-11-29 study is retained under `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Its API 28 sanity run passed 23 original assertions with font 1.3. It stopped after two committed comparisons, resumed in a new process at ply 2, searched only plies 3–4, and assembled the complete review without extra searches. Previous/next navigation retained the board rectangle. The captured APK source is `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.

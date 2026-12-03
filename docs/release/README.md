@@ -37,7 +37,7 @@ Check the available version in the README from `origin/main`. If the local branc
 3. Update the notes and affected guides on both branches. Move confirmed rules from feedback into the owning guide. In `main` use **Game** and **Published Release**. In `main_RO` use **Jocul** and **Ediția publicată**. Place the APK and browser links under the play heading in that order. Place the GitHub notes below the architecture. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
 4. Create the candidate commit in a clean Git worktree in TMP. Declare the SHA of the review baseline, a distinct ancestor of the candidate. Run DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview, and ReleaseGate preflight before signing. Keep the reports and Git review receipt. Enable the AI probes when the diff affects the engine or corpus. [JVM suites](../testing/README.md#jvm-suites) · [Test changes](../testing/README.md#test-changes-against-a-git-baseline)
 5. Load the identity by dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; an existing encrypted project record is detected automatically. For a new key after a published release, use `-StartNewIdentity` explicitly. The script rejects implicit rotation and protects the key with ACL and DPAPI. Build the APK and Android tests with Gradle, then verify the signature, `versionCode`, and compatibility through `release-tools/scripts/verify-signing-continuity.ps1`. Run the flow that covers the change on the emulator and keep the installed APK hash and Extent report. If the signing identity changed and the emulator still has the old release, preserve the installation containing valuable data. A sanity APK with a different `applicationId` supplies supplementary evidence and cannot qualify the distribution binary.
-6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Pass the APK, commit, raw receipt directories, and Extent reports through `ReleaseGate qualification`. Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3× font scale in RO and EN for the same APK and commit. [Shared replay](../testing/README.md#shared-replay-on-a-compact-screen) [Extent audit criteria](../testing/README.md#extent-reporting)
+6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Bind the raw receipts and Extent files in the [schema-1 promotion request](../testing/ui-promotion.md#receipt-contract) and run [qualification](../testing/ui-promotion.md#commands). Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3× font scale in RO and EN for the same APK and commit. [Shared replay](../testing/README.md#shared-replay-on-a-compact-screen) [Extent audit criteria](../testing/README.md#extent-reporting)
 7. After signing and qualification, push the candidate tag without rewriting history and publish the GitHub asset. Keep `currentVersion`, the comparison list, and the main README on the latest verified release until the new asset exists. Then promote the catalog and README on both branches. GitHub retains only the current release and its version tag after complete download verification. The catalog's preceding comparison is offline historical evidence, not a second active GitHub release. Before retiring temporary Web refs, retain the qualified static commit in both primary histories. Preserve the active Pages deployment; remove only completed obsolete deployments after verifying the served bytes. Record retired identities under the external study directory.
 8. Read the README from `main` on GitHub and download the APK from the displayed URL. Use `ReleaseGate publication` to verify the tag, channel, HTTP status, byte count, SHA-256, and CRC. Save the evidence, push the reports commit, and repeat the download from the final version of the README.
 9. Synchronize the current published edition into the developer checkout and pass `ReleaseGate local-delivery` before reporting completion. [Local published release](#local-published-release)
@@ -224,18 +224,11 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Move the suite's Surefire receipts to $componentReceipts before Android publication.
   # Run signed sanity with -SourceCommit $commit -QualificationRunId $runId.
-. ./release-tools/scripts/ReleaseWorkspace.ps1
-$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification `
-  $version $commit $apk $promotionRequest
 ```
 
-Build `$promotionRequest` from the [UI promotion contract](../testing/ui-promotion.md). It identifies the receipts, Extent files and subjects for this qualification.
+Create the [promotion request](../testing/ui-promotion.md#receipt-contract) with the preflight, component and native evidence. Use the same request for the [qualification and publication commands](../testing/ui-promotion.md#commands).
 
-`$nativeRun` is the directory containing `game-review.txt`, `execution.json`,
-and the `why` and `why-restore` subdirectories. Archive the HTML files and
-receipt fingerprints in the release directory. Keep raw XML and the captures
-already embedded in reports in TMP.
+Use the [edition catalog](../../release/README.md#published-release) to find the accepted evidence layout. The edition indexes the original Extent reports, execution identities, and compact replay archives when they are needed for offline audit. Keep temporary captures already embedded in Extent outside the edition.
 
 <details>
 <summary>Puzzle board and danger marker</summary>
@@ -279,7 +272,7 @@ For geometry changes in the AI game, run `-Distribution -AnalysisOnly -CompactMa
 <details>
 <summary>Game Review</summary>
 
-For a change limited to Game Review, use `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. Publish Extent from `game-review.txt`. If the diff also affects the base flows, run them with `-IncludeGameReview`. The review receipt is then in the `game-review` subdirectory. [Resumption and review probe](../testing/README.md#game-and-history)
+Use the [Android Game Review qualification procedure](../testing/apk-review.md#android-game-review-qualification) for runner flags, phase receipts and Extent publication.
 
 </details>
 
