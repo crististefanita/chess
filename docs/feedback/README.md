@@ -10,7 +10,6 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P3 | Documentație executabilă a produsului · probleme | Ghidul problemelor descrie indiciile și progresul în capitol. Dovada exactă pentru Probleme → Indiciu → Următoarea problemă este încă răspândită între componente. | Urmați [modelul fluxului partidei](../board/README.md#dovezi-pentru-fluxul-partidei). Legați nivelurile indiciului și deblocarea următoarei probleme de selectorii existenți cei mai mici și de etichetele originale Extent. Verificați paritatea EN/RO și păstrați separat dovezile pentru gesturile pe platformă. |
 | P2 | Probleme · focus TalkBack în opțiuni | Dovada vorbirii pentru focusul opțiunilor este încă incompletă. | Capturați traseul focusului din meniu în ambele limbi; componentele singure nu închid acceptarea vorbirii. |
 | P2 | Android · gest Back predictiv | Anularea și reluarea necesită încă un emulator compatibil. | Verificați ambele trasee pe API 33+ cu dovezi originale ale ciclului de viață. |
 | P2 | Progres · upgrade Android | Proba progresului la upgrade semnat rămâne deschisă. | Păstrați ID-uri, soluții și puncte după upgrade și restart. |
