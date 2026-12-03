@@ -3225,3 +3225,19 @@ testChanges:
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
     contract: "The J0 secure XML reader rejects document types. All original XPath assertions for the MatchStore coverage profile, selector, class population and numeric thresholds remain intact."
     allowDelete: false
+
+  - id: CHESS-SHARED-GUIDE-LINES-EN-01
+    base: "7b8a9b6bbe4fedd5ab9cc0ec36bbce9a11bcf3c3"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theGuideNamesFourIndependentAuditedComparisons
+    contract: "Keep the four original audited comparisons, accept the same evidence records with LF or CRLF and reject a blank line inside a record."
+    allowDelete: false
+
+  - id: CHESS-SHARED-GUIDE-LINES-RO-01
+    base: "1fd4f2729a3bee2fe1b4765fbebeb4f956141cc2"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theGuideNamesFourIndependentAuditedComparisons
+    contract: "Keep the four original audited comparisons, accept the same evidence records with LF or CRLF and reject a blank line inside a record."
+    allowDelete: false

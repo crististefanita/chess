@@ -38,7 +38,13 @@ class GameFlowDocumentationGovernanceTest {
 
     @Test void theGuideNamesFourIndependentAuditedComparisons(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var proofs = readProofs(root, "new-game");
+        String guide = Files.readString(root.resolve("docs/board/README.md"));
+        String lf = String.join("\n", guide.lines().toList());
+        var proofs = parseProofs(lf, "new-game");
+        check.same("LF and CRLF preserve exactly the same evidence records",
+                proofs, parseProofs(lf.replace("\n", "\r\n"), "new-game"));
+        check.rejects("A blank line between the step and selector breaks the record", IOException.class,
+                () -> parseProofs(lf.replace("new-game\n", "new-game\n\n"), "new-game"));
         check.same("The guide puts the four independent game checks in player order",
                 List.of("new-game", "saved-games", "finished-games", "game-review"),
                 proofs.stream().map(Proof::step).toList());
@@ -85,14 +91,18 @@ class GameFlowDocumentationGovernanceTest {
     }
 
     private static List<Proof> readProofs(Path root, String firstStep) throws IOException {
+        return parseProofs(Files.readString(root.resolve("docs/board/README.md")), firstStep);
+    }
+
+    private static List<Proof> parseProofs(String guide, String firstStep) throws IOException {
         var evidence = Pattern.compile("(?ms)^<!-- chess-pair: example -->\\R```text\\R("
                 + Pattern.quote(firstStep) + "\\R.*?)^```\\h*$");
-        var block = evidence.matcher(Files.readString(root.resolve("docs/board/README.md")));
+        var block = evidence.matcher(String.join("\n", guide.lines().toList()));
         if (!block.find()) throw new IOException("Missing shared evidence for " + firstStep + " in the board guide");
         String body = block.group(1).strip();
         if (block.find()) throw new IOException("Multiple evidence blocks for " + firstStep + " in the board guide");
         var proofs = new ArrayList<Proof>();
-        for (String item : body.split("\\R\\h*\\R")) {
+        for (String item : body.split("\n\\h*\n")) {
             var fields = item.lines().toList();
             if (fields.size() < 3 || fields.stream().anyMatch(String::isBlank)) {
                 throw new IOException("A flow entry needs one step, one selector and at least one Extent comparison");
