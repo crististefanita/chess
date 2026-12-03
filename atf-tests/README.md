@@ -59,6 +59,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 - Keep the Surefire XML, Extent, elapsed time, `atf-tests/target/coverage/jacoco.exec`, the `coverage/report` HTML/XML/CSV and the SHA-256 of `target/classes/ro/atf/chess/MatchStore.class`. Compare matching class bytes and exact method selectors. The profile measures the outer `MatchStore` class. Nested classes, other adapters and child processes are outside this cohort.
 - Require the execution file, the matching class, the selected test inventory and the successful JaCoCo check in the build log. A skipped check is incomplete. Compare matching class bytes for parity experiments. When the store changes, report method counter changes alongside the old and new class identities.
 - Recovery components cover refused writes, retry after reopening, damaged archive fields and a playable save with unreadable order. Branch counters omit exception handlers. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java) · [Coverage counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Maven check](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html)
+- The archive recovery cases reopen portable snapshots with missing, mistyped, truncated or duplicated indices. The write-refusal case fills the archive, verifies the unchanged snapshot, and retries with the same game ID, normal retention and preserved reviews. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
 
 ## Preservation checks
 

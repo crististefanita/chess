@@ -3,8 +3,10 @@ package ro.atf.chess;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.LongSupplier;
@@ -21,6 +23,8 @@ public final class MatchStore {
         int getInt(String key, int fallback);
         long getLong(String key, long fallback);
         boolean contains(String key);
+        /** Returns a snapshot of the stored key names. */
+        Set<String> keys();
         Editor edit();
     }
 
@@ -48,6 +52,8 @@ public final class MatchStore {
     private static final String AI_OPENING_SEQUENCE = "ai-opening-sequence";
     private static final String MATCH_ARCHIVED = "match-archived";
     private static final String ARCHIVE_ORDER = "match-archive-order";
+    private static final String ARCHIVE_PREFIX = "match-archive-";
+    private static final String CHECKPOINT_SUFFIX = "-checkpoint";
     private static final String ARCHIVE_USES_AI = "uses-ai";
     private static final String REVIEW_BOOKMARK = "review-bookmark";
 
@@ -227,11 +233,37 @@ public final class MatchStore {
     public record ArchivedMatch(String id, ChessMatch match, boolean blackBelow, boolean manualUsed, boolean reviewed, long finishedAt) { }
 
     private List<String> archiveOrder() {
-        String encoded = preferences.getString(ARCHIVE_ORDER, "");
-        return encoded.isEmpty() ? List.of() : List.of(encoded.split(","));
+        var stored = indexedArchiveOrder();
+        var checkpoints = new HashSet<String>();
+        for (String key : preferences.keys()) {
+            if (key.length() <= ARCHIVE_PREFIX.length() + CHECKPOINT_SUFFIX.length()
+                    || !key.startsWith(ARCHIVE_PREFIX) || !key.endsWith(CHECKPOINT_SUFFIX)) continue;
+            String id = key.substring(ARCHIVE_PREFIX.length(), key.length() - CHECKPOINT_SUFFIX.length());
+            if (!id.isBlank() && id.indexOf(',') < 0) checkpoints.add(id);
+        }
+        if (indexesExactly(stored, checkpoints)) return stored;
+        var readable = checkpoints.stream().map(this::readArchivedMatch).filter(Objects::nonNull).toList();
+        var readableIds = Set.copyOf(readable.stream().map(ArchivedMatch::id).toList());
+        if (indexesExactly(stored, readableIds)) return stored;
+        return readable.stream()
+                .sorted(Comparator.comparingLong(ArchivedMatch::finishedAt).reversed().thenComparing(ArchivedMatch::id))
+                .map(ArchivedMatch::id).toList();
     }
 
-    private String archiveKey(String id, String field) { return "match-archive-" + id + "-" + field; }
+    private static boolean indexesExactly(List<String> order, Set<String> ids) {
+        return order.size() == ids.size() && ids.equals(new HashSet<>(order));
+    }
+
+    private List<String> indexedArchiveOrder() {
+        try {
+            String encoded = preferences.getString(ARCHIVE_ORDER, "");
+            return encoded.isEmpty() ? List.of() : List.of(encoded.split(",", -1));
+        } catch (ClassCastException invalid) {
+            return List.of();
+        }
+    }
+
+    private String archiveKey(String id, String field) { return ARCHIVE_PREFIX + id + "-" + field; }
 
     private void recordArchive(Editor edit, String id, ChessMatch match, boolean flipped, GameOrigin origin,
                                boolean manualUsed, long finishedAt) {
@@ -276,6 +308,7 @@ public final class MatchStore {
         for (String id : archiveOrder()) {
             var entry = readArchivedMatch(id);
             if (entry != null) result.add(entry);
+            if (result.size() == MatchArchive.LIMIT) break;
         }
         return result;
     }
