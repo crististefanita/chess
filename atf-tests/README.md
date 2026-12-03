@@ -61,6 +61,8 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 
 ## Verificări de conservare
 
+- [Dovezile fluxului partidei](../docs/board/README.md#dovezi-pentru-fluxul-partidei) indică patru metode JVM existente și comparațiile lor exacte în Extent. Selectați direct metoda afectată. `GameFlowDocumentationGovernanceTest` verifică legătura dintre ghid și corpul testului.
+
 - `AuditApiComponentTest` consumă API-ul din alt pachet și verifică eșecurile înregistrate, snapshoturile imuabile, limitele dovezilor, fazele reale și respingerea PASS fals.
 - `ExtentGovernanceTest` păstrează consumatorul vechi și negativele recepțiilor. Rularea consumatorilor vechi și noi în aceeași colecție verifică și sesiunea comună.
 - `SuiteGovernanceTest` verifică identitatea suitei primare, separarea benchmarkurilor și subsetul focalizat. `AuditBoundaryGovernanceTest` analizează dependențele Java, respinge sursa invalidă și exercită admiterea dovezii de înlocuire prin extensia publică. Governance Kit furnizează analiza sintactică și verificarea publicațiilor. Chess deține inventarul și verdictul. [Contractul bibliotecii](../lib/README.Governance.md)
