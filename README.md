@@ -216,5 +216,6 @@ flowchart LR
 | Cum se compun motorul, adaptoarele și sesiunile? | [Atlasul arhitecturii](docs/architecture.md) |
 | Cum sunt definite regulile, problemele și starea învățării? | [Tabla și învățarea](docs/board/README.md) |
 | Ce verificări și recepții demonstrează acceptanța? | [Strategia de testare](docs/testing/README.md) · [Build Web și paritate](web/README.md) |
-| Cum sunt calificate și publicate artefactele? | [Proces de livrare](docs/release/README.md) · [Catalogul livrărilor](release/README.md) |
+| Cum sunt calificate și publicate artefactele? | [Proces de livrare](docs/release/README.md) |
+| Ce artefacte sunt publicate și unde le pot audita? | [Ediția curentă și rapoartele Extent](release/README.md) |
 | Unde sunt standardele și lacunele deschise? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |

@@ -9,6 +9,7 @@
 | Raportare sau modificarea testelor | [Extent](#raportare-extent) · [Reper revizuit](#schimbarea-testelor-față-de-o-bază-git) |
 | Documentație | [Politică și gărzi](../governance/README.md) · [Ciclu](documentation-lifecycle.md) |
 | Distribuție | [Responsabilul release-ului](../release/README.md#calificare-și-publicare) |
+| Dovezi publicate | [Ediția curentă și rapoartele ei](../../release/README.md#ediția-publicată) |
 
 
 Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți dintr-o copie a sursei în TMP.
@@ -67,14 +68,16 @@ flowchart LR
 
 ## Alegerea nivelului
 
-- **Componentă** pentru reguli, progres, persistență, ordonare și layout măsurabil. Folosiți store-ul real cu preferințe în memorie și aserțiuni pe valori observabile.
-- **Guvernanță** pentru reguli de structură, proveniență, contracte de raportare și publicare. Includeți o probă negativă când un artefact incomplet ar putea primi PASS.
-- **Sanity Android** când comportamentul depinde de Activity, preferințele Android, procese, randarea nativă sau accesibilitate. Păstrați doar parcursul care validează integrarea lipsă din componente.
-- **Benchmark** numai pentru comparații cu Stockfish, calibrarea boților sau măsurători de timp. Țineți intrările fixe și raportați separat rezultatele opționale.
+Porniți de la o poziție fixă, o tranziție mică de stare sau o intrare controlată în adaptor. Reutilizați selectorul exact din ghidul funcționalității. Parcurgeți o partidă completă numai când o măsurătoare declarată are nevoie de rezultatul final.
 
-Alegeți cel mai mic nivel care observă contractul. Verificați regulile în
-JVM, iar integrarea nativă și restartul real pe Android. În Extent, urmăriți
-aserțiunea, diagnosticul și, unde este necesară, captura checkpointului.
+| Nivel | Ce demonstrează | Dovada potrivită |
+|---|---|---|
+| Unitar și componentă JVM | Mutări legale, starea indiciului și a rejucării, recuperare, liste și geometrie calculată | Valori așteptate și observate pentru un singur contract în [suitele JVM](#suite-jvm) |
+| Guvernanță | Paritatea linkurilor și a edițiilor, identitatea sursei și a rulării, respingerea dovezilor incomplete | Cazuri pozitive și negative cu [bază Git revizuită](#schimbarea-testelor-față-de-o-bază-git) |
+| Sanity Android sau Web | Împachetarea, restartul real, randarea comenzilor și accesibilitatea efectivă | Probă scurtă cu recepții și capturi originale. [Calificarea UI](ui-promotion.md) |
+| Forță sau performanță | Transfer pe poziții noi, Elo pe perechi sau timpi | Buget declarat, reper independent și domeniu complet măsurat. [A/B și Elo](hard-ab-elo.md) |
+
+Ghidul funcționalității indică testul focalizat și rândurile exacte din **TEST BODY → Assertions**. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
 ## Motor și proiecție
 
@@ -936,12 +939,7 @@ Verificați în componente partidele, stocarea și analiza. Folosiți sanity-ul 
 - Pentru geometrie, `GameReviewLayoutTest` verifică pătratul maxim, comenzile fixe și spațiul rămas explicației în profiluri portret compacte și late, inclusiv cu text mai mare. Același calcul poziționează tabla în teoria deschiderilor și în **De ce?**.
 - `GameReviewGraphLayoutTest` verifică selecția din centrul fiecărui punct pe grafice înguste și partide lungi, rotunjirea între puncte, capetele și cazurile fără lățime utilă. `GameReviewTimelineTest` verifică alinierea cu partida, dispariția deschiderii după prima navigare, limitele cursorului, saltul la moment-cheie, parcurgerea variantei și revenirea la poziția jucată fără modificarea istoricului.
 
-- Pentru integrarea nativă, rulați `run-android-sanity.ps1 -GameReviewOnly` după construirea variantei `sanity`. La calificarea APK-ului folosiți `-Distribution -GameReviewOnly -SourceCommit <sha>`.
-- Prima fază are 23 de aserțiuni și cinci capturi, inclusiv selecția semimutării 184 din partida de 185. Fazele **De ce?** și reluare adaugă șapte aserțiuni și patru capturi.
-- Ele verifică fereastra pe tot ecranul, tabla fixă în ambele linii și ambele evaluări cu adâncimea. **Înapoi** păstrează mutarea și zona vizibilă din istoric.
-- Proba verifică și anularea, redeschiderea după oprirea procesului și continuarea separată cu arhiva intactă. Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`.
-- Păstrați recepțiile și capturile celor trei faze împreună. Extent verifică identificatorul comun de rulare, PID-urile distincte la reluare, identitatea APK-ului și a dispozitivului și amprenta fiecărei capturi.
-- [Semnare și calificare](../release/README.md#calificare-și-publicare) · [Comportamentul review-ului](../board/game-review.md#navigarea-în-review-și-variantele-recomandate)
+- Proba nativă, opțiunile pentru APK-ul semnat și publicarea Extent sunt în [Calificarea Android a analizei partidei](apk-review.md#calificarea-android-a-analizei-partidei).
 
 `GameReviewTimelineTest` acoperă matul permis și ratat, promovarea la damă și la turn, captura decisivă, schimbul compensat, orizontul inegal și liniile vechi invalide. `MatchStoreTest` verifică restaurarea marcajului după redeschiderea stocării, continuarea separată și invalidarea când se schimbă identitatea. `AndroidReceiptTest` respinge o captură substituită, o fază preluată din altă rulare și un restart raportat cu același PID.
 

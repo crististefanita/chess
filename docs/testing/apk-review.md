@@ -52,6 +52,14 @@ Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity
 
 `AndroidReviewParityPublication` importă intrările originale în ATF Extent. Respinge aserțiuni native lipsă/eșuate, fișiere substituite, același proces, istoric schimbat și scoruri fără liniile UCI originale. Raportul include aserțiunile, manifestul, recepțiile/UCI integral și captura; originalele rămân externe pentru replay și controlul integrității.
 
+## Calificarea Android a analizei partidei
+
+1. Pentru o probă de dezvoltare, construiți varianta `sanity` și rulați `scripts/run-android-sanity.ps1 -GameReviewOnly`. Pentru pachetul semnat folosiți `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. Dacă diff-ul afectează și fluxurile de bază, folosiți `-IncludeGameReview` și preluați recepția din subdirectorul `game-review`.
+2. Folosiți partida arhivată din datele de test și selectați doar mutările necesare. Verificați afișarea pe tot ecranul, tabla fixă, evaluările și adâncimea din **De ce?**, revenirea la mutarea și porțiunea vizibilă din istoric la **Înapoi**, anularea, restartul de proces și o continuare separată cu arhiva intactă.
+3. Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați fazele native și capturile împreună. Extent verifică ID-ul comun, PID-urile distincte la reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
+
+Folosiți același candidat și același ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../release/README.md#ediția-publicată).
+
 ## Observația curentă
 
 Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.

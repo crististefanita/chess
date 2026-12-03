@@ -34,10 +34,10 @@ Versiunea disponibilă se verifică în README-ul din `origin/main`. Dacă ramur
 
 1. Investigați schimbările față de ultimul tag și rulați `ReleaseRag` cu căile modificate. Deschideți documentele citate și notați riscurile, suitele afectate și criteriile de acceptare.
 2. Alegeți versiunea din seria 0.x. O corecție urcă patch-ul, iar o funcție nouă sau o schimbare de contract urcă minorul. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. În `release/index.json`, `currentVersion` este ediția curentă, iar `versions` conține curentul urmat de o singură ediție anterioară pentru comparație. Candidatul rămâne separat până la publicare. [Catalogul edițiilor](../../release/README.md)
-3. Actualizați notele și ghidurile afectate în ambele ramuri. Mutați regulile confirmate din feedback în ghidul responsabil. În `main` folosiți **Play** și **Published Release**. În `main_RO` folosiți **Jocul** și **Ediția publicată**. Așezați linkurile APK și browser în această ordine sub titlul de joc. Puneți notele GitHub sub arhitectură. [Documentație bilingvă](#documentație-bilingvă) · [Publicarea Web](../../web/parity.md#publicarea-linkului)
+3. Actualizați notele și ghidurile afectate în ambele ramuri. Mutați regulile confirmate din feedback în ghidul responsabil. În `main` folosiți **Game** și **Published Release**. În `main_RO` folosiți **Jocul** și **Ediția publicată**. Așezați linkurile APK și browser în această ordine sub titlul de joc. Puneți notele GitHub sub arhitectură. [Documentație bilingvă](#documentație-bilingvă) · [Publicarea Web](../../web/parity.md#publicarea-linkului)
 4. Creați commitul candidat în worktree-ul Git curat din TMP. Declarați SHA-ul bazei de revizuire, strămoș distinct al candidatului. Rulați DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview și ReleaseGate preflight înainte de semnare. Păstrați rapoartele și recepția reviziei Git. Activați probele AI când diff-ul afectează motorul sau corpusul. [Suitele JVM](../testing/README.md#suite-jvm) · [Schimbarea testelor](../testing/README.md#schimbarea-testelor-față-de-o-bază-git)
 5. Încărcați identitatea prin dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; o înregistrare criptată existentă în proiect este detectată automat. Pentru o cheie nouă după o ediție publicată, folosiți explicit `-StartNewIdentity`; scriptul refuză rotația implicită și protejează cheia cu ACL și DPAPI. Construiți APK-ul și testele Android cu Gradle, verificați semnătura, `versionCode` și compatibilitatea prin `release-tools/scripts/verify-signing-continuity.ps1`. Rulați pe emulator parcursul potrivit schimbării și păstrați hash-ul APK-ului instalat și Extent-ul. Dacă semnarea s-a rotit și emulatorul păstrează ediția veche, nu dezinstalați instalarea cu date valoroase pentru a forța testul. Un APK sanity cu alt `applicationId` este suplimentar și nu califică binarul distribuibil.
-6. Rulați `ChessComponentSuite` și sanity Game Review sub același ID de calificare. Treceți APK-ul, commitul, directoarele recepțiilor brute și rapoartele Extent prin `ReleaseGate qualification`. Verificați în Extent comparațiile extensibile și capturile din pașii lor. Pentru o schimbare în Teoria deschiderilor sau **De ce?**, adăugați proba compactă la font 1,3× în RO și EN pe același APK și commit. [Redarea comună](../testing/README.md#redare-comună-pe-ecran-compact) [Criterii de audit Extent](../testing/README.md#raportare-extent)
+6. Rulați `ChessComponentSuite` și sanity Game Review sub același ID de calificare. Legați recepțiile brute și fișierele Extent în [cererea de promovare schema 1](../testing/ui-promotion.md#contractul-recepțiilor) și rulați [calificarea](../testing/ui-promotion.md#comenzi). Verificați în Extent comparațiile extensibile și capturile din pașii lor. Pentru o schimbare în Teoria deschiderilor sau **De ce?**, adăugați proba compactă la font 1,3× în RO și EN pe același APK și commit. [Redarea comună](../testing/README.md#redare-comună-pe-ecran-compact) [Criterii de audit Extent](../testing/README.md#raportare-extent)
 7. După semnare și calificare, împingeți tagul candidat fără a rescrie istoricul și publicați asset-ul GitHub. Păstrați `currentVersion`, lista de comparație și README-ul principal pe ultima ediție verificată până când asset-ul nou există. Apoi promovați catalogul și README-ul în ambele ramuri. GitHub păstrează numai ediția curentă și tagul ei după verificarea descărcării complete. Comparația anterioară din catalog este dovadă istorică offline, nu al doilea release activ pe GitHub. Înaintea retragerii referințelor Web temporare, păstrați commitul static calificat în ambele istorice principale. Păstrați deployment-ul Pages activ; ștergeți numai deployment-urile vechi încheiate după verificarea octeților serviți. Înregistrați identitățile retrase în studiul extern.
 8. Citiți README-ul din `main` pe GitHub și descărcați APK-ul de la URL-ul afișat. Verificați prin `ReleaseGate publication` tagul, canalul, statusul HTTP, octeții, SHA-256 și CRC. Salvați dovezile, împingeți commitul cu rapoartele și repetați descărcarea de pe versiunea finală a README-ului.
 9. Sincronizați ediția publicată curentă în checkout-ul de dezvoltare și treceți `ReleaseGate local-delivery` înainte de a declara procesul încheiat. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
@@ -220,13 +220,11 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Mutați recepțiile Surefire ale suitei în $componentReceipts înainte de publicarea Android.
   # Rulați sanity-ul semnat cu -SourceCommit $commit -QualificationRunId $runId.
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate qualification `
-  $version $commit $apk $componentReceipts $componentExtent $nativeRun $nativeExtent
 ```
 
-`$nativeRun` este dosarul cu `game-review.txt`, `execution.json` și subdirectoarele
-`why` și `why-restore`. Arhivați în dosarul ediției HTML-urile și amprentele
-recepțiilor; păstrați XML-urile brute și capturile deja încorporate în TMP.
+Creați [cererea de promovare](../testing/ui-promotion.md#contractul-recepțiilor) cu dovezile de preflight, componente și Android. Folosiți aceeași cerere în [comenzile de calificare și publicare](../testing/ui-promotion.md#comenzi).
+
+Consultați [catalogul edițiilor](../../release/README.md#ediția-publicată) pentru organizarea dovezilor acceptate. Indexul ediției leagă rapoartele Extent originale, identitățile execuțiilor și arhivele compacte necesare reluării offline. Păstrați în afara ediției capturile temporare deja incluse în Extent.
 
 <details>
 <summary>Tabla și marcajul de pericol din Probleme</summary>
@@ -268,7 +266,7 @@ Pentru schimbări de geometrie în jocul cu AI, rulați `-Distribution -Analysis
 <details>
 <summary>Analiza partidei</summary>
 
-Pentru o schimbare limitată la Analiza partidei, folosiți `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. Publicați Extent din `game-review.txt`. Dacă diff-ul afectează și parcursurile de bază, rulați-le cu `-IncludeGameReview`; recepția analizei se află atunci în subdirectorul `game-review`. [Proba de reluare și analiză](../testing/README.md#partidă-și-istoric)
+Folosiți [procedura de calificare Android a analizei partidei](../testing/apk-review.md#calificarea-android-a-analizei-partidei) pentru opțiunile runnerului, faze, recepții și publicarea Extent.
 
 </details>
 

@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-PUBLISHED-EVIDENCE-NAVIGATION
+    base: "60df29a270e1e15b33364b191c49fd78bfadb4c5"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#publishedEditionIndexesEveryRetainedEvidenceFile
+    contract: "Check current edition navigation and reject unindexed evidence files without modifying frozen release reports."
+    allowDelete: false
+
   - id: CHESS-OPENING-FLOW-DOCUMENTATION
     base: "1fd4f2729a3bee2fe1b4765fbebeb4f956141cc2"
     from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
