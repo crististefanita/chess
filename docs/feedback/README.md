@@ -10,7 +10,6 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P2 | Partide încheiate · index de arhivă deteriorat | MatchStore izolează intrările deteriorate, dar citește ordinea comună înainte de a verifica fiecare intrare. | Reproduceți un index ilizibil cu două arhive sănătoase. Păstrați intrările și refuzați o scriere nesigură sau recuperați indexul din date de încredere. Verificați redeschiderea și reîncercarea în componente. |
 | P3 | Documentație executabilă a produsului | [Ghidul tablei](../board/README.md) explică fluxurile jucătorului, iar [ghidul de testare](../testing/README.md) grupează verificările în principal pe zone tehnice. | Legați fiecare flux principal de selectorul exact și de aserțiunea Extent. Indicați ce mai cere acceptarea Android sau Web. Guvernați linkurile și numele selectorilor în EN și RO. |
 | P2 | Probleme · focus TalkBack în opțiuni | Dovada vorbirii pentru focusul opțiunilor este încă incompletă. | Capturați traseul focusului din meniu în ambele limbi; componentele singure nu închid acceptarea vorbirii. |
 | P2 | Android · gest Back predictiv | Anularea și reluarea necesită încă un emulator compatibil. | Verificați ambele trasee pe API 33+ cu dovezi originale ale ciclului de viață. |
