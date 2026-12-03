@@ -3194,3 +3194,19 @@ testChanges:
     test: ro.atf.chess.ReleaseModuleLayoutTest#outputAndClasspathChecksFailBeforeCredentialsAreUsed
     contract: "Retain every original test identity, negative assertion and Chess policy while executing the reusable source, Markdown, Maven and XML mechanisms through the qualified shared binary; preserve auditable Extent evidence."
     allowDelete: false
+
+  - id: CHESS-SHARED-GOVERNANCE-EN-19
+    base: "3e35708fd0bb7a82f8966dd98fd8f2a6b2513b71"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    test: ro.atf.chess.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
+    contract: "Retain every original bilingual rejection oracle. Preserve physical inline-link and reference-definition order while adapting common Markdown facts; reject reordered destinations and accept the ordered repair."
+    allowDelete: false
+
+  - id: CHESS-SHARED-GOVERNANCE-RO-19
+    base: "477fcd625d96af440e7d28a8cf2d0cbfae8d0743"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    test: ro.atf.chess.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
+    contract: "Retain every original bilingual rejection oracle. Preserve physical inline-link and reference-definition order while adapting common Markdown facts; reject reordered destinations and accept the ordered repair."
+    allowDelete: false

@@ -58,6 +58,18 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,Platform
 
 ## Deliberate local boundaries
 
+<details>
+<summary>Existing edition-specific Java</summary>
+
+The adoption preserves four pre-existing localized Java deltas; the new shared adapters are identical in both editions.
+
+- [Documentation roles and localized fixtures](../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java).
+- [Release documentation fixtures](../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java).
+- [Localized approval fixtures](../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java).
+- [Translated RAG guidance](../release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java).
+
+</details>
+
 Chess retains its schema-1 Node assertion decoder: run IDs, row indices and escaping belong to its own assertion protocol. Release promotion, APK identity, bilingual ordinal/sample contracts and Extent reconciliation are local authority. Their consumers use common input parsing; those policy decisions are not delegated.
 
 The Android API probe retains its AST visitor because the accepted API set is Chess-specific. Its compiler and source snapshots are common. The Web replay compiler creates a real artifact; it is not a duplicate source-analysis engine.

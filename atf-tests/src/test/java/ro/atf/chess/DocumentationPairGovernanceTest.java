@@ -56,6 +56,11 @@ class DocumentationPairGovernanceTest {
         add(importer, "rag-edition-missing", without(ro, LOCALIZED_SOURCE));
         add(importer, "legacy-rag-en", with(without(without(en, ROUTE_CATALOG), LOCALIZED_SOURCE), RETRIEVER, "heading=Game\n"));
         add(importer, "legacy-rag-ro", with(without(without(ro, ROUTE_CATALOG), LOCALIZED_SOURCE), RETRIEVER, "heading=Jocul\n"));
+        String orderedLinks = "\n[Readme](README.md)\n[release]: docs/release/README.md\n";
+        add(importer, "ordered-links-en", with(en, GUIDE, en.get(GUIDE) + orderedLinks));
+        add(importer, "ordered-links-ro", with(ro, GUIDE, ro.get(GUIDE) + orderedLinks));
+        add(importer, "reordered-links-ro", with(ro, GUIDE, ro.get(GUIDE)
+                + "\n[release]: docs/release/README.md\n[Readme](README.md)\n"));
         git(importer.toString(), "fast-import", "--quiet");
     }
 
@@ -97,6 +102,10 @@ class DocumentationPairGovernanceTest {
         check.same("A missing RAG edition cannot qualify the split catalog", true,
                 result("main", "rag-edition-missing").contains("RAG edition text is required in both branches"));
         check.same("Historical pairs keep the inline RAG translations", "PASS", result("legacy-rag-en", "legacy-rag-ro"));
+        check.same("Reordering an inline link and reference definition changes their physical paired ordinals", true,
+                result("ordered-links-en", "reordered-links-ro").contains("Markdown destination differs"));
+        check.same("Restoring physical link order repairs the same paired source contract", "PASS",
+                result("ordered-links-en", "ordered-links-ro"));
     }
 
     @Test
