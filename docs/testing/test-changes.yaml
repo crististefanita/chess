@@ -1,4 +1,36 @@
 testChanges:
+  - id: CHESS-NODE-LIFECYCLE-LAYOUT
+    base: "642edd8a0bd9898d78a5b0136ba8176e61b9d4cc"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    test: ro.atf.chess.ChessWebAnalysisLayoutTest#analysisKeepsItsBoardAndControlsTogether
+    contract: "Keep the original Node layout case inventory, selector and Extent verdict with shared deadline and cleanup."
+    allowDelete: false
+
+  - id: CHESS-NODE-LIFECYCLE-PAGES
+    base: "642edd8a0bd9898d78a5b0136ba8176e61b9d4cc"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
+    contract: "Keep the original Node Pages case inventory, selector and Extent verdict with shared deadline and cleanup."
+    allowDelete: false
+
+  - id: CHESS-NODE-LIFECYCLE-BAR
+    base: "642edd8a0bd9898d78a5b0136ba8176e61b9d4cc"
+    from: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    test: ro.atf.chess.EvaluationBarScaleTest#renderedWebTrackPreservesTheScaleAndOrientationWithAuditedAssertions
+    contract: "Preserve the evaluation bar's real Node component, exact selector, TAP assertions and original PASS and FAIL rows under the shared lifecycle."
+    allowDelete: false
+
+  - id: CHESS-EVALUATION-TERMINAL-SHIFT-LEFT
+    base: "642edd8a0bd9898d78a5b0136ba8176e61b9d4cc"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchEvaluationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchEvaluationTest.java
+    test: ro.atf.chess.MatchEvaluationTest#terminalScaleRejectsAnActiveGameAndCentersEachDraw
+    contract: "Verify directly that an active game cannot reach the terminal scale and each finalized draw centers the track."
+    allowDelete: false
+
   - id: CHESS-NODE-RECEIPT-TRANSPORT
     base: "721ba445e97d911461fc6a69a18728cd28e87bbc"
     from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java

@@ -1,16 +1,15 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import ro.atf.chess.audit.node.NodeComponentRun;
 import ro.atf.chess.audit.node.NodeTapReceipt;
 import java.net.URLClassLoader;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -87,15 +86,9 @@ class EvaluationBarScaleTest {
         var root = ProjectRoot.locate();
         String run = UUID.randomUUID().toString();
         var log = compiled.resolve("evaluation-bar.tap");
-        var builder = new ProcessBuilder("node", "--test", "--test-reporter=tap", root.resolve("web/tests/evaluation-bar-rendering.test.mjs").toString())
-                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
-        builder.environment().put("ATF_NODE_RUN_ID", run);
-        var process = builder.start();
-        boolean finished = process.waitFor(30, TimeUnit.SECONDS);
-        if (!finished) process.destroyForcibly();
-        c.same("The real Web rendering component completes within its timeout", true, finished);
-        c.same("The original Node runner exits successfully", 0, process.exitValue());
-        var rows = NodeTapReceipt.read(Files.readString(log), run, Set.of(
+        String tap = NodeComponentRun.run(c, root, "web/tests/evaluation-bar-rendering.test.mjs", log, run,
+                "The real Web rendering component completes within its timeout", "The original Node runner exits successfully");
+        var rows = NodeTapReceipt.read(tap, run, Set.of(
                 "Moderate analysis keeps its share through both board orientations",
                 "A finite large advantage cannot round the rendered track to a terminal endpoint",
                 "Mate endpoints and unavailable analysis retain their separate display states"));

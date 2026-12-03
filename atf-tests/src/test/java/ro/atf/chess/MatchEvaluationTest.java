@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import ro.atf.chess.ChessMatch.Result;
 import ro.atf.chess.ChessPosition.Side;
 import ro.atf.chess.TacticalAnalysis.Ending;
 import ro.atf.chess.TacticalAnalysis.Variation;
@@ -64,6 +65,14 @@ class MatchEvaluationTest {
                 java.util.List.of(new MatchEvaluation(TacticalAnalysis.Ending.CHECKMATE, 0, 2).whiteShare(),
                         MatchEvaluation.terminalWhiteShare(ChessMatch.Result.BLACK_WINS)));
         check.same("An actual draw splits the bar", .5, MatchEvaluation.terminalWhiteShare(ChessMatch.Result.REPETITION_DRAW));
+    }
+
+    @Test void terminalScaleRejectsAnActiveGameAndCentersEachDraw(Checks check) {
+        check.rejects("An ongoing match cannot produce a terminal evaluation share", IllegalArgumentException.class,
+                () -> MatchEvaluation.terminalWhiteShare(Result.IN_PROGRESS));
+        for (var draw : List.of(Result.STALEMATE, Result.MATERIAL_DRAW, Result.REPETITION_DRAW, Result.MOVE_COUNT_DRAW, Result.AGREED_DRAW)) {
+            check.same(draw + " keeps the terminal track centered", .5, MatchEvaluation.terminalWhiteShare(draw));
+        }
     }
 
     private static final Locale ROMANIAN = Locale.forLanguageTag("ro-RO");
