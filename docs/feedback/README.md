@@ -4,7 +4,7 @@
 
 Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima prioritate de dezvoltare; [prioritățile Hard](hard.md) dețin pașii ordonați. [Regulile RAG și documentație](../testing/documentation-lifecycle.md) separă navigarea de calificare.
 
-[Ghidul tablei](../board/README.md) deține comportamentul produsului. [Stockfish Lite](stockfish-web.md) deține îndrumarea calculată, iar [paritatea platformelor](web-parity.md) deține acceptarea randării și ciclului de viață. Eșecurile istorice ale indiciilor Native nu devin defecte Stockfish prin schimbarea profesorului.
+[Ghidul tablei](../board/README.md) deține comportamentul produsului. [Stockfish Lite](stockfish-web.md) deține îndrumarea calculată, iar [paritatea platformelor](web-parity.md) deține acceptarea randării și ciclului de viață. Eșecurile istorice ale indiciilor Native nu devin defecte Stockfish prin schimbarea profesorului. Folosiți [dovezile fluxului deschiderilor](../board/openings.md#dovezi-pentru-fluxul-deschiderilor) pentru a diagnostica indiciul lecției și rejucarea la nivel JVM.
 
 ## Priorități de verificare a produsului
 

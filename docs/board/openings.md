@@ -36,6 +36,35 @@ Vezi [sursele analizei și liniile selectabile](analysis-sources.md) pentru scor
 
 - **Analiză AI** evaluează poziția afișată, inclusiv în istoric și la finalul lecției. Scorul, bara și prima recomandare apar împreună dintr-o singură analiză încheiată. Becul monocrom folosește aceeași nuanță verde activă ca jocul AI și parcurge continuările disponibile fără o nouă căutare. Ascunderea și reafișarea AI în aceeași poziție reutilizează rezultatul; schimbarea poziției îl șterge, iar un răspuns întârziat nu poate înlocui cadrul nou. Indiciul lecției își păstrează propria mutare evidențiată. Când sugestia AI coincide cu mutarea ta din lecție, o poți juca atingând destinația. O sugestie diferită apare etichetată drept variantă AI. [Politica indiciilor AI](ai-quality.md)
 
+## Dovezi pentru fluxul deschiderilor
+
+- **Deschideri.** O mutare legală din altă variantă lasă lecția neschimbată. Mutarea din lecție înregistrează prima poziție și permite replica din catalog.
+- **Indiciu lecție.** Prima dezvăluire marchează caseta de plecare. **Arată mutarea** adaugă destinația mutării din lecție.
+- **Rejoacă de aici.** Consultarea istoricului suspendă replica în așteptare și blochează mutările. Reluarea explicită din istoric păstrează mutările până la poziția aleasă și permite rejucarea următoarei mutări.
+
+Selectează metoda JVM aferentă comportamentului și caută rândurile exacte în **TEST BODY → Assertions** din raportul Extent original. Datele de test conțin patru semimutări din lecție, dintre care se verifică cel mult trei. Pentru randare și ciclul de viață, vezi [calificarea pe platforme](../testing/ui-promotion.md).
+
+<!-- chess-pair: example -->
+```text
+opening-lesson
+ro.atf.chess.OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply(ro.atf.chess.Checks)
+A legal alternative cannot advance the lesson
+The authored move commits the first position
+The authored move makes the scripted reply available
+
+lesson-hint
+ro.atf.chess.OpeningLessonTest#lessonHintCuesRevealThePieceThenTheAuthoredMove(ro.atf.chess.Checks)
+The first lesson hint reveals only e2
+Show move reveals the e2 to e4 arrow
+
+lesson-replay
+ro.atf.chess.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(ro.atf.chess.Checks)
+A reviewed position requires explicit replay
+A queued reply cannot fire while reviewing
+Replaying from the middle preserves the selected two-move prefix
+The learner can replay Nf3 from the restored prefix
+```
+
 ## Configurarea lecțiilor
 
 - **Ordine și identitate.** Ordinea din `openings.yaml` stabilește ordinea din meniu. Fiecare lecție are ID stabil, cod ECO, sursă HTTPS, titlu, variantă și plan în română și engleză.
