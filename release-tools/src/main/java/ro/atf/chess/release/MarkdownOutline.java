@@ -29,9 +29,9 @@ record MarkdownOutline(List<Block> blocks, List<String> headings, Map<String, In
             scanner.blocks.add(new Block("fence " + block.language(), block.start()));
             scanner.blocks.add(new Block("end fence", block.end()));
         }
-        var physical = source.lines().toList();
+        String[] physical = source.replace("\r\n", "\n").split("\n", -1);
         for (var line : parsed.lines()) {
-            String raw = physical.get(line.number() - 1).strip();
+            String raw = physical[line.number() - 1].strip();
             boolean localMarker = (raw.equals(PairedMarkdownContent.SHARED) || raw.equals(PairedMarkdownContent.TRANSLATED))
                     && parsed.blocks().stream().noneMatch(block -> block.start() <= line.number() && line.number() <= block.end());
             scanner.block(localMarker ? raw : line.text(), line.number());
