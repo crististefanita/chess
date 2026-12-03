@@ -84,38 +84,38 @@ RAG este consultativ. Acoperirea înseamnă navigare, nu calificare încheiată 
 
 ## Dovezi consultative
 
-`ReleaseRag --evidence` recalculează indicațiile din diferența Git revizuită a candidatului curat. Leagă octeții exacți din `build-artifact.json`, planul și execuția JVM înregistrată. Comanda obișnuită care primește căi rămâne disponibilă. [Testele verificării consultative](../atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java)
+`ReleaseRag --plan` generează planul JVM în schema 2 din diferența Git comisă între strămoșul revizuit și checkout-ul curat identificat prin recepția de build existentă. Rezolvă clasele directe din catalog către sursele lor univoce din Git, în ordinea catalogului. Același candidat, același reper și același ID de rulare produc aceiași octeți ai planului. [Teste pentru plan și index](../atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java)
 
-Îngheață planul înainte de execuție. Folosește SHA-256-ul recepției de build existente, strămoșul revizuit complet și un ID nou de execuție cu 32 de caractere hexazecimale mici. Listează numele complete ale claselor JUnit selectate de RAG pentru diferența respectivă. Rulează lista completă cu `-Dtest=<clase complet calificate, separate prin virgule, în ordinea planului>`. Surefire trebuie să înregistreze selectorul exact și să producă un XML pentru fiecare clasă planificată.
-
-```yaml
-schema: 1
-candidateReceiptSha256: "<SHA-256 al fișierului build-artifact.json>"
-reviewBase: "<commitul strămoș revizuit>"
-runId: "<32 de caractere hexazecimale mici>"
-checks:
-  - ro.atf.chess.DocumentationGovernanceTest
-```
-
-Transmite commitul candidatului și ID-ul de execuție declarat prin `chess.preflight.commit` și `chess.preflight.runId` la rularea claselor selectate. Transmite și `-Dchess.rag.planSha256=<SHA-256 al fișierului exact al planului>`, astfel încât Surefire să înregistreze planul în XML-ul original. Păstrează planul și rezultatele în directoarele externe de verificare.
-
-<!-- chess-pair: translated -->
-Pune indexul recepțiilor lângă fișierele `TEST-*.xml` corespunzătoare. Înregistrează SHA-256-ul planului și al octeților compleți din fiecare recepție brută.
-
-```yaml
-schema: 1
-planSha256: "<SHA-256 al fișierului exact al planului>"
-receipts:
-  ro.atf.chess.DocumentationGovernanceTest: "<SHA-256 al recepției Surefire XML brute>"
-```
+Rulează dintr-un checkout extern nou al candidatului, cu recepția de build disponibilă și commitul complet al strămoșului revizuit în `$base`. Pregătește directorul extern `$workRoot` și un director extern gol `$receipts`. Execută selectorul exact `JVM_SELECTOR` cu commitul, ID-ul și hash-ul planului. `SEPARATE_CHECK` indică suitele, benchmarkurile și comenzile care au propriile dovezi. `NEEDS_REVIEW` indică fișierele fără rută.
 
 <!-- chess-pair: example -->
 ```powershell
+$run = [guid]::NewGuid().ToString('N')
+$plan = Join-Path $workRoot 'rag-plan.yaml'
+$receiptIndex = Join-Path $receipts 'rag-index.yaml'
+$guidance = java -cp $releaseJar ro.atf.chess.release.ReleaseRag --plan $checkout $buildReceipt $base $run $plan
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$guidance
+$selector = ($guidance | Where-Object { $_.StartsWith('JVM_SELECTOR | ') }).Substring('JVM_SELECTOR | '.Length)
+$planSha = (Get-FileHash -LiteralPath $plan -Algorithm SHA256).Hash.ToLowerInvariant()
+$commit = (git -C $checkout rev-parse HEAD).Trim()
+$proofArgs = @(
+    "-Dtest=$selector", '-Dsurefire.failIfNoSpecifiedTests=false',
+    "-Dchess.preflight.commit=$commit", "-Dchess.preflight.runId=$run",
+    "-Dchess.rag.planSha256=$planSha", "-Dchess.extent=$workRoot/rag-components.html"
+)
+mvn @mavenRepo -pl atf-tests -am test @proofArgs
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+Copy-Item -Path 'atf-tests/target/surefire-reports/TEST-*.xml' -Destination $receipts
+java -cp $releaseJar ro.atf.chess.release.ReleaseRag --index $checkout $buildReceipt $plan $receiptIndex
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
 ```
 
-- `RECEIPT_MATCHED` identifică o clasă planificată ai cărei octeți originali, sursă, ID de execuție, plan și cazuri trecute coincid. Legarea candidatului consemnează și identitatea APK-ului declarată în recepția de build.
-- `OTHER_GUIDANCE | NOT_OBSERVED` acoperă recomandările rămase, inclusiv execuțiile native și comenzile din afara dovezilor JVM atașate.
-- `ADVISORY_ONLY` se aplică întregului rezultat. `ReleaseGate` deține calificarea și publicarea, inclusiv verificarea octeților APK și a dovezilor obligatorii de platformă.
+<!-- chess-pair: translated -->
+`--index` citește un plan în schema 2 și verifică XML-urile Surefire originale din directorul indexului. Cere inventarul complet și verifică pentru fiecare XML sursa, ID-ul rulării, hash-ul planului, selectorul integral și cazurile trecute înainte de a înregistra hash-ul fișierului brut. Folosește o cale nouă pentru fiecare ieșire. Păstrează planul original pentru reverificare cu `--evidence`.
+
+- `RECEIPT_MATCHED` consemnează dovezile JVM care corespund planului. Planurile manuale în schema 1 și comanda bazată pe căi rămân disponibile. Pentru schema 2, `--index` și `--evidence` refac din Git lista completă și ordonată.
+- `ADVISORY_ONLY` se aplică întregului rezultat. `OTHER_GUIDANCE | NOT_OBSERVED` acoperă recomandările rămase. `ReleaseGate` deține calificarea și publicarea, inclusiv verificarea APK-ului și a dovezilor de platformă.
 
 Verificarea perechii protejează exemplul marcat octet cu octet după normalizarea terminatorilor de linie și respinge proza copiată din paragraful marcat, chiar dacă se schimbă codul inline sau împărțirea pe rânduri. Pune `<!-- chess-pair: example -->` imediat înainte de un bloc tipizat al cărui conținut trebuie să coincidă sau `<!-- chess-pair: translated -->` imediat înainte de paragraful de localizat. Verifică separat sensul traducerii. [Componentă dedicată](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)

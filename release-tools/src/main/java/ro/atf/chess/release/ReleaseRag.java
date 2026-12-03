@@ -101,11 +101,28 @@ public final class ReleaseRag {
     }
 
     static void print(String[] args, PrintWriter output) throws IOException {
-        if (args.length > 0 && args[0].equals("--evidence")) {
-            if (args.length != 5) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
-                    + "ReleaseRag --evidence <source-root> <build-receipt> <plan> <receipt-index>");
+        String mode = args.length == 0 ? "" : args[0];
+        if (mode.equals("--plan")) {
+            if (args.length != 6) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
+                    + "ReleaseRag --plan <source-root> <build-receipt> <review-base> <run-id> <plan>");
             Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
-            var review = RagEvidenceReview.verify(root, Path.of(args[2]), Path.of(args[3]), Path.of(args[4]));
+            var prepared = RagEvidenceReview.prepare(root, Path.of(args[2]), args[3], args[4], Path.of(args[5]));
+            printInventory(root, prepared.guidance(), output);
+            output.printf("RAG_PLAN | source=%s base=%s planSha256=%s runId=%s%n",
+                    prepared.commit(), prepared.reviewBase(), prepared.sha256(), prepared.runId());
+            output.println("JVM_SELECTOR | " + String.join(",", prepared.checks().suites()));
+            prepared.checks().separateChecks().forEach(check -> output.println("SEPARATE_CHECK | " + check));
+            output.println("OTHER_GUIDANCE | NOT_OBSERVED");
+            return;
+        }
+        if (mode.equals("--index") || mode.equals("--evidence")) {
+            if (args.length != 5) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
+                    + "ReleaseRag " + mode + " <source-root> <build-receipt> <plan> <receipt-index>");
+            Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
+            Path candidate = Path.of(args[2]), plan = Path.of(args[3]), index = Path.of(args[4]);
+            boolean create = mode.equals("--index");
+            var review = create ? RagEvidenceReview.index(root, candidate, plan, index)
+                    : RagEvidenceReview.verify(root, candidate, plan, index);
             printInventory(root, review.guidance(), output);
             output.printf("RAG_EVIDENCE | source=%s base=%s candidateReceiptSha256=%s apkSha256=%s planSha256=%s runId=%s%n",
                     review.candidate().commit(), review.reviewBase(), review.candidateReceiptSha256(),
@@ -113,6 +130,7 @@ public final class ReleaseRag {
             review.receipts().forEach(receipt -> output.printf("RECEIPT_MATCHED | %s sha256=%s cases=%d%n",
                     receipt.suite(), receipt.sha256(), receipt.cases()));
             output.println("OTHER_GUIDANCE | NOT_OBSERVED");
+            if (create) output.println("INDEX_WRITTEN | " + index.toAbsolutePath().normalize());
             return;
         }
         if (args.length < 2) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS + "ReleaseRag <source-root> <changed-path>...");
