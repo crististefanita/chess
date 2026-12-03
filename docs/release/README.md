@@ -76,7 +76,7 @@ $work = 'C:\work\sah\.studii\release-sync'
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
 ```
 
-Spațiul de lucru trebuie să existe. Classpath-ul conține instrumentele de release compilate și dependența SnakeYAML fixată. `PublishedReleaseArchiveTest` rulează offline, cu aserțiuni auditabile pentru README depășit, tag mutat, APK trunchiat, Extent modificat, dovadă de download lipsă și destinații nesigure. Preluăm granița de livrare locală verificată din Whist, fără să cuplăm schemele celor două jocuri sau să calificăm implicit sursele checkout-ului.
+Spațiul de lucru trebuie să existe. Adaptorul citește versiunile fixate pentru Governance Kit și Core și include bibliotecile necesare la rulare copiate de Maven. `PublishedReleaseArchiveTest` rulează offline, cu aserțiuni auditabile pentru README depășit, tag mutat, APK trunchiat, Extent modificat, dovadă de download lipsă și destinații nesigure. Preluăm granița de livrare locală verificată din Whist, fără să cuplăm schemele celor două jocuri sau să calificăm implicit sursele checkout-ului.
 
 ## Documentație bilingvă
 
@@ -109,7 +109,9 @@ rescrieți un artefact calificat.
 Alocă un [depozit Maven privat](../../release-tools/README.md#build-și-comenzi) pentru fiecare worktree candidat înaintea comenzilor secvențiale. Checkout-urile pot citi simultan același cache populat, iar fiecare instalează bibliotecile ATF în depozitul său privat.
 
 ```powershell
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
 git push --atomic origin "${enCommit}:refs/heads/main" "${roCommit}:refs/heads/main_RO"
 ```
 
@@ -202,7 +204,9 @@ $preflightRun = [guid]::NewGuid().ToString('N')
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
 mvn @mavenRepo test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
 mvn @mavenRepo test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
 
 Preflight cere commitul sursei așteptate și ID-ul execuției declarat în cele trei recepții de guvernanță și recepția Git. Antetul XML nu dovedește execuția: cazurile trebuie să fie reale, unice și în acord cu suita și numărul declarat, fără descendenți failure/error/skipped. Identitatea lipsă, duplicată sau străină blochează admiterea. CLI-ul cere ID-ul rulării; intrările vechi doar cu antet nu dovedesc o execuție nouă. Cititorii arhivelor istorice rămân neschimbați. Sursa preflight este candidatul Git testat, nu producătorul APK din altă etapă identificată explicit.
@@ -220,7 +224,9 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Mutați recepțiile Surefire ale suitei în $componentReceipts înainte de publicarea Android.
   # Rulați sanity-ul semnat cu -SourceCommit $commit -QualificationRunId $runId.
-java -cp release-tools/target/classes ro.atf.chess.release.ReleaseGate qualification `
+. ./release-tools/scripts/ReleaseWorkspace.ps1
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification `
   $version $commit $apk $componentReceipts $componentExtent $nativeRun $nativeExtent
 ```
 
@@ -337,7 +343,9 @@ După compilare, apelați `ReleaseRag` din copia TMP cu rădăcina sursei și c�
 
 ```powershell
 $paths = @(git -C $checkout diff --name-only $previousSource $candidateCommit)
-java -cp "$scratch/release-tools/target/classes" ro.atf.chess.release.ReleaseRag $scratch @paths
+. "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
+$releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch release-tools)
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 ```
 
 - Transmiteți căile din checkout-ul Git comenzii din TMP. RAG raportează fiecare cale drept `COVERED` sau `NEEDS_REVIEW`, inclusiv listele mixte.

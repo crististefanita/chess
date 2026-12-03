@@ -23,7 +23,7 @@ Promovarea impune domeniile UI compacte obligatorii din diff-ul Git revizuit, in
 | [`.atf-signing`](.atf-signing/README.md) | Identitatea protejată existentă, certificatul public și manifestul relativ. |
 | [Componentele ATF](../atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java) | Granițele modulului, căile mutate, cazurile negative de recuperare și execuția prin dependența compilată. |
 
-Modulul depinde doar de SnakeYAML fixat. `atf-tests` consumă artefactul prin Maven; vechea includere directă a surselor este eliminată. Testele de integrare rămân în suitele ATF existente, cu un singur publicator Extent auditabil per execuție. Fișierele de semnare și scripturile de livrare sunt în afara resurselor JAR-ului.
+Modulul folosește versiunile fixate pentru Governance Kit și SnakeYAML. Kitul furnizează mecanismele comune pentru Markdown și XML și încarcă biblioteca neutră ATF Core. `atf-tests` consumă artefactul prin Maven; vechea includere directă a surselor este eliminată. Testele de integrare rămân în suitele ATF existente, cu un singur publicator Extent auditabil per execuție. Fișierele de semnare și scripturile de livrare sunt în afara resurselor JAR-ului.
 
 Cititoarele pipe-urilor Git și scriitorul intrării folosesc fire daemon independente. Componentele verifică intrare mare și loturi binare repetate cu un singur fir purtător pentru fire virtuale; termenul existent de 20 de secunde pentru proces rămâne neschimbat. Astfel citirea blocată nu poate împiedica pornirea scriitorului pe un JVM mic.
 
@@ -54,7 +54,7 @@ flowchart LR
 
 Datele de test păstrează argumentele comenzii reprezentabile în pagina de cod nativă Windows și pun textul românesc și Unicode extins în documente UTF-8. Astfel, validarea ieșirii este separată de conversia anterioară a argumentelor în lansator; argumentele arbitrare din afara paginii de cod native nu intră în acest contract al ieșirii.
 
-Construiește într-un worktree extern sub `C:\work\sah`, cu propriul repository Maven. `package` produce JAR-ul simplu și dependența runtime fixată în `target/lib`; manifestul JAR identifică `ReleaseGate` și acea dependență relativă.
+Construiește într-un worktree extern sub `C:\work\sah`, cu propriul repository Maven. `package` produce JAR-ul și bibliotecile necesare la rulare în `target/lib`. Manifestul indică `ReleaseGate` și căile relative ale bibliotecilor.
 
 Folosește câte un depozit Maven nou și inscriptibil pentru fiecare checkout paralel. Maven 3.9+ poate citi un cache existent ca rezervă și scrie în depozitul privat. Folosește `-o` doar cu un cache deja populat. Omite `-CacheRepository` dacă pornești fără cache local. Bootstrapul din rădăcină instalează în continuare JAR-urile și POM-urile urmărite din `lib/` în depozitul privat. Un artefact urmărit lipsă blochează buildul chiar dacă depozitul de rezervă are o copie mai veche. Refolosește aceleași argumente pentru comenzile secvențiale din același checkout. [Teste de argumente](scripts/tests/MavenRepositoryArguments.Tests.ps1)
 

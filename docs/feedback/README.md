@@ -10,7 +10,6 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P2 | Guvernanță · mecanisme comune | Governance Kit este deja fixat, dar verificările importurilor, Markdown și XML încă păstrează parsare generică independentă. | Deleagă mecanismele publicației comune calificate, păstrează limitele și politica legendelor Chess, precum și selectorii nativi originali și dovezile auditate de respingere/reparare în ambele ediții ale documentației. |
 | P2 | Verificare · proprietarii scenariilor rămase | Cititorul de recepții Node are propriul pachet de audit. Adaptoarele browser și JVM încă folosesc descoperirea rădăcinii și ajutoare specifice rulării. | Extrage următorul domeniu coerent cu aceiași selectori, aceleași dovezi native și același comportament la intrări opționale. Păstrează adaptoarele până migrează ultimul consumator. |
 
 ## Priorități de verificare a produsului
