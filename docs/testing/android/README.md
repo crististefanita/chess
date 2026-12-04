@@ -9,3 +9,5 @@ Procedurile leagă comportamentul observat de APK, proces și recepția original
 - [Upgrade semnat al progresului salvat](progress-upgrade.md)
 
 [Strategia de testare](../README.md) · [Dovezile ediției curente](../../../release/README.md)
+
+- [Procedurile de sanity Android](sanity.md) dețin fazele instrumentate, publicarea recepțiilor și TalkBack.

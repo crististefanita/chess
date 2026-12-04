@@ -3281,3 +3281,11 @@ testChanges:
     test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theGuideNamesFourIndependentAuditedComparisons
     contract: "Keep the four original audited comparisons, accept the same evidence records with LF or CRLF and reject a blank line inside a record."
     allowDelete: false
+
+  - id: CHESS-DOCUMENTATION-OWNERS-INVENTORY
+    base: b5e1b9174a7f9cd9ec984874d6fc52c299cf5786
+    from: atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+    test: ro.atf.chess.ModuleReadmeGovernanceTest#discoversAddedNestedModulesAndIgnoresBuildOutput
+    contract: Verifică descoperirea modulelor Maven și Gradle imbricate prin inventarul comun folosit și de matricea selectorilor.
+    allowDelete: false

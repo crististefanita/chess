@@ -76,3 +76,5 @@ rezultatul comenzilor. [Calificare](../release/README.md#calificare-și-publicar
 [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) păstrează legendele localizate cu bullets, liniile diagnosticului, delimitatoarele corecte și inspecția fără modificări. Negativele acoperă legende goale, deschise, imbricate și neînchise, proză, tabele și cod. `DocumentationGovernanceTest` aplică același contract ghidurilor redactate; nu inspectează recepțiile istorice imuabile ale edițiilor.
 
 [Controlul organizării](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) verifică toate grupurile de ghiduri din `docs/`. Proba negativă respinge a noua intrare și un subgrup fără index.
+
+- [Matricea executabilă](../../atf-tests/test-matrix.md) leagă modulele de executori. TestMatrixGovernanceTest verifică proprietarul, nivelul, selectorul și linkul direct. Descoperă testele explicite fără să deschidă Android sau browserul.

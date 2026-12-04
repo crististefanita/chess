@@ -4,6 +4,8 @@
 
 Chess Core deține regulile, pozițiile, starea partidei, AI-ul Native și cataloagele de învățare comune pentru Android, Web și testele JVM. Furnizează sursele Java și resursele YAML buildurilor existente.
 
+- [Verificarea motorului](verification.md) · [Verificarea comună a partidei și tablei](ui-verification.md)
+
 ## Surse și configurație
 
 | Domeniu | Proprietar |

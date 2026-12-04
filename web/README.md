@@ -23,6 +23,8 @@ Buildul Web compilează motorul Java 17 cu TeaVM 0.15.0 într-un modul ES. Worke
 
 </details>
 
+- [Verificarea Web](verification.md) leagă workerul, selectorii Node și probele randate de dovezile lor.
+
 ## Motor comun și adaptoare de platformă
 
 Android și Web folosesc aceleași reguli, cataloage și contracte Java de
