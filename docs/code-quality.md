@@ -1,8 +1,7 @@
 # Contractul de calitate a codului
 
 Folosiți ghidul împreună cu [atlasul arhitecturii](architecture.md) pentru a
-stabili ownerul unei schimbări, apoi alegeți dovezile din [strategia de
-testare](testing/README.md). Documentul înregistrează limitele Chess și
+stabili ownerul unei schimbări, apoi alegeți dovezile din [strategia de testare](testing/README.md). Documentul înregistrează limitele Chess și
 întrebările de revizie; nu impune praguri de număr de clase sau linii.
 
 ## Proprietatea și direcția dependențelor
@@ -75,16 +74,13 @@ Rulați suita de guvernanță a proiectului dintr-o copie curată în TMP:
 mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' '-Dchess.extent=target/engineering-governance.html'
 ```
 
-Guard-ul importurilor scanează fișierele `src/main/java` curente și are fixture-uri
-negative pentru importurile interzise. Este intenționat restrâns: declarațiile
-build-ului rămân verificate de `DocumentationGovernanceTest`, iar compilarea și
-comportamentul runtime rămân responsabilitatea verificărilor de componentă și
-platformă.
+Verificarea importurilor analizează fișierele din toate directoarele de producție obligatorii într-o singură invocare a compilatorului. Comentariile și exemplele între ghilimele nu introduc dependențe. Compilatorul recunoaște tokenurile Java scrise cu secvențe Unicode. Controlul eșuează dacă un director obligatoriu lipsește sau este gol. Numai validatorul independent de release poate folosi pachetele bibliotecii de guvernanță. Modulele jocului rămân independente.
+
+`DocumentationGovernanceTest` folosește biblioteca pentru a analiza Markdown, legăturile și declarațiile Maven. Verificările resurselor XML și cititoarele dovezilor de release folosesc același parser securizat. Proiectul Chess decide profilul de compilare, politica API Android, regulile diagramelor localizate și asocierea dintre sursă și dovezile rulării. [Mecanisme comune și limite](../lib/README.Governance.md)
 
 ## Responsabilitatea feedback-ului
 
-Înregistrați o lacună de calitate confirmată și nerezolvată în [registrul de
-feedback](feedback/README.md), cu owner, dovezi și criteriu de închidere. După ce
+Înregistrați o lacună de calitate confirmată și nerezolvată în [registrul de feedback](feedback/README.md), cu owner, dovezi și criteriu de închidere. După ce
 o regulă stabilă este acoperită de acest ghid și guard-ul său, eliminați punctul
 închis din feedback în loc să păstrați o a doua copie normativă. Păstrați lucrul
 despre forța jocului și calitatea căutării în documentele owner ale AI-ului; acest
