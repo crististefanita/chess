@@ -19,6 +19,7 @@ This guide owns the writing, navigation and review rules. The [documentation ind
   Use tables for comparisons and numbered steps for procedures.
   Each diagram answers one question and has its legend immediately below.
   Use `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` or `classDiagram`, with executable content after the type. Label flow relationships with concise verbs.
+- **Visible prose.** In the strategy and governance guides, use at most three sentences per visible paragraph. Follow at most two consecutive paragraphs of two or more sentences with a list, table or diagram. Put secondary rationale and long examples in a closed disclosure.
 - **Identity.** Use `chess` for current repository and checkout routes, and Chess Lab for the app. Preserve opaque signing/protocol identifiers and immutable historical receipts. Pin historical evidence to the commit that actually contains it; a build tag may predate the later report.
 - **Language.** Review prose and visible labels in both branches against the
   [bilingual documentation contract](../release/README.md#bilingual-documentation).
@@ -46,6 +47,12 @@ import boundaries, plus `DocumentationGovernanceTest`,
 `SuiteGovernanceTest`, `ExtentGovernanceTest`, and release governance. Together
 they check README routing, local navigation, bilingual structure, Markdown,
 report auditing, and publication rules.
+
+| Question | Executable check | Review |
+|---|---|---|
+| Can readers scan the page? | `DocumentationGovernanceTest#testingAndGovernanceGuidesKeepBriefVisibleProse` uses the shared Governance Kit prose rule. Diagram checks cover syntax, edge labels and adjacent legends. | Read the opening at desktop and narrow widths. Each diagram answers one question. |
+| Can a change be verified at the right level? | `GameFlowDocumentationGovernanceTest` verifies exact JVM methods and Extent comparisons in the three product flows. | Select the smallest fixture, then identify the specific observation that needs Android or Web. |
+| Can someone audit the result later? | Documentation tests check local links and edition indexes. Paired checks compare the EN/RO structure and declared executable examples. | Use the original report for execution results and keep the generic strategy stable. |
 
 During review, compare claims against sources and build declarations.
 Check information ownership, example fidelity, rendering, and command results.

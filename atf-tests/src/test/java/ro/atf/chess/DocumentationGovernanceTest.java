@@ -1,5 +1,7 @@
 package ro.atf.chess;
 
+import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
+import atf.governance.documentation.DocumentationProseRules;
 import atf.testkit.AtfComponentTest;
 import atf.governance.maven.MavenProject;
 import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
@@ -88,6 +90,35 @@ class DocumentationGovernanceTest {
             }
         }
         check.same("Authored guides use portable Markdown and label and explain their diagrams", List.of(), failures);
+    }
+
+    @Test void testingAndGovernanceGuidesKeepBriefVisibleProse(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        for (String guide : List.of("docs/testing/README.md", "docs/governance/README.md")) {
+            var path = root.resolve(guide);
+            check.same(guide + " follows the shared rapid-scan prose rules", List.of(),
+                    visibleProseFindings(root, path, Files.readAllLines(path)));
+        }
+    }
+
+    @Test void sharedProseRulesLocateDenseParagraphsAndIgnoreCollapsedExamples(Checks check) {
+        var path = folder.resolve("docs/testing/README.md");
+        var paragraph = List.of("# Strategy", "", "Choose a level. Run a check. Read Extent. Keep the receipt.", "",
+                "<details>", "<summary>Secondary rationale</summary>", "", "One. Two. Three. Four.", "", "</details>",
+                "", "```text", "One. Two. Three. Four.", "```");
+        check.same("Only the visible four-sentence paragraph is reported", List.of("DOC-PROSE-DENSE:3"),
+                visibleProseFindings(folder, path, paragraph).stream().map(issue -> issue.code() + ":" + issue.line()).toList());
+
+        var consecutive = List.of("# Strategy", "", "Choose a level. Use a fixture.", "",
+                "Run the check. Open the report.", "", "Read the assertion. Keep the receipt.");
+        check.same("Three consecutive dense paragraphs identify the last paragraph", List.of("DOC-PROSE-RUN:7"),
+                visibleProseFindings(folder, path, consecutive).stream().map(issue -> issue.code() + ":" + issue.line()).toList());
+    }
+
+    private static List<Violation> visibleProseFindings(Path root, Path document, List<String> lines) {
+        var findings = new ArrayList<Violation>();
+        DocumentationProseRules.validate(document, root, lines, findings);
+        return findings;
     }
 
     @Test void rejectsUnlabelledDiagramAndUntypedExample(Checks check) {

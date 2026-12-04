@@ -50,6 +50,17 @@ Use a fixed position, one state transition or a controlled adapter input. Reserv
 
 Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
+<details>
+<summary>Three examples of selecting by risk</summary>
+
+| Change | Smallest useful check | Platform evidence |
+|---|---|---|
+| A legal move leaves the opening line | `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply` checks the refusal and the authored move. | Use a real gesture when the adapter's input handling changes. |
+| A narrow window squeezes the replay board | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` checks the sizing rule. | Check one affected rendered profile when layout resources change. [Android replay](android-replay.md#compact-release-probe) |
+| The final review repeats a saved search | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreates the collector from stored data. | Use the signed probe when actual process restart or packaged provider behavior is at risk. [Android Game Review](apk-review.md#android-game-review-qualification) |
+
+</details>
+
 ## Engine and projection
 
 <details>
@@ -615,7 +626,8 @@ JUnit marks external-evidence probes skipped when their output/receipt directory
 - `SuiteGovernanceTest` compares the plans discovered by JUnit. Each audited JVM method belongs to one primary suite.
 - Android and TalkBack receipt publication have explicit entry points. `DocumentationGovernanceTest` checks local files and Markdown anchors, including those in feedback.
 
-[RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) belongs to the governance suite. It invokes the compiled CLI in separate JVMs and PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`), forces legacy stdout/stderr codepages, and compares strict UTF-8 bytes. Valid Unicode fixtures preserve citation hashes; invalid workspaces, missing anchors and malformed input must fail without a success receipt. Extent retains commands, exits and original output/error bytes, without an emulator.
+- **RAG CLI.** [RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) runs the compiled CLI in separate JVMs and PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`). Legacy stdout and stderr code pages must still produce valid UTF-8 bytes.
+- **RAG evidence.** Valid Unicode fixtures preserve citation hashes. Invalid workspaces, missing anchors and malformed input fail without a success receipt. Extent retains the command, exit result and original stdout/stderr bytes.
 
 Puzzle auditing retains the actual search from the same call and distinguishes repertoire from adaptive ceilings, with negative tests and frozen accuracy floors. [Contract and interpretation](hard-audit.md#position-only-puzzle-audit)
 
