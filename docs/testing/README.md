@@ -2,47 +2,53 @@
 
 ## Pe scurt
 
-Strategia indică verificările care pot observa o schimbare și dovezile care susțin rezultatul. Ghidurile funcționalităților dețin comenzile și datele de test. Recepțiile originale și rapoartele Extent arată ce a rulat efectiv.
+Porniți de la cea mai mică verificare care poate observa schimbarea. Folosiți o probă pe platformă când contractul ține de împachetare, randare sau ciclul de viață.
 
-| Sarcină | Punct de intrare |
-|---|---|
-| Schimbare de regulă, stare sau adaptor | [Alegerea nivelului](#alegerea-nivelului) · [Suite JVM](#suite-jvm) |
-| Randare, accesibilitate sau ciclu de viață | [Sanity Android](#sanity-android) · [Paritate Web](#paritatea-web-a-motorului) |
-| Măsurarea căutării, forței sau timpilor | [Priorități Native Hard](hard-progress.md) · [Transfer și Elo pe perechi](hard-ab-elo.md) |
-| Revizuirea unui test sau a dovezii | [Baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Extent](#raportare-extent) · [Guvernanța documentației](../governance/README.md) |
-| Calificarea sau auditul unei ediții | [Calificare](../release/README.md#calificare-și-publicare) · [Ediția curentă și rapoartele ei](../../release/README.md#ediția-publicată) |
+### De la schimbare la dovadă
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    Contract["Contract schimbat"] -->|selectează| JVM["Componente JVM"]
-    Contract -->|cere platformă| Platform["Probă Android sau<br/>Web"]
-    JVM -->|aserțiuni| Extent["Extent HTML"]
-    Platform -->|recepții observate| Extent
-    Extent -->|revizuiește domeniul| Review["Acceptanța<br/>dovezilor"]
+    accTitle: De la schimbare la dovadă
+    accDescr: Schimbarea determină un test JVM sau o probă pe platformă. Fiecare produce dovezi pentru Extent.
+    Change["Schimbare"] -->|selectează| JVM["Test JVM"]
+    Change -->|cere UI| Platform["Probă UI"]
+    JVM -->|raportează| Extent["Extent"]
+    Platform -->|transmite| Extent
 ```
 
 <details>
-<summary>Legendă — nivelul testului și dovezile sunt alegeri separate</summary>
+<summary>Legendă — ce observă fiecare traseu</summary>
 
-- Componentele exercită contracte de producție prin intrări controlate.
-- Probele pe dispozitiv, worker împachetat și browser randat observă propriile limite; importul unei recepții nu execută din nou acea probă.
-- Extent păstrează comparațiile și capturile efective, iar acceptanța revizuiește sursa, selecția și domeniul observat.
+- **Testul JVM** verifică o regulă, o tranziție sau un adaptor cu intrări controlate.
+- **Proba UI** observă comportamentul real pe Android sau Web. Extent importă recepția originală.
+- **Extent** arată comparațiile măsurate. Calificarea verifică sursa și domeniul lor.
+
+</details>
+
+<details>
+<summary>Unde continui</summary>
+
+- **Aleg verificarea** · [Niveluri de testare](#alegerea-nivelului) · [Suite JVM](#suite-jvm)
+- **Verific platforma** · [Android](#sanity-android) · [Web](#paritatea-web-a-motorului)
+- **Măsor forța** · [Priorități Hard](hard-progress.md) · [Transfer și Elo pe perechi](hard-ab-elo.md)
+- **Revizuiesc o schimbare** · [Baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Guvernanța documentației](../governance/README.md)
+- **Auditez ediția** · [Extent](#raportare-extent) · [Calificare](../release/README.md#calificare-și-publicare) · [Dovezi publicate](../../release/README.md#ediția-publicată)
 
 </details>
 
 ## Alegerea nivelului
 
-Porniți de la o poziție fixă, o tranziție mică de stare sau o intrare controlată în adaptor. Reutilizați selectorul exact din ghidul funcționalității. Parcurgeți o partidă completă numai când o măsurătoare declarată are nevoie de rezultatul final.
+Folosiți o poziție fixă, o singură tranziție de stare sau o intrare controlată în adaptor. Păstrați partidele complete pentru măsurători care cer rezultatul final.
 
-| Nivel | Ce demonstrează | Dovada potrivită |
+| Nivel | Când îl folosim | Ce citim în dovadă |
 |---|---|---|
-| Unitar și componentă JVM | Mutări legale, starea indiciului și a rejucării, recuperare, liste și geometrie calculată | Valori așteptate și observate pentru un singur contract în [suitele JVM](#suite-jvm) |
-| Guvernanță | Paritatea linkurilor și a edițiilor, identitatea sursei și a rulării, respingerea dovezilor incomplete | Cazuri pozitive și negative cu [bază Git revizuită](#schimbarea-testelor-față-de-o-bază-git) |
-| Sanity Android sau Web | Împachetarea, restartul real, randarea comenzilor și accesibilitatea efectivă | Probă scurtă cu recepții și capturi originale. [Calificarea UI](ui-promotion.md) |
-| Forță sau performanță | Transfer pe poziții noi, Elo pe perechi sau timpi | Buget declarat, reper independent și domeniu complet măsurat. [A/B și Elo](hard-ab-elo.md) |
+| Unitar sau componentă JVM | Reguli, indicii, rejucare, recuperare și geometrie | Valoarea așteptată și cea observată pentru un contract. [Suite JVM](#suite-jvm) |
+| Guvernanță | Identitatea sursei și a rulării, paritate și recepții invalide | Regula verificată și contraexemplul respins. [Baza Git](#schimbarea-testelor-față-de-o-bază-git) |
+| Sanity Android sau Web | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](ui-promotion.md) |
+| Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
 
-Ghidul funcționalității indică testul focalizat și rândurile exacte din **TEST BODY → Assertions**. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
+Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
 ## Motor și proiecție
 
@@ -551,17 +557,17 @@ node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezz
 
 ## Suite JVM
 
-[Profilul de acoperire MatchStore](../../atf-tests/README.md#acoperirea-persistenței) oferă exemplul JVM executabil pentru compararea testelor de persistență pe aceiași octeți de producție.
+Folosiți punctul implicit pentru verificările offline. Alegeți o suită pentru o zonă sau selectați metoda exactă dacă schimbarea atinge un singur contract.
 
-Când muți acoperirea mai devreme, păstrează o probă la granița fiecărui adaptor folosit în producție și exercită ramurile de decizie în teste unitare directe. Compară A (suita live), B (candidatul cu verificările existente) și C (candidatul cu teste unitare directe) pe aceleași fixture-uri. În studiile JVM folosește contoarele JaCoCo de ramuri și linii doar pentru clasele de producție vizate, cu fișiere de execuție noi și octeții claselor corespunzătoare. Exercită explicit erorile deoarece JaCoCo nu le numără ca ramuri. Raportează separat rezultatele, mutațiile negative deliberate și acoperirea. [Contoare JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+<details>
+<summary>Comparația shift-left și dovezile analizei</summary>
 
-Verificarea dinamică de coaching aparține componentelor: `CoachingProofTest`,
-`CoachingProofOracleTest` și `CoachingStabilityTest` acoperă șirurile forțate legale,
-contabilizarea rezervei comune, dovezile întrerupte, compatibilitatea cache-ului și
-protecția calificată a rădăcinii. Studiile păstrează nodurile obișnuite și recepția
-separată a dovezii. Jurnalele vechi își păstrează forma inițială când câmpul dovezii
-nu exista; citirea nu fabrică o calificare curentă. O frontieră tactică încheiată nu
-înlocuiește controalele independente Stockfish sau măsurarea Elo în partide pereche.
+- **Comparați A/B/C pe aceleași date.** Rulați suita live, candidatul cu verificările existente și candidatul cu teste unitare directe. Păstrați câte o probă de integrare pentru fiecare adaptor distribuit. [Exemplul MatchStore](../../atf-tests/README.md#acoperirea-persistenței)
+- **Măsurați același bytecode de producție.** Folosiți execuții JaCoCo noi și clasele corespunzătoare. Raportați separat acoperirea liniilor și ramurilor, mutațiile negative și cazurile de excepție. [Contoare JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+- **Auditați calculul analizei.** `CoachingProofTest`, `CoachingProofOracleTest` și `CoachingStabilityTest` acoperă liniile forțate, contabilizarea rezervei, întreruperea, cache-ul și alegerea mutării. Păstrați separat nodurile obișnuite și recepția dovezii.
+- **Păstrați proveniența.** Jurnalele vechi își păstrează formatul original. Probele tactice încheiate, verificările Stockfish și Elo susțin fiecare propria concluzie.
+
+</details>
 
 | Intrare JUnit | Ce verifică |
 |---|---|
@@ -641,28 +647,45 @@ mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dche
 
 ## Raportare Extent
 
-Rădăcina studiilor externe este `C:\work\sah`; execuțiile curente folosesc `.studii`, iar dovezile utile ale studiilor încheiate se agregă în `.studii/retained`. Păstrați sursele de producător neregenerabile, PGN/UCI, recepțiile și semnatarul protejat. Cache-urile Maven/Gradle regenerabile se elimină după inventar și salvarea bibliotecilor locale necesare. O mutare a worktree-urilor cere repararea și verificarea legăturilor Git; harta căilor istorice nu rescrie recepțiile originale.
+Citiți mai întâi comparația originală. Scenariul și faza o leagă de execuția care a produs-o. Extent măsoară rularea JUnit de la pregătire până la închidere.
 
-- Un test JVM auditat care se încheie normal trebuie să evalueze cel puțin o aserțiune în **TEST BODY**. O comparație exclusiv în setup sau teardown produce FAIL în JUnit și în Extent.
-- Eșecurile și întreruperile existente își păstrează diagnosticul. `ExtentGovernanceTest` verifică execuția directă și în suită.
+### Cum se citește o comparație
 
-În Extent, deschideți scenariul, **TEST BODY** și **Assertions** pentru a vedea valorile așteptate, valorile observate și rezultatul fiecărei comparații. Extensia măsoară execuția de la setup la teardown, apoi publică starea și diagnosticul JUnit. `ExtentGovernanceTest` verifică HTML-ul produs pentru PASS, FAIL, SKIP și pentru un caz fără comparații.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: Citirea unei comparații în Extent
+    accDescr: Deschideți scenariul, selectați TEST BODY și verificați Assertions.
+    Scenario["Scenariu"] -->|deschide| Body["TEST BODY"]
+    Body -->|extinde| Assertions["Assertions"]
+```
 
-- Pentru cele două meniuri Android, fiecare checkpoint grupează acțiunea, comparația nativă și captura PNG încorporată. La reluarea unei partide, aserțiunea verifică poziția și evidențierea ultimei mutări în imagine.
-- Verificați că aserțiunile se pot extinde și că amprentele corespund recepției, APK-ului, commitului și capturilor. O captură absentă, invalidă, substituită sau repetată între cele două ecrane produce FAIL cu diagnostic în HTML.
-- `ExtentGovernanceTest` exercită publicarea offline. [Calificarea ediției](../release/README.md#calificare-și-publicare)
+<details>
+<summary>Legendă — ce verificăm în raport</summary>
 
-Pentru Analiza partidei, păstrați recepția nativă, identitatea APK-ului și raportul Extent. Verificați amprentele raportului și ale capturilor în dovezile ediției. [Calificarea ediției](../release/README.md#calificare-și-publicare)
+- **Scenariul** identifică metoda sau proba nativă și afișează starea execuției.
+- **TEST BODY** conține aserțiunile necesare unui PASS JVM auditat. Pregătirea și închiderea rămân vizibile în fazele lor.
+- **Assertions** arată valorile așteptate, observate și verdictul. Acțiunile și capturile native rămân la pasul observat.
 
-- Captura UI Automation poate avea dimensiuni raster mai mici decât ecranul real al emulatorului. Comparațiile de pixeli proiectează dreptunghiurile din coordonate de ecran în coordonatele bitmapului folosind dimensiunile reale ale displayului; verificarea vizibilității elementelor rămâne bazată pe limitele native ale ferestrei. Astfel, redimensionarea capturii nu devine un fals eșec vizual.
+</details>
+
+- **Verdict JVM.** Un test încheiat normal cere cel puțin o aserțiune evaluată în corp. `ExtentGovernanceTest` acoperă PASS, FAIL, SKIP, lipsa aserțiunilor și păstrarea diagnosticului în rulări directe și în suită.
+- **Checkpoint nativ.** Partidele salvate și încheiate leagă acțiunea, poziția observată și ultima mutare evidențiată de captura PNG. O captură lipsă, invalidă, substituită sau repetată produce FAIL cu diagnostic.
+- **Dovezi de release.** Păstrați împreună recepția Analizei partidei, identitatea APK-ului și Extent. Verificați commitul și amprentele, apoi comparațiile capturate în dosarul ediției. [Calificarea ediției](../release/README.md#calificare-și-publicare)
+
+<details>
+<summary>Stocarea dovezilor și coordonatele din capturi</summary>
+
+- **Stocare.** Păstrați sursa de producție, PGN/UCI, recepțiile și semnatarul protejat în dosarul extern de studiu. Dovezile reținute se găsesc sub `.studii/retained`. [Ciclu de viață și arhive](documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate)
+- **Proiecția imaginii.** Captura UI Automation poate avea dimensiuni raster mai mici decât ecranul. Comparațiile folosesc dimensiunea reală a ecranului pentru coordonatele bitmapului. Vizibilitatea elementelor se verifică în limitele native.
+
+</details>
 
 ### Identitatea recepțiilor și comparațiile evaluate
 
-O comparație aparține ownerului, scenariului și fazei originale. Verificați rezultatul testului și celulele complete așteptate/observate; un PV legal, un fișier de artefact sau un număr potrivit nu înlocuiesc obiectivul cerut.
-
-`ComponentQualification` respinge alt commit, altă rulare, suită, inventar de cazuri sau recepție brută care nu trece. `ReleaseGovernanceTest` furnizează negativele. `ExtentAudit` refuză un corp de componentă PASS fără aserțiuni auditate.
-
-`ReportArtifactInspector.inspect(path, profile)` primește inventarul componentelor/dovezilor declarat independent. În Browser MCP, inspectați panoul Tests live selectat și ownerul său; template-urile sursă ascunse și copiile proiectate sunt DOM-uri separate. Închiderea părintelui ascunde subarborele, iar redeschiderea reface starea locală a disclosure-ului selectată anterior.
+- **Admiterea componentelor.** `ComponentQualification` verifică sursa, rularea, suita, inventarul testelor și recepțiile brute trecute. `ReleaseGovernanceTest` exercită respingerile.
+- **Inspecția randată.** `ReportArtifactInspector.inspect(path, profile)` primește un inventar declarat independent. Inspectați panoul **Tests** activ în MCP. Șabloanele ascunse și copiile proiectate au DOM-uri separate.
+- **Starea la extindere.** Închiderea unui părinte ascunde descendenții. Redeschiderea reface starea lor anterioară.
 
 ## Sanity Android
 
@@ -919,40 +942,36 @@ la scopurile runtime nerezolvate.
 
 ## Antet și navigare comune
 
-<details>
-<summary>Probe și limite — Antet și navigare comune</summary>
-
-Politica Java `UiChrome` deține dimensiunile logice ale comenzilor, destinațiile contextuale Înapoi și zona centrată de navigare. `ChessHeader` și `CenteredControls` o aplică pe Android; `GenerateUiChrome` exportă constantele și destinațiile către adapterul Web. Titlurile încep lângă Înapoi, ocupă cel mult două rânduri și păstrează ținta Înapoi de 48 dp/pixeli CSS. Opțiunile stau în dreapta, iar meniul urmărește butonul în interiorul ferestrei. Un meniu scund are propria derulare.
-
-Analiza partidei folosește pe Web un antet cât lățimea ecranului în pagina flex. Fără această lățime, antetul se micșorează până la titlu și butonul Înapoi, iar grupul apare centrat. La 390 pixeli CSS și text 130%, recepția din browser verifică marginea stângă și limitele titlului. Antetul Android păstrează marginea inițială de 16 dp. `NavigationGovernanceTest` verifică declarațiile ambelor adaptoare; recepția din browser verifică geometria randată și include capturile în Extent.
-
-Bifa din joc afișează **AI** pe lățimi compacte și păstrează numele accesibil complet și starea selectată. Navigarea mutărilor este centrată și limitată la 384 de pixeli logici. Ecranele păstrează comenzile, varianta selectată, cursorul fiecărei linii și partida salvată. Mărirea textului nu micșorează ținta tactilă. Înapoi din reluare revine la sursă; din problemă revine la capitole; din lista capitolelor revine acasă.
-
-`ui-chrome-cases.json` este executat de `UiChromeParityTest` pe JVM și de `chrome-contract.test.mjs` pe Web. Acoperă ferestre înguste, compacte, cu densitate fracționară, peisaj, desktop și scunde, inclusiv text 1,3×. Deriva generării, destinațiile greșite și meniul în afara ferestrei resping componentele. Sanity nativ verifică antetul real, capturile și comenzile; MCP verifică adapterul Web randat. Separă aceste observații de geometria pură.
-
-Meniul nativ trebuie să-și măsoare conținutul intrinsec înaintea alegerii limitelor ancorate, apoi să folosească un layout explicit al copilului în propria zonă de derulare. Verificați explicația închisă înaintea suprapunerii; după deschidere comparați limitele neschimbate ale tablei și doar pixelii neacoperiți. Aliniați explicațiile mărite sus, astfel încât fereastra internă să nu înceapă la mijlocul textului rezervat. **AndroidAdapterApiTest** respinge apelul **Stream.toList()** observat în Java pentru adaptor și instrumentare; **Collectors.toList()** rămâne compatibil cu proba API 28. Această protecție sursă restrânsă completează execuția nativă.
-
-Pentru randare pereche, folosiți `1.e4 c5 2.c3 h5` la întoarcerea din istoricul deschiderii la linia Alapin jucată și `1.f3 e5 2.g4 Qh4#` pentru analiză și De ce. Fiecare adaptor consemnează poziția sursă, varianta selectată, cursorul, comenzile legale și starea la întoarcere. Un fixture comun sau rezultatul workerului nu califică o observație nativă/browser lipsă.
-
-`GenerateUiChrome` trebuie să reproducă exact modulul urmărit înainte de calificare. Eșecul compilării motorului nu poate fi ascuns de împachetarea UI: la reutilizare exclusiv UI, consemnează separat commitul și amprenta motorului calificat. [Matrice APK–Web](../../web/parity.md) · [Proces de release](../release/README.md)
+`UiChrome` definește dimensiunile comenzilor și destinațiile Înapoi. Android aplică politica în elementele native. Web preia constantele și rutele generate.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    Policy["Politică Java<br/>pentru antet"] -->|limite native| Android["Vederi Android"]
-    Policy -->|constante generate| Web["DOM și CSS Web"]
-    Cases["Cazuri comune"] -->|verificări JVM| Android
-    Cases -->|verificări Node| Web
+    accTitle: Politica de navigare comună
+    accDescr: UiChrome din Java alimentează Android și Web. Ambele adaptoare folosesc aceeași politică de navigare.
+    Policy["UiChrome"] -->|aplică| Android["Android"]
+    Policy -->|exportă| Web["Web"]
 ```
 
 <details>
-<summary>Legendă — politică comună și dovezi din adaptere</summary>
+<summary>Legendă — politica și dovezile de randare</summary>
 
-- Politica furnizează dimensiuni și destinații.
-- Cazurile comune verifică ambele proiecții; capturile native și MCP verifică randarea.
-- Regulile jocului, bugetele AI și salvarea rămân la responsabilii existenți.
+- **Android** aplică politica prin `ChessHeader` și `CenteredControls`.
+- **Web** folosește rezultatul `GenerateUiChrome` în DOM și CSS.
+- **Cazurile comune** verifică adaptoarele. Capturile native și MCP demonstrează randarea efectivă.
 
 </details>
+
+<details>
+<summary>Contracte de afișare, date de test și acceptare</summary>
+
+- **Antet și opțiuni.** Titlul începe lângă Înapoi și poate ocupa două rânduri. Ținta Înapoi rămâne de 48 dp/pixeli CSS la text mărit. Opțiunile deschid din dreapta un meniu ancorat, cu derulare proprie.
+- **Analiza partidei.** Antetul Web folosește toată lățimea și păstrează marginea și încadrarea titlului. Celelalte antete Web centrează grupul Înapoi și titlu. Recepția verifică 390 pixeli CSS la text 130%. Android păstrează marginea de 16 dp. `NavigationGovernanceTest` verifică ambele declarații de adaptor.
+- **Comenzi și Înapoi.** Navigarea rămâne centrată în 384 px logici. Bifa compactă **AI** păstrează numele accesibil și starea. Înapoi duce din redare la sursă, din problemă la capitole și din capitole acasă. Modelul păstrează varianta, cursorul liniei și partida.
+- **Componente.** `UiChromeParityTest` și `chrome-contract.test.mjs` folosesc `ui-chrome-cases.json`. Acoperă ferestre înguste, compacte, scunde, peisaj, desktop și densități fracționare cu text mărit. Rutele greșite, meniurile ieșite din pagină și deriva generării produc eșec.
+- **Suprapunere nativă.** Măsurați conținutul înainte de ancorare și așezați-l într-o zonă cu derulare. După deschidere verificați tabla fixă și pixelii neacoperiți. Aliniați textul mărit la începutul zonei. `AndroidAdapterApiTest` verifică compatibilitatea Java la API 28, inclusiv `Stream.toList()`.
+- **Randare în pereche.** Folosiți `1.e4 c5 2.c3 h5` pentru istoricul Alapin și `1.f3 e5 2.g4 Qh4#` pentru Analiză și **De ce?**. Fiecare adaptor păstrează sursa, varianta, cursorul, comenzile legale și starea la revenire. Colectați observații efective pe fiecare platformă.
+- **Calificare.** `GenerateUiChrome` reproduce modulul urmărit. Reutilizarea exclusivă a interfeței cere commitul și amprenta motorului calificat. [Matricea APK–Web](../../web/parity.md) · [Procesul de release](../release/README.md)
 
 </details>
 
