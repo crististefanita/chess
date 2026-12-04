@@ -166,27 +166,13 @@ Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalit
 
 ## Schimbarea testelor față de o bază Git
 
-- Comparați schimbarea cu SHA-ul complet al commitului revizuit. Folosiți un worktree Git din TMP, cu istoricul necesar.
-- Verificarea citește separat HEAD, indexul și fișierele de lucru. O mutare apare ca ștergerea căii vechi și adăugarea căii noi.
-- Se verifică și editările în interiorul unui test.
-
-| Schimbare | Condiție |
-|---|---|
-| Adăugare independentă | Intră în inventarul și suita care îi corespund. |
-| Editare a testului, resursei sau selectorului | Control cu baza, calea exactă, contractul și metoda ce îl verifică. |
-| Ștergere sau mutare | Acord explicit de ștergere și test înlocuitor într-un fișier distinct. |
-| Mutare din Android în JVM | Metoda trece în suita de componente și controlul identifică proba nativă păstrată. |
-
-- În [registrul testChanges](test-changes.yaml), completați un control pentru fiecare cale existentă afectată. Indicați ID-ul, baza, calea sursă, calea înlocuitoare, clasa și metoda exactă, contractul păstrat și dreptul de ștergere.
-- Când mutați o verificare nativă, adăugați calea și eticheta stabilă a verificării Android păstrate. Revizorul confirmă echivalența aserțiunilor și păstrează dovada Android pentru gesturi, randare, date Android sau restart real.
-- Verificarea Git controlează selecția, execută metoda JVM și confirmă referința la controlul nativ.
+Folosiți [ghidul registrului schimbărilor](../governance/ATF_Test_Changes_Baseline.md#revizuirea-unei-schimbări) pentru a revizui diff-ul protejat, a alege proba minimă și a completa [controlul YAML](test-changes.yaml).
 
 ```powershell
 mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
 ```
 
 - Setați valoarea reviewBase la SHA-ul complet al strămoșului comun ales pentru revizuire și testChangeExtent la o cale HTML nouă în TMP. Testul arhivează decizia și scrie separat Extent pentru metodele executate.
-- O bază nouă cere reconcilierea registrului. Scoateți intrarea când revizia de bază include deja schimbarea.
 - Preflight-ul de distribuție acceptă recepția pentru un candidat Git curat și o bază distinctă. [Preflight](../release/README.md#calificare-și-publicare)
 
 ## Raportare Extent
