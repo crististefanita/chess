@@ -3329,3 +3329,11 @@ testChanges:
     test: ro.atf.chess.NativeHardDiagnosticTest#alekhineReceiptRequiresTheExactPositionAndBothQualityOracles
     contract: "Retain the original loss and reject unknown or foreign alternatives while grading independently measured choices at H17 and H19."
     allowDelete: false
+
+  - id: CHESS-LANGGRAPH-PARTIAL-RECEIPTS
+    base: "be51d5ef98b8a2d0c884e0e514b3ceece45b9ab4"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+    test: ro.atf.chess.release.RagPlanPreparationTest#pilotReportsTheGitSelectionAndValidatesPartialOriginalReceipts
+    contract: "Keep the exact Git selector and admit only original XML from the bound execution while identifying missing and unexpected reports."
+    allowDelete: false

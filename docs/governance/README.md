@@ -51,9 +51,14 @@ Markdown-ul, auditarea rapoartelor și regulile de publicare.
 
 | Întrebare | Verificare executabilă | Revizuire |
 |---|---|---|
-| Se parcurge ușor pagina? | `DocumentationGovernanceTest#testingAndGovernanceGuidesKeepBriefVisibleProse` aplică regula comună de proză din Governance Kit. Testele diagramelor verifică sintaxa, etichetele săgeților și legendele adiacente. | Citiți începutul la lățime normală și îngustă. Fiecare diagramă răspunde unei întrebări. |
-| Putem verifica schimbarea la nivelul potrivit? | `GameFlowDocumentationGovernanceTest` verifică metodele JVM exacte și comparațiile Extent pentru cele trei fluxuri de produs. | Alegeți cele mai mici date de test și precizați observația care cere Android sau Web. |
-| Poate fi auditat rezultatul ulterior? | Testele documentației verifică linkurile locale și indexurile edițiilor. Paritatea compară structura EN/RO și exemplele executabile declarate. | Folosiți raportul original pentru rezultatele rulării și păstrați strategia generică. |
+| Se parcurge ușor pagina? | [Regula de proză] și [testele diagramelor] | Citiți la lățime normală și îngustă. Fiecare diagramă răspunde unei întrebări. |
+| Se citesc bine coloanele? | Tabelul Markdown folosește lățimea disponibilă. | Lăsați conținutul să decidă lățimea. Folosiți anteturi și linkuri scurte, mutați explicațiile lungi sub tabel și verificați ambele lățimi. |
+| E verificarea la nivelul potrivit? | [Testele fluxurilor de joc] | Alegeți cele mai mici date de test și precizați observația care cere Android sau Web. |
+| Se poate audita rezultatul? | Teste de linkuri, indexuri și paritate EN/RO | Folosiți raportul original al rulării și păstrați strategia generică. |
+
+[Regula de proză]: ../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+[testele diagramelor]: ../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+[Testele fluxurilor de joc]: ../../atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
 
 La revizie, comparați afirmațiile cu sursele și declarațiile de build.
 Verificați proprietarul informației, fidelitatea exemplelor, randarea și

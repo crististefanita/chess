@@ -119,3 +119,21 @@ java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $build
 - `ADVISORY_ONLY` se aplică întregului rezultat. `OTHER_GUIDANCE | NOT_OBSERVED` acoperă recomandările rămase. `ReleaseGate` deține calificarea și publicarea, inclusiv verificarea APK-ului și a dovezilor de platformă.
 
 Verificarea perechii protejează exemplul marcat octet cu octet după normalizarea terminatorilor de linie și respinge proza copiată din paragraful marcat, chiar dacă se schimbă codul inline sau împărțirea pe rânduri. Pune `<!-- chess-pair: example -->` imediat înainte de un bloc tipizat al cărui conținut trebuie să coincidă sau `<!-- chess-pair: translated -->` imediat înainte de paragraful de localizat. Verifică separat sensul traducerii. [Componentă dedicată](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)
+
+## Pilotul LangGraph
+
+Rulați pilotul opțional cu Node și JDK 21. Copiați [directorul pilotului](langgraph/) într-un director extern și instalați dependențele fixate cu `npm ci --ignore-scripts`. Folosiți recepția de build originală și planul schema 2 pregătit mai sus. Setați `$pilot` la calea externă către `pilot.mjs`.
+
+<!-- chess-pair: example -->
+```powershell
+$initial = Join-Path $workRoot 'pilot-start.json'
+$resumed = Join-Path $workRoot 'pilot-resume.json'
+node $pilot start $releaseJar $checkout $buildReceipt $base $run $plan $receipts $initial
+node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipts $resumed $initial
+```
+
+`DIFFERENT` semnalează o clasă omisă, adăugată sau reordonată. `NEEDS_REVIEW` semnalează o cale fără rută. `PENDING` lasă deschise recepțiile JVM absente. O recepție străină, neașteptată, eșuată, eliminată sau modificată produce `RECEIPTS_INVALID`. Octeții originali se pot revalida, iar recepțiile lipsă pot sosi sub același ID de rulare și același selector complet. Înlocuirea octeților admiși cere un plan și o rulare noi. Alegeți o cale nouă pentru fiecare checkpoint.
+
+`RECEIPTS_MATCHED` indică inventarul JVM complet pentru această observație. Codul 0 indică o potrivire consultativă sau dovezi în așteptare. Codul 2 indică o diferență ori o problemă cu dovezile. Codul 1 respinge intrările sau reluarea invalidă. Checkpointul fixează commitul, baza revizuită, ID-ul rulării și amprentele recepției de build, ale planului exact și ale recepțiilor observate. Pilotul afișează domeniile suplimentare de revizuit. Execuția testelor, semnarea și publicarea folosesc comenzile existente.
+
+Pentru verificarea offline în Extent, rulați `RagLangGraphPilotAudit` cu `-Dchess.langgraph.dir=<director-extern-pilot>` și `-Dchess.extent=<raport-extern.html>`. Testul importă aserțiunile Node originale. [Auditul pilotului](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)

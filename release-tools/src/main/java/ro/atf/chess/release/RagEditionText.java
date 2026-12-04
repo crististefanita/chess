@@ -51,7 +51,7 @@ final class RagEditionText {
                     "{}: ieșire Unicode verificată separat în JVM și PowerShell, stderr și cazuri negative cu intrări invalide");
             case RAG_EVIDENCE -> new Wording(
                     "## Dovezi consultative",
-                    "{}, {}, {}, {} și {}");
+                    "{}, {}, {}, {}, {} și {}");
             case PAIRED_CONTENT -> new Wording(
                     "## Dovezi consultative",
                     "{} și {}: cazuri negative pe conținut și perechea Git imuabilă");

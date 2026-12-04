@@ -56,6 +56,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-LANGGRAPH-PARTIAL-RECEIPTS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-LANGGRAPH-PARTIAL-RECEIPTS
+    base: "be51d5ef98b8a2d0c884e0e514b3ceece45b9ab4"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+    test: ro.atf.chess.release.RagPlanPreparationTest#pilotReportsTheGitSelectionAndValidatesPartialOriginalReceipts
+    contract: "Keep the exact Git selector and admit only original XML from the bound execution while identifying missing and unexpected reports."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-NATIVE-HARD-ALEKHINE-ORACLE</strong></summary>
 
 ```yaml
@@ -82,22 +98,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
     test: ro.atf.chess.UiPromotionGateTest#authenticatedAdapterRequiresAdmissionBeforeNetworkUse
     contract: "Require the same preflight order and verify the actual citation to the relocated Android promotion guide."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-BOLD-MARKDOWN-DIAGRAMS</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-BOLD-MARKDOWN-DIAGRAMS
-    base: "64887826e8619ad1964368a1c86e0c3f0b66bc15"
-    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
-    contract: "Use a canonical bold title in the fixture and retain the independent edge, type, and legend checks."
     allowDelete: false
 ```
 

@@ -364,11 +364,9 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 
 Cu o recepție de build, folosiți [planul schema 2](../../release-tools/README.md#planificarea-hard-și-feedback) pentru a lega selecția JVM ordonată de diff-ul comis. Înregistrați rutele `SEPARATE_CHECK` cu propriile dovezi. Rezolvați căile `NEEDS_REVIEW` înainte de a considera selecția completă. Folosiți `--index` și `--evidence` pentru a reconcilia planul cu rezultatele Surefire originale.
 
-### Pilot LangGraph propus
+### Pilotul LangGraph
 
-- Începeți cu o comparație în regim de citire pe același candidat și aceeași bază. Comparați selecția JVM ordonată, verificările separate și domeniile compacte obligatorii cu rezultatele verificărilor deterministe existente.
-- În checkpoint, fixați sursa, baza, hash-ul planului, ID-ul rulării și hash-urile dovezilor admise. La reluare, validați recepțiile originale și porniți doar lucrul rămas sau invalidat.
-- Verificați un diff de documentație, unul UI nativ și unul mixt. Injectați o sursă schimbată, o recepție străină și o întrerupere. Porțile existente de calificare și publicare păstrează decizia finală.
+Pilotul în regim de citire compară clasele JVM, în ordine, din planul schema 2 cu clasele selectate din diff-ul Git revizuit. Afișează verificările separate, domeniile compacte obligatorii și căile de revizuit. Pilotul citește recepțiile Surefire originale și păstrează amprentele într-un checkpoint extern. Comenzile de calificare și publicare de mai sus decid admiterea ediției. [Rularea și reluarea pilotului](../../release-tools/README.md#pilotul-langgraph)
 
 ## Revizii distincte pentru aplicație și instrumentare
 
