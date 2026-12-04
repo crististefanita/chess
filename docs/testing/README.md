@@ -39,6 +39,7 @@ flowchart LR
 
 ### Guide groups
 
+- [Executable selectors by module](../../atf-tests/test-matrix.md) · choose the exact command and evidence source.
 - [Android verification](android/README.md) owns native replay, final review and upgrade procedures.
 - [Engine verification and studies](engine/README.md) links current Hard evidence, calibration, search experiments and puzzle curation.
 - [UI qualification](ui-promotion.md) and [documentation lifecycle](documentation-lifecycle.md) own admission and evidence retention.
@@ -69,573 +70,99 @@ Use the exact method and Extent assertion labels in the feature guide. [Game flo
 
 ## Engine and projection
 
-<details>
-<summary>Native Hard and Lite — measurement protocols</summary>
-
-- [Measured Native Hard status](engine/hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
-- [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
-- [Checked-frontier evidence](engine/search/native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.
-- [Four-profile diagnostic](engine/calibration/four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](engine/calibration/current-profile-calibration.md) retains its original 300-game scope and uncertainty.
-- [Lite opponent reliability and calibration](engine/calibration/lite-opponent.md) separates legal unscored engine moves from exact coaching, replays both bound-only stops and audits the predeclared pilot/final Elo design within 100 games.
-- [Separate anchor refresh](engine/calibration/four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
-- [Six-copy continuation study](engine/search/hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
-- [Decision-local cache reuse](engine/search/hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
-- [Training-060 curation](engine/puzzles/training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
-
-</details>
-
-<details>
-<summary>Opening and repertoire evidence</summary>
-
-Opening variety is governed by [OpeningVarietyTest](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): complete authored-pool coverage, native decisions for all levels, atomic persistence failures, legacy checkpoints, history and slot replacement. The same-position hint and final review must remain identical across game choices. A new audited game measures transfer quality separately from these deterministic component contracts.
-
-Repertoire changes need their own scope check: freeze the independently verified root and all offered PV plies, compare free opposing replies at H17/H19, preserve the existing horizon and node allowance, and include a context where the same piece move is sound. An exact-position correction must not be reported as a general search or Elo gain. [Native example and independent evidence](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
-
-</details>
-
-<details>
-<summary>Checks and limits — Engine and projection</summary>
-
-Check move legality, board projections, and catalog solutions in the JVM. Compare move sets against the independent chess.js oracle.
-
-<details>
-<summary>Rule and catalog checks, oracles, and regeneration commands</summary>
-
-`ChessComponentTest` checks the starting position, orientation, and legality against independent oracles. Cases include position counts for the first three plies, castling, en passant, promotion, and checkmate.
-
-`BoardPanelLayoutTest` verifies panel geometry for tall and short windows and taller labels. It calculates board size from the space left after measuring both labels.
-
-- `MainMenuLayoutTest` checks the order of the six chapter entries, their RO/EN labels, and scrolling in a short window. `QuestStepTest` checks the pieces and side to move before and after the defense, resumption, and navigation locking until solved. It also covers replaying an alternate mate from the catalog with its explanation, and returning to the reference line for old or invalid data.
-
-- `QuestCatalogTest` enumerates every legal move for all 500 puzzles and requires exactly one mating solution. One probe distinguishes check with a legal defense from checkmate.
-- Another checks stalemate, castling through check, and an en passant capture that would expose the mover's king. It compares the full move-set fingerprint with [`quest-oracle.yaml`](../../chess-core/src/main/resources/quest-oracle.yaml), produced by `chess.js` 1.4.0.
-
-`QuestCatalogTest` recalculates the strictly increasing Mate in 1 order from YAML and checks catalogs for repeated positions. Negative cases cover an alternative mate, an incorrect theme, a retired ID, a similar position with the same solution, and copies created by symmetry. `QuestProgressTest` verifies resumption after reordering and removal of a position without awarding credit for its replacement.
-
-`QuestHintTest` checks all 500 puzzles to ensure that the first tier reveals only the origin and the second reveals the destination validated by the engine. After the opponent's defense, the hint must use the next position. `QuestProgressTest` checks milestones after resumption and reordering, idempotent solves, and completion of a catalog of a different size.
-
-- `MateExplanationTest` compares the checking pieces and explanations of escape squares for all 500 puzzles with the fingerprint produced by chess.js. The `mate-101` and `mate-102` probes use catalog positions and check that they start in check, along with the hints and every legal defense. A separate probe requires a legal defense after a check that leaves the opponent legal moves.
-
-```powershell
-./scripts/update-mate-one-order.ps1 -ChessJs $chessJs
-```
-
-Set `$chessJs` to the CommonJS file from the extracted chess.js 1.4.0 package. The verifier reads the version from `package.json`. The independent engine runs in TMP, outside the APK. [chess.js](https://github.com/jhlywa/chess.js/tree/v1.4.0) · [Regenerating the order and evidence](../board/quest-curation.md#configuring-the-chapters)
-
-`MateInTwoCatalogTest` checks exactly 300 positions, the absence of an immediate mate, a single key move, every legal defense, and all mates in the resulting branches. The fingerprint calculated by Chess Lab must match the one chess.js produced independently.
-
-```powershell
-node scripts/verify-mate-in-two.cjs $chessJs chess-core/src/main/resources/mate-in-two.yaml chess-core/src/main/resources/mate-in-two.sha256
-```
-
-`MateInThreeCatalogTest` checks 200 positions with mate in exactly three, a unique first move, and all winning continuations after the first defense. It compares the fingerprint with the one calculated by chess.js 1.4.0.
-
-```powershell
-node scripts/verify-mate-in-three.cjs $chessJs chess-core/src/main/resources/mate-in-three.yaml chess-core/src/main/resources/mate-in-three.sha256
-```
-
-</details>
+[Rules, projections and independent oracles](../../chess-core/verification.md#engine-and-projection)
 
 ### Position legality invariants
 
-[VirtualLegalityComponentTest](../../atf-tests/src/test/java/ro/atf/chess/VirtualLegalityComponentTest.java)
-and [RayOccupancyComponentTest](../../atf-tests/src/test/java/ro/atf/chess/RayOccupancyComponentTest.java)
-provide eight component tests. They compare complete ordered legal and tactical
-move lists, check and outcome, repetition keys and resulting boards against the
-test-only [LegalityReferencePosition](../../atf-tests/src/test/java/ro/atf/chess/LegalityReferencePosition.java)
-and [LegalityReferenceRules](../../atf-tests/src/test/java/ro/atf/chess/LegalityReferenceRules.java),
-frozen from `800d1a527df3d8f094b2538767dcee82ed58cf8e`. This whole-position
-reference retains the earlier legality calculation independently of the
-optimized virtual-attack and occupancy path.
-
-Coverage includes known move-tree counts, seeded differential walks, parent
-immutability, rejected public moves, every promotion choice, both-color
-en passant and castling rook transfers. Ray controls cover the nearest blocker
-in every direction, empty rays and bits 0 and 63. Controlled YAML variants
-preserve accepted movement vectors and leap/ray modes. Every occupancy mask
-must equal the pieces on the final board. These are
-[rule-preservation contracts](../board/ai-quality.md#position-legality-and-occupancy);
-search quality and performance require their own evidence.
+[Legal positions and move-set checks](../../chess-core/verification.md#position-legality-invariants)
 
 ### Adaptive Hard budget
 
-`HardAdaptivePolicyTest` checks typed YAML keys, the base and maximum boundary,
-minimum complete depth, measured cache reuse, king-file risk, and isolation between
-decisions. A reserved exchange verification counts toward the same allowance.
-An actual nested proof test checks the final base nodes and the final maximum
-nodes, with and without the unresolved-exchange signal.
-`AiOpeningRegressionTest` retains the exposed-pawn capture and defended-pawn
-controls after a fifth ply completes. `MatchSetupTest` and
-`RookEndgameHistoryTest` check the configured maximum and legal results.
-The history probe replays a frozen sequence, so changing the search allowance
-does not generate a different fixture before the assertion.
-
-Use the current `hard-adaptive.yaml` when comparing fixed 100,000, fixed 200,000,
-and adaptive search. Compare every move from the same source and keep the full
-history. A higher budget can change the preferred move, so check the opposing
-reply and the resulting WDL with Stockfish. Report actual decisions, completed
-depths, nodes, and CPU time before interpreting the Elo estimate.
-The learned-ordering league uses its own frozen source and policy. Its Elo
-estimate belongs to that exact comparator.
+[Budget and tactical controls](../../chess-core/verification.md#adaptive-hard-budget)
 
 ### Hint integrity and shared opening play
 
-`HintFrontierTest` compares `…Nxc2+` through `Qxc2`, the initial bishop recapture,
-and two sound mating sacrifices with displaced-support counterexamples. Warm,
-cold, and disabled caches must agree after a narrow-window cutoff. YAML rejects
-more than 200,000 hint nodes, and actual public decisions count the initial
-horizons, tactical frontier, and common-depth comparison within that ceiling.
-
-`MatchHintTest`, `HintComparisonTest`, and `HintPreviewTest` require the bulb,
-comparison, destination tap, and replay to retain the same scored moves.
-Playback preserves the checkpoint and adds no unscored response. Comparison
-assertions distinguish the nominal completed horizon from its bounded frontier.
-
-`OpeningPlayTest` covers Basic, Advanced, and Hard from different human openings,
-rebranching, exact transpositions, lost castling rights, and the real exit from
-theory. Profile and review-only overrides keep their scopes. Every authored
-frame and whole documented continuation is replayed by the actual rules.
-
-[Hint frontier](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Opening contracts](../../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java) · [Web replay parity](../../atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java)
-
-`HintRecaptureRegressionTest` protects the forcing pawn/piece capture comparison, the preceding good hint, warm/cold/disabled cache identity, interrupted exchanges and bounded YAML. [Measured Caro–Kann correction](../board/ai-quality.md#carokann-hint-and-forcing-pawn-recapture-verification)
-
-`HintQueenRecaptureTest` protects the Italian developing queen attack, the legal pawn recapture, scoped seed/comparison cache, completed-budget fallback, manual-board/tap identity and sound queen offers. Disabling the allowance must reproduce the old first hint. [Measured Italian correction](../board/ai-quality.md#italian-queen-recapture-and-hint-continuity)
-
-`HintPinSupportTest` governs exact-score defensive ties, safe reinforcement of a relatively pinned minor, counterexamples, both colors, numerical precedence, preserved history and the shared manual/game hint path. The target stays H5 at 200k, with −21/−21 cp unchanged. [Sicilian audit](../board/ai-quality.md#sicilian-exact-ties-and-pin-reinforcement)
+[Legal hints and repertoire choices](../../chess-core/verification.md#hint-integrity-and-shared-opening-play)
 
 ### Offline hint collection
 
-`HintAuditSessionTest` validates the versioned plan, full-history resumption,
-trusted receipt anchors, actual material, unavailable ranks, and protected output
-with mocks. Its separately tagged benchmark records real short paths and
-same-position budget comparisons through one engine call per decision.
-The Extent report preserves source identity, checkpoints, FEN, offered and
-compared variants, reply facts, actual depths and nodes. [Run and interpretation](engine/hint-audit.md)
-
-`HardHintAuditedGameTest` binds native play, public hints and the bar at each checkpoint. `StockfishStudyAuditTest` rejects altered raw UCI, roots, histories, horizons and oracle identities. `HardHintStudyBenchmarkTest` publishes the recorded collection offline with separate integrity and chess-quality verdicts. [Paired audit and publication](engine/hard-hint-study.md)
+[Fixed-horizon and Node comparisons](../../chess-core/verification.md#offline-hint-collection)
 
 ### Native Hard game audit
 
-Every ply, including an opposing reply, requires the actual history-aware Hard analysis. Components reject missing or foreign receipts; the benchmark publisher replays evidence before Elo and Extent. [Protocol, command and interpretation](engine/hard-audit.md)
-
-Start another campaign only after a named candidate changes a retained failure through a general mechanism. First compare independent minimax and narrow/full TT bounds, cold/warm cache behavior, repetitions, legal evasions and interruption. Use puzzles to isolate the cause, preserving accepted stages, sound sacrifices and free defenses. Then freeze fresh related families before teacher scoring, and require complete-line and conversion evidence before a paired candidate–parent duel. Keep WDL/CP/mate diagnostics separate from ΔElo and retain unfinished games. Allocation savings alone do not qualify speed; extra frontier work with unchanged choices does not qualify stronger play. [Current priorities and consumed controls](../feedback/hard.md)
+[Native game receipt](../../chess-core/verification.md#native-hard-game-audit)
 
 ### Stockfish coaching and Android transport
 
-- [Stockfish qualification](../../web/stockfish.md#verification) separates components, real host transport, the pinned Web WASM and the actual Android APK. `ChessWebStockfishTransportTest` imports original Node assertion values and verdicts into Extent and rejects foreign or empty receipts. Shared provider validation does not make browser or host results into an Android device PASS. Native Hard remains the independent opponent.
-
-The shared [StockfishCoaching](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) facade and [StockfishTransport](../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) transport are separate from the Native opponent. Match, manual-board, opening and review requests must carry the full initial FEN/history, exact source/options and legal PVs. Free/played comparisons use one common completed depth, never mixed bounds or a partial MultiPV iteration. A longer PV is not a stronger move, a completed search is not an exhaustive proof, and the requested node cap is not actual consumed work.
-
-The component gate covers `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest`: exact histories, complete cohorts, cancellation, archive integrity and WDL perspective. A stalled Stockfish search must allow the independently scheduled Native opponent to finish with the same move, horizon and work. The compiled Web probe checks this boundary with the real Java opponent as well. Extent retains the actual run counts and assertions; components alone do not qualify Android rendering.
-
-`StockfishNativeTransportTest` is an explicit opt-in real-host probe, enabled with `chess.stockfish.executable` and an external `chess.stockfish.receipts` directory. Its one current PASS retains the actual host process transcript, validated hints/review and process-close outcome. The source, executable digest and raw `position`/`go`/`info`/`bestmove` remain auditable; the host binary does not stand in for the Android package.
-
-Android targets API 26 with `arm64-v8a`, `x86_64` and `armeabi-v7a`, using local Stockfish Lite 19 and its compatible pinned small NNUE data. Verify the [package manifest](../../android/app/src/main/assets/stockfish/manifest.json), per-ABI binary/source/data hashes, corresponding-source notices and [Gradle package guard](../../android/stockfish-package.gradle). Source compilation and lint pass for the current [opponent decision contract](engine/calibration/lite-opponent.md); the source licence and packaged recipe retain their pinned bytes. A newly signed package still needs its own bounded Android acceptance. The identified APK must start its packaged engine and exercise match/manual/opening/review behavior, cancellation and restart with raw UCI, assertions and captures; no emulator/device PASS is inferred from components or the host probe.
-
-Keep persistence scopes explicit: Web and Android journals durably resume complete per-ply external comparisons. Android's separate `stockfish-work` namespace is independent of the 64-entry RAM cache, diagnostic receipts and completed archives. `StockfishReviewPersistenceComponentTest` tests recovery, history/provider changes, corrupted evidence and rejected writes. `ReviewControlsLayoutTest` checks compact navigation geometry; the two-process native sanity separately observes packaged Lite and rendering at font 1.3. [APK review acceptance](android/apk-review.md) · [Provider and storage contract](../../web/stockfish.md#saved-analyses)
-
-</details>
+[Engine transport and coaching](../../chess-core/verification.md#stockfish-coaching-and-android-transport)
 
 ## Web engine parity
 
-<details>
-<summary>Checks and limits — Web engine parity</summary>
-
-`ChessWebRulesComponentTest` checks the engine and catalogs on the JVM. `ChessWebParityPublication` executes the same cases in the TeaVM worker for all resources used. Run the probe explicitly with the bundle from TMP. [Web build and probes](../../web/README.md)
-
-`PortableSha256Test` verifies standard SHA-256 vectors, block-padding boundaries, and identical proof-history and Game Review checkpoint IDs against the JDK reference. `ChessWebParityPublication` sends both IDs through the compiled worker and compares them with JVM output. `TeaVmPortabilityGovernanceTest` rejects provider discovery and dynamic class loading in production core sources, including a negative fixture. The release path must still compile the actual TeaVM bundle and run `ChessWebParityPublication`; JVM success alone does not qualify Web execution.
+[Browser contracts and commands](../../web/verification.md#web-engine-parity)
 
 ### Opening the Web menu
 
-`ChessWebShellTest` compares the Web title and groups with the APK resources. Navigation components simulate browser history, direct access to a section, and returning to the menu. Governance checks the public address in the README, and the sanity run starts at that link in a fresh profile. [Menu contract](../../web/README.md#main-menu-and-pieces)
-
-- For the initial color, `MatchSetupTest` and `ChessWebParityPublication#packagedWorkerResolvesAndSavesTheSharedColorChoices` use the same fixture with explicit outcomes for White, Black, and both random results. The report verifies the number of draws, orientation, turn, and color retention after reopening.
-- The test adapter also checks rejection of an AI reply from an expired revision. `ChessWebShellTest` compares the order and RO/EN option text with Android resources.
-
-`ChessWebStudyShellTest` checks the common rule and control structure. `ChessWebBoardSizingTest` evaluates the actual CSS expressions against ten independent fixtures for screen width, height, rail and text scale, including rejected arithmetic inputs. `BoardSizingGovernanceTest` checks the single sizing owner and the consumers' scroll policy. These components qualify the contract; they do not replace browser layout measurement.
-
-In Browser MCP, use Analysis board as the reference at the same viewport and text size. Compare Puzzles, AI, reopened Saved games and Openings at 360 × 640, 740 × 420 and 1280 × 900 CSS px. Measure the square, rail and controls before and after navigation. Standard AI and puzzle pages must not require document scrolling; explanations scroll in their own area. Preserve 48 px targets, all eight ranks and no horizontal overflow. [Sizing rule](../../web/README.md#the-board-in-puzzles-and-matches)
+[Initial menu and locale](../../web/verification.md#opening-the-web-menu)
 
 ### Menu and hint parity
 
-- `ChessWebShellTest` compares the home and game actions with Android and checks
-  import recovery on its own route. Name and Settings are the last home actions.
-- `ChessWebOptionsMenuTest` tests the real menu controller with simulated bounds,
-  viewport changes, keyboard input and focus. Include compact and desktop sizes,
-  130% text, a scrolled origin and long lists.
-- `HintReplayPresentationTest` checks the shared replay layout, independent line
-  cursors and the Android adapter. The selected history position is preserved.
-- [`HintArrowTest`](../../atf-tests/src/test/java/ro/atf/chess/HintArrowTest.java) checks the tip's actual position against the destination center for short and long horizontal, vertical, diagonal and knight moves, in both orientations and at different cell sizes. It compares the JVM model, Web SVG and mocked review Canvas on the same measured-cell cases, including odd-sized boards with rounded cell edges. The expected gap is 12% of the cell side; the Android adapter delegates to the tested model.
-- `WebUiParityGovernanceTest` requires RAG to cite these component checks and
-  the owning section. An unknown surface remains flagged for review.
-
-Use the MCP browser for the rendered Web check and Android for the native
-adapter. Keep those observations distinct from the offline component verdict.
+[Shared menu and hint controls](../../web/verification.md#menu-and-hint-parity)
 
 ### Shared board geometry
 
-The native panel, study SVG, review Canvas and inline AI analysis share one geometry contract. Inspect the [architecture atlas](../architecture.md#engine-and-platform-boundaries) before changing a platform adapter.
-
-- `HintArrowTest` compares the JVM model and real Web renderers with mocked bounds, including rounded cells and both orientations. Keep the complete assertion values and the 12% destination-center clearance.
-- `BoardPanelLayoutTest`, `MatchAnalysisParityTest` and `ChessWebBoardSizingTest` protect the usable square, analysis rail and stable board while navigating or resuming.
-- RAG cites these component checks and a focused Android/MCP observation for each registered geometry adapter. A citation is a plan, not a completed run.
-- Render only the affected flow at compact RO/EN, 130% text, with the same source position and cursor. Bind the signed APK and served bundle identities to their receipts; offline geometry does not certify rendered parity.
+[Board size and layout invariants](../../web/verification.md#shared-board-geometry)
 
 ### Controlling AI replies
 
-- Select `ChessWebParityPublication#packagedWorkerKeepsAiIdentityThroughManualControl` in the Maven command for the TeaVM bundle. `MatchControlsTest` and the worker read the same fixture for toggling control without a manual move and for a legal move played by the AI side.
-- The worker probe requires the same ID, slot, and checkpoint after reopening, rejects replies from expired revisions, and verifies the manual move's effect on the Elo estimate. `MatchLedgerTest` also checks classification when loading old saves.
-- [Maven command](../../web/README.md) · [Shared data](../../atf-tests/src/test/resources/match-automation-cases.json)
-
-- `MatchControlsTest` checks switch availability at the current position, in history, and after the game ends. `ChessWebShellTest` checks the RO and EN labels against Android resources.
-- A simulated clock and computation verify cancellation through `AbortSignal` and ignoring a result delivered after cancellation. In the UI sanity run, switch to manual mode on the AI's turn, make a legal move, and reopen the same slot.
-- Re-enable automation on the AI's turn and observe a single reply. [Game contract](../../web/README.md#ai-reply-control)
+[Manual takeover and result cancellation](../../web/verification.md#controlling-ai-replies)
 
 ### Analysis in the AI game
 
-Compare the same checkpoint and ply in the JVM and worker. Use native and browser probes for the rendered bar, lightbulb, and fixed board.
-
-`MatchCapturesTest` verifies the selected ply, both board orientations, seat ownership, AI captures, and restored history. The mocked `match-captures.test.mjs` checks all five capturable kinds, shared 48-unit silhouettes, APK-matched capture palette and 82% icon scale, grouped counts, RO/EN accessible labels, fixed top/bottom rows, and invalid or stale capture data. The style contract reads the native capture painter as its reference. These component checks run without an emulator.
-
-`AnalysisCaptureParityTest` applies that same capture projection to the manual study line and executes the mocked Web analysis controls under Extent. It checks the exact historical ply, opposing reply, flip, start, reload and replay clearing. Native `AnalysisActivity` uses `MatchCapturesView`, while the Web adapter uses `renderMatchCaptures`. The separate rendered APK/Web comparison still owns visual fit.
-
-`MatchSeatParityTest` checks the shared random-name roster independently of difficulty and executes the mocked Web seat cases under Extent. `MatchSetupTest` injects a bounded random draw, then verifies the selected name survives move play, checkpoint restore, store recreation, and both Saved and Finished rows; it rejects malformed names and proves two concurrent Basic matches plus Advanced and Hard retain distinct identities after store recreation. The packaged-worker list probe checks that Saved rows publish their names and that the same-level matches and all three levels retain their identities after a simulated browser refresh and resume. Together these components verify native and packaged-worker identity persistence, while retaining level-based fallback names for legacy checkpoints. The seat cases cover labels beside their capture rows, normal and flipped orientation, historical turn markers, RO/EN descriptions, long-name truncation, and fixed compact/wide row geometry. Rendered compact and wide receipts are still needed to close visual parity.
-
-`match-capture-rows.json` records one legal, manually played API 28 match
-through two AI captures and one human capture. The JVM projection, mocked Web
-renderer, and packaged TeaVM worker consume the same frame expectations at
-plies 13–16. The worker also checks board flip and reload;
-`ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames`
-writes a separate Extent assertion for each frame. This shared component
-evidence does not claim that the currently served Pages bundle renders the same UI.
-
-`publication-request.test.mjs` accepts exactly one static commit and manifest
-digest and rejects malformed, duplicate or substituted requests. The Pages
-workflow reads this validated request only when it changes on `main` and checks
-the complete static Git tree before deployment.
-
-`MatchHistorySelectionTest` verifies the single game-move cursor against fourteen shared cases. The Web component covers both wire formats, unchanged live announcements, history growth, branching and stale cursors. The compiled worker checks projection parity and orientation. In Browser MCP, step from Start through the first, intermediate and latest move at compact, landscape and desktop sizes; verify one label between the arrows, boundary cues and an unchanged board rectangle. The APK adapter uses the shared cursor in game mode and preserves the Analysis board's history strip.
-
-`NavigationGovernanceTest` registers the shared title, Back and navigation styling, the adapters that consume the line projection and the variant collections that must remain available. Component probes retain the Analysis board's complete history, both opening and calculated-line branches, and puzzle hint/Danger controls. A rendered Web check visits Games, Puzzles, Openings and Analysis board, including their contextual Back path; it must not infer Android rendering from Web captures.
-
-`ReplayBoardLayoutTest` checks the native source-side contract, fixed controls,
-long explanations, resizing and missing geometry. `ChessWebStudyShellTest#replayChromeKeepsFixedSlots`
-publishes the CSS chrome checks in Extent; mocked owners separately exercise
-capture before hiding the source, independent branches, stepping and reopening.
-For Browser MCP, open Calculated line, Mating line and an Analysis preview on
-each profile above. Compare the source and replay sides, then every board and
-arrow rectangle after Next, Previous, a branch change and return. Record the
-document height, dialog scroll range and embedded captures. The explanation
-may scroll; the board and controls remain fixed. Native compilation and pure
-layout components prepare APK parity but do not qualify Android rendering.
-[Shared replay contract](../board/README.md#source-sized-replay)
+[Analysis and history on the live board](../../web/verification.md#analysis-in-the-ai-game)
 
 ### Native source-sized replay sanity
 
-Use the [Android replay guide](android/android-replay.md#source-sized-replay-and-enlarged-text) for device projection, profile selection and Extent receipt validation.
-
-<details>
-<summary>Shared cases, screens, and receipts</summary>
-
-Select `MatchAnalysisParityTest` and
-`ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` in the
-Maven command for the TeaVM bundle. The shared cases fix the checkpoint and the
-displayed ply. Each case also declares its opening choice; start the match with
-that choice before comparing its versioned checkpoint. This prevents a fixture
-from expecting opening provenance that the test did not create. Compare the option after restoration, White's evaluation, the
-mating line from the historical position, and the terminal state.
-[Maven command](../../web/README.md) · [Shared data](../../atf-tests/src/test/resources/match-analysis-cases.json)
-
-`ChessWebShellTest` exercises switching positions during computation and
-rejecting a hint that is no longer legal in the displayed position in Node.
-A worker mock tracks the state of the bar, clearing the selection once, and
-line replay. The off-book position and the mate case compare the analysis
-result in the game and on the Analysis board.
-
-- In the UI probe, open the main menu with an analysis already imported. The title remains alone in the header, and analysis can be opened from the import area.
-- Start a game with the checkbox cleared and verify that the panel is absent. Start another with analysis enabled and compare the bar and board rectangles at the starting position.
-- Trigger the hint button in the history row and step one ply in the preview, then check the position and focus restoration. Compare source and replay sides for **Calculated line**, puzzle replay and Analysis board at 360 × 640, 1280 × 900 and 740 × 420 CSS px. Verify 64 square cells, visible controls, no horizontal overflow and a new source measurement on reopening. Components cover capture before hiding the meter, invalid geometry and stepping without recapture. After reopening the game, verify the saved checkbox, orientation, and layout at larger text size.
-- [Web contract](../../web/README.md#analysis-in-an-ai-match)
-
-- For the paired RO/EN probe, start from the same game after **1.e4 e5**.
-  Select position 1/2 and verify the left bar, the +0.05 evaluation for
-  White, and the hint **…Nc6**. Replay steps 0 → 1 → 2 → 1 on the variation board.
-  Close at 1/2 and reopen the same slot at 2/2. The bar reads +0.19 for White.
-  On the Web, the probe also verified the new hint **Nf3**.
-
-| Adapter | Compact profile, 1.3× text | Probe and evidence |
-|---|---|---|
-| Android | 720 × 1280, 320 dpi | `-AnalysisOnly -CompactMatchAnalysisOnly` checks the isolated APK during development. For a release, add `-Distribution -SourceCommit <sha>` to check the exact signed APK. Both probes run setup and an actual restart in RO and EN. `AndroidSanityPublication#publishCompactMatchAnalysisSanity` verifies receipts and captures. |
-| Web | 360 × 640 CSS px | The MCP browser measures the board and saves captures in history, replay, return, and resumption. `ChessWebMatchAnalysisPublication` ties both languages to the run, revision, and runtime. |
-
-The Web publisher receives the receipts directory through
-`-Dchess.web.match.browser`, the runtime directory through
-`-Dchess.web.match.runtime`, and the execution values through
-`-Dchess.web.match.runId` and `-Dchess.web.match.source`. Choose a new HTML
-file through `-Dchess.web.match.extent`. Negative tests check substituted
-receipts, distorted coordinates, and deviations from the common line.
-
-- Compare the board before and after using the arrows, on returning from the
-  preview, and after reopening the slot. For the APK, verify the largest square
-  after measuring the usable space without the system bars and reserving room
-  for players and controls. The measured Android profile leaves a 694 × 665 px
-  rectangle for the board after reserving the evaluation bar and gap. The 665 px
-  side (332.5 dp) reaches the height limit. The Web follows the shared Analysis
-  board reference instead of the native geometry. Its 8 px rail and 5 px gap
-  remain alongside the full square. Compare the Web result with Analysis at
-  the same viewport and text size. The hint retains a 48 px target; on short
-  pages, keep it in the viewport without changing the square. **Mate in 1** keeps its
-  rectangle after solving, Next, and Back.
-
-</details>
+[Source-sized native and Web replay](../../web/verification.md#native-source-sized-replay-sanity)
 
 ### Updating the Web bundle
 
-In the component test, verify that the addresses in `index.html` point to the
-same version for all styles and the entry module, including after a change to
-a single file. Follow the relative imports and worker through to the TeaVM engine
-in the version directory. A bundle with the same manifest must have the same
-runtime address. [Bundle diagram](../../web/README.md#web-bundle-identity)
-
-- For sanity in the MCP browser, keep a profile that opened the previous release and has a saved game. After publication, reload normally from the README link with the cache enabled.
-- Verify the addresses actually requested, slot resumption, and that the bar and hint button work. In Extent, record the revision, runtime directory, checkpoint, and captures.
-- Identify the Actions deployment using the exact static commit and runtime manifest. An HTTP probe bypasses cache to verify the bytes served for each file. [Web publication](../../web/parity.md#publishing-the-link)
-
-The same-tab migration probe reopened the slot on the public site with the
-styles and module from the same version. The hint button indicated e2–e4.
-The local probe with the cache enabled also kept the position after 1.e4 Nc6
-before requesting a new hint.
+[Bundle packaging and integrity](../../web/verification.md#updating-the-web-bundle)
 
 ### Board orientation in a game
 
-- `MatchControlsTest` verifies that the action is available in a game and in history. `MatchStoreTest` and `ChessWebParityPublication#packagedWorkerPreservesTheMatchWhenFlipping` use the same fixture for preserving the position, history, and orientation upon reopening.
-- The worker rejects a pending reply from the old revision. `ChessWebShellTest` uses a simulated clock to verify that the old schedule is replaced by a single reply at the current revision.
-- [Verification command](../../web/README.md#the-chess-lab-engine-in-the-browser)
-
-- In the UI probe, open a game, return to a historical ply, and select **Flip board**. Compare the corners, turn, ply, and board rectangle.
-- Verify that focus returns to the header button and check the orientation after reopening. The archive fixture checks the new slot's orientation on continuation and the original perspective when reopening the archive.
-- [Game behavior](../../web/README.md#ai-match)
+[Player color and board orientation](../../web/verification.md#board-orientation-in-a-game)
 
 ### Saved games, archive, and continuation
 
-Use components for slot and archive state, continuation, graph selection, and logical focus. Keep real UI probes for rendering and assistive technology.
-
-<details>
-<summary>Storage, navigation, and focus checks</summary>
-
-`MatchStoreTest`, `MatchLedgerTest`, and `MatchLedgerPreferencesTest` check migration, order, retention, and slot selection. Cases cover overwriting the active slot, a separate continuation from the archive, and refusal when all slots are occupied. `ChessWebLedgerPublication` checks the library after reloading, checkpoints, and Edge captures. [Web probes](../../web/README.md#saved-and-finished-matches)
-
-`MatchListsProjectionTest` crosses both ten-entry limits in one durable snapshot: the eleventh active game replaces the oldest slot, a completed game leaves Saved, and the eleventh result removes only the oldest archive. It reopens storage and checks the shared list entries without an emulator. With `chess.web.bundle`, a packaged-worker test repeats both eleven-entry boundaries and verifies the Web Saved and Finished projections after reload.
-
-`ChessWebMatchListPresentationTest` checks the opponent label for every AI level in both languages without a browser. `ChessWebMatchListPlaywrightE2e` keeps one rendered flow: open both lists, finish a local match, reload the archived board, and navigate Analysis board history at a compact viewport. It records actions, measured fit, screenshots, point assertions, source commit, and bundle hash in one Extent report. Use the official J0 Reporting and Test Kit JAR/POM contracts; the J1 `atf-ui` and `atf-debug-ui` source modules are reference implementations until their own binary distribution is qualified. The Debug UI is a read-only inspector for an existing report, not an E2E runner. [Run command](../../web/README.md#saved-and-finished-matches)
-
-`MatchLedgerReviewTest` checks persistence of analysis and the resume position per archive entry, rejection of a checkpoint or cache from another game, migration of a single result, and complete eviction. `ChessWebArchiveReviewsPublication` validates two worker-calculated reviews, the positions restored after reload, and captures from the same run. [Resuming archived analysis](../../web/README.md#resuming-an-archived-match-review)
-
-- `ArchivedReviewContinuationTest` checks the exact position in history, the separate slot, a full library, and a single AI reply on resumption. `ChessWebArchiveContinuationPublication` compares browser evidence with the original checkpoint, analysis, and resume position, including after a move in the new game.
-- Android keeps the native probe for continuing from the archive under `-GameReviewOnly`. [Continuing from Game Review](../../web/README.md#continuing-from-game-review)
-
-- `GameReviewGraphParityTest` uses the 185-ply game from the APK and separately verified control positions. On the JVM, it checks point 184 at native geometry and at two Web widths, both endpoints, the original Staunton pieces, and capture dimensions.
-- Android sanity keeps native touch and rendering checks. `ChessWebReviewGraphPublication` requires coordinates sent from the UI to the worker, the board position, the visible row, and the archive marker after reloading.
-- [Game Review graph](../../web/README.md#game-review-graph)
-
-- `ChessWebReviewAccessibilityTest` checks focus destinations, history bounds, and required scrolling in Node. `GameReviewSessionTest` checks returning to the played position after **Why?**.
-- `MatchAnalysisCacheComponentTest` verifies completed-only analysis reuse, exact source identity for playable hints, cursor reset, invalidation, incomplete-work rejection, and LRU eviction without a browser or emulator. `ChessWebReviewPresentationTest` runs the grade-color and final-action component contracts in Node and reports the assertions through Extent. `NavigationGovernanceTest` checks that both Web and Android adapters consult this cache before searching, retain the source position used by playable hints, and release it at the proper boundary.
-- The Edge sanity run keeps the Tab, arrow-key, and visible focus return probe at 1.3× font scale. The compact Android RO/EN baseline verifies fit and position retention.
-- [Keyboard controls in Game Review](../../web/README.md#keyboard-navigation-in-game-review) · [Compact replay](#shared-replay-on-a-compact-screen)
-
-For screen readers, `ChessWebReviewAccessibilityTest` checks RO/EN text, graph bounds, and the source of each announcement. The sanity run tracks the graph value, selected row, and return from **Why?**. Extent identifies the source of each observation, such as the Chromium tree, an Android event, or a request to the speech synthesizer. [Web screen reader](../../web/README.md#screen-readers-in-game-review) · [TalkBack probe](#talkback-probe)
-
-On Android, `-MatchMenusOnly` verifies the lists and opening saved and finished rows. `-GameReviewOnly` checks an alternative move in the continuation and retention of the archive entry. [Game and history](#game-and-history)
-
-</details>
+[Storage and continuation](../../web/verification.md#saved-games-archive-and-continuation)
 
 ### Web Study
 
-The component tests simulate the board, storage, and timer. They check arrow geometry in both orientations, RO/EN labels from the APK resources, access to long explanations, focus, history, resumption of a defense, and replies delayed until after the screen closes.
-
-`ChessWebStudyShellTest` also runs the compiled worker when it receives `-Dchess.study.bundle`. The Extent report records opening the six chapters, the RO/EN opening catalog, the analysis position, Game Review isolation, and refusal to continue when all ten slots are occupied. [Study controls](../../web/README.md#study)
+[Study routes](../../web/verification.md#web-study)
 
 ### Resuming Game Review on Android and the Web
 
-- `GameReviewSessionTest` checks ply selection, both branches, the bookmark, and rejection of expired commands. `ChessGameSessionTest` checks the restored position and analysis of an unfinished line.
-- Edge probes use the compiled bundle for import, new analysis, and a real reload. The Extent publisher verifies moves, the analysis cache, bundle identity, and captures.
-- [Run commands](../../web/README.md#game-review)
-
-</details>
+[Durable review resumption](../../web/verification.md#resuming-game-review-on-android-and-the-web)
 
 ## Tactics and scoring
 
-<details>
-<summary>Checks and limits — Tactics and scoring</summary>
-
-- `QuestRewardsTest` checks the streak across chapters, the bonus cap, restoration of an assisted attempt, previous scores, and totals. `TacticsCatalogTest` checks the unique key move, absence of an immediate mate, continuity of IDs, and gains that withstand legal replies at the end of the line.
-- `QuestPayoffTest` checks resuming from intermediate stages, captures, the alternative ending, and restoring older solutions. The YAML gives the provenance of the positions.
-- The fingerprint contains the key move and material gain recalculated by chess.js.
-
-- `QuestDefenseStudyTest` checks every study in the [explanation catalog](../../chess-core/src/main/resources/quest-defense-studies.yaml). It checks the key move, legal reply, language, board material balance, and compatibility with saved progress.
-- The `measuresHardOnReviewedDefensesWithoutGivingItTheLesson` probe measures key moves and subsequent moves separately. For each fixed position, the engine receives only the board and the Hard profile.
-- Agreement with the study line remains a measurement, while legality and the cap are assertions.
-
-For Tactics explanations, run `run-android-sanity.ps1 -TacticsExplanationOnly` with the ADB parameters in [Android sanity](#android-sanity). From the board, the probe opens the normal replay for `tactic-002` and the study with the `…Kg8` reply for `tactic-043`. It verifies navigation, displayed material, and retention of points after closing.
-
-Publish `android-tactics-explanation.html` with `-Dtest=AndroidSanityPublication#publishTacticsExplanationSanity` and `-Dchess.android.receipt=<run-directory>/tactics-explanation.txt`. Extent includes the captures and checks the run ID, receipt, and PNG fingerprints reported by instrumentation.
-
-- For the last move in `training-069`, run `-TrainingFinishOnly`. `QuestPayoffTest` checks the immediate objective, the legal line after `Rd8+`, and scoring exactly once.
-- Sanity checks access to the explanation after check, replay on the board, progress retention, and reopening the explanation after solving. Publish the report with `-Dtest=AndroidSanityPublication#publishTrainingFinishSanity` and the `training-finish.txt` receipt.
-
-```powershell
-node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/tactics.yaml chess-core/src/main/resources/tactics.sha256
-```
-
-</details>
+[Legal scoring, rewards and exact goals](engine/puzzles/verification.md#tactics-and-scoring)
 
 ## Resuming puzzle explanations
 
-<details>
-<summary>Checks and limits — Resuming puzzle explanations</summary>
-
-[QuestReplayTest](../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
-uses catalog positions to verify the saved ply in Mate in 2, every frame in
-both directions in Mate in 3, and the exact award of 10 points.
-
-The native probe keeps checks for the controls at larger font size, opening
-after the saved defense, board rotation, piece pixels, and progress after
-closing the explanation. Even when two moves end on the same square, the
-piece positions distinguish the defense from the final frame.
-
-- On Android 9, at 720 × 1280 logical and 320 dpi, the UI Automation screenshot can crop the physical 1080 × 1920 frame. The probe checks the board and controls in the window, then uses the full frame and checks all four board corners in the PNG.
-- At native 1080 × 1920, it uses UI Automation. Both runs use a 1.3× font scale.
-- The replayDisplay receipt records the profile and capture source. [Geometry test](../../atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java)
-
-</details>
+[Continuation, explanations and hints](engine/puzzles/verification.md#resuming-puzzle-explanations)
 
 ## Puzzle progress
 
-<details>
-<summary>Checks and limits — Puzzle progress</summary>
-
-Check scoring, navigation, saved progress, and chapter geometry in the JVM. Keep native probes for the rendered board, controls, and saved state across process restart.
-
-<details>
-<summary>Chapter suites, native probes, and catalog checks</summary>
-
-`AppLanguagePreferenceTest` verifies the default selection, language
-persistence, and a rejected write. `MainMenuLayoutTest` pins **Settings** in
-the Profile group. The `-PuzzleUxOnly` probe selects both languages in the
-selector, reopens the menu, and checks **Openings** after switching, with
-the game, profile, and progress preserved.
-
-- `QuestHintTest` covers piece → move → explanation. `PuzzleExplainLayoutTest`
-  checks the explanation structure, 48 dp controls, and space reserved for
-  **Danger**. The hint bulb, arrow, and book distinguish the three actions
-  on screen. The explanation puts the title and exit in the header. The move
-  and evidence scroll beneath the fixed board. The `-PuzzleMateReplayOnly` and
-  `-PuzzleDangerOnly` probes keep native checks of the line and marker.
-
-- The six chapter headers show chapter points and the global streak once two consecutive puzzles have been solved. The arrows and hint button sit under the board.
-- The header menu shows options in the same area, preserving the board position and side length. **Flip board** changes the orientation, and **Main menu** preserves the puzzle, ply, and rewards before returning to the main screen.
-- The system **Back** command closes the options first. From the game screen, it returns to **Puzzles**.
-- Details can scroll. The reserved area keeps one status row and room for options so that the board uses the full width when it fits.
-
-| Probe | Contract covered |
-|---|---|
-| `PuzzleChromeLayoutTest` | Compact score height at 280/320 dp, measured one- or two-line fallback, and preserved 48 dp footer targets. |
-| `PuzzleChromePresentationComponentTest` | Android/Web score clipping, compact lamp glyphs and unchanged 48 dp touch targets. |
-| Android sanity with `-PuzzleUxOnly` | Checks all six chapters in Romanian and English. Opens options, flips the board, and returns with progress preserved. Checks board geometry and control locking at bounds, during a reply, or before a solve. |
-
-- Run `-PuzzleUxOnly -PuzzleLanguage ro` at 720 × 1280 and 320 dpi and `-PuzzleUxOnly -PuzzleLanguage en` at 1080 × 1920 and 440 dpi, both at a 1.3× font scale. Publish the six checkpoints from each run with `AndroidSanityPublication#publishPuzzleUxSanity`.
-- Extent ties each comparison and embedded capture to the native receipt. The identifiers `puzzle_options`, `puzzle_flip_board`, `puzzle_main_menu`, `puzzle_points`, `puzzle_streak`, `quest_previous`, and `quest_next` let you check the controls through the accessibility tree.
-
-`BoardPanelLayoutTest` checks the maximum width of the game and replay boards
-at four widths, plus a short window and larger text. The Android probe
-`-PuzzleDangerOnly` compares the game, puzzle, and explanation in the same window.
-
-- `QuestDangerTest` checks mate in the final position, captures for both colors, a recapture that cancels the gain, stalemate, a pinned piece, and en passant. On Android, `-PuzzleDangerOnly` checks activation on request, hiding the marker when navigating, the accessible reason, and points retention.
-- Publish the `puzzle-danger.txt` receipt through `AndroidSanityPublication#publishPuzzleDangerSanity`. Extent ties the assertions and captures to the same run and APK.
-
-- `QuestStoreTest` uses the production store with in-memory preferences. It checks resuming the cursor by ID in **Tactics** and **Tactical training**, solving without duplicate points, the shared streak, and separate totals.
-- It covers legacy preferences and retry after a rejected write. `QuestProgressTest` checks the next unsolved puzzle after the catalog grows.
-
-- `QuestCatalogTest` checks 1,238 distinct public positions and 24 independent positions. `TacticsCatalogTest` checks the material proof for the 114 Tactical training exercises and the independent set.
-- `MainMenuLayoutTest` checks titles and totals. `ChessComponentSuite` runs without an emulator.
-- `DocumentationGovernanceTest` and `ReleaseGovernanceTest` verify local links, the version, and the download section.
-
-When the material catalog changes, run the key and fingerprint verification for each affected chapter. The verifier also reconstructs the lines published in `payoff-line`, including legal replies after the last move. The fingerprint continues to track the key move and the result at a three-ply horizon.
-
-```powershell
-node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/training.yaml chess-core/src/main/resources/training.sha256
-node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-transfer-holdout.yaml atf-tests/src/test/resources/tactical-transfer-holdout.sha256
-node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezzo.yaml chess-core/src/main/resources/intermezzo.sha256
-```
-
-</details>
-
-</details>
+[Local progress and migration](engine/puzzles/verification.md#puzzle-progress)
 
 ## JVM suites
 
-Use the default entry point for offline checks. Select a suite for a boundary, or run the exact method when a change affects one contract.
-
-<details>
-<summary>Shift-left comparison and coaching evidence</summary>
-
-- **Compare A/B/C on the same fixtures.** Run the live suite, the candidate with existing checks, and the candidate with direct units. Keep one boundary check per deployed adapter. [MatchStore example](../../atf-tests/README.md#persistence-coverage)
-- **Measure the same production bytecode.** Use fresh JaCoCo execution files and matching class bytes. Report scoped line and branch counters, expected negative mutations, and exception cases separately. [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
-- **Audit coaching work.** `CoachingProofTest`, `CoachingProofOracleTest` and `CoachingStabilityTest` cover forcing chains, reserve accounting, interruption, cache and root selection. Record ordinary nodes and the proof receipt separately.
-- **Preserve provenance.** Old journals retain their recorded shape. Completed tactical checks and independent Stockfish or Elo measurements each support their own conclusion.
-
-</details>
-
-| JUnit entry point | What it checks |
-|---|---|
-| `ChessComponentSuite` | Rules, positions and puzzles, progress, games, openings, hints, and geometry verified in the JVM. Includes Web accessibility contracts run through Node.js. Runs offline. |
-| `ChessGovernanceSuite` | Production source boundaries, suite inventory, Extent results and diagnostics, local documentation links, AI policy, and release qualification. |
-| `ChessDiagramGovernanceSuite` | Focused Markdown/diagram subset in its own package, through the public audit API. Its twelve methods still belong only to the primary `ChessGovernanceSuite`; do not combine this subset with its parent to count another execution. |
-| `ChessBenchmarkSuite` | Stockfish, the offline league, and the Elo anchor. Each probe starts when given its documented inputs. |
-| `ChessJvmSuite` | The default Maven entry point. Runs components and governance; evidence-backed benchmarks stay opt-in. |
+[Suite selectors and Extent commands](../../atf-tests/test-matrix.md#jvm-suites)
 
 ### External-evidence gates
 
-`ChessJvmSuite` excludes benchmark-tagged methods, so a clean Maven run never tries to open a developer's external study directory. In `ChessBenchmarkSuite`, receipt-backed probes are enabled only when their evidence output property is nonblank; with no directory they appear as skipped, not as passing assertions. Once enabled, the probe still requires its separately pinned revision and digest properties and fails on missing, foreign, or altered receipts.
-
-| Probe | Opt-in property |
-|---|---|
-| Hard hint audit | `chess.hardHintStudy.output` |
-| Hard league publication | `chess.hardLeague.output` |
-| Native puzzle study | `chess.puzzleStudy.output` |
-| Hint-audit collection | `chess.hintAudit.output` |
-| Learning archive and postgame audit | `chess.learning.output` |
-
-`SuiteGovernanceTest` verifies the default/benchmark suite boundary and these input gates. The targeted clean-input run also invokes the receipt-backed classes without properties and asserts that their benchmark cases are skipped. The individual study protocols own the additional revision and digest arguments.
-
-From the TMP copy, with JDK 21, Maven, and Node.js available on PATH, run the suite you need. Allocate `$mavenRepo` separately in each parallel checkout. [Private repository setup](../../release-tools/README.md#build-and-commands)
-
-```powershell
-mvn @mavenRepo test "-Dchess.extent=$workRoot/jvm.html"
-mvn @mavenRepo test '-Dtest=ChessComponentSuite' "-Dchess.extent=$workRoot/components.html"
-mvn @mavenRepo test '-Dtest=ChessGovernanceSuite' "-Dchess.extent=$workRoot/governance.html"
-```
-
-- In the IDE, run the suite class as a JUnit test. For a single case, use its class or method directly, for example `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.
-- Use a fresh Extent file for each run. `ChessJvmSuite` is the safe default report and excludes every `benchmark`-tagged test. Run `ChessBenchmarkSuite` separately with its documented inputs to collect or replay external evidence.
-- [JUnit entry points](../../atf-tests/src/test/java/ro/atf/chess/suites)
-
-JUnit marks external-evidence probes skipped when their output/receipt directory is absent; the gate is attached to each evidence-backed class or method and verified by `SuiteGovernanceTest`. Supplying an output path opts into the probe, after which missing or changed receipts fail normally. The default Maven run never executes benchmark-tagged methods. [Setting up Stockfish, the league, and the Elo anchor](../board/ai-quality.md#checks-for-every-change)
-
-`AiLeagueBenchmarkTest` plays the 72 league games in a pool of at most three workers and independently verifies replay of each result. Use a fresh TSV path in `-Dchess.league` and a fresh Extent report. This covers concurrent searches and retention of each game's checkpoints.
-
-- `HardQuestTransferBenchmarkTest` runs in `ChessBenchmarkSuite`. One probe requires the correct solution for every public and independent puzzle, using the position and objective.
-- The other measures the Hard opponent's decision using only the position. Extent shows chapter totals, misses, and compliance with the cap.
-- The threshold of 39 in Tactical training applies to the 48 IDs in the frozen set. [Regression thresholds](../../atf-tests/src/test/resources/hard-quest-transfer.yaml)
-
-- `SuiteGovernanceTest` compares the plans discovered by JUnit. Each audited JVM method belongs to one primary suite.
-- Android and TalkBack receipt publication have explicit entry points. `DocumentationGovernanceTest` checks local files and Markdown anchors, including those in feedback.
-
-- **RAG CLI.** [RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) runs the compiled CLI in separate JVMs and PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`). Legacy stdout and stderr code pages must still produce valid UTF-8 bytes.
-- **RAG evidence.** Valid Unicode fixtures preserve citation hashes. Invalid workspaces, missing anchors and malformed input fail without a success receipt. Extent retains the command, exit result and original stdout/stderr bytes.
-
-Puzzle auditing retains the actual search from the same call and distinguishes repertoire from adaptive ceilings, with negative tests and frozen accuracy floors. [Contract and interpretation](engine/hard-audit.md#position-only-puzzle-audit)
+[Opt-in inputs and fail-closed admission](../../atf-tests/test-matrix.md#external-evidence-gates)
 
 ## Test changes against a Git baseline
 
@@ -706,317 +233,48 @@ flowchart LR
 
 ## Android Sanity
 
-Reserve an emulator for contracts that require Android. For release qualification, match the native receipts to the candidate APK and device.
-
-<details>
-<summary>Setup, phase receipts, and negative checks</summary>
-
-- Chess Lab supports API 26 and later. The game and lessons use system navigation on API 26–32 and the platform callback from API 33.
-- After a Hard move, the analysis probe sends the Android Back command and checks that the menu reopens with the game preserved. Lint checks APK APIs and resources.
-
-- Verify compatibility of the sources packaged in the app separately.
-  Run `gradlew.bat :app:lintDebug` from `android` in TMP. Maven verifies the
-  engine on JDK 21. The Gradle build and lint answer different questions about
-  compilation and the minimum API. The native probe confirms the behavior.
-
-For qualification, use a reserved, clean emulator. In the TMP copy, set
-`ANDROID_HOME` to SDK 36, load the signing identity, and build the distribution
-APK and its instrumentation.
-[Signing and qualification](../release/README.md#qualification-and-publication)
-
-```powershell
-Push-Location android
-.\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
-Pop-Location
-./scripts/run-android-sanity.ps1 -Adb adb -Serial <serial> -LeaseFile <registru-rezervare> -Distribution -SourceCommit <sha>
-```
-
-The runner rejects an existing installation of the distribution package.
-Use the shared reservation register on shared devices. The variant with a
-different application ID remains a development probe and cannot qualify the APK.
-
-1. The first instrumentation phase checks the menu, color, both hint tiers, and layout in Romanian at a 1.3× font scale. It solves two Tactics positions and advances to the second unsolved Tactical training position. In Mate in 2 it observes the move before the defense and the pause of at least 650 ms. In Mate in 3 it closes the board with the second defense pending.
-2. The runner stops the process. The second instrumentation phase checks the pending reply, the five-solve milestone, the restored position and points in Tactics, and resumption of the second unsolved Tactical training puzzle.
-3. Extent requires a common run ID and distinct PIDs for the five phases. It verifies the 58 ID–label pairs in `prepare`, the 26 comparisons in `restore`, and the game receipts. The diagnostic appears next to the native comparison.
-
-When changing instrumentation, synchronize the `prepare` inventory and per-phase assertion counts with `AndroidSanityPublication`. To regenerate the report, copy the native evidence into a fresh directory and run `-Dtest=AndroidSanityPublication#publishBoardSanity` with `-Dchess.android.receipt=<run-directory>/prepare.txt` and `-Dchess.android.runId=<runId>`. Read `runId` from `execution.json`.
-
-`AndroidReceiptTest` verifies offline that all 58 assertions render and that a missing assertion, duplicate ID, substituted label, and phase from a different run are rejected. The resume probe also checks rejection of a foreign Tactical training label while keeping the total unchanged.
-
-</details>
+[Native phases and receipt publication](android/sanity.md#android-sanity)
 
 ## Upgrading saved progress
 
-Exercise legacy records, retention and write failures in JVM components. Use the [signed progress-upgrade procedure](android/progress-upgrade.md#signed-upgrade-probe) when the contract spans two installed APK versions.
+[Release upgrade verification](android/sanity.md#upgrading-saved-progress)
 
 ## Analysis board from a game
 
-<details>
-<summary>Checks and limits — Analysis board from a game</summary>
-
-- `AnalysisLineTest` and the TeaVM worker read `contextual-analysis.json`. The cases fix the checkpoint, visible ply, and orientation for an AI game, an archive entry after resignation, and a checkmate position.
-- They check branching, rejection of an invalid cursor, and retention of the source. The component test with mocks checks returning to the game and opening control, keeping the independent study bookmark, and ignoring replies delayed until after exit.
-- [APK–Web contracts](../../web/parity.md#contracts-and-checks)
-
-Run from the TMP copy with `$site` from the Web build.
-
-```powershell
-mvn -B -ntp -pl atf-tests -am test '-Dtest=AnalysisLineTest,ChessWebAnalysisStudyTest,ChessWebStudyShellTest#packagedWorkerSharesTheContextualAnalysisCasesWithTheJvm' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.study.bundle=$site" "-Dchess.extent=$report"
-```
-
-In sanity, open a game at a historical move, open the Analysis board, and return. Check the cursor, orientation, and focus. Legality and persistence cases remain in components. [Analysis board on the Web](../../web/README.md#study)
-
-</details>
+[Position import and controls](../../chess-core/ui-verification.md#analysis-board-from-a-game)
 
 ## Openings
 
-<details>
-<summary>Checks and limits — Openings</summary>
-
-- `OpeningCatalogTest` checks playthrough for both colors, distinct final positions, and recognition of new lines in the ECO index. `OpeningLessonTest` checks a single ply per press, the pause before a reply, and replay from history.
-- `MatchAiGovernanceTest` checks Stockfish comparison positions for every lesson. In the English and Nimzo-Indian, the new positions measure Black's reply before the knight retreat and the exchange on c3, respectively.
-- In the Catalan and Alapin, comparison starts with White to move after the last reply in the lesson.
-
-- For APK–Web visual parity, `OpeningLessonTest` checks the board side length, the two-column threshold, and fit after measuring labels. `ChessWebOpeningStudyTest` checks hint tiers and the display contract without a browser.
-- The opening display components also require the score, bar and first recommendation from one completed result. They count analysis requests while cycling, hiding and showing AI; reject a late result after leaving and returning to the same frame; preserve lesson cues; and cover pending, failed and empty results. These mocked checks do not certify Android rendering.
-- `BoardSizingGovernanceTest` binds the compact Web media threshold to `OpeningLessonLayout.sidePanelBreakpoint()` and requires an internal details scroller. One Playwright E2E then checks the actual 740 × 420, 130% EN/RO lesson: no document overflow, both captions, adjacent details, a square within 2 px of the native model, stable geometry across Next/Previous, and embedded screenshots. Its report records the browser, source commit, bundle hash, actions and point assertions. This Web control does not replace the separate signed-APK capture.
-
-```powershell
-mvn -B -ntp -pl atf-tests -am test '-Dtest=OpeningLessonTest,BoardSizingGovernanceTest,ChessWebOpeningStudyTest,ChessWebOpeningLandscapePlaywrightE2e' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.web.playwright.browser=$edge" "-Dchess.web.playwright.source=$sourceCommit" "-Dchess.web.opening.extent=$openingExtent" "-Dchess.extent=$componentExtent"
-```
-- In sanity, open Italian Game C54 as White at `0 / 12`, then reveal `e2–e4`. Repeat at a 1.3× font scale on a compact 360 × 640 logical-unit profile and a 1280 × 900 landscape profile.
-- The target side lengths are 288 and 592 units. Compare board position before and after the hint, the outline on `e2`, complete text, and controls measuring at least 48 units.
-- Record Android density and usable area, the Web viewport, and paired captures in Extent. [Lessons](../board/openings.md) · [Study probes](../../web/README.md#study)
-
-On Android, run sanity with `-OpeningsOnly`. The probe plays the indicated destination in the Italian Game and the AI suggestion compatible with the lesson. It checks the message for the AI-suggested Spanish line, navigation in both directions, replay from an earlier position, and a board oriented for Black.
-
-With two presses of **Next**, the probe compares coordinates and dimensions for the board and the `a1` and `h8` squares when **Continue lesson** appears and when **Lesson hint** returns. It uses the emulator window and two compact native measurements, up to 320 × 480 dp and 280 × 440 dp. Extent requires both comparisons, even when the total number of assertions is correct.
-
-```powershell
-mvn test '-Dtest=AndroidSanityPublication#publishOpeningSanity' "-Dchess.android.receipt=$receipt"
-```
-
-Set `$receipt` to `openings.txt` in the TMP directory printed by the runner. The report includes native assertions and frames for the catalog, hint, analysis, and replay.
-
-For the signed APK, use `-Distribution -IncludeOpenings -SourceCommit <sha>`. The probe uses the same APK installed for the base sanity run and saves the receipt and captures in the `openings` subdirectory.
-
-</details>
+[Opening lesson and restart checks](../../chess-core/ui-verification.md#openings)
 
 ## Game and History
 
-<details>
-<summary>Checks and limits — Game and History</summary>
-
-Verify matches, storage, and review in components. Use Android sanity for process restarts, native navigation, and rendered evidence.
-
-<details>
-<summary>Test owners, native probes, and Extent publication</summary>
-
-`ChessGameBotSessionTest` checks the profile and color after restoration, turn ownership, and rejection of a duplicate reply. `ChessWebBotPublication` publishes the Edge probe at `/chess/` and compares the worker's move with the JVM move. [Web sanity with AI](../../web/README.md#ai-match)
-
-`-ActiveMatchOnly` checks the exact position after restarting on the player's turn. Publish the `active-match-prepare.txt` receipt with `AndroidSanityPublication#publishActiveMatchSanity`.
-
-- `-PendingBotOnly` stops the process on the bot's turn in an Advanced game with the player as Black. On relaunch, the probe checks that there is a single legal reply after the history, and checks the profile and position.
-- Publish `pending-bot-prepare.txt` with `AndroidSanityPublication#publishPendingBotSanity` and `-Dchess.android.receipt=$receipt`. Extent ties the captures to the APK, run, and distinct PIDs.
-
-- `MatchControlsTest` checks menu controls in the active game, in history, and
-  after the result. This includes draws only on the player's turn and the meaning
-  of the **Let AI move** checkbox. `MatchToolbarResourcesTest` checks the shared
-  header, touch targets, text fit, and RO/EN labels. The native probe opens the
-  menu at 1.3× font scale, flips the board while preserving its coordinates,
-  and checks the selected position in the move strip.
-
-- `MatchStoreTest` runs production persistence with in-memory preferences and a fixed clock. It checks disjoint lists after migration and restart, atomic saving when the game ends, reuse of the archived slot, and the ten-active-game cap.
-- `MatchListEntryTest` rejects constructing a row for the wrong menu. `MatchArchiveTest` also checks the analysis codec, cap, and checkpoint identity.
-
-- `MatchListEntryTest` checks the displayed data for in-progress games, completed games, draws, resignations, and old saves. `MainMenuLayoutTest` checks Romanian and English text, the hierarchy of title, moves, and date, label contrast, and the **Back** button's position.
-- `MatchSlotsTest` checks replacement order, manual control, and rejection of stale AI replies. Android keeps one flow per menu, with a list capture and a check that the game opens.
-
-`ChessMatchTest` checks resumption from every position of a finished game, saving the new variation, castling, en passant, and position repetition. `GameReviewTest` checks missed mate, compared lines, ECO transposition, changes in classification with the threshold setting, cancellation, and estimation from the player's perspective. `GameReviewGovernanceTest` checks defaults, budget, Elo references, and legality of imported lines. [Method, interaction, and thresholds](../board/game-review.md)
-
-- For geometry, `GameReviewLayoutTest` checks the largest square, fixed controls, and space left for the explanation on compact and wide portrait profiles, including larger text. The same calculation positions the board in opening theory and **Why?**.
-- `GameReviewGraphLayoutTest` checks selection at each point's center on narrow graphs and long games, rounding between points, endpoints, and cases with no usable width. `GameReviewTimelineTest` checks alignment with the game, the opening label disappearing after the first navigation action, cursor bounds, jumping to a key moment, replaying the variation, and returning to the played position with history preserved.
-
-- The native probe, exact APK qualification flags and Extent publication are in [Android Game Review qualification](android/apk-review.md#android-game-review-qualification).
-
-`GameReviewTimelineTest` covers allowed and missed mate, promotion to queen and rook, a decisive capture, a compensated exchange, unequal horizons, and invalid older lines. `MatchStoreTest` verifies bookmark restoration after reopening storage, separate continuation, and invalidation when identity changes. `AndroidReceiptTest` rejects a substituted capture, phase taken from another run, and a reported restart with the same PID.
-
-`GameReviewTest` reconciles the table with individual moves, including zeros and reversed roles when the player has Black. `MatchActionsTest` checks refusal, reopening the saved result, moving from history, and rejecting a save that overwrites checkmate. [Player flow](../board/README.md#game-against-the-computer)
-
-- For AI analysis, run `-AnalysisOnly`. The first phase starts from a saved game and checks the hint button in history, two plies in the variation, board geometry, and returning to the cursor with the save unchanged.
-- The phase in `analysis-restore/` checks the position and hidden hint after restart. There are five assertions before the restart and two after it.
-- `-IncludeManualAnalysis` also runs the manual board under the same ID.
-
-- `MatchHintTest` checks variation order, the playable destination, exact promotion, and priority of manual selection. It includes a case where the suggested move belongs to the side that has already played.
-- `MatchEvaluationTest` checks White's perspective, formatting, and bar proportions for an advantage, equality, and the result. `MatchSetupTest` checks color choices, AI depths, previous saves, and the engine's opening move when the human plays Black.
-- `PlayerProfileTest` checks name validation, and `MainMenuLayoutTest` checks grouping and options in both dropdowns.
-
-- `HintPreviewTest` checks engine steps on real positions, exact restoration, mate, compensated exchanges, and rejection of illegal lines. The Sicilian probe follows `…Qxf2+ Kxf2` and checks the difference from the starting position from Black's perspective.
-- `MatchHintTest` covers one, two, and three lines and excludes a positive alternative beyond the 25 cp window. `HintComparisonTest` checks the shared ordering of the hint button, dialog, and tap-to-move in the Sicilian, Caro–Kann, and Catalan for both colors.
-- Extent records the moves, shared horizon, and usage below the configured cap. The probes replay both lines, preserve the variation on returning, and reject a hint from another frame.
-- The Réti and Alekhine check that the move stays in place when a reversal remains unconfirmed. The explanation checks a mating reply, an uncompensated capture, and the score difference.
-- `AndroidReceiptTest` reproduces a substituted PNG and a foreign phase without an emulator, even when the metadata has been updated. Extent keeps the native results, ID, APK fingerprint, and captures verified against the instrumentation fingerprints.
-
-```powershell
-mvn test '-Dmaven.repo.local=target/maven-repo' '-Dtest=AndroidSanityPublication#publishMatchAnalysisSanity' '-Dchess.android.receipt=<run-directory>/analysis-prepare.txt'
-```
-
-`ChessMatchTest` checks reconstruction before and after the bot reply, access to historical positions, checkmate, castling, en passant, and repetition. After the puzzle phases, the runner starts with fresh data and executes `match-prepare`, `match-restore`, and `match-settled` in separate processes, retaining the game between them. It checks the starting position, arrows, direct selection, return to the last move, move locking in history, and the saved game's identity.
-
-The native AI match shows one selected-move label. Its history sanity oracle compares that label with `MatchHistorySelection.at(match, ply).compact()` after navigation and restore; a wrong value reports expected and observed text. The manual Analysis board retains its full move-list oracle. Hint readiness, selected position and history text remain separate checks.
-
-The native AI-match probe waits for a completed verified hint rather than treating the short UI-transition window as an engine deadline. The signed Android probe allows up to 90 seconds, reports the actual panel and bulb state on timeout, and still requires the exact selected position, hidden hint, legal recommendation, and unchanged saved game. The shorter 12-second window remains for ordinary UI transitions.
-
-</details>
-
-</details>
+[Saved, finished and review journeys](../../chess-core/ui-verification.md#game-and-history)
 
 ## Analysis Board
 
-<details>
-<summary>Checks and limits — Analysis Board</summary>
-
-- `AnalysisLineTest` checks navigation, branching, special moves, and prefix export. A cursor in history can open review of the finished source game if the whole line preserves its moves.
-- A different branch, in-progress game, or manually played mate uses study analysis. `GameReviewTest` checks analysis of all moves and the Elo criteria.
-- `MatchSlotsTest` checks the tenth slot, refusal at capacity, and rejection of stale AI replies. `MainMenuLayoutTest` covers the localized menu entry.
-
-- For Android, use `-ManualAnalysisOnly` or `-IncludeManualAnalysis`.
-  The probe opens the board from the menu, plays `1.d4` outside the three
-  initial suggestions, confirms the refreshed list, then switches between two
-  paths sharing their first move and follows the Italian Game to the final ply
-  on the full-screen fixed board. It checks the final move explanation, returning
-  with the arrow, and closing the preview at the original cursor. After leaving
-  the repertoire, it checks the engine hint. When returning to history, the
-  capture shows the theory label under the fixed board. The final assertion
-  confirms that the suggested move creates no saved game. `OpeningTheoryTest`
-  covers the three paths, all YAML moves, transpositions, castling, and the
-  transition from lessons to the ECO index and engine. It verifies the Alapin and
-  the switch to the engine, branching in the French, and the Catalan suffix
-  after transposition. It also checks `1.d4 Nf6 2.c4 g6`, where new positions
-  produce three other paths, then one, and returning to history restores the
-  list. Publish `manual-analysis.txt` with
-  `-Dtest=AndroidSanityPublication#publishManualAnalysisSanity` and
-  `-Dchess.android.receipt=$receipt`. The report has five assertions and one
-  capture tied to the receipt. The probe confirms all four board corners in the
-  PNG. On API 28, when logical and physical dimensions differ, it captures the
-  full physical frame. In the combined run, the Extent publisher also checks
-  the game phase ID in the parent directory. [Usage](../board/README.md#analysis-board)
-
-- `-MatchMenusOnly` runs both menus on the same installation. For separate development probes, use `-MatchSlotsOnly` or `-MatchArchiveOnly`.
-- Publish with `AndroidSanityPublication#publishMatchSlotsSanity` or `#publishMatchArchiveSanity` and the phase receipt. Extent ties the assertion, embedded capture, and fingerprint to the same Android step.
-- Execution identity includes the process, commit, distribution APK fingerprint, and a native run ID. `-MatchMenusOnly` uses one ID across Saved and Finished; separate probes generate their own ID. Extent rejects a missing or substituted native marker and a pair from different runs. [Saved and finished games](../board/README.md#game-against-the-computer)
-
-</details>
+[Manual study and rendered checks](../../chess-core/ui-verification.md#analysis-board)
 
 ## Shared replay on a compact screen
 
-Use the [compact Android replay probe](android/android-replay.md#compact-release-probe) for the signed APK, 1.3× text and both locales. For cursor restoration after rotation, use the [open replay probe](android/android-replay.md#rotation-while-replay-is-open).
+[Compact and rotated replay](android/sanity.md#shared-replay-on-a-compact-screen)
 
 ## TalkBack probe
 
-<details>
-<summary>Checks and limits — TalkBack probe</summary>
-
-1. Enable TalkBack on the emulator. In **Mate in 1**, open **Hint**, then **Show move**. Touch the side to move and swipe right twice through emulator touch input. After each gesture, capture the Android `TYPE_VIEW_ACCESSIBILITY_FOCUSED` event and the frame with the focus. Repeat after **Flip board**. [Emulator touch input](https://developer.android.com/studio/run/emulator-console)
-2. Use a deterministic position with Black to move and a black queen on d8, then navigate to h4 with either color at the bottom. Record the current device, API, focus events, and captures in the Extent run. Do not reuse a result from another run.
-3. `QuestHintTest` checks projection in both orientations. The sanity run checks updates to native links. The swipe probe has its own report and uses focus events as evidence.
-
-To republish, run `TalkBackPublication#publishTalkBackGestures` from the TMP copy and specify the log through `-Dchess.talkback.gestures`. The single-probe log contains `J7FocusProbe` events and `J7ProbeMarker` markers from `BLACK_ANCHOR_START` to `WHITE_DESTINATION_END`. Put `emulator.json`, the `BLACK-color.png`, `BLACK-PIECE.png`, and `BLACK-DESTINATION.png` captures, and their `WHITE-*` counterparts in the same directory.
-
-- For speech, enable **Display speech output**. On the fifth solve, compare the single mate and milestone announcement with what is announced after flipping, returning from the menu, and restarting.
-- Keep synthesized PCM only when diagnosing speech output; record the announced text and focus transitions with the current Extent run.
+[Focus, gestures and speech](android/sanity.md#talkback-probe)
 
 ### Game Review
 
-- Enable TalkBack and **Explore by touch** on the emulator. Run the native `talkback-review-ro` and `talkback-review-en` phases from the TMP copy.
-- Both use the same archived game. Focus the graph, then the selected move.
-- Enter **Why?** and return with **Back**. Check focus on the button that opened the explanation and the saved ply.
-
-On API 28, TalkBack 7.2 synthesized position 3 of 4 and White's score of zero percent once per language. The probe also captured audio for the selected move and on returning to **Why?**. `GameReviewGraphLayoutTest` verifies the same graph point and score formatting offline. [Web screen reader](../../web/README.md#screen-readers-in-game-review)
-
-- To audit speech, run `TalkBackPublication#publishGameReviewTalkBack` with `-Dchess.talkback.review` pointing to the `run-<id>` directory. For each language, keep the native receipt, execution metadata, and three captures together.
-- The shared `talkback.log` contains `J7ReviewProbe` action boundaries and `J7ReviewSpeech` receipts with text and PCM audio accepted by the observer for the TalkBack process. Extent verifies identity, digests, and announcements in each interval.
-- [Web probe](../../web/README.md#screen-readers-in-game-review)
-
-[Chessboard](../board/README.md) · [Release process](../release/README.md)
+[Game Review focus and announcements](android/sanity.md#game-review)
 
 ### Native Hard puzzle studies
 
-`HintCandidateCoverageTest` checks the four Sicilian roots, raw scores, queen safety, counterexamples, fallback and small budgets. `StockfishFenAuditTest` checks FEN origin, clocks and rejection of borrowed projections. [Procedure, inventory and limits](engine/puzzles/hard-puzzle-study.md)
-
-`NativeMateDefenseBenchmarkTest` recomputes all mating exercises offline against every legal defense and shares `NativeMateAudit` with the focused components. [Commands and limits](engine/puzzles/hard-puzzle-study.md#qualification-and-next-steps)
-
-The Ruy accepted-offer fix is protected by `RuyReplyTest`, including the Scandinavian
-transfer counterexamples and the legal mirrored admission. `ScotchWitnessTest` retains
-the next independent root/checkmate witness. `RuyComparisonBenchmarkTest` and
-`ScotchContinuationBenchmarkTest` keep unresolved continuation quality explicitly red;
-they are not ordinary green component assertions or emulator journeys. [Audit method](engine/puzzles/learning-archive.md)
-
-`ScotchPromotionEvidenceTest` covers whole-line promotion and source substitution
-offline, using all 28 raw H17/H19 phases of a rejected repair. It shares
-`CoachingLineEvidence` with study publication. `ScotchReviewClassificationBenchmarkTest`
-adds the actual one-turn review classification to the unresolved runtime goals.
-[Root and full-line admission](engine/puzzles/learning-archive.md#root-and-full-line-admission)
-
-</details>
+[Offline puzzle studies and evidence](engine/puzzles/verification.md#native-hard-puzzle-studies)
 
 ## Shared screen chrome
 
-`UiChrome` defines control sizes and Back destinations. Android applies the policy in native views. Web consumes generated constants and routes.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Shared navigation policy
-    accDescr: Java UiChrome feeds Android and Web. Both adapters share the same navigation policy.
-    Policy["UiChrome"] -->|sets bounds| Android["Android"]
-    Policy -->|exports| Web["Web"]
-```
-
-<details>
-<summary>Legend — policy and rendered evidence</summary>
-
-- **Android** applies the policy through `ChessHeader` and `CenteredControls`.
-- **Web** receives the output of `GenerateUiChrome` for the DOM and CSS.
-- **Shared cases** check both adapters. Native and MCP captures establish the actual rendered behavior.
-
-</details>
-
-<details>
-<summary>Layout contracts, fixtures and acceptance</summary>
-
-- **Header and options.** Titles start beside Back and may wrap to two lines. Back keeps a 48 dp/CSS px target at enlarged text. Options sit at the right and open an anchored popup with internal scroll.
-- **Game Review.** A full-width Web header keeps the leading inset and title bounds. Other Web headers center the Back and title group. The browser receipt checks 390 CSS px at 130% text. Android keeps its 16 dp inset. `NavigationGovernanceTest` checks both adapter declarations.
-- **Controls and Back.** The move rail stays centered within 384 logical px. The compact **AI** checkbox keeps its accessible name and checked state. Back returns replay to source, puzzles to chapters and chapters to Home. The model preserves the variant, line cursor and saved game.
-- **Components.** `UiChromeParityTest` and `chrome-contract.test.mjs` share `ui-chrome-cases.json`. Coverage includes narrow, compact, short, landscape, desktop and fractional-density windows at enlarged text. Wrong routes, offscreen popups and generated drift fail.
-- **Native overlay.** Measure popup content before anchoring it and lay out its child in a scroll area. Compare fixed board bounds and only unoccluded pixels after opening. Top-align enlarged captions. `AndroidAdapterApiTest` guards API 28 Java adapter and instrumentation compatibility, including `Stream.toList()`.
-- **Paired rendering.** Use `1.e4 c5 2.c3 h5` for Alapin history and `1.f3 e5 2.g4 Qh4#` for Review and **Why?**. Each adapter records source, variant, cursor, legal controls and returned state. Collect actual observations on each platform.
-- **Qualification.** `GenerateUiChrome` must reproduce the tracked module. UI-only reuse records the qualified engine commit and digest. [APK–Web matrix](../../web/parity.md) · [Release process](../release/README.md)
-
-</details>
+[Chrome policy and renderer checks](../../chess-core/ui-verification.md#shared-screen-chrome)
 
 ## Analysis reuse components
 
-- **OpeningReferenceComponentTest** visits every current catalog frame without a live search provider, checks legal continuations and White deltas, and rejects stale producer fields, duplicate prefixes and illegal PVs. A removed leaf must invoke the live provider exactly once. The mocked Web controller also checks the localized reference label, provenance and cycling without another request.
-- **ReviewJournalComponentTest** uses actual native comparisons and preference transactions: aggregation parity, restart, missing work, branch trimming, policy/version corruption, illegal evidence, replaced owner, failed commit and collector cancellation. Completed raw comparisons remain separate from the final classification context.
-- **ReviewProgressWebComponentTest** runs eight Node cases with controlled workers/storage: retention, stale writer, joining, coalescing, durable-write barrier, failure/retry and surviving partial work. The existing opening wrapper runs all 26 controller cases. Both wrappers publish audited assertions through ATF Reporting. No browser or emulator is involved.
-
-- **ReviewIncrementalPersistenceComponentTest** connects the real background collector to MatchStore. It verifies one durable native comparison per played move, interruption after ply two, recovery with only two missing writes, and exact cached-score aggregation without a new provider call. Recreating the store is a component simulation of restart; it does not claim an Android process probe.
-
-- **HintSelectableLinesComponentTest** checks all measured catalog frames, one/two/three-line playback and rejection of a fourth candidate before the native slots. Six additional DOM cases exercise every tab, its active state and independent cursor in both languages; they retain all earlier controller comparisons. [Source conventions](../board/analysis-sources.md)
-
-- The two opening replay-sizing cases use controlled source widths of 288, 344, 468 and 592 px. They require one capture per opening, stable geometry across tabs/steps, a new capture after reopening, and removal of the sizing override for ordinary dialogs. CSS checks keep the lesson-board guard while admitting only the scoped replay frame. Actual pixel fit is checked separately through MCP.
-
-- The three-choice replay layout contract keeps every hint selector on one row at 288, 344, 468 and 592 px source widths. Buttons share the available width, preserve the touch height and keep their labels to one line; the global wrapping rule remains for unrelated line collections. This is CSS/component evidence, not a rendered screenshot.
-
-Run from the isolated checkout with JDK 21 and Node; choose an external work directory for TMP and Extent.
-
-```powershell
-$env:TMP = $workRoot
-$env:TEMP = $workRoot
-mvn -pl atf-tests -am test '-Dtest=OpeningReferenceComponentTest,HintSelectableLinesComponentTest,ReviewJournalComponentTest,ReviewIncrementalPersistenceComponentTest,ReviewProgressWebComponentTest,ChessWebOpeningStudyTest,GameReviewTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/analysis-reuse.html"
-```
-
-Compile both Android and TeaVM after shared-code changes. Component and compilation receipts establish their own boundaries; APK/Web rendering, physical restart and quota behavior in a real browser require separately selected platform evidence. [Opening data](../board/openings.md#measured-opening-references) · [Journal contract](../board/game-review.md#persistent-per-move-work)
-
-[Audit API and package extraction](../../atf-tests/README.md) define the compatibility boundary and focused-suite execution.
+[Incremental and resumed analysis](../../chess-core/ui-verification.md#analysis-reuse-components)

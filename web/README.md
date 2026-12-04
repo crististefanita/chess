@@ -23,6 +23,8 @@ The Web build compiles the Java 17 engine with TeaVM 0.15.0 into an ES module. T
 
 </details>
 
+- [Web verification](verification.md) ties the worker, Node selectors and rendered probe to their evidence.
+
 ## Shared engine and platform adapters
 
 Android and Web use the same rules, catalogs, and Java match contracts from

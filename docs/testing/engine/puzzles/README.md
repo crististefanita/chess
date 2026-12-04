@@ -9,3 +9,5 @@ Puzzle evidence records the objective, first move and completion separately. Cur
 - [Training-060 curation](training-060-curation.md)
 
 [Engine verification](../README.md)
+
+- [Puzzle verification](verification.md) owns fixed-position checks, progress, reward qualification and search studies.

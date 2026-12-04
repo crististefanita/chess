@@ -4,6 +4,8 @@
 
 Chess Core owns the rules, positions, match state, Native AI and learning catalogs shared by Android, Web and the JVM tests. It provides Java sources and YAML resources to the existing builds.
 
+- [Engine verification](verification.md) · [Shared game and board verification](ui-verification.md)
+
 ## Source and configuration
 
 | Concern | Owner |

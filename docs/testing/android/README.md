@@ -9,3 +9,5 @@ These procedures bind the observed Android behavior to the APK, process and orig
 - [Signed upgrade of saved progress](progress-upgrade.md)
 
 [Testing strategy](../README.md) · [Current release evidence](../../../release/README.md)
+
+- [Android sanity procedures](sanity.md) own instrumented phases, receipt publication and TalkBack.

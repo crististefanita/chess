@@ -3394,3 +3394,11 @@ testChanges:
     test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theGuideNamesFourIndependentAuditedComparisons
     contract: "Keep the four original audited comparisons, accept the same evidence records with LF or CRLF and reject a blank line inside a record."
     allowDelete: false
+
+  - id: CHESS-DOCUMENTATION-OWNERS-INVENTORY
+    base: 2082edf7b96a72b8136e53bd4b95fc2391488808
+    from: atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+    test: ro.atf.chess.ModuleReadmeGovernanceTest#discoversAddedNestedModulesAndIgnoresBuildOutput
+    contract: Verify the shared module inventory still discovers nested Maven and Gradle owners while the matrix validates live selectors.
+    allowDelete: false

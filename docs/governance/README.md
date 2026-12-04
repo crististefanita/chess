@@ -76,3 +76,5 @@ Check information ownership, example fidelity, rendering, and command results.
 [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) preserves localized bullet legends, source-line diagnostics, matching fences and read-only inspection. Negative cases cover empty, expanded, nested and unclosed legends, prose, tables and code. `DocumentationGovernanceTest` applies the same contract to authored guides; it does not inspect immutable historical release receipts.
 
 [Group organization control](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) checks all authored `docs/` groups. Its negative case rejects the ninth entry and a subgroup without an index.
+
+- [Executable matrix](../../atf-tests/test-matrix.md) maps modules to their real executors. TestMatrixGovernanceTest verifies the owner list, level, selector and direct owner link. It discovers opt-in tests without opening Android or a browser.

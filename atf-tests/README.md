@@ -6,6 +6,8 @@ This Maven consumer compiles the shared game core and runs JVM components, gover
 
 Shared source, Markdown, Maven and XML mechanisms are executed by Governance Kit; Chess retains the targeted module, diagram and receipt policies. `SharedGovernanceAdoptionTest` rejects missing delegate calls and shared-namespace shadows. The independent release validator also consumes the common binary outside this test scope. [Responsibility map](../lib/README.Governance.md)
 
+- [Executable test matrix](test-matrix.md) locates the selectors, prerequisites and reporting boundaries by production owner.
+
 ## Public audit API
 
 - [`audit.Checks`](src/test/java/ro/atf/chess/audit/Checks.java) records comparisons, expected rejections and original observed verdicts. Assertions still throw on failure; snapshots are immutable and full evidence retains its existing bound.

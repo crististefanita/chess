@@ -3,7 +3,6 @@ package ro.atf.chess;
 import atf.governance.documentation.DocumentationGovernance;
 import atf.governance.documentation.DocumentationProfile;
 import atf.governance.markdown.MarkdownSource;
-import atf.governance.sources.SourceInventory;
 import atf.testkit.AtfComponentTest;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -11,9 +10,6 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
-import java.util.regex.Pattern;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,18 +21,11 @@ import ro.atf.chess.audit.ExtentAudit;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class ModuleReadmeGovernanceTest {
-    private static final Set<String> GENERATED = Set.of(".git", ".gradle", "target", "build", "node_modules");
-    private static final List<String> SOURCE_OWNERS = List.of("android", "chess-core", "web");
-    private static final Pattern GRADLE_INCLUDE = Pattern.compile("(?m)^\\h*include\\b\\h*(?:\\(([^)]*)\\)|([^\\r\\n]*))");
-    private static final String GRADLE_SEGMENT = "[A-Za-z0-9_][A-Za-z0-9_.-]*";
-    private static final Pattern GRADLE_MODULE = Pattern.compile(
-            "(['\"]):?(" + GRADLE_SEGMENT + "(?::" + GRADLE_SEGMENT + ")*)\\1");
-
     @TempDir Path fixture;
 
     @Test void maintainsLocalGuidesForEveryBuildModuleAndSharedSourceOwner(Checks check) throws Exception {
         var root = ProjectRoot.locate();
-        var owners = owners(root);
+        var owners = ChessDocumentationOwners.list(root);
         String rootReadme = Files.readString(root.resolve("README.md"));
         boolean romanian = rootReadme.lines().anyMatch("## Jocul"::equals);
         check.evidence("Maintained build modules and source owners", owners.toString());
@@ -60,7 +49,7 @@ class ModuleReadmeGovernanceTest {
                 """);
         check.same("Nested reactor modules and literal Gradle includes get local guide paths",
                 List.of("android", "android/app", "android/test/probe", "chess-core", "engine-addon",
-                        "engine-addon/submodule", "web"), owners(fixture));
+                        "engine-addon/submodule", "web"), ChessDocumentationOwners.list(fixture));
     }
 
     @Test void rejectsMissingWrongCaseEmptyAndPointerOnlyGuides(Checks check) throws IOException {
@@ -88,18 +77,6 @@ class ModuleReadmeGovernanceTest {
         check.same("The localized guide passes once its real source exists", List.of(), problems(fixture, selected, true));
         check.same("The other edition requires its own introduction", true,
                 problems(fixture, selected, false).contains("module/README.md: missing owner introduction"));
-    }
-
-    private static List<String> owners(Path root) throws Exception {
-        var owners = new TreeSet<>(SOURCE_OWNERS);
-        owners.addAll(SourceInventory.reactorModules(root, SourceInventory.poms(root, GENERATED)));
-        String settings = Files.readString(root.resolve("android/settings.gradle"))
-                .replaceAll("(?s)/\\*.*?\\*/|//[^\\r\\n]*", "");
-        GRADLE_INCLUDE.matcher(settings).results()
-                .flatMap(row -> GRADLE_MODULE.matcher(row.group(1) == null ? row.group(2) : row.group(1)).results())
-                .map(module -> "android/" + module.group(2).replace(':', '/'))
-                .forEach(owners::add);
-        return List.copyOf(owners);
     }
 
     private static List<String> problems(Path root, List<String> owners, boolean romanian) throws IOException {
