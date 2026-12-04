@@ -51,7 +51,11 @@ final class HardLearningWitnesses {
         JsonNode row(String role,int depth){return rows.get(input.path(role).path(""+depth).asText());}
         double loss(String move,int depth){
             if(move.equals(originalMove()))return StockfishStudyAudit.loss(row("free",depth),row("forced",depth));
-            require(move.equals(row("free",depth).path("bestmove").asText()),"Refresh the oracle for a new native choice; do not assume it is better");return 0;
+            if (move.equals(row("free", depth).path("bestmove").asText())) return 0;
+            var proof = NativeOpeningReceipt.alekhine(this, depth);
+            var loss = proof == null ? null : proof.loss(move);
+            require(loss != null, "Refresh the oracle for a new native choice; do not assume it is better");
+            return loss;
         }
     }
     private static List<String> strings(JsonNode n){var r=new ArrayList<String>();n.forEach(v->r.add(v.asText()));return r;}

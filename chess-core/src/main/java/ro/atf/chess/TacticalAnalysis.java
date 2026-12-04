@@ -1166,16 +1166,21 @@ public final class TacticalAnalysis {
             // Allow for the bonus before pruning and keep the boundary inclusive. Endings use the unadjusted score.
             int beta = Math.min(LIMIT, 1 - cutoff + Math.max(0, offset));
             Line line;
-            if (best.isEmpty() && budget.rootPrediction != null) {
-                int window = QueenReplyPolicy.CURRENT.aspirationWindowCp();
-                int alpha = Math.max(-LIMIT, budget.rootPrediction - window);
-                int upper = Math.min(LIMIT, budget.rootPrediction + window);
-                line = root.lineWindow(move, plies, alpha, upper, budget, startingBalance);
-                if (!line.exact() || line.score() <= alpha || line.score() >= upper) {
+            budget.verifyCheckingQueen = budget.principalVariationSearch && checkingPawnOffer(root.position(), move);
+            try {
+                if (best.isEmpty() && budget.rootPrediction != null) {
+                    int window = QueenReplyPolicy.CURRENT.aspirationWindowCp();
+                    int alpha = Math.max(-LIMIT, budget.rootPrediction - window);
+                    int upper = Math.min(LIMIT, budget.rootPrediction + window);
+                    line = root.lineWindow(move, plies, alpha, upper, budget, startingBalance);
+                    if (!line.exact() || line.score() <= alpha || line.score() >= upper) {
+                        line = root.line(move, plies, beta, budget, Objective.POSITION, startingBalance);
+                    }
+                } else {
                     line = root.line(move, plies, beta, budget, Objective.POSITION, startingBalance);
                 }
-            } else {
-                line = root.line(move, plies, beta, budget, Objective.POSITION, startingBalance);
+            } finally {
+                budget.verifyCheckingQueen = false;
             }
             if (evidence != null) evidence.put(move, line);
             int score = line.ending() == Ending.HORIZON ? line.score() + offset : line.score();
@@ -1235,7 +1240,8 @@ public final class TacticalAnalysis {
         // Cache only exact lines; the key preserves mate distance, objective, horizon and tactical extension.
         var key = budget != null && budget.transpositionLimit > 0
                 ? new SearchTranspositionKey(position.searchKey(), left, distance, objective, budget.tacticalExtension,
-                        budget.recaptureExtension, budget.queenRecaptureExtension, budget.queenPieceRecaptureExtension) : null;
+                        budget.recaptureExtension, budget.queenRecaptureExtension, budget.queenPieceRecaptureExtension,
+                        budget.verifyCheckingQueen) : null;
         if (key != null) {
             var cached = budget.transpositions.get(key);
             var bound = budget.reuseFrontierWork ? budget.bounds.get(key) : null;
@@ -1245,7 +1251,9 @@ public final class TacticalAnalysis {
             if (boundedCutoff) return bound.line().withExact(false);
         }
         if (left == 0) {
-            Line result = budget == null || budget.tacticalExtension == 0 ? leaf(position, distance, position.hasLegalMove(), objective)
+            Line result = budget != null && budget.verifyCheckingQueen && kingCanCaptureCheckingQueen(position)
+                    ? confirmCheckingQueenLeaf(position, distance, alpha, beta, budget)
+                    : budget == null || budget.tacticalExtension == 0 ? leaf(position, distance, position.hasLegalMove(), objective)
                     : settle(position, budget.tacticalExtension, distance, alpha, beta, budget);
             if (key != null && result.exact()) budget.remember(key, result);
             return result;
@@ -1375,6 +1383,30 @@ public final class TacticalAnalysis {
         return best;
     }
 
+    private static boolean checkingPawnOffer(ChessPosition position, Move move) {
+        var victim = MatchMaterial.victim(position, move);
+        return victim != null && victim.kind() == Kind.PAWN && position.pieceAt(move.from()).kind() != Kind.PAWN
+                && position.playGenerated(move).isCheck();
+    }
+
+    static boolean kingCanCaptureCheckingQueen(ChessPosition position) {
+        if (!position.isCheck()) return false;
+        int king = position.kingSquare(position.turn());
+        for (var move : position.legalMovesFrom(king)) {
+            var victim = position.pieceAt(move.to());
+            if (victim != null && victim.kind() == Kind.QUEEN) return true;
+        }
+        return false;
+    }
+
+    private static Line confirmCheckingQueenLeaf(ChessPosition position, int distance, int alpha, int beta, SearchBudget budget) {
+        var reply = settle(position, 1, distance, alpha, beta, budget, -1, 0);
+        // The extra evasion changes the leaf estimate. The ordinary PV still ends at its nominal depth.
+        int ordinaryLimit = MATE - 65;
+        int score = Math.max(-ordinaryLimit, Math.min(ordinaryLimit, reply.score()));
+        return new Line(score, material(position), List.of(), Ending.HORIZON, reply.exact());
+    }
+
     /** Continue tactical exchanges at the search boundary before scoring material. */
     private static Line settle(ChessPosition position, int left, int distance, int alpha, int beta, SearchBudget budget) {
         return settle(position, left, distance, alpha, beta, budget, -1,
@@ -1458,7 +1490,7 @@ public final class TacticalAnalysis {
 
     private record SearchTranspositionKey(ChessPosition.SearchKey position, int left, int distance, Objective objective,
                                          int tacticalExtension, int recaptureExtension, int queenRecaptureExtension,
-                                         int queenPieceRecaptureExtension) { }
+                                         int queenPieceRecaptureExtension, boolean verifyCheckingQueen) { }
 
     private record RookSearchPath(RookSearchPath previous, ChessPosition.SearchKey position) { }
 
@@ -1571,6 +1603,7 @@ public final class TacticalAnalysis {
     private static final class SearchBudget {
         private Integer rootPrediction;
         private boolean principalVariationSearch;
+        private boolean verifyCheckingQueen;
         private boolean reuseFrontierWork;
         private final int allocated;
         private HardAdaptivePolicy.Budget adaptive;

@@ -3321,3 +3321,11 @@ testChanges:
     test: ro.atf.chess.UiPromotionGateTest#authenticatedAdapterRequiresAdmissionBeforeNetworkUse
     contract: "Require the same preflight order and verify the actual citation to the relocated Android promotion guide."
     allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-ALEKHINE-ORACLE
+    base: "6f82d5d790de28d6df18d3b5ad0fa6d079b4a959"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    test: ro.atf.chess.NativeHardDiagnosticTest#alekhineReceiptRequiresTheExactPositionAndBothQualityOracles
+    contract: "Retain the original loss and reject unknown or foreign alternatives while grading independently measured choices at H17 and H19."
+    allowDelete: false

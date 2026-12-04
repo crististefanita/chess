@@ -1199,7 +1199,7 @@ Indiciul public și Game Review își păstrează politicile obișnuite independ
 contrajocului după șah scurt înlocuiește `…Nd7` slab și nu mai clasifică `Bb5+` BEST.
 Fostele scopuri benchmark rulează acum în suita normală de componente. Verificarea dinamică a
 frontierei este implementată mai jos. Prefixul vizibil mai scurt și dovada ascunsă
-accesibilă separat rămân [lucru de prezentare](../testing/native-diagnostics.md#dovada-tactică-și-liniile-afișate).
+accesibilă separat rămân [lucru de prezentare](../feedback/stockfish-web.md#închidere-și-dovezi).
 
 ## Frontiera dinamică de coaching
 

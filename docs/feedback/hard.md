@@ -9,6 +9,8 @@ Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaț
 - Același ghid deține auditul celor 17 trasee cu Stockfish și contractul alternativelor materiale. Recepțiile originale rămân externe; numerele actualizate sunt încă o [poartă deschisă a catalogului](README.md#priorități-de-verificare-a-produsului).
 - [Experimentul istoricului mutărilor liniștite](../testing/engine/search/hard-stockfish-lessons.md#istoricul-mutărilor-liniștite-ab--2026-12-03) restrânge următoarea probă. Comparați primele replici adverse și evaluările frunzelor după `…e6` față de `…Bd7` și `…Re8+` față de `…dxc3`, la același orizont. Verificați un contraexemplu apropiat înaintea unei noi reguli de evaluare sau de frontieră. Urmăriți aserțiunea replicii comparate din Ruy Lopez în fluxul indiciilor.
 
+- [Reluarea Native Hard](../testing/native-diagnostics.md#diagnosticul-căutării-în-alehină) închide sacrificiul fals din Alehină. Următoarea pierdere mare din registru este Engleza, 350,5‰ la H17 și 394,0‰ la H19. Cereți diagnosticul primei replici decisive, cu Slava și Traxler drept controale.
+
 ## Priorități curente
 
 | Prioritate | Pas deschis | Criteriu de închidere |
