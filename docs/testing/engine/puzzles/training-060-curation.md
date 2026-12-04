@@ -1,6 +1,6 @@
 # Training-060: preserve the pawn race and demonstrate the payoff
 
-[Tactical curriculum](../board/quest-curation.md) · [Original independent diagnosis](hard-continuation-copies.md#genuine-regression-versus-curriculum-mismatch)
+[Tactical curriculum](../../../board/quest-curation.md) · [Original independent diagnosis](../search/hard-continuation-copies.md#genuine-regression-versus-curriculum-mismatch)
 
 ## Corrected behavior
 
@@ -24,11 +24,11 @@ Independent replay reaches the six-piece FEN `8/8/8/K3p3/4q2p/6k1/3Q4/8 w - - 4 
 
 The [API contract](https://github.com/lichess-org/lila-tablebase#http-api) distinguishes DTZ from distance to mate. Its separate DTZ mainline independently replays 22 legal plies to Black checkmate, with the first zeroing at ply eight and maximum quiet clock eleven. That is a verified DTZ-selected line, not a claim of forced mate in 22 against mate-distance-optimal defense.
 
-`hard-lessons/training-060-final-syzygy.json` pins the actual response and request context by JSON meaning. [Training060TablebaseTest](../../atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java) adds two offline components for the complete FEN/clocks, legal reply inventory, exact category and DTZ, LF/CRLF transport and changed-FEN/category/distance negatives. This confirms only the final six-piece position; the earlier high-material race and its free replies retain their distinct H17/H19 teacher scope. No initial-position tablebase proof or Native Elo gain is inferred.
+`hard-lessons/training-060-final-syzygy.json` pins the actual response and request context by JSON meaning. [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java) adds two offline components for the complete FEN/clocks, legal reply inventory, exact category and DTZ, LF/CRLF transport and changed-FEN/category/distance negatives. This confirms only the final six-piece position; the earlier high-material race and its free replies retain their distinct H17/H19 teacher scope. No initial-position tablebase proof or Native Elo gain is inferred.
 
 ## Component and upgrade contracts
 
-[Training060PayoffTest](../../atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java) checks:
+[Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java) checks:
 
 - Stable ID/FEN/key/order and the authentic seven-ply prefix before the labelled extension.
 - A legal hint at every solver stage, pending-defense restart and exact next-board alignment.

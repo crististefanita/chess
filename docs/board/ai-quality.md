@@ -88,7 +88,7 @@ position-specific opening exception. Pinned recaptures remain illegal, and
 `…Qxg3+ hxg3 …Rh1#` must remain a proved mate. Ordinary opponent decisions and
 Game Review keep their separate policies. The [component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java)
 cover the actual Caro–Kann prefix, both-color frontier responses, cache modes,
-bounded scores and a Sicilian counterexample. [Learning evidence](../testing/learning-archive.md)
+bounded scores and a Sicilian counterexample. [Learning evidence](../testing/engine/puzzles/learning-archive.md)
 keeps native strength and hint quality distinct.
 
 ## Adaptive foreground budget
@@ -136,7 +136,7 @@ After `1.e4`, the old hint ended at `…Nc6 Bb5 …Nd4 Bc4 …Nxc2+` before `Qxc
 
 Ordinary hint search charges its initial horizons, exchange frontier and root comparison to one 200,000-node allowance. The separately charged forcing reserve follows the [dynamic coaching contract](#dynamic-coaching-frontier). Capture and recapture use the same frontier when ranking alternatives. Alpha-beta cutoffs are bounds and cannot enter the exact-result cache. Playback preserves the scored line and the source checkpoint. A static replay estimate cannot silently replace that ranking.
 
-The historical Chess Lab hint repair study (2026-11-17) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab hint repair study (2026-11-17) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 [Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java) · [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java) · [Opening profiles](../../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java)
 
@@ -153,11 +153,11 @@ An H6 reversal must use earlier H4 evidence. H5 uses H4 and H7 uses H6. The curr
 
 The Stockfish numbers compare the tested roots with opposing replies free. They are not Chess centipawns or Elo. On the matched 200k controls, 13 of 14 existing leaders stayed the same and the main Caro–Kann leader improved. A first candidate regressed the Catalan and the pre-`Nxc2` control and was rejected. Correcting self-corroboration preserved both incumbents. The initially sealed four-position transfer sample retained its leaders. After inspection it becomes regression evidence, without establishing a general strength gain. A separately added control after `e4 e5` changes `Nf3` to `Nc3`: Stockfish H19 gives +27 versus +4 cp, or 523‰ versus 503‰. This balanced theoretical alternative has a measured 20‰ loss and is reported separately from the 14 matched controls.
 
-[Audit protocol and collection](../testing/hint-audit.md) · [Frontier contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+[Audit protocol and collection](../testing/engine/hint-audit.md) · [Frontier contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ## First move-by-move collection
 
-Historical study `opening-hints-v1` has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+Historical study `opening-hints-v1` has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 The H17/H19 audit separates the first recommendation from the deliberately played rank. It finds five leader decisions with at least 150‰ expected-score loss at H19. One deliberately selected `Bg5` loses 484.5‰ while that position's leader loses 9‰. Neither number establishes an Elo rating. The first collection remains immutable when later algorithms are evaluated.
 
@@ -184,7 +184,7 @@ The rejected probes showed that broad filtering can starve the seed or regress a
 
 </details>
 
-[Audit protocol](../testing/hint-audit.md) · [Open algorithm feedback](../feedback/README.md)
+[Audit protocol](../testing/engine/hint-audit.md) · [Open algorithm feedback](../feedback/README.md)
 
 
 ## Italian credit correction and native Hard calibration
@@ -203,7 +203,7 @@ The November 18 calibration uses source `772251450f5d8cf337f8f31c18734f5601043e8
 
 The bootstrap uses openings as units with 20,000 samples. The cap is 220 plies; unfinished games remain distinct from draws. The difference from the configured anchor is +7 Elo, interval −143…+156. This is not a human rating or evidence of improvement over the previous Hard: the correction concerns hints and the native decision algorithm is unchanged. The app's anchors retain their governed evidence.
 
-The historical Chess Lab Italian calibration study (2026-11-17) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Italian calibration study (2026-11-17) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 
 ## Native frontier study and quest audit
@@ -233,7 +233,7 @@ The puzzle benchmark incorrectly used the explicit 44k allowance for every adapt
 | Training | 94/114; 40/48 on the frozen sample | 39/48 |
 | Intermezzo | 24/24 | 24 |
 
-The historical Chess Lab native Italian study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab native Italian study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Checks for every change
 
@@ -842,7 +842,7 @@ The 18 November producer `e320379212dbb55afb392351da559b1cf949ac4d` records thre
 | Native recommendations with that loss, including shadow positions | 3/60 |
 | Actual played Hard decisions with that loss | 2/21 |
 
-All 960 raw Stockfish H17/H19 receipts replay successfully. Evidence integrity passes; the separate chess-quality benchmark fails. The first opposing reply and endpoints are covered, not every later hypothetical defense. After Caro–Kann `6.e6`, native `…dxc3` preserves the win while the first hint `…fxe6` loses 576‰. The White bar estimate is +36 cp where Stockfish reports −411 cp for White. Italian `Nd5/Na4` loses 467‰ in the hint and Sicilian `…Be7/…Nc6` loses 358‰. [Protocol and both verdicts](../testing/hard-hint-study.md)
+All 960 raw Stockfish H17/H19 receipts replay successfully. Evidence integrity passes; the separate chess-quality benchmark fails. The first opposing reply and endpoints are covered, not every later hypothetical defense. After Caro–Kann `6.e6`, native `…dxc3` preserves the win while the first hint `…fxe6` loses 576‰. The White bar estimate is +36 cp where Stockfish reports −411 cp for White. Italian `Nd5/Na4` loses 467‰ in the hint and Sicilian `…Be7/…Nc6` loses 358‰. [Protocol and both verdicts](../testing/engine/hard-hint-study.md)
 
 The targeted recapture prototype closes `…Qxe5 / …Nxe5` at the isolated H6 leaves and ranks `…Qg6 −50` above `…Na5 −80 cp`, reversing the reference pair. Warm, cold, disabled and narrow-window tests preserve that local result. Individual isolated roots have separate caps; they do not prove complete-decision accounting. The full candidate chooses the unsound `…Bxf2+` and loses controls 019/021/022 by 478.5‰, 191.5‰ and 516‰ at H19. It is rejected and remains outside production.
 
@@ -862,7 +862,7 @@ Replaying the same 60 historical checkpoints changes only this public decision. 
 
 Sixteen development histories exposed the rejected general scope. After freezing sixteen other PGN histories with a potential forcing-pawn context, two leaders improve at both oracle depths: H19 loss falls from 243.5‰ to 8‰ and from 88‰ to zero, without a new leader loss in that set. These are distinct historical game checkpoints, not sixteen statistically independent opening families. The first case retains a deficient secondary offer at 243.5‰; it remains open work. Actual Game Review preserves all sixty turns and its previous nine classification disagreements. A hint correction does not certify review grades.
 
-The historical Chess Lab Caro hint recapture study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Caro hint recapture study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Italian queen recapture and hint continuity
 
@@ -876,7 +876,7 @@ Producer `3b1e7ed1a4f2659b544d29732848d8078c5f3abc` replays the same sixty histo
 
 The rejected broad activation regressed an independent leader from 132‰ to 274‰ loss. Its sixteen inspected histories are development controls, not a fresh validation claim. After narrowing and freezing sixteen other opening histories, one leader improves from 339.5‰ to 17‰ and another declines from 0‰ to 13.5‰; no new leader crosses 150‰ there. The development set separately retains a 0‰ to 18.5‰ decrease. These targeted queen-pressure samples do not prove global strength or perfect secondary offers.
 
-The historical Chess Lab Italian Nd5 hints study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Italian Nd5 hints study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 The first opposing PV reply at the target improves from 273‰ to 13.5‰ loss at H19. At the later corrected Italian leader, however, reply loss rises from 24.5‰ to 86‰. Both stay below the frozen large-loss boundary; neither proves an optimal full continuation.
 
@@ -890,9 +890,9 @@ Bulb, manual board, destination tap and explicit comparison share the same hint 
 
 The earlier frontier prototypes are rejected. Resolving a checking queen capture alone did not change the target. A full pawn-threat extension selected `…Nbd7` while still stopping a different exchange before its legal recapture; closing that exchange removed its apparent advantage. Passing the old component controls did not qualify that chess result. The [Stockfish terminology](https://official-stockfish.github.io/docs/stockfish-wiki/Terminology.html) describes why quiescence matters, but does not establish the correctness of these bounded prototypes. Retain their source snapshots and witnesses instead of treating the selected move alone as proof.
 
-Producer `b90f181b707a3a7dd4c67147a31208534b69f0e2` retains all native reports and the other 59 complete hints. Sixty-four geometrically selected PGN histories have identical old/new outputs; the first sixteen receive H17/H19 root checks. This establishes preservation, not activation or independent gains. Two new twenty-ply thematic studies follow forced `…Nbd7` and inferior `…Nc6` prefixes, then six fresh played plies each. They overlap the inspected Sicilian prefix and do not form a strength league. The audit validates 284 new raw requests and retains original identities for 85 unchanged oracle projections from the earlier 1190-request bundle. All 100 current native receipts are newly captured; old native receipts are never relabeled as current. [Audit contract](../testing/hard-hint-study.md)
+Producer `b90f181b707a3a7dd4c67147a31208534b69f0e2` retains all native reports and the other 59 complete hints. Sixty-four geometrically selected PGN histories have identical old/new outputs; the first sixteen receive H17/H19 root checks. This establishes preservation, not activation or independent gains. Two new twenty-ply thematic studies follow forced `…Nbd7` and inferior `…Nc6` prefixes, then six fresh played plies each. They overlap the inspected Sicilian prefix and do not form a strength league. The audit validates 284 new raw requests and retains original identities for 85 unchanged oracle projections from the earlier 1190-request bundle. All 100 current native receipts are newly captured; old native receipts are never relabeled as current. [Audit contract](../testing/engine/hard-hint-study.md)
 
-The historical Chess Lab Sicilian knight hints study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Sicilian knight hints study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Sicilian four-root coverage
 
@@ -924,7 +924,7 @@ producer as well as history, depth and options. Mixing valid raw requests from t
 rejected. The 119 component/report checks and scoped qualification pass; absolute hint
 quality still fails at the unchanged 150‰ boundary.
 
-The historical Chess Lab Sicilian candidate coverage study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Sicilian candidate coverage study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Qualified rook mate readmission
 
@@ -972,7 +972,7 @@ The exhaustive mate audit retains the 1,000 actually selected initial moves, the
 legal defender branch exactly once. The portable `NativeMateDefenseBenchmarkTest` independently
 recomputes all 2,236 native choices, with the same 1,500 mating leaves. It shares
 `NativeMateAudit` with the targeted tests; no emulator, external data directory or declared-goal
-solver is required. [Commands and distinction from objective-aware solvers](../testing/hard-puzzle-study.md)
+solver is required. [Commands and distinction from objective-aware solvers](../testing/engine/puzzles/hard-puzzle-study.md)
 
 Stockfish H17/H19 now grades all 80 remaining canonical misses, not a selected sample.
 57 stages have a loss of at least 150‰ at both depths; 22 preserve the win at both depths
@@ -993,7 +993,7 @@ an Elo measurement. Ordinary native H3 remains separately unbudgeted. The 146 co
 checks pass; the new portable full-mate benchmark also passes. The all-exercises-solved
 quality verdict remains FAIL for the 54 incomplete material exercises.
 
-The historical Chess Lab rook root re-entry study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab rook root re-entry study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Closed promotion confirmation
 
@@ -1040,7 +1040,7 @@ of `a4`; both oracle horizons confirm 500‰ loss. That line finishes as a bare-
 misses include 42 large losses; accepted prefixes still need checking before claiming first
 chronological WDL loss. The all-exercises-solved verdict remains FAIL for 53 exercises.
 
-The historical Chess Lab Hard training-107 promotion study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Hard training-107 promotion study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Bounded pawn-ending conversion
 
@@ -1086,9 +1086,9 @@ The 128 focused component/report checks, complete native mate benchmark, final r
 checks and four raw-evidence checks pass. Native JSON decoding is shared by the catalog and
 `HardQuestAudit`; legacy receipts without a proof remain readable. Longer native PVs require
 their retained certificate, and replay rejects substituted work, history, opposing coverage,
-strategy or evaluation. [Repeatable audit contract](../testing/hard-puzzle-study.md#auditing-winning-plan-certificates)
+strategy or evaluation. [Repeatable audit contract](../testing/engine/puzzles/hard-puzzle-study.md#auditing-winning-plan-certificates)
 
-The historical Chess Lab Hard promotion conversion study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+The historical Chess Lab Hard promotion conversion study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
 
 ## Native secondary-move verification
 
@@ -1359,4 +1359,4 @@ An exposed queen at the end of H5 is a reason to verify, not evidence that the r
 
 [queen-reply-verification.yaml](../../chess-core/src/main/resources/queen-reply-verification.yaml) owns the enabled switch, minimum phase and aspiration window. It does not increase the node maximum or replace hint/review policies. The phase weights are the existing tapered evaluation weights; sparse endings and quiet plans keep the prior horizon guard. Malformed or unknown policy keys fail explicitly.
 
-The [current measured status](../testing/hard-status.md#bounded-queen-reply-verification) separates the two repaired material exercises, independent transfer, rejected broader variants and the still-unrepaired league defeats. A 500k overlay is research evidence, not an implicit production setting or a rating. Portable [component witnesses](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) retain original teacher run identities and free replies; configuration, exhaustive score/tie and bad-receipt negatives govern the mechanism.
+The [current measured status](../testing/engine/hard-status.md#bounded-queen-reply-verification) separates the two repaired material exercises, independent transfer, rejected broader variants and the still-unrepaired league defeats. A 500k overlay is research evidence, not an implicit production setting or a rating. Portable [component witnesses](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) retain original teacher run identities and free replies; configuration, exhaustive score/tie and bad-receipt negatives govern the mechanism.

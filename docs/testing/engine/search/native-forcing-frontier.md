@@ -1,6 +1,6 @@
 # Native Hard: checked-frontier study
 
-[Current priorities](../feedback/hard.md) · [A/B and Elo protocol](hard-ab-elo.md) · [Improvement process](hard-progress.md)
+[Current priorities](../../../feedback/hard.md) · [A/B and Elo protocol](../../hard-ab-elo.md) · [Improvement process](../../hard-progress.md)
 
 ## Scope
 
@@ -36,7 +36,7 @@ The test-only YAML fixtures retain explicit origins/history, original UCI, binar
 
 ## Next bounded intervention
 
-The follow-up [current calibration](current-profile-calibration.md) retains a quiet-plan component: after `Qg7+ Ke6`, Qd6 pins Rg3 to Kh2. The captured Stockfish H19 line uses **Kh3**, then meets Qb8 with **Re3+**. The synthetic bishop-on-f5 counterexample makes Kh3 illegal. This is a general legality/plan lesson, not an unconditional king-move rule or a runtime FEN override.
+The follow-up [current calibration](../calibration/current-profile-calibration.md) retains a quiet-plan component: after `Qg7+ Ke6`, Qd6 pins Rg3 to Kh2. The captured Stockfish H19 line uses **Kh3**, then meets Qb8 with **Re3+**. The synthetic bishop-on-f5 counterexample makes Kh3 illegal. This is a general legality/plan lesson, not an unconditional king-move rule or a runtime FEN override.
 
 Isolated selected-root probes of the checked-frontier child still prefer Qxf5+ over Qg7+: at H6, +90 versus −20 Native cp; at H8, +89 versus −15. Both H10 probes exhaust their own two-million-node allowances without an exact score. These are independent per-root probes of the rejected child, not actual shared public-game budgets. More depth through H8 did not fix the ranking; incomplete H10 cannot be reported as a success. Inspect free quiet defenses and the quiet unpin plan before another budget-only retry.
 

@@ -10,8 +10,8 @@ The severity labels below describe the original Native investigation. They are r
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P2 | Coaching · bounded completion | The Slav hint after 52 actual plies reaches the existing 5M proof limit; a Vienna final review also remains incomplete. Safety rejects an unproved score. | Optimize the measured proof expansion with free replies and counterexamples, preserving the node cap, sound sacrifices and independent native decision. Keep completion FAIL and explicit typed errors until the actual contexts complete. [Snapshot](hard-status.md) |
-| P1 | Native Hard · retained league defeats | All five actual defeats retain their bad 200k choices. Queen-reply verification repairs two catalog exercises but does not close these goals. A 500k Alekhine overlay finds independently sound Be7. | Compare complete free replies and explicit adaptive budgets without falling back to H4. Preserve catalog and quiet-plan controls; require new transfer and paired games before any Elo claim. [Measured scope](hard-status.md#bounded-queen-reply-verification) |
+| P2 | Coaching · bounded completion | The Slav hint after 52 actual plies reaches the existing 5M proof limit; a Vienna final review also remains incomplete. Safety rejects an unproved score. | Optimize the measured proof expansion with free replies and counterexamples, preserving the node cap, sound sacrifices and independent native decision. Keep completion FAIL and explicit typed errors until the actual contexts complete. [Snapshot](engine/hard-status.md) |
+| P1 | Native Hard · retained league defeats | All five actual defeats retain their bad 200k choices. Queen-reply verification repairs two catalog exercises but does not close these goals. A 500k Alekhine overlay finds independently sound Be7. | Compare complete free replies and explicit adaptive budgets without falling back to H4. Preserve catalog and quiet-plan controls; require new transfer and paired games before any Elo claim. [Measured scope](engine/hard-status.md#bounded-queen-reply-verification) |
 | P1 | King's Indian · shared Hard/hint loss | In the new 79-ply source-bound game, 8…Bd7 is the first large actual Hard loss and the first hint agrees with it: 231/242‰ versus free e6 at H17/H19. | Compare Bd7/e6 and free replies at the same horizon before changing search or evaluation. Preserve the Nimzo correction, French/Ruy and sound sacrifices; require counterexamples and excluded families. [Witness](#kings-indian-audit-after-the-nimzo-correction) |
 | P1 | Nimzo · free quiet replies | The opening-root Be7 defect is qualified, but the original later PV ends with Bxc5 and assumes a weak opposing continuation; free Ne5 loses 504‰ for White, while Qxc5 is a trap. | Compare Rf1/Bxc5 and free Ne5/Qxc5 at the same horizon, preserve the independently sound recapture trap and French/Ruy controls, then audit the whole changed line. [Witness](#nimzo-public-hint-witness) |
 | P1 | Scotch · winning check and opposing mate | At move 20, the hint compares `…dxc3` and `…gxf6`, omits `…Re8+`, and loses 314/348.5‰. Later in its PV, `Bxb2` replaces White's forced mate in three by `Bxh7+`. | Readmit the winning root and search free opposing replies, including quiet follow-up checks; preserve the valid bishop sacrifice, existing root guards and negative work limits. The hint-root, review-root and continuation goals remain FAIL. [Witnesses](#scotch-winning-check-and-opposing-mate) |
@@ -26,7 +26,7 @@ The severity labels below describe the original Native investigation. They are r
 | P1 | Native Hard · finished-game losses | Scandinavian `g4` is protected by the new `Ne4` regression; French `Nc4` is now protected by complete H6 recapture evidence; English `…Qf6` and Queen's Gambit `…Qa5` remain. | Compare complete free replies at a common horizon; preserve the catalog, sound sacrifices and Basic/Advanced before promotion. [Next work](#finished-game-native-losses-and-frontier-controls) |
 | P2 | Tactical frontier · check at the limit | A checked frontier may still stop without a legal evasion; the broad extension fails 13 existing contracts. | Resolve the precise cause within one charged allowance; keep the explicit benchmark failures until quality and transfer pass. |
 | P1 | Coaching · hidden recapture proof | Engine-side forcing verification and its work receipt are implemented; the visible preview still shows the complete scored line. | Project a shorter visible prefix while retaining the complete scored proof, shared recommendation and restart identity. Do not hide decisive replies. [Contract](#tactical-proof-and-displayed-lines) |
-| P1 | Native Hard · remaining material objectives | The current objective-blind refresh accepts 214 first choices and 187 complete routes out of 238 material exercises: 24 fail at the first choice and 27 later. All 1,000 mate routes complete. These are authored-route acceptances, not oracle verdicts for every alternative or a measured strength gain. | Preserve the king/tempo/opposition controls and accepted routes. Verify an actual WDL loss before changing search; keep correct alternative moves separate from incomplete authored routes and require excluded-family transfer before paired ΔElo. [Measured status and scope](hard-status.md) |
+| P1 | Native Hard · remaining material objectives | The current objective-blind refresh accepts 214 first choices and 187 complete routes out of 238 material exercises: 24 fail at the first choice and 27 later. All 1,000 mate routes complete. These are authored-route acceptances, not oracle verdicts for every alternative or a measured strength gain. | Preserve the king/tempo/opposition controls and accepted routes. Verify an actual WDL loss before changing search; keep correct alternative moves separate from incomplete authored routes and require excluded-family transfer before paired ΔElo. [Measured status and scope](engine/hard-status.md) |
 | P2 | Native studies · original FEN clock | A board-only new match starts its quiet counter at zero while oracle FEN metadata retains the original clock. | Add explicit native FEN-clock initialization and 0/99/149-clock negatives before claiming draw parity for arbitrary composed origins. |
 
 ## Weak opposing replies inside public hints
@@ -52,7 +52,7 @@ same total budget. Preserve `…Qg3 hxg3 …Rh1#` and the Italian/Caro/Sicilian
 controls. Mark an unproved horizon honestly; never label a legal PV optimal merely
 because its material ledger matches.
 
-Use the [admission contract](learning-archive.md) for future games.
+Use the [admission contract](engine/puzzles/learning-archive.md) for future games.
 Historical game bodies without current admission are retired. Source fixtures,
 release evidence, unresolved problem definitions and original oracle references
 are separate from the active learning corpus.
@@ -92,7 +92,7 @@ review in `C:\work\sah\.studii\corpus\2026-11-18-v1\postgame-audit`.
 
 Integrity, exposed-tail quality and review-recommendation quality are separate
 Extent verdicts. The first passes; the latter two fail. Local review ratings are
-not measured Elo, and three capped paths have no rating. [Contract and components](learning-archive.md#post-game-review-and-hint-endpoints)
+not measured Elo, and three capped paths have no rating. [Contract and components](engine/puzzles/learning-archive.md#post-game-review-and-hint-endpoints)
 
 </details>
 
@@ -128,7 +128,7 @@ Those are results of the original producer, not claims that the later hint fixes
 have been replayed historically. Keep those source-bound observations unchanged;
 current-source hint comparisons are explicit replays with original teacher
 identities, never newly invented historical pre-move journals.
-[Reusable admission and reproduction](learning-archive.md)
+[Reusable admission and reproduction](engine/puzzles/learning-archive.md)
 
 </details>
 
@@ -148,7 +148,7 @@ First freeze the reviewed Git base/candidate and derive a deterministic required
 
 The actual `GameReview.analyzeLine` preserves all 60 moves and emits no rating for the three capped studies. Nevertheless, `6.e6` in Caro–Kann is labelled `BEST` and White accuracy is 100 while the played root loses 533‰ at H17 and 581.5‰ at H19. Sicilian `5.Nc3` is labelled `BLUNDER` with 0‰ loss at both horizons. Across the three games, three positive labels accompany a large oracle loss and six severe labels accompany less than 10‰ loss at both depths.
 
-Freeze these full-history witnesses before fixing the shared comparison. Check native played and recommended roots at a common completed horizon, retain legal replay/bookmarks, and measure new families. Local logistic loss and Stockfish WDL are distinct models; do not make production depend on Stockfish or copy its label mechanically. The current audit grades the played root and checks saved review PV legality; it does not independently certify every review alternative. [Review contract and limitation](../board/game-review.md#measured-review-limitations) · [Paired audit](hard-hint-study.md)
+Freeze these full-history witnesses before fixing the shared comparison. Check native played and recommended roots at a common completed horizon, retain legal replay/bookmarks, and measure new families. Local logistic loss and Stockfish WDL are distinct models; do not make production depend on Stockfish or copy its label mechanically. The current audit grades the played root and checks saved review PV legality; it does not independently certify every review alternative. [Review contract and limitation](../board/game-review.md#measured-review-limitations) · [Paired audit](engine/hard-hint-study.md)
 
 </details>
 
@@ -159,7 +159,7 @@ The targeted last-capture recapture prototype changes the isolated H6 ordering f
 
 The complete candidate instead chooses `…Bxf2+`, evaluated at −311 cp and 0‰ by Stockfish H19. It also loses 478.5‰, 191.5‰ and 516‰ in controls 019/021/022. Sicilian `…cxd4` and Caro–Kann `…d5` remain unchanged. Reject this prototype and the earlier uniform and queen-only extensions. Preserve the last-capture context in cache identity; do not copy the hint into native play or loosen the stability veto.
 
-Next isolate why closing the exchange changes the complete leader and the three controls. Require full-history, same-horizon free opposing replies and a complete native decision within 200k additional nodes before untouched transfer and a paired duel. The corrected S5 public hint remains `…Qg6`; native Hard remains `…Na5`. The live engine is unchanged, so there is no new candidate ΔElo. [Measured study](../board/ai-quality.md#paired-nativehint-study-and-recapture-rejection) · [Audit contract](hard-hint-study.md)
+Next isolate why closing the exchange changes the complete leader and the three controls. Require full-history, same-horizon free opposing replies and a complete native decision within 200k additional nodes before untouched transfer and a paired duel. The corrected S5 public hint remains `…Qg6`; native Hard remains `…Na5`. The live engine is unchanged, so there is no new candidate ΔElo. [Measured study](../board/ai-quality.md#paired-nativehint-study-and-recapture-rejection) · [Audit contract](engine/hard-hint-study.md)
 
 </details>
 
@@ -170,7 +170,7 @@ The Italian and Caro–Kann first-hint regressions remain closed. The Sicilian `
 
 The matched sixty-phase replay still fails absolute quality: 8 first hints, 11 offered moves and 9 first opposing PV replies breach 150‰. The corrected Sicilian hint offers only `…Nbd7` and loses 33‰ at H19, versus 358‰ before; the free oracle prefers `…Qb6` and native theory still supplies sound `…Be7`. The model still cannot distinguish the two knight roots numerically. Candidate coverage is now implemented and governed: all four roots are compared at H5/200k. Improve their numerical distinction and opposing replies without promoting an exchange stopped before recapture. [Four-root measurements](../board/ai-quality.md#sicilian-four-root-coverage) Earlier `N1c3` still offers inferior `Bg5`. [Mechanism and rejected prototypes](../board/ai-quality.md#sicilian-exact-ties-and-pin-reinforcement) The forcing-pawn transfer case still offers `Bxe4` at 243.5‰. The new validation history `validation-057` improves its leader but retains inferior `Bg5` as a secondary offer at 339.5‰. Prioritize the first common-horizon divergence and the free opposing reply; a narrow native score gap is not evidence of equivalent moves.
 
-Preserve the completed Caro and Italian controls, sound sacrifices, exact-cache negatives, 200k total hint ceiling and unmodified historical moves. Address defective secondary offers and PV replies before claiming complete scholastic explanations. Grade first choices, every offered root and scored replies separately at H17/H19. A hint fix does not certify native Hard play, the bar or Game Review grades. [Audit and publication](hard-hint-study.md)
+Preserve the completed Caro and Italian controls, sound sacrifices, exact-cache negatives, 200k total hint ceiling and unmodified historical moves. Address defective secondary offers and PV replies before claiming complete scholastic explanations. Grade first choices, every offered root and scored replies separately at H17/H19. A hint fix does not certify native Hard play, the bar or Game Review grades. [Audit and publication](engine/hard-hint-study.md)
 
 </details>
 
@@ -181,7 +181,7 @@ The latest round preserves all sixty-four frozen geometric histories. It capture
 
 The earlier Italian collection and its rejected queen-pressure scope remain historical evidence in the AI guide. Legal replay and receipt integrity do not imply chess-quality PASS.
 
-In that preceding collection, sixteen inspected queen-pressure histories exposed the rejected broad scope and became development controls. Sixteen subsequently frozen opening histories retain a 322.5‰ leader improvement and a 13.5‰ decrease, with no new 150‰ leader loss. The development set separately retains an 18.5‰ decrease. Do not retune on these observations and call them unseen. Expand to untouched families with wrong secondary offers and misleading review grades; retain failures, source identity and exact histories. Capped overlapping studies do not measure Elo. [Paired audit](hard-hint-study.md)
+In that preceding collection, sixteen inspected queen-pressure histories exposed the rejected broad scope and became development controls. Sixteen subsequently frozen opening histories retain a 322.5‰ leader improvement and a 13.5‰ decrease, with no new 150‰ leader loss. The development set separately retains an 18.5‰ decrease. Do not retune on these observations and call them unseen. Expand to untouched families with wrong secondary offers and misleading review grades; retain failures, source identity and exact histories. Capped overlapping studies do not measure Elo. [Paired audit](engine/hard-hint-study.md)
 
 </details>
 
@@ -208,7 +208,7 @@ Verify predictive Back in the game and Openings on API 33+, including gesture ca
 
 Release 0.12.0 demonstrates process restart for Tactical Training, and a component check shows that extending the catalog preserves the cursor and score. An upgrade check with signed APKs and existing saved data is still needed across two releases with the same identity.
 
-Use the [signed upgrade probe](progress-upgrade.md#signed-upgrade-probe) to check retained IDs, scores and restart behavior across APK versions.
+Use the [signed upgrade probe](android/progress-upgrade.md#signed-upgrade-probe) to check retained IDs, scores and restart behavior across APK versions.
 
 </details>
 
@@ -234,11 +234,11 @@ Add focused negative cases for copied prose, disclosure captions, link captions 
 <details>
 <summary>P1 · Native Hard · remaining material goals and first WDL losses</summary>
 
-The frozen pre-curation snapshot has 76 unaccepted stages in 50 material exercises after the queen-reply and outside-pawn repairs. The [training-060 correction](training-060-curation.md) changes its route length. These remain historical counts; the current refresh above owns 51 incomplete material routes and does not relabel their alternatives as oracle-confirmed errors.
+The frozen pre-curation snapshot has 76 unaccepted stages in 50 material exercises after the queen-reply and outside-pawn repairs. The [training-060 correction](engine/puzzles/training-060-curation.md) changes its route length. These remain historical counts; the current refresh above owns 51 incomplete material routes and does not relabel their alternatives as oracle-confirmed errors.
 The previous 79-stage teacher audit remains historical evidence, not a relabeled measurement
 of the new player. tactic-040/095 are closed regression controls. Verify accepted prefixes
 and fresh changed-root evidence before claiming another first chronological loss.
-[Qualified progress and limits](hard-status.md#bounded-queen-reply-verification).
+[Qualified progress and limits](engine/hard-status.md#bounded-queen-reply-verification).
 
 **Closed control: `training-051`.** The bounded outside-pawn model repairs `Rc8+` and the subsequent `h4` handoff, with actual mate conversion in both colors. Preserve `training-021/065`, the reachable-king/opposition counterexamples and full native catalog. The five historical league losses remain open; the next local goal is calibrated review classification and the cooperative internal continuation after rook liquidation. [Qualified mechanism](../board/pawn-race.md).
 
@@ -253,7 +253,7 @@ PGNs and first verified losses; do not count mirrored examples as independent ra
 The original 79 contextual lessons retain their oracle producer after complete native
 decision equality. New structural YAML describes pawn tempo, king escort, repetition and
 safe promotion with counterexamples; runtime contains no curriculum key or FEN lookup.
-[Repeatable certificate and receipt procedure](hard-puzzle-study.md#auditing-winning-plan-certificates)
+[Repeatable certificate and receipt procedure](engine/puzzles/hard-puzzle-study.md#auditing-winning-plan-certificates)
 
 </details>
 
@@ -302,7 +302,7 @@ one-ply closure gains 24 stages but loses 40; repeating it or merely increasing 
 expected answer is not an acceptable repair. Keep common-horizon free defenses,
 `training-021/051/065`, all mate chapters, scoped queen recaptures and a sound queen
 sacrifice. The unresolved checked-frontier tests remain explicitly tagged benchmark.
-The [admission contract](learning-archive.md#finished-game-continuation-studies)
+The [admission contract](engine/puzzles/learning-archive.md#finished-game-continuation-studies)
 explains original identities and automatic versus claimable draws. Evidence stays in
 `C:\work\sah\.studii\experiments\2026-11-19-hard-continuation`.
 

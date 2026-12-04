@@ -1,12 +1,12 @@
 # What Native Hard can learn from Stockfish Lite
 
-[Current selective repair](hard-selective-repair.md) · [Open priorities](../feedback/hard.md) · [A/B protocol](hard-ab-elo.md)
+[Current selective repair](hard-selective-repair.md) · [Open priorities](../../../feedback/hard.md) · [A/B protocol](../../hard-ab-elo.md)
 
 ## Identify the actual reference
 
-Chess Lab's coaching package is Stockfish.js 19.0.1, source `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`, with the smaller Lite NNUE network. Lite changes the evaluation/network footprint; it does not turn the engine into a basic material counter. The maintainer documents its strength/size tradeoff in the [pinned upstream README](https://github.com/nmrugg/stockfish.js/blob/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6/README.md). Chess Lab's precise provider, build and options remain in the [integration contract](../../web/stockfish.md).
+Chess Lab's coaching package is Stockfish.js 19.0.1, source `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`, with the smaller Lite NNUE network. Lite changes the evaluation/network footprint; it does not turn the engine into a basic material counter. The maintainer documents its strength/size tradeoff in the [pinned upstream README](https://github.com/nmrugg/stockfish.js/blob/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6/README.md). Chess Lab's precise provider, build and options remain in the [integration contract](../../../../web/stockfish.md).
 
-Do not confuse that coach with the [rating anchor](current-profile-calibration.md). Coaching requests use 200k nodes without skill limiting; the desktop calibration anchor requests 6k with `UCI_LimitStrength=true` and `UCI_Elo=1500`. They are different experiments and configurations. Beating the weakened anchor cannot imply parity with unrestricted Lite. [Upstream strength-limiting options](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html).
+Do not confuse that coach with the [rating anchor](../calibration/current-profile-calibration.md). Coaching requests use 200k nodes without skill limiting; the desktop calibration anchor requests 6k with `UCI_LimitStrength=true` and `UCI_Elo=1500`. They are different experiments and configurations. Beating the weakened anchor cannot imply parity with unrestricted Lite. [Upstream strength-limiting options](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html).
 
 Stockfish combines trained NNUE evaluation, incremental updates, ordered alpha-beta/PVS search and selective tactical work. Its [evaluation documentation](https://official-stockfish.github.io/docs/stockfish-wiki/Advanced-topics.html#classical-versus-nnue-evaluation) explains training on millions of evaluated positions; its [NNUE implementation guide](https://official-stockfish.github.io/docs/nnue-pytorch-wiki/docs/nnue.html) describes features, accumulators and quantized inference. This suggests that adding budget alone cannot replace a better evaluator. It does not quantify which mechanism explains Chess Lab's gap: that requires controlled ablation.
 
@@ -22,7 +22,7 @@ The implementation references are Stockfish 19's [search and quiescence](https:/
 
 The second idea now has a [measured decision-local cache child](hard-cache-reuse.md): 8.98% less extra work on the frozen catalog and 22.13% on 24 source-held-out decisions, with scope-limited serial CPU observations. A real promotion-proof memory defect was reproduced and repaired in a separate v2 freeze. The corrected paired measurement remains separate; the known training-090 moderate loss stays visible.
 
-The first baseline already has a component oracle: [NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java) independently enumerates every legal branch in small H1-H3 trees, using the declared shared leaf evaluator. Full PVS/alpha-beta, null-window boundaries, strict wins versus ties and warmed full searches must agree with it. The separate retained H5 witnesses protect the actual three continuation contexts. These checks do not establish a trained evaluator or an Elo improvement.
+The first baseline already has a component oracle: [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java) independently enumerates every legal branch in small H1-H3 trees, using the declared shared leaf evaluator. Full PVS/alpha-beta, null-window boundaries, strict wins versus ties and warmed full searches must agree with it. The separate retained H5 witnesses protect the actual three continuation contexts. These checks do not establish a trained evaluator or an Elo improvement.
 
 ## First bound-only prototype
 

@@ -1,10 +1,10 @@
 # Selective Hard: corroborated continuation veto
 
-[Open priorities](../feedback/hard.md) · [Original six-copy study](hard-continuation-copies.md) · [A/B and Elo contract](hard-ab-elo.md)
+[Open priorities](../../../feedback/hard.md) · [Original six-copy study](hard-continuation-copies.md) · [A/B and Elo contract](../../hard-ab-elo.md)
 
 ## Result and scope
 
-The new external `veto` copy repairs training-056/091/096 while retaining all eight first-key recoveries. On all 1,238 authored routes **frozen before the training-060 curation**, it reaches **1,222 first keys and 1,193 complete routes**, versus main's **1,214 / 1,188** and the original selective copy's **1,222 / 1,190**. No accepted first key is lost. The three remaining strict route losses are the independently classified healthy alternatives in tactic-003/training-040 and the former poisoned training-060 payoff. The separate [curriculum correction](training-060-curation.md) now closes that data defect; these frozen measurements are not silently regraded as the revised longer line.
+The new external `veto` copy repairs training-056/091/096 while retaining all eight first-key recoveries. On all 1,238 authored routes **frozen before the training-060 curation**, it reaches **1,222 first keys and 1,193 complete routes**, versus main's **1,214 / 1,188** and the original selective copy's **1,222 / 1,190**. No accepted first key is lost. The three remaining strict route losses are the independently classified healthy alternatives in tactic-003/training-040 and the former poisoned training-060 payoff. The separate [curriculum correction](../puzzles/training-060-curation.md) now closes that data defect; these frozen measurements are not silently regraded as the revised longer line.
 
 These are consumed catalog results, separate from the completed **100-pair / 200-game** candidate–main measurement below. Neither establishes every free defense or automatically promotes an engine. The runtime selector on main remains unchanged until a separate integration decision.
 

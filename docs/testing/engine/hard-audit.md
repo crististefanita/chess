@@ -2,11 +2,11 @@
 
 ## Overview
 
-This guide describes the retained Native audit contracts. New calculated coaching is owned by the [Stockfish Lite contract](../feedback/stockfish-web.md); keep the original provider on older journals rather than relabelling their hints. The [ordered improvement process](hard-progress.md) separates audit correctness, speed and playing strength.
+This guide describes the retained Native audit contracts. New calculated coaching is owned by the [Stockfish Lite contract](../../feedback/stockfish-web.md); keep the original provider on older journals rather than relabelling their hints. The [ordered improvement process](../hard-progress.md) separates audit correctness, speed and playing strength.
 
 - **One search per position.** `ChessMatch.analyzeBot(HARD)` returns the selected move and the report from that same native decision. `HardAuditedGame` caches its receipt until a legal move advances the checkpoint.
 - **Every played ply.** Frozen opening moves and Stockfish replies also require a Hard shadow analysis before play. The shadow suggestion stays separate from the actual move.
-- **Qualification.** [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java) reject missing or foreign evidence. The [league publisher](../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java) replays raw receipts before publishing the rating in Extent.
+- **Qualification.** [Component contracts](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java) reject missing or foreign evidence. The [league publisher](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java) replays raw receipts before publishing the rating in Extent.
 
 ## Search identity and interpretation
 
@@ -14,7 +14,7 @@ Pin the source commit, compiled classes, engine resources, runner, oracle binary
 
 Each receipt contains the full checkpoint and FEN, side and ply, actual native choice and rank, theory reference, completed depth, charged additional nodes, and every returned PV with native score, material change and ending. Native scores can include historical horizon credit. They are not Stockfish evaluations or calibrated win probabilities.
 
-Normal Hard starts with 100k additional nodes and can continue to 200k. Repertoire and explicit paths retain their own policy. The legacy Native hint has its ordinary allowance and a separately charged forcing-proof reserve; do not describe its 200k ordinary allowance as a total ceiling. Stockfish coaching retains its own provider and request policy. The audit calls the actual game API, preserving history, draw selection and repetition; a second position-only hint search cannot impersonate that decision. [Policies](../board/ai-quality.md)
+Normal Hard starts with 100k additional nodes and can continue to 200k. Repertoire and explicit paths retain their own policy. The legacy Native hint has its ordinary allowance and a separately charged forcing-proof reserve; do not describe its 200k ordinary allowance as a total ceiling. Stockfish coaching retains its own provider and request policy. The audit calls the actual game API, preserving history, draw selection and repetition; a second position-only hint search cannot impersonate that decision. [Policies](../../board/ai-quality.md)
 
 ## Optional decision metadata and old receipts
 
@@ -24,7 +24,7 @@ Normal Hard starts with 100k additional nodes and can continue to 200k. Repertoi
 
 ## Receipt validation
 
-`HardMoveAudit` replays every PV and validates legality, material, terminal labels, clocks and rights. A zero-score PV ending before its horizon is accepted only when the full prior game together with the searched path proves at least three occurrences. A same-FEN counterexample with a different earlier history must fail. [Native receipt tests](../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
+`HardMoveAudit` replays every PV and validates legality, material, terminal labels, clocks and rights. A zero-score PV ending before its horizon is accepted only when the full prior game together with the searched path proves at least three occurrences. A same-FEN counterexample with a different earlier history must fail. [Native receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
 
 A game cannot play before analyzing its current checkpoint. An invalid move retains the pending receipt; a legal move consumes it. The league verifier rejects skipped, repeated, reordered or foreign receipts and requires Hard to play its actual audited choice.
 
@@ -37,7 +37,7 @@ The separately trusted manifest digest pins six fixed roles: combined move JSONL
 
 The ceiling follows the actual path: exact repertoire retains the explicit allowance from `match-ai.yaml`, while an exit uses active `hard-adaptive.yaml`. One node over either ceiling fails. Reported nodes here are additional: initial H3 search remains outside that counter under the native API. Do not label this value as the total of all visits. Correcting accounting does not change `hard-quest-transfer.yaml` floors or the frozen training boundary. The report measures first decisions, without proving every reply or complete conversion.
 
-[Audit contracts](../../atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java) · [Native benchmark](../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+[Audit contracts](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java) · [Native benchmark](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
 
 ## Running and publishing a calibration
 
@@ -62,7 +62,7 @@ Use opening pairs as bootstrap units, 20,000 samples and the frozen seed. Keep W
 
 An interrupted run remains diagnostic evidence. Restart the frozen experiment when a validator correction would otherwise require pooling different producers or sessions. Preserve old raw files and explain their exclusion. A hint-only correction does not establish a causal change in foreground Hard strength, and a smaller calibration does not silently replace the app's governed anchors.
 
-[Hint audit](hint-audit.md) · [Testing strategy](README.md) · [Current AI evidence](../board/ai-quality.md)
+[Hint audit](hint-audit.md) · [Testing strategy](../README.md) · [Current AI evidence](../../board/ai-quality.md)
 
 ## Paired hints during a game
 

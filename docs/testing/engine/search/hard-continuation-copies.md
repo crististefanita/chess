@@ -1,6 +1,6 @@
 # Hard continuation copies: measured progress and failed gates
 
-[Hard priorities](../feedback/hard.md) · [Current profile calibration](current-profile-calibration.md) · [A/B protocol](hard-ab-elo.md)
+[Hard priorities](../../../feedback/hard.md) · [Current profile calibration](../calibration/current-profile-calibration.md) · [A/B protocol](../../hard-ab-elo.md)
 
 ## Overview
 
@@ -56,7 +56,7 @@ The selective arm passes the twelve existing component methods, retains every ac
 
 The [original Lichess 0470w response](https://lichess.org/api/puzzle/0470w) confirms `Kxf2 b5 e4 b6 e3 b7 e2`. Independent chess.js replay of its 71-ply source PGN reproduces the exact catalog FEN. The project had replaced the source continuation with greedy Kxg2. The raw source and independent replay are retained in test resources.
 
-The [subsequent curation](training-060-curation.md) now preserves those seven source plies and follows both promotions through a separately verified twenty-ply extension to a closed +200 material payoff. ID, progress, hints and the final explanation are protected by components. The global objective was not weakened. The original catalog and failed curation goal remain unchanged **inside this historical study**; its old Kxg2 reference remains excluded from strength conclusions. A corrected curriculum is not retroactive evidence of stronger Native play.
+The [subsequent curation](../puzzles/training-060-curation.md) now preserves those seven source plies and follows both promotions through a separately verified twenty-ply extension to a closed +200 material payoff. ID, progress, hints and the final explanation are protected by components. The global objective was not weakened. The original catalog and failed curation goal remain unchanged **inside this historical study**; its old Kxg2 reference remains excluded from strength conclusions. A corrected curriculum is not retroactive evidence of stronger Native play.
 
 `HardLateContinuationTest` isolates all 26 stored contexts and rejects changed run, stage, clock, WDL and safety cap. `NativeContinuationRouteTest` makes actual Native calls for the three independently sound route guards. `MaterialRegressionTest` distinguishes the three real regressions, the two healthy alternatives and the losing reference; it also replays the primary source and verifies both protected rook invasions. No test requires a future engine to repeat a stored bad choice. These fixtures are test-only knowledge, not runtime FEN-to-move overrides.
 

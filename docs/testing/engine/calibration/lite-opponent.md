@@ -1,6 +1,6 @@
 # Stockfish Lite: reliable play and bounded Elo calibration
 
-[Testing strategy](README.md) · [Provider contract](../../web/stockfish.md) · [Open work](../feedback/stockfish-web.md)
+[Testing strategy](../../README.md) · [Provider contract](../../../../web/stockfish.md) · [Open work](../../../feedback/stockfish-web.md)
 
 ## Playing and scoring are separate contracts
 
@@ -37,7 +37,7 @@ The packaged-engine smoke retains its original 37 coaching assertions and adds e
 
 ## Nonsaturated calibration, at most 100 games
 
-[The YAML policy](../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `C:\work\sah` using frozen playing classes.
+[The YAML policy](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `C:\work\sah` using frozen playing classes.
 
 - Pilot: two opening families, both colors, at each predeclared anchor budget. If neither resolved score falls in the declared interval, use the predeclared fallback budget. All pilot and fallback games count toward the same ceiling.
 - Selection: choose the pilot anchor closest to 50%; report capped games separately. No final outcome selects or changes the anchor.
@@ -47,7 +47,7 @@ The packaged-engine smoke retains its original 37 coaching assertions and adds e
 
 If an anchor remains inadequate after its pilot, stop prospectively and preserve every started game, including interrupted ledgers. Exclude that whole exploratory collection from a redesigned estimate. Freeze the new policy before play, exclude previously started families and charge earlier attempts against the same overall ceiling. The collection's README owns the concrete redesign, counts and results; differently configured lots are not pooled into a favorable rating.
 
-Opening-label exclusions do not prove unseen-position transfer: different labels can share the same prefix. This calibration measures the fixed playing configuration on its declared roster. A claim about new-family tactical learning requires the stronger canonical-position and source-game exclusion protocol from [Native A/B evaluation](hard-ab-elo.md).
+Opening-label exclusions do not prove unseen-position transfer: different labels can share the same prefix. This calibration measures the fixed playing configuration on its declared roster. A claim about new-family tactical learning requires the stronger canonical-position and source-game exclusion protocol from [Native A/B evaluation](../../hard-ab-elo.md).
 
 To audit the finished collection, add `-Dchess.liteLeague=$collection` to the suite command. The importer replays every move, reconstructs PGNs and terminal results, checks exclusion of pilot families and recomputes the final rating, family interval and unfinished-game sensitivity. Negative controls reject modified ledgers and foreign phases even when their digest is recomputed.
 
@@ -57,6 +57,6 @@ The retained final calibration has 40 games: 13 wins, 9 draws, 8 losses and 10 u
 
 ## Evidence and delivery
 
-Set `SAH_STUDY_ROOT` to `C:\work\sah`. Follow the [archive admission contract](learning-archive.md) to locate the source-qualified collection through its external README; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.
+Set `SAH_STUDY_ROOT` to `C:\work\sah`. Follow the [archive admission contract](../puzzles/learning-archive.md) to locate the source-qualified collection through its external README; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.
 
-For each edition, build and sign the merged source, run bounded platform sanity and verify README-to-asset download through RAG. [Edition 0.18.0](../../release/0.18.0/reports/README.md) retains the exact signed APK qualification: 807 components and 75 native assertions, including both formerly stopped opponent contexts. Its original execution scopes remain separate from the earlier calibration study.
+For each edition, build and sign the merged source, run bounded platform sanity and verify README-to-asset download through RAG. [Edition 0.18.0](../../../../release/0.18.0/reports/README.md) retains the exact signed APK qualification: 807 components and 75 native assertions, including both formerly stopped opponent contexts. Its original execution scopes remain separate from the earlier calibration study.

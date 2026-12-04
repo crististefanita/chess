@@ -72,7 +72,7 @@ flowchart LR
 - [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java) and the YAML policies define the opponent and analysis allowances. Preserve their actual work receipts when comparing results.
 - A Basic or Advanced move remains that profile's decision when Hard shadow analysis or a public hint is also observed.
 - The hint compares candidate lines and their replies. Game Review evaluates the recorded game with its own configured allowance. A failed proof must not invent a final score or a completed recommendation.
-- [AI quality](board/ai-quality.md) owns search semantics. [Native status](testing/hard-status.md) distinguishes accepted objectives, independent oracle findings and uncertainty in the rating protocol.
+- [AI quality](board/ai-quality.md) owns search semantics. [Native status](testing/engine/hard-status.md) distinguishes accepted objectives, independent oracle findings and uncertainty in the rating protocol.
 
 </details>
 

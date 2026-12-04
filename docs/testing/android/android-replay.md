@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Android instrumentation verifies that replay keeps the measured source board, usable controls and the selected move. Select the probe for the change. Start with the shared geometry and cursor tests for changes inside the model. [Board contract](../board/README.md#source-sized-replay) · [Test strategy](README.md#choosing-the-test-level)
+The Android instrumentation verifies that replay keeps the measured source board, usable controls and the selected move. Select the probe for the change. Start with the shared geometry and cursor tests for changes inside the model. [Board contract](../../board/README.md#source-sized-replay) · [Test strategy](../README.md#choosing-the-test-level)
 
 | Check | Observation | Scope |
 |---|---|---|
@@ -11,7 +11,7 @@ The Android instrumentation verifies that replay keeps the measured source board
 | Source viewport and enlarged text | Source board size at three profiles. Signed enlarged run observes each chosen orientation. | [Source-sized replay and enlarged text](#source-sized-replay-and-enlarged-text) |
 | Rotation with the dialog open | Activity recreation while the variant and cursor are visible | [Rotation while replay is open](#rotation-while-replay-is-open) |
 
-For a release, the [UI scope policy](ui-promotion.md) decides which receipts are required. The [edition catalog](../../release/README.md#published-release) identifies the actual archived report.
+For a release, the [UI scope policy](../ui-promotion.md) decides which receipts are required. The [edition catalog](../../../release/README.md#published-release) identifies the actual archived report.
 
 ## Compact release probe
 
@@ -119,7 +119,7 @@ same receipt directory. It requires a release variant, matching app/test signer
 and installed APK bytes, exact font/rotation/profile markers, twenty-three
 ordered assertions and four bound captures per locale/profile. The separate
 `publishEnlargedSourceReplaySanity` entry point is development-only and cannot
-qualify a signed APK. [Signing identity](../release/README.md#qualification-and-publication).
+qualify a signed APK. [Signing identity](../../release/README.md#qualification-and-publication).
 
 ## Rotation while replay is open
 

@@ -1,6 +1,6 @@
 # Decision-local Native search reuse
 
-[Stockfish lessons](hard-stockfish-lessons.md) · [Open priorities](../feedback/hard.md) · [Measurement protocol](hard-ab-elo.md)
+[Stockfish lessons](hard-stockfish-lessons.md) · [Open priorities](../../../feedback/hard.md) · [Measurement protocol](../../hard-ab-elo.md)
 
 ## Scope and cache contract
 
@@ -38,4 +38,4 @@ Evidence root: `C:\work\sah`, relative collection `.studii/cache-reuse/`. `cache
 
 The corrected run is closed at the requested 100-game checkpoint, short of the predeclared 100-pair/200-game comparison. The same typed-bound parent with reuse disabled remains the intended comparator. Do not estimate Delta Elo from the partial, asymmetrically paired prefix, inherit an earlier child's Elo, or claim Android/production qualification. Rating journals without complete Lite hints/final review remain excluded from learning admission. A fresh, explicitly authorized cohort would be needed to finish the 100-pair comparison.
 
-The separate [training-060 curation](training-060-curation.md) closes a curriculum defect while preserving the original ID/progress and +200 objective. Its longer line does not rewrite this experiment's frozen catalog or establish stronger Native play.
+The separate [training-060 curation](../puzzles/training-060-curation.md) closes a curriculum defect while preserving the original ID/progress and +200 objective. Its longer line does not rewrite this experiment's frozen catalog or establish stronger Native play.

@@ -19,6 +19,7 @@ This guide owns the writing, navigation and review rules. The [documentation ind
   Use tables for comparisons and numbered steps for procedures.
   Each diagram answers one question and has its legend immediately below.
   Use `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` or `classDiagram`, with executable content after the type. Label flow relationships with concise verbs.
+- **Documentation groups.** Each group under `docs/` has a `README.md` and at most eight immediate entries: its index, Markdown guides and child groups containing guides. Organize by responsibility and update links after a move. Build outputs and release dossiers live outside this tree.
 - **Visible prose.** In the strategy and governance guides, use at most three sentences per visible paragraph. Follow at most two consecutive paragraphs of two or more sentences with a list, table or diagram. Put secondary rationale and long examples in a closed disclosure.
 - **Identity.** Use `chess` for current repository and checkout routes, and Chess Lab for the app. Preserve opaque signing/protocol identifiers and immutable historical receipts. Pin historical evidence to the commit that actually contains it; a build tag may predate the later report.
 - **Language.** Review prose and visible labels in both branches against the
@@ -73,3 +74,5 @@ Check information ownership, example fidelity, rendering, and command results.
 [Documentation lifecycle](../testing/documentation-lifecycle.md) governs feedback cleanup, historical paths and the separate authority of source, tests, RAG and execution evidence.
 
 [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) preserves localized bullet legends, source-line diagnostics, matching fences and read-only inspection. Negative cases cover empty, expanded, nested and unclosed legends, prose, tables and code. `DocumentationGovernanceTest` applies the same contract to authored guides; it does not inspect immutable historical release receipts.
+
+[Group organization control](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) checks all authored `docs/` groups. Its negative case rejects the ninth entry and a subgroup without an index.

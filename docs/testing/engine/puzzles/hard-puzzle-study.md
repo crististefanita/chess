@@ -4,9 +4,9 @@
 
 Measure the ordinary opponent before selecting an improvement. A declared-goal puzzle solver,
 a correct curriculum key and a successful native game decision are different observations.
-Use [the benchmark](../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
+Use [the benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
 to audit every chapter without giving the opponent the objective, key or reference defense.
-[AI protocol](../board/ai-quality.md#checks-for-every-change) · [Puzzle catalog](../board/quest-curation.md)
+[AI protocol](../../../board/ai-quality.md#checks-for-every-change) · [Puzzle catalog](../../../board/quest-curation.md)
 
 ## Freeze and execute
 
@@ -80,8 +80,8 @@ win-preserving educational misses distinct; never feed a memorized key into ordi
 Prioritize the current catalog before adding public exercises. New verification compositions
 are separate transfer evidence, not additions to the app.
 
-[Current measured inventory and mechanism](../board/ai-quality.md#qualified-rook-mate-readmission)
-· [Open work](../feedback/README.md#overview)
+[Current measured inventory and mechanism](../../../board/ai-quality.md#qualified-rook-mate-readmission)
+· [Open work](../../../feedback/README.md#overview)
 
 
 ## Loaded policy and extended continuations
@@ -138,11 +138,11 @@ prefix cannot alone supply an omitted initial clock. The qualified post-capture 
 has equal counters after reset; arbitrary composed origins still require the explicit
 clock-adapter follow-up recorded in feedback.
 
-Baseline status and candidate promotion are separate operations. Measure the ordinary native catalog before consulting keys, keep all-defense mate proofs separate from canonical material stages, and retain unfinished games as outcome intervals in paired rating estimates. The [measured snapshot](hard-status.md) records actual source and protocol; updating a status must not change runtime budgets, curriculum acceptance or displayed app ratings.
+Baseline status and candidate promotion are separate operations. Measure the ordinary native catalog before consulting keys, keep all-defense mate proofs separate from canonical material stages, and retain unfinished games as outcome intervals in paired rating estimates. The [measured snapshot](../hard-status.md) records actual source and protocol; updating a status must not change runtime budgets, curriculum acceptance or displayed app ratings.
 
 An unavailable hint has a typed failure, no final coaching line or score, and its own completion verdict. It must not replace or cancel the independent playing profile. Preserve the durable prefix and every original failed attempt during an explicit technical recovery; disclose any teacher-session reset. Outcome integrity may pass while coaching completion fails. Such a game is not a complete-hint learning-corpus observation.
 
-A search optimization must pass both exact-score semantics and the actual fixed-budget decision regression. Null-window root probes can change cache observations, reserve activation and completed depth even when exhaustive minimax agrees. Preserve inclusive ties, free opposing replies and original work receipts; a lower retained horizon is not automatically an improvement. Keep historical defect integrity in components and optional current-player quality goals in the benchmark suite. [Defeat audit](hard-status.md#first-confirmed-losses-in-the-retained-league).
+A search optimization must pass both exact-score semantics and the actual fixed-budget decision regression. Null-window root probes can change cache observations, reserve activation and completed depth even when exhaustive minimax agrees. Preserve inclusive ties, free opposing replies and original work receipts; a lower retained horizon is not automatically an improvement. Keep historical defect integrity in components and optional current-player quality goals in the benchmark suite. [Defeat audit](../hard-status.md#first-confirmed-losses-in-the-retained-league).
 
 ## Qualifying a selective frontier change
 
@@ -150,7 +150,7 @@ Freeze activation from baseline-only receipts before candidate or teacher result
 
 Keep rejected broad variants and their counterexamples. Once inspected, a failed holdout becomes regression evidence; a refinement needs a new untouched selection. Report large-loss recoveries separately from tiny numerical WDL changes and positions still losing. Verify each free/forced H17/H19 phase against its original run, source, FEN, history, root and binary; later replay never changes that identity.
 
-Retain complete candidate analyses or a pinned immutable baseline plus explicit full changed-analysis deltas. Recompute canonical first moves, complete exercises and every accepted stage. A disabled-policy run must restore the whole baseline decision, PV, depth and work, not merely its chosen move. The [queen-reply study](hard-status.md#bounded-queen-reply-verification) is the current example.
+Retain complete candidate analyses or a pinned immutable baseline plus explicit full changed-analysis deltas. Recompute canonical first moves, complete exercises and every accepted stage. A disabled-policy run must restore the whole baseline decision, PV, depth and work, not merely its chosen move. The [queen-reply study](../hard-status.md#bounded-queen-reply-verification) is the current example.
 
 Only after the fixed regressions, all-defense mates and untouched transfer pass, freeze a paired game protocol before playing. Keep every actual move's native decision and maximum hint attempt, plus the final review and full PGN. New games require new source-bound journals; position replays do not count as games. Estimate candidate ΔElo with opening pairs, confidence intervals and unfinished sensitivity. Do not update the baseline anchor from a puzzle gain or present a hypothetical duel as executed.
 
@@ -166,7 +166,7 @@ snapshots and each row's **actual `nativeQuietPlies`**. Preserve the original so
 separately: `ChessMatch.fromPosition` currently starts its native quiet counter at zero.
 These fields expose that limitation; they do not repair the API or imply draw-clock parity.
 Missing/foreign model snapshots and stale native clocks are component negatives.
-[Metadata controls](../../atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java)
+[Metadata controls](../../../../atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java)
 
 Keep historical receipts and their original compatible reader immutable. Do not add current
 policy fields to an old producer after the event. A new full native collection has its own

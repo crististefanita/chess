@@ -17,11 +17,11 @@ charged proof reserve when needed. Work may finish below those allowances.
 The native allowance and displayed estimate remain separate.
 Opening prefixes, theory moves and oracle replies have the same requirement.
 
-[`LearningGameAudit`](../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
+[`LearningGameAudit`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
 binds source, runtime, configuration, origin, full history, side, clocks, decisions,
 offered lines and requested allowance. A chained journal is forced to disk before
 the match advances. A failed write preserves the old board and pending analysis.
-[`LearningGameAuditTest`](../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
+[`LearningGameAuditTest`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
 rejects missing first moves, another run, substituted phases and smaller requests.
 
 ## Admission and quality
@@ -53,8 +53,8 @@ original producer identity and may serve as references only. Remove redundant
 HTML, build copies, rejected experiments and noncompliant game bodies after
 retained files, Git source references and active processes have been checked.
 
-Use the [hint protocol](hard-hint-study.md) for oracle interpretation and the
-[native league protocol](hard-audit.md#elo-and-unfinished-games) for strength.
+Use the [hint protocol](../hard-hint-study.md) for oracle interpretation and the
+[native league protocol](../hard-audit.md#elo-and-unfinished-games) for strength.
 
 ## Post-game review and hint endpoints
 
@@ -65,7 +65,7 @@ perspectives, completed depths, played/recommended lines, explanations and the
 checkpoint-bound review cache. Capped paths have no rating. Completed-game local
 rating estimates are not a measured Elo and must preserve the actual actor roles.
 
-[`LearningReviewAudit`](../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java)
+[`LearningReviewAudit`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java)
 binds the original journal to a separate reviewer identity, loaded review policy,
 final checkpoint, result and uninterrupted chronological progress. It rejects
 missing moves, relabeled runs and readable scores that disagree with the cache.
@@ -86,7 +86,7 @@ free and constrained scores, and grade the final move before interpreting the
 reply. The Caro–Kann `…Qxd4` queen-for-pawn tail is a confirmed counterexample,
 not a reason to ban exchanges or all sacrifices.
 
-[`LearningPostgameBenchmarkTest`](../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
+[`LearningPostgameBenchmarkTest`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
 requires every game's review and readable analysis, both review branches, all
 public tails and the raw oracle phases. Integrity, exposed-tail quality and
 recommendation quality are separate Extent verdicts. Native logistic points and
@@ -115,7 +115,7 @@ move to its original journal and reports the two independent WDL losses in Exten
 A later fix needs a current-source replay or fresh game and renewed oracle evidence;
 changing an expected move to accept the defect cannot close it.
 
-The small [permanent witness fixture](../../atf-tests/src/test/resources/hard-learning-witnesses.yaml)
+The small [permanent witness fixture](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml)
 keeps exact full histories and eight raw oracle phases in YAML 1.2 JSON syntax.
 `HardLearningWitnessTest` validates it offline and rejects substitutions;
 `HardLearningWitnessBenchmarkTest` recalculates the current native choice and

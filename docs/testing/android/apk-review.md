@@ -58,16 +58,16 @@ The native phases use a fresh run ID and an isolated preference file in the `.sa
 2. Use the existing archived-game fixture and sample only the required moves. Check the full-screen layout, fixed board, both evaluations and depth in **Why?**, restoration of the move and visible history on Back, cancellation, process restart, and a separate continuation with the archive intact.
 3. Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep the native phases and captures together. Extent checks the common run ID, distinct PIDs at restart, APK and device identity, and capture fingerprints.
 
-Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../release/README.md#published-release).
+Use the same candidate and run identity in the [promotion request](../ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../../release/README.md#published-release).
 
 ## Current observation
 
 The 2026-11-29 study is retained under `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Its API 28 sanity run passed 23 original assertions with font 1.3. It stopped after two committed comparisons, resumed in a new process at ply 2, searched only plies 3–4, and assembled the complete review without extra searches. Previous/next navigation retained the board rectangle. The captured APK source is `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 
-This is focused sanity evidence. It does not qualify a new signed delivery, both languages in every rotation, physical TalkBack, or exact coaching on every previously incomplete context. Those remain separately selected acceptance in [feedback](../feedback/stockfish-web.md). Current release links continue to identify their published artifact.
+This is focused sanity evidence. It does not qualify a new signed delivery, both languages in every rotation, physical TalkBack, or exact coaching on every previously incomplete context. Those remain separately selected acceptance in [feedback](../../feedback/stockfish-web.md). Current release links continue to identify their published artifact.
 
 ## Signed delivery 0.18.1
 
-Edition [0.18.1](../../release/0.18.1/reports/README.md) carries this repair in the signed distribution APK, producer `7c71dc5e13eed97193732806634c0b4adb42686e`. The new API 28 probe checks 23 assertions on the distribution package: two comparisons are committed before force-stop, a new process resumes the prefix and searches only the missing suffix, and final aggregation starts no searches. Navigation and the actual frame remain bound to original UCI journals. The earlier isolated probe retains its original source and scope.
+Edition [0.18.1](../../../release/0.18.1/reports/README.md) carries this repair in the signed distribution APK, producer `7c71dc5e13eed97193732806634c0b4adb42686e`. The new API 28 probe checks 23 assertions on the distribution package: two comparisons are committed before force-stop, a new process resumes the prefix and searches only the missing suffix, and final aggregation starts no searches. Navigation and the actual frame remain bound to original UCI journals. The earlier isolated probe retains its original source and scope.
 
 Application source and instrumentation revision are declared separately. Oracle corrections reconcile the published batch with its exact UCI journal, including cache reuse; the newest journal is not necessarily the displayed observation. Compact acceptance covers Stockfish hints in RO/EN and restart. YAML renderer compatibility is an explicit fixture, distinct from the user's Stockfish entry. The full rotation and speech matrix remains in feedback.

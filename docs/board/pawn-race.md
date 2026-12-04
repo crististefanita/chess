@@ -5,7 +5,7 @@
 The shared position model recognizes a narrow pawn-ending structure: an advanced passed pawn
 is directly blocked by the opposing king, while the blocking side has a distant passer that
 the defending king cannot catch. This corrects an advancement bonus, not material, a search
-result or a tablebase outcome. [Current results](../testing/hard-status.md)
+result or a tablebase outcome. [Current results](../testing/engine/hard-status.md)
 
 ## Structural evaluation
 
@@ -47,7 +47,7 @@ retains rejected candidates, the original observed games, every pre-move maximum
 postgame reviews and source-bound teacher phases. Replaying a saved position is regression
 evidence, not a new observation. A win in a composed ending is conversion evidence, not Elo.
 Keep recommendation quality, score calibration, complete canonical puzzles and game strength
-as separate verdicts. [Native study protocol](../testing/hard-puzzle-study.md)
+as separate verdicts. [Native study protocol](../testing/engine/puzzles/hard-puzzle-study.md)
 
 [PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java)
 keeps a separate open quality goal: the independently confirmed win-to-draw `Ke6` must not

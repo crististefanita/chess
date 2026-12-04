@@ -2,7 +2,7 @@
 
 ## Overview
 
-[A/B and Elo protocol](hard-ab-elo.md) · [Current feedback](../feedback/hard.md)
+[A/B and Elo protocol](../../hard-ab-elo.md) · [Current feedback](../../../feedback/hard.md)
 
 The subsequent [checked-frontier study](native-forcing-frontier.md) reproduces the leaf defect, rejects two further integrations and retains root-only versus complete-line evidence separately. Its results do not replace this frozen speed experiment's scope.
 

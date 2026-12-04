@@ -37,6 +37,12 @@ flowchart LR
 
 </details>
 
+### Guide groups
+
+- [Android verification](android/README.md) owns native replay, final review and upgrade procedures.
+- [Engine verification and studies](engine/README.md) links current Hard evidence, calibration, search experiments and puzzle curation.
+- [UI qualification](ui-promotion.md) and [documentation lifecycle](documentation-lifecycle.md) own admission and evidence retention.
+
 ## Choosing the Test Level
 
 Use a fixed position, one state transition or a controlled adapter input. Reserve complete games for measurements that require the final result.
@@ -56,8 +62,8 @@ Use the exact method and Extent assertion labels in the feature guide. [Game flo
 | Change | Smallest useful check | Platform evidence |
 |---|---|---|
 | A legal move leaves the opening line | `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply` checks the refusal and the authored move. | Use a real gesture when the adapter's input handling changes. |
-| A narrow window squeezes the replay board | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` checks the sizing rule. | Check one affected rendered profile when layout resources change. [Android replay](android-replay.md#compact-release-probe) |
-| The final review repeats a saved search | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreates the collector from stored data. | Use the signed probe when actual process restart or packaged provider behavior is at risk. [Android Game Review](apk-review.md#android-game-review-qualification) |
+| A narrow window squeezes the replay board | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` checks the sizing rule. | Check one affected rendered profile when layout resources change. [Android replay](android/android-replay.md#compact-release-probe) |
+| The final review repeats a saved search | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreates the collector from stored data. | Use the signed probe when actual process restart or packaged provider behavior is at risk. [Android Game Review](android/apk-review.md#android-game-review-qualification) |
 
 </details>
 
@@ -66,15 +72,15 @@ Use the exact method and Extent assertion labels in the feature guide. [Game flo
 <details>
 <summary>Native Hard and Lite — measurement protocols</summary>
 
-- [Measured Native Hard status](hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
+- [Measured Native Hard status](engine/hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
 - [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
-- [Checked-frontier evidence](native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.
-- [Four-profile diagnostic](four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](current-profile-calibration.md) retains its original 300-game scope and uncertainty.
-- [Lite opponent reliability and calibration](lite-opponent.md) separates legal unscored engine moves from exact coaching, replays both bound-only stops and audits the predeclared pilot/final Elo design within 100 games.
-- [Separate anchor refresh](four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
-- [Six-copy continuation study](hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
-- [Decision-local cache reuse](hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
-- [Training-060 curation](training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
+- [Checked-frontier evidence](engine/search/native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.
+- [Four-profile diagnostic](engine/calibration/four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](engine/calibration/current-profile-calibration.md) retains its original 300-game scope and uncertainty.
+- [Lite opponent reliability and calibration](engine/calibration/lite-opponent.md) separates legal unscored engine moves from exact coaching, replays both bound-only stops and audits the predeclared pilot/final Elo design within 100 games.
+- [Separate anchor refresh](engine/calibration/four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
+- [Six-copy continuation study](engine/search/hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
+- [Decision-local cache reuse](engine/search/hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
+- [Training-060 curation](engine/puzzles/training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
 
 </details>
 
@@ -205,13 +211,13 @@ trusted receipt anchors, actual material, unavailable ranks, and protected outpu
 with mocks. Its separately tagged benchmark records real short paths and
 same-position budget comparisons through one engine call per decision.
 The Extent report preserves source identity, checkpoints, FEN, offered and
-compared variants, reply facts, actual depths and nodes. [Run and interpretation](hint-audit.md)
+compared variants, reply facts, actual depths and nodes. [Run and interpretation](engine/hint-audit.md)
 
-`HardHintAuditedGameTest` binds native play, public hints and the bar at each checkpoint. `StockfishStudyAuditTest` rejects altered raw UCI, roots, histories, horizons and oracle identities. `HardHintStudyBenchmarkTest` publishes the recorded collection offline with separate integrity and chess-quality verdicts. [Paired audit and publication](hard-hint-study.md)
+`HardHintAuditedGameTest` binds native play, public hints and the bar at each checkpoint. `StockfishStudyAuditTest` rejects altered raw UCI, roots, histories, horizons and oracle identities. `HardHintStudyBenchmarkTest` publishes the recorded collection offline with separate integrity and chess-quality verdicts. [Paired audit and publication](engine/hard-hint-study.md)
 
 ### Native Hard game audit
 
-Every ply, including an opposing reply, requires the actual history-aware Hard analysis. Components reject missing or foreign receipts; the benchmark publisher replays evidence before Elo and Extent. [Protocol, command and interpretation](hard-audit.md)
+Every ply, including an opposing reply, requires the actual history-aware Hard analysis. Components reject missing or foreign receipts; the benchmark publisher replays evidence before Elo and Extent. [Protocol, command and interpretation](engine/hard-audit.md)
 
 Start another campaign only after a named candidate changes a retained failure through a general mechanism. First compare independent minimax and narrow/full TT bounds, cold/warm cache behavior, repetitions, legal evasions and interruption. Use puzzles to isolate the cause, preserving accepted stages, sound sacrifices and free defenses. Then freeze fresh related families before teacher scoring, and require complete-line and conversion evidence before a paired candidate–parent duel. Keep WDL/CP/mate diagnostics separate from ΔElo and retain unfinished games. Allocation savings alone do not qualify speed; extra frontier work with unchanged choices does not qualify stronger play. [Current priorities and consumed controls](../feedback/hard.md)
 
@@ -225,9 +231,9 @@ The component gate covers `StockfishCoachingComponentTest`, `AndroidStockfishCoa
 
 `StockfishNativeTransportTest` is an explicit opt-in real-host probe, enabled with `chess.stockfish.executable` and an external `chess.stockfish.receipts` directory. Its one current PASS retains the actual host process transcript, validated hints/review and process-close outcome. The source, executable digest and raw `position`/`go`/`info`/`bestmove` remain auditable; the host binary does not stand in for the Android package.
 
-Android targets API 26 with `arm64-v8a`, `x86_64` and `armeabi-v7a`, using local Stockfish Lite 19 and its compatible pinned small NNUE data. Verify the [package manifest](../../android/app/src/main/assets/stockfish/manifest.json), per-ABI binary/source/data hashes, corresponding-source notices and [Gradle package guard](../../android/stockfish-package.gradle). Source compilation and lint pass for the current [opponent decision contract](lite-opponent.md); the source licence and packaged recipe retain their pinned bytes. A newly signed package still needs its own bounded Android acceptance. The identified APK must start its packaged engine and exercise match/manual/opening/review behavior, cancellation and restart with raw UCI, assertions and captures; no emulator/device PASS is inferred from components or the host probe.
+Android targets API 26 with `arm64-v8a`, `x86_64` and `armeabi-v7a`, using local Stockfish Lite 19 and its compatible pinned small NNUE data. Verify the [package manifest](../../android/app/src/main/assets/stockfish/manifest.json), per-ABI binary/source/data hashes, corresponding-source notices and [Gradle package guard](../../android/stockfish-package.gradle). Source compilation and lint pass for the current [opponent decision contract](engine/calibration/lite-opponent.md); the source licence and packaged recipe retain their pinned bytes. A newly signed package still needs its own bounded Android acceptance. The identified APK must start its packaged engine and exercise match/manual/opening/review behavior, cancellation and restart with raw UCI, assertions and captures; no emulator/device PASS is inferred from components or the host probe.
 
-Keep persistence scopes explicit: Web and Android journals durably resume complete per-ply external comparisons. Android's separate `stockfish-work` namespace is independent of the 64-entry RAM cache, diagnostic receipts and completed archives. `StockfishReviewPersistenceComponentTest` tests recovery, history/provider changes, corrupted evidence and rejected writes. `ReviewControlsLayoutTest` checks compact navigation geometry; the two-process native sanity separately observes packaged Lite and rendering at font 1.3. [APK review acceptance](apk-review.md) · [Provider and storage contract](../../web/stockfish.md#saved-analyses)
+Keep persistence scopes explicit: Web and Android journals durably resume complete per-ply external comparisons. Android's separate `stockfish-work` namespace is independent of the 64-entry RAM cache, diagnostic receipts and completed archives. `StockfishReviewPersistenceComponentTest` tests recovery, history/provider changes, corrupted evidence and rejected writes. `ReviewControlsLayoutTest` checks compact navigation geometry; the two-process native sanity separately observes packaged Lite and rendering at font 1.3. [APK review acceptance](android/apk-review.md) · [Provider and storage contract](../../web/stockfish.md#saved-analyses)
 
 </details>
 
@@ -327,7 +333,7 @@ layout components prepare APK parity but do not qualify Android rendering.
 
 ### Native source-sized replay sanity
 
-Use the [Android replay guide](android-replay.md#source-sized-replay-and-enlarged-text) for device projection, profile selection and Extent receipt validation.
+Use the [Android replay guide](android/android-replay.md#source-sized-replay-and-enlarged-text) for device projection, profile selection and Extent receipt validation.
 
 <details>
 <summary>Shared cases, screens, and receipts</summary>
@@ -629,7 +635,7 @@ JUnit marks external-evidence probes skipped when their output/receipt directory
 - **RAG CLI.** [RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) runs the compiled CLI in separate JVMs and PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`). Legacy stdout and stderr code pages must still produce valid UTF-8 bytes.
 - **RAG evidence.** Valid Unicode fixtures preserve citation hashes. Invalid workspaces, missing anchors and malformed input fail without a success receipt. Extent retains the command, exit result and original stdout/stderr bytes.
 
-Puzzle auditing retains the actual search from the same call and distinguishes repertoire from adaptive ceilings, with negative tests and frozen accuracy floors. [Contract and interpretation](hard-audit.md#position-only-puzzle-audit)
+Puzzle auditing retains the actual search from the same call and distinguishes repertoire from adaptive ceilings, with negative tests and frozen accuracy floors. [Contract and interpretation](engine/hard-audit.md#position-only-puzzle-audit)
 
 ## Test changes against a Git baseline
 
@@ -741,7 +747,7 @@ When changing instrumentation, synchronize the `prepare` inventory and per-phase
 
 ## Upgrading saved progress
 
-Exercise legacy records, retention and write failures in JVM components. Use the [signed progress-upgrade procedure](progress-upgrade.md#signed-upgrade-probe) when the contract spans two installed APK versions.
+Exercise legacy records, retention and write failures in JVM components. Use the [signed progress-upgrade procedure](android/progress-upgrade.md#signed-upgrade-probe) when the contract spans two installed APK versions.
 
 ## Analysis board from a game
 
@@ -831,7 +837,7 @@ Verify matches, storage, and review in components. Use Android sanity for proces
 - For geometry, `GameReviewLayoutTest` checks the largest square, fixed controls, and space left for the explanation on compact and wide portrait profiles, including larger text. The same calculation positions the board in opening theory and **Why?**.
 - `GameReviewGraphLayoutTest` checks selection at each point's center on narrow graphs and long games, rounding between points, endpoints, and cases with no usable width. `GameReviewTimelineTest` checks alignment with the game, the opening label disappearing after the first navigation action, cursor bounds, jumping to a key moment, replaying the variation, and returning to the played position with history preserved.
 
-- The native probe, exact APK qualification flags and Extent publication are in [Android Game Review qualification](apk-review.md#android-game-review-qualification).
+- The native probe, exact APK qualification flags and Extent publication are in [Android Game Review qualification](android/apk-review.md#android-game-review-qualification).
 
 `GameReviewTimelineTest` covers allowed and missed mate, promotion to queen and rook, a decisive capture, a compensated exchange, unequal horizons, and invalid older lines. `MatchStoreTest` verifies bookmark restoration after reopening storage, separate continuation, and invalidation when identity changes. `AndroidReceiptTest` rejects a substituted capture, phase taken from another run, and a reported restart with the same PID.
 
@@ -904,7 +910,7 @@ The native AI-match probe waits for a completed verified hint rather than treati
 
 ## Shared replay on a compact screen
 
-Use the [compact Android replay probe](android-replay.md#compact-release-probe) for the signed APK, 1.3× text and both locales. For cursor restoration after rotation, use the [open replay probe](android-replay.md#rotation-while-replay-is-open).
+Use the [compact Android replay probe](android/android-replay.md#compact-release-probe) for the signed APK, 1.3× text and both locales. For cursor restoration after rotation, use the [open replay probe](android/android-replay.md#rotation-while-replay-is-open).
 
 ## TalkBack probe
 
@@ -936,21 +942,21 @@ On API 28, TalkBack 7.2 synthesized position 3 of 4 and White's score of zero pe
 
 ### Native Hard puzzle studies
 
-`HintCandidateCoverageTest` checks the four Sicilian roots, raw scores, queen safety, counterexamples, fallback and small budgets. `StockfishFenAuditTest` checks FEN origin, clocks and rejection of borrowed projections. [Procedure, inventory and limits](hard-puzzle-study.md)
+`HintCandidateCoverageTest` checks the four Sicilian roots, raw scores, queen safety, counterexamples, fallback and small budgets. `StockfishFenAuditTest` checks FEN origin, clocks and rejection of borrowed projections. [Procedure, inventory and limits](engine/puzzles/hard-puzzle-study.md)
 
-`NativeMateDefenseBenchmarkTest` recomputes all mating exercises offline against every legal defense and shares `NativeMateAudit` with the focused components. [Commands and limits](hard-puzzle-study.md#qualification-and-next-steps)
+`NativeMateDefenseBenchmarkTest` recomputes all mating exercises offline against every legal defense and shares `NativeMateAudit` with the focused components. [Commands and limits](engine/puzzles/hard-puzzle-study.md#qualification-and-next-steps)
 
 The Ruy accepted-offer fix is protected by `RuyReplyTest`, including the Scandinavian
 transfer counterexamples and the legal mirrored admission. `ScotchWitnessTest` retains
 the next independent root/checkmate witness. `RuyComparisonBenchmarkTest` and
 `ScotchContinuationBenchmarkTest` keep unresolved continuation quality explicitly red;
-they are not ordinary green component assertions or emulator journeys. [Audit method](learning-archive.md)
+they are not ordinary green component assertions or emulator journeys. [Audit method](engine/puzzles/learning-archive.md)
 
 `ScotchPromotionEvidenceTest` covers whole-line promotion and source substitution
 offline, using all 28 raw H17/H19 phases of a rejected repair. It shares
 `CoachingLineEvidence` with study publication. `ScotchReviewClassificationBenchmarkTest`
 adds the actual one-turn review classification to the unresolved runtime goals.
-[Root and full-line admission](learning-archive.md#root-and-full-line-admission)
+[Root and full-line admission](engine/puzzles/learning-archive.md#root-and-full-line-admission)
 
 </details>
 
