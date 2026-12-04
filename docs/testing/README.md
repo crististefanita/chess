@@ -2,47 +2,53 @@
 
 ## Overview
 
-The strategy tells you which checks can observe a change and which evidence supports the result. Feature guides own their commands and fixtures. Original receipts and Extent reports record what actually ran.
+Start with the smallest check that can observe the change. Use a platform probe when packaging, rendering or lifecycle is part of the contract.
 
-| Task | Start here |
-|---|---|
-| Change a rule, state transition or adapter | [Choose the test level](#choosing-the-test-level) · [JVM suites](#jvm-suites) |
-| Check rendering, accessibility or lifecycle | [Android sanity](#android-sanity) · [Web parity](#web-engine-parity) |
-| Measure search, strength or timing | [Native Hard priorities](hard-progress.md) · [Transfer and paired Elo](hard-ab-elo.md) |
-| Review a test or its evidence | [Git baseline](#test-changes-against-a-git-baseline) · [Extent](#extent-reporting) · [Documentation governance](../governance/README.md) |
-| Qualify or audit a release | [Qualification](../release/README.md#qualification-and-publication) · [Current edition and reports](../../release/README.md#published-release) |
+### From change to evidence
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    Contract["Changed contract"] -->|selects| JVM["JVM components"]
-    Contract -->|requires platform| Platform["Android or Web<br/>probe"]
-    JVM -->|assertions| Extent["Extent HTML"]
-    Platform -->|observed receipts| Extent
-    Extent -->|review scope| Review["Evidence acceptance"]
+    accTitle: From change to evidence
+    accDescr: A change selects a JVM component or a platform probe. Each produces evidence for Extent.
+    Change["Change"] -->|selects| JVM["JVM check"]
+    Change -->|needs UI| Platform["Platform probe"]
+    JVM -->|records| Extent["Extent"]
+    Platform -->|supplies| Extent
 ```
 
 <details>
-<summary>Legend — test level and evidence are separate choices</summary>
+<summary>Legend — what each route observes</summary>
 
-- Components exercise production contracts through controlled inputs.
-- Device, packaged-worker and rendered-browser probes observe their own boundaries; importing a receipt does not execute that probe again.
-- Extent retains actual comparisons and captures, while acceptance reviews the source, selection and observed scope.
+- **JVM check** exercises a rule, state transition or adapter with controlled inputs.
+- **Platform probe** observes real Android or Web behavior. Extent imports the original receipt.
+- **Extent** shows the measured comparisons. Qualification reviews their source and scope.
+
+</details>
+
+<details>
+<summary>Where to go next</summary>
+
+- **Choose a check** · [Test levels](#choosing-the-test-level) · [JVM suites](#jvm-suites)
+- **Observe a platform** · [Android](#android-sanity) · [Web](#web-engine-parity)
+- **Measure strength** · [Hard priorities](hard-progress.md) · [Transfer and paired Elo](hard-ab-elo.md)
+- **Review a change** · [Git baseline](#test-changes-against-a-git-baseline) · [Documentation governance](../governance/README.md)
+- **Audit a release** · [Extent](#extent-reporting) · [Qualification](../release/README.md#qualification-and-publication) · [Published evidence](../../release/README.md#published-release)
 
 </details>
 
 ## Choosing the Test Level
 
-Start with a fixed position, a small state transition or a controlled adapter input. Reuse the exact component selector from the feature guide. Play through a complete game only when a named measurement needs its final result.
+Use a fixed position, one state transition or a controlled adapter input. Reserve complete games for measurements that require the final result.
 
-| Level | What it establishes | Typical evidence |
+| Level | Use it for | Read in the evidence |
 |---|---|---|
-| Unit and JVM component | Legal moves, hint and replay state, recovery, lists, and layout calculations | Expected and observed values for one contract in [JVM suites](#jvm-suites) |
-| Governance | Link and edition parity, source/run identity and rejection of incomplete evidence | Positive and negative cases with [reviewed Git baseline](#test-changes-against-a-git-baseline) |
-| Android or Web sanity | Packaging, real process restart, rendered controls and actual accessibility | Small platform probe with original receipts and captures. [UI qualification](ui-promotion.md) |
-| Strength or performance | Transfer to new positions, paired Elo or timing | Declared budget, independent reference and complete measurement scope. [A/B and Elo](hard-ab-elo.md) |
+| Unit or JVM component | Rules, hints, replay, recovery and geometry | Expected and observed values for one contract. [JVM suites](#jvm-suites) |
+| Governance | Source/run identity, document parity and invalid receipts | The reviewed rule and the rejected counterexample. [Git baseline](#test-changes-against-a-git-baseline) |
+| Android or Web sanity | Packaging, real restart, rendering and accessibility | An original receipt and the matching capture. [UI qualification](ui-promotion.md) |
+| Benchmark | Transfer, paired Elo and timing | Fixed budget, independent reference and measured scope. [A/B and Elo](hard-ab-elo.md) |
 
-Use the feature guide to select a focused check and find its exact **TEST BODY → Assertions** rows. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
+Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
 ## Engine and projection
 
@@ -552,17 +558,17 @@ node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezz
 
 ## JVM suites
 
-The [MatchStore coverage profile](../../atf-tests/README.md#persistence-coverage) is the runnable JVM example for comparing persistence checks against the same production bytecode.
+Use the default entry point for offline checks. Select a suite for a boundary, or run the exact method when a change affects one contract.
 
-For a shift-left change, keep one boundary check for each deployed adapter and exercise decision branches in direct units. Compare A (live suite), B (candidate with the existing checks) and C (candidate with direct units) on the same fixtures. In JVM studies use JaCoCo branch and line counters scoped to the production classes, with fresh execution files and the matching class bytes. Exercise exception paths explicitly because JaCoCo does not count them as branches. Report outcomes and deliberate negative mutations independently of coverage. [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+<details>
+<summary>Shift-left comparison and coaching evidence</summary>
 
-Dynamic coaching verification belongs in components: `CoachingProofTest`,
-`CoachingProofOracleTest` and `CoachingStabilityTest` cover legal forcing chains,
-shared reserve accounting, interrupted evidence, cache compatibility and the qualified
-root-selection guard. Record ordinary nodes and the separate proof receipt in learning
-studies. Frozen old journals retain their original shape when no proof field existed;
-reading them never manufactures a current qualification. A completed tactical frontier
-does not replace independent Stockfish quality checks or paired-game Elo measurement.
+- **Compare A/B/C on the same fixtures.** Run the live suite, the candidate with existing checks, and the candidate with direct units. Keep one boundary check per deployed adapter. [MatchStore example](../../atf-tests/README.md#persistence-coverage)
+- **Measure the same production bytecode.** Use fresh JaCoCo execution files and matching class bytes. Report scoped line and branch counters, expected negative mutations, and exception cases separately. [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+- **Audit coaching work.** `CoachingProofTest`, `CoachingProofOracleTest` and `CoachingStabilityTest` cover forcing chains, reserve accounting, interruption, cache and root selection. Record ordinary nodes and the proof receipt separately.
+- **Preserve provenance.** Old journals retain their recorded shape. Completed tactical checks and independent Stockfish or Elo measurements each support their own conclusion.
+
+</details>
 
 | JUnit entry point | What it checks |
 |---|---|
@@ -640,29 +646,45 @@ mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dche
 
 ## Extent Reporting
 
-The external study root is `C:\work\sah`; current runs use `.studii`, and useful completed-study evidence is aggregated under `.studii/retained`. Keep irreplaceable producer sources, PGN/UCI, receipts and protected signing identity. Remove regenerable Maven/Gradle caches after inventory and preservation of required local libraries. Moving worktrees requires Git link repair and verification; a historical path map does not rewrite original receipts.
+Read the original comparison first. The scenario and phase tie it to the execution that produced it. Extent measures the JUnit run from setup through teardown.
 
-- An audited JVM test that completes normally must evaluate at least one assertion in **TEST BODY**. A comparison made only in setup or teardown produces FAIL in JUnit and Extent.
-- Existing failures and interruptions retain their diagnostics. `ExtentGovernanceTest` checks direct and suite execution.
+### Reading a comparison
 
-In Extent, open the scenario, **TEST BODY**, and **Assertions** to see expected values, observed values, and the outcome of each comparison. The extension measures execution from setup to teardown, then publishes the JUnit status and diagnostic. `ExtentGovernanceTest` verifies the HTML produced for PASS, FAIL, SKIP, and a case without comparisons.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: Reading a comparison in Extent
+    accDescr: Open the scenario, select TEST BODY, then inspect Assertions.
+    Scenario["Scenario"] -->|open| Body["TEST BODY"]
+    Body -->|expand| Assertions["Assertions"]
+```
 
-- For the two Android menus, each checkpoint groups the action, native comparison, and embedded PNG capture. When resuming a game, the assertion checks the position and last-move highlight in the image.
-- Verify that assertions can be expanded and that fingerprints match the receipt, APK, commit, and captures. A missing, invalid, substituted, or repeated capture across the two screens produces FAIL with a diagnostic in the HTML.
-- `ExtentGovernanceTest` exercises publication offline. [Release qualification](../release/README.md#qualification-and-publication)
+<details>
+<summary>Legend — what to verify in the report</summary>
 
-For Game Review, keep the native receipt, APK identity, and Extent report. Verify the report and capture fingerprints in the release evidence. [Release qualification](../release/README.md#qualification-and-publication)
+- **Scenario** identifies the exact method or native probe and carries the execution status.
+- **TEST BODY** contains the assertions required for an audited JVM PASS. Setup and teardown remain visible in their own phases.
+- **Assertions** shows expected, observed and verdict for each comparison. Native actions and captures stay attached to their observed step.
 
-- The UI Automation capture can have raster dimensions smaller than the emulator's actual screen. Pixel comparisons map screen-coordinate rectangles to bitmap coordinates using the actual display dimensions. Element visibility checks still use the native window bounds. Resizing the capture therefore avoids a false visual failure.
+</details>
 
+- **JVM verdict.** A normally completed test requires at least one evaluated body assertion. `ExtentGovernanceTest` covers PASS, FAIL, SKIP, missing assertions and retained diagnostics in direct and suite execution.
+- **Native checkpoint.** Saved and Finished games pair the action, the observed position and last-move highlight with the embedded PNG. Missing, invalid, substituted or repeated captures produce a diagnostic FAIL.
+- **Release trace.** Keep the Game Review receipt, APK identity and Extent together. Verify the commit and fingerprints, then check the captured rows in the edition dossier. [Release qualification](../release/README.md#qualification-and-publication)
+
+<details>
+<summary>Evidence storage and pixel coordinates</summary>
+
+- **Storage.** Keep the original producer source, PGN/UCI, receipts and protected signer under the external study root. Useful retained evidence lives under `.studii/retained`. [Lifecycle and archives](documentation-lifecycle.md#evidence-storage-and-archived-paths)
+- **Image mapping.** A UI Automation capture may have smaller raster dimensions than the display. Pixel checks map the actual display to bitmap coordinates. View visibility uses native window bounds.
+
+</details>
 
 ### Receipt identity and evaluated comparisons
 
-A comparison belongs to its original owner, scenario and phase. Verify the test result and the complete expected/actual cells; a legal PV, an artifact file or a matching count cannot substitute for the intended objective.
-
-`ComponentQualification` rejects a different commit, run, suite, testcase inventory or nonpassing raw receipt. `ReleaseGovernanceTest` supplies the negative controls. `ExtentAudit` rejects a passing component body without audited assertions.
-
-`ReportArtifactInspector.inspect(path, profile)` receives an independently declared component/evidence inventory. In Browser MCP, inspect the selected live Tests panel and its owner; hidden source templates and projected copies are separate DOMs. Collapsing a parent hides the subtree, while reopening restores the previously selected local disclosure state.
+- **Component admission.** `ComponentQualification` matches the source, run, suite, testcase inventory and passing raw receipts. `ReleaseGovernanceTest` exercises the rejection paths.
+- **Rendered inspection.** `ReportArtifactInspector.inspect(path, profile)` takes an independently declared inventory. Inspect live **Tests** in MCP. Hidden templates and projected copies have separate DOMs.
+- **Disclosure state.** Closing a parent hides its descendants. Reopening restores their prior disclosure state.
 
 ## Android Sanity
 
@@ -922,40 +944,36 @@ adds the actual one-turn review classification to the unresolved runtime goals.
 
 ## Shared screen chrome
 
-<details>
-<summary>Checks and limits — Shared screen chrome</summary>
-
-One Java policy, `UiChrome`, owns the logical control sizes, contextual Back destinations and centered navigation rail. `ChessHeader` and `CenteredControls` apply it on Android; `GenerateUiChrome` exports its constants and destinations to the Web adapter. Titles start beside Back, wrap to two lines and retain a 48 dp/CSS px Back target. Options stay at the right end, and the popup follows its trigger within the viewport. A short popup uses its own scroll area.
-
-Game Review uses a full-width Web header inside its flex page. Otherwise the header shrinks to its title and Back button and the entire group appears centered. At 390 CSS px and 130% text, the browser receipt checks the left inset and the title's bounds. The Android Review header retains its leading 16 dp inset. `NavigationGovernanceTest` checks both adapter declarations; the browser receipt verifies rendered geometry and embeds its captures in Extent.
-
-The game checkbox shows **AI** on compact widths while retaining its full accessible name and checked state. The move rail is centered and bounded at 384 logical pixels. Owners keep their callbacks, selected variant, per-line cursor and saved game. Enlarging text never shrinks the touch target. Back from a replay returns to its source; Back from a puzzle returns to chapters; Back from a chapter list returns home.
-
-`ui-chrome-cases.json` is executed by `UiChromeParityTest` on the JVM and `chrome-contract.test.mjs` on Web. It covers narrow, compact, fractional-density, landscape, desktop and short windows, including 1.3× text. Generation drift, wrong destinations and offscreen popup geometry fail components. Native sanity covers the actual header, captures and callbacks; MCP covers the rendered Web adapter. Keep these observations distinct from pure geometry checks.
-
-The native popup must measure its intrinsic content before choosing anchored bounds, then use an explicit child layout inside its own scroll area. Check closed guidance before opening an overlay; once open, compare unchanged board bounds and only unoccluded pixels. Keep enlarged captions top-aligned so an internal viewport cannot start midway through reserved text. **AndroidAdapterApiTest** rejects the observed **Stream.toList()** call in adapter and instrumentation Java; **Collectors.toList()** remains compatible with the API 28 probe. This narrow source guard complements native execution.
-
-For paired rendering, use `1.e4 c5 2.c3 h5` to return from opening history to the played Alapin line, and `1.f3 e5 2.g4 Qh4#` for review and Why. Each adapter records its source position, selected variant, cursor, legal controls and returned state. A shared fixture or worker result does not qualify an absent native/browser observation.
-
-`GenerateUiChrome` must reproduce the tracked module exactly before qualification. An engine compilation failure cannot be hidden by a successful UI package: for UI-only reuse, record the qualified engine commit and digest separately. [APK–Web matrix](../../web/parity.md) · [Release process](../release/README.md)
+`UiChrome` defines control sizes and Back destinations. Android applies the policy in native views. Web consumes generated constants and routes.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    Policy["Java chrome policy"] -->|native bounds| Android["Android views"]
-    Policy -->|generated constants| Web["Web DOM and CSS"]
-    Cases["Shared cases"] -->|JVM checks| Android
-    Cases -->|Node checks| Web
+    accTitle: Shared navigation policy
+    accDescr: Java UiChrome feeds Android and Web. Both adapters share the same navigation policy.
+    Policy["UiChrome"] -->|sets bounds| Android["Android"]
+    Policy -->|exports| Web["Web"]
 ```
 
 <details>
-<summary>Legend — shared policy and adapter evidence</summary>
+<summary>Legend — policy and rendered evidence</summary>
 
-- The policy supplies dimensions and destinations.
-- Shared cases check both projections; native and MCP captures verify the rendered result.
-- Game rules, AI budgets and storage remain with their existing owners.
+- **Android** applies the policy through `ChessHeader` and `CenteredControls`.
+- **Web** receives the output of `GenerateUiChrome` for the DOM and CSS.
+- **Shared cases** check both adapters. Native and MCP captures establish the actual rendered behavior.
 
 </details>
+
+<details>
+<summary>Layout contracts, fixtures and acceptance</summary>
+
+- **Header and options.** Titles start beside Back and may wrap to two lines. Back keeps a 48 dp/CSS px target at enlarged text. Options sit at the right and open an anchored popup with internal scroll.
+- **Game Review.** A full-width Web header keeps the leading inset and title bounds. Other Web headers center the Back and title group. The browser receipt checks 390 CSS px at 130% text. Android keeps its 16 dp inset. `NavigationGovernanceTest` checks both adapter declarations.
+- **Controls and Back.** The move rail stays centered within 384 logical px. The compact **AI** checkbox keeps its accessible name and checked state. Back returns replay to source, puzzles to chapters and chapters to Home. The model preserves the variant, line cursor and saved game.
+- **Components.** `UiChromeParityTest` and `chrome-contract.test.mjs` share `ui-chrome-cases.json`. Coverage includes narrow, compact, short, landscape, desktop and fractional-density windows at enlarged text. Wrong routes, offscreen popups and generated drift fail.
+- **Native overlay.** Measure popup content before anchoring it and lay out its child in a scroll area. Compare fixed board bounds and only unoccluded pixels after opening. Top-align enlarged captions. `AndroidAdapterApiTest` guards API 28 Java adapter and instrumentation compatibility, including `Stream.toList()`.
+- **Paired rendering.** Use `1.e4 c5 2.c3 h5` for Alapin history and `1.f3 e5 2.g4 Qh4#` for Review and **Why?**. Each adapter records source, variant, cursor, legal controls and returned state. Collect actual observations on each platform.
+- **Qualification.** `GenerateUiChrome` must reproduce the tracked module. UI-only reuse records the qualified engine commit and digest. [APK–Web matrix](../../web/parity.md) · [Release process](../release/README.md)
 
 </details>
 
