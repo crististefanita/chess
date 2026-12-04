@@ -212,7 +212,7 @@ Verificați gestul predictiv în joc și Deschideri pe API 33+, inclusiv anulare
 
 Restartul procesului pentru Antrenament tactic este demonstrat în 0.12.0, iar extinderea catalogului păstrează cursorul și punctajul în componentă. Lipsește proba de update cu APK-ul semnat și date deja salvate, pe două ediții cu aceeași identitate.
 
-Instalați ediția publicată pe un emulator curat, creați progres, instalați candidatul compatibil peste ea și verificați după restart ID-ul, rezolvările și punctele fără dublare. [Proba de upgrade](README.md#upgrade-al-progresului)
+[Proba de upgrade semnat](progress-upgrade.md#proba-de-upgrade-semnat) verifică ID-urile, punctele și restaurarea după restart între versiuni APK.
 
 </details>
 

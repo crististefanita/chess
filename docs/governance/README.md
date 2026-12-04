@@ -14,6 +14,7 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
 - **README de modul.** Fiecare modul declarat în Maven sau Gradle și fiecare zonă de surse întreținută are un `README.md` local. Descrie responsabilitățile, punctele de intrare și verificările care probează comportamentul. Leagă direct ghidul din harta de proprietari.
 - **Ghidul zonei:** responsabilitate, intrări, rezultat și limite. Puneți
   comanda lângă prerechizite și indicați dovada care confirmă rezultatul.
+- **Strategia de testare:** păstrați alegerea nivelului, limitele de acceptare și legăturile în [strategie](../testing/README.md). Comenzile și dovezile stau în ghidul responsabil. La mutarea unei proceduri citate, păstrați ancora secțiunii ca rută către noul ghid.
 - **Format:** un titlu, Markdown semantic și blocuri cu limbaj declarat.
   Folosiți tabele pentru comparații și pași ordonați pentru proceduri.
   Diagrama răspunde unei singure întrebări și are legenda imediat sub ea.

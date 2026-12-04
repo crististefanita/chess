@@ -2,50 +2,15 @@
 
 ## Pe scurt
 
-| Schimbare | Începeți aici |
+Strategia indică verificările care pot observa o schimbare și dovezile care susțin rezultatul. Ghidurile funcționalităților dețin comenzile și datele de test. Recepțiile originale și rapoartele Extent arată ce a rulat efectiv.
+
+| Sarcină | Punct de intrare |
 |---|---|
-| Stare de domeniu sau contract de adapter | [Alegeți nivelul](#alegerea-nivelului) · [Suite JVM](#suite-jvm) |
-| Forța Native Hard | [Pași ordonați](hard-progress.md) · [Feedback curent](../feedback/hard.md) · [Transfer independent și Elo](hard-ab-elo.md) |
-| Raportare sau modificarea testelor | [Extent](#raportare-extent) · [Reper revizuit](#schimbarea-testelor-față-de-o-bază-git) |
-| Documentație | [Politică și gărzi](../governance/README.md) · [Ciclu](documentation-lifecycle.md) |
-| Distribuție | [Responsabilul release-ului](../release/README.md#calificare-și-publicare) |
-| Dovezi publicate | [Ediția curentă și rapoartele ei](../../release/README.md#ediția-publicată) |
-
-
-Alegeți cel mai mic nivel de testare care poate observa schimbarea. Construiți dintr-o copie a sursei în TMP.
-
-- [Dovezile UI obligatorii la promovare](ui-promotion.md) leagă diff-ul efectiv revizuit de recepțiile compacte native/browser. `UiPromotionGateTest` acoperă offline respingerile și un diff valid fără UI; randarea efectivă rămâne o observație separată de platformă.
-
-<details>
-<summary>Native Hard și Lite — protocoalele măsurării</summary>
-
-- [Statusul Native Hard](hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
-- [Native A/B și Elo](hard-ab-elo.md) guvernează viteza/forța, observațiile profesorului, transferul și ratingul; algoritmul, bugetul și timpul sunt experimente separate.
-- [Frontiera în șah](native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
-- [Diagnosticul celor patru profiluri](four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
-- [Fiabilitatea și calibrarea adversarului Lite](lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
-- [Recalibrarea separată a ancorei](four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
-- [Studiul celor șase copii](hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
-- [Cache pe decizie](hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
-- [Curarea training-060](training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
-
-</details>
-
-- [Suite JVM](#suite-jvm) verifică regulile, adaptoarele și guvernanța fără emulator.
-- [Sanity Android](#sanity-android) și [paritate Web](#paritatea-web-a-motorului) verifică randarea, lifecycle și accesibilitatea reală.
-- [Dovezile Extent](#raportare-extent) leagă aserțiunile de rulare. [Calificarea](../release/README.md#calificare-și-publicare) guvernează promovarea.
-
-- [Calificarea Stockfish](../../web/stockfish.md#verificare) separă componente, transport gazdă, WASM și APK real. ChessWebStockfishTransportTest importă aserțiunile originale Node și respinge recepțiile străine/goale. Validarea comună nu declară Android trecut. Native Hard rămâne independent.
-
-<details>
-<summary>Dovezi pentru deschideri și repertoriu</summary>
-
-Variația deschiderilor este guvernată de [OpeningVarietyTest](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): întregul catalog redactat, decizii native la toate nivelurile, eșecuri de persistare atomică, salvări vechi, istoric și înlocuirea sloturilor. Indiciul aceleiași poziții și analiza finală trebuie să fie identice între alegerile partidelor. O partidă auditată nouă măsoară separat calitatea transferului față de aceste contracte deterministe de componentă.
-
-Schimbările repertoriului cer propria verificare a domeniului: fixează rădăcina verificată independent și toate semimutările PV oferite, compară replicile adverse libere la H17/H19, păstrează orizontul și alocația de noduri și include un context unde aceeași mutare de piesă este bună. O corecție de poziție exactă nu trebuie raportată drept câștig general de căutare ori Elo. [Exemplu nativ și dovadă independentă](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
-
-</details>
-
+| Schimbare de regulă, stare sau adaptor | [Alegerea nivelului](#alegerea-nivelului) · [Suite JVM](#suite-jvm) |
+| Randare, accesibilitate sau ciclu de viață | [Sanity Android](#sanity-android) · [Paritate Web](#paritatea-web-a-motorului) |
+| Măsurarea căutării, forței sau timpilor | [Priorități Native Hard](hard-progress.md) · [Transfer și Elo pe perechi](hard-ab-elo.md) |
+| Revizuirea unui test sau a dovezii | [Baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Extent](#raportare-extent) · [Guvernanța documentației](../governance/README.md) |
+| Calificarea sau auditul unei ediții | [Calificare](../release/README.md#calificare-și-publicare) · [Ediția curentă și rapoartele ei](../../release/README.md#ediția-publicată) |
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -80,6 +45,30 @@ Porniți de la o poziție fixă, o tranziție mică de stare sau o intrare contr
 Ghidul funcționalității indică testul focalizat și rândurile exacte din **TEST BODY → Assertions**. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
 ## Motor și proiecție
+
+<details>
+<summary>Native Hard și Lite — protocoalele măsurării</summary>
+
+- [Statusul Native Hard](hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
+- [Native A/B și Elo](hard-ab-elo.md) guvernează viteza/forța, observațiile profesorului, transferul și ratingul; algoritmul, bugetul și timpul sunt experimente separate.
+- [Frontiera în șah](native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
+- [Diagnosticul celor patru profiluri](four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
+- [Fiabilitatea și calibrarea adversarului Lite](lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
+- [Recalibrarea separată a ancorei](four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
+- [Studiul celor șase copii](hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
+- [Cache pe decizie](hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
+- [Curarea training-060](training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
+
+</details>
+
+<details>
+<summary>Dovezi pentru deschideri și repertoriu</summary>
+
+Variația deschiderilor este guvernată de [OpeningVarietyTest](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): întregul catalog redactat, decizii native la toate nivelurile, eșecuri de persistare atomică, salvări vechi, istoric și înlocuirea sloturilor. Indiciul aceleiași poziții și analiza finală trebuie să fie identice între alegerile partidelor. O partidă auditată nouă măsoară separat calitatea transferului față de aceste contracte deterministe de componentă.
+
+Schimbările repertoriului cer propria verificare a domeniului: fixează rădăcina verificată independent și toate semimutările PV oferite, compară replicile adverse libere la H17/H19, păstrează orizontul și alocația de noduri și include un context unde aceeași mutare de piesă este bună. O corecție de poziție exactă nu trebuie raportată drept câștig general de căutare ori Elo. [Exemplu nativ și dovadă independentă](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
+
+</details>
 
 <details>
 <summary>Probe și limite — Motor și proiecție</summary>
@@ -212,6 +201,8 @@ Porniți altă campanie doar după ce un candidat numit schimbă o ratare păstr
 
 ### Analiză Stockfish și transport Android
 
+- [Calificarea Stockfish](../../web/stockfish.md#verificare) separă componente, transport gazdă, WASM și APK real. ChessWebStockfishTransportTest importă aserțiunile originale Node și respinge recepțiile străine/goale. Validarea comună nu declară Android trecut. Native Hard rămâne independent.
+
 Fațada [StockfishCoaching](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) și transportul [StockfishTransport](../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) sunt separate de adversarul Native. Partida, tabla manuală, deschiderea și review-ul cer FEN/istoric complet, identitate exactă de sursă/opțiuni și PV legale. Comparațiile liber/jucat au adâncime comună încheiată, fără limite amestecate sau lot MultiPV parțial. PV mai lungă nu dovedește forță; căutarea încheiată nu este dovadă exhaustivă, iar plafonul cerut nu este lucrul consumat.
 
 Componentele `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` verifică istorice, cohorte complete, anulare, arhive și perspectiva WDL. Stockfish blocat permite adversarului Native programat independent să încheie cu aceeași mutare, orizont și lucru. Proba Web compilată verifică și ea această graniță cu adversarul Java real. Extent păstrează numerele și aserțiunile rulării; componentele nu califică randarea Android.
@@ -320,93 +311,7 @@ pregătesc paritatea APK, fără să califice randarea Android.
 
 ### Sanity nativ la dimensiunea sursei
 
-Folosiți `run-android-sanity.ps1 -ReplayViewportOnly` din copia externă de build,
-cu registrul comun de rezervare și serverul/serialul ADB explicite. Construiți
-atât `:app:assembleSanity`, cât și `:app:assembleSanityAndroidTest`; compilarea
-aplicației singure nu verifică apelurile dialogurilor din instrumentare.
-
-Faza focalizată deschide Linie calculată, indiciile din Tabla de analiză și
-Linia de mat în EN/RO, pe profiluri logice de 360 × 640, 740 × 420 și
-1280 × 900 dp: 720 × 1280 și 1480 × 840 pixeli nativi la 320 dpi, respectiv
-1920 × 1350 la 240 dpi, font 1.0. Profilul mare rămâne sub limita de lățime
-a emulatorului API 28; dimensiunile limitate tacit sunt respinse la preflight.
-Barele Android reduc fereastra utilă; aceste dimensiuni nu afirmă identitatea
-cu viewporturile CSS din Web. Folosiți profiluri Android calibrate prin densitate,
-fără a trata pixelii CSS din Web drept pixeli fizici ai dispozitivului.
-Runnerul restaurează dimensiunea, densitatea și fontul în `finally` și
-eliberează propria rezervare. Pachetul izolat păstrează aplicația obișnuită.
-
-Fiecare execuție cere douăzeci de verificări ordonate: latura sursei, toate
-liniile tablei, comenzile fixe de 48 dp, Înainte/Înapoi, o variantă calculată
-și una teoretică reale și revenirea. `ReplayViewportFixture` este comun cu
-testul JVM care verifică două alternative calculate legale. Proba așteaptă
-indiciul activ și evaluarea finalizată, independent de afișarea istoricului
-ca mutare unică sau listă. Nu injectați o variantă suplimentară în interfață
-pentru a face proba de navigare să treacă.
-
-Publicați din checkoutul extern complet, cu `<run>` egal cu directorul
-afișat de runner:
-
-```powershell
-mvn -B -ntp test '-Dtest=AndroidSanityPublication#publishSourceReplaySanity' `
-    '-Dchess.android.receipt=<run>'
-```
-
-`android-source-sized-replay.html` include verificările native și patru capturi
-per profil/limbă. Verifică execuția, procesul, APK-ul, hashurile recepției și
-capturilor și profilul exact. Aserțiunile lipsă, înlocuite sau duplicate și un
-profil greșit produc FAIL în `AndroidSourceReplayReceiptTest`.
-Înainte/Înapoi cer și semimutarea afișată corectă, selectarea variantei și
-mutarea efectivă de mat; coordonatele neschimbate nu sunt suficiente.
-Acest sanity de dezvoltare nu califică APK-ul semnat al unei ediții.
-Folosiți `-Dchess.extent=<raport>` pentru un fișier nou ales explicit. Duratele
-raportului descriu validarea/publicarea recepțiilor; latența acțiunilor native nu este măsurată.
-
-Rulați publicarea Android explicită într-o comandă JUnit separată, cu o cale
-nouă de raport. Nu o combinați cu testele de componentă sub același
-`chess.extent`: fiecare deține propria sesiune, iar admiterea fișierului existent
-trebuie să refuze suprascrierea unui raport cu celălalt.
-
-În API 28, framebufferul complet poate include benzi în jurul unui ecran
-logic cu alt raport de aspect. `FramebufferProjection` acceptă maparea doar
-când viewportul primar Android corespunde ecranului curent și întregului
-dreptunghi de conținut centrat. Verificările pixelilor folosesc dreptunghiul
-validat și păstrează PNG-ul original. Decuparea, viewportul lipsă/străin sau
-rotația nesuportată produc FAIL; verificările de aspect existente din
-`ScreenCaptureGeometry` rămân neschimbate.
-
-API 28 raportează `deviceSize` și `physicalFrame` în coordonatele de după
-orientare. Nu le rotiți încă o dată. După lansarea aplicației, așteptați
-concordanța activității reluate curente, rotației displayului și viewportului
-InputReader înainte de calibrarea atingerii sau capturilor. Launcherul portret
-poate recrea aplicația; o activitate veche nu poate furniza vederile sau etichetele.
-[Proiecția displayului Android](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
-
-Pentru text mărit și rotație fizică, construiți APK-ul semnat **și** instrumentarea
-cu `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.
-Pe un emulator curat folosiți `-Distribution -ReplayEnlargedOnly -SourceCommit <sha>`.
-Proba păstrează cele trei profiluri logice și ambele limbi la font 1.3. Cazul
-portret cere rotație 0; cele două cazuri peisaj cer rotație observată 90,
-cu dimensiunile displayului nerotit inversate înainte de blocarea rotației.
-Setarea cerută singură nu califică rotirea fizică.
-Fiecare caz pornește și se stabilizează în orientarea declarată. Matricea nu
-rotește un dialog de redare deja deschis și nu califică restaurarea stării sale.
-
-Faza mărită păstrează cele douăzeci de verificări ale geometriei și cursorului
-și adaugă revenirea cu Back din dialogurile calculat, teoretic și de mat.
-Back trebuie să restaureze dreptunghiul sursei și focusul de intrare în
-fereastra sursă; aceasta nu califică focusul de accesibilitate TalkBack.
-Textul suplimentar rămâne în viewportul explicației; tabla și comenzile
-tactile rămân în afara derulării paginii. Runnerul restaurează dimensiunea,
-densitatea, fontul și setările rotației utilizatorului în `finally`.
-
-Publicați cu `AndroidSanityPublication#publishSignedSourceReplaySanity` și
-același director al recepțiilor. Sunt obligatorii varianta release, certificatul
-comun aplicație/test și octeții APK-ului instalat, markerii exacți de font,
-rotație și profil, douăzeci și trei de aserțiuni ordonate și patru capturi
-legate de fiecare limbă/profil. Intrarea separată
-`publishEnlargedSourceReplaySanity` este numai pentru dezvoltare și nu
-califică un APK semnat. [Identitatea de semnare](../release/README.md#calificare-și-publicare).
+[Ghidul redării Android](android-replay.md#dimensiunea-sursei-și-textul-mărit) descrie proiecția dispozitivului, alegerea profilului și validarea recepțiilor Extent.
 
 <details>
 <summary>Cazuri comune, ecrane și recepții</summary>
@@ -460,34 +365,6 @@ substituite, coordonatele deformate și abaterea de la linia comună.
   aceeași fereastră și mărime a textului. Becul păstrează ținta de 48 px; pe
   pagini scunde, păstrați-l în fereastră fără schimbarea pătratului. **Mat în 1**
   păstrează dreptunghiul după rezolvare, Next și Back.
-
-</details>
-
-<details>
-<summary>Recrearea redării deschise la font 1.3</summary>
-
-Folosiți build-ul semnat cu `-Distribution -ReplayRotationOnly -SourceCommit <sha>`.
-Proba compactă EN/RO rotește fiecare suprafață deja deschisă 0° → 90° → 0°,
-cerând o altă Activity reluată la fiecare rotire. Verifică indiciul AI
-dezvăluit, varianta calculată/de teorie, cursorul fiecărei variante,
-semimutarea matului, tabla istorică sursă și partida salvată nemodificată.
-Back revine în fereastra sursă recreată. Geometria se măsoară din nou din
-sursa noii orientări; dimensiunea portret în pixeli nu se reutilizează.
-
-Publicați separat cu `AndroidSanityPublication#publishOpenReplayRotationSanity`,
-`-Dchess.android.receipt=<run>` și un `-Dchess.extent=<report>` nou.
-Admiterea cere 32 de verificări native per limbă, opt marcaje ordonate de
-recreare per proces, fontul/profilul 1.3 măsurat, octeții APK semnați identici
-și șaisprezece capturi distincte încorporate în EN/RO. Negativele de componentă resping
-pași lipsă, aserțiuni înlocuite, rotații duplicate și alt profil.
-Proba nu certifică moartea procesului sau focusul/vorbirea TalkBack.
-
-`ReplayCheckpoint` păstrează într-un format mic versionat identitatea sursei,
-liniile UCI ordonate, indiciul/varianta și cursorii independenți. Activity îl
-salvează înainte ca pauza să anuleze workerul și recalculează analiza sursei
-după recreare. Restaurarea cere aceeași sursă și toate semnăturile liniilor;
-o poziție, continuare sau mod diferit respinge starea veche. Nu se reține
-Activity, Dialog sau worker, iar restaurarea nu joacă în partida salvată.
 
 </details>
 
@@ -830,26 +707,7 @@ La modificarea instrumentării, sincronizați inventarul `prepare` și numărul 
 
 ## Upgrade al progresului
 
-<details>
-<summary>Probe și limite — Upgrade al progresului</summary>
-
-- Sanity-ul de distribuție pornește de la o instalare curată. Pentru proba separată de upgrade, porniți de la un emulator curat, verificați că cele două APK-uri au același certificat și instalați întâi ediția publicată.
-- Creați progres, opriți procesul și instalați candidatul cu `adb install -r`. Verificați `versionCode`, timpul primei instalări, PID-urile și ID-urile problemelor, apoi comparați punctele, seria și apărarea rămasă în curs.
-
-În componentă, `QuestStoreTest` verifică reordonarea și extinderea
-capitolului cu același ID și punctaj, inclusiv refuzul acordării duble.
-Restartul Android verifică restaurarea aceleiași instalări.
-Doar instalarea peste o ediție existentă dovedește migrarea între APK-uri.
-
-- La upgrade-ul de la 0.9.0 la 0.10.0, problema `mate-008` s-a redeschis la `23/500`, cu două rezolvări și 20 de puncte. În vechiul catalog avea rangul 3.
-- Faza Android pentru restartul aceleiași versiuni verifică rangul 3 pentru datele pregătite în acea versiune. O probă de upgrade verifică ID-ul memorat și rangul lui din noul YAML.
-
-Pe API 28, un profil de probă salvat de 0.9.0 a păstrat după upgrade 105 ID-uri rezolvate, 1.072 de puncte, seria de trei, încercarea asistată și mutarea finală salvată. La prima deschidere, Mat în 3 a executat a doua apărare restantă și a ținut **Următoarea** blocată până la mat.
-
-- Verificați și un capitol de mat completat anterior. `mate-129`, `mate2-024nn` și `mate3-02YEp` rămân ultimele în capitolele lor, iar toate pozițiile noi din aceste capitole sunt înaintea lor.
-- În APK-ul 0.10.0 publicat, Mat în 1 afișa `500/500` cu `102/500` rezolvate și **Următoarea** dezactivată. **Precedentă** deschidea problema de la `499/500`.
-
-</details>
+Verificați datele vechi, retenția și scrierea refuzată în componente JVM. Folosiți [procedura de upgrade semnat](progress-upgrade.md#proba-de-upgrade-semnat) când contractul trece prin două versiuni APK instalate.
 
 ## Tabla de analiză dintr-o partidă
 
@@ -1007,17 +865,7 @@ Proba nativă a partidei cu AI așteaptă indiciul verificat complet, fără să
 
 ## Redare comună pe ecran compact
 
-<details>
-<summary>Probe și limite — Redare comună pe ecran compact</summary>
-
-Rulați `scripts/run-android-sanity.ps1 -Distribution -ReplayCompactOnly -SourceCommit <sha>` după build-ul semnat în TMP. Proba configurează profilul portret 720 × 1280, 320 dpi, font 1,3×, pornește aplicația în română și apoi în engleză, cu date de test independente, și restaurează profilul emulatorului la final.
-
-În fiecare limbă, deschide un traseu din Teoria deschiderilor și ambele variante din **De ce?**, urmărește comenzile și textul, derulează explicația și revine la poziția de pornire. Verifică dreptunghiul tablei și al săgeților la schimbarea variantei și a pasului. Testele JVM păstrează acoperirea geometriei și a cursorului fără emulator.
-
-- Publicați raportul cu `-Dtest=AndroidSanityPublication#publishReplayCompactSanity` și `-Dchess.android.receipt=<recepția RO>`. `android-replay-compact.html` include cele 12 aserțiuni și patru capturi.
-- Raportul cere ambele limbi și același APK, commit, profil, dispozitiv și ID de rulare, cu procese distincte. [Calificarea ediției](../release/README.md#calificare-și-publicare)
-
-</details>
+Folosiți [proba Android compactă](android-replay.md#proba-compactă-de-release) pentru APK-ul semnat, text 1,3× și ambele limbi. Pentru păstrarea cursorului după rotație, folosiți [proba cu redarea deschisă](android-replay.md#rotația-în-timpul-redării).
 
 ## Proba TalkBack
 
