@@ -6,12 +6,6 @@ This backlog keeps unmet criteria. Native Hard strength is the first development
 
 The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](stockfish-web.md) owns calculated coaching and [platform parity](web-parity.md) owns rendered/lifecycle acceptance. Historical Native hint failures do not become Stockfish failures after changing the teacher. Use the [opening flow evidence](../board/openings.md#opening-flow-evidence) to diagnose lesson hints and replay at JVM level.
 
-## Release and documentation priorities
-
-| Priority | Area | Observation | Closure Criterion |
-|---|---|---|---|
-| P3 | Documentation · one owner for executable recipes | [Testing](../testing/README.md) still contains feature procedures alongside strategy. | Use the [Game Review split](../testing/apk-review.md#android-game-review-qualification) as the pattern. Move the next duplicated procedures for compact replay and saved-progress upgrade to their owning guides, with stable links and paired EN/RO examples. |
-
 ## Product verification priorities
 
 | Priority | Area | Observation | Closure Criterion |

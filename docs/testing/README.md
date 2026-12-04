@@ -2,50 +2,15 @@
 
 ## Overview
 
-| Change | Start here |
+The strategy tells you which checks can observe a change and which evidence supports the result. Feature guides own their commands and fixtures. Original receipts and Extent reports record what actually ran.
+
+| Task | Start here |
 |---|---|
-| Domain state or adapter contract | [Choose the level](#choosing-the-test-level) · [JVM suites](#jvm-suites) |
-| Native Hard strength | [Ordered steps](hard-progress.md) · [Current feedback](../feedback/hard.md) · [Independent transfer and Elo](hard-ab-elo.md) |
-| Reporting or test changes | [Extent](#extent-reporting) · [Reviewed baseline](#test-changes-against-a-git-baseline) |
-| Documentation | [Policy and guards](../governance/README.md) · [Lifecycle](documentation-lifecycle.md) |
-| Distribution | [Release owner](../release/README.md#qualification-and-publication) |
-| Published evidence | [Current edition and reports](../../release/README.md#published-release) |
-
-
-Choose the lowest test level that can observe the change. Build from an isolated source copy with an external build root.
-
-- [Mandatory UI evidence at promotion](ui-promotion.md) binds the actual reviewed diff to compact native/browser receipts. `UiPromotionGateTest` covers admission negatives and a valid no-UI diff offline; actual rendering remains a separate platform observation.
-
-<details>
-<summary>Native Hard and Lite — measurement protocols</summary>
-
-- [Measured Native Hard status](hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
-- [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
-- [Checked-frontier evidence](native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.
-- [Four-profile diagnostic](four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](current-profile-calibration.md) retains its original 300-game scope and uncertainty.
-- [Lite opponent reliability and calibration](lite-opponent.md) separates legal unscored engine moves from exact coaching, replays both bound-only stops and audits the predeclared pilot/final Elo design within 100 games.
-- [Separate anchor refresh](four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
-- [Six-copy continuation study](hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
-- [Decision-local cache reuse](hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
-- [Training-060 curation](training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
-
-</details>
-
-- [JVM suites](#jvm-suites) check rules, adapters, and governance without an emulator.
-- [Android sanity](#android-sanity) and [Web parity](#web-engine-parity) cover rendering, lifecycle, and real assistive technology when needed.
-- [Extent evidence](#extent-reporting) ties assertions to the run. [Qualification](../release/README.md#qualification-and-publication) governs promotion.
-
-- [Stockfish qualification](../../web/stockfish.md#verification) separates components, real host transport, the pinned Web WASM and the actual Android APK. `ChessWebStockfishTransportTest` imports original Node assertion values and verdicts into Extent and rejects foreign or empty receipts. Shared provider validation does not make browser or host results into an Android device PASS. Native Hard remains the independent opponent.
-
-<details>
-<summary>Opening and repertoire evidence</summary>
-
-Opening variety is governed by [OpeningVarietyTest](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): complete authored-pool coverage, native decisions for all levels, atomic persistence failures, legacy checkpoints, history and slot replacement. The same-position hint and final review must remain identical across game choices. A new audited game measures transfer quality separately from these deterministic component contracts.
-
-Repertoire changes need their own scope check: freeze the independently verified root and all offered PV plies, compare free opposing replies at H17/H19, preserve the existing horizon and node allowance, and include a context where the same piece move is sound. An exact-position correction must not be reported as a general search or Elo gain. [Native example and independent evidence](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
-
-</details>
-
+| Change a rule, state transition or adapter | [Choose the test level](#choosing-the-test-level) · [JVM suites](#jvm-suites) |
+| Check rendering, accessibility or lifecycle | [Android sanity](#android-sanity) · [Web parity](#web-engine-parity) |
+| Measure search, strength or timing | [Native Hard priorities](hard-progress.md) · [Transfer and paired Elo](hard-ab-elo.md) |
+| Review a test or its evidence | [Git baseline](#test-changes-against-a-git-baseline) · [Extent](#extent-reporting) · [Documentation governance](../governance/README.md) |
+| Qualify or audit a release | [Qualification](../release/README.md#qualification-and-publication) · [Current edition and reports](../../release/README.md#published-release) |
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -80,6 +45,30 @@ Start with a fixed position, a small state transition or a controlled adapter in
 Use the feature guide to select a focused check and find its exact **TEST BODY → Assertions** rows. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
 ## Engine and projection
+
+<details>
+<summary>Native Hard and Lite — measurement protocols</summary>
+
+- [Measured Native Hard status](hard-status.md) separates all-defense mate proofs, material conversion and the paired Elo snapshot.
+- [Native Hard A/B and Elo](hard-ab-elo.md) governs the next speed/strength children, per-move Stockfish observations, new-family puzzle transfer and pair-aware rating comparisons. It keeps algorithm, budget and time-control experiments separate.
+- [Checked-frontier evidence](native-forcing-frontier.md) separates correct first moves from unclosed Native PVs, with portable captured Stockfish references and negative component tests.
+- [Four-profile diagnostic](four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](current-profile-calibration.md) retains its original 300-game scope and uncertainty.
+- [Lite opponent reliability and calibration](lite-opponent.md) separates legal unscored engine moves from exact coaching, replays both bound-only stops and audits the predeclared pilot/final Elo design within 100 games.
+- [Separate anchor refresh](four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
+- [Six-copy continuation study](hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
+- [Decision-local cache reuse](hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
+- [Training-060 curation](training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
+
+</details>
+
+<details>
+<summary>Opening and repertoire evidence</summary>
+
+Opening variety is governed by [OpeningVarietyTest](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): complete authored-pool coverage, native decisions for all levels, atomic persistence failures, legacy checkpoints, history and slot replacement. The same-position hint and final review must remain identical across game choices. A new audited game measures transfer quality separately from these deterministic component contracts.
+
+Repertoire changes need their own scope check: freeze the independently verified root and all offered PV plies, compare free opposing replies at H17/H19, preserve the existing horizon and node allowance, and include a context where the same piece move is sound. An exact-position correction must not be reported as a general search or Elo gain. [Native example and independent evidence](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
+
+</details>
 
 <details>
 <summary>Checks and limits — Engine and projection</summary>
@@ -211,6 +200,8 @@ Start another campaign only after a named candidate changes a retained failure t
 
 ### Stockfish coaching and Android transport
 
+- [Stockfish qualification](../../web/stockfish.md#verification) separates components, real host transport, the pinned Web WASM and the actual Android APK. `ChessWebStockfishTransportTest` imports original Node assertion values and verdicts into Extent and rejects foreign or empty receipts. Shared provider validation does not make browser or host results into an Android device PASS. Native Hard remains the independent opponent.
+
 The shared [StockfishCoaching](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) facade and [StockfishTransport](../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) transport are separate from the Native opponent. Match, manual-board, opening and review requests must carry the full initial FEN/history, exact source/options and legal PVs. Free/played comparisons use one common completed depth, never mixed bounds or a partial MultiPV iteration. A longer PV is not a stronger move, a completed search is not an exhaustive proof, and the requested node cap is not actual consumed work.
 
 The component gate covers `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest`: exact histories, complete cohorts, cancellation, archive integrity and WDL perspective. A stalled Stockfish search must allow the independently scheduled Native opponent to finish with the same move, horizon and work. The compiled Web probe checks this boundary with the real Java opponent as well. Extent retains the actual run counts and assertions; components alone do not qualify Android rendering.
@@ -319,89 +310,7 @@ layout components prepare APK parity but do not qualify Android rendering.
 
 ### Native source-sized replay sanity
 
-Use `run-android-sanity.ps1 -ReplayViewportOnly` from an external build copy,
-with the shared emulator lease and explicit ADB server/serial. Build both
-`:app:assembleSanity` and `:app:assembleSanityAndroidTest`; compiling only the
-application does not verify the instrumentation's dialog entry points.
-
-The focused phase runs Calculated line, Analysis hints and Mating line in
-EN/RO at 360 × 640, 740 × 420 and 1280 × 900 logical dp profiles, using
-720 × 1280 and 1480 × 840 native pixels at 320 dpi, and 1920 × 1350 at 240 dpi,
-font 1.0. The largest profile stays below the API 28 emulator's width cap;
-silently clamped dimensions fail admission.
-Android system bars reduce the usable content window; these display sizes
-are not a claim of identical Web CSS viewports. Use density-calibrated Android
-profiles instead of treating Web CSS pixels as physical device pixels.
-The runner restores the previous size, density and font in `finally` and
-releases its own lease. The isolated package leaves the normal app untouched.
-
-Each run requires twenty ordered checks: source side, all ranks, fixed
-48 dp controls, Next/Previous, a real calculated/theory branch and return.
-`ReplayViewportFixture` is shared with the JVM component that verifies two
-legal calculated alternatives. Readiness follows the enabled hint and its
-completed score, independently of whether history shows one move or a list.
-Never inject an extra candidate into the UI to make a navigation probe pass.
-
-Publish from the external full checkout, with `<run>` set to the runner's
-printed directory:
-
-```powershell
-mvn -B -ntp test '-Dtest=AndroidSanityPublication#publishSourceReplaySanity' `
-    '-Dchess.android.receipt=<run>'
-```
-
-`android-source-sized-replay.html` embeds the native checks and four captures
-per profile/language. It verifies the run, process, APK, receipt/capture hashes
-and exact display marker. Missing, substituted or duplicate assertions and a
-wrong profile fail closed in `AndroidSourceReplayReceiptTest`.
-Next/Previous also require the expected displayed ply, branch selection and
-the actual mating move; unchanged coordinates alone cannot satisfy navigation.
-This development sanity does not qualify a signed release APK.
-Use `-Dchess.extent=<report>` for a fresh explicit report path. Report durations
-refer to receipt validation/publication; native action latency is not measured.
-
-Run an explicit Android publisher in its own JUnit invocation, with a fresh
-report path. Do not combine it with component tests under the same
-`chess.extent`: both own their report session, and existing-output admission
-must reject overwriting one report with the other.
-
-On API 28, the full framebuffer may letterbox a different logical aspect
-ratio. `FramebufferProjection` accepts a mapping only when Android's primary
-input viewport matches the current display and its complete centered content
-rectangle. Pixel checks use that verified rectangle and preserve the original
-PNG. A crop, missing/foreign viewport or unsupported rotation fails closed;
-the older `ScreenCaptureGeometry` aspect-ratio checks remain unchanged.
-
-API 28 reports `deviceSize` and `physicalFrame` in the post-orientation
-coordinate space. Do not rotate them a second time. After launching the target,
-wait for the current resumed activity, its display rotation and InputReader's
-viewport to agree before calibrating touch or screenshots. A portrait launcher
-can recreate the target; a stale activity must not supply views or labels.
-[Android display projection](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
-
-For enlarged text and physical rotation, build the signed app **and** its
-instrumentation with `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.
-On a clean emulator use `-Distribution -ReplayEnlargedOnly -SourceCommit <sha>`.
-This retains the three logical profiles and both locales at font 1.3. The
-portrait case is rotation 0; the two landscape cases require observed rotation
-90, with the unrotated display dimensions reversed before freezing rotation.
-Requested settings alone cannot qualify a physical turn.
-Each case starts and stabilizes at its declared orientation. This matrix does
-not rotate an already open replay dialog or certify its state restoration.
-
-The enlarged phase retains the twenty geometry/cursor checks and adds Back
-return checks for calculated, theory and mating dialogs. Back must restore the
-source rectangle and input focus to the source window; this does not certify
-TalkBack accessibility focus. All text growth stays within the explanation
-viewport, while board and touch controls remain outside page scrolling.
-The runner restores size, density, font and user rotation settings in `finally`.
-
-Publish with `AndroidSanityPublication#publishSignedSourceReplaySanity` and the
-same receipt directory. It requires a release variant, matching app/test signer
-and installed APK bytes, exact font/rotation/profile markers, twenty-three
-ordered assertions and four bound captures per locale/profile. The separate
-`publishEnlargedSourceReplaySanity` entry point is development-only and cannot
-qualify a signed APK. [Signing identity](../release/README.md#qualification-and-publication).
+Use the [Android replay guide](android-replay.md#source-sized-replay-and-enlarged-text) for device projection, profile selection and Extent receipt validation.
 
 <details>
 <summary>Shared cases, screens, and receipts</summary>
@@ -455,34 +364,6 @@ receipts, distorted coordinates, and deviations from the common line.
   the same viewport and text size. The hint retains a 48 px target; on short
   pages, keep it in the viewport without changing the square. **Mate in 1** keeps its
   rectangle after solving, Next, and Back.
-
-</details>
-
-<details>
-<summary>Recreating an open replay at font 1.3</summary>
-
-Use the signed build with `-Distribution -ReplayRotationOnly -SourceCommit <sha>`.
-The compact EN/RO probe rotates each already open surface 0° → 90° → 0°,
-requiring a different resumed Activity at each turn. It checks the revealed
-AI suggestion, the selected calculated/theory branch, every branch cursor,
-the mating ply, the historical source board and unchanged stored game.
-Back returns to the recreated source window. Geometry is measured again from
-that source in the new orientation; its old portrait pixel size is not reused.
-
-Publish separately with `AndroidSanityPublication#publishOpenReplayRotationSanity`,
-`-Dchess.android.receipt=<run>` and a fresh `-Dchess.extent=<report>`.
-Admission requires 32 native checks per locale, eight ordered recreation
-markers per process, the measured 1.3 font/profile, matching signed APK bytes
-and sixteen distinct embedded captures across EN/RO. Component negatives reject
-missing steps, substituted assertions, duplicate rotations and another profile.
-This probe does not certify process death or TalkBack focus/speech.
-
-The small versioned `ReplayCheckpoint` contains source identity, ordered UCI
-lines, selected suggestion/branch and independent cursors. The Activity saves
-it before pause cancels the worker, and recomputes the source analysis after
-recreation. Restoration requires the exact source and all line signatures;
-a changed position, continuation or mode rejects stale state. No Activity,
-Dialog or worker is retained, and restoring never plays on the saved game.
 
 </details>
 
@@ -826,26 +707,7 @@ When changing instrumentation, synchronize the `prepare` inventory and per-phase
 
 ## Upgrading saved progress
 
-<details>
-<summary>Checks and limits — Upgrading saved progress</summary>
-
-- The distribution sanity run starts from a clean installation. For the separate upgrade probe, start with a clean emulator, confirm that both APKs have the same certificate, and install the published release first.
-- Create progress, stop the process, and install the candidate using `adb install -r`. Verify `versionCode`, first-install time, PIDs, and puzzle IDs, then compare the points, streak, and pending defense.
-
-In the component test, `QuestStoreTest` verifies reordering and expanding a
-chapter with the same ID and score, including rejection of a duplicate award.
-An Android restart verifies restoration in the same installation.
-Installing over an existing release is required to prove migration between APKs.
-
-- On the upgrade from 0.9.0 to 0.10.0, `mate-008` reopened at `23/500`, with two solves and 20 points. It was ranked third in the old catalog.
-- The Android phase for a restart on the same version checks rank 3 for the data prepared in that version. An upgrade probe verifies the stored ID and its rank in the new YAML.
-
-On API 28, a test profile saved by 0.9.0 kept 105 solved IDs, 1,072 points, the three-solve streak, the assisted attempt, and the saved final move after upgrading. On first opening, Mate in 3 played the second pending defense and kept **Next** disabled until mate.
-
-- Also verify a previously completed mate chapter. `mate-129`, `mate2-024nn`, and `mate3-02YEp` remain last in their chapters, and every new position in these chapters appears before them.
-- In the published 0.10.0 APK, Mate in 1 displayed `500/500` with `102/500` solved and **Next** disabled. **Previous** opened the puzzle at `499/500`.
-
-</details>
+Exercise legacy records, retention and write failures in JVM components. Use the [signed progress-upgrade procedure](progress-upgrade.md#signed-upgrade-probe) when the contract spans two installed APK versions.
 
 ## Analysis board from a game
 
@@ -1008,17 +870,7 @@ The native AI-match probe waits for a completed verified hint rather than treati
 
 ## Shared replay on a compact screen
 
-<details>
-<summary>Checks and limits — Shared replay on a compact screen</summary>
-
-Run `scripts/run-android-sanity.ps1 -Distribution -ReplayCompactOnly -SourceCommit <sha>` after the signed build in TMP. The probe sets the portrait profile to 720 × 1280, 320 dpi, and a 1.3× font scale, starts the app in Romanian and then English with independent test data, and restores the emulator profile at the end.
-
-In each language, it opens an Opening theory path and both **Why?** variations, tracks the controls and text, scrolls the explanation, and returns to the starting position. It checks the board and arrow rectangles when switching variations and steps. JVM tests keep geometry and cursor coverage without an emulator.
-
-- Publish the report with `-Dtest=AndroidSanityPublication#publishReplayCompactSanity` and `-Dchess.android.receipt=<RO receipt>`. `android-replay-compact.html` includes the 12 assertions and four captures.
-- The report requires both languages and the same APK, commit, profile, device, and run ID, with distinct processes. [Release qualification](../release/README.md#qualification-and-publication)
-
-</details>
+Use the [compact Android replay probe](android-replay.md#compact-release-probe) for the signed APK, 1.3× text and both locales. For cursor restoration after rotation, use the [open replay probe](android-replay.md#rotation-while-replay-is-open).
 
 ## TalkBack probe
 

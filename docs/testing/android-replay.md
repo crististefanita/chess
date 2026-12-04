@@ -1,0 +1,147 @@
+# Android replay verification
+
+## Overview
+
+The Android instrumentation verifies that replay keeps the measured source board, usable controls and the selected move. Select the probe for the change. Start with the shared geometry and cursor tests for changes inside the model. [Board contract](../board/README.md#source-sized-replay) · [Test strategy](README.md#choosing-the-test-level)
+
+| Check | Observation | Scope |
+|---|---|---|
+| JVM components | Geometry, legal branch selection and cursor restoration with fixed positions | `ReplayBoardLayoutTest` and `ReplayCheckpointTest` |
+| Compact signed APK | Opening theory and both **Why?** variations on a portrait screen in RO and EN | [Compact release probe](#compact-release-probe) |
+| Source viewport and enlarged text | Source board size at three profiles. Signed enlarged run observes each chosen orientation. | [Source-sized replay and enlarged text](#source-sized-replay-and-enlarged-text) |
+| Rotation with the dialog open | Activity recreation while the variant and cursor are visible | [Rotation while replay is open](#rotation-while-replay-is-open) |
+
+For a release, the [UI scope policy](ui-promotion.md) decides which receipts are required. The [edition catalog](../../release/README.md#published-release) identifies the actual archived report.
+
+## Compact release probe
+
+Build the signed app and its instrumentation in the external checkout. Reserve a clean emulator and set `$adb`, `$serial` and `$leaseFile` for that device. Use the reviewed commit and the same qualification run ID as the component suite.
+
+<!-- chess-pair: example -->
+```powershell
+./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile `
+    -Distribution -ReplayCompactOnly -SourceCommit $commit -QualificationRunId $runId
+```
+
+The probe uses a 720 × 1280 portrait profile at 320 dpi and 1.3× font scale. It starts with independent RO and EN fixtures and restores the former display settings. Each locale opens Opening theory and both **Why?** variations, scrolls the explanation, moves along the line and returns. Compare the board and controls across branches and steps. The packaged legacy replay fixture checks geometry and navigation. Current Stockfish coaching has its own probe. [Stockfish analysis](apk-review.md#focused-checks)
+
+Set `$receipt` to `replay-compact-ro/replay-compact-ro.txt` under the printed run directory. Keep both locale folders together. The publisher writes `android-replay-compact.html` beside them.
+
+<!-- chess-pair: example -->
+```powershell
+mvn -B -ntp -pl atf-tests -am test '-Dtest=AndroidSanityPublication#publishReplayCompactSanity' `
+    '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.android.receipt=$receipt"
+```
+
+Extent binds 12 original assertions and four captures to the APK, commit, display profile, device and shared run ID. It requires distinct processes for the two locales.
+
+## Source-sized replay and enlarged text
+
+Use `run-android-sanity.ps1 -ReplayViewportOnly` from an external build copy,
+with the shared emulator lease and explicit ADB server/serial. Build both
+`:app:assembleSanity` and `:app:assembleSanityAndroidTest`; compiling only the
+application does not verify the instrumentation's dialog entry points.
+
+The focused phase runs Calculated line, Analysis hints and Mating line in
+EN/RO at 360 × 640, 740 × 420 and 1280 × 900 logical dp profiles, using
+720 × 1280 and 1480 × 840 native pixels at 320 dpi, and 1920 × 1350 at 240 dpi,
+font 1.0. The largest profile stays below the API 28 emulator's width cap;
+silently clamped dimensions fail admission.
+Android system bars reduce the usable content window; these display sizes
+are not a claim of identical Web CSS viewports. Use density-calibrated Android
+profiles instead of treating Web CSS pixels as physical device pixels.
+The runner restores the previous size, density and font in `finally` and
+releases its own lease. The isolated package leaves the normal app untouched.
+
+Each run requires twenty ordered checks: source side, all ranks, fixed
+48 dp controls, Next/Previous, a real calculated/theory branch and return.
+`ReplayViewportFixture` is shared with the JVM component that verifies two
+legal calculated alternatives. Readiness follows the enabled hint and its
+completed score, independently of whether history shows one move or a list.
+Never inject an extra candidate into the UI to make a navigation probe pass.
+
+Publish from the external full checkout, with `<run>` set to the runner's
+printed directory:
+
+```powershell
+mvn -B -ntp test '-Dtest=AndroidSanityPublication#publishSourceReplaySanity' `
+    '-Dchess.android.receipt=<run>'
+```
+
+`android-source-sized-replay.html` embeds the native checks and four captures
+per profile/language. It verifies the run, process, APK, receipt/capture hashes
+and exact display marker. Missing, substituted or duplicate assertions and a
+wrong profile fail closed in `AndroidSourceReplayReceiptTest`.
+Next/Previous also require the expected displayed ply, branch selection and
+the actual mating move; unchanged coordinates alone cannot satisfy navigation.
+This development sanity does not qualify a signed release APK.
+Use `-Dchess.extent=<report>` for a fresh explicit report path. Report durations
+refer to receipt validation/publication; native action latency is not measured.
+
+Run an explicit Android publisher in its own JUnit invocation, with a fresh
+report path. Do not combine it with component tests under the same
+`chess.extent`: both own their report session, and existing-output admission
+must reject overwriting one report with the other.
+
+On API 28, the full framebuffer may letterbox a different logical aspect
+ratio. `FramebufferProjection` accepts a mapping only when Android's primary
+input viewport matches the current display and its complete centered content
+rectangle. Pixel checks use that verified rectangle and preserve the original
+PNG. A crop, missing/foreign viewport or unsupported rotation fails closed;
+the older `ScreenCaptureGeometry` aspect-ratio checks remain unchanged.
+
+API 28 reports `deviceSize` and `physicalFrame` in the post-orientation
+coordinate space. Do not rotate them a second time. After launching the target,
+wait for the current resumed activity, its display rotation and InputReader's
+viewport to agree before calibrating touch or screenshots. A portrait launcher
+can recreate the target; a stale activity must not supply views or labels.
+[Android display projection](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
+
+For enlarged text and physical rotation, build the signed app **and** its
+instrumentation with `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.
+On a clean emulator use `-Distribution -ReplayEnlargedOnly -SourceCommit <sha>`.
+This retains the three logical profiles and both locales at font 1.3. The
+portrait case is rotation 0; the two landscape cases require observed rotation
+90, with the unrotated display dimensions reversed before freezing rotation.
+Requested settings alone cannot qualify a physical turn.
+Each case starts and stabilizes at its declared orientation. This matrix does
+not rotate an already open replay dialog or certify its state restoration.
+
+The enlarged phase retains the twenty geometry/cursor checks and adds Back
+return checks for calculated, theory and mating dialogs. Back must restore the
+source rectangle and input focus to the source window; this does not certify
+TalkBack accessibility focus. All text growth stays within the explanation
+viewport, while board and touch controls remain outside page scrolling.
+The runner restores size, density, font and user rotation settings in `finally`.
+
+Publish with `AndroidSanityPublication#publishSignedSourceReplaySanity` and the
+same receipt directory. It requires a release variant, matching app/test signer
+and installed APK bytes, exact font/rotation/profile markers, twenty-three
+ordered assertions and four bound captures per locale/profile. The separate
+`publishEnlargedSourceReplaySanity` entry point is development-only and cannot
+qualify a signed APK. [Signing identity](../release/README.md#qualification-and-publication).
+
+## Rotation while replay is open
+
+Use the signed build with `-Distribution -ReplayRotationOnly -SourceCommit <sha>`.
+The compact EN/RO probe rotates each already open surface 0° → 90° → 0°,
+requiring a different resumed Activity at each turn. It checks the revealed
+AI suggestion, the selected calculated/theory branch, every branch cursor,
+the mating ply, the historical source board and unchanged stored game.
+Back returns to the recreated source window. Geometry is measured again from
+that source in the new orientation; its old portrait pixel size is not reused.
+
+Publish separately with `AndroidSanityPublication#publishOpenReplayRotationSanity`,
+`-Dchess.android.receipt=<run>` and a fresh `-Dchess.extent=<report>`.
+Admission requires 32 native checks per locale, eight ordered recreation
+markers per process, the measured 1.3 font/profile, matching signed APK bytes
+and sixteen distinct embedded captures across EN/RO. Component negatives reject
+missing steps, substituted assertions, duplicate rotations and another profile.
+This probe does not certify process death or TalkBack focus/speech.
+
+The small versioned `ReplayCheckpoint` contains source identity, ordered UCI
+lines, selected suggestion/branch and independent cursors. The Activity saves
+it before pause cancels the worker, and recomputes the source analysis after
+recreation. Restoration requires the exact source and all line signatures;
+a changed position, continuation or mode rejects stale state. No Activity,
+Dialog or worker is retained, and restoring never plays on the saved game.

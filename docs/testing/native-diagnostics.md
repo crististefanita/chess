@@ -208,7 +208,7 @@ Verify predictive Back in the game and Openings on API 33+, including gesture ca
 
 Release 0.12.0 demonstrates process restart for Tactical Training, and a component check shows that extending the catalog preserves the cursor and score. An upgrade check with signed APKs and existing saved data is still needed across two releases with the same identity.
 
-Install the published release on a clean emulator, create progress, install the compatible candidate over it, and check the ID, solutions, and points after restart without duplicate credits. [Upgrade check](README.md#upgrading-saved-progress)
+Use the [signed upgrade probe](progress-upgrade.md#signed-upgrade-probe) to check retained IDs, scores and restart behavior across APK versions.
 
 </details>
 

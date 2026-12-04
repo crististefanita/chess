@@ -14,6 +14,7 @@ This guide owns the writing, navigation and review rules. The [documentation ind
 - **Module README.** Each declared Maven or Gradle module and each maintained source area has a local `README.md`. Describe ownership, build or source entry points and the checks that establish behavior. Put its direct link in the owner map.
 - **Area guide.** Ownership, inputs, outcomes, and boundaries. Put commands next to
   their prerequisites and identify the evidence that confirms the result.
+- **Test strategy.** Keep level selection, acceptance boundaries and links in the [strategy](../testing/README.md). Place executable procedures beside the owning system and its evidence. Keep an existing section anchor as a route when moving a referenced procedure.
 - **Format.** One title, semantic Markdown, and language tags on fenced blocks.
   Use tables for comparisons and numbered steps for procedures.
   Each diagram answers one question and has its legend immediately below.
