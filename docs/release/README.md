@@ -23,22 +23,36 @@ flowchart LR
 <summary><strong>Legendă — identitatea candidatului, calificare și publicare</strong></summary>
 
 - Poarta reconciliază candidatul și dovezile necesare; un build reușit sau un raport existent nu califică singur livrarea.
-- RAG selectează verificările și documentația afectate, iar poarta perechii EN/RO imuabile verifică edițiile revizuite.
+- RAG sugerează verificările și ghidurile afectate. Poarta de paritate verifică edițiile revizuite, iar ReleaseGate deduce dovezile UI obligatorii din diff.
 - Procedura de mai jos deține semnarea, excepțiile de instalare, verificarea accesului și ordinea exactă a publicării.
 
 </details>
+
+## Verificări selectate din diff-ul revizuit
+
+Fixați commitul candidat și SHA-ul complet al strămoșului revizuit. Folosiți aceeași pereche pentru diff, revizuirea testelor și promovare. Citiți ambele căi ale unei redenumiri.
+
+| Nevoie | Selecție | Sursa dovezii |
+|---|---|---|
+| Actualizare de documentație | Verificați ghidurile afectate în ambele ediții și rulați poarta de paritate. | [Documentație bilingvă](#documentație-bilingvă) |
+| Schimbarea unui test protejat existent | Rulați `TestChangeReview` pe baza și calea exacte. Controlul declară metoda JVM de probă. | [Registrul schimbărilor](../governance/ATF_Test_Changes_Baseline.md#controale-înregistrate) |
+| Schimbare de joc, motor sau corpus | Începeți cu selectorul minim al modulului responsabil. Activați probele AI externe pentru contractul afectat și consemnați intrările. | [Matricea testelor](../../atf-tests/test-matrix.md) · [Dovezi AI](../board/ai-quality.md#control-la-fiecare-schimbare) |
+| Schimbare Android, Web sau de prezentare comună | Folosiți domeniile compacte obligatorii pe care `ReleaseGate` le deduce din căile revizuite. | [Politica de domenii UI](../testing/android/ui-promotion.md#politica-domeniilor) |
+| Release pentru APK-ul distribuibil | Rulați preflight, `ChessComponentSuite` și Game Review cu APK-ul semnat. Legați proba de componentă și cea nativă de același run de calificare și același APK. | [Cererea de promovare](../testing/android/ui-promotion.md#contractul-recepțiilor) |
+
+Domeniile UI suplimentare urmează diff-ul. Preflight și proba de bază pentru componente și Android se aplică la fiecare promovare a APK-ului distribuibil.
 
 ## Calificare și publicare
 
 Versiunea disponibilă se verifică în README-ul din `origin/main`. Dacă ramura locală conține lucrări paralele, porniți candidatul din `origin/main` în TMP și transferați doar fișierele revizuite pentru ediție.
 
-1. Investigați schimbările față de ultimul tag și rulați `ReleaseRag` cu căile modificate. Deschideți documentele citate și notați riscurile, suitele afectate și criteriile de acceptare.
+1. Fixați strămoșul revizuit și candidatul. Folosiți [regulile de selecție de mai sus](#verificări-selectate-din-diff-ul-revizuit) pentru responsabilii, riscurile și verificările afectate.
 2. Alegeți versiunea din seria 0.x. O corecție urcă patch-ul, iar o funcție nouă sau o schimbare de contract urcă minorul. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. În `release/index.json`, `currentVersion` este ediția curentă, iar `versions` conține curentul urmat de o singură ediție anterioară pentru comparație. Candidatul rămâne separat până la publicare. [Catalogul edițiilor](../../release/README.md)
 3. Actualizați notele și ghidurile afectate în ambele ramuri. Mutați regulile confirmate din feedback în ghidul responsabil. În `main` folosiți **Game** și **Published Release**. În `main_RO` folosiți **Jocul** și **Ediția publicată**. Așezați linkurile APK și browser în această ordine sub titlul de joc. Puneți notele GitHub sub arhitectură. [Documentație bilingvă](#documentație-bilingvă) · [Publicarea Web](../../web/parity.md#publicarea-linkului)
-4. Creați commitul candidat în worktree-ul Git curat din TMP. Declarați SHA-ul bazei de revizuire, strămoș distinct al candidatului. Rulați DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview și ReleaseGate preflight înainte de semnare. Păstrați rapoartele și recepția reviziei Git. Activați probele AI când diff-ul afectează motorul sau corpusul. [Suitele JVM](../testing/README.md#suite-jvm) · [Schimbarea testelor](../testing/README.md#schimbarea-testelor-față-de-o-bază-git)
-5. Încărcați identitatea prin dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; o înregistrare criptată existentă în proiect este detectată automat. Pentru o cheie nouă după o ediție publicată, folosiți explicit `-StartNewIdentity`; scriptul refuză rotația implicită și protejează cheia cu ACL și DPAPI. Construiți APK-ul și testele Android cu Gradle, verificați semnătura, `versionCode` și compatibilitatea prin `release-tools/scripts/verify-signing-continuity.ps1`. Rulați pe emulator parcursul potrivit schimbării și păstrați hash-ul APK-ului instalat și Extent-ul. Dacă semnarea s-a rotit și emulatorul păstrează ediția veche, nu dezinstalați instalarea cu date valoroase pentru a forța testul. Un APK sanity cu alt `applicationId` este suplimentar și nu califică binarul distribuibil.
-6. Rulați `ChessComponentSuite` și sanity Game Review sub același ID de calificare. Legați recepțiile brute și fișierele Extent în [cererea de promovare schema 1](../testing/android/ui-promotion.md#contractul-recepțiilor) și rulați [calificarea](../testing/android/ui-promotion.md#comenzi). Verificați în Extent comparațiile extensibile și capturile din pașii lor. Pentru o schimbare în Teoria deschiderilor sau **De ce?**, adăugați proba compactă la font 1,3× în RO și EN pe același APK și commit. [Redarea comună](../testing/android/android-replay.md#proba-compactă-de-release) [Criterii de audit Extent](../testing/README.md#raportare-extent)
-7. După semnare și calificare, împingeți tagul candidat fără a rescrie istoricul și publicați asset-ul GitHub. Păstrați `currentVersion`, lista de comparație și README-ul principal pe ultima ediție verificată până când asset-ul nou există. Apoi promovați catalogul și README-ul în ambele ramuri. GitHub păstrează numai ediția curentă și tagul ei după verificarea descărcării complete. Comparația anterioară din catalog este dovadă istorică offline, nu al doilea release activ pe GitHub. Înaintea retragerii referințelor Web temporare, păstrați commitul static calificat în ambele istorice principale. Păstrați deployment-ul Pages activ; ștergeți numai deployment-urile vechi încheiate după verificarea octeților serviți. Înregistrați identitățile retrase în studiul extern.
+4. Comiteți candidatul într-un worktree extern curat. Rulați [preflight](#identitatea-de-semnare-și-instalare-curată) cu strămoșul distinct și păstrați recepțiile originale de guvernanță și revizuire a testelor.
+5. Încărcați identitatea de semnare protejată și construiți APK-ul distribuibil și testele Android. Verificați semnătura, versiunea și modul de instalare înaintea probelor pe APK. [Semnare și instalare curată](#identitatea-de-semnare-și-instalare-curată)
+6. Rulați proba de bază pentru release și domeniile compacte necesare. Legați recepțiile originale, Extent și capturile de sursa exactă, APK și run înainte de [calificare](../testing/android/ui-promotion.md#comenzi). Verificați [probele de reluare afectate](../testing/android/android-replay.md#proba-compactă-de-release) și [comparațiile Extent](../testing/README.md#raportare-extent). Pentru Teoria deschiderilor sau **De ce?**, păstrați probele compacte RO și EN la font 1,3× pe același APK și commit.
+7. După calificare, împingeți tagul candidat fără a rescrie istoricul și publicați asset-ul GitHub. Promovați catalogul și ambele README-uri când asset-ul canonic este disponibil. Faceți retenția după verificarea descărcării complete. [Publicare și retenție](#documentație-bilingvă)
 8. Citiți README-ul din `main` pe GitHub și descărcați APK-ul de la URL-ul afișat. Verificați prin `ReleaseGate publication` tagul, canalul, statusul HTTP, octeții, SHA-256 și CRC. Salvați dovezile, împingeți commitul cu rapoartele și repetați descărcarea de pe versiunea finală a README-ului.
 9. Sincronizați ediția publicată curentă în checkout-ul de dezvoltare și treceți `ReleaseGate local-delivery` înainte de a declara procesul încheiat. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
 
@@ -338,7 +352,7 @@ documentului. Citările istorice păstrează amprentele publicate la ediția lor
 După compilare, apelați `ReleaseRag` din copia TMP cu rădăcina sursei și căile afectate:
 
 ```powershell
-$paths = @(git -C $checkout diff --name-only $previousSource $candidateCommit)
+$paths = @(git -C $checkout diff --name-only --no-renames $reviewBase $candidateCommit)
 . "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
@@ -347,6 +361,14 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 - Transmiteți căile din checkout-ul Git comenzii din TMP. RAG raportează fiecare cale drept `COVERED` sau `NEEDS_REVIEW`, inclusiv listele mixte.
 - Fiecare citare indică documentul, ancora, linia, hash-ul și verificarea. Citările secțiunii **Calificare și publicare** afișează și pașii în ordine.
 - Păstrați ieșirea în dosarul ediției. Rulați separat verificările de calificare și publicare.
+
+Cu o recepție de build, folosiți [planul schema 2](../../release-tools/README.md#planificarea-hard-și-feedback) pentru a lega selecția JVM ordonată de diff-ul comis. Înregistrați rutele `SEPARATE_CHECK` cu propriile dovezi. Rezolvați căile `NEEDS_REVIEW` înainte de a considera selecția completă. Folosiți `--index` și `--evidence` pentru a reconcilia planul cu rezultatele Surefire originale.
+
+### Pilot LangGraph propus
+
+- Începeți cu o comparație în regim de citire pe același candidat și aceeași bază. Comparați selecția JVM ordonată, verificările separate și domeniile compacte obligatorii cu rezultatele verificărilor deterministe existente.
+- În checkpoint, fixați sursa, baza, hash-ul planului, ID-ul rulării și hash-urile dovezilor admise. La reluare, validați recepțiile originale și porniți doar lucrul rămas sau invalidat.
+- Verificați un diff de documentație, unul UI nativ și unul mixt. Injectați o sursă schimbată, o recepție străină și o întrerupere. Porțile existente de calificare și publicare păstrează decizia finală.
 
 ## Revizii distincte pentru aplicație și instrumentare
 
