@@ -1,9 +1,9 @@
 # Profilurile Native curente: calibrare și rejucare
 
-[Strategia de testare](README.md) · [Priorități Hard deschise](../feedback/hard.md) · [Protocol A/B](hard-ab-elo.md)
+[Strategia de testare](../../README.md) · [Priorități Hard deschise](../../../feedback/hard.md) · [Protocol A/B](../../hard-ab-elo.md)
 
 
-Numărătorile traseelor aparțin catalogului anterior curării. [Corecția training-060](training-060-curation.md) păstrează ID/cheie, dar verifică o linie mai lungă. Nu recalificați numerele vechi ca măsurare nouă sau progres al motorului.
+Numărătorile traseelor aparțin catalogului anterior curării. [Corecția training-060](../puzzles/training-060-curation.md) păstrează ID/cheie, dar verifică o linie mai lungă. Nu recalificați numerele vechi ca măsurare nouă sau progres al motorului.
 
 ## Scop și limite
 
@@ -39,7 +39,7 @@ Este un **reper nou**, nu Delta Elo măsurată pentru candidat ori dovadă de pr
 | Advanced | 1.114 | 1.067 | 1.977 |
 | Hard | 1.214 | 1.188 | 2.198 |
 
-Hard încheie toate cele 1.000 de exerciții de mat pe traseele scrise. Exercițiile materiale sunt complete **188/238**: tactică 87/100, antrenament 79/114 și mutare intermediară 22/24. Cincizeci rămân incomplete. Benchmarkul cheamă oponentul obișnuit înainte să citească verdictul quest-ului; nu oferă căutării obiectivul de mat, soluția sau apărarea următoare. Traseul integral valid aici acoperă apărarea scrisă în catalog, **nu orice apărare alternativă liberă**. Dovezile separate pe toate apărările își păstrează domeniul original în [Starea Hard](hard-status.md).
+Hard încheie toate cele 1.000 de exerciții de mat pe traseele scrise. Exercițiile materiale sunt complete **188/238**: tactică 87/100, antrenament 79/114 și mutare intermediară 22/24. Cincizeci rămân incomplete. Benchmarkul cheamă oponentul obișnuit înainte să citească verdictul quest-ului; nu oferă căutării obiectivul de mat, soluția sau apărarea următoare. Traseul integral valid aici acoperă apărarea scrisă în catalog, **nu orice apărare alternativă liberă**. Dovezile separate pe toate apărările își păstrează domeniul original în [Starea Hard](../hard-status.md).
 
 ## Eșecurile colectorului și continuarea tehnică
 

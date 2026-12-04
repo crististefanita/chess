@@ -58,16 +58,16 @@ Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity
 2. Folosiți partida arhivată din datele de test și selectați doar mutările necesare. Verificați afișarea pe tot ecranul, tabla fixă, evaluările și adâncimea din **De ce?**, revenirea la mutarea și porțiunea vizibilă din istoric la **Înapoi**, anularea, restartul de proces și o continuare separată cu arhiva intactă.
 3. Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați fazele native și capturile împreună. Extent verifică ID-ul comun, PID-urile distincte la reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
 
-Folosiți același candidat și același ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../release/README.md#ediția-publicată).
+Folosiți același candidat și același ID de rulare în [cererea de promovare](../ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
 
 ## Observația curentă
 
 Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 
-Este o probă sanity țintită. Nu califică o livrare semnată nouă, toate rotațiile în ambele limbi, TalkBack fizic sau completarea analizei exacte în toate contextele anterior incomplete. Acestea păstrează acceptarea separată în [feedback](../feedback/stockfish-web.md). Linkurile ediției curente identifică în continuare artefactul publicat.
+Este o probă sanity țintită. Nu califică o livrare semnată nouă, toate rotațiile în ambele limbi, TalkBack fizic sau completarea analizei exacte în toate contextele anterior incomplete. Acestea păstrează acceptarea separată în [feedback](../../feedback/stockfish-web.md). Linkurile ediției curente identifică în continuare artefactul publicat.
 
 ## Livrare semnată 0.18.1
 
-Ediția [0.18.1](../../release/0.18.1/reports/README.md) transportă această corecție în APK-ul de distribuție semnat, sursa `7c71dc5e13eed97193732806634c0b4adb42686e`. Proba nouă API 28 verifică 23 de aserțiuni pe pachetul de distribuție: două comparații sunt salvate înainte de force-stop, un proces nou reia de la prefix și calculează numai partea lipsă, iar agregarea finală nu lansează căutări. Navigarea și cadrul real rămân legate de jurnalele UCI originale. Proba anterioară izolată își păstrează sursa și domeniul original.
+Ediția [0.18.1](../../../release/0.18.1/reports/README.md) transportă această corecție în APK-ul de distribuție semnat, sursa `7c71dc5e13eed97193732806634c0b4adb42686e`. Proba nouă API 28 verifică 23 de aserțiuni pe pachetul de distribuție: două comparații sunt salvate înainte de force-stop, un proces nou reia de la prefix și calculează numai partea lipsă, iar agregarea finală nu lansează căutări. Navigarea și cadrul real rămân legate de jurnalele UCI originale. Proba anterioară izolată își păstrează sursa și domeniul original.
 
 Sursa aplicației și revizia instrumentării sunt declarate separat. Corecțiile oracolului reconciliază batch-ul publicat cu jurnalul UCI exact, inclusiv la reutilizarea cache-ului; cel mai nou jurnal nu este obligatoriu cel afișat. Proba compactă acoperă indiciile Stockfish în RO/EN și restartul. Compatibilitatea rendererului YAML este un fixture explicit, distinct de intrarea Stockfish a utilizatorului. Matricea completă de rotație și vorbire rămâne în feedback.

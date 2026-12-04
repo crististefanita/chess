@@ -20,6 +20,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import javax.xml.xpath.XPathFactory;
 import javax.xml.xpath.XPathNodes;
@@ -28,11 +30,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import ro.atf.chess.release.ReleaseEvidence;
+import static atf.governance.documentation.DocumentationGovernanceSupport.violation;
 
 @AtfComponentTest
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class DocumentationGovernanceTest {
+    private static final int MAX_DOCUMENTATION_ENTRIES = 8;
     private static final List<String> WEB_GUIDES = List.of("web/README.md", "web/parity.md");
     private static final Pattern CODE_SPAN = Pattern.compile("`([^`]+)`");
     private static final Pattern GRADLE_INCLUDE = Pattern.compile("(?m)^\\h*include\\h*\\(?([^\\r\\n]*)");
@@ -119,6 +123,60 @@ class DocumentationGovernanceTest {
         var findings = new ArrayList<Violation>();
         DocumentationProseRules.validate(document, root, lines, findings);
         return findings;
+    }
+
+    @Test void documentationStaysInSmallIndexedGroups(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        check.same("Every documentation group is indexed and has at most eight immediate entries",
+                List.of(), documentationGroupFindings(root));
+    }
+
+    @Test void aNinthEntryAndAnUnindexedSubgroupRequireAResponsibilitySplit(Checks check) throws IOException {
+        var docs = Files.createDirectory(folder.resolve("docs"));
+        Files.writeString(docs.resolve("README.md"), "# Testing");
+        for (int i = 1; i <= 7; i++) Files.writeString(docs.resolve("guide-" + i + ".md"), "# Guide");
+        Files.writeString(docs.resolve("picture.svg"), "<svg/>");
+        check.same("The index and seven guides fit, and the image is not a navigation entry",
+                List.of(), documentationGroupFindings(folder));
+
+        var engine = Files.createDirectory(docs.resolve("engine"));
+        Files.writeString(engine.resolve("status.md"), "# Engine status");
+        check.same("A child group counts as the ninth entry and needs its own README",
+                List.of("DOC-DIRECTORY-SIZE", "DOC-DIRECTORY-INDEX"),
+                documentationGroupFindings(folder).stream().map(Violation::code).toList());
+
+        Files.move(docs.resolve("guide-7.md"), engine.resolve("guide-7.md"));
+        Files.writeString(engine.resolve("README.md"), "# Engine evidence");
+        check.same("An indexed responsibility split repairs the two groups",
+                List.of(), documentationGroupFindings(folder));
+    }
+
+    private static List<Violation> documentationGroupFindings(Path root) throws IOException {
+        var docs = root.resolve("docs");
+        var groups = new TreeMap<Path, Set<String>>();
+        groups.put(docs, new TreeSet<>());
+        try (var files = Files.walk(docs)) {
+            for (var file : files.filter(Files::isRegularFile).filter(path -> path.toString().endsWith(".md")).toList()) {
+                for (var entry = file; !entry.equals(docs); entry = entry.getParent()) {
+                    groups.computeIfAbsent(entry.getParent(), unused -> new TreeSet<>()).add(entry.getFileName().toString());
+                }
+            }
+        }
+        var findings = new ArrayList<Violation>();
+        for (var group : groups.entrySet()) {
+            var index = group.getKey().resolve("README.md");
+            var entries = group.getValue();
+            if (!Files.isRegularFile(index) || !entries.contains("README.md")) {
+                findings.add(violation("DOC-DIRECTORY-INDEX", root, index, 1, "Missing group index",
+                        "Each documentation group has a README.md", "Add an index with links to the group and its parent"));
+            }
+            if (entries.size() > MAX_DOCUMENTATION_ENTRIES) {
+                findings.add(violation("DOC-DIRECTORY-SIZE", root, index, 1, entries.size() + " entries: " + entries,
+                        "At most eight immediate Markdown files and child groups, including the index",
+                        "Split by responsibility and update relative links"));
+            }
+        }
+        return List.copyOf(findings);
     }
 
     @Test void rejectsUnlabelledDiagramAndUntypedExample(Checks check) {

@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-DOCUMENTATION-GROUP-SIZE
+    base: "53ca065c05be70b4c1ce95f10fae47dea0e7b01e"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#documentationStaysInSmallIndexedGroups
+    contract: "Check indexed groups and the maximum of eight entries over the relocated documentation tree."
+    allowDelete: false
+
   - id: CHESS-STRATEGY-VISIBLE-PROSE
     base: "26ab88917ce255e90b71b7905937c228f6f88735"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java

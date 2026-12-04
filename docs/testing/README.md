@@ -37,6 +37,12 @@ flowchart LR
 
 </details>
 
+### Grupuri de ghiduri
+
+- [Verificări Android](android/README.md) deține procedurile de redare, analiză finală și upgrade.
+- [Verificări și studii ale motorului](engine/README.md) leagă dovezile Hard curente, calibrarea, experimentele de căutare și curarea problemelor.
+- [Calificarea UI](ui-promotion.md) și [ciclul documentației](documentation-lifecycle.md) dețin admiterea și păstrarea dovezilor.
+
 ## Alegerea nivelului
 
 Folosiți o poziție fixă, o singură tranziție de stare sau o intrare controlată în adaptor. Păstrați partidele complete pentru măsurători care cer rezultatul final.
@@ -56,8 +62,8 @@ Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalit
 | Schimbare | Verificarea minimă | Dovadă pe platformă |
 |---|---|---|
 | O mutare legală iese din varianta de deschidere | `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply` verifică refuzul și mutarea din lecție. | Folosiți un gest real când se schimbă interpretarea inputului în adaptor. |
-| O fereastră îngustă comprimă tabla de rejucare | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` verifică regula de dimensionare. | Verificați un profil afectat când se schimbă resursele de afișare. [Redare Android](android-replay.md#proba-compactă-de-release) |
-| Analiza finală repetă o căutare salvată | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreează colectorul din date salvate. | Folosiți proba semnată când sunt vizate restartul real sau furnizorul împachetat. [Analiza partidei pe Android](apk-review.md#calificarea-android-a-analizei-partidei) |
+| O fereastră îngustă comprimă tabla de rejucare | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` verifică regula de dimensionare. | Verificați un profil afectat când se schimbă resursele de afișare. [Redare Android](android/android-replay.md#proba-compactă-de-release) |
+| Analiza finală repetă o căutare salvată | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreează colectorul din date salvate. | Folosiți proba semnată când sunt vizate restartul real sau furnizorul împachetat. [Analiza partidei pe Android](android/apk-review.md#calificarea-android-a-analizei-partidei) |
 
 </details>
 
@@ -66,15 +72,15 @@ Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalit
 <details>
 <summary>Native Hard și Lite — protocoalele măsurării</summary>
 
-- [Statusul Native Hard](hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
+- [Statusul Native Hard](engine/hard-status.md) separă matele cu toate apărările, conversia materială și instantaneul Elo pereche.
 - [Native A/B și Elo](hard-ab-elo.md) guvernează viteza/forța, observațiile profesorului, transferul și ratingul; algoritmul, bugetul și timpul sunt experimente separate.
-- [Frontiera în șah](native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
-- [Diagnosticul celor patru profiluri](four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
-- [Fiabilitatea și calibrarea adversarului Lite](lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
-- [Recalibrarea separată a ancorei](four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
-- [Studiul celor șase copii](hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
-- [Cache pe decizie](hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
-- [Curarea training-060](training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
+- [Frontiera în șah](engine/search/native-forcing-frontier.md) separă cheia corectă de PV neînchis, cu dovadă Stockfish portabilă și negative.
+- [Diagnosticul celor patru profiluri](engine/calibration/four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](engine/calibration/current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
+- [Fiabilitatea și calibrarea adversarului Lite](engine/calibration/lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
+- [Recalibrarea separată a ancorei](engine/calibration/four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
+- [Studiul celor șase copii](engine/search/hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
+- [Cache pe decizie](engine/search/hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
+- [Curarea training-060](engine/puzzles/training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
 
 </details>
 
@@ -206,13 +212,13 @@ ancorele de încredere, materialul efectiv, rangurile indisponibile și protecț
 ieșirii cu mock-uri. Metoda benchmark cu etichetă separată înregistrează trasee
 scurte reale și bugete comparate din aceeași poziție, printr-un apel pe decizie.
 Raportul Extent păstrează identitatea sursei, checkpoint-urile, FEN, variantele
-oferite și comparate, replicile, adâncimile și nodurile efective. [Rulare și interpretare](hint-audit.md)
+oferite și comparate, replicile, adâncimile și nodurile efective. [Rulare și interpretare](engine/hint-audit.md)
 
-`HardHintAuditedGameTest` leagă jocul nativ, indiciile publice și bara la fiecare checkpoint. `StockfishStudyAuditTest` respinge UCI brut, rădăcini, istorii, orizonturi și identități de oracol modificate. `HardHintStudyBenchmarkTest` publică offline colecția înregistrată cu verdicte separate de integritate și calitate șahistă. [Audit pereche și publicare](hard-hint-study.md)
+`HardHintAuditedGameTest` leagă jocul nativ, indiciile publice și bara la fiecare checkpoint. `StockfishStudyAuditTest` respinge UCI brut, rădăcini, istorii, orizonturi și identități de oracol modificate. `HardHintStudyBenchmarkTest` publică offline colecția înregistrată cu verdicte separate de integritate și calitate șahistă. [Audit pereche și publicare](engine/hard-hint-study.md)
 
 ### Auditul nativ al partidelor Hard
 
-Fiecare semimutare, inclusiv replica adversarului, cere analiza efectivă Hard cu istoric. Componentele resping recepții lipsă sau străine; publicatorul benchmark rejucă dovezile înainte de Elo și Extent. [Protocol, comandă și interpretare](hard-audit.md)
+Fiecare semimutare, inclusiv replica adversarului, cere analiza efectivă Hard cu istoric. Componentele resping recepții lipsă sau străine; publicatorul benchmark rejucă dovezile înainte de Elo și Extent. [Protocol, comandă și interpretare](engine/hard-audit.md)
 
 Porniți altă campanie doar după ce un candidat numit schimbă o ratare păstrată printr-un mecanism general. Comparați întâi minimax independent, limite TT înguste/complet deschise, cache rece/cald, repetiții, ieșiri legale din șah și întreruperi. Problemele izolează cauza, păstrând etapele, sacrificiile și apărările. Înghețați familii noi înainte de profesor; cereți linie completă și conversie înainte de duel. Separați WDL/CP/mat de ΔElo și păstrați neterminatele. Alocarea redusă nu dovedește viteză, nici mai mult lucru cu aceleași alegeri forță. [Priorități și controale consultate](../feedback/hard.md)
 
@@ -226,9 +232,9 @@ Componentele `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` ș
 
 `StockfishNativeTransportTest` este probă host reală activată prin `chess.stockfish.executable` și `chess.stockfish.receipts` extern. PASS-ul propriu păstrează transcriptul, indicii/review validate și închiderea procesului. Sursa, digestul și UCI `position`/`go`/`info`/`bestmove` rămân auditabile; binarul host nu substituie pachetul Android.
 
-Android țintește API 26 pe ARM64, x86_64 și ARMv7, cu Stockfish Lite 19 local și rețeaua mică compatibilă. Verificați [manifestul](../../android/app/src/main/assets/stockfish/manifest.json), pinii binar/sursă/date pe ABI, notificările GPL și [controlul Gradle](../../android/stockfish-package.gradle). Build/lint trec separat pentru [contractul deciziei adversarului](lite-opponent.md); licența și rețeta își păstrează octeții fixați. APK-ul nou cere acceptarea nativă proprie. APK-ul identificat trebuie să pornească motorul și să exercite partidă/tablă/deschidere/review, anulare și restart, cu UCI, aserțiuni și capturi; fără PASS dispozitiv dedus din componente sau host.
+Android țintește API 26 pe ARM64, x86_64 și ARMv7, cu Stockfish Lite 19 local și rețeaua mică compatibilă. Verificați [manifestul](../../android/app/src/main/assets/stockfish/manifest.json), pinii binar/sursă/date pe ABI, notificările GPL și [controlul Gradle](../../android/stockfish-package.gradle). Build/lint trec separat pentru [contractul deciziei adversarului](engine/calibration/lite-opponent.md); licența și rețeta își păstrează octeții fixați. APK-ul nou cere acceptarea nativă proprie. APK-ul identificat trebuie să pornească motorul și să exercite partidă/tablă/deschidere/review, anulare și restart, cu UCI, aserțiuni și capturi; fără PASS dispozitiv dedus din componente sau host.
 
-Persistența are domenii explicite: Web și Android reiau durabil comparațiile externe complete pe semimutare. Spațiul Android `stockfish-work` este separat de cache-ul RAM de 64 de intrări, recepțiile de diagnostic și arhivele finale. `StockfishReviewPersistenceComponentTest` verifică recuperarea, istoricul/furnizorul schimbat, datele corupte și scrierea refuzată. `ReviewControlsLayoutTest` verifică geometria compactă; sanity-ul nativ în două procese observă separat Lite împachetat și randarea la font 1.3. [Acceptare APK](apk-review.md) · [Contractul stocării](../../web/stockfish.md#analize-salvate)
+Persistența are domenii explicite: Web și Android reiau durabil comparațiile externe complete pe semimutare. Spațiul Android `stockfish-work` este separat de cache-ul RAM de 64 de intrări, recepțiile de diagnostic și arhivele finale. `StockfishReviewPersistenceComponentTest` verifică recuperarea, istoricul/furnizorul schimbat, datele corupte și scrierea refuzată. `ReviewControlsLayoutTest` verifică geometria compactă; sanity-ul nativ în două procese observă separat Lite împachetat și randarea la font 1.3. [Acceptare APK](android/apk-review.md) · [Contractul stocării](../../web/stockfish.md#analize-salvate)
 </details>
 
 ## Paritatea Web a motorului
@@ -328,7 +334,7 @@ pregătesc paritatea APK, fără să califice randarea Android.
 
 ### Sanity nativ la dimensiunea sursei
 
-[Ghidul redării Android](android-replay.md#dimensiunea-sursei-și-textul-mărit) descrie proiecția dispozitivului, alegerea profilului și validarea recepțiilor Extent.
+[Ghidul redării Android](android/android-replay.md#dimensiunea-sursei-și-textul-mărit) descrie proiecția dispozitivului, alegerea profilului și validarea recepțiilor Extent.
 
 <details>
 <summary>Cazuri comune, ecrane și recepții</summary>
@@ -629,7 +635,7 @@ JUnit omite probele cu dovezi externe când directorul lor de ieșire/recepții 
 - **CLI RAG.** [RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) rulează CLI-ul compilat în JVM-uri separate și în PowerShell 7.4+ (`pwsh` în PATH sau `chess.pwsh`). Paginile de cod vechi pentru stdout și stderr trebuie să producă în continuare octeți UTF-8 valizi.
 - **Dovezi RAG.** Datele Unicode valide păstrează amprentele citărilor. Proiectele invalide, ancorele lipsă și intrarea coruptă produc eșec fără recepție de succes. Extent păstrează comanda, codul de ieșire și octeții originali stdout/stderr.
 
-Auditul puzzle-urilor păstrează căutarea efectivă din aceeași apelare și distinge plafonul repertoriului de cel adaptiv, cu teste negative și praguri de precizie înghețate. [Contract și interpretare](hard-audit.md#auditul-puzzle-urilor-fără-obiectiv-transmis-adversarului)
+Auditul puzzle-urilor păstrează căutarea efectivă din aceeași apelare și distinge plafonul repertoriului de cel adaptiv, cu teste negative și praguri de precizie înghețate. [Contract și interpretare](engine/hard-audit.md#auditul-puzzle-urilor-fără-obiectiv-transmis-adversarului)
 
 
 ## Schimbarea testelor față de o bază Git
@@ -742,7 +748,7 @@ La modificarea instrumentării, sincronizați inventarul `prepare` și numărul 
 
 ## Upgrade al progresului
 
-Verificați datele vechi, retenția și scrierea refuzată în componente JVM. Folosiți [procedura de upgrade semnat](progress-upgrade.md#proba-de-upgrade-semnat) când contractul trece prin două versiuni APK instalate.
+Verificați datele vechi, retenția și scrierea refuzată în componente JVM. Folosiți [procedura de upgrade semnat](android/progress-upgrade.md#proba-de-upgrade-semnat) când contractul trece prin două versiuni APK instalate.
 
 ## Tabla de analiză dintr-o partidă
 
@@ -832,7 +838,7 @@ Verificați în componente partidele, stocarea și analiza. Folosiți sanity-ul 
 - Pentru geometrie, `GameReviewLayoutTest` verifică pătratul maxim, comenzile fixe și spațiul rămas explicației în profiluri portret compacte și late, inclusiv cu text mai mare. Același calcul poziționează tabla în teoria deschiderilor și în **De ce?**.
 - `GameReviewGraphLayoutTest` verifică selecția din centrul fiecărui punct pe grafice înguste și partide lungi, rotunjirea între puncte, capetele și cazurile fără lățime utilă. `GameReviewTimelineTest` verifică alinierea cu partida, dispariția deschiderii după prima navigare, limitele cursorului, saltul la moment-cheie, parcurgerea variantei și revenirea la poziția jucată fără modificarea istoricului.
 
-- Proba nativă, opțiunile pentru APK-ul semnat și publicarea Extent sunt în [Calificarea Android a analizei partidei](apk-review.md#calificarea-android-a-analizei-partidei).
+- Proba nativă, opțiunile pentru APK-ul semnat și publicarea Extent sunt în [Calificarea Android a analizei partidei](android/apk-review.md#calificarea-android-a-analizei-partidei).
 
 `GameReviewTimelineTest` acoperă matul permis și ratat, promovarea la damă și la turn, captura decisivă, schimbul compensat, orizontul inegal și liniile vechi invalide. `MatchStoreTest` verifică restaurarea marcajului după redeschiderea stocării, continuarea separată și invalidarea când se schimbă identitatea. `AndroidReceiptTest` respinge o captură substituită, o fază preluată din altă rulare și un restart raportat cu același PID.
 
@@ -900,7 +906,7 @@ Proba nativă a partidei cu AI așteaptă indiciul verificat complet, fără să
 
 ## Redare comună pe ecran compact
 
-Folosiți [proba Android compactă](android-replay.md#proba-compactă-de-release) pentru APK-ul semnat, text 1,3× și ambele limbi. Pentru păstrarea cursorului după rotație, folosiți [proba cu redarea deschisă](android-replay.md#rotația-în-timpul-redării).
+Folosiți [proba Android compactă](android/android-replay.md#proba-compactă-de-release) pentru APK-ul semnat, text 1,3× și ambele limbi. Pentru păstrarea cursorului după rotație, folosiți [proba cu redarea deschisă](android/android-replay.md#rotația-în-timpul-redării).
 
 ## Proba TalkBack
 
@@ -932,23 +938,23 @@ Pe API 28, TalkBack 7.2 a sintetizat o dată pe limbă poziția 3 din 4 și scor
 
 ### Studii de puzzle cu Hard nativ
 
-`HintCandidateCoverageTest` verifică cele patru rădăcini siciliene, scorurile brute, siguranța damei, contraexemplele, fallback-ul și bugetele mici. `StockfishFenAuditTest` verifică originea FEN, contoarele și respingerea proiecțiilor împrumutate. [Procedură, inventar și limite](hard-puzzle-study.md)
+`HintCandidateCoverageTest` verifică cele patru rădăcini siciliene, scorurile brute, siguranța damei, contraexemplele, fallback-ul și bugetele mici. `StockfishFenAuditTest` verifică originea FEN, contoarele și respingerea proiecțiilor împrumutate. [Procedură, inventar și limite](engine/puzzles/hard-puzzle-study.md)
 
-`NativeMateDefenseBenchmarkTest` recalculează offline toate problemele de mat contra tuturor apărărilor legale și reutilizează `NativeMateAudit` cu componentele țintite. [Comenzi și limite](hard-puzzle-study.md#calificare-și-pașii-următori)
+`NativeMateDefenseBenchmarkTest` recalculează offline toate problemele de mat contra tuturor apărărilor legale și reutilizează `NativeMateAudit` cu componentele țintite. [Comenzi și limite](engine/puzzles/hard-puzzle-study.md#calificare-și-pașii-următori)
 
 Corecția ofertei acceptate din Spaniolă este protejată de `RuyReplyTest`, inclusiv
 contraexemplele scandinave de transfer și admiterea legală în oglindă.
 `ScotchWitnessTest` păstrează următorul martor independent de rădăcină și mat.
 `RuyComparisonBenchmarkTest` și `ScotchContinuationBenchmarkTest` păstrează explicit
 roșie calitatea continuărilor încă nerezolvate; nu sunt aserțiuni verzi de componentă
-sau parcursuri în emulator. [Metoda auditului](learning-archive.md)
+sau parcursuri în emulator. [Metoda auditului](engine/puzzles/learning-archive.md)
 
 `ScotchPromotionEvidenceTest` acoperă offline promovarea liniei complete și
 substituirea sursei, cu toate cele 28 de faze brute H17/H19 ale unei reparații respinse.
 Reutilizează `CoachingLineEvidence` la publicarea studiului.
 `ScotchReviewClassificationBenchmarkTest` adaugă clasificarea efectivă pe o mutare
 la scopurile runtime nerezolvate.
-[Admiterea rădăcinii și a liniei complete](learning-archive.md#admiterea-rădăcinii-și-a-liniei-complete)
+[Admiterea rădăcinii și a liniei complete](engine/puzzles/learning-archive.md#admiterea-rădăcinii-și-a-liniei-complete)
 
 </details>
 

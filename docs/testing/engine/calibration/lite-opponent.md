@@ -1,6 +1,6 @@
 # Stockfish Lite: joc fiabil și calibrare Elo limitată
 
-[Strategia de testare](README.md) · [Contractul furnizorului](../../web/stockfish.md) · [Lucrări deschise](../feedback/stockfish-web.md)
+[Strategia de testare](../../README.md) · [Contractul furnizorului](../../../../web/stockfish.md) · [Lucrări deschise](../../../feedback/stockfish-web.md)
 
 ## Jocul și evaluarea sunt contracte separate
 
@@ -37,7 +37,7 @@ Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaug�
 
 ## Calibrare nesaturată, maximum 100 jocuri
 
-[Politica YAML](../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) colectează într-un director extern nou sub C:\work\sah, cu clasele de joc înghețate.
+[Politica YAML](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) colectează într-un director extern nou sub C:\work\sah, cu clasele de joc înghețate.
 
 - Pilot: două familii, ambele culori, pentru fiecare buget predeclarat al ancorei. Dacă niciun scor rezolvat nu intră în interval, se folosește fallbackul declarat. Toate încercările intră în același plafon.
 - Se alege ancora pilot cea mai apropiată de 50%; neterminatele rămân separate. Rezultatele finale nu schimbă ancora.
@@ -47,7 +47,7 @@ Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaug�
 
 Dacă ancora rămâne nepotrivită după pilot, opriți prospectiv și păstrați toate încercările/prefixele. Colecția exploratorie întreagă este exclusă din estimarea redesenată. Înghețați noua politică înaintea jocului, excludeți familiile încercate și taxați tentativele anterioare în plafonul comun. README-ul colecției deține numerele și rezultatele; nu agregați configurații diferite într-un rating favorabil.
 
-Excluderea etichetei de deschidere nu dovedește poziție nouă. Calibrarea măsoară configurația fixă pe lotul declarat; învățarea tactică pe familii noi cere excluderea canonică/sursă din [evaluarea Native A/B](hard-ab-elo.md).
+Excluderea etichetei de deschidere nu dovedește poziție nouă. Calibrarea măsoară configurația fixă pe lotul declarat; învățarea tactică pe familii noi cere excluderea canonică/sursă din [evaluarea Native A/B](../../hard-ab-elo.md).
 
 Pentru audit adăugați -Dchess.liteLeague=$collection. Importul reia mutările, PGN, rezultatele, excluderea pilotului și recalculează ratingul/intervalul/sensibilitatea. Negativele resping registre/faze străine chiar cu hash recalculat.
 
@@ -57,6 +57,6 @@ Calibrarea finală păstrată are 40 de partide: 13 victorii, 9 remize, 8 înfr�
 
 ## Dovezi și livrare
 
-SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern; corecția curentă este în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
+SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](../puzzles/learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern; corecția curentă este în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
 
-Pentru fiecare ediție, construiți și semnați sursa integrată, rulați sanity limitat și verificați descărcarea README→asset prin RAG. [Ediția 0.18.0](../../release/0.18.0/reports/README.md) păstrează calificarea APK-ului semnat exact: 807 componente și 75 aserțiuni native, inclusiv ambele contexte anterior blocate. Domeniile execuțiilor originale rămân distincte de studiul anterior de calibrare.
+Pentru fiecare ediție, construiți și semnați sursa integrată, rulați sanity limitat și verificați descărcarea README→asset prin RAG. [Ediția 0.18.0](../../../../release/0.18.0/reports/README.md) păstrează calificarea APK-ului semnat exact: 807 componente și 75 aserțiuni native, inclusiv ambele contexte anterior blocate. Domeniile execuțiilor originale rămân distincte de studiul anterior de calibrare.

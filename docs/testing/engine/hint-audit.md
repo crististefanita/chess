@@ -4,7 +4,7 @@
 
 - **Scop.** Urmărim o partidă scurtă decizie cu decizie, păstrăm fiecare indiciu oferit și replicile adverse și comparăm bugetele din poziții identice. Colecția este diagnostică, fără estimare Elo.
 - **Responsabilitate.** `HintAuditPolicy` și `HintAuditSession` din teste consumă motorul real printr-un singur apel plafonat pentru fiecare decizie. Nu antrenează și nu configurează adversarul live.
-- **Verificări.** `HintAuditSessionTest` acoperă integritatea recepțiilor cu mock-uri. Metoda sa cu etichetă separată de benchmark creează colecția reală și raportul Extent auditabil. [Plan](../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracte](../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
+- **Verificări.** `HintAuditSessionTest` acoperă integritatea recepțiilor cu mock-uri. Metoda sa cu etichetă separată de benchmark creează colecția reală și raportul Extent auditabil. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracte](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
 
 ## Rularea unei colecții reale
 
@@ -96,9 +96,9 @@ lider cunoscut corect și contraexemple de sacrificii corecte lângă fiecare e�
 Cazurile inspectate nu mai sunt un lot de transfer neatins. Rezultatele brute
 ale partidelor nu devin etichete automate de învățare, iar interdicțiile FEN în
 runtime nu pot înlocui căutarea.
-[Contracte de transfer înghețate](../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
+[Contracte de transfer înghețate](../../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
 
-Cele trei probe italiene inițiale au fost respinse. Corecția ulterioară păstrează dovezile brute H4 și demovează numai oferta materială susținută de credit, dar infirmată de acele dovezi. La S5 recomandă `…Qg6` și nu mai oferă `…Bxf2+` sau `…Nge7` ca echivalente. Dintre 44 de cereri pereche, numai acel lider se schimbă; patru istorice noi își păstrează liderii. Schimbul echilibrat sicilian și sacrificiul Traxler `…Bxf2+` rămân valide. Comparațiile diagnostice rămân distincte de sugestiile publice, iar scorurile de revenire exclud creditul istoric. Ordinea de preferință poate include dovezi de la orizonturi anterioare și nu promite sortare numerică după scorurile brute. [Regresii și contraexemple](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
+Cele trei probe italiene inițiale au fost respinse. Corecția ulterioară păstrează dovezile brute H4 și demovează numai oferta materială susținută de credit, dar infirmată de acele dovezi. La S5 recomandă `…Qg6` și nu mai oferă `…Bxf2+` sau `…Nge7` ca echivalente. Dintre 44 de cereri pereche, numai acel lider se schimbă; patru istorice noi își păstrează liderii. Schimbul echilibrat sicilian și sacrificiul Traxler `…Bxf2+` rămân valide. Comparațiile diagnostice rămân distincte de sugestiile publice, iar scorurile de revenire exclud creditul istoric. Ordinea de preferință poate include dovezi de la orizonturi anterioare și nu promite sortare numerică după scorurile brute. [Regresii și contraexemple](../../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
 
 Hard nativ și indiciul rămân API-uri distincte. [Auditul fiecărei mutări și Elo](hard-audit.md) măsoară separat partidele reale.
 
@@ -106,7 +106,7 @@ Testele cache-ului exact disting valorile ferestrei complete de limitele tăieri
 și compară cache-ul încălzit, rece și dezactivat. Referința originală clasifică
 și ea limitele separat. [Căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp#L1460-L1468)
 
-[Politica AI](../board/ai-quality.md) · [Strategia testării](README.md) · [Feedback curent](../feedback/README.md)
+[Politica AI](../../board/ai-quality.md) · [Strategia testării](../README.md) · [Feedback curent](../../feedback/README.md)
 
 ## Studii pereche native și de indiciu public
 

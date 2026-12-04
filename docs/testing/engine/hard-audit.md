@@ -2,11 +2,11 @@
 
 ## Pe scurt
 
-Acest ghid păstrează contractele auditului Native. Analiza calculată nouă aparține [contractului Stockfish Lite](../feedback/stockfish-web.md); jurnalele vechi își păstrează furnizorul, fără redenumirea indiciilor. [Procesul ordonat](hard-progress.md) separă corectitudinea auditului, viteza și forța de joc.
+Acest ghid păstrează contractele auditului Native. Analiza calculată nouă aparține [contractului Stockfish Lite](../../feedback/stockfish-web.md); jurnalele vechi își păstrează furnizorul, fără redenumirea indiciilor. [Procesul ordonat](../hard-progress.md) separă corectitudinea auditului, viteza și forța de joc.
 
 - **O singură căutare pe poziție.** `ChessMatch.analyzeBot(HARD)` întoarce mutarea aleasă și raportul aceleiași decizii native. `HardAuditedGame` păstrează recepția până când o mutare legală avansează checkpoint-ul.
 - **Fiecare semimutare jucată.** Mutările de deschidere înghețate și replicile Stockfish cer și ele o analiză Hard înainte de joc. Sugestia de control rămâne separată de mutarea efectivă.
-- **Calificare.** [Contractele de componentă](../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java) resping dovezile lipsă sau străine. [Publicatorul ligii](../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java) rejucă recepțiile brute înainte de publicarea ratingului în Extent.
+- **Calificare.** [Contractele de componentă](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java) resping dovezile lipsă sau străine. [Publicatorul ligii](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java) rejucă recepțiile brute înainte de publicarea ratingului în Extent.
 
 ## Identitatea căutării și interpretarea
 
@@ -14,7 +14,7 @@ Fixează commit-ul, clasele compilate, resursele motorului, lansatorul, binarul 
 
 Fiecare recepție conține checkpoint-ul complet și FEN-ul, culoarea și semimutarea, alegerea nativă efectivă și rangul, referința teoretică, adâncimea încheiată, nodurile suplimentare taxate și fiecare PV întors, cu scor nativ, material și final. Scorurile native pot include credit istoric de orizont. Nu sunt evaluări Stockfish sau probabilități calibrate de victorie.
 
-Hard normal pornește cu 100k noduri suplimentare și poate continua până la 200k. Repertoriul și căile explicite își păstrează politica. Indiciul Native istoric are alocația ordinară și o rezervă separată taxată pentru dovada forțată; cei 200k ordinari nu sunt plafon total. Analiza Stockfish păstrează propriul furnizor și propria politică. Auditul apelează API-ul efectiv al partidei, păstrând istoricul, alegerea remizei și repetițiile; o a doua căutare de indiciu doar pe poziție nu poate înlocui acea decizie. [Politici](../board/ai-quality.md)
+Hard normal pornește cu 100k noduri suplimentare și poate continua până la 200k. Repertoriul și căile explicite își păstrează politica. Indiciul Native istoric are alocația ordinară și o rezervă separată taxată pentru dovada forțată; cei 200k ordinari nu sunt plafon total. Analiza Stockfish păstrează propriul furnizor și propria politică. Auditul apelează API-ul efectiv al partidei, păstrând istoricul, alegerea remizei și repetițiile; o a doua căutare de indiciu doar pe poziție nu poate înlocui acea decizie. [Politici](../../board/ai-quality.md)
 
 ## Metadate opționale ale deciziei și recepții vechi
 
@@ -24,7 +24,7 @@ LearningGameAuditTest verifică forma JSON veche, metadatele reale, schimbarea i
 
 ## Validarea recepțiilor
 
-`HardMoveAudit` rejucă fiecare PV și verifică legalitatea, materialul, finalurile, contoarele și drepturile. Un PV cu scor zero oprit înaintea orizontului este acceptat numai când întregul istoric anterior împreună cu traseul căutat dovedește cel puțin trei apariții. Un contraexemplu cu același FEN, dar alt istoric anterior, trebuie respins. [Testele recepției native](../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
+`HardMoveAudit` rejucă fiecare PV și verifică legalitatea, materialul, finalurile, contoarele și drepturile. Un PV cu scor zero oprit înaintea orizontului este acceptat numai când întregul istoric anterior împreună cu traseul căutat dovedește cel puțin trei apariții. Un contraexemplu cu același FEN, dar alt istoric anterior, trebuie respins. [Testele recepției native](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
 
 Partida nu poate juca înaintea analizei checkpoint-ului curent. O mutare invalidă păstrează recepția în așteptare; una legală o consumă. Verificatorul ligii respinge recepțiile omise, repetate, reordonate sau străine și cere ca Hard să joace alegerea efectiv auditată.
 
@@ -37,7 +37,7 @@ Amprenta de manifest de încredere, păstrată separat, fixează șase roluri: J
 
 Plafonul depinde de calea efectivă: repertoriul exact păstrează alocația explicită din `match-ai.yaml`, iar ieșirea din repertoriu folosește politica activă `hard-adaptive.yaml`. O depășire cu un nod eșuează în ambele cazuri. Nodurile raportate aici sunt suplimentare: căutarea inițială H3 rămâne în afara acelui contor, conform API-ului nativ. Nu eticheta valoarea drept totalul tuturor vizitelor. Corectarea contabilizării nu schimbă pragurile `hard-quest-transfer.yaml` sau granița lotului de antrenament. Raportul măsoară prime decizii; nu dovedește toate replicile ori conversia completă.
 
-[Contractele auditului](../../atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java) · [Benchmarkul nativ](../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+[Contractele auditului](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java) · [Benchmarkul nativ](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
 
 ## Rularea și publicarea calibrării
 
@@ -62,7 +62,7 @@ Folosește perechile de deschidere ca unități bootstrap, 20.000 de eșantioane
 
 O rulare întreruptă rămâne diagnostic. Repornește experimentul înghețat când o corecție a validatorului ar cere altfel amestecarea producătorilor sau sesiunilor. Păstrează fișierele brute vechi și explică excluderea. O corecție numai a indiciului nu dovedește o schimbare cauzală a forței Hard efective, iar o calibrare mai mică nu înlocuiește implicit ancorele guvernate ale aplicației.
 
-[Auditul indiciului](hint-audit.md) · [Strategia testării](README.md) · [Dovezile AI curente](../board/ai-quality.md)
+[Auditul indiciului](hint-audit.md) · [Strategia testării](../README.md) · [Dovezile AI curente](../../board/ai-quality.md)
 
 ## Indicii pereche în timpul partidei
 

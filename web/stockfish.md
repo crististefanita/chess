@@ -60,13 +60,13 @@ Analiza partidei compară rădăcina liberă cu mutarea efectiv jucată la cea m
 
 Istoricele de deschidere acoperite pentru adversar reutilizează rădăcinile măsurate independent din `opening-reference.yaml`, cel mult trei la maximum 40 cp. Ordinalul persistat al partidei rotește opțiunile eligibile înainte de repetare și restaurează alegerea după restart. Suprascrierile verificate au prioritate; istoricele neacoperite păstrează politica Native de teorie și căutare. Mutarea adversarului nu lansează o căutare de analiză Stockfish.
 
-Căutarea adversarului returnează ENGINE_BESTMOVE fără scor, cu mutarea legală UCI legată de istoric. Limita finală nu inventează PV, adâncime sau evaluare. Indiciile, bara și Review resping acest payload și cer adâncime exactă completă. Deciziile și erorile păstrează contextul/UCI. [Reproduceri și protocol Elo limitat](../docs/testing/lite-opponent.md)
+Căutarea adversarului returnează ENGINE_BESTMOVE fără scor, cu mutarea legală UCI legată de istoric. Limita finală nu inventează PV, adâncime sau evaluare. Indiciile, bara și Review resping acest payload și cer adâncime exactă completă. Deciziile și erorile păstrează contextul/UCI. [Reproduceri și protocol Elo limitat](../docs/testing/engine/calibration/lite-opponent.md)
 
 ## Analize salvate
 
 Colectorul incremental Web păstrează observațiile complete recomandat/jucat pe semimutare într-un spațiu Lite separat. FEN-ul inițial, întregul istoric, buildul motorului și opțiunile guvernează reutilizarea. Analiza finală agregă lucrul complet validat; dovezile lipsă, modificate sau străine nu pot fi salvate drept complete. Arhivele Full și Native păstrează furnizorul inițial până la reanalizare explicită.
 
-Android păstrează comparațiile complete legate de furnizor în jurnalul separat `stockfish-work` din MatchStore. Perechea este confirmată înaintea progresului; după restart se calculează doar lipsurile. Ramificarea păstrează istoricul comun exact, datele corupte/străine sunt recalculate, iar scrierea eșuată împiedică finalizarea. Cache-ul RAM de 64 de indicii, maximum 64 de recepții UCI și arhivele finale au domenii distincte. [Implementare și recuperare nativă](../docs/testing/apk-review.md)
+Android păstrează comparațiile complete legate de furnizor în jurnalul separat `stockfish-work` din MatchStore. Perechea este confirmată înaintea progresului; după restart se calculează doar lipsurile. Ramificarea păstrează istoricul comun exact, datele corupte/străine sunt recalculate, iar scrierea eșuată împiedică finalizarea. Cache-ul RAM de 64 de indicii, maximum 64 de recepții UCI și arhivele finale au domenii distincte. [Implementare și recuperare nativă](../docs/testing/android/apk-review.md)
 
 ## Distribuție
 
@@ -82,7 +82,7 @@ Lite are o rețea mai mică; dimensiunea pachetului nu dovedește aceeași forț
 
 `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` acoperă istorice exacte, adâncimi comune încheiate, cohorte parțiale/cu limite, anulare, progres independent al adversarului, perspectiva WDL, PV legale, proprietari închiși și arhive negative. `StockfishNativeTransportTest` este o probă host activată separat și nu poate califica executabilul Android.
 
-[StockfishReviewPersistenceComponentTest](../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) verifică fațada, jurnalul și adaptorul tranzacțional real, cu procesul și discul simulate. Sanity-ul Android în două procese observă Lite împachetat, recuperarea sufixului și interfața reală la font 1.3. Califică APK-ul de sanity, nu un release semnat nou. [Domeniu și reproducere](../docs/testing/apk-review.md)
+[StockfishReviewPersistenceComponentTest](../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) verifică fațada, jurnalul și adaptorul tranzacțional real, cu procesul și discul simulate. Sanity-ul Android în două procese observă Lite împachetat, recuperarea sufixului și interfața reală la font 1.3. Califică APK-ul de sanity, nu un release semnat nou. [Domeniu și reproducere](../docs/testing/android/apk-review.md)
 
 APK-ul semnat trebuie să pornească motorul împachetat și să păstreze UCI brut, aserțiuni originale și o captură în Extent. Buildul pachetului și componentele cu mock nu sunt PASS pe dispozitiv. Fontul, rotația și redarea dimensionată după sursă păstrează domeniile existente de verificare. [Procedura de release](../docs/release/README.md#calificare-și-publicare) · [Acceptare restantă](../docs/feedback/stockfish-web.md)
 

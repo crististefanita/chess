@@ -1,6 +1,6 @@
 # Native Hard: studiul frontierei în șah
 
-[Priorități curente](../feedback/hard.md) · [Protocol A/B și Elo](hard-ab-elo.md) · [Proces de îmbunătățire](hard-progress.md)
+[Priorități curente](../../../feedback/hard.md) · [Protocol A/B și Elo](../../hard-ab-elo.md) · [Proces de îmbunătățire](../../hard-progress.md)
 
 ## Domeniu
 
@@ -36,7 +36,7 @@ Fixture-urile YAML sunt exclusiv de test: origini/istoric explicite, UCI origina
 
 ## Următoarea intervenție delimitată
 
-[Calibrarea curentă](current-profile-calibration.md) păstrează un martor de plan liniștit: după `Qg7+ Ke6`, Qd6 leagă Rg3 de Kh2. Linia Stockfish H19 capturată folosește **Kh3**, apoi răspunde la Qb8 cu **Re3+**. Contraexemplul sintetic cu nebun pe f5 face Kh3 ilegal. Este o lecție generală de legalitate și plan, nu o regulă necondiționată pentru rege sau o suprascriere FEN.
+[Calibrarea curentă](../calibration/current-profile-calibration.md) păstrează un martor de plan liniștit: după `Qg7+ Ke6`, Qd6 leagă Rg3 de Kh2. Linia Stockfish H19 capturată folosește **Kh3**, apoi răspunde la Qb8 cu **Re3+**. Contraexemplul sintetic cu nebun pe f5 face Kh3 ilegal. Este o lecție generală de legalitate și plan, nu o regulă necondiționată pentru rege sau o suprascriere FEN.
 
 Probele izolate pe rădăcini alese ale candidatului încă preferă Qxf5+ față de Qg7+: la H6, +90 față de −20 cp Native; la H8, +89 față de −15. Ambele probe H10 epuizează propriile două milioane de noduri fără scor exact. Sunt probe independente pe rădăcină ale candidatului respins, nu bugete comune din jocul public. Adâncimea până la H8 nu repară ordinea; H10 incomplet nu este succes. Verifică apărările liniștite libere și planul dezlegării înainte de altă creștere de buget.
 

@@ -14,8 +14,8 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 | P2 | Android · gest Back predictiv | Anularea și reluarea necesită încă un emulator compatibil. | Verificați ambele trasee pe API 33+ cu dovezi originale ale ciclului de viață. |
 | P2 | Progres · upgrade Android | Proba progresului la upgrade semnat rămâne deschisă. | Păstrați ID-uri, soluții și puncte după upgrade și restart. |
 | P2 | Calibrarea problemelor | Benzile dificultăților importate se suprapun. | Comparați încercările și timpul pe un lot amestecat înghețat separat. |
-
 | P2 | Calibrarea problemelor · numerele contractului actualizat | Numerele istorice ale celor patru profiluri folosesc traseul canonic. Cele 17 divergențe Lite auditate nu dovedesc probleme invalide, iar contractul material admite acum finaluri alternative sigure. | Fixați o nouă rulare a catalogului complet după schimbarea contractului, raportați prima mutare/traseul pe capitol și profil și comparați cu recepțiile imuabile 0.18.1. Înlocuiți numai obiective invalidate de analiza cu istoric exact; păstrați dificultatea, proveniența și regresia. |
+| P3 | Strategie de testare · harta modulelor executabile | Alegerea nivelului este clară. Comenzile și inventarele de funcționalități încă îngreunează identificarea modulului responsabil direct din strategie. | Adăugați o matrice modul × nivel derivată din selectorii reali. Legați procedurile de ghidurile responsabile și păstrați ancorele. Folosiți ca reper matricea Whist și exemplele executabile scurte din Rentz. |
 
 ## Responsabilitatea diagnosticelor
 

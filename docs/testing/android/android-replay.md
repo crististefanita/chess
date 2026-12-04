@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Instrumentarea Android verifică dimensiunea tablei sursă, accesul la comenzi și mutarea selectată în timpul redării. Alegeți proba în funcție de schimbare. Pentru modificări ale modelului porniți de la componentele de geometrie și cursor. [Contractul tablei](../board/README.md#redare-la-dimensiunea-sursei) · [Strategia de testare](README.md#alegerea-nivelului)
+Instrumentarea Android verifică dimensiunea tablei sursă, accesul la comenzi și mutarea selectată în timpul redării. Alegeți proba în funcție de schimbare. Pentru modificări ale modelului porniți de la componentele de geometrie și cursor. [Contractul tablei](../../board/README.md#redare-la-dimensiunea-sursei) · [Strategia de testare](../README.md#alegerea-nivelului)
 
 | Verificare | Observație | Domeniu |
 |---|---|---|
@@ -11,7 +11,7 @@ Instrumentarea Android verifică dimensiunea tablei sursă, accesul la comenzi �
 | Dimensiunea sursei și text mărit | Tabla sursă pe trei profiluri. Proba semnată observă fiecare orientare aleasă. | [Dimensiunea sursei și textul mărit](#dimensiunea-sursei-și-textul-mărit) |
 | Rotație cu dialogul deschis | Recrearea activității cu varianta și cursorul vizibile | [Rotația în timpul redării](#rotația-în-timpul-redării) |
 
-La publicare, [politica domeniilor UI](ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../release/README.md#ediția-publicată) indică raportul arhivat.
+La publicare, [politica domeniilor UI](../ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../../release/README.md#ediția-publicată) indică raportul arhivat.
 
 ## Proba compactă de release
 
@@ -123,7 +123,7 @@ comun aplicație/test și octeții APK-ului instalat, markerii exacți de font,
 rotație și profil, douăzeci și trei de aserțiuni ordonate și patru capturi
 legate de fiecare limbă/profil. Intrarea separată
 `publishEnlargedSourceReplaySanity` este numai pentru dezvoltare și nu
-califică un APK semnat. [Identitatea de semnare](../release/README.md#calificare-și-publicare).
+califică un APK semnat. [Identitatea de semnare](../../release/README.md#calificare-și-publicare).
 
 ## Rotația în timpul redării
 

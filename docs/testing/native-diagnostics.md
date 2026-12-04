@@ -10,8 +10,8 @@ Severitățile descriu investigația Native inițială. Sunt martori ai mecanism
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P2 | Coaching · completare limitată | Indiciul din Slavă după 52 de semimutări efective atinge plafonul existent de dovadă 5M; o analiză finală din Vieneză rămâne și ea incompletă. Siguranța respinge scorul nedovedit. | Optimizează expansiunea de dovadă măsurată cu replici libere și contraexemple, păstrând plafonul, sacrificiile corecte și decizia nativă independentă. Păstrează completarea FAIL și erorile tipizate explicite până când contextele reale se încheie. [Instantaneu](hard-status.md) |
-| P1 | Hard nativ · înfrângeri din liga păstrată | Toate cele cinci înfrângeri păstrează alegerile slabe la 200k. Verificarea replicii damei repară două exerciții de catalog, fără să închidă aceste obiective. Profilul Alehină 500k găsește Be7 corect independent. | Compară replicile libere complete și bugetele adaptive explicite fără revenire la H4. Păstrează catalogul și planurile liniștite; cere transfer nou și partide pereche înaintea afirmației Elo. [Domeniu măsurat](hard-status.md#verificarea-limitată-a-replicii-damei) |
+| P2 | Coaching · completare limitată | Indiciul din Slavă după 52 de semimutări efective atinge plafonul existent de dovadă 5M; o analiză finală din Vieneză rămâne și ea incompletă. Siguranța respinge scorul nedovedit. | Optimizează expansiunea de dovadă măsurată cu replici libere și contraexemple, păstrând plafonul, sacrificiile corecte și decizia nativă independentă. Păstrează completarea FAIL și erorile tipizate explicite până când contextele reale se încheie. [Instantaneu](engine/hard-status.md) |
+| P1 | Hard nativ · înfrângeri din liga păstrată | Toate cele cinci înfrângeri păstrează alegerile slabe la 200k. Verificarea replicii damei repară două exerciții de catalog, fără să închidă aceste obiective. Profilul Alehină 500k găsește Be7 corect independent. | Compară replicile libere complete și bugetele adaptive explicite fără revenire la H4. Păstrează catalogul și planurile liniștite; cere transfer nou și partide pereche înaintea afirmației Elo. [Domeniu măsurat](engine/hard-status.md#verificarea-limitată-a-replicii-damei) |
 | P1 | Indiana Regelui · pierdere comună Hard/indiciu | În partida nouă de 79 de semimutări cu sursă exactă, 8…Bd7 este prima pierdere mare efectivă Hard și prima variantă a indiciului o repetă: 231/242‰ față de e6 liber la H17/H19. | Compară Bd7/e6 și replicile libere la același orizont înainte de schimbarea căutării ori evaluării. Păstrează corecția Nimzo, Franceza/Spaniola și sacrificiile corecte; cere contraexemple și familii excluse. [Martor](#auditul-indienei-regelui-după-corecția-nimzo) |
 | P1 | Nimzo · replicile liniștite libere | Defectul Be7 de la rădăcina deschiderii este calificat, dar PV-ul ulterior original se încheie cu Bxc5 și presupune o continuare adversă slabă; Ne5 liber pierde 504‰ pentru alb, iar Qxc5 este o capcană. | Compară Rf1/Bxc5 și Ne5/Qxc5 libere la același orizont, păstrează capcana de recaptură confirmată independent și gărzile Franceză/Spaniolă, apoi auditează întreaga linie schimbată. [Martor](#martorul-public-al-indiciului-nimzo) |
 | P1 | Scoțiană · șah câștigător și mat advers | La mutarea 20, indiciul compară `…dxc3` și `…gxf6`, omite `…Re8+` și pierde 314/348,5‰. Mai târziu în PV, `Bxb2` înlocuiește matul alb în trei prin `Bxh7+`. | Readmite rădăcina câștigătoare și caută replicile adverse libere, inclusiv șahurile liniștite ulterioare; păstrează sacrificiul corect de nebun, gărzile rădăcinilor și limitele negative de lucru. Scopurile de rădăcină în indiciu, analiză și continuare rămân FAIL. [Martori](#scoțiană-șah-câștigător-și-mat-advers) |
@@ -26,7 +26,7 @@ Severitățile descriu investigația Native inițială. Sunt martori ai mecanism
 | P1 | Hard nativ · pierderi în jocuri încheiate | `g4` din Scandinavă este protejat de noua regresie `Ne4`; Franceza `Nc4` este acum protejată de dovada recapturii la H6 complet; Engleza `…Qf6` și Gambitul Damei `…Qa5` rămân. | Compară replicile libere complete la un orizont comun; păstrează catalogul, sacrificiile corecte și Basic/Advanced înainte de promovare. [Pașii următori](#pierderi-native-din-partide-încheiate-și-martori-de-frontieră) |
 | P2 | Frontieră tactică · șah la limită | O frontieră în șah poate încă să se oprească fără evadare legală; extensia generală pierde 13 contracte existente. | Rezolvă cauza precisă în aceeași alocație taxată; păstrează eșecurile benchmark explicite până trec calitatea și transferul. |
 | P1 | Coaching · dovada recapturii ascunse | Verificarea forțată din motor și recepția lucrului sunt implementate; previzualizarea încă arată linia integrală evaluată. | Proiectează prefixul vizibil mai scurt păstrând dovada integrală, recomandarea comună și identitatea după restart. Nu ascunde replici decisive. [Contract](#dovada-tactică-și-liniile-afișate) |
-| P1 | Hard nativ · obiective materiale rămase | Reevaluarea curentă, fără obiectiv transmis jucătorului, acceptă 214 prime alegeri și 187 de trasee complete din 238 de exerciții materiale: 24 ratează prima alegere, iar 27 ulterior. Toate cele 1.000 de trasee de mat sunt complete. Sunt acceptări ale rutelor scrise, nu verdictul oracolului pentru fiecare alternativă ori câștig de forță măsurat. | Păstrează martorii de rege/tempo/opoziție și rutele acceptate. Verifică pierderea WDL efectivă înaintea schimbării căutării; separă alternativele corecte de rutele scrise incomplete și cere transfer pe familii excluse înaintea ΔElo pereche. [Status măsurat](hard-status.md) |
+| P1 | Hard nativ · obiective materiale rămase | Reevaluarea curentă, fără obiectiv transmis jucătorului, acceptă 214 prime alegeri și 187 de trasee complete din 238 de exerciții materiale: 24 ratează prima alegere, iar 27 ulterior. Toate cele 1.000 de trasee de mat sunt complete. Sunt acceptări ale rutelor scrise, nu verdictul oracolului pentru fiecare alternativă ori câștig de forță măsurat. | Păstrează martorii de rege/tempo/opoziție și rutele acceptate. Verifică pierderea WDL efectivă înaintea schimbării căutării; separă alternativele corecte de rutele scrise incomplete și cere transfer pe familii excluse înaintea ΔElo pereche. [Status măsurat](engine/hard-status.md) |
 | P2 | Studii native · contorul FEN inițial | O partidă nouă din tablă pornește contorul fără progres la zero, iar metadatele FEN ale oracolului păstrează valoarea inițială. | Adaugă inițializare nativă explicită din contorul FEN și cazuri 0/99/149 înainte de a declara paritate de remiză pentru origini compuse arbitrare. |
 
 ## Replici adverse slabe în indiciile publice
@@ -52,7 +52,7 @@ native comune în același buget total. Păstrează `…Qg3 hxg3 …Rh1#` și ma
 Italiană/Caro/Siciliană. Marchează onest un orizont nedovedit; un PV legal nu devine
 optim doar pentru că bilanțul material corespunde.
 
-Folosește [contractul de admitere](learning-archive.md) pentru partidele
+Folosește [contractul de admitere](engine/puzzles/learning-archive.md) pentru partidele
 viitoare. Partidele istorice fără admiterea actuală se retrag. Fixture-urile sursă,
 dovezile edițiilor, definițiile problemelor deschise și referințele originale ale
 oracolului sunt separate de corpusul activ de învățare.
@@ -94,7 +94,7 @@ analiză în `C:\work\sah\.studii\corpus\2026-11-18-v1\postgame-audit`.
 Integritatea, calitatea capetelor expuse și calitatea recomandărilor analizei au
 verdicte Extent separate. Prima trece; ultimele două eșuează. Ratingurile locale
 ale analizei nu sunt Elo măsurat, iar cele trei trasee plafonate nu au rating.
-[Contract și componente](learning-archive.md#analiza-finală-și-capetele-indiciilor)
+[Contract și componente](engine/puzzles/learning-archive.md#analiza-finală-și-capetele-indiciilor)
 
 </details>
 
@@ -132,7 +132,7 @@ oracol. Acestea sunt rezultate ale producătorului original, nu afirmații că f
 ulterioare ale indiciilor ar fi fost jucate retroactiv. Păstrează observațiile cu
 sursa lor; comparațiile indiciilor din sursa curentă sunt rejucări explicite cu
 identitățile originale ale profesorului, niciodată jurnale istorice inventate.
-[Admitere și reproducere reutilizabile](learning-archive.md)
+[Admitere și reproducere reutilizabile](engine/puzzles/learning-archive.md)
 
 </details>
 
@@ -152,7 +152,7 @@ Verificatorul arhivei controlează fazele compacte declarate, identitatea execu�
 
 Apelul efectiv `GameReview.analyzeLine` păstrează toate cele 60 de mutări și nu emite rating pentru cele trei studii limitate. Totuși, `6.e6` din Caro–Kann are eticheta `BEST`, iar precizia albului este 100, deși rădăcina jucată pierde 533‰ la H17 și 581,5‰ la H19. `5.Nc3` din Siciliană are eticheta `BLUNDER`, cu 0‰ pierdere la ambele orizonturi. În cele trei partide, trei etichete pozitive însoțesc o pierdere mare la oracol, iar șase etichete severe însoțesc sub 10‰ pierdere la ambele adâncimi.
 
-Îngheață martorii cu istoric complet înainte de corecția comparației comune. Verifică rădăcinile jucată și recomandată la același orizont complet, păstrează redarea legală și marcajele din istoric și măsoară familii noi. Pierderea logistică locală și WDL Stockfish sunt modele distincte; nu lega producția de Stockfish și nu copia mecanic eticheta sa. Auditul curent evaluează rădăcina jucată și verifică legalitatea PV-urilor salvate; nu certifică independent fiecare alternativă a analizei. [Contractul analizei și limitarea](../board/game-review.md#limitările-măsurate-ale-analizei) · [Audit pereche](hard-hint-study.md)
+Îngheață martorii cu istoric complet înainte de corecția comparației comune. Verifică rădăcinile jucată și recomandată la același orizont complet, păstrează redarea legală și marcajele din istoric și măsoară familii noi. Pierderea logistică locală și WDL Stockfish sunt modele distincte; nu lega producția de Stockfish și nu copia mecanic eticheta sa. Auditul curent evaluează rădăcina jucată și verifică legalitatea PV-urilor salvate; nu certifică independent fiecare alternativă a analizei. [Contractul analizei și limitarea](../board/game-review.md#limitările-măsurate-ale-analizei) · [Audit pereche](engine/hard-hint-study.md)
 
 </details>
 
@@ -163,7 +163,7 @@ Prototipul de recaptură pe ultima casetă capturată schimbă ordonarea H6 izol
 
 Candidatul complet alege însă `…Bxf2+`, evaluat la −311 cp și 0‰ de Stockfish H19. Pierde și 478,5‰, 191,5‰ și 516‰ în martorii 019/021/022. `…cxd4` din Siciliană și `…d5` din Caro–Kann rămân neschimbate. Respinge prototipul, precum și extensiile anterioare uniformă și doar pentru damă. Păstrează contextul ultimei capturi în identitatea cache-ului; nu copia indiciul în joc și nu relaxa veto-ul de stabilitate.
 
-Izolează de ce închiderea schimbului schimbă liderul complet și cei trei martori. Cere istoricul complet, replici adverse libere la același orizont și decizia nativă completă în 200k suplimentare înainte de transfer neinspectat și duel pereche. Indiciul public S5 corectat rămâne `…Qg6`; Hard nativ rămâne `…Na5`. Motorul curent este neschimbat, deci nu există ΔElo nou al candidatului. [Studiul măsurat](../board/ai-quality.md#studiul-pereche-nativindiciu-și-respingerea-recapturii) · [Contractul auditului](hard-hint-study.md)
+Izolează de ce închiderea schimbului schimbă liderul complet și cei trei martori. Cere istoricul complet, replici adverse libere la același orizont și decizia nativă completă în 200k suplimentare înainte de transfer neinspectat și duel pereche. Indiciul public S5 corectat rămâne `…Qg6`; Hard nativ rămâne `…Na5`. Motorul curent este neschimbat, deci nu există ΔElo nou al candidatului. [Studiul măsurat](../board/ai-quality.md#studiul-pereche-nativindiciu-și-respingerea-recapturii) · [Contractul auditului](engine/hard-hint-study.md)
 
 </details>
 
@@ -174,7 +174,7 @@ Regresiile primului indiciu din Italiană și Caro–Kann rămân închise. Defe
 
 Rejucarea pereche de șaizeci de faze încă eșuează la calitatea absolută: 8 prime indicii, 11 mutări oferite și 9 prime replici adverse din PV depășesc 150‰. Indiciul sicilian corectat oferă doar `…Nbd7` și pierde 33‰ la H19, față de 358‰ înainte; oracolul liber preferă `…Qb6`, iar teoria nativă încă furnizează `…Be7` corect. Modelul tot nu diferențiază numeric cele două rădăcini de cal. Acoperirea candidaților este acum implementată și guvernată: toate patru rădăcinile sunt comparate la H5/200k. Repară diferențierea numerică și replicile adverse fără să promovezi un schimb oprit înaintea recapturii. [Măsurători](../board/ai-quality.md#acoperirea-celor-patru-rădăcini-în-siciliană) `N1c3` anterior încă oferă `Bg5` inferior. [Mecanism și prototipuri respinse](../board/ai-quality.md#egalități-exacte-în-siciliană-și-apărarea-piesei-legate) Cazul de transfer cu pion forțant încă oferă `Bxe4` la 243,5‰. Noua istorie `validation-057` îmbunătățește liderul, dar păstrează `Bg5` inferior ca ofertă secundară la 339,5‰. Prioritizează prima divergență la orizont comun și replica adversă liberă; diferența mică dintre scorurile native nu dovedește mutări echivalente.
 
-Păstrează martorii Caro și Italiană închiși, sacrificiile corecte, negativele cache-ului exact, plafonul total 200k al indiciului și mutările istorice intacte. Rezolvă ofertele secundare și replicile PV deficitare înainte de a pretinde explicații scolastice complete. Evaluează separat liderii, fiecare rădăcină oferită și replicile calculate la H17/H19. Corecția indiciului nu certifică jocul Hard nativ, bara sau clasificările Game Review. [Audit și publicare](hard-hint-study.md)
+Păstrează martorii Caro și Italiană închiși, sacrificiile corecte, negativele cache-ului exact, plafonul total 200k al indiciului și mutările istorice intacte. Rezolvă ofertele secundare și replicile PV deficitare înainte de a pretinde explicații scolastice complete. Evaluează separat liderii, fiecare rădăcină oferită și replicile calculate la H17/H19. Corecția indiciului nu certifică jocul Hard nativ, bara sau clasificările Game Review. [Audit și publicare](engine/hard-hint-study.md)
 
 </details>
 
@@ -185,7 +185,7 @@ Runda curentă păstrează toate cele șaizeci și patru de istorii geometrice �
 
 Colecția italiană anterioară și domeniul respins al presiunii asupra damei rămân dovezi istorice în ghidul AI. Redarea legală și integritatea recepțiilor nu implică PASS la calitate șahistă.
 
-În acea colecție anterioară, șaisprezece istorii inspectate cu presiune asupra damei au expus domeniul general respins și au devenit martori de dezvoltare. Șaisprezece istorii de deschidere înghețate ulterior păstrează o îmbunătățire de 322,5‰ a liderului și o scădere de 13,5‰, fără pierdere nouă de lider peste 150‰. Lotul de dezvoltare păstrează separat o scădere de 18,5‰. Nu regla pe aceste observații ca apoi să le declari neinspectate. Extinde către familii neatinse cu oferte secundare greșite și etichete înșelătoare ale analizei; păstrează eșecurile, sursa și istoriile exacte. Studiile plafonate cu prefixe comune nu măsoară Elo. [Audit pereche](hard-hint-study.md)
+În acea colecție anterioară, șaisprezece istorii inspectate cu presiune asupra damei au expus domeniul general respins și au devenit martori de dezvoltare. Șaisprezece istorii de deschidere înghețate ulterior păstrează o îmbunătățire de 322,5‰ a liderului și o scădere de 13,5‰, fără pierdere nouă de lider peste 150‰. Lotul de dezvoltare păstrează separat o scădere de 18,5‰. Nu regla pe aceste observații ca apoi să le declari neinspectate. Extinde către familii neatinse cu oferte secundare greșite și etichete înșelătoare ale analizei; păstrează eșecurile, sursa și istoriile exacte. Studiile plafonate cu prefixe comune nu măsoară Elo. [Audit pereche](engine/hard-hint-study.md)
 
 </details>
 
@@ -212,7 +212,7 @@ Verificați gestul predictiv în joc și Deschideri pe API 33+, inclusiv anulare
 
 Restartul procesului pentru Antrenament tactic este demonstrat în 0.12.0, iar extinderea catalogului păstrează cursorul și punctajul în componentă. Lipsește proba de update cu APK-ul semnat și date deja salvate, pe două ediții cu aceeași identitate.
 
-[Proba de upgrade semnat](progress-upgrade.md#proba-de-upgrade-semnat) verifică ID-urile, punctele și restaurarea după restart între versiuni APK.
+[Proba de upgrade semnat](android/progress-upgrade.md#proba-de-upgrade-semnat) verifică ID-urile, punctele și restaurarea după restart între versiuni APK.
 
 </details>
 
@@ -238,10 +238,10 @@ Adaugă cazuri negative țintite pentru proză copiată, titluri de secțiuni co
 <details>
 <summary>P1 · Hard fără obiectiv declarat · obiective materiale și primele pierderi WDL</summary>
 
-Instantaneul înghețat anterior curării păstrează 76 de etape neacceptate în 50 de probleme materiale, după corecțiile replicii damei și pionului exterior. [Corecția training-060](training-060-curation.md) schimbă lungimea traseului. Numerele rămân istorice; reevaluarea curentă de mai sus deține 51 de rute materiale incomplete și nu reetichetează alternativele lor drept erori confirmate de oracol. Auditul anterior al celor 79 de etape rămâne dovadă istorică, nu măsurare
+Instantaneul înghețat anterior curării păstrează 76 de etape neacceptate în 50 de probleme materiale, după corecțiile replicii damei și pionului exterior. [Corecția training-060](engine/puzzles/training-060-curation.md) schimbă lungimea traseului. Numerele rămân istorice; reevaluarea curentă de mai sus deține 51 de rute materiale incomplete și nu reetichetează alternativele lor drept erori confirmate de oracol. Auditul anterior al celor 79 de etape rămâne dovadă istorică, nu măsurare
 reetichetată a adversarului nou. tactic-040/095 sunt martori de regresie închiși. Verifică
 prefixele acceptate și dovezile noi ale rădăcinilor schimbate înaintea altei prime pierderi.
-[Progres calificat și limite](hard-status.md#verificarea-limitată-a-replicii-damei).
+[Progres calificat și limite](engine/hard-status.md#verificarea-limitată-a-replicii-damei).
 
 **Martor închis: `training-051`.** Modelul limitat al pionului exterior repară `Rc8+` și predarea planului către `h4`, cu mat efectiv în ambele culori. Păstrează `training-021/065`, contraexemplele de rege accesibil/opoziție și catalogul nativ complet. Cele cinci înfrângeri istorice din ligă rămân deschise; următorul obiectiv local este clasificarea calibrată și continuarea internă cooperativă după schimbul turnurilor. [Mecanism calificat](../board/pawn-race.md).
 
@@ -257,7 +257,7 @@ Cele 79 de lecții contextuale originale păstrează producătorul de oracol dup
 egalității integrale a deciziilor native. YAML-ul structural nou descrie tempoul pionilor,
 escorta regelui, repetiția și promovarea sigură cu contraexemple; runtime nu conține chei
 didactice sau lookup FEN.
-[Procedura repetabilă pentru certificate și recepții](hard-puzzle-study.md#auditarea-certificatelor-planurilor-câștigătoare)
+[Procedura repetabilă pentru certificate și recepții](engine/puzzles/hard-puzzle-study.md#auditarea-certificatelor-planurilor-câștigătoare)
 
 </details>
 
@@ -308,7 +308,7 @@ sunt acum acoperite de componentele contrajocului liber; păstrează Engleza `�
 dar pierde 40; repetarea ei sau simpla schimbare a răspunsului așteptat nu este o
 reparație acceptabilă. Păstrează apărările libere la orizont comun, `training-021/051/065`,
 toate capitolele de mat, recapturile restrânse de dame și sacrificiul corect de damă.
-Testele frontierei în șah rămân explicit marcate benchmark. [Contractul de admitere](learning-archive.md#studii-de-continuare-până-la-rezultat)
+Testele frontierei în șah rămân explicit marcate benchmark. [Contractul de admitere](engine/puzzles/learning-archive.md#studii-de-continuare-până-la-rezultat)
 explică identitățile originale și remizele automate față de cele revendicabile.
 Dovezile rămân în `C:\work\sah\.studii\experiments\2026-11-19-hard-continuation`.
 

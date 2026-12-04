@@ -5,7 +5,7 @@
 Modelul comun recunoaște o structură restrânsă de final: un pion liber avansat este blocat
 direct de regele advers, iar partea care îl blochează are un pion exterior pe care regele
 apărător nu îl ajunge. Corecția privește bonusul avansării, nu materialul, rezultatul căutării
-sau rezultatul unei baze de finaluri. [Rezultate curente](../testing/hard-status.md)
+sau rezultatul unei baze de finaluri. [Rezultate curente](../testing/engine/hard-status.md)
 
 ## Evaluarea structurii
 
@@ -47,7 +47,7 @@ păstrează candidații respinși, partidele observate inițial, fiecare încerc
 înaintea mutării, analizele finale și fazele profesorului legate de sursă. Rejucarea unei poziții
 salvate este regresie, nu observație nouă. Victoria într-un final compus este conversie, nu Elo.
 Păstrează verdicte separate pentru recomandare, calibrarea scorului, catalogul complet și forța
-în partide. [Protocolul studiilor native](../testing/hard-puzzle-study.md)
+în partide. [Protocolul studiilor native](../testing/engine/puzzles/hard-puzzle-study.md)
 
 [PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java)
 păstrează separat obiectivul deschis: `Ke6`, confirmat independent ca victorie→remiză, nu

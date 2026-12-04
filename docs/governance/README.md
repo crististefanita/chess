@@ -19,6 +19,7 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
   Folosiți tabele pentru comparații și pași ordonați pentru proceduri.
   Diagrama răspunde unei singure întrebări și are legenda imediat sub ea.
   Folosiți `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` sau `classDiagram`, cu conținut executabil după tip. Etichetați relațiile de flux prin verbe scurte.
+- **Grupuri de documente.** Fiecare grup din `docs/` are `README.md` și cel mult opt intrări imediate: indexul, ghidurile Markdown și subgrupurile care conțin documentație. Grupați după responsabilitate și actualizați linkurile la mutare. Buildurile și dosarele edițiilor stau în afara acestui arbore.
 - **Proză vizibilă.** În strategie și în ghidul de guvernanță folosiți cel mult trei propoziții într-un paragraf vizibil. După cel mult două paragrafe consecutive cu minimum două propoziții, folosiți o listă, un tabel sau o diagramă. Păstrați explicațiile secundare și exemplele lungi într-un bloc pliabil închis.
 - **Identitate.** Folosiți `chess` pentru rutele actuale ale depozitului și checkout-ului, iar Chess Lab pentru aplicație. Păstrați identificatorii opaci de semnare/protocol și recepțiile istorice imuabile. Fixați dovada istorică la commitul care o conține; tagul buildului poate preceda raportul ulterior.
 - **Limbă:** revizuiți proza și etichetele vizibile din ambele ramuri conform
@@ -73,3 +74,5 @@ rezultatul comenzilor. [Calificare](../release/README.md#calificare-și-publicar
 [Ciclul documentației](../testing/documentation-lifecycle.md) guvernează curățarea feedbackului, căile istorice și autoritatea distinctă a sursei, testelor, RAG și dovezilor de execuție.
 
 [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) păstrează legendele localizate cu bullets, liniile diagnosticului, delimitatoarele corecte și inspecția fără modificări. Negativele acoperă legende goale, deschise, imbricate și neînchise, proză, tabele și cod. `DocumentationGovernanceTest` aplică același contract ghidurilor redactate; nu inspectează recepțiile istorice imuabile ale edițiilor.
+
+[Controlul organizării](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) verifică toate grupurile de ghiduri din `docs/`. Proba negativă respinge a noua intrare și un subgrup fără index.

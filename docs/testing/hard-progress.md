@@ -4,19 +4,19 @@
 
 [Feedback deschis](../feedback/hard.md) · [Protocolul de măsurare](hard-ab-elo.md) · [Ownership Stockfish Lite](../feedback/stockfish-web.md)
 
-[Calibrarea curentă](current-profile-calibration.md) măsoară toate cele trei profiluri și traseele scrise ale puzzle-urilor, cu continuări tehnice ale prefixelor originale și eșecuri explicite de calitate. Respectă domeniul ei înainte să interpretezi un Elo nou drept progres de algoritm.
+[Calibrarea curentă](engine/calibration/current-profile-calibration.md) măsoară toate cele trei profiluri și traseele scrise ale puzzle-urilor, cu continuări tehnice ale prefixelor originale și eșecuri explicite de calitate. Respectă domeniul ei înainte să interpretezi un Elo nou drept progres de algoritm.
 
-[Copiile continuării](hard-continuation-copies.md) separă trei regresii reale de o referință curriculară invalidă. Succesorul păstrează recuperările și repară trei continuări; [curarea training-060](training-060-curation.md) închide nepotrivirea sursă/obiectiv, fără schimbarea jocului Native sau slăbirea obiectivului. Referința trebuie validată independent înainte să devină țintă de învățare.
+[Copiile continuării](engine/search/hard-continuation-copies.md) separă trei regresii reale de o referință curriculară invalidă. Succesorul păstrează recuperările și repară trei continuări; [curarea training-060](engine/puzzles/training-060-curation.md) închide nepotrivirea sursă/obiectiv, fără schimbarea jocului Native sau slăbirea obiectivului. Referința trebuie validată independent înainte să devină țintă de învățare.
 
-[Corecția selectivă](hard-selective-repair.md) păstrează opt chei și repară trei continuări în copilul experimental cu veto coroborat: 1.222 chei/1.193 trasee. Meciul de 100 perechi dă ΔElo **+204,17 [95% +136,97…+260,49]**, cu 140 victorii/18 remize/37 înfrângeri/5 neterminate și audit fără erori, la 5,45× nodurile medii main. Cele 24 surse preliminare activează o singură confirmare; politica explicită și transferul mai larg rămân. Copilul bound economisește 2,64% pe 2.219 contexte, fără Elo moștenit.
+[Corecția selectivă](engine/search/hard-selective-repair.md) păstrează opt chei și repară trei continuări în copilul experimental cu veto coroborat: 1.222 chei/1.193 trasee. Meciul de 100 perechi dă ΔElo **+204,17 [95% +136,97…+260,49]**, cu 140 victorii/18 remize/37 înfrângeri/5 neterminate și audit fără erori, la 5,45× nodurile medii main. Cele 24 surse preliminare activează o singură confirmare; politica explicită și transferul mai larg rămân. Copilul bound economisește 2,64% pe 2.219 contexte, fără Elo moștenit.
 
-[Succesorul cu cache](hard-cache-reuse.md) are A/B propriu cu activare/dezactivare. Separați limita corectată a memoriei dovezii, lucrul/CPU și meciul de afirmația anterioară de forță. Catalogul înghețat precedă training-060 corectat; nu recalificați observațiile vechi.
+[Succesorul cu cache](engine/search/hard-cache-reuse.md) are A/B propriu cu activare/dezactivare. Separați limita corectată a memoriei dovezii, lucrul/CPU și meciul de afirmația anterioară de forță. Catalogul înghețat precedă training-060 corectat; nu recalificați observațiile vechi.
 
-Tratează corectitudinea rădăcinii și continuarea explicației drept porți separate. [Studiul frontierei în șah](native-forcing-frontier.md) păstrează o primă mutare Native câștigătoare urmată de ofertă de damă neînchisă; PASS pe prima alegere nu închide mecanismul. Păstrează contraexemplul fără să obligi motoarele viitoare să repete PV-ul greșit.
+Tratează corectitudinea rădăcinii și continuarea explicației drept porți separate. [Studiul frontierei în șah](engine/search/native-forcing-frontier.md) păstrează o primă mutare Native câștigătoare urmată de ofertă de damă neînchisă; PASS pe prima alegere nu închide mecanismul. Păstrează contraexemplul fără să obligi motoarele viitoare să repete PV-ul greșit.
 
 ## Baza de lucru
 
-Pornește din main actual și păstrează fiecare experiment într-o copie identificată. A3 schimbă numai construirea cheii exacte din ocuparea tablei; nu schimbă bugetul, repertoriul, evaluarea sau mutările. Confirmarea vitezei și creșterea forței de joc sunt rezultate distincte. [Prima calificare A3 și experimentele respinse](hard-current-variants.md)
+Pornește din main actual și păstrează fiecare experiment într-o copie identificată. A3 schimbă numai construirea cheii exacte din ocuparea tablei; nu schimbă bugetul, repertoriul, evaluarea sau mutările. Confirmarea vitezei și creșterea forței de joc sunt rezultate distincte. [Prima calificare A3 și experimentele respinse](engine/search/hard-current-variants.md)
 
 ## Ordinea de execuție
 

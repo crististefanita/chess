@@ -72,7 +72,7 @@ flowchart LR
 - [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java) și politicile YAML definesc alocațiile adversarului și analizei. Păstrați recepțiile lucrului efectiv la compararea rezultatelor.
 - O mutare Basic sau Advanced rămâne decizia acelui profil când se observă și analiza Hard shadow sau un indiciu public.
 - Indiciul compară liniile candidate și replicile lor. Game Review evaluează partida înregistrată cu propria alocație configurată. O dovadă incompletă nu inventează un scor final sau o recomandare completată.
-- [Calitatea AI](board/ai-quality.md) deține semantica de căutare. [Statusul nativ](testing/hard-status.md) distinge obiectivele acceptate, constatările oracolului independent și incertitudinea protocolului de rating.
+- [Calitatea AI](board/ai-quality.md) deține semantica de căutare. [Statusul nativ](testing/engine/hard-status.md) distinge obiectivele acceptate, constatările oracolului independent și incertitudinea protocolului de rating.
 
 </details>
 

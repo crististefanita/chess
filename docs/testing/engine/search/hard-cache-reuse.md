@@ -1,6 +1,6 @@
 # Reutilizarea căutării Native în aceeași decizie
 
-[Lecții Stockfish](hard-stockfish-lessons.md) · [Priorități deschise](../feedback/hard.md) · [Protocol de măsurare](hard-ab-elo.md)
+[Lecții Stockfish](hard-stockfish-lessons.md) · [Priorități deschise](../../../feedback/hard.md) · [Protocol de măsurare](../../hard-ab-elo.md)
 
 ## Domeniu și contractul cache-ului
 
@@ -38,4 +38,4 @@ Rădăcina este C:\work\sah, colecția .studii/cache-reuse/. cache-plan-v1/v2.js
 
 Rularea este închisă la 100 de jocuri, sub cele 100 de perechi/200 planificate. Comparatorul rămâne părintele cu limite tipizate și cache dezactivat. Nu estimăm ΔElo din prefixul asimetric, nu moștenim Elo-ul altui copil și nu calificăm Android. Registrele fără indicii Lite și analiză finală sunt excluse din învățare. O cohortă nouă cere autorizare explicită.
 
-[Corecția training-060](training-060-curation.md) închide separat un defect de curriculum, păstrând ID/progres și obiectivul +200. Linia mai lungă nu rescrie catalogul înghețat sau dovedește joc Native mai puternic.
+[Corecția training-060](../puzzles/training-060-curation.md) închide separat un defect de curriculum, păstrând ID/progres și obiectivul +200. Linia mai lungă nu rescrie catalogul înghețat sau dovedește joc Native mai puternic.

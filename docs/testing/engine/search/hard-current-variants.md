@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-[Protocol A/B și Elo](hard-ab-elo.md) · [Feedback curent](../feedback/hard.md)
+[Protocol A/B și Elo](../../hard-ab-elo.md) · [Feedback curent](../../../feedback/hard.md)
 
 [Studiul ulterior al frontierei în șah](native-forcing-frontier.md) reproduce defectul frunzei, respinge alte două integrări și păstrează separat dovezile primei mutări și ale liniei complete. Rezultatele sale nu înlocuiesc domeniul acestui experiment de viteză înghețat.
 

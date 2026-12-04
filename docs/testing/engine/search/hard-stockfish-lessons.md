@@ -1,12 +1,12 @@
 # Ce poate învăța Native Hard de la Stockfish Lite
 
-[Corecția selectivă](hard-selective-repair.md) · [Priorități](../feedback/hard.md) · [Protocol A/B](hard-ab-elo.md)
+[Corecția selectivă](hard-selective-repair.md) · [Priorități](../../../feedback/hard.md) · [Protocol A/B](../../hard-ab-elo.md)
 
 ## Identificarea reperului real
 
-Analiza Chess Lab folosește Stockfish.js 19.0.1, sursa 0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6 și rețeaua NNUE Lite. Lite micșorează evaluatorul/rețeaua, fără a transforma motorul într-un simplu contor material. Compromisul este descris în [README-ul upstream fixat](https://github.com/nmrugg/stockfish.js/blob/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6/README.md). Identitatea și opțiunile Chess Lab apar în [contractul integrării](../../web/stockfish.md).
+Analiza Chess Lab folosește Stockfish.js 19.0.1, sursa 0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6 și rețeaua NNUE Lite. Lite micșorează evaluatorul/rețeaua, fără a transforma motorul într-un simplu contor material. Compromisul este descris în [README-ul upstream fixat](https://github.com/nmrugg/stockfish.js/blob/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6/README.md). Identitatea și opțiunile Chess Lab apar în [contractul integrării](../../../../web/stockfish.md).
 
-Nu confundați analiza cu [ancora ratingului](current-profile-calibration.md): analiza cere 200k fără limitare de forță, ancora desktop 6k cu UCI_LimitStrength=true/UCI_Elo=1500. Victoria asupra ancorei slăbite nu implică egalitate cu Lite nelimitat. [Opțiuni upstream](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html).
+Nu confundați analiza cu [ancora ratingului](../calibration/current-profile-calibration.md): analiza cere 200k fără limitare de forță, ancora desktop 6k cu UCI_LimitStrength=true/UCI_Elo=1500. Victoria asupra ancorei slăbite nu implică egalitate cu Lite nelimitat. [Opțiuni upstream](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html).
 
 Stockfish combină NNUE antrenat, actualizări incrementale, alpha-beta/PVS ordonat și lucru tactic selectiv. [Documentația evaluării](https://official-stockfish.github.io/docs/stockfish-wiki/Advanced-topics.html#classical-versus-nnue-evaluation) explică milioane de poziții etichetate; [ghidul NNUE](https://official-stockfish.github.io/docs/nnue-pytorch-wiki/docs/nnue.html) descrie trăsături, acumulatori și inferență cuantizată. Bugetul singur nu înlocuiește evaluatorul. Contribuția fiecărui mecanism la diferența Chess Lab cere ablație controlată.
 
@@ -22,7 +22,7 @@ Referințe Stockfish 19: [căutare și liniștire](https://github.com/official-s
 
 A doua idee are un [copil cu cache pe decizie](hard-cache-reuse.md): −8,98% lucru pe catalog și −22,13% pe 24 surse excluse, cu CPU serial limitat ca domeniu. Defectul real de memorie al dovezii a fost reparat în v2 separat. Meciul corectat și regresia moderată training-090 rămân distincte.
 
-[NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java) enumeră independent toate ramurile H1–H3 cu evaluatorul comun declarat. PVS/alpha-beta, ferestre nule, câștiguri stricte/egalități și cache cald trebuie să coincidă. Martorii H5 protejează cele trei continuări reale. Nu dovedește evaluator antrenat sau Elo.
+[NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java) enumeră independent toate ramurile H1–H3 cu evaluatorul comun declarat. PVS/alpha-beta, ferestre nule, câștiguri stricte/egalități și cache cald trebuie să coincidă. Martorii H5 protejează cele trei continuări reale. Nu dovedește evaluator antrenat sau Elo.
 
 ## Primul prototip cu limite
 

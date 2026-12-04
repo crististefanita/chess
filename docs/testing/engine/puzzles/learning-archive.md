@@ -17,12 +17,12 @@ obișnuite, plus rezerva dovezii taxată separat când este necesară. Calculul 
 termina sub aceste plafoane. Alocația nativă și estimarea
 afișată rămân separate. Regula include prefixele din teorie și replicile oracolului.
 
-[`LearningGameAudit`](../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
+[`LearningGameAudit`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
 leagă sursa, runtime-ul, configurația, originea, istoricul complet, culoarea,
 contoarele, deciziile, liniile oferite și plafonul cerut. Jurnalul înlănțuit este
 scris și confirmat pe disc înaintea avansării partidei. Scrierea eșuată păstrează
 tabla și analiza în așteptare.
-[`LearningGameAuditTest`](../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
+[`LearningGameAuditTest`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
 respinge începutul lipsă, rularea străină, fazele substituite și cererile reduse.
 
 ## Admitere și calitate
@@ -54,8 +54,8 @@ problemelor deschise și bazele exacte de finaluri. Recepțiile Stockfish istori
 redundant, build-urile copiate, experimentele respinse și partidele neconforme după
 verificarea fișierelor păstrate, referințelor Git și proceselor active.
 
-Folosește [protocolul indiciilor](hard-hint-study.md) pentru interpretarea oracolului
-și [protocolul ligii native](hard-audit.md#elo-și-partidele-neterminate) pentru putere.
+Folosește [protocolul indiciilor](../hard-hint-study.md) pentru interpretarea oracolului
+și [protocolul ligii native](../hard-audit.md#elo-și-partidele-neterminate) pentru putere.
 
 ## Analiza finală și capetele indiciilor
 
@@ -67,7 +67,7 @@ jucată/recomandată, explicațiile și cache-ul legat de checkpoint. Traseele p
 nu au rating. Estimările locale după o partidă terminată nu sunt Elo măsurat și
 trebuie să păstreze rolurile efective ale actorilor.
 
-[`LearningReviewAudit`](../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java)
+[`LearningReviewAudit`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java)
 leagă jurnalul original de identitatea separată a analizorului, politica încărcată,
 checkpoint-ul final, rezultat și progresul cronologic neîntrerupt. Respinge mutările
 lipsă, rulările reetichetate și scorurile lizibile diferite de cache. Căutarea
@@ -88,7 +88,7 @@ Reține scorurile libere și impuse și evaluează ultima mutare înaintea inter
 replicii. Coada Caro–Kann `…Qxd4`, damă contra pion, este un contraexemplu confirmat,
 fără a justifica interzicerea schimburilor sau a tuturor sacrificiilor.
 
-[`LearningPostgameBenchmarkTest`](../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
+[`LearningPostgameBenchmarkTest`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
 cere analiza nativă și forma lizibilă pentru fiecare partidă, ambele ramuri, toate
 capetele publice și fazele brute ale oracolului. Integritatea, calitatea capetelor
 expuse și calitatea recomandărilor au verdicte Extent separate. Punctele logistice
@@ -119,7 +119,7 @@ independente. O corecție ulterioară cere o rejucare cu sursa curentă sau o pa
 nouă și dovezi de oracol actualizate; schimbarea mutării așteptate ca să accepte
 defectul nu îl poate închide.
 
-[Micul fixture permanent](../../atf-tests/src/test/resources/hard-learning-witnesses.yaml)
+[Micul fixture permanent](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml)
 păstrează istoricul complet exact și opt faze brute ale oracolului, în sintaxa JSON
 validă YAML 1.2. `HardLearningWitnessTest` îl validează offline și respinge
 substituirile; `HardLearningWitnessBenchmarkTest` recalculează alegerea nativă
