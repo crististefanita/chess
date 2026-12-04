@@ -76,7 +76,7 @@ $work = 'C:\work\sah\.studii\release-sync'
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
 ```
 
-The workspace must already exist. The classpath resolver reads the selected Governance Kit and Core pins and includes the runtime libraries copied by Maven. `PublishedReleaseArchiveTest` runs offline, with auditable negative cases for a stale README, retagged producer, truncated APK, changed Extent, missing download evidence and unsafe destinations. This adopts Whist's verified local-delivery boundary without coupling the two games' release schemas or qualifying the source checkout by association.
+The workspace must already exist. The classpath resolver reads the selected Governance Kit and Core pins and includes the runtime libraries copied by Maven. `PublishedReleaseArchiveTest` runs offline, with auditable negative cases for a stale README, retagged producer, truncated APK, changed Extent, missing download evidence and unsafe destinations.
 
 ## Bilingual Documentation
 

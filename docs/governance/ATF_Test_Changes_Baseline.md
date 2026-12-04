@@ -3538,7 +3538,3 @@ testChanges:
 For an Android-to-JVM move, compare the old and new assertions. Retain the Android probe for behavior that requires a real device or emulator, including gestures, rendering, Android data and process restart.
 
 `CHESS-NATIVE-HARD-ALEKHINE-ORACLE` links the source change to a component proof for the exact position and both Stockfish horizons. The diagnostic guide records the measured result. [Native Hard diagnosis](../testing/native-diagnostics.md#alekhine-search-diagnosis)
-
-## Common format
-
-J1 records the reviewed base, exact paths, rationale and proof command. Whist traces the reviewed diff through original proof to release qualification. Chess uses the same sequence with its local YAML fields and JUnit runner. [J1 controls](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) · [Whist proof flow](https://github.com/crististefanita/whist/blob/main/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow)

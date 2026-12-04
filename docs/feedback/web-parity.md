@@ -12,14 +12,9 @@ The register tracks the remaining differences between APK and Web.
 
 **P2 · Current rendered MultiPV acceptance.** The complete-depth/distinct-root correction is shipped, not pending deployment. Edition 0.18.0 retains the compiled Web contracts; the published byte-verified runtime is identified by the [Lite owner](../../release/0.18.0/reports/README.md). The [earlier MCP observation](https://github.com/crististefanita/chess/blob/c2be15f62c0132ff4b946b44a8b16a6c428db1fd/release/0.17.1/reports/web-mcp-observation.json) proves three initial-position tabs on its own runtime, not the exact later `1.e4 c5` context. Keep only the compact RO/EN branch-selection capture open, with the current served runtime identity. Do not reopen the implemented aggregation defect.
 
-## What We Reuse from J4
+## Web transport and evidence
 
-Card Table Browser 0.2.0 and its test JAR provide card table contracts.
-Extracting a game-independent utility into shared J4/Chess code makes sense when
-the evidence identifies a consumer in each project, a stable API, and duplicate
-code that can be removed. The candidates are revision-based transport and
-browser evidence collection.
-[Card Table Browser 0.2.0 packages](https://github.com/crististefanita/atf_j4/tree/3d2b7b11eedd6aadd48a82fd7858ef195e21f12e/atf-ui-browser/lib)
+Keep revision-based transport and browser evidence collection within the Chess Web contract. Qualify changes on the owning components with the request revision and original report evidence. Report a reusable library gap to ATF J0 with the failing contract and exact library coordinate. [Chess testing](../testing/README.md)
 
 ## WEB-01 · Engine and Application Contract
 
@@ -57,7 +52,7 @@ changing the current no-jump contract.
 
 ## WEB-03 · Component and E2E Tests for the Shared Contract
 
-**Packaging boundary.** Chess consumes the released J0 Reporting and Test Kit JAR/POM pairs. J1's `atf-ui` and `atf-debug-ui` are source modules, so copying an unqualified JAR into Chess would conceal provenance. If a reusable browser adapter is needed after this local proof, request a versioned binary and consumer acceptance from the J1 owner; if a neutral Reporting contract fails, file a separate J0 owner case with a failing report and exact coordinate.
+**Packaging boundary.** Chess consumes released ATF J0 Reporting and Test Kit JAR/POM pairs. Record the library coordinate and original failing component report when filing a shared Reporting issue with its owner.
 
 **P2 · Paired adapter evidence.** Shared chrome and the single-move cursor already have common component cases. The gap is a reusable rendered receipt for the same source position, variant, cursor and Back sequence on APK and Web. The retained older Web engine must not be presented as parity with a newer native engine.
 

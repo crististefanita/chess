@@ -80,3 +80,9 @@ Check information ownership, example fidelity, rendering, and command results.
 - [Executable matrix](../../atf-tests/test-matrix.md) maps modules to their real executors. TestMatrixGovernanceTest verifies the owner list, level, selector and direct owner link. It discovers opt-in tests without opening Android or a browser.
 
 [Local test change register](ATF_Test_Changes_Baseline.md).
+
+## Self-contained project documentation
+
+Keep Chess behavior, commands, test selectors and evidence routes in Chess guides. Within the ATF workspace, use ATF J0 as the external reference for shared library contracts, coordinates and provenance. Cite upstream technical documentation when it owns a dependency or specification.
+
+The governance suite checks active Markdown references for links to other project repositories under the same owner. [Documentation autonomy test](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
