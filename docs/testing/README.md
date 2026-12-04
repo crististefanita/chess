@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — what each route observes</summary>
+<summary><strong>Legend — what each route observes</strong></summary>
 
 - **JVM check** exercises a rule, state transition or adapter with controlled inputs.
 - **Platform probe** observes real Android or Web behavior. Extent imports the original receipt.
@@ -27,7 +27,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Where to go next</summary>
+<summary><strong>Where to go next</strong></summary>
 
 - **Choose a check** · [Test levels](#choosing-the-test-level) · [JVM suites](#jvm-suites)
 - **Observe a platform** · [Android](#android-sanity) · [Web](#web-engine-parity)
@@ -42,7 +42,7 @@ flowchart LR
 - [Executable selectors by module](../../atf-tests/test-matrix.md) · choose the exact command and evidence source.
 - [Android verification](android/README.md) owns native replay, final review and upgrade procedures.
 - [Engine verification and studies](engine/README.md) links current Hard evidence, calibration, search experiments and puzzle curation.
-- [UI qualification](ui-promotion.md) and [documentation lifecycle](documentation-lifecycle.md) own admission and evidence retention.
+- [UI qualification](android/ui-promotion.md) and [documentation lifecycle](documentation-lifecycle.md) own admission and evidence retention.
 
 ## Choosing the Test Level
 
@@ -52,13 +52,13 @@ Use a fixed position, one state transition or a controlled adapter input. Reserv
 |---|---|---|
 | Unit or JVM component | Rules, hints, replay, recovery and geometry | Expected and observed values for one contract. [JVM suites](#jvm-suites) |
 | Governance | Source/run identity, document parity and invalid receipts | The reviewed rule and the rejected counterexample. [Git baseline](#test-changes-against-a-git-baseline) |
-| Android or Web sanity | Packaging, real restart, rendering and accessibility | An original receipt and the matching capture. [UI qualification](ui-promotion.md) |
+| Android or Web sanity | Packaging, real restart, rendering and accessibility | An original receipt and the matching capture. [UI qualification](android/ui-promotion.md) |
 | Benchmark | Transfer, paired Elo and timing | Fixed budget, independent reference and measured scope. [A/B and Elo](hard-ab-elo.md) |
 
 Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
 <details>
-<summary>Three examples of selecting by risk</summary>
+<summary><strong>Three examples of selecting by risk</strong></summary>
 
 | Change | Smallest useful check | Platform evidence |
 |---|---|---|
@@ -205,7 +205,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — what to verify in the report</summary>
+<summary><strong>Legend — what to verify in the report</strong></summary>
 
 - **Scenario** identifies the exact method or native probe and carries the execution status.
 - **TEST BODY** contains the assertions required for an audited JVM PASS. Setup and teardown remain visible in their own phases.
@@ -218,7 +218,7 @@ flowchart LR
 - **Release trace.** Keep the Game Review receipt, APK identity and Extent together. Verify the commit and fingerprints, then check the captured rows in the edition dossier. [Release qualification](../release/README.md#qualification-and-publication)
 
 <details>
-<summary>Evidence storage and pixel coordinates</summary>
+<summary><strong>Evidence storage and pixel coordinates</strong></summary>
 
 - **Storage.** Keep the original producer source, PGN/UCI, receipts and protected signer under the external study root. Useful retained evidence lives under `.studii/retained`. [Lifecycle and archives](documentation-lifecycle.md#evidence-storage-and-archived-paths)
 - **Image mapping.** A UI Automation capture may have smaller raster dimensions than the display. Pixel checks map the actual display to bitmap coordinates. View visibility uses native window bounds.

@@ -4,7 +4,7 @@
 
 An independent JVM module for planning, qualifying and delivering Chess releases. It produces `chess-release-tools`; Android and the Web game do not consume this JAR. [Release procedure](../docs/release/README.md)
 
-Promotion enforces required compact UI scopes from the reviewed Git diff, independently of advisory RAG. Qualification and publication require the schema-1 request; raw-only verification cannot promote. [UI admission contract and commands](../docs/testing/ui-promotion.md)
+Promotion enforces required compact UI scopes from the reviewed Git diff, independently of advisory RAG. Qualification and publication require the schema-1 request; raw-only verification cannot promote. [UI admission contract and commands](../docs/testing/android/ui-promotion.md)
 
 ## Shared mechanisms and standalone runtime
 
@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — authority and ownership</summary>
+<summary><strong>Legend — authority and ownership</strong></summary>
 
 - RAG cites guidance and selects checks.
 - Gates admit verified evidence; scripts perform explicit delivery steps.

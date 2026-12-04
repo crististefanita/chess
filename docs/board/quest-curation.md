@@ -131,7 +131,7 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 | In-between move | 20 | 4 | 0 |
 
 <details>
-<summary>Catalog provenance and replay examples</summary>
+<summary><strong>Catalog provenance and replay examples</strong></summary>
 
 Six local introductory exercises were replaced with documented positions. The new ones occupy the same places and preserve the color distribution. For the 17 positions where completion is saved after the key move, **Explanation** opens the defense study. It replays the key, the opponent's reply, and the continuation from the [study catalog](../../chess-core/src/main/resources/quest-defense-studies.yaml).
 

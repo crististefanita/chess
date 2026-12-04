@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — when the report is calculated and saved</summary>
+<summary><strong>Legend — when the report is calculated and saved</strong></summary>
 
 - An active match and study require enabled analysis and at least one move.
 - The report calculates grades and accuracy. An eligible finished match adds
@@ -58,7 +58,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — how the scores flow</summary>
+<summary><strong>Legend — how the scores flow</strong></summary>
 
 - The comparison uses the completed depth for both moves. The graph shows
   each played score from White's perspective.
@@ -112,7 +112,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — eligibility for an Elo estimate</summary>
+<summary><strong>Legend — eligibility for an Elo estimate</strong></summary>
 
 - The reference rating and result produce an estimate when there are enough
   moves with a choice. Playing moves on behalf of the AI limits the report
@@ -164,7 +164,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — review cursor and lines</summary>
+<summary><strong>Legend — review cursor and lines</strong></summary>
 
 - The list, graph, and arrows send the selection to the same cursor.
 - The lines preserve the origin move and selected step for reopening.

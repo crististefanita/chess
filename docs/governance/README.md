@@ -60,7 +60,7 @@ Check information ownership, example fidelity, rendering, and command results.
 [Qualification](../release/README.md#qualification-and-publication)
 
 <details>
-<summary>What the documentation guards prove</summary>
+<summary><strong>What the documentation guards prove</strong></summary>
 
 - `ProjectDocumentationIdentityTest` rejects former project labels in current prose, routes and anchors, and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
 - `AiDocumentationBudgetTest` compares the hint overview and ordinary-budget table with the YAML ordinary and proof-reserve limits.
@@ -78,3 +78,5 @@ Check information ownership, example fidelity, rendering, and command results.
 [Group organization control](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) checks all authored `docs/` groups. Its negative case rejects the ninth entry and a subgroup without an index.
 
 - [Executable matrix](../../atf-tests/test-matrix.md) maps modules to their real executors. TestMatrixGovernanceTest verifies the owner list, level, selector and direct owner link. It discovers opt-in tests without opening Android or a browser.
+
+[Local test change register](ATF_Test_Changes_Baseline.md).

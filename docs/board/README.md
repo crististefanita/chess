@@ -55,10 +55,10 @@ The [analysis source map](analysis-sources.md) distinguishes stored opening refe
 
 [Puzzles](#tactics-and-points) → [Hint](#hint-and-explanation-controls) → [Next](#difficulty-and-progress).
 
-The JVM checks use saved IDs and a single fixed move. They cover resuming a puzzle, the piece/move/explanation actions, the squares revealed by each hint, and the Next lock before and after the current solve. [Platform evidence requirements](../testing/ui-promotion.md) cover rendered controls and gestures.
+The JVM checks use saved IDs and a single fixed move. They cover resuming a puzzle, the piece/move/explanation actions, the squares revealed by each hint, and the Next lock before and after the current solve. [Platform evidence requirements](../testing/android/ui-promotion.md) cover rendered controls and gestures.
 
 <details>
-<summary>Exact JUnit selectors and Extent comparisons</summary>
+<summary><strong>Exact JUnit selectors and Extent comparisons</strong></summary>
 
 Open `TEST BODY → Assertions` for the named method in Extent. The lines after the selector are the exact comparison labels.
 
@@ -111,7 +111,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Source, adapters and fixed rows</summary>
+<summary><strong>Legend · Source, adapters and fixed rows</strong></summary>
 
 - Web stores `--replay-board-side`; fixed rows prevent text from overlapping
   the square or arrows. The standard AI hint row and continuation slot reserve
@@ -145,7 +145,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Restoration · source identity and independent cursors</summary>
+<summary><strong>Legend · Restoration · source identity and independent cursors</strong></summary>
 
 - `ReplayCheckpoint` validates the source, mode, ordered UCI signatures, branch and cursor bounds.
 - `MatchAnalysisView` owns calculation cancellation and exact-line restoration.
@@ -206,10 +206,10 @@ flowchart LR
 
 [New game](#start-resume-and-navigate) → [Saved games and Finished games](#browse-saved-and-finished-games) → [Game Review](#game-review-and-hints).
 
-Select the component for the rule you are checking. The opening fixture stops after White's reply. Persistence starts from saved checkpoints, a resignation or an already archived result. For device navigation, rendering and process recovery, consult the [platform evidence requirements](../testing/ui-promotion.md).
+Select the component for the rule you are checking. The opening fixture stops after White's reply. Persistence starts from saved checkpoints, a resignation or an already archived result. For device navigation, rendering and process recovery, consult the [platform evidence requirements](../testing/android/ui-promotion.md).
 
 <details>
-<summary>Exact JUnit selectors and Extent comparisons</summary>
+<summary><strong>Exact JUnit selectors and Extent comparisons</strong></summary>
 
 Open `TEST BODY → Assertions` for the named method in Extent. The line after each selector is the exact comparison label.
 

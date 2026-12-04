@@ -190,7 +190,7 @@ Ordering models rank legal moves; they do not provide a known puzzle solution or
 The retained `learned-0007` (`Rb1`, gain) and `learned-0015` (`Qxb5 …axb5`, loss) comparisons reached four and five plies respectively. They do not isolate an ordering effect. Reuse them only as consumed diagnostic controls, with free opposing replies at a common completed horizon; they are not the default next experiment. Include sound sacrifices and close losing alternatives before fitting, rather than training only on losses.
 
 <details>
-<summary>Historical linear study and completed league</summary>
+<summary><strong>Historical linear study and completed league</strong></summary>
 
 Source-qualified study: Chess Lab learned ordering, 2026-11-17. Keep the original identifier in the experiment metadata. Preserve its original engine, model, start positions and color assignments.
 

@@ -24,7 +24,7 @@ Use the [test-change protocol](../testing/README.md#test-changes-against-a-git-b
 
 
 <details>
-<summary>Retained diagnostic references</summary>
+<summary><strong>Retained diagnostic references</strong></summary>
 
 <a id="retained-native-diagnostic-register"></a>
 - [Retained Native diagnostic register](../testing/native-diagnostics.md#retained-native-diagnostic-register)

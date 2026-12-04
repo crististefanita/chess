@@ -87,7 +87,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — shared engine and adapter boundaries</summary>
+<summary><strong>Legend — shared engine and adapter boundaries</strong></summary>
 
 - The diagram follows runtime commands. The Web worker contains the engine compiled with TeaVM; it does not call a remote JVM to decide legal moves.
 - Java owns rules, Native AI search, catalog interpretation and save contracts. The Web broker and Android process run Stockfish Lite for coaching and the optional Stockfish opponent; Java validates its returned moves and variants. [Analysis and opponent ownership](web/stockfish.md)
@@ -139,7 +139,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — builds, reports and acceptance scope</summary>
+<summary><strong>Legend — builds, reports and acceptance scope</strong></summary>
 
 - **Gradle** declares `:app` and includes `chess-core/src/main/java` and `chess-core/src/main/resources` in the Android build.
 - **Maven** declares `release-tools` and `atf-tests`; it compiles `release-tools/src/main/java` into an independent JAR. The consumer compiles `chess-core/src/main/java` and loads `chess-core/src/main/resources`.
@@ -190,7 +190,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — selection, proof and concise feedback</summary>
+<summary><strong>Legend — selection, proof and concise feedback</strong></summary>
 
 - RAG maps a change to affected guides and checks. Selection helps choose evidence; passing only a selection step does not prove the selected behavior.
 - Review component results and the required platform receipts before updating the owning contract. Keep implementation facts and commands aligned with the live code.

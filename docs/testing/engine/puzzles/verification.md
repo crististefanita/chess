@@ -7,7 +7,7 @@ Verify catalog choices, reward updates and continuation using fixed legal positi
 ## Tactics and scoring
 
 <details>
-<summary>Checks and limits — Tactics and scoring</summary>
+<summary><strong>Checks and limits — Tactics and scoring</strong></summary>
 
 - `QuestRewardsTest` checks the streak across chapters, the bonus cap, restoration of an assisted attempt, previous scores, and totals. `TacticsCatalogTest` checks the unique key move, absence of an immediate mate, continuity of IDs, and gains that withstand legal replies at the end of the line.
 - `QuestPayoffTest` checks resuming from intermediate stages, captures, the alternative ending, and restoring older solutions. The YAML gives the provenance of the positions.
@@ -33,7 +33,7 @@ node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/tactics.y
 ## Resuming puzzle explanations
 
 <details>
-<summary>Checks and limits — Resuming puzzle explanations</summary>
+<summary><strong>Checks and limits — Resuming puzzle explanations</strong></summary>
 
 [QuestReplayTest](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
 uses catalog positions to verify the saved ply in Mate in 2, every frame in
@@ -53,12 +53,12 @@ piece positions distinguish the defense from the final frame.
 ## Puzzle progress
 
 <details>
-<summary>Checks and limits — Puzzle progress</summary>
+<summary><strong>Checks and limits — Puzzle progress</strong></summary>
 
 Check scoring, navigation, saved progress, and chapter geometry in the JVM. Keep native probes for the rendered board, controls, and saved state across process restart.
 
 <details>
-<summary>Chapter suites, native probes, and catalog checks</summary>
+<summary><strong>Chapter suites, native probes, and catalog checks</strong></summary>
 
 `AppLanguagePreferenceTest` verifies the default selection, language
 persistence, and a rejected write. `MainMenuLayoutTest` pins **Settings** in

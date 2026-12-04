@@ -51,7 +51,7 @@ class MarkdownDiagramGovernanceTest {
 
     private static List<String> diagram(List<String> body) {
         var lines = new ArrayList<String>(); lines.add("```mermaid"); lines.addAll(body);
-        lines.addAll(List.of("```", "", "<details>", "<summary>Legend — ownership</summary>", "", "- The session owns the decision.", "", "</details>"));
+        lines.addAll(List.of("```", "", "<details>", "<summary><strong>Legend — ownership</strong></summary>", "", "- The session owns the decision.", "", "</details>"));
         return lines;
     }
 }

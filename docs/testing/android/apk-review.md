@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — evidence before progress and grades</summary>
+<summary><strong>Legend — evidence before progress and grades</strong></summary>
 
 - Identity includes the game, exact history and installed engine provenance.
 - Only complete common-depth pairs cross the persistence boundary.
@@ -58,7 +58,7 @@ The native phases use a fresh run ID and an isolated preference file in the `.sa
 2. Use the existing archived-game fixture and sample only the required moves. Check the full-screen layout, fixed board, both evaluations and depth in **Why?**, restoration of the move and visible history on Back, cancellation, process restart, and a separate continuation with the archive intact.
 3. Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep the native phases and captures together. Extent checks the common run ID, distinct PIDs at restart, APK and device identity, and capture fingerprints.
 
-Use the same candidate and run identity in the [promotion request](../ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../../release/README.md#published-release).
+Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../../release/README.md#published-release).
 
 ## Current observation
 

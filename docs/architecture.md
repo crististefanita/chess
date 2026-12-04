@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — shared behavior, separate adapters</summary>
+<summary><strong>Legend — shared behavior, separate adapters</strong></summary>
 
 - `chess-core` owns positions, legal moves, sessions, catalog identity and serializable state. Build declarations include its Java and resources in Android and the Web worker.
 - Android owns native views and preferences. Web owns DOM/Canvas/SVG, browser storage and worker messaging. The same UI decision can have different platform code.
@@ -45,7 +45,7 @@ stateDiagram-v2
 ```
 
 <details>
-<summary>Legend — command identity and persistence</summary>
+<summary><strong>Legend — command identity and persistence</strong></summary>
 
 - [`ChessGameSession`](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java) checks the expected revision before applying a player or bot move. Legality, the game result and the acting side still constrain the command.
 - The adapter owns persistence and delayed work. Receiving a reply does not authorize applying it to another position or slot.
@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — separate decisions and quality verdicts</summary>
+<summary><strong>Legend — separate decisions and quality verdicts</strong></summary>
 
 - [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java) and the YAML policies define the opponent and analysis allowances. Preserve their actual work receipts when comparing results.
 - A Basic or Advanced move remains that profile's decision when Hard shadow analysis or a public hint is also observed.
@@ -92,7 +92,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — source, verdict and rendered evidence</summary>
+<summary><strong>Legend — source, verdict and rendered evidence</strong></summary>
 
 - [`Checks`](../atf-tests/src/test/java/ro/atf/chess/audit/Checks.java) and [`ExtentAudit`](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java) retain expected/actual values, failures and the real lifecycle phases. Assertion steps are not synthetic HTTP requests or browser actions.
 - Reporting and Test Kit are binary dependencies from `lib`; their implementations and native governance remain at their library owner.

@@ -5,7 +5,7 @@
 This guide ties the commit, signed APK, Android probe, and verified download together.
 The [release catalog](../../release/README.md) identifies the available version and its evidence.
 
-Qualification and publication enforce compact UI evidence from the reviewed Git diff. Pass the schema-1 promotion request with the clean producer checkout, distinct ancestor and identified preflight receipts. RAG stays advisory; a diff without UI owners needs no supplemental UI probes. [Required scopes, raw receipts and CLI commands](../testing/ui-promotion.md)
+Qualification and publication enforce compact UI evidence from the reviewed Git diff. Pass the schema-1 promotion request with the clean producer checkout, distinct ancestor and identified preflight receipts. RAG stays advisory; a diff without UI owners needs no supplemental UI probes. [Required scopes, raw receipts and CLI commands](../testing/android/ui-promotion.md)
 
 
 ```mermaid
@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — candidate identity, qualification and publication</summary>
+<summary><strong>Legend — candidate identity, qualification and publication</strong></summary>
 
 - The gate reconciles the candidate and required evidence; a successful build or existing report alone does not qualify a release.
 - RAG selects affected checks and documentation, while the immutable EN/RO pair gate checks the reviewed editions.
@@ -37,7 +37,7 @@ Check the available version in the README from `origin/main`. If the local branc
 3. Update the notes and affected guides on both branches. Move confirmed rules from feedback into the owning guide. In `main` use **Game** and **Published Release**. In `main_RO` use **Jocul** and **Ediția publicată**. Place the APK and browser links under the play heading in that order. Place the GitHub notes below the architecture. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
 4. Create the candidate commit in a clean Git worktree in TMP. Declare the SHA of the review baseline, a distinct ancestor of the candidate. Run DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview, and ReleaseGate preflight before signing. Keep the reports and Git review receipt. Enable the AI probes when the diff affects the engine or corpus. [JVM suites](../testing/README.md#jvm-suites) · [Test changes](../testing/README.md#test-changes-against-a-git-baseline)
 5. Load the identity by dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; an existing encrypted project record is detected automatically. For a new key after a published release, use `-StartNewIdentity` explicitly. The script rejects implicit rotation and protects the key with ACL and DPAPI. Build the APK and Android tests with Gradle, then verify the signature, `versionCode`, and compatibility through `release-tools/scripts/verify-signing-continuity.ps1`. Run the flow that covers the change on the emulator and keep the installed APK hash and Extent report. If the signing identity changed and the emulator still has the old release, preserve the installation containing valuable data. A sanity APK with a different `applicationId` supplies supplementary evidence and cannot qualify the distribution binary.
-6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Bind the raw receipts and Extent files in the [schema-1 promotion request](../testing/ui-promotion.md#receipt-contract) and run [qualification](../testing/ui-promotion.md#commands). Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3× font scale in RO and EN for the same APK and commit. [Shared replay](../testing/android/android-replay.md#compact-release-probe) [Extent audit criteria](../testing/README.md#extent-reporting)
+6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Bind the raw receipts and Extent files in the [schema-1 promotion request](../testing/android/ui-promotion.md#receipt-contract) and run [qualification](../testing/android/ui-promotion.md#commands). Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3× font scale in RO and EN for the same APK and commit. [Shared replay](../testing/android/android-replay.md#compact-release-probe) [Extent audit criteria](../testing/README.md#extent-reporting)
 7. After signing and qualification, push the candidate tag without rewriting history and publish the GitHub asset. Keep `currentVersion`, the comparison list, and the main README on the latest verified release until the new asset exists. Then promote the catalog and README on both branches. GitHub retains only the current release and its version tag after complete download verification. The catalog's preceding comparison is offline historical evidence, not a second active GitHub release. Before retiring temporary Web refs, retain the qualified static commit in both primary histories. Preserve the active Pages deployment; remove only completed obsolete deployments after verifying the served bytes. Record retired identities under the external study directory.
 8. Read the README from `main` on GitHub and download the APK from the displayed URL. Use `ReleaseGate publication` to verify the tag, channel, HTTP status, byte count, SHA-256, and CRC. Save the evidence, push the reports commit, and repeat the download from the final version of the README.
 9. Synchronize the current published edition into the developer checkout and pass `ReleaseGate local-delivery` before reporting completion. [Local published release](#local-published-release)
@@ -150,7 +150,7 @@ After successful Web publication, explicitly requested Actions cleanup may retai
 The exception requires explicit publication authorization, a confirmed signing change, and old emulator data to preserve.
 
 <details>
-<summary>Required evidence and signing steps</summary>
+<summary><strong>Required evidence and signing steps</strong></summary>
 
 If the signature changed, the only available emulator has the old installation and data that must be kept, and the user explicitly requested publication through the README, the release can only be published with status `PUBLISHED_WITH_INSTALL_EXCEPTION`. The release folder must contain `publication-exception.json`, a verifiable build receipt, the supplementary sanity report and receipt, signing transition, Extent with a verified hash, public and authenticated download receipts, and GitHub release metadata. The exception applies only to the exact installation. Its reason, distribution APK commit and hash, different sanity APK hash, supplementary assertion count, and `CLEAN_INSTALL_REQUIRED` are validated separately. The release omits `qualification.json` and makes no claim that the exact APK was installed. The tests, signature, asset integrity, and full-download requirements still apply. Once a clean emulator is available, run strict qualification and replace the exception with complete evidence.
 
@@ -226,12 +226,12 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   # Run signed sanity with -SourceCommit $commit -QualificationRunId $runId.
 ```
 
-Create the [promotion request](../testing/ui-promotion.md#receipt-contract) with the preflight, component and native evidence. Use the same request for the [qualification and publication commands](../testing/ui-promotion.md#commands).
+Create the [promotion request](../testing/android/ui-promotion.md#receipt-contract) with the preflight, component and native evidence. Use the same request for the [qualification and publication commands](../testing/android/ui-promotion.md#commands).
 
 Use the [edition catalog](../../release/README.md#published-release) to find the accepted evidence layout. The edition indexes the original Extent reports, execution identities, and compact replay archives when they are needed for offline audit. Keep temporary captures already embedded in Extent outside the edition.
 
 <details>
-<summary>Puzzle board and danger marker</summary>
+<summary><strong>Puzzle board and danger marker</strong></summary>
 
 For changes to the board or danger marker in Puzzles, run
 `-Distribution -PuzzleDangerOnly -SourceCommit <sha>` on the signed APK.
@@ -243,7 +243,7 @@ Publish Extent from both receipts and compare the commit and APK hash.
 </details>
 
 <details>
-<summary>Puzzle header, scoring and controls</summary>
+<summary><strong>Puzzle header, scoring and controls</strong></summary>
 
 For changes to the Puzzles header, scoring, or shared controls, run
 `-Distribution -PuzzleUxOnly -SourceCommit <sha>` with `-PuzzleLanguage ro` on
@@ -256,42 +256,42 @@ fingerprints for all six captures on each profile.
 </details>
 
 <details>
-<summary>Openings</summary>
+<summary><strong>Openings</strong></summary>
 
 For changes to Openings, add `-IncludeOpenings` to signed sanity. The runner executes the probe on the same APK after checking game resumption. Publish Extent from the `openings/openings.txt` receipt and use the same commit and APK hash to qualify both reports. [Openings probe](../testing/README.md#openings)
 
 </details>
 
 <details>
-<summary>Compact AI game geometry</summary>
+<summary><strong>Compact AI game geometry</strong></summary>
 
 For geometry changes in the AI game, run `-Distribution -AnalysisOnly -CompactMatchAnalysisOnly -SourceCommit <sha>` on the same signed APK. Publish Extent from `analysis-compact-prepare-ro/analysis-compact-prepare-ro.txt`. Verify a common ID for preparation and resumption in RO and EN, and keep the report, aggregate receipt, and six capture fingerprints under `additionalAndroidChecks.analysis-compact` in the qualification. [Geometry and the compact probe](../testing/README.md#game-and-history)
 
 </details>
 
 <details>
-<summary>Game Review</summary>
+<summary><strong>Game Review</strong></summary>
 
 Use the [Android Game Review qualification procedure](../testing/android/apk-review.md#android-game-review-qualification) for runner flags, phase receipts and Extent publication.
 
 </details>
 
 <details>
-<summary>Analysis board and Elo references</summary>
+<summary><strong>Analysis board and Elo references</strong></summary>
 
 For changes to the Analysis board, use `-ManualAnalysisOnly` during development and `-IncludeManualAnalysis` for signed sanity. Publish Extent from `manual-analysis/manual-analysis.txt` and verify APK identity through `manual-analysis/execution.json`. For changes to the Elo references, keep the three report and TSV replay pairs and verify the calculation with `GameReviewGovernanceTest`. [Analysis board](../testing/README.md#analysis-board) · [Anchor protocol](../board/ai-quality.md#external-anchor-results)
 
 </details>
 
 <details>
-<summary>Shared hints</summary>
+<summary><strong>Shared hints</strong></summary>
 
 For shared hints, run `-Distribution -AnalysisOnly -IncludeManualAnalysis -SourceCommit <sha>`. Publish both Extent reports while the raw directories retain the structure produced by the runner. The three phases share one ID, and the publishers compare the source, APK, and instrumentation fingerprints. Keep these reports as evidence for the affected flows alongside Game Review qualification. [Game and history](../testing/README.md#game-and-history)
 
 </details>
 
 <details>
-<summary>Archived hint evidence</summary>
+<summary><strong>Archived hint evidence</strong></summary>
 
 The hint archive contains the two HTML files and `hint-analysis-execution.json`.
 In `qualification.json`, record the final receipt SHA-256 under
@@ -303,7 +303,7 @@ receipt. Releases without this flow retain their format.
 </details>
 
 <details>
-<summary>Saved and finished game menus</summary>
+<summary><strong>Saved and finished game menus</strong></summary>
 
 For changes to game lists, run the signed probe for both menus. The runner keeps the same installation and resets test data between phases. Qualify both Extent reports separately against the common APK identity. Persistence checks run in `MatchStoreTest`.
 

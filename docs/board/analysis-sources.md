@@ -35,7 +35,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — calculated coaching and catalog knowledge</summary>
+<summary><strong>Legend — calculated coaching and catalog knowledge</strong></summary>
 
 - The diagram describes calculated coaching separately from catalog knowledge.
 - Web runs its pinned engine locally on demand; the Android Stockfish adapter is validated against its own executable and data pins.

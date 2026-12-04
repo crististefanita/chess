@@ -3402,3 +3402,35 @@ testChanges:
     test: ro.atf.chess.ModuleReadmeGovernanceTest#discoversAddedNestedModulesAndIgnoresBuildOutput
     contract: Verify the shared module inventory still discovers nested Maven and Gradle owners while the matrix validates live selectors.
     allowDelete: false
+
+  - id: CHESS-BOLD-LEGEND-GRAMMAR
+    base: "acba59d7e7d611d192b4431cd0d853d99f95d7bb"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#rejectsExpandedMisidentifiedAndUnterminatedSummaries
+    contract: "Reject bare, misidentified, or unterminated titles while preserving the previous legend checks."
+    allowDelete: false
+
+  - id: CHESS-BOLD-LEGEND-FIXTURES
+    base: "acba59d7e7d611d192b4431cd0d853d99f95d7bb"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    test: ro.atf.chess.governance.documentation.DiagramLegendContractTest#acceptsBothLanguagesAndWrappedResponsibilityBullets
+    contract: "Accept the canonical bold title in both editions and preserve the explained ownership bullets."
+    allowDelete: false
+
+  - id: CHESS-BOLD-MARKDOWN-DIAGRAMS
+    base: "acba59d7e7d611d192b4431cd0d853d99f95d7bb"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Use a canonical bold title in the fixture and retain the independent edge, type, and legend checks."
+    allowDelete: false
+
+  - id: CHESS-PROMOTION-GUIDE-OWNER
+    base: "acba59d7e7d611d192b4431cd0d853d99f95d7bb"
+    from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    test: ro.atf.chess.UiPromotionGateTest#authenticatedAdapterRequiresAdmissionBeforeNetworkUse
+    contract: "Require the same preflight order and verify the actual citation to the relocated Android promotion guide."
+    allowDelete: false

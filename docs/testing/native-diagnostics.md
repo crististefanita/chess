@@ -32,7 +32,7 @@ The severity labels below describe the original Native investigation. They are r
 ## Weak opposing replies inside public hints
 
 <details>
-<summary>Witness, open claim and closure criteria — Weak opposing replies inside public hints</summary>
+<summary><strong>Witness, open claim and closure criteria — Weak opposing replies inside public hints</strong></summary>
 
 The new maximum-hint journal `learning-max-hint-20261118`, producer
 `8d564655b554d817fea4e3a04723a538ae5f3864`, records every actual White/Black move
@@ -62,7 +62,7 @@ are separate from the active learning corpus.
 ## Full-review calibration on the admitted corpus
 
 <details>
-<summary>Witness, open claim and closure criteria — Full-review calibration on the admitted corpus</summary>
+<summary><strong>Witness, open claim and closure criteria — Full-review calibration on the admitted corpus</strong></summary>
 
 All five games now retain `review.json`, readable `analysis.json` and a per-game
 README. The added review has its own producer `87ccb91bb169ed95ed7c0dc4b3e58ab67ce7e6df`;
@@ -99,7 +99,7 @@ not measured Elo, and three capped paths have no rating. [Contract and component
 ## Complete-game findings retained as component targets
 
 <details>
-<summary>Witness, open claim and closure criteria — Complete-game findings retained as component targets</summary>
+<summary><strong>Witness, open claim and closure criteria — Complete-game findings retained as component targets</strong></summary>
 
 The two full games (Queen's Gambit and French) and the mating control belong to
 producer `242d6fe21d6fbe625f628cb3f677f9618f588674`: 130 pre-move Hard/maximum-hint
@@ -135,7 +135,7 @@ identities, never newly invented historical pre-move journals.
 ## Evidence and Closure Checks
 
 <details>
-<summary>P1 · Release · mandatory UI evidence</summary>
+<summary><strong>P1 · Release · mandatory UI evidence</strong></summary>
 
 The archive verifier checks declared compact phases, run identity and capture fingerprints. The live CLI accepts the standard component/Game Review fixture and has no input binding a reviewed diff to required extra scopes. A synthetic control reproduces that boundary; it does not invalidate the published APK.
 
@@ -144,7 +144,7 @@ First freeze the reviewed Git base/candidate and derive a deterministic required
 </details>
 
 <details>
-<summary>P1 · Game Review · move classification</summary>
+<summary><strong>P1 · Game Review · move classification</strong></summary>
 
 The actual `GameReview.analyzeLine` preserves all 60 moves and emits no rating for the three capped studies. Nevertheless, `6.e6` in Caro–Kann is labelled `BEST` and White accuracy is 100 while the played root loses 533‰ at H17 and 581.5‰ at H19. Sicilian `5.Nc3` is labelled `BLUNDER` with 0‰ loss at both horizons. Across the three games, three positive labels accompany a large oracle loss and six severe labels accompany less than 10‰ loss at both depths.
 
@@ -153,7 +153,7 @@ Freeze these full-history witnesses before fixing the shared comparison. Check n
 </details>
 
 <details>
-<summary>P1 · Italian · unresolved native-search exchange</summary>
+<summary><strong>P1 · Italian · unresolved native-search exchange</strong></summary>
 
 The targeted last-capture recapture prototype changes the isolated H6 ordering from `…Na5 −154 / …Qg6 −170 cp` to `−80 / −50 cp`. At the leaves it finds `…Qxe5` and `…Nxe5`; both colors and cold, warm, disabled and narrow-window cache probes preserve the local result. Each isolated root has its own allowance; these probes do not certify a complete decision under one combined budget.
 
@@ -164,7 +164,7 @@ Next isolate why closing the exchange changes the complete leader and the three 
 </details>
 
 <details>
-<summary>P1 · Hint · leader, alternatives and opposing replies</summary>
+<summary><strong>P1 · Hint · leader, alternatives and opposing replies</strong></summary>
 
 The Italian and Caro–Kann first-hint regressions remain closed. The Sicilian `…Nc6/…Nbd7` leader defect after `7.f4` is also corrected at completed H5 and 200k; the raw −21/−21 tie is retained. Their mechanism and rejected broad scopes belong to the [AI guide](../board/ai-quality.md#italian-queen-recapture-and-hint-continuity), with permanent component checks. Other queen-pressure positions remain deficient: `validation-039`, a distinct full-history position after `…Qb6`, retains its previous 462‰ first-hint loss.
 
@@ -175,7 +175,7 @@ Preserve the completed Caro and Italian controls, sound sacrifices, exact-cache 
 </details>
 
 <details>
-<summary>P2 · Hint audit · broader transfer</summary>
+<summary><strong>P2 · Hint audit · broader transfer</strong></summary>
 
 The latest round preserves all sixty-four frozen geometric histories. It captures 100 fresh native phases, including the two new queen/bishop branches, and validates 308 new raw requests plus 958 original exact-query projections. Free/forced scores must share one oracle identity; query integrity alone does not permit combining two producers. Preserve original receipt identities and exact-query joins; do not relabel evidence or count overlapping prefixes as independent games.
 
@@ -186,7 +186,7 @@ In that preceding collection, sixteen inspected queen-pressure histories exposed
 </details>
 
 <details>
-<summary>P2 · Puzzles · TalkBack focus in options</summary>
+<summary><strong>P2 · Puzzles · TalkBack focus in options</strong></summary>
 
 Sanity verifies opening the menu, its controls, and progress retention in all six chapters.
 
@@ -195,7 +195,7 @@ With TalkBack active, verify focus on **Flip board**, a swipe to **Main menu**, 
 </details>
 
 <details>
-<summary>P2 · Android · predictive Back gesture</summary>
+<summary><strong>P2 · Android · predictive Back gesture</strong></summary>
 
 Lint validates API protection, and APK 0.13.0 preserves the Hard game on Back on API 28.
 
@@ -204,7 +204,7 @@ Verify predictive Back in the game and Openings on API 33+, including gesture ca
 </details>
 
 <details>
-<summary>P2 · Progress · Android upgrade</summary>
+<summary><strong>P2 · Progress · Android upgrade</strong></summary>
 
 Release 0.12.0 demonstrates process restart for Tactical Training, and a component check shows that extending the catalog preserves the cursor and score. An upgrade check with signed APKs and existing saved data is still needed across two releases with the same identity.
 
@@ -213,7 +213,7 @@ Use the [signed upgrade probe](android/progress-upgrade.md#signed-upgrade-probe)
 </details>
 
 <details>
-<summary>P2 · Puzzle calibration</summary>
+<summary><strong>P2 · Puzzle calibration</strong></summary>
 
 In Mate in 1, median imported ratings rise over the five segments, with some overlap.
 
@@ -223,7 +223,7 @@ Measure time and incorrect attempts before the hint across shuffled positions, t
 
 
 <details>
-<summary>P2 · Documentation · translation safeguards</summary>
+<summary><strong>P2 · Documentation · translation safeguards</strong></summary>
 
 The paired gate checks document inventory, localized headings, structural blocks, link destinations and archived evidence. The new [code quality contract](../code-quality.md) and its source-boundary guard are included in those structural checks. The pair gate still does not inspect paragraph meaning or fenced examples: copied English prose under Romanian headings or a changed command inside the same fence can pass. Keep the explicit semantic review in the [bilingual process](../release/README.md#bilingual-documentation); do not treat structural parity as translation certification.
 
@@ -232,7 +232,7 @@ Add focused negative cases for copied prose, disclosure captions, link captions 
 </details>
 
 <details>
-<summary>P1 · Native Hard · remaining material goals and first WDL losses</summary>
+<summary><strong>P1 · Native Hard · remaining material goals and first WDL losses</strong></summary>
 
 The frozen pre-curation snapshot has 76 unaccepted stages in 50 material exercises after the queen-reply and outside-pawn repairs. The [training-060 correction](engine/puzzles/training-060-curation.md) changes its route length. These remain historical counts; the current refresh above owns 51 incomplete material routes and does not relabel their alternatives as oracle-confirmed errors.
 The previous 79-stage teacher audit remains historical evidence, not a relabeled measurement
@@ -259,7 +259,7 @@ safe promotion with counterexamples; runtime contains no curriculum key or FEN l
 
 
 <details>
-<summary>P2 · Native studies · original FEN draw counter</summary>
+<summary><strong>P2 · Native studies · original FEN draw counter</strong></summary>
 
 `ChessMatch.fromPosition` accepts a board and starts a new zero-clock match; `StudyFen`
 separately preserves FEN clocks for the oracle. It therefore cannot establish native/oracle
@@ -278,7 +278,7 @@ receipts with their real producer; never patch their headers to manufacture pari
 ## Finished-game native losses and frontier controls
 
 <details>
-<summary>Witness, open claim and closure criteria — Finished-game native losses and frontier controls</summary>
+<summary><strong>Witness, open claim and closure criteria — Finished-game native losses and frontier controls</strong></summary>
 
 The current batch uses producer `37c5f65`, not the later Native PVS consumer. English
 ends in 51 plies and Scandinavian in 52, both lost by native Hard to full-strength
@@ -311,7 +311,7 @@ explains original identities and automatic versus claimable draws. Evidence stay
 ## Tactical proof and displayed lines
 
 <details>
-<summary>Witness, open claim and closure criteria — Tactical proof and displayed lines</summary>
+<summary><strong>Witness, open claim and closure criteria — Tactical proof and displayed lines</strong></summary>
 
 Requested on November 19: keep the final verification reply out of the normal hint
 preview when it is only needed to establish the result of an exchange. This requires
@@ -384,7 +384,7 @@ teacher phases under their actual producer, with the reserve receipt retained.
 ## New-opening audit after the French repair
 
 <details>
-<summary>Witness, open claim and closure criteria — New-opening audit after the French repair</summary>
+<summary><strong>Witness, open claim and closure criteria — New-opening audit after the French repair</strong></summary>
 
 The corrected evaluator played a complete Ruy López game, with maximum hints recorded
 before all 55 actual plies, including theory and oracle moves. Native Hard supplied
@@ -431,7 +431,7 @@ producer; do not relabel the previous 55-ply Ruy game as current play.
 ## Scotch winning check and opposing mate
 
 <details>
-<summary>Witness, open claim and closure criteria — Scotch winning check and opposing mate</summary>
+<summary><strong>Witness, open claim and closure criteria — Scotch winning check and opposing mate</strong></summary>
 
 The narrowed source `e4bdd31af382297360e825bb1a47729e20c5cbbc` passed the 106-position
 historical root gate: three changed recommendations, 18 fresh oracle phases, zero
@@ -498,7 +498,7 @@ its existing budgets and evaluation. Evidence: `C:\work\sah\.studii\experiments\
 ## Nimzo public hint witness
 
 <details>
-<summary>Witness, open claim and closure criteria — Nimzo public hint witness</summary>
+<summary><strong>Witness, open claim and closure criteria — Nimzo public hint witness</strong></summary>
 
 The original game `nimzo-indian-hard-black`, producer `3a1b0dbc01da1617d5eca29983f8f86056a7f8e0`,
 records 63 actual plies from the initial board, with Hard and the maximum public
@@ -530,7 +530,7 @@ hint ranking, change search budgets or prove any increase in Hard's Elo.
 ## King's Indian audit after the Nimzo correction
 
 <details>
-<summary>Witness, open claim and closure criteria — King's Indian audit after the Nimzo correction</summary>
+<summary><strong>Witness, open claim and closure criteria — King's Indian audit after the Nimzo correction</strong></summary>
 
 New game `kings-indian-hard-black`, producer `c8247d386bc922aefbc7d7c46838e32fc00c7e96`, reaches actual checkmate at ply 79. Every White/Black move has its pre-move Native Hard calculation and maximum ordinary hint, and every saved move has complete native final review. All 109 offered hints and 568 hypothetical plies were independently graded at H17/H19. There are 45 stable large PV losses, five offered-root losses (three first choices) and 21 weak opposing replies. Seven exposed important-piece endpoints have no stable large oracle loss; Game Review still has five bad recommendations, 40 bad hypothetical review plies, five error labels on small independent losses and one missed large loss. Integrity passes; global chess quality does not.
 
@@ -543,7 +543,7 @@ This is a different opening family, not a paired comparison with the original Ni
 ## Outside-pawn closure and score calibration
 
 <details>
-<summary>Witness, open claim and closure criteria — Outside-pawn closure and score calibration</summary>
+<summary><strong>Witness, open claim and closure criteria — Outside-pawn closure and score calibration</strong></summary>
 
 The training-051 initial choice and pawn-race handoff are complete at the unchanged ordinary
 allowance, with both actual composed games won. The broad geometric discount and rook-cache

@@ -34,9 +34,9 @@ class DiagramLegendContractTest {
     @Test void rejectsEmptyOrStructurallyIncompleteLegends(Checks check) {
         check.same("An empty legend cannot explain a diagram", true,
                 inspect("Legend: scope").contains("7 legend needs explanatory bullets"));
-        for (String tail : List.of("<details>\n<summary>Legend: scope</summary>\n- Owner.",
-                "<details>\n<summary>Legend: scope</summary>\n- Owner.\n## Next",
-                "<details>\n<summary>Legend: scope</summary>\n<details>\n</details>\n</details>")) {
+        for (String tail : List.of("<details>\n<summary><strong>Legend: scope</strong></summary>\n- Owner.",
+                "<details>\n<summary><strong>Legend: scope</strong></summary>\n- Owner.\n## Next",
+                "<details>\n<summary><strong>Legend: scope</strong></summary>\n<details>\n</details>\n</details>")) {
             check.same("A broken or nested legend is rejected", true,
                     MarkdownVisualContract.inspect((diagram() + tail).lines().toList()).stream()
                             .anyMatch(x -> x.contains("legend must close without nested sections")));
@@ -44,9 +44,11 @@ class DiagramLegendContractTest {
     }
 
     @Test void rejectsExpandedMisidentifiedAndUnterminatedSummaries(Checks check) {
-        for (String tail : List.of("<details open>\n<summary>Legend: scope</summary>\n- Owner.\n</details>",
-                "<details>\n<summary>Context</summary>\n- Legend in body.\n</details>",
-                "<details>\n<summary>Legend: scope\n- Owner.\n</details>")) {
+        for (String tail : List.of("<details open>\n<summary><strong>Legend: scope</strong></summary>\n- Owner.\n</details>",
+                "<details>\n<summary><strong>Context</strong></summary>\n- Legend in body.\n</details>",
+                "<details>\n<summary>Legend: scope</summary>\n- Owner.\n</details>",
+                "<details>\n<summary><strong>Legend: scope</b></summary>\n- Owner.\n</details>",
+                "<details>\n<summary><strong>Legend: scope\n- Owner.\n</details>")) {
             check.same("Only a closed, explicit collapsed legend identifies the diagram explanation", true,
                     MarkdownVisualContract.inspect((diagram() + tail).lines().toList()).stream()
                             .anyMatch(x -> x.contains("diagram needs an adjacent collapsed legend")));
@@ -77,7 +79,7 @@ class DiagramLegendContractTest {
 
     @Test void tildeDiagramsNeedTheirOwnMatchingFenceAndLegend(Checks check) {
         String valid = diagram().replace("```", "~~~~")
-                + "<details>\n<summary>Legend: scope</summary>\n- The session owns the decision.\n</details>\n";
+                + "<details>\n<summary><strong>Legend: scope</strong></summary>\n- The session owns the decision.\n</details>\n";
         check.same("Tilde diagrams retain the same schematic legend contract", List.of(),
                 MarkdownVisualContract.inspect(valid.lines().toList()));
         check.same("A shorter fence cannot close the diagram", true,
@@ -86,7 +88,7 @@ class DiagramLegendContractTest {
     }
 
     @Test void checksEveryDiagramWithoutMutatingItsInput(Checks check) {
-        var lines = new ArrayList<>((diagram() + "<details>\n<summary>Legend: scope</summary>\n"
+        var lines = new ArrayList<>((diagram() + "<details>\n<summary><strong>Legend: scope</strong></summary>\n"
                 + "- Owner.\n</details>\n" + diagram()).lines().toList());
         var original = List.copyOf(lines);
         check.same("The second diagram still requires its own explanation", 1,
@@ -95,8 +97,8 @@ class DiagramLegendContractTest {
     }
 
     private static List<String> inspect(String summary, String... body) {
-        return MarkdownVisualContract.inspect((diagram() + "<details>\n<summary>" + summary
-                + "</summary>\n\n" + String.join("\n", body) + "\n</details>\n").lines().toList());
+        return MarkdownVisualContract.inspect((diagram() + "<details>\n<summary><strong>" + summary
+                + "</strong></summary>\n\n" + String.join("\n", body) + "\n</details>\n").lines().toList());
     }
 
     private static String diagram() {

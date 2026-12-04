@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — test owners and reporting boundary</summary>
+<summary><strong>Legend — test owners and reporting boundary</strong></summary>
 
 - Both test populations share one audit implementation and one report-session owner per JUnit root. Existing root-package consumers keep their selectors and parameter types; moved diagram classes have an explicit package migration.
 - The diagram package owns Markdown and legend policy, not game rules. Its public visual inspector is also consumed by the wider documentation scan.

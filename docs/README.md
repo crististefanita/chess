@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — find the owner before choosing evidence</summary>
+<summary><strong>Legend — find the owner before choosing evidence</strong></summary>
 
 - This is a reading and maintenance map, not a build dependency graph.
 - The owner guide connects a claim to current code and the test layer that observes it; unresolved acceptance stays in feedback.

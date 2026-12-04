@@ -11,7 +11,7 @@ The Android instrumentation verifies that replay keeps the measured source board
 | Source viewport and enlarged text | Source board size at three profiles. Signed enlarged run observes each chosen orientation. | [Source-sized replay and enlarged text](#source-sized-replay-and-enlarged-text) |
 | Rotation with the dialog open | Activity recreation while the variant and cursor are visible | [Rotation while replay is open](#rotation-while-replay-is-open) |
 
-For a release, the [UI scope policy](../ui-promotion.md) decides which receipts are required. The [edition catalog](../../../release/README.md#published-release) identifies the actual archived report.
+For a release, the [UI scope policy](ui-promotion.md) decides which receipts are required. The [edition catalog](../../../release/README.md#published-release) identifies the actual archived report.
 
 ## Compact release probe
 

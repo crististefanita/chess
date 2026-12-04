@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — runtime owners and verification boundary</summary>
+<summary><strong>Legend — runtime owners and verification boundary</strong></summary>
 
 - `chess-core` owns chess rules, game state, shared projections, and the pure
   policies consumed by both clients.

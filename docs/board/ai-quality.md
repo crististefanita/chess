@@ -12,7 +12,7 @@
 - **Stockfish recommendations.** The Web AI game and Analysis board use the same exact, source-bound Stockfish MultiPV result (MultiPV 3). They offer at most three legal lines: the best line remains, and a centipawn alternative is shown only within 60 cp and 50 expected-score points; an equal mate-distance line can also remain. The same result drives the selectable move-labeled tabs and replay; changing tabs does not search again. [Projection policy](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Provider policy](../../web/src/main/web/stockfish-analysis.mjs) · [Component contract](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
 
 <details>
-<summary>Current search policies and bounds</summary>
+<summary><strong>Current search policies and bounds</strong></summary>
 
 The opponent levels and hint have separately configured depths and budgets. A search keeps the last depth it evaluated completely. Hard's foreground game search starts with 100,000 additional nodes and can continue to 200,000 with the adaptive policy below. It accepts the final horizon's result only if it keeps the same leading move as the previous depth. If the leader changes, the engine stays with the last complete, stable search unless the bounded [closed-promotion confirmation](#closed-promotion-confirmation) or the [capture-root queen-reply verification](#capture-root-queen-reply-verification) or [outside-pawn confirmation](pawn-race.md) succeeds. The hint attempts up to seven plies, with a bounded two-ply frontier for captures, promotions, or escaping check. A comparison between pawn and piece captures can additionally follow at most two recapture plies when the piece capture permits a checking pawn reply. These visits use the existing comparison allowance; the nominal completed horizon is unchanged. Its completed depth and actual nodes describe the search achieved. In games and lessons, evaluation accounts for piece development, the center, king position, and the bishop pair in addition to material. The weights change according to the remaining material so an active king becomes useful in the endgame. The search checks captures, promotions, and moves that activate pieces first. Tactical tests keep their explicit material or checkmate objective. [Search policy](../../chess-core/src/main/resources/match-ai.yaml) · [Adaptive policy](../../chess-core/src/main/resources/hard-adaptive.yaml)
 
@@ -172,7 +172,7 @@ The Italian losses also reproduce on the prior engine. After the bishop capture,
 The first three Italian probes were rejected before the credit correction documented below; these historical results belong to source `a7e71d9`. The independent foreground Hard check preserved the move and depth on all 24 v1 histories against the prior engine. Five node costs changed, including two reserve uses from 100k to 200k. This sample establishes neither identical cost nor an Elo gain.
 
 <details>
-<summary>Rejected Italian probes and the retained contract</summary>
+<summary><strong>Rejected Italian probes and the retained contract</strong></summary>
 
 | Probe | Local result | Reason for rejection |
 |---|---|---|
@@ -266,7 +266,7 @@ mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" 
   reported with its uncertainty.
 
 <details>
-<summary>Historical Hard6 benchmarks and rejected experiments</summary>
+<summary><strong>Historical Hard6 benchmarks and rejected experiments</strong></summary>
 
 ### Hard6 benchmark before the exact cache
 
@@ -308,7 +308,7 @@ mvn @mavenRepo test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish
 - Paired records, Elo intervals, and playing-style observations from the internal league.
 
 <details>
-<summary>Pairing, conditions, and uncertainty</summary>
+<summary><strong>Pairing, conditions, and uncertainty</strong></summary>
 
 | Matchup | W / D / L / U | Central Elo difference before → after | 95% interval after |
 |---|---:|---:|---:|
@@ -325,7 +325,7 @@ W, D, L, and U denote wins, draws, losses, and unfinished games for the first pr
 - The Git tag retains the 0.7.0 replay and the paired results.
 
 <details>
-<summary>Independent transfer targets and floors</summary>
+<summary><strong>Independent transfer targets and floors</strong></summary>
 
 | Matchup | W / D / L / U | Central Elo difference | Empirical 95% interval |
 |---|---:|---:|---:|
@@ -342,7 +342,7 @@ Hard won all eight Pirc and Benoni games from both sides against Basic and Advan
 - The historical control compares the repetition exit and the choice after replaying 72 plies.
 
 <details>
-<summary>Puzzle results by profile and chapter</summary>
+<summary><strong>Puzzle results by profile and chapter</strong></summary>
 
 The historical replay stops after 72 plies. Hard played `Qc5`, heading toward the third occurrence of the position. At depth 13 with all preceding moves, Stockfish 19 gives `Qc5` 0.00. With history in the search, Hard chooses `Qxf6+`: +6.62 in the restricted search, versus +7.11 for the same move in the unrestricted search. The WDL loss is 0‰. Hard completes depth 5 in 12,557 additional nodes, below the unchanged 44,000 cap. [Control position and moves](../../atf-tests/src/test/resources/alekhine-conversion.yaml)
 
@@ -427,7 +427,7 @@ A more aggressive sort of all root moves by captures and activity also scored 19
 - The external anchor measures performance under the documented Stockfish configuration.
 
 <details>
-<summary>Stockfish conditions, estimates, and study limits</summary>
+<summary><strong>Stockfish conditions, estimates, and study limits</strong></summary>
 
 On the 0.9.0 source, three sessions used the same 12 positions with colors reversed, for 24 games per profile per session. Stockfish 19 stayed at `UCI_Elo 1500`, one thread, and a request for 6,000 nodes per move. The cap stayed at 160 plies, and the Chess profiles retained their budgets.
 
@@ -504,7 +504,7 @@ The interval resamples the 12 openings as independent units and treats each unfi
 - The fixed opening set records hint quality before and after repertoire verification.
 
 <details>
-<summary>Game Review positions and checks</summary>
+<summary><strong>Game Review positions and checks</strong></summary>
 
 On the same 12 starting positions, the average hint loss against Stockfish at depth 13 fell from 127.3‰ to 73.0‰ and then to 23.4‰ after checking the repertoire. Cases of at least 150‰ fell from five to two and then to zero. Hard has the same result of 23.4‰ and zero large losses. In the Pirc, `…Bg7` replaces `…Bd7` (296‰ loss), and in the Benoni, `…d6` replaces `…Qa5` (299‰). Both replies match Stockfish's first choice in these positions. The test governs total loss, large-loss cases, and the node cap. [League positions](../../atf-tests/src/test/resources/ai-league.yaml)
 
@@ -515,7 +515,7 @@ On the same 12 starting positions, the average hint loss against Stockfish at de
 - The fixed suite verifies legal taught moves and compares Hard and the hint against Stockfish in positions from the lessons.
 
 <details>
-<summary>Opening coverage, gates, and observed scores</summary>
+<summary><strong>Opening coverage, gates, and observed scores</strong></summary>
 
 The Stockfish suite confirms the legality of all taught moves and checks Hard and the hint in one position from each lesson. The UCI sequences are pinned in YAML. Governance checks lesson coverage, both colors to move, and whether every sequence matches the taught line. Extent shows the Chess and Stockfish moves and both scores for each case. Quality gates use average loss and the number of cases with a loss of at least 150‰. [Positions and thresholds](../../atf-tests/src/test/resources/opening-ai-benchmark.yaml)
 
@@ -533,7 +533,7 @@ In the Italian Game, the hint changed from `Bd6` to `Nf6`, and loss fell from 17
 - Move choice and display error are measured separately with distinct metrics.
 
 <details>
-<summary>External ratings and confidence bounds</summary>
+<summary><strong>External ratings and confidence bounds</strong></summary>
 
 In the Advance French after `5.Nf3`, Hard switched from `…Qa5` to `…cxd4`. Loss dropped from 277‰ to 21‰ relative to Stockfish 19's `…Nge7`. Across the existing openings set, Hard's average loss fell from 59.5‰ to 19.1‰ and every loss was below 150‰. The six extra French and Scotch positions have an average loss of 39.7‰ and a maximum of 127‰.
 
@@ -548,7 +548,7 @@ When the three-ply correction reverses the sign of the two-ply evaluation, the b
 - The first expansion provides historical control values for the four profiles.
 
 <details>
-<summary>First expansion by holdout and profile</summary>
+<summary><strong>First expansion by holdout and profile</strong></summary>
 
 | Profile | Same move as Stockfish, before / after | Average loss, before / after | Large losses, before / after |
 |---|---:|---:|---:|
@@ -566,7 +566,7 @@ After calibrating Hard, its average loss on the mixed suite dropped from 11.7‰
 - Hard reuses completely searched lines within the configured capacity.
 
 <details>
-<summary>Exact-cache policy and measurements</summary>
+<summary><strong>Exact-cache policy and measurements</strong></summary>
 
 We enabled reuse of completely searched lines only for the Hard opponent. The entry uses the position key, including side to move, castling rights, and legal en passant capture, along with plies remaining, distance from the root, evaluation objective, and tactical extension. Keeping the distance prevents a mate score from being reused with a different value. The cache accepts only exact results and excludes alpha-beta cutoffs and incomplete results as oracles for another branch. Basic, Advanced, hint, bar, and game review searches keep their existing paths.
 
@@ -592,7 +592,7 @@ The app's configured benchmarks come from the source preceding Hard6 search. Ver
 - The prototype failed the mate-in-three parity requirement and stayed outside the app.
 
 <details>
-<summary>Paired games and conversion evidence</summary>
+<summary><strong>Paired games and conversion evidence</strong></summary>
 
 The figures below describe a separate TMP prototype. The app keeps only exact lines and excludes alpha-beta bounds from both storage and reuse. Promotion was rejected because using fewer nodes in Mate in 2 cost one solved position in Mate in 3. Cite these results only when discussing the prototype.
 
@@ -611,7 +611,7 @@ Against the live version, the prototype recorded 11 wins, 4 draws, and 9 losses 
 - External calibration records the source, result distribution, and uncertainty.
 
 <details>
-<summary>Checks at the same root horizon</summary>
+<summary><strong>Checks at the same root horizon</strong></summary>
 
 Source `0e6a62f` played 216 games in three series against Stockfish 19 at `UCI_Elo 1500`, one thread, a request for 6,000 nodes per move, and at most 160 plies. We used the calibration protocol's 12 openings with colors reversed. The 95% intervals resample openings, and games still active at the cap contribute between zero and one point.
 
@@ -630,7 +630,7 @@ Advanced with 10,000 additional nodes and four plies played another 72 games und
 - The candidate improved the fixed tactical positions and the paired games measured its broader impact.
 
 <details>
-<summary>Hard candidate coverage and checks</summary>
+<summary><strong>Hard candidate coverage and checks</strong></summary>
 
 In the Sicilian position from the fixed suite, the four-ply search chooses `Nxe5` and sees the reply. At five plies it searches `Nc3` and moves the same capture to the end of the variation. The prototype retained the even-depth ranking when the odd-depth leader deferred the capture to the horizon.
 
@@ -645,7 +645,7 @@ The comparison of the hint and Hard over 12 openings shows cumulative losses of 
 - The checks measure move equivalence and cost before accepting a search change.
 
 <details>
-<summary>Historical gates and controls</summary>
+<summary><strong>Historical gates and controls</strong></summary>
 
 Accepting a proved mate at the final depth regardless of the previous leader preserved every puzzle score. Across 24 games, every color-reversed pair produced the same move sequence, and the head-to-head ended with 9 wins, 6 draws, and 9 losses. The prototype stays in TMP.
 
@@ -658,7 +658,7 @@ Reusing positions generated to order checks preserved move choice, depth, and no
 - The larger budget remains an experiment with separate strength and latency evidence.
 
 <details>
-<summary>Search progress and comparison set</summary>
+<summary><strong>Search progress and comparison set</strong></summary>
 
 At six plies and 88,000 additional nodes, Hard recorded 34 wins, one draw, 19 losses, and 18 unfinished games across 72 games against Stockfish 19. The estimate is 1573 Elo (1432–1798), compared with 1534 (1396–1672) at 44,000. Mate in 3 rose from 194 to 198/200. The other five categories kept their scores. Average nodes in Tactics rose from 29,626 to 45,761. Across ten fixed positions, average loss stayed at 45.9‰, with one large loss in the Sicilian.
 
@@ -671,7 +671,7 @@ Resampling pairs by opening, with half a point for each unfinished game, estimat
 - The paired evidence supports a selective Basic depth under its existing node policy.
 
 <details>
-<summary>Basic depth policy and controls</summary>
+<summary><strong>Basic depth policy and controls</strong></summary>
 
 We played 72 games per variant, in three sessions, against Stockfish 19 with `UCI_Elo 1500` and a request for 6,000 nodes per move. We used the same 12 openings with reversed colors and a 160-ply cap. W, D, L, and U denote Basic's wins, draws, losses, and unfinished games.
 
@@ -693,7 +693,7 @@ The exception for check estimated 1253 Elo over another 72 games on 12 different
 - The change is evaluated against fixed moves, chapter floors, and independent positions.
 
 <details>
-<summary>Hard recapture search and transfer</summary>
+<summary><strong>Hard recapture search and transfer</strong></summary>
 
 The first check tried a single recapture on the square of the last capture at the search horizon, charging nodes against the 44,000 cap. Positions in check retain the baseline evaluation, and the cache includes the recapture square. The technique applies selective depth to material exchanges. [Variable-depth search](https://ijcai.org/proceedings/1983/183)
 
@@ -714,7 +714,7 @@ Restricting the search to recaptures after Hard's last move passed the fixed set
 - The catalog solver receives the objective and proves mate against all legal defenses.
 
 <details>
-<summary>Acceptance conditions and objective results</summary>
+<summary><strong>Acceptance conditions and objective results</strong></summary>
 
 `HardQuestSolver` receives the position and the objective. For mate it searches at one, three, and five plies in succession, tries checks first, and retains quiet moves. An attacking move is proved only if every legal defense allows the continuation. The table holds exact results for the position and plies remaining. The cap is 100,000 nodes, and exhausting it produces a distinct result without a solution. For material, the same three-ply minimax evaluation requires a unique key move and a forced gain of at least 200 cp. [Proof search in game trees](https://research.tilburguniversity.edu/en/publications/proof-number-search-2/)
 
@@ -737,7 +737,7 @@ Reserving 5,000 nodes of the 44,000-node budget for proof led to 199/200 in Mate
 - The controls verify legal move counts, choice parity, and evaluation changes under the fixed budget.
 
 <details>
-<summary>Search cost and repertoire checks</summary>
+<summary><strong>Search cost and repertoire checks</strong></summary>
 
 The engine retains king positions when applying a move. Check detection starts from the king, checks short-range attacks, and stops at the first piece along each ray. Directions and attacks still use the rules loaded from YAML. At four plies, the four control positions produced 197,281, 4,085,603, 43,238, and 2,103,487 continuations, matching Stockfish 19. The component test checks a quick subset of the same positions. [Stockfish perft positions](https://github.com/official-stockfish/Stockfish/blob/sf_19/tests/perft.sh)
 
@@ -758,7 +758,7 @@ The fixed Stockfish gate passed with 10/10 exact matches, average loss of 0‰, 
 - The 12-opening comparison reverses colors and reports the interval alongside the estimate.
 
 <details>
-<summary>Controlled changes and independent results</summary>
+<summary><strong>Controlled changes and independent results</strong></summary>
 
 Each row covers 24 games against Stockfish 19 at `UCI_Elo 1500`, one thread, 6,000 requested nodes per move, and both colors. The record gives wins, draws, losses, and unfinished games.
 
@@ -780,7 +780,7 @@ The head-to-head on 12 other openings gave the 88,000-node candidate 13 wins, tw
 - Hard can retain an immediate pawn capture when a complete odd-depth line only defers the same capture.
 
 <details>
-<summary>Pawn-capture policy, league, and score</summary>
+<summary><strong>Pawn-capture policy, league, and score</strong></summary>
 
 When the even depth ranks an immediate pawn capture first, Hard can keep that result if the odd-depth line favors a quiet move and only captures the same pawn on the final ply. The conditions require at least equal material along the immediate-capture line, a complete horizon for both variations, and the pawn remaining on the same square until it is captured. A proved mate takes precedence. The rule applies in ordinary Hard search outside the repertoire and the rook-endgame search. The `hard-horizon.preserve-pawn-capture` key lets you disable it for A/B tests. [YAML policy](../../chess-core/src/main/resources/match-ai.yaml)
 
@@ -812,7 +812,7 @@ Each profile has 12 games against the same anchor. Basic and Advanced use the ca
 - The exchange check compares independently searched moves and is assessed on fixed positions and paired games.
 
 <details>
-<summary>Exchange policy, regressions, and results</summary>
+<summary><strong>Exchange policy, regressions, and results</strong></summary>
 
 Hard starts with the normal ranking. In a position with equal material and no check at the root, it can check a pawn capture that leads at three plies with an apparent gain of at least two pawns when a different move leads at four plies and the next iteration provides no acceptable result. The comparison searches the two moves separately at the same depth, with up to two plies for captures, promotions, and escapes from check. The capture moves ahead only when both checks complete, its score is better, and the line gains at least one pawn of material. The `hard-horizon.pawn-exchange-nodes` reserve uses up to 7,000 of the 44,000 additional nodes. Set it to zero to disable it. [YAML policy](../../chess-core/src/main/resources/match-ai.yaml)
 

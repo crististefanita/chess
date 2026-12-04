@@ -9,7 +9,7 @@ Select the smallest native phase that answers the change. The instrumentation ow
 Reserve an emulator for contracts that require Android. For release qualification, match the native receipts to the candidate APK and device.
 
 <details>
-<summary>Setup, phase receipts, and negative checks</summary>
+<summary><strong>Setup, phase receipts, and negative checks</strong></summary>
 
 - Chess Lab supports API 26 and later. The game and lessons use system navigation on API 26–32 and the platform callback from API 33.
 - After a Hard move, the analysis probe sends the Android Back command and checks that the menu reopens with the game preserved. Lint checks APK APIs and resources.
@@ -56,7 +56,7 @@ Use the [compact Android replay probe](android-replay.md#compact-release-probe) 
 ## TalkBack probe
 
 <details>
-<summary>Checks and limits — TalkBack probe</summary>
+<summary><strong>Checks and limits — TalkBack probe</strong></summary>
 
 1. Enable TalkBack on the emulator. In **Mate in 1**, open **Hint**, then **Show move**. Touch the side to move and swipe right twice through emulator touch input. After each gesture, capture the Android `TYPE_VIEW_ACCESSIBILITY_FOCUSED` event and the frame with the focus. Repeat after **Flip board**. [Emulator touch input](https://developer.android.com/studio/run/emulator-console)
 2. Use a deterministic position with Black to move and a black queen on d8, then navigate to h4 with either color at the bottom. Record the current device, API, focus events, and captures in the Extent run. Do not reuse a result from another run.

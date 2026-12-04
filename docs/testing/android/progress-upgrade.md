@@ -20,7 +20,7 @@ Puzzle progress follows chapter and puzzle IDs when a catalog changes. Start wit
 ## Historical upgrade notes
 
 <details>
-<summary>0.9.0 to 0.10.0 evidence described by the original guide</summary>
+<summary><strong>0.9.0 to 0.10.0 evidence described by the original guide</strong></summary>
 
 - On the upgrade from 0.9.0 to 0.10.0, `mate-008` reopened at `23/500`, with two solves and 20 points. It was ranked third in the old catalog.
 - The Android phase for a restart on the same version checks rank 3 for the data prepared in that version. An upgrade probe verifies the stored ID and its rank in the new YAML.

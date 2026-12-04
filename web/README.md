@@ -11,7 +11,7 @@ Stored opening references remain separate from live Web Stockfish searches. [Sou
 - [Feedback on Web–Android flows](../docs/feedback/web-parity.md) tracks open issues.
 
 <details>
-<summary>Resource generation and worker portability</summary>
+<summary><strong>Resource generation and worker portability</strong></summary>
 
 The Web build compiles the Java 17 engine with TeaVM 0.15.0 into an ES module. The worker runs the rules, catalogs, local match, and analysis commands.
 
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · From the engine to both applications</summary>
+<summary><strong>Legend · From the engine to both applications</strong></summary>
 
 - Gradle bundles the YAML resources in the APK. The native adapter renders
   through Android `View` and wires `MatchStore` to app preferences.
@@ -95,7 +95,7 @@ MatchCaptures supplies the top and bottom capture rows from the selected history
 Each new AI match draws one display name from the shared roster that is not already assigned to another active AI match, independently of difficulty. The name is stored in that match's checkpoint; Saved and Finished rows, reloads, continuations, and both adapters keep the same identity. Old checkpoints retain their established level-based names. The APK and Web show the opponent's name with **AI + level** beside that player's captured pieces and in Saved/Finished rows, while the profile name appears beside the human captures. In compact windows both fit within the reserved seat row; wider windows stack each name above its captures. With the evaluation rail visible, the seat content follows the same board-column offset. The rows stay mounted through flip, history, and reload, so their content never changes the board's square position. Long names truncate visually but remain complete in the accessible label and title.
 
 <details>
-<summary>Setup, local preferences, and reload probe</summary>
+<summary><strong>Setup, local preferences, and reload probe</strong></summary>
 
 - **New game vs computer** opens the same choices as Android, with White, Black, or Random and the three Native levels or Stockfish Lite. Each adapter stores the selected engine, color and opponent name in the checkpoint. Concurrent matches keep distinct names across resume and browser refresh; legacy checkpoints restore as Native.
 - The browser saves the current turn before displaying the move and schedules a search after the 650 ms pause when automatic replies are enabled. After reload, the position and saved automation determine whether an AI reply follows.
@@ -180,7 +180,7 @@ the rendered comparison. [Size verification](../docs/testing/README.md#opening-t
 The lists separate active slots from archived results. The selected ply and continuation depend on which list opened the match.
 
 <details>
-<summary>Storage, history, and browser proof</summary>
+<summary><strong>Storage, history, and browser proof</strong></summary>
 
 - **Saved games** shows only active matches. **Finished games** shows only archived results.
 - Both lists use `MatchStore` and keep at most ten entries each, newest first. The UI displays the date, ply count, and profile; AI rows retain the opponent's chosen name and level.
@@ -250,7 +250,7 @@ For the public destination, pass the URL from the README as the last Node argume
 Selecting a point on the graph selects the same ply on the board and in the list. The 185-ply fixture checks that late moves remain reachable.
 
 <details>
-<summary>Long game fixture and browser check</summary>
+<summary><strong>Long game fixture and browser check</strong></summary>
 
 - The board and controls stay fixed, and the report scrolls separately, as in the APK. The graph uses White's score, a neutral axis, a marker for the selected position, and the same touch calculation as Android.
 - A touch selects the same ply on the board, in the move list, and in the archive bookmark. Web and Android draw the pieces from the same Staunton outlines.
@@ -357,7 +357,7 @@ The AI match menu uses the same command projection as Android. Verify shared mat
   Escape and outside dismissal close the panel, with focus restored on request.
 
 <details>
-<summary>Mocked commands, browser flows, and Extent</summary>
+<summary><strong>Mocked commands, browser flows, and Extent</strong></summary>
 
 - The menu follows the APK's `MatchControls`. **Analysis board** opens at the displayed position. **Game review** is available at the end and during play when **AI analysis for a new game** was enabled and the game has moves. History retains navigation actions. An accepted draw and a confirmed resignation keep the same ID in the archive. If the AI declines an offer, the match continues from the same position.
 

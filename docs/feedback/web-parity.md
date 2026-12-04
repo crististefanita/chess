@@ -34,7 +34,7 @@ browser evidence collection.
   separately at the same budget. Test cancellation and slot changes during calculation.
 
 <details>
-<summary>Screen reader speech and focus</summary>
+<summary><strong>Screen reader speech and focus</strong></summary>
 
 **Game Review · Web.** NVDA 2026.3.1 repeated the position and score in RO in the previous release. The graph now uses one accessible value with position and score. The component covers repeated updates, and Extent rejects a Web receipt with a duplicate description. Confirm speech on the corrected build in RO and EN. Keep focus on the graph between two plies with different scores and verify it returns to the trigger after **Why?**. [Screen reader](../../web/README.md#screen-readers-in-game-review)
 

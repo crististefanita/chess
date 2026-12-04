@@ -42,7 +42,7 @@ See [analysis sources and selectable lines](analysis-sources.md) for the Stockfi
 - **Lesson hint.** The first reveal marks the source square. **Show move** adds the destination for the authored move.
 - **Play from here.** Browsing freezes the pending reply and prevents live play. Explicit replay from history preserves the selected prefix and lets the learner play its next move again.
 
-Select the JVM method for the affected behavior and find its exact rows under **TEST BODY → Assertions** in the original Extent report. The focused fixture uses four authored plies and checks at most three. For rendered controls and lifecycle evidence, see [platform qualification](../testing/ui-promotion.md).
+Select the JVM method for the affected behavior and find its exact rows under **TEST BODY → Assertions** in the original Extent report. The focused fixture uses four authored plies and checks at most three. For rendered controls and lifecycle evidence, see [platform qualification](../testing/android/ui-promotion.md).
 
 <!-- chess-pair: example -->
 ```text

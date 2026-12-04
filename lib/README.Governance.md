@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — implementation and policy ownership</summary>
+<summary><strong>Legend — implementation and policy ownership</strong></summary>
 
 - Source inventory admits exact local inputs; missing required roots fail.
 - The library parses input and returns typed facts or diagnostics.
@@ -42,7 +42,7 @@ The [test POM](../atf-tests/pom.xml) selects Governance Kit and neutral Core c6 
 The [PowerShell adapter](../release-tools/scripts/ReleaseWorkspace.ps1) validates selected runtime sidecars against the manifest before launching Java. Missing, changed or stale ATF sidecars fail with a rebuild hint. It does not fall back to consumer test classes.
 
 <details>
-<summary>Run the focused shared-library controls</summary>
+<summary><strong>Run the focused shared-library controls</strong></summary>
 
 Use a complete JDK 21, Maven and an owned external temporary directory. Resolve dependencies normally before selecting offline mode.
 
@@ -59,7 +59,7 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,Platform
 ## Deliberate local boundaries
 
 <details>
-<summary>Existing edition-specific Java</summary>
+<summary><strong>Existing edition-specific Java</strong></summary>
 
 The adoption preserves four pre-existing localized Java deltas; the new shared adapters are identical in both editions.
 
