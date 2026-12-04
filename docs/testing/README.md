@@ -166,27 +166,13 @@ Use the exact method and Extent assertion labels in the feature guide. [Game flo
 
 ## Test changes against a Git baseline
 
-- Compare the change against the reviewed commit's full SHA. Use a Git worktree in TMP with the required history.
-- The check reads HEAD, the index, and the working files separately. A move appears as deletion of the old path and addition of the new path.
-- The check also covers edits within a test.
-
-| Change | Requirement |
-|---|---|
-| Independent addition | Add it to the appropriate inventory and suite. |
-| Edit to a test, resource, or selector | Record a control with the baseline, exact path, contract, and the method that checks it. |
-| Deletion or move | Explicit deletion approval and a replacement test in a separate file. |
-| Move from Android to the JVM | The method moves to the component suite, and the control identifies the retained native probe. |
-
-- In the [testChanges register](test-changes.yaml), add a control for each affected existing path. Specify the ID, baseline, source path, replacement path, exact class and method, retained contract, and permission to delete.
-- When moving a native check, add the path and stable label of the retained Android check. The reviewer confirms assertion equivalence and keeps Android evidence for gestures, rendering, Android data, or an actual restart.
-- The Git check verifies selection, executes the JVM method, and confirms the reference to the native control.
+Use the [test change register guide](../governance/ATF_Test_Changes_Baseline.md#reviewing-a-change) to review the protected diff, choose the smallest proof and fill in the [YAML control](test-changes.yaml).
 
 ```powershell
 mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
 ```
 
 - Set reviewBase to the full SHA of the common ancestor chosen for review and testChangeExtent to a fresh HTML path in TMP. The test archives the decision and writes a separate Extent report for the executed methods.
-- A new baseline requires reconciling the register. Remove the entry when the baseline revision already includes the change.
 - The distribution preflight accepts the receipt for a clean Git candidate and a distinct baseline. [Preflight](../release/README.md#qualification-and-publication)
 
 ## Extent Reporting
