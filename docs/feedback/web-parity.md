@@ -12,14 +12,9 @@ Registrul urmărește diferențele rămase între APK și Web.
 
 **P2 · Acceptare MultiPV randată pe versiunea curentă.** Corecția adâncimii complete și a rădăcinilor distincte este livrată, nu în așteptarea publicării. Ediția 0.18.0 păstrează contractele Web compilate; runtime-ul publicat cu octeți verificați este identificat de [responsabilul Lite](../../release/0.18.0/reports/README.md). [Observația MCP anterioară](https://github.com/crististefanita/chess/blob/c2be15f62c0132ff4b946b44a8b16a6c428db1fd/release/0.17.1/reports/web-mcp-observation.json) dovedește trei taburi din poziția inițială pe runtime-ul ei, nu contextul ulterior exact `1.e4 c5`. Rămâne deschisă numai captura compactă RO/EN a alegerii variantei, cu identitatea runtime-ului curent servit. Nu redeschideți defectul de agregare implementat.
 
-## Ce preluăm din J4
+## Transport Web și dovezi
 
-Card Table Browser 0.2.0 și JAR-ul său de teste oferă contracte pentru
-masa de cărți. O extracție J4/Chess are sens pentru un utilitar independent
-de joc, dacă proba identifică un consumator în fiecare proiect, un API
-stabil și codul duplicat care poate fi eliminat. Candidații sunt
-transportul cu revizii și colectarea dovezilor din browser.
-[Pachetele Card Table Browser 0.2.0](https://github.com/crististefanita/atf_j4/tree/3d2b7b11eedd6aadd48a82fd7858ef195e21f12e/atf-ui-browser/lib)
+Transportul bazat pe revizii și colectarea dovezilor din browser aparțin contractului Web Chess. Calificați schimbările în componentele responsabile cu revizia cererii și dovada originală din raport. Raportați la ATF J0 o lacună reutilizabilă cu proba eșuată și coordonata exactă a bibliotecii. [Testarea Chess](../testing/README.md)
 
 ## WEB-01 · Motor și contract de aplicație
 
@@ -57,7 +52,7 @@ de schimbarea contractului actual fără salturi.
 
 ## WEB-03 · Componente și E2E pe contractul comun
 
-**Limita distribuției.** Chess consumă perechile JAR/POM publicate J0 Reporting și Test Kit. `atf-ui` și `atf-debug-ui` din J1 sunt module sursă; copierea unui JAR necalificat în Chess ar ascunde proveniența. Dacă după această probă locală este nevoie de un adaptor browser reutilizabil, cerem proprietarului J1 un pachet binar versionat și acceptare la consumator; un contract neutru Reporting defect se raportează separat proprietarului J0, cu raportul eșuat și coordonata exactă.
+**Limita distribuției.** Chess consumă perechile JAR/POM publicate de ATF J0 pentru Reporting și Test Kit. La raportarea unei probleme Reporting comune, transmiteți ownerului coordonata bibliotecii și raportul original al componentei care a eșuat.
 
 **P2 · Dovezi pereche ale adaptoarelor.** Antetul comun și cursorul unic au deja cazuri comune de componentă. Lipsește o recepție randată reutilizabilă pentru aceeași poziție sursă, variantă, cursor și secvență Înapoi pe APK și Web. Motorul Web mai vechi păstrat nu trebuie prezentat ca paritate cu un motor nativ mai nou.
 

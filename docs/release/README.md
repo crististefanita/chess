@@ -76,7 +76,7 @@ $work = 'C:\work\sah\.studii\release-sync'
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
 ```
 
-Spațiul de lucru trebuie să existe. Adaptorul citește versiunile fixate pentru Governance Kit și Core și include bibliotecile necesare la rulare copiate de Maven. `PublishedReleaseArchiveTest` rulează offline, cu aserțiuni auditabile pentru README depășit, tag mutat, APK trunchiat, Extent modificat, dovadă de download lipsă și destinații nesigure. Preluăm granița de livrare locală verificată din Whist, fără să cuplăm schemele celor două jocuri sau să calificăm implicit sursele checkout-ului.
+Spațiul de lucru trebuie să existe. Adaptorul citește versiunile fixate pentru Governance Kit și Core și include bibliotecile necesare la rulare copiate de Maven. `PublishedReleaseArchiveTest` rulează offline, cu aserțiuni auditabile pentru README depășit, tag mutat, APK trunchiat, Extent modificat, dovadă de download lipsă și destinații nesigure.
 
 ## Documentație bilingvă
 

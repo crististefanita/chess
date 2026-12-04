@@ -80,3 +80,9 @@ rezultatul comenzilor. [Calificare](../release/README.md#calificare-și-publicar
 - [Matricea executabilă](../../atf-tests/test-matrix.md) leagă modulele de executori. TestMatrixGovernanceTest verifică proprietarul, nivelul, selectorul și linkul direct. Descoperă testele explicite fără să deschidă Android sau browserul.
 
 [Registrul local al schimbărilor de teste](ATF_Test_Changes_Baseline.md).
+
+## Documentație autonomă a proiectului
+
+Documentați comportamentul Chess, comenzile, selectorii și traseele probelor în ghidurile Chess. În spațiul ATF, folosiți ATF J0 ca referință externă pentru contractele, coordonatele și proveniența bibliotecilor comune. Citați documentația tehnică a sursei care deține o dependență sau o specificație.
+
+Suita de guvernanță verifică referințele Markdown active către alte depozite de proiect ale aceluiași owner. [Testul de autonomie a documentației](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)

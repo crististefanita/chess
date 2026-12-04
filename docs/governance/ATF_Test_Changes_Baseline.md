@@ -3426,7 +3426,3 @@ testChanges:
 La mutarea din Android în JVM, comparați aserțiunile vechi cu cele noi. Păstrați proba Android pentru comportamentul care cere un dispozitiv sau un emulator, inclusiv gesturi, randare, date Android și restart de proces.
 
 `CHESS-NATIVE-HARD-ALEKHINE-ORACLE` leagă schimbarea sursei de o probă de componentă pentru poziția exactă și cele două adâncimi Stockfish. Ghidul de diagnostic consemnează rezultatul măsurat. [Diagnosticul Native Hard](../testing/native-diagnostics.md#diagnosticul-căutării-în-alehină)
-
-## Formatul comun
-
-J1 păstrează baza revizuită, căile exacte, motivul și comanda probei. Whist urmărește diff-ul revizuit prin proba originală până la calificarea release-ului. Chess aplică același traseu cu schema YAML locală și runnerul JUnit. [Controalele J1](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) · [Traseul probei în Whist](https://github.com/crististefanita/whist/blob/main/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow)
