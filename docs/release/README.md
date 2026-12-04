@@ -23,22 +23,36 @@ flowchart LR
 <summary><strong>Legend — candidate identity, qualification and publication</strong></summary>
 
 - The gate reconciles the candidate and required evidence; a successful build or existing report alone does not qualify a release.
-- RAG selects affected checks and documentation, while the immutable EN/RO pair gate checks the reviewed editions.
+- RAG suggests affected checks and guides. The pair gate verifies the reviewed editions, and ReleaseGate derives the required UI evidence from the Git diff.
 - The procedure below owns signing, installation exceptions, access verification and the exact publication sequence.
 
 </details>
+
+## Checks selected from the reviewed diff
+
+Pin the candidate commit and its full reviewed ancestor. Use the same pair for the Git diff, the test-change review and promotion. Read both sides of a rename.
+
+| Need | Selection | Evidence owner |
+|---|---|---|
+| Documentation update | Review the changed guides in both editions and run the documentation pair gate. | [Bilingual documentation](#bilingual-documentation) |
+| Protected existing test change | Run `TestChangeReview` against the exact base and path. Its control names the JVM proof method. | [Test-change register](../governance/ATF_Test_Changes_Baseline.md#recorded-controls) |
+| Game, engine or corpus change | Use the smallest owner selector first. Enable external AI probes for the affected contract and record their inputs. | [Test matrix](../../atf-tests/test-matrix.md) · [AI evidence](../board/ai-quality.md#checks-for-every-change) |
+| Android, Web or shared presentation change | Use the mandatory compact scopes derived by `ReleaseGate` from the reviewed paths. | [UI scope policy](../testing/android/ui-promotion.md#scope-policy) |
+| Release of the distribution APK | Run preflight, `ChessComponentSuite` and signed Game Review. Bind component and native proof to one qualification run and the exact APK. | [Promotion request](../testing/android/ui-promotion.md#receipt-contract) |
+
+Additional UI scopes follow the diff. Preflight and the component/native release baseline apply whenever the distribution APK is promoted.
 
 ## Qualification and Publication
 
 Check the available version in the README from `origin/main`. If the local branch contains parallel work, start the candidate from `origin/main` in TMP and transfer only the files reviewed for the release.
 
-1. Investigate the changes from the latest tag and run `ReleaseRag` with the modified paths. Open the cited documents and record the risks, affected suites, and acceptance criteria.
+1. Pin the reviewed ancestor and candidate. Use [the selection rules above](#checks-selected-from-the-reviewed-diff) to review affected owners, risks and checks.
 2. Select the version from the 0.x series. A fix increments the patch, and a new feature or contract change increments the minor version. Align `versionName`, `versionCode`, the Maven version, and the APK name. In `release/index.json`, `currentVersion` is the current release, and `versions` contains the current release followed by one previous release for comparison. The candidate remains separate until publication. [Release catalog](../../release/README.md)
 3. Update the notes and affected guides on both branches. Move confirmed rules from feedback into the owning guide. In `main` use **Game** and **Published Release**. In `main_RO` use **Jocul** and **Ediția publicată**. Place the APK and browser links under the play heading in that order. Place the GitHub notes below the architecture. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
-4. Create the candidate commit in a clean Git worktree in TMP. Declare the SHA of the review baseline, a distinct ancestor of the candidate. Run DocumentationGovernanceTest, ReleaseGovernanceTest, ExtentGovernanceTest, TestChangeReview, and ReleaseGate preflight before signing. Keep the reports and Git review receipt. Enable the AI probes when the diff affects the engine or corpus. [JVM suites](../testing/README.md#jvm-suites) · [Test changes](../testing/README.md#test-changes-against-a-git-baseline)
-5. Load the identity by dot-sourcing `release-tools/scripts/Initialize-J7Signing.ps1`; an existing encrypted project record is detected automatically. For a new key after a published release, use `-StartNewIdentity` explicitly. The script rejects implicit rotation and protects the key with ACL and DPAPI. Build the APK and Android tests with Gradle, then verify the signature, `versionCode`, and compatibility through `release-tools/scripts/verify-signing-continuity.ps1`. Run the flow that covers the change on the emulator and keep the installed APK hash and Extent report. If the signing identity changed and the emulator still has the old release, preserve the installation containing valuable data. A sanity APK with a different `applicationId` supplies supplementary evidence and cannot qualify the distribution binary.
-6. Run `ChessComponentSuite` and Game Review sanity under the same qualification ID. Bind the raw receipts and Extent files in the [schema-1 promotion request](../testing/android/ui-promotion.md#receipt-contract) and run [qualification](../testing/android/ui-promotion.md#commands). Check the expandable comparisons and captures for their steps in Extent. For a change to Opening theory or **Why?**, add the compact probe at a 1.3× font scale in RO and EN for the same APK and commit. [Shared replay](../testing/android/android-replay.md#compact-release-probe) [Extent audit criteria](../testing/README.md#extent-reporting)
-7. After signing and qualification, push the candidate tag without rewriting history and publish the GitHub asset. Keep `currentVersion`, the comparison list, and the main README on the latest verified release until the new asset exists. Then promote the catalog and README on both branches. GitHub retains only the current release and its version tag after complete download verification. The catalog's preceding comparison is offline historical evidence, not a second active GitHub release. Before retiring temporary Web refs, retain the qualified static commit in both primary histories. Preserve the active Pages deployment; remove only completed obsolete deployments after verifying the served bytes. Record retired identities under the external study directory.
+4. Commit the candidate in a clean external worktree. Run [preflight](#signing-identity-and-clean-installation) with the distinct reviewed ancestor, retaining its original governance and test-change receipts.
+5. Load the protected signing identity and build the distribution APK and Android tests. Verify the signature, version and installation mode before probing the APK. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run the required release baseline and compact scopes. Bind original receipts, Extent and captures to the exact source, APK and qualification run before invoking [qualification](../testing/android/ui-promotion.md#commands). Review the affected [replay checks](../testing/android/android-replay.md#compact-release-probe) and [Extent comparisons](../testing/README.md#extent-reporting). For Opening theory or **Why?** changes, keep the 1.3× RO and EN compact probes tied to that APK and commit.
+7. After qualification, push the candidate tag without rewriting history and publish the GitHub asset. Promote the catalog and both READMEs when the canonical asset is available. Perform retention after complete download verification. [Publication and branch retention](#bilingual-documentation)
 8. Read the README from `main` on GitHub and download the APK from the displayed URL. Use `ReleaseGate publication` to verify the tag, channel, HTTP status, byte count, SHA-256, and CRC. Save the evidence, push the reports commit, and repeat the download from the final version of the README.
 9. Synchronize the current published edition into the developer checkout and pass `ReleaseGate local-delivery` before reporting completion. [Local published release](#local-published-release)
 
@@ -340,7 +354,7 @@ Historical citations retain the fingerprints published with their releases.
 After compilation, call `ReleaseRag` from the TMP copy with the source root and affected paths:
 
 ```powershell
-$paths = @(git -C $checkout diff --name-only $previousSource $candidateCommit)
+$paths = @(git -C $checkout diff --name-only --no-renames $reviewBase $candidateCommit)
 . "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
@@ -349,6 +363,14 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 - Pass the paths from the Git checkout to the command in TMP. RAG reports each as `COVERED` or `NEEDS_REVIEW`, including mixed lists.
 - Each citation identifies its document, anchor, line, hash and check. **Qualification and Publication** citations also print the steps in order.
 - Keep the output in the release directory. Run qualification and publication checks separately.
+
+With a build receipt, use the [schema 2 plan](../../release-tools/README.md#hard-and-feedback-planning) to bind the ordered JVM selection to the committed diff. Record `SEPARATE_CHECK` routes with their own evidence. Resolve `NEEDS_REVIEW` paths before treating the selection as complete. Use `--index` and `--evidence` to reconcile the plan with the original Surefire results.
+
+### Proposed LangGraph pilot
+
+- Start with a read-only comparison on the same candidate and reviewed base. Compare the ordered JVM selection, separate checks and required compact scopes with the existing deterministic owners.
+- Checkpoint the source, base, plan hash, run ID and admitted evidence hashes. On resume, validate the original receipts and rerun pending or invalidated work.
+- Exercise documentation-only, native UI and mixed-platform diffs. Inject a changed source, a foreign receipt and an interruption. Keep the existing qualification and publication gates as the final decision owners.
 
 ## Separate application and instrumentation revisions
 
