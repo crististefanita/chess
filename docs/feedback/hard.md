@@ -9,6 +9,8 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 - The same guide owns the 17-route Stockfish audit and material-alternative judging contract. The original receipts remain external; the refreshed acceptance counts are still an [open catalog gate](README.md#product-verification-priorities).
 - The [quiet history experiment](../testing/engine/search/hard-stockfish-lessons.md#quiet-history-ab--2026-12-03) narrows the next target. Compare the first opposing replies and leaf values after `…e6` versus `…Bd7`, and `…Re8+` versus `…dxc3`, at the same horizon. Check a near counterexample before trying a new evaluation or frontier rule. Track the Ruy Lopez compared-reply assertion on the hint path.
 
+- The [Native Hard replay](../testing/native-diagnostics.md#alekhine-search-diagnosis) closes the unsound Alekhine sacrifice. The next large loss in the register is the English, 350.5‰ at H17 and 394.0‰ at H19. Diagnose the first decisive reply with the Slav and Traxler as controls.
+
 ## Current priorities
 
 | Priority | Open step | Closure condition |
