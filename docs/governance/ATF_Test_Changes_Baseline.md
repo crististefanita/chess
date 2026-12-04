@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Schimbările testelor pentru șah, motorul de joc, replay, Android, Web și probele de release rămân la ownerul acestui proiect. J0 întreține [bibliotecile comune](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Governance_Library.md) și [registrul lor de teste](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md).
+Schimbările testelor pentru șah, motorul de joc, replay, Android, Web și probele de release rămân la ownerul acestui proiect. J0 întreține [bibliotecile comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) și [registrul lor de teste](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
 
 [Registrul YAML local](../testing/test-changes.yaml) păstrează calea veche, înlocuitorul, baza Git, selectorul JUnit și regula verificată.
 
