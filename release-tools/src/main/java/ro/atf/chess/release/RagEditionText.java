@@ -51,7 +51,7 @@ final class RagEditionText {
                     "{}: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives");
             case RAG_EVIDENCE -> new Wording(
                     "## Advisory evidence",
-                    "{}, {}, {}, {} and {}");
+                    "{}, {}, {}, {}, {} and {}");
             case PAIRED_CONTENT -> new Wording(
                     "## Advisory evidence",
                     "{} and {}: content negatives and immutable Git pair");

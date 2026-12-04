@@ -13,6 +13,7 @@ import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.stream.Stream;
+import org.yaml.snakeyaml.Yaml;
 
 /** Small local retriever. It cites tracked guidance and leaves execution to the evidence gates. */
 public final class ReleaseRag {
@@ -102,6 +103,14 @@ public final class ReleaseRag {
 
     static void print(String[] args, PrintWriter output) throws IOException {
         String mode = args.length == 0 ? "" : args[0];
+        if (mode.equals("--pilot")) {
+            if (args.length != 7) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
+                    + "ReleaseRag --pilot <source-root> <build-receipt> <review-base> <run-id> <plan> <receipt-directory>");
+            Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
+            output.print(new Yaml().dump(RagEvidenceReview.pilot(root, Path.of(args[2]), args[3], args[4], Path.of(args[5]), Path.of(args[6]))));
+            output.flush();
+            return;
+        }
         if (mode.equals("--plan")) {
             if (args.length != 6) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
                     + "ReleaseRag --plan <source-root> <build-receipt> <review-base> <run-id> <plan>");

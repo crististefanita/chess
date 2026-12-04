@@ -51,9 +51,14 @@ report auditing, and publication rules.
 
 | Question | Executable check | Review |
 |---|---|---|
-| Can readers scan the page? | `DocumentationGovernanceTest#testingAndGovernanceGuidesKeepBriefVisibleProse` uses the shared Governance Kit prose rule. Diagram checks cover syntax, edge labels and adjacent legends. | Read the opening at desktop and narrow widths. Each diagram answers one question. |
-| Can a change be verified at the right level? | `GameFlowDocumentationGovernanceTest` verifies exact JVM methods and Extent comparisons in the three product flows. | Select the smallest fixture, then identify the specific observation that needs Android or Web. |
-| Can someone audit the result later? | Documentation tests check local links and edition indexes. Paired checks compare the EN/RO structure and declared executable examples. | Use the original report for execution results and keep the generic strategy stable. |
+| Can readers scan the page? | [Prose check] and [diagram checks] | Read at desktop and narrow widths. Each diagram answers one question. |
+| Are the columns readable? | Markdown uses the available width. | Let content size each column. Use short headers and link labels, move long explanations below the table and review both widths. |
+| Is the check at the right level? | [Game flow checks] | Choose the smallest fixture and identify the observation that needs Android or Web. |
+| Can someone audit the result? | Link, edition index and EN/RO parity checks | Use the original execution report and keep the generic strategy stable. |
+
+[Prose check]: ../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+[diagram checks]: ../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+[Game flow checks]: ../../atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
 
 During review, compare claims against sources and build declarations.
 Check information ownership, example fidelity, rendering, and command results.

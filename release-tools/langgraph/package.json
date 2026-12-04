@@ -1,0 +1,13 @@
+{
+  "name": "chess-release-langgraph-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=tap pilot.test.mjs"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "1.7.7",
+    "yaml": "2.9.1"
+  }
+}

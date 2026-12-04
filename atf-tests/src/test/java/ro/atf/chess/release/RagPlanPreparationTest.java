@@ -181,6 +181,29 @@ class RagPlanPreparationTest {
                 () -> RagPlanChecks.select(duplicate, revision, List.of("ExtentGovernanceTest")));
     }
 
+    @Test void pilotReportsTheGitSelectionAndValidatesPartialOriginalReceipts(Checks check) throws IOException {
+        writeReceipts(frozen, SUITES, RUN);
+        Path good = receipt(SUITES.getFirst());
+        Path foreign = receipt(SUITES.get(1));
+        Files.writeString(foreign, Files.readString(foreign).replace(RUN, "f".repeat(32)));
+        Files.delete(receipt(SUITES.getLast()));
+        write(evidence.resolve("TEST-foreign.xml"), "<testsuite/>");
+        var snapshot = PromotionDocument.parse(cli("--pilot", checkout.toString(), candidate.toString(), base, RUN,
+                frozen.toString(), evidence.toString()), "pilot output");
+        check.same("The committed diff recalculates the entire ordered selector", SUITES, snapshot.get("diffChecks"));
+        check.same("The original plan selector stays separately visible", SUITES, snapshot.get("planChecks"));
+        check.same("An unmapped file remains advisory work", List.of("unclaimed.md"), snapshot.get("needsReview"));
+        check.same("Documentation has no supplemental UI scopes", List.of(), snapshot.get("requiredUi"));
+        check.same("An extra Surefire XML is reported", List.of("TEST-foreign.xml"), snapshot.get("unexpected"));
+        var receipts = PromotionDocument.map(snapshot.get("receipts"), "original observed XML");
+        check.same("An absent receipt stays unobserved", false, receipts.containsKey(SUITES.getLast()));
+        check.same("An original receipt keeps its raw digest and real case count",
+                java.util.Map.of("sha256", ReleaseEvidence.digest(good), "cases", 1), receipts.get(SUITES.getFirst()));
+        var rejected = PromotionDocument.map(receipts.get(SUITES.get(1)), "foreign received XML");
+        check.same("An XML file from another run is rejected", true,
+                PromotionDocument.text(rejected, "error").contains("another source or run"));
+    }
+
     private void writeReceipts(Path plan, List<String> suites, String run) throws IOException {
         String selector = String.join(",", suites);
         String hash = ReleaseEvidence.digest(plan);

@@ -366,11 +366,9 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 
 With a build receipt, use the [schema 2 plan](../../release-tools/README.md#hard-and-feedback-planning) to bind the ordered JVM selection to the committed diff. Record `SEPARATE_CHECK` routes with their own evidence. Resolve `NEEDS_REVIEW` paths before treating the selection as complete. Use `--index` and `--evidence` to reconcile the plan with the original Surefire results.
 
-### Proposed LangGraph pilot
+### LangGraph pilot
 
-- Start with a read-only comparison on the same candidate and reviewed base. Compare the ordered JVM selection, separate checks and required compact scopes with the existing deterministic owners.
-- Checkpoint the source, base, plan hash, run ID and admitted evidence hashes. On resume, validate the original receipts and rerun pending or invalidated work.
-- Exercise documentation-only, native UI and mixed-platform diffs. Inject a changed source, a foreign receipt and an interruption. Keep the existing qualification and publication gates as the final decision owners.
+The read-only pilot compares the ordered JVM classes in the supplied schema 2 plan with the classes selected from the reviewed Git diff. It lists separate checks, required compact scopes and paths that need review. The pilot observes original Surefire receipts and keeps their digests in an external checkpoint. The qualification and publication commands above still decide release admission. [Run and resume the pilot](../../release-tools/README.md#langgraph-pilot)
 
 ## Separate application and instrumentation revisions
 

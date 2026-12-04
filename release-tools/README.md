@@ -119,3 +119,21 @@ java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $build
 - `ADVISORY_ONLY` applies to the whole result. `OTHER_GUIDANCE | NOT_OBSERVED` covers remaining recommendations. `ReleaseGate` owns qualification and publication, including verification of APK bytes and platform evidence.
 
 Pair review guards the marked example byte for byte after line-ending normalization and rejects copied prose in the marked paragraph, even when code spans or wrapping change. Put `<!-- chess-pair: example -->` immediately before a typed fence whose contents must match, or `<!-- chess-pair: translated -->` immediately before a paragraph that must be localized. Review translated meaning separately. [Focused component](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)
+
+## LangGraph pilot
+
+Run the optional pilot with Node and JDK 21. Copy the [pilot directory](langgraph/) to an external work directory and install its locked dependencies with `npm ci --ignore-scripts`. Use the original build receipt and schema 2 plan prepared above. Set `$pilot` to the external `pilot.mjs` path.
+
+<!-- chess-pair: example -->
+```powershell
+$initial = Join-Path $workRoot 'pilot-start.json'
+$resumed = Join-Path $workRoot 'pilot-resume.json'
+node $pilot start $releaseJar $checkout $buildReceipt $base $run $plan $receipts $initial
+node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipts $resumed $initial
+```
+
+`DIFFERENT` marks an omitted, added or reordered class. `NEEDS_REVIEW` marks an unmapped path. `PENDING` leaves absent JVM receipts open. A foreign, unexpected, failed, removed or changed receipt yields `RECEIPTS_INVALID`. The original bytes can be revalidated and missing receipts can arrive under the same run and complete selector. Replacing admitted bytes requires a new plan and run. Use a fresh checkpoint path for every observation.
+
+`RECEIPTS_MATCHED` identifies a complete JVM inventory for this observation. Exit 0 records an advisory match or pending evidence. Exit 2 records a difference or an evidence issue. Exit 1 rejects the inputs or an invalid resume. The checkpoint pins the commit, review base, run ID and hashes of the build receipt, exact plan and observed receipts. The pilot lists the additional scopes for review and leaves test execution, signing and publication to their existing commands.
+
+For the offline Extent check, run `RagLangGraphPilotAudit` with `-Dchess.langgraph.dir=<external-pilot-directory>` and `-Dchess.extent=<external-report.html>`. The test imports the original Node assertions. [Pilot audit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
