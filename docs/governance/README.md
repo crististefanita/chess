@@ -19,6 +19,7 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
   Folosiți tabele pentru comparații și pași ordonați pentru proceduri.
   Diagrama răspunde unei singure întrebări și are legenda imediat sub ea.
   Folosiți `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` sau `classDiagram`, cu conținut executabil după tip. Etichetați relațiile de flux prin verbe scurte.
+- **Proză vizibilă.** În strategie și în ghidul de guvernanță folosiți cel mult trei propoziții într-un paragraf vizibil. După cel mult două paragrafe consecutive cu minimum două propoziții, folosiți o listă, un tabel sau o diagramă. Păstrați explicațiile secundare și exemplele lungi într-un bloc pliabil închis.
 - **Identitate.** Folosiți `chess` pentru rutele actuale ale depozitului și checkout-ului, iar Chess Lab pentru aplicație. Păstrați identificatorii opaci de semnare/protocol și recepțiile istorice imuabile. Fixați dovada istorică la commitul care o conține; tagul buildului poate preceda raportul ulterior.
 - **Limbă:** revizuiți proza și etichetele vizibile din ambele ramuri conform
   [contractului documentației bilingve](../release/README.md#documentație-bilingvă).
@@ -46,6 +47,12 @@ importurilor de producție, plus `DocumentationGovernanceTest`,
 `SuiteGovernanceTest`, `ExtentGovernanceTest` și guvernanța release-ului.
 Împreună verifică rutele README, navigarea locală, structura bilingvă,
 Markdown-ul, auditarea rapoartelor și regulile de publicare.
+
+| Întrebare | Verificare executabilă | Revizuire |
+|---|---|---|
+| Se parcurge ușor pagina? | `DocumentationGovernanceTest#testingAndGovernanceGuidesKeepBriefVisibleProse` aplică regula comună de proză din Governance Kit. Testele diagramelor verifică sintaxa, etichetele săgeților și legendele adiacente. | Citiți începutul la lățime normală și îngustă. Fiecare diagramă răspunde unei întrebări. |
+| Putem verifica schimbarea la nivelul potrivit? | `GameFlowDocumentationGovernanceTest` verifică metodele JVM exacte și comparațiile Extent pentru cele trei fluxuri de produs. | Alegeți cele mai mici date de test și precizați observația care cere Android sau Web. |
+| Poate fi auditat rezultatul ulterior? | Testele documentației verifică linkurile locale și indexurile edițiilor. Paritatea compară structura EN/RO și exemplele executabile declarate. | Folosiți raportul original pentru rezultatele rulării și păstrați strategia generică. |
 
 La revizie, comparați afirmațiile cu sursele și declarațiile de build.
 Verificați proprietarul informației, fidelitatea exemplelor, randarea și

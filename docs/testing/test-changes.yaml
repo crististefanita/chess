@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-STRATEGY-VISIBLE-PROSE
+    base: "26ab88917ce255e90b71b7905937c228f6f88735"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#testingAndGovernanceGuidesKeepBriefVisibleProse
+    contract: "Keep both orientation guides readable using the shared Governance Kit prose diagnostics."
+    allowDelete: false
+
   - id: CHESS-PUBLISHED-EVIDENCE-NAVIGATION
     base: "60df29a270e1e15b33364b191c49fd78bfadb4c5"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java

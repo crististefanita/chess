@@ -50,6 +50,17 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 
 Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
+<details>
+<summary>Trei exemple de selecție după risc</summary>
+
+| Schimbare | Verificarea minimă | Dovadă pe platformă |
+|---|---|---|
+| O mutare legală iese din varianta de deschidere | `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply` verifică refuzul și mutarea din lecție. | Folosiți un gest real când se schimbă interpretarea inputului în adaptor. |
+| O fereastră îngustă comprimă tabla de rejucare | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` verifică regula de dimensionare. | Verificați un profil afectat când se schimbă resursele de afișare. [Redare Android](android-replay.md#proba-compactă-de-release) |
+| Analiza finală repetă o căutare salvată | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreează colectorul din date salvate. | Folosiți proba semnată când sunt vizate restartul real sau furnizorul împachetat. [Analiza partidei pe Android](apk-review.md#calificarea-android-a-analizei-partidei) |
+
+</details>
+
 ## Motor și proiecție
 
 <details>
@@ -615,7 +626,8 @@ JUnit omite probele cu dovezi externe când directorul lor de ieșire/recepții 
 - `SuiteGovernanceTest` compară planurile descoperite de JUnit. Fiecare metodă JVM cu audit aparține unei singure suite primare.
 - Publicarea recepțiilor Android și TalkBack are intrări explicite. `DocumentationGovernanceTest` verifică fișierele și ancorele Markdown locale, inclusiv cele din feedback.
 
-[RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) aparține suitei de guvernanță. Invocă CLI-ul compilat în JVM-uri separate și PowerShell 7.4+ (`pwsh` în PATH sau `chess.pwsh`), forțează pagini de cod vechi pentru stdout/stderr și compară octeții UTF-8 strict. Datele Unicode valide păstrează amprentele citărilor; proiectele invalide, ancorele lipsă și intrarea coruptă trebuie să eșueze fără recepție de succes. Extent păstrează comenzile, codurile de ieșire și octeții originali ai ieșirii/erorilor, fără emulator.
+- **CLI RAG.** [RagCliEncodingTest](../../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) rulează CLI-ul compilat în JVM-uri separate și în PowerShell 7.4+ (`pwsh` în PATH sau `chess.pwsh`). Paginile de cod vechi pentru stdout și stderr trebuie să producă în continuare octeți UTF-8 valizi.
+- **Dovezi RAG.** Datele Unicode valide păstrează amprentele citărilor. Proiectele invalide, ancorele lipsă și intrarea coruptă produc eșec fără recepție de succes. Extent păstrează comanda, codul de ieșire și octeții originali stdout/stderr.
 
 Auditul puzzle-urilor păstrează căutarea efectivă din aceeași apelare și distinge plafonul repertoriului de cel adaptiv, cu teste negative și praguri de precizie înghețate. [Contract și interpretare](hard-audit.md#auditul-puzzle-urilor-fără-obiectiv-transmis-adversarului)
 
