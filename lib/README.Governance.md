@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitatea implementării și politicii</summary>
+<summary><strong>Legendă — responsabilitatea implementării și politicii</strong></summary>
 
 - Inventarul admite intrări locale exacte; rădăcinile obligatorii lipsă sunt refuzate.
 - Biblioteca parsează intrarea și returnează fapte tipate sau diagnostice.
@@ -42,7 +42,7 @@ flowchart LR
 [Adaptorul PowerShell](../release-tools/scripts/ReleaseWorkspace.ps1) validează binarele auxiliare selectate față de manifest înainte să lanseze Java. Binarele ATF lipsă, modificate sau învechite sunt refuzate cu indicația de reconstruire. Nu folosește clasele testelor consumatorului ca alternativă.
 
 <details>
-<summary>Rularea controalelor focalizate ale bibliotecii comune</summary>
+<summary><strong>Rularea controalelor focalizate ale bibliotecii comune</strong></summary>
 
 Folosiți un JDK 21 complet, Maven și un director temporar extern deținut. Rezolvați normal dependențele înainte de a selecta modul offline.
 
@@ -59,7 +59,7 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,Platform
 ## Granițe locale deliberate
 
 <details>
-<summary>Java specific edițiilor existent</summary>
+<summary><strong>Java specific edițiilor existent</strong></summary>
 
 Adoptarea păstrează patru diferențe Java localizate preexistente; adaptoarele comune noi sunt identice în ambele ediții.
 

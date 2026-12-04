@@ -13,7 +13,7 @@
 - **Recomandări Stockfish.** Partida AI Web și Tabla de analiză folosesc același rezultat MultiPV exact legat de sursă (MultiPV 3). Oferă cel mult trei linii legale: liderul și alternative la maximum 60 cp și 50 de puncte de scor așteptat; poate rămâne și o linie cu aceeași distanță de mat. Același rezultat furnizează taburile cu mutări și redarea; schimbarea tabului nu caută din nou. [Politica proiecției](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Politica furnizorului](../../web/src/main/web/stockfish-analysis.mjs) · [Contractul componentelor](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
 
 <details>
-<summary>Politici și limite ale căutării curente</summary>
+<summary><strong>Politici și limite ale căutării curente</strong></summary>
 
 Nivelul adversarului și indiciul au adâncimi și bugete configurate separat. O căutare păstrează ultima adâncime evaluată complet. Căutarea Hard pentru mutarea curentă pornește cu 100.000 de noduri suplimentare și poate continua până la 200.000 prin politica adaptivă de mai jos. Acceptă rezultatul de la ultimul orizont numai dacă păstrează aceeași mutare lider ca adâncimea precedentă. În caz de schimbare a liderului, rămâne la ultima căutare completă și stabilă, exceptând [confirmarea limitată a promovării prin schimb închis](#confirmarea-promovării-prin-schimb-închis) ori [verificarea replicii damei după captura de la rădăcină](#verificarea-replicii-damei-după-captura-de-la-rădăcină), ori [confirmarea pionului exterior](pawn-race.md). Indiciul încearcă până la șapte semimutări, cu o frontieră tactică plafonată la două semimutări pentru capturi, promovări sau ieșirea din șah. Comparația dintre o captură de pion și una de piesă poate urmări suplimentar cel mult două semimutări de recaptură când luarea piesei permite replica unui pion cu șah. Vizitele folosesc bugetul existent al comparației; orizontul nominal complet rămâne neschimbat. Adâncimea completă și nodurile efective descriu căutarea realizată. În partide și lecții, evaluarea adaugă la material dezvoltarea pieselor, centrul, poziția regelui și perechea de nebuni. Ponderea termenilor se schimbă odată cu materialul rămas, astfel încât un rege activ să fie util în final. Căutarea verifică întâi capturile, promovările și mutările care activează piesele. Testele de tactică păstrează obiectivul lor explicit de material sau mat. [Politica de căutare](../../chess-core/src/main/resources/match-ai.yaml) · [Politica adaptivă](../../chess-core/src/main/resources/hard-adaptive.yaml)
 
@@ -175,7 +175,7 @@ Pierderile italiene se reproduc și cu motorul precedent. După captura nebunulu
 Primele trei probe italiene au fost respinse înaintea corecției de credit documentate mai jos; aceste rezultate istorice aparțin sursei `a7e71d9`. Verificarea independentă a Hard-ului efectiv păstrează mutarea și adâncimea pe toate cele 24 de istorice v1 față de motorul precedent. Cinci costuri în noduri diferă, inclusiv două utilizări ale rezervei de la 100k la 200k. Eșantionul nu dovedește cost identic sau câștig Elo.
 
 <details>
-<summary>Probe italiene respinse și contractul păstrat</summary>
+<summary><strong>Probe italiene respinse și contractul păstrat</strong></summary>
 
 | Probă | Rezultat local | Motivul respingerii |
 |---|---|---|
@@ -269,7 +269,7 @@ mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" 
   raportează împreună cu incertitudinea.
 
 <details>
-<summary>Repere istorice Hard6 și experimente respinse</summary>
+<summary><strong>Repere istorice Hard6 și experimente respinse</strong></summary>
 
 ### Reper Hard6 fără cache exact
 
@@ -309,7 +309,7 @@ mvn @mavenRepo test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish
 - Bilanțurile pereche, intervalele Elo și observațiile de stil din liga internă.
 
 <details>
-<summary>Perechi, condiții și incertitudine</summary>
+<summary><strong>Perechi, condiții și incertitudine</strong></summary>
 
 | Confruntare | V / R / Î / N | Diferență Elo centrală înainte → după | Interval 95% după |
 |---|---:|---:|---:|
@@ -326,7 +326,7 @@ V, R, Î și N înseamnă victorii, remize, înfrângeri și partide neterminate
 - Tag-ul Git păstrează redarea din 0.7.0 și rezultatele pereche.
 
 <details>
-<summary>Ținte și praguri de transfer independent</summary>
+<summary><strong>Ținte și praguri de transfer independent</strong></summary>
 
 | Confruntare | V / R / Î / N | Diferență Elo centrală | Interval empiric 95% |
 |---|---:|---:|---:|
@@ -343,7 +343,7 @@ Hard a câștigat toate cele opt partide din Pirc și Benoni, din ambele perspec
 - Controlul istoric compară ieșirea din repetiție și alegerea după rejucarea a 72 de semimutări.
 
 <details>
-<summary>Rezultate pe profil și capitol</summary>
+<summary><strong>Rezultate pe profil și capitol</strong></summary>
 
 Reluarea istorică oprește partida după 72 de semimutări. Hard juca `Qc5`, către a treia apariție a poziției. Stockfish 19 la adâncimea 13, cu toate mutările precedente, dă 0,00 pentru `Qc5`. Cu istoricul în căutare, Hard alege `Qxf6+`: +6,62 în căutarea restrânsă, față de +7,11 pentru aceeași mutare în căutarea liberă. Pierderea WDL este 0‰. Hard finalizează adâncimea 5 în 12.557 de noduri suplimentare, sub plafonul neschimbat de 44.000. [Poziția și mutările de control](../../atf-tests/src/test/resources/alekhine-conversion.yaml)
 
@@ -428,7 +428,7 @@ O sortare mai agresivă a tuturor mutărilor rădăcină după capturi și activ
 - Reperul extern măsoară performanța în configurația Stockfish documentată.
 
 <details>
-<summary>Condiții Stockfish, estimări și limite</summary>
+<summary><strong>Condiții Stockfish, estimări și limite</strong></summary>
 
 Pe sursa ediției 0.9.0, trei sesiuni au folosit aceleași 12 poziții și culorile inversate, câte 24 de partide pe profil în fiecare sesiune. Stockfish 19 a rămas la `UCI_Elo 1500`, 6.000 de noduri cerute pe mutare și un fir. Plafonul a rămas la 160 de semimutări, iar profilurile Chess și-au păstrat bugetele.
 
@@ -505,7 +505,7 @@ Intervalul reeșantionează cele 12 deschideri ca unități independente și tra
 - Setul fix de deschideri consemnează calitatea indiciilor înainte și după verificarea repertoriului.
 
 <details>
-<summary>Poziții și verificări pentru Analiza partidei</summary>
+<summary><strong>Poziții și verificări pentru Analiza partidei</strong></summary>
 
 Pe aceleași 12 poziții de pornire, pierderea medie a indiciului față de Stockfish la adâncimea 13 a scăzut de la 127,3‰ la 73,0‰, apoi la 23,4‰ după verificarea repertoriului. Cazurile de cel puțin 150‰ au scăzut de la cinci la două, apoi la zero. Hard are același rezultat de 23,4‰ și zero pierderi mari. În Pirc, `…Bg7` înlocuiește `…Bd7` (296‰ pierdere), iar în Benoni, `…d6` înlocuiește `…Qa5` (299‰). Ambele replici coincid cu prima alegere Stockfish în aceste poziții. Testul guvernează pierderea cumulată, cazurile mari și plafonul de noduri. [Pozițiile ligii](../../atf-tests/src/test/resources/ai-league.yaml)
 
@@ -516,7 +516,7 @@ Pe aceleași 12 poziții de pornire, pierderea medie a indiciului față de Stoc
 - Suita fixă verifică legalitatea mutărilor predate și compară Hard și indiciul cu Stockfish pe poziții din lecții.
 
 <details>
-<summary>Acoperire, praguri și scoruri pe deschideri</summary>
+<summary><strong>Acoperire, praguri și scoruri pe deschideri</strong></summary>
 
 Suita Stockfish confirmă legalitatea tuturor mutărilor predate și verifică Hard și indiciul într-o poziție din fiecare lecție. Secvențele UCI sunt fixate în YAML. Guvernanța verifică acoperirea lecțiilor, ambele culori la mutare și corespondența fiecărei secvențe cu linia predată. Extent arată mutarea Chess, mutarea Stockfish și ambele scoruri pentru fiecare caz. Porțile de calitate folosesc pierderea medie și numărul cazurilor cu o pierdere de cel puțin 150‰. [Poziții și praguri](../../atf-tests/src/test/resources/opening-ai-benchmark.yaml)
 
@@ -534,7 +534,7 @@ Suita Stockfish confirmă legalitatea tuturor mutărilor predate și verifică H
 - Alegerea mutării și eroarea afișajului sunt măsurate separat, cu indicatori distincți.
 
 <details>
-<summary>Ratinguri externe și intervale de încredere</summary>
+<summary><strong>Ratinguri externe și intervale de încredere</strong></summary>
 
 În Franceza de avans, după `5.Nf3`, Hard a trecut de la `…Qa5` la `…cxd4`. Pierderea a scăzut de la 277‰ la 21‰ față de `…Nge7` în Stockfish 19. Pe setul existent de deschideri, pierderea medie Hard a coborât de la 59,5‰ la 19,1‰ și nu au mai apărut pierderi de cel puțin 150‰. Cele șase poziții suplimentare din Franceză și Scoțiană au o pierdere medie de 39,7‰ și un maxim de 127‰.
 
@@ -549,7 +549,7 @@ Când corecția la trei semimutări inversează semnul evaluării de la două, b
 - Prima extindere furnizează valori istorice de control pentru cele patru profiluri.
 
 <details>
-<summary>Prima extindere pe lot și profil</summary>
+<summary><strong>Prima extindere pe lot și profil</strong></summary>
 
 | Profil | Aceeași mutare ca Stockfish, înainte / după | Pierdere medie, înainte / după | Pierderi mari, înainte / după |
 |---|---:|---:|---:|
@@ -567,7 +567,7 @@ După calibrarea Hard, pierderea medie a acestui profil pe suita mixtă a scăzu
 - Hard reutilizează liniile căutate complet, în limita capacității configurate.
 
 <details>
-<summary>Politica și măsurătorile cache-ului exact</summary>
+<summary><strong>Politica și măsurătorile cache-ului exact</strong></summary>
 
 Am activat reutilizarea liniilor căutate complet numai pe calea adversarului Hard. Intrarea este cheia poziției (inclusiv partea la mutare, rocada și captura en passant legală), semimutările rămase, distanța față de rădăcină, obiectivul evaluării și extensia tactică. Păstrarea distanței evită reutilizarea unui scor de mat cu altă valoare. Cache-ul acceptă numai rezultate exacte; o întrerupere alpha-beta sau un rezultat incomplet nu poate deveni oracol pentru o altă ramură. Căutările Basic, Advanced, indiciul, bara și analiza de partidă rămân pe calea existentă.
 
@@ -593,7 +593,7 @@ Reperele configurate în aplicație provin din sursa anterioară căutării Hard
 - Prototipul a ratat paritatea la mat în trei și a rămas în afara aplicației.
 
 <details>
-<summary>Partide pereche și probe de conversie</summary>
+<summary><strong>Partide pereche și probe de conversie</strong></summary>
 
 Datele de mai jos descriu un prototip rulat separat în TMP, nu codul candidatului. Aplicația păstrează exclusiv linii exacte; nu memorează și nu reutilizează limite alpha-beta. Prototipul nu a fost promovat deoarece reducerea nodurilor la Mat în doi a venit cu o poziție mai puțin rezolvată la Mat în trei. Nu prezentați rezultatele sale drept comportament livrat.
 
@@ -612,7 +612,7 @@ Cu 44.000 de noduri și 22.000 de intrări, prototipul a trecut pragurile de tra
 - Calibrarea externă consemnează sursa, distribuția rezultatelor și incertitudinea.
 
 <details>
-<summary>Verificări la același orizont al rădăcinii</summary>
+<summary><strong>Verificări la același orizont al rădăcinii</strong></summary>
 
 Sursa `0e6a62f` a jucat 216 partide în trei serii, cu Stockfish 19 la `UCI_Elo 1500`, un fir, 6.000 de noduri cerute pe mutare și maximum 160 de semimutări. Am folosit cele 12 deschideri din protocolul de calibrare și am inversat culorile. Intervalele de 95% reeșantionează deschiderile, iar partidele active la plafon contribuie între zero și un punct.
 
@@ -631,7 +631,7 @@ Advanced cu 10.000 de noduri suplimentare și patru semimutări a jucat încă 7
 - Candidatul a îmbunătățit pozițiile tactice fixe, iar partidele pereche i-au măsurat impactul mai larg.
 
 <details>
-<summary>Acoperirea și verificările candidatului Hard</summary>
+<summary><strong>Acoperirea și verificările candidatului Hard</strong></summary>
 
 În poziția Siciliană din suita fixă, căutarea de patru semimutări alege `Nxe5` și vede replica. La cinci semimutări, caută `Nc3` și mută aceeași captură la capătul variantei. Prototipul a păstrat clasamentul par când liderul la adâncime impară amâna captura până la orizont.
 
@@ -646,7 +646,7 @@ Comparația indiciului cu Hard pe 12 deschideri are o diferență cumulată de 2
 - Probele măsoară echivalența mutărilor și costul înainte de acceptarea unei schimbări în căutare.
 
 <details>
-<summary>Praguri și controale istorice</summary>
+<summary><strong>Praguri și controale istorice</strong></summary>
 
 Acceptarea unui mat demonstrat la ultima adâncime, indiferent de liderul anterior, a păstrat toate scorurile pe probleme. În 24 de partide, fiecare pereche cu culori inversate a produs aceeași secvență de mutări și duelul s-a încheiat cu 9 victorii, 6 remize și 9 înfrângeri. Prototipul rămâne în TMP.
 
@@ -659,7 +659,7 @@ Reutilizarea pozițiilor generate pentru ordonarea șahurilor a păstrat mutarea
 - Bugetul mai mare rămâne un experiment cu probe separate de forță și latență.
 
 <details>
-<summary>Progresul căutării și lotul de comparație</summary>
+<summary><strong>Progresul căutării și lotul de comparație</strong></summary>
 
 La șase semimutări și 88.000 de noduri suplimentare, Hard a obținut 34 de victorii, o remiză, 19 înfrângeri și 18 partide neterminate după 72 de partide contra Stockfish 19. Estimarea este 1573 Elo (1432–1798), față de 1534 (1396–1672) la 44.000. În Mat în trei, rezultatul a crescut de la 194 la 198/200. Celelalte cinci categorii au păstrat scorurile. Media la tactică a crescut de la 29.626 la 45.761 de noduri. Pe zece poziții fixe a rămas aceeași pierdere medie de 45,9‰, cu o pierdere majoră în Siciliană.
 
@@ -672,7 +672,7 @@ Reeșantionarea perechilor după deschidere, cu jumătate de punct pentru partid
 - Probele pereche susțin adâncimea selectivă pentru Basic în politica sa curentă de noduri.
 
 <details>
-<summary>Politica de adâncime Basic și controalele</summary>
+<summary><strong>Politica de adâncime Basic și controalele</strong></summary>
 
 Am jucat câte 72 de partide per variantă, în trei sesiuni, cu Stockfish 19 la `UCI_Elo 1500` și 6.000 de noduri cerute pe mutare. Am folosit aceleași 12 deschideri cu culori inversate și plafonul de 160 de semimutări. V, R, Î și N înseamnă victorii, remize, înfrângeri și partide neterminate pentru Basic.
 
@@ -694,7 +694,7 @@ Excepția pentru șah a estimat 1253 Elo pe încă 72 de partide cu 12 deschider
 - Schimbarea se evaluează față de mutările fixe, pragurile capitolelor și pozițiile independente.
 
 <details>
-<summary>Căutarea recapturii Hard și transferul</summary>
+<summary><strong>Căutarea recapturii Hard și transferul</strong></summary>
 
 Prima probă a verificat o singură replică de recaptură pe pătratul ultimei capturi la orizont, cu nodurile scăzute din plafonul de 44.000. Pozițiile în șah păstrează evaluarea de bază, iar cache-ul include pătratul recapturii. Tehnica aplică adâncime selectivă schimburilor de material. [Căutare la adâncime variabilă](https://ijcai.org/proceedings/1983/183)
 
@@ -715,7 +715,7 @@ Restrângerea la recapturi după ultima mutare a lui Hard a trecut lotul fix, da
 - Motorul de catalog primește obiectivul și dovedește matul împotriva tuturor apărărilor legale.
 
 <details>
-<summary>Condiții de acceptare și rezultate pe obiective</summary>
+<summary><strong>Condiții de acceptare și rezultate pe obiective</strong></summary>
 
 `HardQuestSolver` primește poziția și obiectivul. Pentru mat caută succesiv la o semimutare, trei și cinci, încearcă întâi șahurile și păstrează și mutările liniștite. O mutare de atac se dovedește numai dacă fiecare apărare legală permite continuarea. Tabela păstrează rezultatele exacte pe poziție și semimutările rămase. Plafonul este de 100.000 de noduri, iar epuizarea lui produce un rezultat distinct, fără soluție. Pentru material, aceeași evaluare minimax la trei semimutări cere o cheie unică și câștig forțat de cel puțin 200 cp. [Căutarea de dovezi în arbori de joc](https://research.tilburguniversity.edu/en/publications/proof-number-search-2/)
 
@@ -738,7 +738,7 @@ Rezervarea a 5.000 de noduri din bugetul de 44.000 pentru dovadă a dus la 199/2
 - Controalele verifică numărul de mutări legale, paritatea alegerii și schimbările evaluării în bugetul fix.
 
 <details>
-<summary>Costul căutării și verificările repertoriului</summary>
+<summary><strong>Costul căutării și verificările repertoriului</strong></summary>
 
 Motorul păstrează pozițiile regilor când aplică o mutare. Verificarea șahului pornește de la rege, verifică atacurile scurte și se oprește la prima piesă pe fiecare rază. Direcțiile și atacurile folosesc în continuare regulile încărcate din YAML. La patru semimutări, cele patru poziții de control au produs 197.281, 4.085.603, 43.238 și 2.103.487 de continuări, identice cu Stockfish 19. Componenta verifică un subset rapid din aceleași poziții. [Poziții perft Stockfish](https://github.com/official-stockfish/Stockfish/blob/sf_19/tests/perft.sh)
 
@@ -759,7 +759,7 @@ Poarta fixă Stockfish a trecut cu 10/10 alegeri identice, pierdere medie 0‰ �
 - Comparația pe 12 deschideri inversează culorile și raportează intervalul alături de estimare.
 
 <details>
-<summary>Schimbări controlate și rezultate independente</summary>
+<summary><strong>Schimbări controlate și rezultate independente</strong></summary>
 
 Fiecare rând are 24 de partide cu Stockfish 19 la `UCI_Elo 1500`, un fir, 6.000 de noduri cerute pe mutare și ambele culori. Bilanțul este victorii, remize, înfrângeri și partide neterminate.
 
@@ -781,7 +781,7 @@ Duelul direct pe alte 12 deschideri a dat 13 victorii, două remize, șapte înf
 - Hard poate păstra captura imediată a unui pion când o linie completă la adâncime impară doar amână aceeași captură.
 
 <details>
-<summary>Politica de captură cu pionul, liga și scorul</summary>
+<summary><strong>Politica de captură cu pionul, liga și scorul</strong></summary>
 
 Când adâncimea pară a clasat prima o captură imediată de pion, Hard poate păstra acel rezultat dacă linia impară preferă o mutare liniștită și abia la ultima semimutare capturează același pion. Condițiile cer material cel puțin egal în linia capturii imediate, un orizont complet pentru ambele variante și pionul prezent pe aceeași casă până la captură. Matul dovedit are prioritate. Regula se aplică în căutarea obișnuită Hard, în afara repertoriului și a căutării de final de turnuri. Cheia `hard-horizon.preserve-pawn-capture` permite dezactivarea pentru A/B. [Politica YAML](../../chess-core/src/main/resources/match-ai.yaml)
 
@@ -813,7 +813,7 @@ Fiecare profil are câte 12 partide cu aceeași ancoră. Basic și Advanced folo
 - Verificarea schimburilor compară mutări căutate separat și este evaluată pe poziții fixe și în partide pereche.
 
 <details>
-<summary>Politica de schimburi, regresii și rezultate</summary>
+<summary><strong>Politica de schimburi, regresii și rezultate</strong></summary>
 
 Hard pornește de la clasamentul obișnuit. Într-o poziție cu material egal și fără șah la rădăcină, o captură de pion care conduce la trei semimutări, cu un câștig aparent de cel puțin doi pioni, poate fi verificată dacă liderul de la patru semimutări este altul și următoarea iterație nu furnizează un rezultat acceptabil. Comparația caută separat cele două mutări la aceeași adâncime, cu până la două semimutări pentru capturi, promovări și ieșiri din șah. Captura trece înainte doar dacă ambele verificări se termină, scorul ei e mai bun și linia câștigă material de cel puțin un pion. Rezerva `hard-horizon.pawn-exchange-nodes` consumă până la 7.000 din cei 44.000 de noduri suplimentare și se poate dezactiva cu valoarea zero. [Politica YAML](../../chess-core/src/main/resources/match-ai.yaml)
 

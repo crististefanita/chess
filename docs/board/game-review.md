@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — când se calculează și se salvează raportul</summary>
+<summary><strong>Legendă — când se calculează și se salvează raportul</strong></summary>
 
 - Partida în curs și studiul cer analiza activă și cel puțin o mutare.
 - Raportul calculează categoriile și precizia. Elo se adaugă pentru partida
@@ -58,7 +58,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — traseul scorurilor</summary>
+<summary><strong>Legendă — traseul scorurilor</strong></summary>
 
 - Comparația folosește adâncimea încheiată pentru ambele mutări. Graficul
   exprimă fiecare scor jucat din perspectiva albului.
@@ -112,7 +112,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — eligibilitatea estimării Elo</summary>
+<summary><strong>Legendă — eligibilitatea estimării Elo</strong></summary>
 
 - Reperul și rezultatul produc estimarea dacă există suficiente mutări cu
   alegere. Intervenția jucătorului pentru AI limitează raportul la datele
@@ -164,7 +164,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — cursorul și liniile de analiză</summary>
+<summary><strong>Legendă — cursorul și liniile de analiză</strong></summary>
 
 - Lista, graficul și săgețile trimit selecția către același cursor.
 - Liniile păstrează mutarea de origine și pasul ales pentru redeschidere.

@@ -131,7 +131,7 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 | Mutarea intermediară | 20 | 4 | 0 |
 
 <details>
-<summary>Proveniență și exemple de redare din catalog</summary>
+<summary><strong>Proveniență și exemple de redare din catalog</strong></summary>
 
 Șase exerciții introductive locale au fost înlocuite cu poziții atestate. Cele noi ocupă aceleași locuri și păstrează distribuția culorilor. În cele 17 poziții a căror rezolvare se salvează după mutarea-cheie, **Explicația** deschide studiul apărării. Reia cheia, replica adversă și continuarea din [catalogul studiilor](../../chess-core/src/main/resources/quest-defense-studies.yaml).
 

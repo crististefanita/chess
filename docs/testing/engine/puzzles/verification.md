@@ -7,7 +7,7 @@ Verificați alegerile din catalog, actualizarea recompenselor și continuarea pe
 ## Tactică și punctaj
 
 <details>
-<summary>Probe și limite — Tactică și punctaj</summary>
+<summary><strong>Probe și limite — Tactică și punctaj</strong></summary>
 
 - `QuestRewardsTest` verifică seria între capitole, plafonul bonusului, restaurarea unei încercări asistate, punctajul anterior și totalurile. `TacticsCatalogTest` verifică cheia unică, lipsa matului imediat, continuitatea ID-urilor și câștigul care rezistă răspunsurilor legale la capătul liniei.
 - `QuestPayoffTest` verifică reluarea etapelor, capturile, finalul alternativ și restaurarea soluțiilor vechi. YAML-ul indică proveniența pozițiilor.
@@ -33,7 +33,7 @@ node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/tactics.y
 ## Reluarea explicațiilor din puzzle
 
 <details>
-<summary>Probe și limite — Reluarea explicațiilor din puzzle</summary>
+<summary><strong>Probe și limite — Reluarea explicațiilor din puzzle</strong></summary>
 
 [QuestReplayTest](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
 verifică pe pozițiile din catalog semimutarea salvată în Mat în 2, fiecare
@@ -53,12 +53,12 @@ pieselor separă apărarea de cadrul final.
 ## Progresul problemelor
 
 <details>
-<summary>Probe și limite — Progresul problemelor</summary>
+<summary><strong>Probe și limite — Progresul problemelor</strong></summary>
 
 Verificați în JVM punctajul, navigarea, progresul salvat și geometria capitolelor. Păstrați probe native pentru tablă, comenzi și starea salvată la restart.
 
 <details>
-<summary>Suitele capitolelor, probe native și verificări de catalog</summary>
+<summary><strong>Suitele capitolelor, probe native și verificări de catalog</strong></summary>
 
 `AppLanguagePreferenceTest` verifică selecția implicită, persistența limbii
 și scrierea respinsă. `MainMenuLayoutTest` fixează **Setări** în grupul Profil.

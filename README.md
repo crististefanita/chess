@@ -87,7 +87,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — motor comun și limitele adaptoarelor</summary>
+<summary><strong>Legendă — motor comun și limitele adaptoarelor</strong></summary>
 
 - Diagrama urmărește comenzile la execuție. Workerul Web conține motorul compilat cu TeaVM; nu apelează un JVM la distanță pentru a decide mutările legale.
 - Java deține regulile, căutarea adversarului Native, interpretarea catalogului și salvările. Brokerul Web și procesul Android rulează Stockfish Lite; Java validează variantele independent de căutarea adversarului. [surse, opțiuni și verificări](web/stockfish.md).
@@ -140,7 +140,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — builduri, rapoarte și scopul acceptanței</summary>
+<summary><strong>Legendă — builduri, rapoarte și scopul acceptanței</strong></summary>
 
 - **Gradle** declară `:app` și include `chess-core/src/main/java` și `chess-core/src/main/resources` în buildul Android.
 - **Maven** declară `release-tools` și `atf-tests`; compilează `release-tools/src/main/java` într-un JAR independent. Consumatorul compilează `chess-core/src/main/java` și încarcă `chess-core/src/main/resources`.
@@ -191,7 +191,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — selecție, dovezi și feedback concis</summary>
+<summary><strong>Legendă — selecție, dovezi și feedback concis</strong></summary>
 
 - RAG mapează schimbarea la ghidurile și verificările afectate. Selecția ajută alegerea dovezilor; reușita doar a etapei de selecție nu demonstrează comportamentul selectat.
 - Revizuiește rezultatele componentelor și recepțiile de platformă necesare înainte de a actualiza contractul responsabil. Păstrează informațiile de implementare și comenzile aliniate cu codul live.

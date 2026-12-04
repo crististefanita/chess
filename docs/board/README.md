@@ -55,10 +55,10 @@
 
 [Probleme](#tactică-și-puncte) → [Indiciu](#comenzile-de-indiciu-și-explicație) → [Următoarea problemă](#dificultate-și-progres).
 
-Verificările JVM folosesc ID-uri salvate și o singură mutare fixă. Acoperă reluarea problemei, comenzile pentru piesă, mutare și explicație, pătratele dezvăluite de indiciu și deblocarea după rezolvarea problemei curente. [Cerințele de dovezi pe platforme](../testing/ui-promotion.md) acoperă comenzile randate și gesturile.
+Verificările JVM folosesc ID-uri salvate și o singură mutare fixă. Acoperă reluarea problemei, comenzile pentru piesă, mutare și explicație, pătratele dezvăluite de indiciu și deblocarea după rezolvarea problemei curente. [Cerințele de dovezi pe platforme](../testing/android/ui-promotion.md) acoperă comenzile randate și gesturile.
 
 <details>
-<summary>Selectorii JUnit și comparațiile exacte Extent</summary>
+<summary><strong>Selectorii JUnit și comparațiile exacte Extent</strong></summary>
 
 Deschide `TEST BODY → Assertions` în Extent pentru metoda indicată. Liniile de după selector sunt etichetele exacte ale comparațiilor.
 
@@ -111,7 +111,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă · Sursă, adaptoare și rânduri fixe</summary>
+<summary><strong>Legendă · Sursă, adaptoare și rânduri fixe</strong></summary>
 
 - Web păstrează `--replay-board-side`; rândurile fixe împiedică textul să
   suprapună tabla sau săgețile. Rândul indiciului AI și locul continuării se
@@ -145,7 +145,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă · Restaurare · identitatea sursei și cursorii independenți</summary>
+<summary><strong>Legendă · Restaurare · identitatea sursei și cursorii independenți</strong></summary>
 
 - `ReplayCheckpoint` validează sursa, modul, semnăturile UCI ordonate, varianta și limitele cursorilor.
 - `MatchAnalysisView` deține anularea calculului și restaurarea liniilor exacte.
@@ -206,10 +206,10 @@ flowchart LR
 
 [Partidă nouă](#pornire-reluare-și-navigare) → [Partide salvate și încheiate](#partide-salvate-și-încheiate) → [Analiza partidei](#analiza-partidei-și-indiciile).
 
-Selectează componenta pentru regula pe care o verifici. Proba de deschidere se oprește după răspunsul albului. Persistența pornește din checkpointuri, o capitulare sau un rezultat deja arhivat. Pentru navigare pe dispozitiv, randare și reluarea după restart de proces, consultă [cerințele de dovezi pe platforme](../testing/ui-promotion.md).
+Selectează componenta pentru regula pe care o verifici. Proba de deschidere se oprește după răspunsul albului. Persistența pornește din checkpointuri, o capitulare sau un rezultat deja arhivat. Pentru navigare pe dispozitiv, randare și reluarea după restart de proces, consultă [cerințele de dovezi pe platforme](../testing/android/ui-promotion.md).
 
 <details>
-<summary>Selectorii JUnit și comparațiile exacte Extent</summary>
+<summary><strong>Selectorii JUnit și comparațiile exacte Extent</strong></summary>
 
 Deschide `TEST BODY → Assertions` în Extent pentru metoda indicată. Linia de după fiecare selector este eticheta exactă a comparației.
 

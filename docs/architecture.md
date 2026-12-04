@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — comportament comun, adaptoare separate</summary>
+<summary><strong>Legendă — comportament comun, adaptoare separate</strong></summary>
 
 - `chess-core` deține pozițiile, mutările legale, sesiunile, identitatea catalogului și starea serializabilă. Declarațiile de build includ Java și resursele sale în Android și în workerul Web.
 - Android deține view-urile native și preferințele. Web deține DOM/Canvas/SVG, stocarea browserului și mesajele workerului. Aceeași decizie UI poate avea cod diferit pe fiecare platformă.
@@ -45,7 +45,7 @@ stateDiagram-v2
 ```
 
 <details>
-<summary>Legendă — identitatea comenzii și persistența</summary>
+<summary><strong>Legendă — identitatea comenzii și persistența</strong></summary>
 
 - [`ChessGameSession`](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java) verifică revizia așteptată înaintea mutării jucătorului sau botului. Legalitatea, rezultatul partidei și partea la mutare continuă să limiteze comanda.
 - Adaptorul deține persistența și lucrul amânat. Primirea unei replici nu autorizează aplicarea ei la altă poziție sau în alt slot.
@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — decizii și verdicturi de calitate separate</summary>
+<summary><strong>Legendă — decizii și verdicturi de calitate separate</strong></summary>
 
 - [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java) și politicile YAML definesc alocațiile adversarului și analizei. Păstrați recepțiile lucrului efectiv la compararea rezultatelor.
 - O mutare Basic sau Advanced rămâne decizia acelui profil când se observă și analiza Hard shadow sau un indiciu public.
@@ -92,7 +92,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — sursa, verdictul și dovada randată</summary>
+<summary><strong>Legendă — sursa, verdictul și dovada randată</strong></summary>
 
 - [`Checks`](../atf-tests/src/test/java/ro/atf/chess/audit/Checks.java) și [`ExtentAudit`](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java) păstrează valorile așteptate/observate, eșecurile și fazele reale ale ciclului de viață. Pașii de aserțiuni nu sunt request-uri HTTP sau acțiuni browser sintetice.
 - Reporting și Test Kit sunt dependențe binare din `lib`; implementările și guvernanța lor nativă rămân la ownerul bibliotecii.

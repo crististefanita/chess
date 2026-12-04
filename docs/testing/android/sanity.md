@@ -9,7 +9,7 @@ Selectați cea mai mică fază nativă care verifică schimbarea. Instrumentarea
 Rezervați emulatorul pentru contractele care cer Android. La calificarea release-ului, corelați recepțiile native cu APK-ul candidat și cu dispozitivul.
 
 <details>
-<summary>Pregătire, recepții de fază și verificări negative</summary>
+<summary><strong>Pregătire, recepții de fază și verificări negative</strong></summary>
 
 - Chess Lab acceptă API 26 și versiunile ulterioare. Jocul și lecțiile folosesc navigarea de sistem pentru API 26–32 și callback-ul platformei de la API 33.
 - Proba de analiză trimite comanda Înapoi prin Android după mutarea Hard și verifică revenirea în meniu cu partida păstrată. Lint verifică API-urile și resursele din APK.
@@ -56,7 +56,7 @@ Folosiți [proba Android compactă](android-replay.md#proba-compactă-de-release
 ## Proba TalkBack
 
 <details>
-<summary>Probe și limite — Proba TalkBack</summary>
+<summary><strong>Probe și limite — Proba TalkBack</strong></summary>
 
 1. Activați TalkBack pe emulator. În **Mat în 1**, deschideți **Indiciu**, apoi **Arată mutarea**. Atingeți culoarea la mutare și glisați de două ori spre dreapta prin intrarea tactilă a emulatorului. După fiecare gest, capturați evenimentul Android `TYPE_VIEW_ACCESSIBILITY_FOCUSED` și cadrul cu focusul. Repetați după **Întoarce tabla**. [Intrarea tactilă a emulatorului](https://developer.android.com/studio/run/emulator-console)
 2. Folosiți o poziție deterministă cu negrul la mutare și regina neagră pe d8, apoi navigați la h4 cu oricare culoare jos. Înregistrați dispozitivul, API-ul, evenimentele de focus și capturile în execuția Extent. Nu reutilizați rezultatul altei rulări.

@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — dovezi înainte de progres și categorii</summary>
+<summary><strong>Legendă — dovezi înainte de progres și categorii</strong></summary>
 
 - Identitatea include partida, istoricul exact și proveniența motorului instalat.
 - Numai perechile complete la adâncime comună trec granița persistenței.
@@ -58,7 +58,7 @@ Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity
 2. Folosiți partida arhivată din datele de test și selectați doar mutările necesare. Verificați afișarea pe tot ecranul, tabla fixă, evaluările și adâncimea din **De ce?**, revenirea la mutarea și porțiunea vizibilă din istoric la **Înapoi**, anularea, restartul de proces și o continuare separată cu arhiva intactă.
 3. Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați fazele native și capturile împreună. Extent verifică ID-ul comun, PID-urile distincte la reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
 
-Folosiți același candidat și același ID de rulare în [cererea de promovare](../ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
+Folosiți același candidat și același ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
 
 ## Observația curentă
 

@@ -60,7 +60,7 @@ Verificați proprietarul informației, fidelitatea exemplelor, randarea și
 rezultatul comenzilor. [Calificare](../release/README.md#calificare-și-publicare)
 
 <details>
-<summary>Ce demonstrează verificările documentației</summary>
+<summary><strong>Ce demonstrează verificările documentației</strong></summary>
 
 - `ProjectDocumentationIdentityTest` respinge vechile denumiri din textul, rutele și ancorele ghidurilor curente și rezolvă local dovezile Chess fixate în obiectele Git indicate. Păstrați tagurile/commiturile citate; un arbore exportat singur nu demonstrează proveniența istorică.
 - `AiDocumentationBudgetTest` compară introducerea indiciului și tabelul bugetului ordinar cu limitele YAML pentru căutarea ordinară și rezerva de dovadă.
@@ -78,3 +78,5 @@ rezultatul comenzilor. [Calificare](../release/README.md#calificare-și-publicar
 [Controlul organizării](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) verifică toate grupurile de ghiduri din `docs/`. Proba negativă respinge a noua intrare și un subgrup fără index.
 
 - [Matricea executabilă](../../atf-tests/test-matrix.md) leagă modulele de executori. TestMatrixGovernanceTest verifică proprietarul, nivelul, selectorul și linkul direct. Descoperă testele explicite fără să deschidă Android sau browserul.
+
+[Registrul local al schimbărilor de teste](ATF_Test_Changes_Baseline.md).

@@ -10,7 +10,7 @@ import java.util.stream.IntStream;
 
 /** Chess's strict localized legend grammar uses shared disclosure and physical body facts. */
 final class DiagramLegendContract {
-    private static final Pattern SUMMARY = Pattern.compile("<summary>(?:Legendă|Legend)(?=[\\s·—:<])[^<]*</summary>");
+    private static final Pattern SUMMARY = Pattern.compile("<summary><strong>(?:Legendă|Legend)(?=[\\s·—:<])[^<]*</strong></summary>");
     private static final LegendBodyRules.Profile BODY = new LegendBodyRules.Profile(false, false, true, false);
 
     // The local grammar treats headings, HTML, tables and fences as blocks at any indentation.

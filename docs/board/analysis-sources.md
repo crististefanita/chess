@@ -35,7 +35,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — analiză calculată și cunoașterea catalogului</summary>
+<summary><strong>Legendă — analiză calculată și cunoașterea catalogului</strong></summary>
 
 - Diagrama separă analiza calculată de catalog.
 - Web rulează local motorul fixat la cerere; adaptorul Android este validat față de propriii pini ai executabilului și datelor.

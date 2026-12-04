@@ -34,7 +34,7 @@ transportul cu revizii și colectarea dovezilor din browser.
   semimutare de analiză, cu același buget. Verificați anularea și schimbarea slotului în timpul calculului.
 
 <details>
-<summary>Anunțuri și focus la cititorul de ecran</summary>
+<summary><strong>Anunțuri și focus la cititorul de ecran</strong></summary>
 
 **Game Review · Web.** NVDA 2026.3.1 a reprodus în RO dublarea poziției și a scorului în ediția anterioară. Graficul folosește acum o singură valoare accesibilă, cu poziție și scor. Componenta acoperă actualizările repetate, iar Extent respinge o recepție Web cu descrierea duplicată. Confirmați vorbirea pe build-ul corectat în RO și EN. Păstrați focusul pe grafic între două semimutări cu scoruri diferite și verificați revenirea la declanșator după **De ce?**. [Cititorul de ecran](../../web/README.md#cititorul-de-ecran-în-analiza-partidei)
 

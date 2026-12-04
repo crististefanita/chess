@@ -227,7 +227,7 @@ class UiPromotionGateTest {
         check.same("Qualification precedes credential or network use",true,script.indexOf("ReleaseGate qualification")<script.indexOf("git credential fill"));
         check.same("Final publication repeats the same request",true,script.contains("$download $PromotionRequest"));
         var hints=ReleaseRag.inspect(ProjectRoot.locate(),List.of("release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java"));
-        check.same("Advisory guidance cites the owned gate contract",true,hints.citations().stream().anyMatch(c->c.path().equals("docs/testing/ui-promotion.md")));
+        check.same("Advisory guidance cites the owned gate contract",true,hints.citations().stream().anyMatch(c->c.path().equals("docs/testing/android/ui-promotion.md")));
     }
     @Test void requestCannotUseDuplicateKeysUnknownScopesOrAdvisoryWaivers(Checks check)throws Exception {
         fixture("docs/guide.md");check.same("The schema control qualifies",List.of(),verify().requiredUi());String original=Files.readString(request);

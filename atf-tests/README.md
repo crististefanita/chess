@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilii testelor și limita raportării</summary>
+<summary><strong>Legendă — responsabilii testelor și limita raportării</strong></summary>
 
 - Ambele populații folosesc aceeași implementare a auditului și un singur responsabil al sesiunii pentru fiecare rădăcină JUnit. Consumatorii existenți din rădăcină păstrează selecțiile și tipurile parametrilor; clasele mutate au o migrare explicită de pachet.
 - Pachetul diagramelor deține politica Markdown și a legendelor, nu regulile jocului. Inspectorul vizual public este folosit și de verificarea amplă a documentației.

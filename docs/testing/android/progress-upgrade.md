@@ -20,7 +20,7 @@ Progresul urmează ID-urile capitolelor și problemelor când se schimbă catalo
 ## Note istorice de upgrade
 
 <details>
-<summary>Dovezile 0.9.0 → 0.10.0 consemnate în ghidul inițial</summary>
+<summary><strong>Dovezile 0.9.0 → 0.10.0 consemnate în ghidul inițial</strong></summary>
 
 - La upgrade-ul de la 0.9.0 la 0.10.0, problema `mate-008` s-a redeschis la `23/500`, cu două rezolvări și 20 de puncte. În vechiul catalog avea rangul 3.
 - Faza Android pentru restartul aceleiași versiuni verifică rangul 3 pentru datele pregătite în acea versiune. O probă de upgrade verifică ID-ul memorat și rangul lui din noul YAML.

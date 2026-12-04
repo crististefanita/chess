@@ -42,7 +42,7 @@ Vezi [sursele analizei și liniile selectabile](analysis-sources.md) pentru scor
 - **Indiciu lecție.** Prima dezvăluire marchează caseta de plecare. **Arată mutarea** adaugă destinația mutării din lecție.
 - **Rejoacă de aici.** Consultarea istoricului suspendă replica în așteptare și blochează mutările. Reluarea explicită din istoric păstrează mutările până la poziția aleasă și permite rejucarea următoarei mutări.
 
-Selectează metoda JVM aferentă comportamentului și caută rândurile exacte în **TEST BODY → Assertions** din raportul Extent original. Datele de test conțin patru semimutări din lecție, dintre care se verifică cel mult trei. Pentru randare și ciclul de viață, vezi [calificarea pe platforme](../testing/ui-promotion.md).
+Selectează metoda JVM aferentă comportamentului și caută rândurile exacte în **TEST BODY → Assertions** din raportul Extent original. Datele de test conțin patru semimutări din lecție, dintre care se verifică cel mult trei. Pentru randare și ciclul de viață, vezi [calificarea pe platforme](../testing/android/ui-promotion.md).
 
 <!-- chess-pair: example -->
 ```text

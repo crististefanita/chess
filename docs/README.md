@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — identifică responsabilul înaintea alegerii dovezilor</summary>
+<summary><strong>Legendă — identifică responsabilul înaintea alegerii dovezilor</strong></summary>
 
 - Aceasta este o hartă de lectură și întreținere, fără a reprezenta dependențe de build.
 - Ghidul responsabil leagă afirmația de codul actual și de nivelul de test care o observă; acceptanța nerezolvată rămâne în feedback.

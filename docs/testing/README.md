@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — ce observă fiecare traseu</summary>
+<summary><strong>Legendă — ce observă fiecare traseu</strong></summary>
 
 - **Testul JVM** verifică o regulă, o tranziție sau un adaptor cu intrări controlate.
 - **Proba UI** observă comportamentul real pe Android sau Web. Extent importă recepția originală.
@@ -27,7 +27,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Unde continui</summary>
+<summary><strong>Unde continui</strong></summary>
 
 - **Aleg verificarea** · [Niveluri de testare](#alegerea-nivelului) · [Suite JVM](#suite-jvm)
 - **Verific platforma** · [Android](#sanity-android) · [Web](#paritatea-web-a-motorului)
@@ -42,7 +42,7 @@ flowchart LR
 - [Selectori executabili pe module](../../atf-tests/test-matrix.md) · alegeți comanda și sursa dovezii.
 - [Verificări Android](android/README.md) deține procedurile de redare, analiză finală și upgrade.
 - [Verificări și studii ale motorului](engine/README.md) leagă dovezile Hard curente, calibrarea, experimentele de căutare și curarea problemelor.
-- [Calificarea UI](ui-promotion.md) și [ciclul documentației](documentation-lifecycle.md) dețin admiterea și păstrarea dovezilor.
+- [Calificarea UI](android/ui-promotion.md) și [ciclul documentației](documentation-lifecycle.md) dețin admiterea și păstrarea dovezilor.
 
 ## Alegerea nivelului
 
@@ -52,13 +52,13 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 |---|---|---|
 | Unitar sau componentă JVM | Reguli, indicii, rejucare, recuperare și geometrie | Valoarea așteptată și cea observată pentru un contract. [Suite JVM](#suite-jvm) |
 | Guvernanță | Identitatea sursei și a rulării, paritate și recepții invalide | Regula verificată și contraexemplul respins. [Baza Git](#schimbarea-testelor-față-de-o-bază-git) |
-| Sanity Android sau Web | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](ui-promotion.md) |
+| Sanity Android sau Web | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](android/ui-promotion.md) |
 | Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
 
 Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
 <details>
-<summary>Trei exemple de selecție după risc</summary>
+<summary><strong>Trei exemple de selecție după risc</strong></summary>
 
 | Schimbare | Verificarea minimă | Dovadă pe platformă |
 |---|---|---|
@@ -205,7 +205,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — ce verificăm în raport</summary>
+<summary><strong>Legendă — ce verificăm în raport</strong></summary>
 
 - **Scenariul** identifică metoda sau proba nativă și afișează starea execuției.
 - **TEST BODY** conține aserțiunile necesare unui PASS JVM auditat. Pregătirea și închiderea rămân vizibile în fazele lor.
@@ -218,7 +218,7 @@ flowchart LR
 - **Dovezi de release.** Păstrați împreună recepția Analizei partidei, identitatea APK-ului și Extent. Verificați commitul și amprentele, apoi comparațiile capturate în dosarul ediției. [Calificarea ediției](../release/README.md#calificare-și-publicare)
 
 <details>
-<summary>Stocarea dovezilor și coordonatele din capturi</summary>
+<summary><strong>Stocarea dovezilor și coordonatele din capturi</strong></summary>
 
 - **Stocare.** Păstrați sursa de producție, PGN/UCI, recepțiile și semnatarul protejat în dosarul extern de studiu. Dovezile reținute se găsesc sub `.studii/retained`. [Ciclu de viață și arhive](documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate)
 - **Proiecția imaginii.** Captura UI Automation poate avea dimensiuni raster mai mici decât ecranul. Comparațiile folosesc dimensiunea reală a ecranului pentru coordonatele bitmapului. Vizibilitatea elementelor se verifică în limitele native.

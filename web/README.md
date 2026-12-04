@@ -11,7 +11,7 @@ Referințele memorate ale deschiderilor rămân separate de căutările Web Stoc
 - [Feedback pentru fluxurile Web–Android](../docs/feedback/web-parity.md) urmărește problemele deschise.
 
 <details>
-<summary>Generarea resurselor și portabilitatea workerului</summary>
+<summary><strong>Generarea resurselor și portabilitatea workerului</strong></summary>
 
 Buildul Web compilează motorul Java 17 cu TeaVM 0.15.0 într-un modul ES. Workerul execută regulile, cataloagele, partida locală și comenzile pentru analiză.
 
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă · De la motor la cele două aplicații</summary>
+<summary><strong>Legendă · De la motor la cele două aplicații</strong></summary>
 
 - Gradle include resursele YAML în APK. Adaptorul nativ redă prin Android
   `View` și conectează `MatchStore` la preferințele aplicației.
@@ -96,7 +96,7 @@ MatchCaptures furnizează rândurile de capturi de sus și de jos pentru semimut
 `MatchOpponentName` furnizează ambelor adaptoare Alex, Mira sau Atlas pentru nivelurile Basic, Advanced și Hard. APK-ul și Web arată numele adversarului cu **AI + nivel** lângă piesele capturate de acesta și numele din profil lângă capturile omului. În ferestre compacte, ambele încap în rândul rezervat; în ferestre largi, numele stă deasupra capturilor. Când bara de evaluare este vizibilă, conținutul locului urmează aceeași deplasare a coloanei tablei. Rândurile rămân montate la întoarcerea tablei, navigarea în istoric și reîncărcare, astfel încât conținutul lor nu schimbă poziția tablei pătrate. Numele lungi sunt prescurtate doar vizual și rămân complete în eticheta accesibilă și în titlu.
 
 <details>
-<summary>Configurare, preferințe locale și probă de reîncărcare</summary>
+<summary><strong>Configurare, preferințe locale și probă de reîncărcare</strong></summary>
 
 - **Partidă nouă cu calculatorul** deschide aceleași opțiuni ca pe Android, Alb, Negru sau Aleatoriu, și nivelurile Basic, Advanced și Hard. Workerul alege culoarea aleatorie o singură dată la crearea jocului și păstrează culoarea rezultată și nivelul în checkpoint.
 - Browserul salvează tura curentă înainte de a afișa mutarea și programează căutarea după pauza de 650 ms când replicile automate sunt active. După reîncărcare, poziția și automatizarea salvată decid dacă urmează o replică AI.
@@ -181,7 +181,7 @@ Browser MCP furnizează comparația randată. [Verificarea dimensiunilor](../doc
 Listele separă sloturile active de rezultatele arhivate. Semimutarea afișată și continuarea depind de lista din care s-a deschis partida.
 
 <details>
-<summary>Stocare, istoric și dovezi în browser</summary>
+<summary><strong>Stocare, istoric și dovezi în browser</strong></summary>
 
 - **Partide salvate** arată numai partidele în desfășurare. **Partide încheiate** arată numai rezultatele arhivate.
 - Ambele liste folosesc `MatchStore` și păstrează cel mult zece intrări fiecare, ordonate de la cea mai nouă. Interfața afișează data, numărul de semimutări și profilul.
@@ -251,7 +251,7 @@ Pentru destinația publică, transmiteți URL-ul din README ca ultim argument No
 Atingerea unui punct din grafic selectează aceeași semimutare pe tablă și în listă. Fixture-ul de 185 de semimutări verifică accesul la mutările târzii.
 
 <details>
-<summary>Fixture de partidă lungă și probă de browser</summary>
+<summary><strong>Fixture de partidă lungă și probă de browser</strong></summary>
 
 - Tabla și comenzile rămân fixe, iar raportul se derulează separat, ca în APK. Graficul folosește scorul albului, o axă neutră, un marcaj pentru poziția selectată și același calcul pentru atingere ca Android.
 - O atingere selectează aceeași semimutare pe tablă, în lista mutărilor și în marcajul arhivei. Web și Android desenează piesele din aceleași contururi Staunton.
@@ -358,7 +358,7 @@ Meniul partidei cu AI folosește aceeași proiecție a comenzilor ca Android. Ve
   Escape și apăsarea în exterior închid panoul, cu revenirea focusului la cerere.
 
 <details>
-<summary>Comenzi cu mock, trasee de browser și Extent</summary>
+<summary><strong>Comenzi cu mock, trasee de browser și Extent</strong></summary>
 
 - Meniul urmează `MatchControls` din APK. **Tablă de analiză** pornește la poziția afișată, iar **Analiza partidei** este disponibilă la încheiere și în timpul jocului dacă opțiunea **Analiză AI pentru o partidă nouă** a fost bifată și există mutări. În istoric rămân acțiunile de navigare. Remiza acceptată și renunțarea confirmată păstrează același ID în arhivă. Dacă AI-ul refuză oferta, partida continuă din aceeași poziție.
 

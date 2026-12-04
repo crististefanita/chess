@@ -197,7 +197,7 @@ Modelele de ordonare prioritizează mutări legale; nu furnizează soluția cuno
 Comparațiile păstrate learned-0007 (Rb1, câștig) și learned-0015 (Qxb5 …axb5, pierdere) au ajuns la patru, respectiv cinci semimutări. Nu izolează ordonarea. Refolosește-le doar ca martori diagnostici consumați, cu replici libere la același orizont complet; nu sunt experimentul implicit următor. Include sacrificii corecte și alternative apropiate pierzătoare înaintea antrenării, în locul unui lot doar cu înfrângeri.
 
 <details>
-<summary>Studiul liniar istoric și liga încheiată</summary>
+<summary><strong>Studiul liniar istoric și liga încheiată</strong></summary>
 
 Studiu cu sursă verificată: ordonarea învățată Chess Lab, 2026-11-17. Păstrați identificatorul original în metadatele experimentului. Păstrați motorul, modelul, pozițiile de start și culorile originale.
 

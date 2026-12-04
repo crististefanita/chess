@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — proprietarii runtime-ului și limita verificării</summary>
+<summary><strong>Legendă — proprietarii runtime-ului și limita verificării</strong></summary>
 
 - `chess-core` deține regulile de șah, starea partidei, proiecțiile comune și
   politicile pure folosite de ambii clienți.

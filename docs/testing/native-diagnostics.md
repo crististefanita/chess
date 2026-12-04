@@ -32,7 +32,7 @@ Severitățile descriu investigația Native inițială. Sunt martori ai mecanism
 ## Replici adverse slabe în indiciile publice
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Replici adverse slabe în indiciile publice</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Replici adverse slabe în indiciile publice</strong></summary>
 
 Jurnalul nou cu hint maxim `learning-max-hint-20261118`, producător
 `8d564655b554d817fea4e3a04723a538ae5f3864`, înregistrează fiecare mutare efectivă
@@ -62,7 +62,7 @@ oracolului sunt separate de corpusul activ de învățare.
 ## Calibrarea analizei complete pe corpusul admis
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Calibrarea analizei complete pe corpusul admis</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Calibrarea analizei complete pe corpusul admis</strong></summary>
 
 Toate cele cinci partide păstrează acum `review.json`, `analysis.json` lizibil și
 un README propriu. Analiza adăugată are producătorul separat
@@ -101,7 +101,7 @@ ale analizei nu sunt Elo măsurat, iar cele trei trasee plafonate nu au rating.
 ## Constatările partidelor complete păstrate ca ținte de componentă
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Constatările partidelor complete păstrate ca ținte de componentă</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Constatările partidelor complete păstrate ca ținte de componentă</strong></summary>
 
 Cele două partide complete (Gambitul Damei și Franceza) și martorul de mat aparțin
 producătorului `242d6fe21d6fbe625f628cb3f677f9618f588674`: 130 de perechi Hard/indiciu
@@ -139,7 +139,7 @@ identitățile originale ale profesorului, niciodată jurnale istorice inventate
 ## Dovezi și verificări de închidere
 
 <details>
-<summary>P1 · Release · dovezi UI obligatorii</summary>
+<summary><strong>P1 · Release · dovezi UI obligatorii</strong></summary>
 
 Verificatorul arhivei controlează fazele compacte declarate, identitatea execuției și amprentele capturilor. CLI-ul live acceptă fixture-ul standard componente/Game Review și nu primește legătura dintre diff-ul revizuit și domeniile suplimentare obligatorii. Un control sintetic reproduce această limită; nu invalidează APK-ul publicat.
 
@@ -148,7 +148,7 @@ Verificatorul arhivei controlează fazele compacte declarate, identitatea execu�
 </details>
 
 <details>
-<summary>P1 · Game Review · clasificarea mutărilor</summary>
+<summary><strong>P1 · Game Review · clasificarea mutărilor</strong></summary>
 
 Apelul efectiv `GameReview.analyzeLine` păstrează toate cele 60 de mutări și nu emite rating pentru cele trei studii limitate. Totuși, `6.e6` din Caro–Kann are eticheta `BEST`, iar precizia albului este 100, deși rădăcina jucată pierde 533‰ la H17 și 581,5‰ la H19. `5.Nc3` din Siciliană are eticheta `BLUNDER`, cu 0‰ pierdere la ambele orizonturi. În cele trei partide, trei etichete pozitive însoțesc o pierdere mare la oracol, iar șase etichete severe însoțesc sub 10‰ pierdere la ambele adâncimi.
 
@@ -157,7 +157,7 @@ Apelul efectiv `GameReview.analyzeLine` păstrează toate cele 60 de mutări și
 </details>
 
 <details>
-<summary>P1 · Italiană · schimbul neîncheiat din căutarea nativă</summary>
+<summary><strong>P1 · Italiană · schimbul neîncheiat din căutarea nativă</strong></summary>
 
 Prototipul de recaptură pe ultima casetă capturată schimbă ordonarea H6 izolată din `…Na5 −154 / …Qg6 −170 cp` în `−80 / −50 cp`. În frunze găsește `…Qxe5` și `…Nxe5`; ambele culori și probele cache rece, încălzit, dezactivat și cu fereastră îngustă păstrează rezultatul local. Fiecare rădăcină izolată are propriul buget; probele nu certifică o decizie completă în același buget cumulat.
 
@@ -168,7 +168,7 @@ Izolează de ce închiderea schimbului schimbă liderul complet și cei trei mar
 </details>
 
 <details>
-<summary>P1 · Indiciu · lider, alternative și replici adverse</summary>
+<summary><strong>P1 · Indiciu · lider, alternative și replici adverse</strong></summary>
 
 Regresiile primului indiciu din Italiană și Caro–Kann rămân închise. Defectul liderului sicilian `…Nc6/…Nbd7` după `7.f4` este de asemenea corectat la H5 complet și 200k; egalitatea brută −21/−21 este păstrată. Mecanismul și domeniile generale respinse aparțin [ghidului AI](../board/ai-quality.md#recaptura-damei-și-continuitatea-indiciului-italian), cu teste de componentă permanente. Alte poziții cu presiune asupra damei rămân deficitare: `validation-039`, poziție distinctă cu istoric complet după `…Qb6`, păstrează pierderea anterioară de 462‰ a primului indiciu.
 
@@ -179,7 +179,7 @@ Păstrează martorii Caro și Italiană închiși, sacrificiile corecte, negativ
 </details>
 
 <details>
-<summary>P2 · Audit indicii · transfer mai larg</summary>
+<summary><strong>P2 · Audit indicii · transfer mai larg</strong></summary>
 
 Runda curentă păstrează toate cele șaizeci și patru de istorii geometrice înghețate. Capturează 100 de faze native noi, inclusiv cele două ramuri noi cu damă/nebun, și validează 308 interogări brute noi plus 958 de proiecții pe interogări originale exacte. Perechile liber/forțat cer aceeași identitate de oracol; integritatea cererilor nu permite combinarea a doi producători. Păstrează identitățile originale și legătura exactă a cererilor; nu reeticheta dovezi și nu număra prefixele comune ca partide independente.
 
@@ -190,7 +190,7 @@ Colecția italiană anterioară și domeniul respins al presiunii asupra damei r
 </details>
 
 <details>
-<summary>P2 · Probleme · focus TalkBack în opțiuni</summary>
+<summary><strong>P2 · Probleme · focus TalkBack în opțiuni</strong></summary>
 
 Sanity-ul verifică deschiderea, comenzile și păstrarea progresului în toate cele șase capitole.
 
@@ -199,7 +199,7 @@ Cu TalkBack activ, verificați focusul pe **Întoarce tabla**, glisarea la **Men
 </details>
 
 <details>
-<summary>P2 · Android · gestul predictiv</summary>
+<summary><strong>P2 · Android · gestul predictiv</strong></summary>
 
 Lint validează protecția API, iar APK-ul 0.13.0 păstrează partida Hard la comanda Înapoi pe API 28.
 
@@ -208,7 +208,7 @@ Verificați gestul predictiv în joc și Deschideri pe API 33+, inclusiv anulare
 </details>
 
 <details>
-<summary>P2 · Progres · upgrade Android</summary>
+<summary><strong>P2 · Progres · upgrade Android</strong></summary>
 
 Restartul procesului pentru Antrenament tactic este demonstrat în 0.12.0, iar extinderea catalogului păstrează cursorul și punctajul în componentă. Lipsește proba de update cu APK-ul semnat și date deja salvate, pe două ediții cu aceeași identitate.
 
@@ -217,7 +217,7 @@ Restartul procesului pentru Antrenament tactic este demonstrat în 0.12.0, iar e
 </details>
 
 <details>
-<summary>P2 · Calibrarea problemelor</summary>
+<summary><strong>P2 · Calibrarea problemelor</strong></summary>
 
 În Mat în 1, medianele ratingului importat urcă pe cele cinci segmente, cu suprapuneri între segmente.
 
@@ -227,7 +227,7 @@ Măsurați timpul și încercările greșite înaintea indiciului pe poziții am
 
 
 <details>
-<summary>P2 · Documentație · protejarea traducerilor</summary>
+<summary><strong>P2 · Documentație · protejarea traducerilor</strong></summary>
 
 Poarta bilingvă verifică inventarul documentelor, titlurile localizate, blocurile structurale, destinațiile linkurilor și dovezile arhivate. Noul [contract de calitate a codului](../code-quality.md) și guard-ul de boundary al surselor intră acum în aceste verificări structurale. Poarta perechii nu inspectează sensul paragrafelor sau exemplele delimitate: proza engleză copiată sub titluri românești ori o comandă schimbată în același bloc poate trece. Păstrați verificarea semantică explicită din [procesul bilingv](../release/README.md#documentație-bilingvă); paritatea structurală nu certifică traducerea.
 
@@ -236,7 +236,7 @@ Adaugă cazuri negative țintite pentru proză copiată, titluri de secțiuni co
 </details>
 
 <details>
-<summary>P1 · Hard fără obiectiv declarat · obiective materiale și primele pierderi WDL</summary>
+<summary><strong>P1 · Hard fără obiectiv declarat · obiective materiale și primele pierderi WDL</strong></summary>
 
 Instantaneul înghețat anterior curării păstrează 76 de etape neacceptate în 50 de probleme materiale, după corecțiile replicii damei și pionului exterior. [Corecția training-060](engine/puzzles/training-060-curation.md) schimbă lungimea traseului. Numerele rămân istorice; reevaluarea curentă de mai sus deține 51 de rute materiale incomplete și nu reetichetează alternativele lor drept erori confirmate de oracol. Auditul anterior al celor 79 de etape rămâne dovadă istorică, nu măsurare
 reetichetată a adversarului nou. tactic-040/095 sunt martori de regresie închiși. Verifică
@@ -263,7 +263,7 @@ didactice sau lookup FEN.
 
 
 <details>
-<summary>P2 · Studii native · contorul inițial FEN pentru remiză</summary>
+<summary><strong>P2 · Studii native · contorul inițial FEN pentru remiză</strong></summary>
 
 `ChessMatch.fromPosition` primește tabla și pornește o partidă nouă cu contorul la zero;
 `StudyFen` păstrează separat contoarele FEN pentru oracol. Nu poate stabili astfel paritate
@@ -283,7 +283,7 @@ originale cu producătorul real; nu le modifica antetele pentru a fabrica parita
 ## Pierderi native din partide încheiate și martori de frontieră
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Pierderi native din partide încheiate și martori de frontieră</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Pierderi native din partide încheiate și martori de frontieră</strong></summary>
 
 Lotul curent folosește producătorul `37c5f65`, nu consumatorul Native PVS ulterior.
 Engleza se încheie în 51 de semimutări, iar Scandinava în 52, ambele pierdute de Hard
@@ -317,7 +317,7 @@ Dovezile rămân în `C:\work\sah\.studii\experiments\2026-11-19-hard-continuati
 ## Dovada tactică și liniile afișate
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Dovada tactică și liniile afișate</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Dovada tactică și liniile afișate</strong></summary>
 
 Cerut pe 19 noiembrie: replica finală de verificare poate rămâne în afara previzualizării
 obișnuite când este necesară doar pentru a stabili rezultatul schimbului. Sunt necesare
@@ -386,7 +386,7 @@ fazele profesorului rece sub producătorul real, cu recepția rezervei păstrat�
 ## Audit nou de deschidere după reparația franceză
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Audit nou de deschidere după reparația franceză</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Audit nou de deschidere după reparația franceză</strong></summary>
 
 Evaluatorul corectat a jucat o partidă completă de Spaniolă, cu indicii maxime salvate
 înaintea tuturor celor 55 de semimutări efective, inclusiv teoria și mutările oracolului.
@@ -434,7 +434,7 @@ anterioară de 55 de semimutări din Spaniolă ca joc curent.
 ## Scoțiană șah câștigător și mat advers
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Scoțiană șah câștigător și mat advers</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Scoțiană șah câștigător și mat advers</strong></summary>
 
 Sursa restrânsă `e4bdd31af382297360e825bb1a47729e20c5cbbc` a trecut poarta celor 106
 poziții istorice: trei recomandări schimbate, 18 faze noi de oracol, zero rezultate
@@ -502,7 +502,7 @@ existente. Dovezi: `C:\work\sah\.studii\experiments\2026-11-19-scotch-re8`.
 ## Martorul public al indiciului Nimzo
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Martorul public al indiciului Nimzo</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Martorul public al indiciului Nimzo</strong></summary>
 
 Partida originală `nimzo-indian-hard-black`, produsă de `3a1b0dbc01da1617d5eca29983f8f86056a7f8e0`,
 păstrează 63 de semimutări reale din poziția inițială, cu Hard și indiciul public
@@ -534,7 +534,7 @@ indiciilor, nu schimbă bugetele de căutare și nu dovedește o creștere Elo p
 ## Auditul Indienei Regelui după corecția Nimzo
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Auditul Indienei Regelui după corecția Nimzo</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Auditul Indienei Regelui după corecția Nimzo</strong></summary>
 
 Partida nouă `kings-indian-hard-black`, produsă de `c8247d386bc922aefbc7d7c46838e32fc00c7e96`, ajunge la mat real la semimutarea 79. Fiecare mutare alb/negru are calculul Native Hard și indiciul ordinar maxim înainte de joc, iar fiecare mutare salvată are analiza nativă finală completă. Toate cele 109 indicii și 568 de semimutări ipotetice au fost verificate independent la H17/H19. Există 45 de pierderi PV mari stabile, cinci rădăcini slabe oferite (trei prime alegeri) și 21 de replici adverse slabe. Șapte capete cu piese importante expuse nu au pierdere mare stabilă; Game Review păstrează cinci recomandări slabe, 40 de semimutări ipotetice slabe, cinci etichete de eroare pe pierderi independente mici și o pierdere mare omisă. Integritatea trece; calitatea globală a șahului nu.
 
@@ -547,7 +547,7 @@ Este o altă familie de deschidere, nu o comparație pereche cu Nimzo originală
 ## Închiderea cursei pionului și calibrarea scorului
 
 <details>
-<summary>Martor, afirmație deschisă și criterii de închidere — Închiderea cursei pionului și calibrarea scorului</summary>
+<summary><strong>Martor, afirmație deschisă și criterii de închidere — Închiderea cursei pionului și calibrarea scorului</strong></summary>
 
 Alegerea inițială din training-051 și predarea planului pionului sunt închise la alocația
 obișnuită neschimbată, cu ambele finaluri compuse câștigate efectiv. Discountul geometric larg

@@ -11,7 +11,7 @@ Instrumentarea Android verifică dimensiunea tablei sursă, accesul la comenzi �
 | Dimensiunea sursei și text mărit | Tabla sursă pe trei profiluri. Proba semnată observă fiecare orientare aleasă. | [Dimensiunea sursei și textul mărit](#dimensiunea-sursei-și-textul-mărit) |
 | Rotație cu dialogul deschis | Recrearea activității cu varianta și cursorul vizibile | [Rotația în timpul redării](#rotația-în-timpul-redării) |
 
-La publicare, [politica domeniilor UI](../ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../../release/README.md#ediția-publicată) indică raportul arhivat.
+La publicare, [politica domeniilor UI](ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../../release/README.md#ediția-publicată) indică raportul arhivat.
 
 ## Proba compactă de release
 

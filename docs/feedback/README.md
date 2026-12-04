@@ -24,7 +24,7 @@ Folosiți [protocolul schimbării testelor](../testing/README.md#schimbarea-test
 
 
 <details>
-<summary>Referințe diagnostice păstrate</summary>
+<summary><strong>Referințe diagnostice păstrate</strong></summary>
 
 <a id="registrul-diagnostic-native-păstrat"></a>
 - [Registrul diagnostic Native păstrat](../testing/native-diagnostics.md#registrul-diagnostic-native-păstrat)
