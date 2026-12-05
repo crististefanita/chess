@@ -16,11 +16,18 @@ Use cold free and forced searches of the exact history at each fixed horizon. Re
 
 Freeze independent families, both colors, nearby counterexamples and alternative defenses before tuning. Record choices and costs per position before reporting the verdict. An improved decision and a measured change in playing strength require separate gates.
 
+## File-pin transfer
+
+Replay the [paired geometry cases](../../atf-tests/src/test/resources/native-hard-file-pins.yaml) in both colors. The collection covers a rook or queen pin, a king off the file, an intervening piece, check and an illegal recapture that exposes the recapturing side's king.
+
+The [decision cases](../../atf-tests/src/test/resources/native-hard-file-pin-transfer.yaml) record the legal position, alternative, reply and both cold oracle phases. Compare activation and ablation at the same allowance and retain Advanced's choice, depth and node use. Color reversal and related branches share the original position family when judging independent transfer.
+
 ## Executable evidence
 
 | What to verify | Owner |
 |---|---|
 | Played histories, original cold oracle and a legality counterexample | [Fresh game witness component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) |
+| File-pin trigger, legal recaptures and fixed-budget decision evidence | [Native file-pin component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
 | Portable diagnostic inputs, incomplete oracle coverage and frontier defenses | [Native diagnostic component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
 | Candidate position, commands and exact reproduced result | [Documentation lifecycle](documentation-lifecycle.md) |
 

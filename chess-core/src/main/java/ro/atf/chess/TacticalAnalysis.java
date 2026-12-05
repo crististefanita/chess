@@ -1293,8 +1293,7 @@ public final class TacticalAnalysis {
             var next = position.playGenerated(move);
             // The final capture can look safe while a pinned defender cannot support the exchange.
             int recaptureSquare = left == 1 && budget != null && budget.verifyFilePinRecapture
-                    && position.pieceAt(move.to()) != null && !next.isCheck()
-                    && hasFilePinnedKnight(next, position.turn()) ? move.to() : -1;
+                    ? filePinRecaptureSquare(position, move, next) : -1;
             Line child;
             // A secondary move first proves whether it can improve alpha. An in-window
             // improvement is searched again at full width before it supplies the PV.
@@ -1345,6 +1344,11 @@ public final class TacticalAnalysis {
         int ordinaryLimit = MATE - 65;
         int score = Math.max(-ordinaryLimit, Math.min(ordinaryLimit, value.score()));
         return new Line(score, material(position), List.of(), Ending.HORIZON, value.exact());
+    }
+
+    static int filePinRecaptureSquare(ChessPosition before, Move capture, ChessPosition after) {
+        return before.pieceAt(capture.to()) != null && !after.isCheck()
+                && hasFilePinnedKnight(after, before.turn()) ? capture.to() : -1;
     }
 
     private static boolean hasFilePinnedKnight(ChessPosition position, Side side) {
