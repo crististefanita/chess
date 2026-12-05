@@ -188,6 +188,39 @@ flowchart LR
 
 - Navigarea și mutările manuale pentru ambele culori urmează fluxul de analiză individuală. [Tabla de analiză Chess.com](https://support.chess.com/en/articles/8583825-how-do-i-use-the-analysis-board)
 
+### Dovezi pentru tabla de analiză
+
+Rulați aceste componente pentru istoric, legalitate în poziții terminale, capacitatea de salvare și revenirea pe Web. Adaptorul Web include aserțiunile Node originale pentru răspunsuri întârziate, marcaje separate, revenirea focusului și stocarea indisponibilă. Verificați randarea sau focusul nativ când se schimbă acea limită.
+
+<details>
+<summary><strong>Selectori și comparații Extent</strong></summary>
+
+<!-- chess-pair: example -->
+```text
+analysis-history
+ro.atf.chess.AnalysisLineTest#exploresBothColorsFromHistoryAndPreservesTheOriginalCheckpoint(ro.atf.chess.Checks)
+Both colors are playable and the divergent move replaces only the study suffix
+Previous, next and reset address exact positions
+The checkpoint and result of the saved game are unaffected
+
+terminal-study
+ro.atf.chess.AnalysisLineTest#historyKeepsSpecialMoveRightsAndRejectsIllegalOrTerminalPlay(ro.atf.chess.Checks)
+An attempted move for the inactive color is rejected
+A new move at mate is rejected
+Earlier positions in a finished game can start a playable analysis branch
+
+save-study
+ro.atf.chess.MatchSlotsTest#aStudyContinuationOccupiesOnlyTheFreeSlotAndCannotDisplaceTenGames(ro.atf.chess.Checks)
+The continuation takes the tenth place
+A full list has no replacement target for a study line
+
+study-web-return
+ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser(ro.atf.chess.Checks)
+The script covers session recovery, localized feedback and Analysis board controls
+```
+
+</details>
+
 ## Partidă cu calculatorul
 
 - Meniul principal grupează **Partidă nouă**, **Partide salvate** și **Partide încheiate** în secțiunea **Partide**. Problemele, deschiderile și tabla de analiză sunt în **Studiu**, iar numele jucătorului este în **Profil**. Ambele liste de partide se deschid ca ecrane dedicate, în stilul meniului **Probleme**. **Înapoi** rămâne vizibil când derulezi și revine la ecranul de unde ai venit.

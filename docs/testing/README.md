@@ -68,6 +68,21 @@ Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalit
 
 </details>
 
+## Acoperire pe flux funcțional
+
+| Ce vrea jucătorul | Prima verificare | Când e necesară proba de platformă |
+|---|---|---|
+| Mută legal și ajunge la rezultat | [Legalitatea pozițiilor și rezultatele](../../chess-core/verification.md#invariantele-legalității-poziției) | Un gest sau control nativ dacă se schimbă intrarea |
+| Creează, salvează și analizează o partidă | [Dovezi pentru fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) | Restart instalat sau reîncărcare Web dacă se schimbă integrarea cu stocarea |
+| Rezolvă o problemă și deblochează următoarea | [Dovezi pentru fluxul problemelor](../board/README.md#dovezi-pentru-fluxul-problemelor) | Focus TalkBack sau upgrade semnat când observația depinde de platformă |
+| Urmează o deschidere și îi reia linia | [Dovezi pentru deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor) | Un control real dacă se schimbă tastatura, intrarea sau randarea |
+| Explorează istoricul și salvează un studiu separat | [Dovezi pentru tabla de analiză](../board/README.md#dovezi-pentru-tabla-de-analiză) | Sursa, cursorul și focusul după revenirea din analiză pe platforma afectată |
+| Schimbă limba sau profilul | [Meniu și piese](../../web/README.md#meniul-principal-și-piesele) | Etichete randate sau accesibilitate dacă se schimbă adaptorul |
+
+Pentru fiecare comportament schimbat, numiți acțiunea jucătorului, rezultatul observabil și cazul apropiat de refuz sau recuperare. Raportați separat comportamentele verificate și observațiile de platformă rămase.
+
+JaCoCo măsoară acoperirea codului compilat. Partidele complete servesc verificării integrității la replay sau măsurării forței de joc, cu dovezile lor.
+
 ## Motor și proiecție
 
 [Reguli, proiecții și oracole independente](../../chess-core/verification.md#motor-și-proiecție)

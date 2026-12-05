@@ -86,6 +86,22 @@ class GameFlowDocumentationGovernanceTest {
         }
     }
 
+    @Test void theAnalysisBoardGuideKeepsHistoryLegalitySlotsAndWebReturnAuditable(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        var proofs = readProofs(root.resolve("docs/board/README.md"), "analysis-history");
+        check.same("The analysis journey tracks history, terminal legality, slot capacity and Web return",
+                List.of("analysis-history", "terminal-study", "save-study", "study-web-return"),
+                proofs.stream().map(Proof::step).toList());
+        check.same("Each step selects a different component method", 4L,
+                proofs.stream().map(Proof::selector).distinct().count());
+        check.same("Both sides of the analysis boundaries remain visible", List.of(3, 3, 2, 1),
+                proofs.stream().map(proof -> proof.comparisons().size()).toList());
+        for (var proof : proofs) {
+            check.same(proof.step() + " names each assertion once in its exact JVM component",
+                    java.util.Collections.nCopies(proof.comparisons().size(), 1L), documentedComparisons(root, proof));
+        }
+    }
+
     @Test void rejectsARetiredSelectorAndALabelBorrowedFromAnotherStep(Checks check) throws IOException {
         var root = ProjectRoot.locate();
         var proofs = readProofs(root.resolve("docs/board/README.md"), "new-game");
