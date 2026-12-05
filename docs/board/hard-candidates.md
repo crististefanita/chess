@@ -11,7 +11,7 @@ Nucleul `HardCandidateSearch` este un experiment explicit, separat de algoritmul
 | [Căutarea](../../chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java) | Alpha-beta iterativ, PVS opțional, quiescence și limite de rezultat |
 | [Adaptorul](../../chess-core/src/main/java/ro/atf/chess/HardMaster.java) | Context, rezultat executabil și taxarea integrală a calculului |
 
-Integrarea păstrează API-urile `start(setup, openingChoice)` și `openingChoice()`, checkpointul `5|`, ramificarea istoricului și repertoriul public. `TacticalAnalysis` păstrează implementarea de pe main; numai helperul existent de ordonare a capturilor este accesibil nucleului nou. Presetul A nu înlocuiește evaluarea sau bonusurile native.
+Integrarea păstrează API-urile `start(setup, openingChoice)` și `openingChoice()`, checkpointul `5|`, ramificarea istoricului și repertoriul public. A reutilizează calculul ordinii capturilor din `TacticalAnalysis`. Presetul A nu înlocuiește evaluarea sau bonusurile native.
 
 ## Contractul rezultatului
 
@@ -37,28 +37,15 @@ Schema 5 declară explicit `quiet-tactics`. Schemele istorice 1–4 și construc
 
 `decideObserved` întoarce acțiunea și raportul unicului său calcul real. Numai o acțiune `BOOK` fără căutare poate omite raportul. O acțiune completă trebuie să corespundă exact rădăcinii PV, orizontului, costului total, motivului opririi și certificatului. Dovezile incomplete pot fi observate fără mutare, iar adaptorul obișnuit de joc le respinge. Astfel liga nu recalculează o altă căutare doar pentru a obține PV.
 
-## Corecția măsurată pentru training-078
+## Calificarea unui mecanism de căutare
 
-Candidatul numit `hard-a-v6` trece toate cele **11/11 controale materiale**, păstrând cele zece recuperări anterioare. Poarta politicii efective nu are o suprascriere numerică a frontierei: citește schema 5 cu `FORCING_PINS` și apelează `decideObserved`, astfel încât acțiunea, PV, orizontul și costul aparțin aceluiași calcul. Selectorul public rămâne `LEGACY`.
+Înghețați identitatea candidatului configurat, politica de căutare și reperul pereche. Rulați adaptorul obișnuit de joc și păstrați acțiunea observată, orizontul exact încheiat, varianta principală și costul integral. Rulați diagnosticul cu suprascriere explicită într-o probă separată. Legați [intrările controalelor materiale](../../atf-tests/src/test/resources/hard-master-material-regressions.yaml) și mecanismele de poarta responsabilă.
 
-Cauza era o continuare forțată fără captură omisă: după două șahuri de turn fără captură și schimburi, un turn poate adăuga un atac legal asupra unei dame deja absolut legate. Modul 7 include această întărire limitată a bateriei și răspunsurile legale ale apărătorului. Atacurile din afara axei propriei legări a piesei atacatoare sunt respinse. Componentele includ contraexemple, cazuri de fereastră îngustă/cache/dovadă incompletă, ambele culori și transfer pe alte coloane și diagonale, verificat prin generarea mutărilor legale independent de euristica tiparului.
-
-În `training-078`, candidatul alege `Rxe6` (`e4e6`), cu o valoare H5 încheiată de +286 în propriul model de scor. Recepția raportează `EXACT` pentru acel orizont încheiat și `NODE_LIMIT` pentru iterația ulterioară întreruptă; aceasta nu afirmă că H8 s-a încheiat sau că evaluarea șahistică este perfectă. Cele 1.003.134 de vizite totale cuprind 1.000.000 de vizite ale nucleului și 3.134 de vizite ale certificatului de mat neconcludent. PV capturată în UCI este:
-
-```text
-e4e6 c6f3 e6e7 g7h8 e7e8 c8e8 e1e8 h8g7 g4d7 f3f7 e8e7 b7d5 e7f7 d5f7
-```
-
-Stockfish 19 a verificat independent toate cele **șapte decizii ale Albului de pe această PV furnizată**, la H17/H19: fiecare a păstrat 1.000‰ WDL așteptat, cu pierdere zero față de cea mai bună mutare liberă la ambele adâncimi. Aceasta este o dovadă limitată la continuarea înregistrată, nu la o partidă completă sau la forța universală.
-
-[Proba continuărilor](../../atf-tests/src/test/java/ro/atf/chess/Hard078ContinuationStudyTest.java) din ruta de joc configurată trece separat **2/2 contexte**, după cele patru semimutări legale ale prefixului. După `Rxe6 Qxf3 Re7+ Kf8`, A6 alege `Rf1` la H7 încheiat, cu 1.004.711 vizite totale. După `Rxe6 Qxf3 Re7+ Kh8`, alege `Re8` la H7 încheiat, cu 1.003.819 vizite totale. Ambele recepții păstrează acțiunea, PV și costul total reale, inclusiv dovada de mat neconcludentă; `NODE_LIMIT` descrie iterația ulterioară întreruptă. Recepțiile rămân în `.studii/hard-078-repair/publication-continuations/`, sub rădăcina studiilor. Aceste două continuări aprobate sunt distincte de poarta celor unsprezece rădăcini și nu stabilesc rezultatul unei partide complete.
-Politica țintește H8/Q32, TT 22k, un buget de 1M pentru nucleu și maximum 100k separat pentru mat, cu plafon total de 1,1M. Următoarea comparație de forță este **A6 / FORCING_PINS contra A5 / NONE, pe 100 de perechi noi cu culorile inversate și aceleași bugete**. ΔElo și IC 95% nu se deduc din rezultatele controalelor. Catalogul complet propriu, transferul independent și porțile de conversie rămân deschise înaintea promovării în produs.
-
-Planurile legate de sursă, deciziile și Extent rămân sub `SAH_STUDY_ROOT`, în `.studii/hard-078-repair/publication-named-gate/` și directorul `reports/` aferent. `plan.txt` din primul director înregistrează `explicitOverride=false`; `verdict.txt` înregistrează `accepted=11/11` și `failedRoots=[]`. Acestea sunt rezultate ale studiului de sursă, nu calificarea unui APK.
+Pentru transfer tactic, folosiți ambele culori și poziții din familii independente. Păstrați un contraexemplu apropiat în care legalitatea, replica adversă sau un singur tempo schimbă verdictul. [Procedura de diagnostic](../testing/native-diagnostics.md) descrie oracolul și dovezile. Folosiți partidele pereche pentru calificarea forței de joc.
 
 ## Confirmare reproductibilă
 
-[Harnessul de confirmare](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java) folosește seedul `93714689`, zece prefixe în fiecare dintre zece familii de deschideri, exclude starturile echivalente anterioare și fixează 100 de perechi cu culorile inversate. Plafonul absolut este de 220 de semimutări. Planul amprentează clasele/resursele compilate, runnerul/statistica efective și excluderile copiate.
+[Harnessul de confirmare](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java) fixează starturi din mai multe familii de deschideri și le joacă în ambele culori. Planul înregistrează plafonul de joc și amprentează clasele compilate, resursele, runnerul, statistica și excluderile.
 
 [Fazele studiului](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java), activate explicit, sunt:
 
@@ -68,7 +55,7 @@ Planurile legate de sursă, deciziile și Extent rămân sub `SAH_STUDY_ROOT`, �
 
 Cele [șapte componente de acoperire](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java) resping perechile lipsă/străine/duplicate, registrele trunchiate sau modificate, bugetele schimbate, corpusul/excluderile substituite și bytecode-ul modificat al harnessului real. Verifică și noutatea deterministă și SAN.
 
-Intervalul bootstrap este aproximativ când există numai zece grupuri de familii. Publicați rezultate numerice de forță numai după ce atât `run`, cât și `replay` trec cu zero decizii indisponibile și păstrați sensibilitatea la partidele neterminate. Acest experiment nu afirmă auditarea completă a indiciilor/Game Review sau promovarea. Rularea pereche este în curs, deci nu afirmăm un ΔElo nou.
+Publicați efectul măsurat după ce ambele faze trec fără decizii indisponibile. Raportați intervalul pe familii și sensibilitatea la partidele neterminate, în special când eșantionul conține puține familii independente.
 
 ## Compatibilitate Android a nucleului nou
 
@@ -88,7 +75,7 @@ Exemplu dintr-un checkout extern deja compilat, cu JDK21 și director temporar/d
 mvn -pl atf-tests test '-Dtest=HardCandidateSearchTest,HardCandidatePvsTest,HardMasterRemoteCompatibilityTest,SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit' "-Dchess.extent=$studyRoot/reports/master-components-new.html"
 ```
 
-Folosiți o cale Extent nouă pentru fiecare execuție. Datele și rapoartele rămân în `SAH_STUDY_ROOT`, relativ la care păstrăm inventarul surselor și recepțiilor.
+Folosiți o cale Extent nouă pentru fiecare execuție. Păstrați dovada portabilă și verdictul conform [ciclului documentației](../testing/documentation-lifecycle.md).
 
 Rezultatele obținute într-un checkout vechi nu se atribuie acestei integrări: evaluatorul și infrastructura publică pot diferi. Forța trebuie verificată pe sursa efectivă publicată, cu aceleași starturi, culori inversate, bugete explicite și intervale de încredere. Componentele de corectitudine nu sunt o măsurătoare Elo.
 

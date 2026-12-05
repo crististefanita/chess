@@ -117,4 +117,4 @@ testChanges:
 
 La mutarea din Android în JVM, comparați aserțiunile vechi cu cele noi. Păstrați proba Android pentru comportamentul care cere un dispozitiv sau un emulator, inclusiv gesturi, randare, date Android și restart de proces.
 
-`CHESS-NATIVE-HARD-ALEKHINE-ORACLE` leagă schimbarea sursei de o probă de componentă pentru poziția exactă și cele două adâncimi Stockfish. Ghidul de diagnostic consemnează rezultatul măsurat. [Diagnosticul Native Hard](../testing/native-diagnostics.md#diagnosticul-căutării-în-alehină)
+`CHESS-NATIVE-HARD-ALEKHINE-ORACLE` leagă schimbarea sursei de o probă de componentă pentru poziția exactă și cele două adâncimi Stockfish. Ghidul de diagnostic definește măsurarea rezultatului. [Diagnosticul Native Hard](../testing/native-diagnostics.md#oracol-independent)

@@ -5,14 +5,14 @@ Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaț
 
 ## Responsabilii dovezilor
 
-- [Martorii din partide noi](../testing/native-diagnostics.md#martori-din-partide-noi) dețin perechea Petroff și cele trei confirmări la rece.
+- [Martorii partidelor](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) conțin prefixele legale, apărările decisive și fazele oracolului la rece. [Procedura de diagnostic](../testing/native-diagnostics.md) descrie cum se observă următoarea decizie.
 - [Istoricul calibrării](../testing/engine/calibration/four-profile-calibration.md) păstrează măsurătorile anterioare și domeniul lor. Alegeți lucrul curent pe baza pozițiilor reverificate și a componentei responsabile.
 
 ## Priorități curente
 
 | Prioritate | Pas deschis | Criteriu de închidere |
 |---|---|---|
-| P1 | HARD-03 · coloana e deschisă, alb la semimutarea 26 | Comparați `Ne4` cu `f3` la bugetul live de 100.000 de noduri suplimentare din poziție. Localizați dacă Native H5 vede `…Re8` și evaluează greșit linia sau se oprește înaintea replicii. [Componenta și oracolul nou](../testing/native-diagnostics.md#martori-din-partide-noi) fixează legătura, contraexemplul cu regele mutat și măsurătorile Stockfish de 861,5‰ și 870‰. Cereți transfer pe poziții independente cu coloane deschise înainte de promovare. |
+| P1 | HARD-03 · transfer pentru legările pe coloană | Verificați [captura și recaptura protejate](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) pe familii noi în care replica suplimentară schimbă decizia. Includeți mutarea regelui și contrajocul părții legate. Cereți faze de oracol rejucabile și păstrarea martorilor existenți. |
 | P1 | HARD-03 · confirmarea transferului în partide | După regresia comună și transfer independent, executați [protocolul partidelor pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo). Raportați Delta Elo candidat–live, interval de 95% pe perechi, V/R/Î/neterminate, sensibilitate la neterminate și p95. Comparați aceeași ancoră Stockfish identificată înaintea schimbării reperului absolut. Lipsa unui duel calificat încheiat înseamnă NOT_MEASURED. |
 | P1 | HARD-04 · admiterea completă la învățare | [Completarea îndrumării](stockfish-web.md) încă nu are observații/analize exacte pentru fiecare partidă declarată. Cereți observații efective înainte de fiecare mutare pe ambele culori și analiză finală completă. Observațiile eșuate sau reconstruite retrospectiv rămân explicite; PGN-urile de rating nu devin automat date de învățare. |
 | P2 | HARD-06 · calificarea reutilizării căutării | Calificați [candidatul cu cache](../testing/engine/search/hard-cache-reuse.md) pe cazuri pereche înghețate recent. Păstrați istoricul, limitele tipizate și contabilizarea nodurilor. Redeschideți o ratare istorică după o reproducere nouă. |

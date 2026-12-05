@@ -18,6 +18,6 @@ Registrul păstrează criterii neîndeplinite. Forța Native Hard este prima pri
 
 ## Responsabilitatea diagnosticelor
 
-[Lecțiile transferabile](hard-learning.md) rămân deschise. [Referința diagnosticelor Native](../testing/native-diagnostics.md) păstrează cazurile legate de sursă fără a deveni un al doilea backlog. Criteriile curente rămân la proprietari; reparațiile încheiate sunt explicate prin contractul tehnic și dovezile originale.
+[Lecțiile transferabile](hard-learning.md) rămân deschise. [Referința diagnosticelor Native](../testing/native-diagnostics.md) definește procedura de rejucare și verificarea cu oracol. Criteriile curente rămân la proprietari; reparațiile încheiate sunt explicate prin contractul tehnic și dovezile originale.
 
 Folosiți [protocolul schimbării testelor](../testing/README.md#schimbarea-testelor-față-de-o-bază-git) înainte de modificarea unui contract de test existent. O componentă eșuată, o recepție parțială sau un scor de probleme mai bun nu închide criterii de forță sau platformă.

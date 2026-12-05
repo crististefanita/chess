@@ -3353,3 +3353,35 @@ testChanges:
     test: ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser
     contract: "Preserve the exact offline study inventory and import original Node comparison values from the same execution."
     allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-DIAGNOSTIC-INPUTS
+    base: "795c8084807f1e4d5c4ebf8b316ae27835f40b8a"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    test: ro.atf.chess.NativeHardDiagnosticTest#diagnosticCasesCarryReplayableHistoriesAndFixedHorizons
+    contract: "Păstrează identitățile unice și cere mutări jucate legal și ambele orizonturi ale oracolului în inventarul executabil. Exclude căile locale din procedură."
+    allowDelete: false
+
+  - id: CHESS-HARD-DURABLE-DOCS
+    base: "795c8084807f1e4d5c4ebf8b316ae27835f40b8a"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    test: ro.atf.chess.HardDocumentationTest#hardProceduresReferToReproducibleTestsInsteadOfStudyRuns
+    contract: "Păstrează contractul runtime și linkurile executabile, cu rutele temporare și rulările individuale în afara procedurilor."
+    allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-RECAPTURE-COMPONENT
+    base: "795c8084807f1e4d5c4ebf8b316ae27835f40b8a"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    test: ro.atf.chess.NativeHardLiveGameTest#keepsTheNativeMoveInTheIndependentlyGradedWindow
+    contract: "Observă mutarea Native efectivă în bugetul inițial și evalueaz-o cu ambele oracole forțate exacte."
+    allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-RECAPTURE-WITNESS
+    base: "795c8084807f1e4d5c4ebf8b316ae27835f40b8a"
+    from: atf-tests/src/test/resources/native-hard-live-petroff.yaml
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    test: ro.atf.chess.NativeHardLiveGameTest#theFilePinLeavesALegalRecaptureBeyondTheNominalHorizon
+    contract: "Rejoacă schimbul legal din prefixul portabil și păstrează măsurătorile originale la orizonturile fixe."
+    allowDelete: false

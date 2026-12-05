@@ -19,7 +19,7 @@ Folosiți sursa live pentru comportament, un document proprietar pentru contract
 
 [FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java), local consumatorului, adaptează practica J0. Respinge stări/checklisturi explicit încheiate în ambele limbi și păstrează linia sursă în diagnostic. Acceptă eșecuri deschise și exemple între delimitatoare de cod. Nu decide dacă un defect al motorului sau interfeței a fost reparat efectiv.
 
-Mutați martorii Native legați de sursă la [referința diagnostică](native-diagnostics.md); severitatea originală nu este o nouă ierarhie de lucru. Păstrați linkuri minime de compatibilitate pentru referințe. Guvernanța linkurilor și ancorelor trebuie să treacă și după mutare.
+Păstrați [procedura de diagnostic Native](native-diagnostics.md) independentă de orice rulare. Puneți ID-urile cazurilor, liniile, consumul și verdictele în datele testului responsabil. Legați testul de criteriul deschis de acceptare.
 
 ## Autoritatea Hard și RAG
 
