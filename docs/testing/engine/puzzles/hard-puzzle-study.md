@@ -60,9 +60,39 @@ changing either the engine or the acceptance contract.
 
 ## Qualification and next steps
 
-Use `RookRootReentryTest` for the two formerly omitted mate roots, both colors and all legal
-defenses. `NativeMateAudit` owns the shared native traversal. Run the complete portable
-benchmark from the external checkout to recompute every existing mating exercise:
+```mermaid
+flowchart LR
+    Baseline["Frozen baseline"] -->|compares| Candidate["Native candidate"]
+    Candidate -->|checks| Controls["Fixed controls"]
+    Controls -->|tests| Transfer["Untouched families"]
+    Transfer -->|qualifies| Duel["Paired games"]
+    Controls -->|records| Report["Extent"]
+    Transfer -->|records| Report
+    Duel -->|records| Report
+```
+
+<details>
+<summary><strong>Legend — qualification before measurement</strong></summary>
+
+- Compare accepted stages at the same horizon and budget. Keep mate defenses, interruption, exact cache and repetition in the controls.
+- Qualify transfer on families frozen before inspecting outputs. The paired-game route measures strength after that gate.
+- Extent keeps the failed stage and its context. A valid receipt or legal PV establishes integrity and legality.
+
+</details>
+
+<details>
+<summary><strong>References — controls and strength measurement</strong></summary>
+
+- [Rook root controls](../../../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java) · [Mate-defense benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Hard puzzle benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java) · [Paired-game protocol](../../hard-ab-elo.md#paired-games-and-elo)
+
+</details>
+
+| Question | What to keep |
+|---|---|
+| Can Hard mate against every defense? | Replay the ordinary opponent against all legal replies. Keep every choice, depth, node count, PV and terminal result within the original goal. |
+| Where does a material exercise first fail? | Record the initial FEN, complete prefix, played move, expected curriculum key and free opposing reply. Separate a win-preserving curriculum miss from a confirmed WDL loss at both oracle depths. |
+| Is the result ready for transfer? | Keep previously accepted stages and rejected variants. Prioritize the current catalog and keep new diagnostic compositions separate from public exercises. |
 
 <details>
 <summary><strong>Run the separate mate-defense benchmark</strong></summary>
@@ -73,26 +103,7 @@ mvn test '-Dtest=NativeMateDefenseBenchmarkTest' "-Dchess.extent=$study/native-m
 
 </details>
 
-It calls the ordinary opponent before consulting the educational acceptance result. Every
-legal defender move is explored, every actual native choice retains its depth, nodes and PV,
-and every terminal board must be mate within the original goal. It does not use a declared-goal
-solver or need an emulator. Keep the full canonical benchmark for material exercises separately.
-
-After a change, compare every previously accepted canonical stage and freeze untouched transfer
-families before inspecting outputs. Preserve an interrupted-confirmation negative, exact-cache
-and repetition controls, and the current budget. A valid receipt and a legal PV do not substitute
-for the quality verdict. Retain rejected variants even when their catalog total improved.
-
-Classify all still-unaccepted stages with both oracle depths. Start with the first actual WDL
-loss after checking previously accepted prefixes, not a later state reached only through a reference intervention. Save the initial FEN,
-complete prefix, played move, curriculum key, actual search and opposing oracle line. Keep
-win-preserving educational misses distinct; never feed a memorized key into ordinary Hard.
-Prioritize the current catalog before adding public exercises. New verification compositions
-are separate transfer evidence, not additions to the app.
-
-[Current measured inventory and mechanism](../../../board/ai-quality.md#qualified-rook-mate-readmission)
-· [Open work](../../../feedback/README.md#overview)
-
+[Current measured inventory and mechanism](../../../board/ai-quality.md#qualified-rook-mate-readmission) · [Open work](../../../feedback/README.md#overview)
 
 ## Loaded policy and extended continuations
 
