@@ -2,229 +2,127 @@
 
 ## Pe scurt
 
-Acest ghid deține admiterea și reutilizarea dovezilor de învățare offline. Separă jurnalul reproductibil de calitatea șahistică și de creșterea măsurată a forței.
+Folosește arhiva pentru a reproduce o decizie jucată, a verifica un indiciu sau a alege o poziție de studiu.
 
-- Legați fiecare decizie de surse, configurație și istoricul legal complet.
-- Păstrați neschimbate rezultatele oracolului și recepțiile originale; analizați separat eșecurile.
-- Admiteți un tipar numai după contraexemple și transfer pe familii excluse.
+| Scop | Începe aici |
+|---|---|
+| Înregistrarea unei partide noi | [Dovezile obligatorii](#dovezile-obligatorii) |
+| Verificarea unei mutări sau linii | [Admitere și calitate](#admitere-și-calitate) |
+| Reproducerea unei colecții | [Reproducere și retenție](#reproducere-și-retenție) |
+| Calificarea unei schimbări de ordonare | [Studii de ordonare învățată](#studii-de-ordonare-învățată) |
 
 ## Dovezile obligatorii
 
-Partidele pentru învățare stau în `C:\work\sah\.studii`, în afara checkout-ului.
-Înaintea fiecărei mutări efective, a albului **și** a negrului, sunt obligatorii
-calculul Hard nativ și un indiciu public separat, cerut la maximum 200.000 de noduri
-obișnuite, plus rezerva dovezii taxată separat când este necesară. Calculul poate
-termina sub aceste plafoane. Alocația nativă și estimarea
-afișată rămân separate. Regula include prefixele din teorie și replicile oracolului.
+```mermaid
+flowchart LR
+    Move["Înainte de mutare"] -->|înregistrează| Frame["Hard și indiciu"]
+    Frame -->|leagă| Journal["Jurnal înlănțuit"]
+    Journal -->|rejoacă| Replay["Verdict integritate"]
+    Replay -->|selectează| Oracle["Stockfish H17/H19"]
+    Oracle -->|evaluează| Quality["Verdicte calitate"]
+    Replay -->|raportează| Report["Extent"]
+    Quality -->|raportează| Report
+```
 
-[`LearningGameAudit`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
-leagă sursa, runtime-ul, configurația, originea, istoricul complet, culoarea,
-contoarele, deciziile, liniile oferite și plafonul cerut. Jurnalul înlănțuit este
-scris și confirmat pe disc înaintea avansării partidei. Scrierea eșuată păstrează
-tabla și analiza în așteptare.
-[`LearningGameAuditTest`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
-respinge începutul lipsă, rularea străină, fazele substituite și cererile reduse.
+<details>
+<summary><strong>Legendă — de la mutare la dovadă</strong></summary>
+
+- Albul, negrul, mutările de teorie și mutările Stockfish au fiecare o observație proprie înainte de mutare.
+- Colectorul scrie intrarea în jurnal înainte să avanseze tabla. O scriere eșuată păstrează analiza în așteptare și poziția.
+- Integritatea verifică sursa și istoricul legal. Stockfish evaluează separat alegerile și liniile înregistrate.
+
+</details>
+
+<details>
+<summary><strong>Referințe — jurnal și oracol</strong></summary>
+
+- [Contractul jurnalului](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
+- [Verificări de componentă](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
+- [Benchmarkul arhivei](../../../../atf-tests/src/test/java/ro/atf/chess/LearningArchiveBenchmarkTest.java)
+- [Recepția Stockfish](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java)
+
+</details>
+
+| Dovadă | Ce leagă |
+|---|---|
+| Decizia Hard nativ | Sursa și politica, FEN-ul inițial, istoricul legal, culoarea, contoarele, mutarea, adâncimea, nodurile și linia. |
+| Indiciul public | Cererea separată de 200.000 de noduri obișnuite, liniile oferite și rezerva de dovadă taxată separat, dacă se folosește. |
+| Partida originală | Recepțiile înlănțuite ale mutărilor și adversarului, PGN-ul, planul înghețat și amprentele manifestelor. |
+
+Înregistrează consumul efectiv. Indiciul și decizia nativă se pot încheia sub bugetele lor independente. [Politica de căutare și bugete](../../../board/ai-quality.md)
 
 ## Admitere și calitate
 
-Admiterea pe integritate este separată de calitatea indiciilor. Greșelile complet
-înregistrate sunt contraexemple utile, fără a deveni lecții validate sau PASS de
-calitate. Compară fiecare rădăcină oferită și fiecare replică ipotetică cu o căutare
-adversă liberă la Stockfish H17/H19, în contextul complet identic. Verifică și
-continuarea după captura unei piese valoroase: recapturile legale și apărările
-liniștite mai bune. Legalitatea PV-ului sau scorul nativ ridicat nu demonstrează
-un sacrificiu corect. Păstrează sacrificiile corecte confirmate drept controale.
+| Verdict | Verificare |
+|---|---|
+| Integritate | Rejoacă toate semimutările în ordine și verifică producătorul și amprentele de încredere. |
+| Calitatea mutării native | Compară alegerea nativă înregistrată cu o căutare Stockfish liberă din aceeași poziție. |
+| Calitatea indiciului și analizei | Compară fiecare mutare de start oferită, replică ipotetică și poziție finală, în ambele culori. Indiciul public și analiza finală au verdicte distincte. |
+| Transfer și Elo | Folosește întâi familii neconsultate, apoi protocolul de partide pereche pentru a măsura forța. |
 
-Partidele istorice fără dovezile cerute înaintea mutărilor se retrag și se șterg
-din corpusul de învățare. Recalcularea actuală nu dovedește existența analizelor
-înaintea mutărilor istorice. Traseele noi primesc identități noi. Pentru partidele
-șterse rămân doar amprentele contra contaminării și totalurile retragerii.
-Fixture-urile sursă și dovezile edițiilor rămân istoric sursă, în afara învățării.
+În aceeași poziție și la același orizont al oracolului, `E = W + D/2` este scorul așteptat în miimi (victorii plus jumătate din remize), iar `L = max(0, E_free − E_forced)` este pierderea. O pierdere mare stabilă înseamnă `L ≥ 150` la H17 și H19. Leagă ambele cereri de același istoric complet, aceeași poziție inițială, același binar și aceleași opțiuni. [Contractul oracolului](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [Protocolul ligii](../hard-audit.md#elo-și-partidele-neterminate)
 
 ## Reproducere și retenție
 
-README-ul arhivei externe deține căile corpusului actual, dependențele fixate,
-identitățile sursă, recepțiile oracolului și comenzile de replay. Originea compusă
-cere contor zero până la calificarea restaurării contoarelor FEN inițiale nenule.
-Marchează explicit plafonarea; un traseu tematic neterminat nu este partidă Elo.
+1. Ia din indexul colecției externe revizia producătorului, mediul și amprentele de încredere. Deschide o colecție nouă pentru o execuție observată nouă.
+2. Păstrează împreună PGN-ul, UCI-ul, jurnalul și analiza originale. Păstrează amprentele care împiedică reutilizarea acelorași poziții când retragi material istoric incomplet.
+3. Pune regresiile mici, rejucabile, în fixture-urile proiectului. Ține dovezile complete în arhiva externă.
 
-Păstrează uneltele reutilizabile, certificatele regresiei actuale, definițiile
-problemelor deschise și bazele exacte de finaluri. Recepțiile Stockfish istorice
-își păstrează identitatea inițială și pot servi doar ca referințe. Elimină HTML-ul
-redundant, build-urile copiate, experimentele respinse și partidele neconforme după
-verificarea fișierelor păstrate, referințelor Git și proceselor active.
+Pentru o poziție compusă, folosește contoarele FEN inițiale standard până la calificarea restaurării altor contoare. Raportează traseele oprite la un plafon de semimutări ca neterminate.
 
-Folosește [protocolul indiciilor](../hard-hint-study.md) pentru interpretarea oracolului
-și [protocolul ligii native](../hard-audit.md#elo-și-partidele-neterminate) pentru putere.
+<details>
+<summary><strong>Rulează benchmarkul arhivei</strong></summary>
+
+Setează `$archive`, `$producer`, `$manifestHash` și `$oracleManifestHash` din metadatele originale ale colecției. Alege o cale nouă pentru `$extent` și rulează dintr-un checkout extern.
+
+```powershell
+mvn -pl atf-tests -am test '-Dtest=LearningArchiveBenchmarkTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.learning.output=$archive" "-Dchess.learning.revision=$producer" "-Dchess.learning.manifestSha256=$manifestHash" "-Dchess.learning.oracleManifestSha256=$oracleManifestHash" "-Dchess.extent=$extent"
+```
+
+</details>
+
+**Revizuirea release-ului.** Pilotul LangGraph compară lista ordonată din planul schema 2 cu diff-ul Git revizuit și verifică XML-ul Surefire original la reluare. Arhiva răspunde de rejucarea PGN/UCI și de verdictele de calitate. [Pilotul LangGraph](../../../release/README.md#pilotul-langgraph)
 
 ## Analiza finală și capetele indiciilor
 
-Atașează fiecărei partide salvate analiza nativă completă, într-un `review.json`
-separat. Folosește `GameReview.analyze` pentru un rezultat efectiv și `analyzeLine`
-pentru un traseu plafonat; plafonarea nu devine partidă finalizată. Păstrează toate
-mutările, culorile, etichetele, perspectiva scorului, adâncimile încheiate, liniile
-jucată/recomandată, explicațiile și cache-ul legat de checkpoint. Traseele plafonate
-nu au rating. Estimările locale după o partidă terminată nu sunt Elo măsurat și
-trebuie să păstreze rolurile efective ale actorilor.
+| Observație | Dovadă |
+|---|---|
+| Partida are un rezultat | `GameReview.analyze` și `review.json` complet, legat de checkpoint-ul final și jurnalul original. |
+| Traseul s-a oprit la plafon | `analyzeLine` și statut neterminat. |
+| Analiza folosește rezervă de dovadă | Păstrează consumul obișnuit și rezerva când le furnizează recepția. Politica analizei configurează 85.000 de noduri suplimentare obișnuite. |
+| Indiciul ajunge la poziția finală afișată | Verifică ultima mutare, capturile legale și apărările liniștite. Un sacrificiu corect rămâne martor pentru linie. |
 
-[`LearningReviewAudit`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java)
-leagă jurnalul original de identitatea separată a analizorului, politica încărcată,
-checkpoint-ul final, rezultat și progresul cronologic neîntrerupt. Respinge mutările
-lipsă, rulările reetichetate și scorurile lizibile diferite de cache. Căutarea
-obișnuită a analizei este configurată la 85k noduri suplimentare. Recepția dovezii
-păstrează consumul obișnuit și rezerva; mutările vechi fără recepție nu primesc un
-consum inventat. Separă aceste valori de alocația obișnuită de 200k a indiciului.
-
-Compară fiecare ramură jucată și recomandată, la fiecare semimutare ipotetică, cu
-dovezi independente H17/H19. Fazele existente ale oracolului se pot referi doar cu
-identitatea inițială și istoric complet, origine, rădăcină, binar și opțiuni identice.
-Fazele noi își păstrează identitatea proprie. Nu reeticheta rezultatele moștenite.
-
-Pentru fiecare indiciu public, verifică exact ultima mutare și poziția finală.
-Enumeră capturile **legale** ale ultimei piese importante, inclusiv replica mai bună
-de după capătul afișat. Un pion legat nu este recaptură legală. Expunerea singură
-nu înseamnă sacrificiu greșit: păstrează `…Qg3 hxg3 …Rh1#` drept control corect.
-Reține scorurile libere și impuse și evaluează ultima mutare înaintea interpretării
-replicii. Coada Caro–Kann `…Qxd4`, damă contra pion, este un contraexemplu confirmat,
-fără a justifica interzicerea schimburilor sau a tuturor sacrificiilor.
-
-[`LearningPostgameBenchmarkTest`](../../../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
-cere analiza nativă și forma lizibilă pentru fiecare partidă, ambele ramuri, toate
-capetele publice și fazele brute ale oracolului. Integritatea, calitatea capetelor
-expuse și calitatea recomandărilor au verdicte Extent separate. Punctele logistice
-native și WDL Stockfish au modele diferite; etichetele divergente cer calibrare.
+Păstrează ramurile jucate și recomandate, calificativele și perspectiva scorului. Estimarea locală a unei partide încheiate respectă rolurile jucătorilor. Elo-ul ligii vine din partide pereche. [Politica analizei](../../../../chess-core/src/main/resources/game-review.yaml) · [Auditul analizei](../../../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java) · [Benchmarkul de după partidă](../../../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
 
 ## Reconfirmarea unei capturi cu dama
 
-Păstrează producătorul inițial și varianta greșită originală drept contraexemplu.
-Înregistrează un indiciu nou din sursa corectată, cu consumul total real; nu modifica
-jurnalele istorice și nu reeticheta oracolul. Compară toate rădăcinile oferite pe
-contextele de regresie înghețate și pe contexte noi înaintea promovării frontierei.
-Nu activa modul tactic nou dintr-o comparație preliminară sub orizontul inițial
-încheiat. Identitatea cache și sprijinul la ture egale trebuie să distingă modurile.
-Un candidat suplimentar căutat selectiv nu devine automat echivalent.
-
-Rejucarea catalogului Hard nativ este o măsurare separată. Egalitatea analizelor
-native complete—alegeri, adâncimi, costuri și variante—demonstrează păstrarea lor,
-nu o creștere Elo. Două partide cu Stockfish la putere completă sunt diagnostice,
-nu o ligă evaluată. Păstrează fiecare pereche Hard/indiciu înaintea mutării, în
-ambele culori, și atașează analiza nativă completă înainte să termine oracolul.
-Fazele încă necalculate rămân în așteptare; integritatea și calitatea șahului au
-verdicte Extent separate.
-
-Benchmarkul de componentă `LearningArchiveBenchmarkTest.nativeHardChoicesHaveNoStableLargeIndependentOracleLoss`
-păstrează o poartă de calitate separată pentru alegerile native. Leagă fiecare
-mutare observată de jurnalul original și afișează în Extent ambele pierderi WDL
-independente. O corecție ulterioară cere o rejucare cu sursa curentă sau o partidă
-nouă și dovezi de oracol actualizate; schimbarea mutării așteptate ca să accepte
-defectul nu îl poate închide.
-
-[Micul fixture permanent](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml)
-păstrează istoricul complet exact și opt faze brute ale oracolului, în sintaxa JSON
-validă YAML 1.2. `HardLearningWitnessTest` îl validează offline și respinge
-substituirile; `HardLearningWitnessBenchmarkTest` recalculează alegerea nativă
-curentă și păstrează fiecare abatere roșie până la corectare. O alternativă nouă
-cere dovezi noi de oracol. Pozițiile sunt contraexemple, nu intrări în cartea de joc.
+Păstrează contraexemplul original. Compară indiciul corectat la același orizont complet și cu același domeniu de capturi, cu nodurile efective și fiecare ramură oferită. Adaugă un sacrificiu corect și apărări noi pentru a verifica transferul. [Martori portabili](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml) · [Benchmark pe sursa curentă](../../../../atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessBenchmarkTest.java)
 
 ## Studii de continuare până la rezultat
 
-Colectarea din 19 noiembrie înregistrează Engleza și Scandinava de la tabla inițială
-până la mat, plus martorul sacrificiului corect de damă. Toate cele 106 semimutări
-efective au propriul calcul Hard și indiciul public maxim înainte de joc, inclusiv
-mutările teoretice și Stockfish. Cele 759 de semimutări ipotetice publice au 2.692 de
-cereri reci distincte H17/H19. Analizele native complete folosesc un analizor identificat
-separat. Fiecare ramură de analiză și capăt cu piesă importantă expusă cere propria
-acoperire cu oracolul.
+| Condiție | Tratare |
+|---|---|
+| Remiză automată | Folosește repetiția de cinci ori și regula celor 75 de mutări dacă lipsește acțiunea de revendicare. |
+| Plafon de diagnostic | Păstrează istoricul, motivul opririi și analiza liniei. |
+| O corecție ulterioară de oracol sau de text | Înregistreaz-o cu propria identitate de sursă și păstrează datele originale. |
 
-Folosește repetiția automată de cinci ori și regula celor 75 de mutări când colectorul
-nu implementează revendicarea remizei de către jucător. O remiză doar revendicabilă
-prin trei repetiții/50 de mutări nu trebuie să taie un joc nativ în desfășurare. Un
-traseu plafonat folosește în continuare `analyzeLine` și nu are rating de joc încheiat.
-Instrumentele externe sunt înghețate cu studiul; schimbările sursei live cer o rejucare
-explicită și propria identitate de execuție, nu jurnale editate.
-
-Păstrează integritatea și calitatea absolută în rapoarte Extent separate. O regresie
-componentă trecută sau echivalența cu minimax nu șterg greșelile arhivate, nu califică
-o familie nouă de deschidere și nu stabilesc Elo. Salvează un martor mic al primei
-pierderi, cu context integral, în resursele testelor; păstrează PGN-ul, toate observațiile
-pre-move și analizele complete în corpusul extern. Nu transforma cheile în mutări
-forțate la execuție.
-
-O colecție cu deschidere nouă nu trebuie să inventeze o partidă de sacrificiu de damă
-pentru a copia un fixture istoric. Benchmarkul final cere exact un capăt separat de
-sacrificiu corect când acel caz a fost efectiv colectat și zero altfel; toate capetele
-publice, analizele native, amprentele surselor, fazele brute și pragurile de calitate
-rămân obligatorii. Păstrează sacrificiul corect prin martorii de componentă și
-controlul colecției originale când rejoci acea colecție.
-
-Admiterea verifică și ofertele adverse liniștite de piese din interiorul PV-ului.
-Dovada completă înregistrează domeniul real al capturilor și taxează fiecare vizită,
-inclusiv capturile pe casete diferite. Păstrează verdicte distincte pentru indiciul
-public, comparațiile diagnostice și analiza finală. Auditează fiecare semimutare
-ipotetică oferită, în ambele culori, nu doar prima mutare sau ultima piesă expusă.
-O piesă finală sigură nu dovedește corectitudinea alegerilor adverse anterioare.
-
-Nu admite un domeniu nou doar dintr-un număr verde de componente. Păstrează primele
-pierderi de transfer ca negative de componentă, fixează runtime-ul calificat după
-poarta de transfer, apoi colectează partida observată următoare. Partidele candidaților
-respinși păstrează producătorul original și statutul diagnostic; o rejucare sau o
-corecție de adnotare nu le transformă în joc observat al sursei curente. Derivă
-etichetele deschiderilor din ID-urile cazurilor reale; adaugă corecție legată de sursă
-dacă proza fixată era greșită, păstrând amprentele jurnalului, PGN-ului și oracolului.
+Compară fiecare semimutare ipotetică și apărare liniștită. Scrie un martor mic al primei pierderi în proiect când acesta poate reproduce regula. [Protocolul indiciilor](../hard-hint-study.md) · [Ciclul documentației](../../documentation-lifecycle.md)
 
 ## Admiterea rădăcinii și a liniei complete
 
-Prima mutare reparată are verdict separat de continuarea evaluată.
-`CoachingLineEvidence` leagă corpul nativ exact de identitatea de încredere a oracolului,
-toate cererile libere/forțate H17/H19 planificate, UCI-ul brut și fiecare prefix
-ipotetic efectiv. Respinge fazele lipsă, duplicate, străine sau nefolosite înaintea
-calculului de calitate. Un corp nativ incomplet nu se califică nici cu amprentă nouă.
-
-`ScotchPromotionEvidenceTest` păstrează un experiment H7 respins: Re8+ trece pragul
-independent al rădăcinii, dar două alegeri negre ulterioare eșuează și o apărare albă
-are verdict diferit între adâncimi. Admiterea liniei cere rădăcină calificată și
-absența pierderilor mari stabile sau a disputelor între adâncimi. Reamprentarea unui
-rezumat editat nu verifică UCI-ul brut. Inventarul scurtat nu poate ascunde ultima mutare.
-
-Păstrează benchmarkurile runtime originale executabile, inclusiv clasificarea prin
-`GameReview.analyzeLine` efectiv pe o mutare. Validatorul de dovezi verde demonstrează
-respingerea experimentului slab de către poartă; nu califică motorul.
+- Verifică prima mutare corectată cu recepții exacte, libere și impuse.
+- Verifică fiecare semimutare ulterioară de la prefixul ei real și raportează pierderile stabile și verdictele divergente între adâncimi.
+- Admite linia când prima mutare trece și nu rămâne nicio pierdere mare stabilă sau divergență nerezolvată între adâncimi. Leagă rezultatul nativ de inventarul complet al oracolului. [Martor negativ](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java)
 
 ## Studii de ordonare învățată
 
-Modelele de ordonare prioritizează mutări legale; nu furnizează soluția cunoscută a unui puzzle și nu schimbă oracolul de acceptare. Păstrați pozițiile echivalente ca origine în aceeași partiție. Comparați ordonarea, deciziile complete, replicile adverse și partidele finale la același buget declarat. Studiul istoric de 44k de mai jos nu măsoară profilul adaptiv curent din prim-plan.
-
-Comparațiile păstrate learned-0007 (Rb1, câștig) și learned-0015 (Qxb5 …axb5, pierdere) au ajuns la patru, respectiv cinci semimutări. Nu izolează ordonarea. Refolosește-le doar ca martori diagnostici consumați, cu replici libere la același orizont complet; nu sunt experimentul implicit următor. Include sacrificii corecte și alternative apropiate pierzătoare înaintea antrenării, în locul unui lot doar cu înfrângeri.
+Împarte lotul înainte de antrenare după partida-sursă, transpoziții și familii echivalente la inversarea culorilor. Include alternative corecte și pierzătoare. Măsoară separat ordinea, deciziile complete, apărările și conversia la bugete egale. [Protocolul studiului](hard-puzzle-study.md) · [Priorități deschise](../../../feedback/hard-learning.md)
 
 <details>
-<summary><strong>Studiul liniar istoric și liga încheiată</strong></summary>
+<summary><strong>Interpretarea martorului istoric de ordonare</strong></summary>
 
-Studiu cu sursă verificată: ordonarea învățată Chess Lab, 2026-11-17. Păstrați identificatorul original în metadatele experimentului. Păstrați motorul, modelul, pozițiile de start și culorile originale.
-
-Modelul liniar cu nouă trăsături a fost ajustat pe 58 de alternative confirmate
-din 30 de familii de deschidere. Validarea cu o familie exclusă pe rând preferă
-alternativa etichetată în 28/58 de cazuri. Pe 36 de familii independente,
-ordonarea schimbă 34 de liste de rădăcini, trei lideri inițiali și zece consumuri
-de noduri. Alternativa etichetată precede mutarea arhivată în 12/36 de cazuri,
-față de 11/36 cu ordonarea nativă. Ambele brațe aleg alternativa etichetată în
-șase decizii complete. Toate mutările finale coincid.
-
-Reverificarea cronologică a analizat 140 de decizii anterioare și a corectat o
-etichetă. În `loss-005`, `Be2 …dxc4` pierde la semimutarea 15, iar `exd5`
-recuperează 319,5/402,5 miimi WDL la adâncimile Stockfish 17/19. Lotul inițial
-rămâne înghețat, iar poziția corectată este testată separat. Ambele ordonări
-aleg `cxd5` în acea poziție.
-
-Modelul de ordonare a obținut 818 victorii, 273 de remize, 793 de înfrângeri
-și 116 partide neterminate în 1.000 de perechi de deschideri din 996 de familii.
-Diferența estimată a fost +4,34 Elo, cu interval de 95% între −2,77 și +11,31.
-Atribuirea unei înfrângeri sau unei victorii fiecărei partide neterminate schimbă
-estimarea centrală la −15,82 sau +24,53. Rejucarea legală a verificat 238.591
-de recepții de decizie. Secvențele complete de mutări coincid în 657 de perechi.
-Modelul rămâne o preferință experimentală de ordonare, cu efect incert asupra forței de joc.
-
-Aceste partide au folosit H5 și 44.000 de noduri suplimentare pe sursa de
-cercetare înghețată. Profilul main adaptiv, cu buget mai mare, cere propria
-estimare a forței de joc.
+- Studiul liniar înghețat a modificat ordinea și a păstrat alegerile finale în lotul său de transfer tactic.
+- Intervalul din partidele pereche include egalitatea. Rezultatul istoric H5/44k rămâne legat de mediul original.
+- Păstrează în indexul extern identitatea studiului și martorii deja analizați. Testează familii noi pe profilul live înainte de a susține o creștere de forță.
 
 </details>

@@ -2,12 +2,13 @@
 
 ## Pe scurt
 
-Dovezile pentru probleme măsoară separat obiectivul, prima mutare și continuarea completă. Seturile de studiu și cele înghețate pentru evaluare își păstrează datele și recepțiile proprii.
+Pornește de la comportamentul pe care vrei să îl verifici. Identifică separat cazurile de studiu și familiile neconsultate pentru evaluare.
 
-- [Studiul problemelor Hard](hard-puzzle-study.md)
-- [Arhiva de învățare și rejucarea](learning-archive.md)
-- [Validarea training-060](training-060-curation.md)
+| Scop | Ghid | Dovadă |
+|---|---|---|
+| Verificarea problemelor din aplicație | [Verificarea problemelor](verification.md) | Poziții fixe, progres, punctaj și explicații. |
+| Măsurarea lui Hard în joc obișnuit | [Studii cu Hard nativ](hard-puzzle-study.md) | Prima mutare, exercițiul complet, transfer și calificare pereche. |
+| Auditul unei partide înregistrate | [Arhiva de învățare](learning-archive.md) | Jurnal înainte de mutare, note Stockfish și analiza de final. |
+| Urmărirea unui caz concret | [Validarea training-060](training-060-curation.md) | Acceptarea lecției și martorii portabili. |
 
 [Verificările motorului](../README.md)
-
-- [Verificarea problemelor](verification.md) deține pozițiile fixe, progresul, calificarea recompenselor și studiile de căutare.

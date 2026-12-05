@@ -58,9 +58,39 @@ păstra victoria; separă aceasta de pierderea WDL confirmată înainte să schi
 
 ## Calificare și pașii următori
 
-Folosește `RookRootReentryTest` pentru cele două rădăcini de mat omise, ambele culori și toate
-apărările legale. `NativeMateAudit` deține parcurgerea nativă comună. Rulează benchmarkul
-portabil complet din copia externă pentru a recalcula fiecare problemă de mat existentă:
+```mermaid
+flowchart LR
+    Baseline["Reper înghețat"] -->|compară| Candidate["Candidat nativ"]
+    Candidate -->|verifică| Controls["Martori fixați"]
+    Controls -->|testează| Transfer["Familii neconsultate"]
+    Transfer -->|califică| Duel["Partide pereche"]
+    Controls -->|raportează| Report["Extent"]
+    Transfer -->|raportează| Report
+    Duel -->|raportează| Report
+```
+
+<details>
+<summary><strong>Legendă — calificare înaintea măsurării</strong></summary>
+
+- Compară etapele acceptate la același orizont și buget. Păstrează în controale apărările la mat, întreruperea, cache-ul exact și repetiția.
+- Califică transferul pe familii înghețate înainte să inspectezi rezultatele. Partidele pereche măsoară forța după această poartă.
+- Extent păstrează etapa eșuată și contextul. Recepția validă și varianta legală dovedesc integritatea și legalitatea.
+
+</details>
+
+<details>
+<summary><strong>Referințe — martori și măsurarea forței</strong></summary>
+
+- [Martorii de turn](../../../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java) · [Benchmarkul apărării la mat](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Benchmarkul problemelor Hard](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java) · [Protocolul partidelor pereche](../../hard-ab-elo.md#partide-pereche-și-elo)
+
+</details>
+
+| Întrebare | Ce păstrăm |
+|---|---|
+| Poate Hard da mat contra fiecărei apărări? | Rejoacă adversarul obișnuit contra tuturor replicilor legale. Păstrează fiecare alegere, adâncime, consum, variantă și rezultat terminal în obiectivul original. |
+| Unde apare prima ratare într-un exercițiu de material? | Înregistrează FEN-ul inițial, prefixul complet, mutarea, cheia din catalog și replica liberă a adversarului. Separă ratarea didactică ce păstrează câștigul de pierderea WDL confirmată la ambele adâncimi. |
+| Poate trece rezultatul la verificarea transferului? | Păstrează etapele acceptate și variantele respinse. Prioritizează catalogul curent și ține compozițiile de diagnostic separat de exercițiile publice. |
 
 <details>
 <summary><strong>Rulează separat testul de apărare la mat</strong></summary>
@@ -71,26 +101,7 @@ mvn test '-Dtest=NativeMateDefenseBenchmarkTest' "-Dchess.extent=$study/native-m
 
 </details>
 
-Apelează adversarul obișnuit înainte să consulte acceptarea didactică. Explorează fiecare
-apărare legală, păstrează adâncimea, nodurile și PV-ul fiecărei alegeri native, iar fiecare
-tablă terminală trebuie să fie mat în obiectivul inițial. Nu folosește solverul cu obiectiv
-declarat și nu cere emulator. Benchmarkul canonic complet rămâne separat pentru problemele materiale.
-
-După schimbare, compară fiecare etapă anterior acceptată și îngheață familii de transfer noi
-înainte să inspectezi ieșirile. Păstrează negativa de confirmare întreruptă, martorii cache-ului
-exact și de repetiție și bugetul curent. Recepția validă și PV-ul legal nu înlocuiesc verdictul
-de calitate. Păstrează variantele respinse chiar dacă totalul din catalog a crescut.
-
-Clasifică toate etapele încă neacceptate la ambele adâncimi ale oracolului. Pornește de la
-prima pierdere WDL reală, verificând și prefixele acceptate anterior, nu de la o stare ulterioară unei intervenții de referință. Salvează
-FEN-ul inițial, prefixul complet, mutarea jucată, cheia, căutarea efectivă și linia adversă a
-oracolului. Separă ratările didactice care păstrează victoria; nu da cheia memorată lui Hard.
-Prioritizează catalogul curent înaintea problemelor publice noi. Compozițiile noi de verificare
-sunt dovezi separate de transfer, nu adăugări în aplicație.
-
-[Inventar măsurat și mecanism curent](../../../board/ai-quality.md#readmiterea-calificată-a-rădăcinilor-pentru-mat)
-· [Lucrări deschise](../../../feedback/README.md#pe-scurt)
-
+[Inventarul măsurat și mecanismul](../../../board/ai-quality.md#readmiterea-calificată-a-rădăcinilor-pentru-mat) · [Lucru deschis](../../../feedback/README.md#pe-scurt)
 
 ## Politica încărcată și continuările extinse
 
