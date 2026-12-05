@@ -2,6 +2,7 @@ package ro.atf.chess;
 
 import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
 import atf.governance.documentation.DocumentationProseRules;
+import atf.governance.evidence.CanonicalFiles;
 import atf.testkit.AtfComponentTest;
 import atf.governance.maven.MavenProject;
 import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
@@ -79,22 +80,22 @@ class DocumentationGovernanceTest {
 
     @Test void authoredGuidesKeepPortableMarkdownAndExplainedDiagrams(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
-        var documents = new ArrayList<>(List.of(root.resolve("README.md"), root.resolve("atf-tests/README.md"), root.resolve("release-tools/README.md"),
-                root.resolve("release-tools/.atf-signing/README.md")));
-        WEB_GUIDES.stream().map(root::resolve).forEach(documents::add);
-        for (String directory : List.of("docs", "lib")) {
-            try (var paths = Files.walk(root.resolve(directory))) {
-                paths.filter(path -> path.toString().endsWith(".md")).sorted().forEach(documents::add);
-            }
-        }
+        var outputs = Set.of(".git", ".idea", ".gradle", "artifacts", "build", "node_modules", "target");
         var failures = new ArrayList<String>();
-        for (Path document : documents) {
-            for (String violation : MarkdownVisualContract.inspect(Files.readAllLines(document))) {
-                failures.add(root.relativize(document) + ":" + violation);
+        for (var entry : CanonicalFiles.inventory(root, outputs)) {
+            String name = entry.relative();
+            if (entry.directory() || !name.endsWith(".md") || name.matches("release/[0-9][^/]*/.*")) continue;
+            if (entry.escaped()) {
+                failures.add(name + ": Markdown source must be inside the checkout");
+                continue;
+            }
+            for (String violation : MarkdownVisualContract.inspect(root, entry.path(), Files.readAllLines(entry.path()))) {
+                failures.add(name + ":" + violation);
             }
         }
-        check.same("Authored guides use portable Markdown and label and explain their diagrams", List.of(), failures);
+        check.same("Authored guides keep short diagram labels, closed legends and real source references", List.of(), failures);
     }
+
 
     @Test void testingAndGovernanceGuidesKeepBriefVisibleProse(Checks check) throws IOException {
         var root = ProjectRoot.locate();

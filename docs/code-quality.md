@@ -10,10 +10,10 @@ class-count or line-count targets.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Android["Android adapter"] -->|uses shared rules| Core["chess-core"]
-    Web["Web adapter"] -->|uses shared rules| Core
-    Tests["JVM components"] -->|verify domain contracts| Core
-    Tests -->|verify route and evidence contracts| Governance["release-tools and governance"]
+    Android["Android adapter"] -->|uses rules| Core["chess-core"]
+    Web["Web adapter"] -->|uses rules| Core
+    Tests["JVM components"] -->|checks rules| Core
+    Tests -->|checks proof| Governance["Release governance"]
 ```
 
 <details>

@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGES-26</strong></summary>
+<summary><strong>CHESS-DIAGRAM-GUIDE-SCAN</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGES-26
-    base: "07463028988023fe662d06b7939d79be3c2a174b"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
-    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+  - id: CHESS-DIAGRAM-GUIDE-SCAN
+    base: "3eb8c82a395e5b3df81ef4e9edda32a7ae28fad0"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#authoredGuidesKeepPortableMarkdownAndExplainedDiagrams
+    contract: "Apply the diagram policy across maintained guides while leaving historical release dossiers outside the scan."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGES-25</strong></summary>
+<summary><strong>CHESS-DIAGRAM-NATIVE-PROBES</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGES-25
-    base: "07463028988023fe662d06b7939d79be3c2a174b"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
-    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+  - id: CHESS-DIAGRAM-NATIVE-PROBES
+    base: "3eb8c82a395e5b3df81ef4e9edda32a7ae28fad0"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Exercise valid localized diagrams and independently reject widened labels and invalid sources."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGES-24</strong></summary>
+<summary><strong>CHESS-DIAGRAM-COMPACT-SOURCES</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGES-24
-    base: "07463028988023fe662d06b7939d79be3c2a174b"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
-    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+  - id: CHESS-DIAGRAM-COMPACT-SOURCES
+    base: "3eb8c82a395e5b3df81ef4e9edda32a7ae28fad0"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Enforce compact flow labels and an adjacent collapsed disclosure with valid local source links."
     allowDelete: false
 ```
 

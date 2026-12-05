@@ -11,7 +11,7 @@ flowchart LR
     Pair -->|yes| Search["Compare roots"]
     Search -->|commits| Journal["Exact pair"]
     Journal -->|reports| Progress["Progress"]
-    Progress -->|next ply| Pair
+    Progress -->|next move| Pair
     Pair -->|no| Archive["Archive review"]
 ```
 

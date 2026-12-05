@@ -34,6 +34,9 @@ This guide owns the writing, navigation and review rules. The [documentation ind
 
 The automated checks below protect parts of this contract. Review the diagram's claims, source references and rendering in both editions.
 
+- **Flowchart labels.** Use at most 18 characters per node in the project README and 24 elsewhere. Use 2–16 characters for relationships. Quote explicit square or diamond labels and keep labels on one line.
+- **Source references.** Place a separate closed **References** disclosure immediately after each legend. Link to existing files inside the checkout, such as code, test sources, declarations or owner guides.
+
 ## Documentation Checks
 
 Run from the TMP copy with JDK 21. If you use `-o`, the selected Maven repository

@@ -8,9 +8,9 @@ The library owns reusable mechanisms. Chess owns admitted inputs, module policy 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Sources["Admitted sources"] -->|provide input| Kit["Shared mechanisms"]
+    Sources["Admitted sources"] -->|feeds| Kit["Shared mechanisms"]
     Kit -->|return facts| Policy["Chess policy"]
-    Policy -->|records verdicts| Evidence["JUnit and Extent"]
+    Policy -->|records| Evidence["JUnit and Extent"]
 ```
 
 <details>

@@ -32,9 +32,9 @@ Git pipe readers and the input writer use independent daemon threads. Components
 flowchart LR
     RAG["Advisory RAG"] -->|writes| Plan["JVM review plan"]
     Scripts["Delivery scripts"] -->|invokes| Gate
-    Scripts -->|loads existing identity| Signing["Protected signing record"]
-    Tests["ATF component suites"] -->|tests compiled artifact| Gate
-    Gate -->|validates| Release["Published release and local copy"]
+    Scripts -->|loads identity| Signing["Protected signing record"]
+    Tests["ATF component suites"] -->|tests JAR| Gate
+    Gate -->|validates| Release["Release and copy"]
 ```
 
 <details>

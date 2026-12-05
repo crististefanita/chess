@@ -48,6 +48,8 @@ flowchart LR
 
 `ChessDiagramGovernanceSuite` selects the two diagram test classes and their twelve original methods in `ro.atf.chess.governance.documentation`. It is a focused subset; `ChessGovernanceSuite` remains their sole primary owner, and `ChessJvmSuite` discovers them through that owner.
 
+The focused cases exercise label budgets, collapsed legends and references to existing sources. The main documentation scan applies the same controls to the maintained guides.
+
 From an isolated checkout with JDK 21, a prepared Maven repository and an external work directory:
 
 <details>
