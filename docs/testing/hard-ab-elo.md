@@ -65,6 +65,21 @@ Promovarea cere controalele critice, regresia etapelor acceptate, transfer indep
 
 Păstrați noduri egale, buget adaptiv și timp egal în rânduri diferite. `LEGACY_EXTRA` Native omite lucrul comun și nu este totalul nodurilor sau NPS total. Nici nodurile cerute egale între motoare nu înseamnă calcul egal per nod. [Metodele statistice Fishtest](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html)
 
+### Elo pentru partide încheiate și plafonate
+
+| Măsură | Numitor | Întrebarea la care răspunde |
+|---|---|---|
+| ΔElo al partidelor încheiate | Partidele cu rezultat conform regulilor jocului | Rata de conversie observată în partidele cu rezultat. |
+| Sensibilitatea la neterminate | Toate partidele din lotul înghețat | Intervalul dintre tratarea tuturor neterminatelor ca înfrângeri și tratarea lor ca victorii. |
+| Interval de 95% pe perechi | Prefixele de start cu ambele culori | Variația între starturi. Reeșantionați perechile întregi și recalculați fiecare raport. |
+| Sensibilitatea pe familii | Familiile declarate de starturi apropiate | Efectul reeșantionării grupate a pozițiilor înrudite. |
+
+Pentru partidele încheiate aplicați `400 log10(p/(1-p))`, unde `p = (V + R/2) / (V + R + Î)`. Pentru lotul complet folosiți `p_jos = (V + R/2) / N` și `p_sus = (V + R/2 + U) / N`, unde `N = V + R + Î + U`, iar `U` este numărul partidelor neterminate. Transformați în Elo cuantila inferioară a lui `p_jos` și cuantila superioară a lui `p_sus`.
+
+Un pilot poate declara dinainte un lot fix mai mic pentru fiecare buget. Păstrați plafoanele, culorile pereche, pragul efectului util și regula de oprire. Grupați starturile înrudite în analiza statistică. [Teste pentru numitor și cazuri-limită](../../atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java) · [Modelul Stockfish pentru meciuri pereche](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html#engine-match-modeling)
+
+Când căutarea liberă și cea forțată aleg aceeași mutare, păstrați ambele valori WDL. Diferența de scor reflectă cele două faze de căutare, iar diferența de alegere este zero.
+
 ## Rezultat auditabil și decizie
 
 Folosiți ATF Reporting/Extent pentru suitele de componente și platformă. Păstrați așteptat/observat/verdict original, sursă/rulare, rezultate brute ale motorului și capturi necesare afirmației. Respingeți aserțiuni lipsă, PNG schimbat, istoric diferit și rulări străine. Un mock dovedește contractul său, nu execuția Android.
