@@ -3498,3 +3498,11 @@ testChanges:
     test: ro.atf.chess.NativeHardLiveGameTest#theFilePinLeavesALegalRecaptureBeyondTheNominalHorizon
     contract: "Replay the legal settled capture from the portable prefix and preserve the original fixed-horizon grades."
     allowDelete: false
+
+  - id: CHESS-NATIVE-INDEPENDENT-FILE-PINS
+    base: "018d86789d3bd72a288f0208fed6264da058e851"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+    test: ro.atf.chess.NativeHardFilePinTest#qualifiesAnIndependentFilePinFamilyWithoutWdlRegressions
+    contract: "Preserve the frozen independent family at the same allowance and validate both exact oracle horizons, color pairs and Advanced parity."
+    allowDelete: false

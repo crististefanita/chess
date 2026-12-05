@@ -12,9 +12,9 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 
 | Priority | Open step | Closure condition |
 |---|---|---|
-| P1 | HARD-03 · independent transfer of the file-pin correction | Use the [portable qualification](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) as the reproduction route. Require a decision-level WDL gain on an independent family. Keep related positions grouped and preserve the existing controls, both colors and Advanced parity. |
 | P1 | HARD-03 · confirm transfer in games | After common regression and independent transfer, execute the [paired-game protocol](../testing/hard-ab-elo.md#paired-games-and-elo). Report candidate–live Delta Elo, pair-aware 95% interval, W/D/L/unfinished, unfinished sensitivity and p95. Compare the same identified Stockfish anchor before changing an absolute reference. No completed qualifying duel means NOT_MEASURED. |
 | P1 | HARD-04 · complete learning admission | [Coaching completion](stockfish-web.md) still lacks exact observations/reviews for every declared game. Require actual observations before each move on both turns and complete final analysis. Failed or retrospectively reconstructed observations stay explicit; rating PGNs are not automatically learning data. |
+| P2 | HARD-03 · mixed oracle verdict for queen-file pressure | Reproduce the [exploratory control](../../atf-tests/src/test/resources/native-hard-independent-file-pins.yaml) on a separate family before tuning the frontier. Compare both cold horizons and preserve the qualified rook-file confirmation. |
 | P2 | HARD-06 · qualify reusable search work | Qualify the [cache candidate](../testing/engine/search/hard-cache-reuse.md) on newly frozen paired cases. Preserve position history, typed bounds and charged nodes. Reopen a historical miss after fresh reproduction. |
 | P2 | HARD-07 · transferable lessons | Extract general YAML conditions, best defense, a nearby counterexample and excluded families from confirmed first WDL losses. Measure first move, whole line and conversion separately. A FEN-to-answer lookup is not playing progress. |
 

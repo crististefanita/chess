@@ -100,38 +100,107 @@ class NativeHardFilePinTest {
 
             var off = sample.path("off");
             var on = sample.path("on");
-            check.same(id + " keeps both decisions within the common allowance", true,
-                    off.path("extraNodes").asInt() <= cap && on.path("extraNodes").asInt() <= cap);
             check.same(id + " actually changes a frontier value during the probe", true,
                     on.path("consequential").asInt() > 0);
-            check.same(id + " keeps Advanced identical", sample.path("advancedBefore"), sample.path("advancedAfter"));
-
-            var perDepth = new ArrayList<Double>();
-            var horizons = new ArrayList<Integer>();
-            String fen = sample.path("fen").asText();
-            var history = strings(sample.path("history"));
-            for (var phase : sample.path("comparisons")) {
-                int depth = phase.path("depth").asInt();
-                horizons.add(depth);
-                var identity = sample.path("identity");
-                var free = phase.path("free");
-                var previous = phase.path("before");
-                var current = phase.has("after") ? phase.path("after") : previous;
-                validate(free, identity, fen, history, depth, null);
-                validate(previous, identity, fen, history, depth, off.path("move").asText());
-                validate(current, identity, fen, history, depth, on.path("move").asText());
-                double gain = current.path("expectedPermille").asDouble() - previous.path("expectedPermille").asDouble();
-                check.same(id + " preserves original WDL at H" + depth, phase.path("delta").asDouble(), gain);
-                check.same(id + " has no WDL regression at H" + depth, true, gain >= 0);
-                perDepth.add(gain);
-            }
-            check.same(id + " uses both fixed comparison horizons", HORIZONS, horizons);
+            var perDepth = compareFixedDecisions(check, sample, cap);
+            check.same(id + " has no WDL regression at either horizon", true,
+                    perDepth.stream().allMatch(gain -> gain >= 0));
             if (perDepth.stream().allMatch(gain -> gain > 0)) sidesWithGain.add(sample.path("color").asText());
             report.add(id + " · " + off.path("move").asText() + " → " + on.path("move").asText()
                     + " · ΔWDL " + perDepth + "‰ · " + on.path("extraNodes").asInt() + " nodes");
         }
         check.same("The related position branches reproduce a positive gain in both colors", Set.of("w", "b"), sidesWithGain);
         check.evidence("Fixed-allowance transfer · ablated / active · H17 and H19", String.join("\n", report));
+    }
+
+    @Test void qualifiesAnIndependentFilePinFamilyWithoutWdlRegressions(Checks check) throws IOException {
+        var study = read("/native-hard-independent-file-pins.yaml");
+        var confirmation = study.path("confirmation");
+        check.same("The confirmation retains its original additional-node ceiling", 100_000, study.path("cap").asInt());
+        var improved = new TreeSet<String>();
+        var inspected = new TreeSet<String>();
+        var report = new ArrayList<String>();
+        for (var sample : confirmation.path("cases")) {
+            String id = sample.path("id").asText();
+            check.same(id + " appears once in the frozen confirmation", true, inspected.add(id));
+            check.same(id + " comes from the independently constructed rook-file family",
+                    "d-file-rook", sample.path("family").asText());
+            var gains = compareFixedDecisions(check, sample, study.path("cap").asInt());
+            check.same(id + " has zero oracle regressions at both horizons", true,
+                    gains.stream().allMatch(gain -> gain >= 0));
+            if (gains.stream().allMatch(gain -> gain > 0)) improved.add(id);
+            report.add(id + " · " + sample.path("off").path("move").asText() + " → "
+                    + sample.path("on").path("move").asText() + " · ΔWDL " + gains + "‰");
+        }
+        check.same("Every frozen confirmation position contributes a result",
+                confirmation.path("frozen").asInt(), inspected.size());
+        check.same("One mirrored pair improves at both oracle horizons", true, improved.stream()
+                .filter(id -> id.endsWith("-white"))
+                .anyMatch(id -> improved.contains(id.replace("-white", "-black"))));
+        check.evidence("Independent file pin · fixed allowance · H17 and H19", String.join("\n", report));
+    }
+
+    @Test void preservesTheMixedOracleWitnessFromTheWiderScan(Checks check) throws IOException {
+        var study = read("/native-hard-independent-file-pins.yaml");
+        var exploration = study.path("exploration");
+        var report = new ArrayList<String>();
+        int mixed = 0;
+        for (var sample : exploration.path("cases")) {
+            var gains = compareFixedDecisions(check, sample, study.path("cap").asInt());
+            if (gains.stream().anyMatch(gain -> gain < 0)) {
+                check.same("The wider scan keeps the distinct queen-file witness",
+                        "d-file-queen", sample.path("family").asText());
+                check.same("The queen-file witness changes sign between the two oracles", true,
+                        gains.getFirst() > 0 && gains.getLast() < 0);
+                mixed++;
+            }
+            report.add(sample.path("id").asText() + " · ΔWDL " + gains + "‰");
+        }
+        check.same("The exploratory scan retains every changed decision",
+                exploration.path("changed").asInt(), report.size());
+        check.same("The mixed verdict is retained beside the qualified family", 1, mixed);
+        check.evidence("Exploratory changed decisions · H17 and H19", String.join("\n", report));
+    }
+
+    private static List<Double> compareFixedDecisions(Checks check, JsonNode sample, int allowance) {
+        String id = sample.path("id").asText();
+        String fen = sample.path("fen").asText();
+        var position = ChessPosition.fromFen(fen);
+        var history = strings(sample.path("history"));
+        var off = sample.path("off");
+        var on = sample.path("on");
+        String beforeMove = off.path("move").asText();
+        String afterMove = on.path("move").asText();
+        check.same(id + " uses its declared color", position.turn() == ChessPosition.Side.WHITE ? "w" : "b",
+                sample.path("color").asText());
+        var legal = position.legalMoves().stream().map(Move::uci).toList();
+        check.same(id + " compares legal roots", true, legal.containsAll(List.of(beforeMove, afterMove)));
+        check.same(id + " compares within the same additional-node ceiling", true,
+                off.path("extraNodes").asInt() <= allowance && on.path("extraNodes").asInt() <= allowance);
+        check.same(id + " preserves Advanced move, depth and work",
+                sample.path("advancedBefore"), sample.path("advancedAfter"));
+
+        var gains = new ArrayList<Double>();
+        var horizons = new ArrayList<Integer>();
+        for (var phase : sample.path("comparisons")) {
+            int depth = phase.path("depth").asInt();
+            horizons.add(depth);
+            var identity = sample.path("identity");
+            var free = phase.path("free");
+            var previous = phase.path("before");
+            var current = phase.has("after") ? phase.path("after") : previous;
+            validate(free, identity, fen, history, depth, null);
+            validate(previous, identity, fen, history, depth, beforeMove);
+            validate(current, identity, fen, history, depth, afterMove);
+            double gain = current.path("expectedPermille").asDouble() - previous.path("expectedPermille").asDouble();
+            check.same(id + " reproduces its exact WDL difference at H" + depth, phase.path("delta").asDouble(), gain);
+            gains.add(gain);
+        }
+        check.same(id + " uses both fixed oracle horizons", HORIZONS, horizons);
+        if (!beforeMove.equals(afterMove)) {
+            check.same(id + " records a scored frontier activation", true, on.path("consequential").asInt() > 0);
+        }
+        return List.copyOf(gains);
     }
 
     private static JsonNode read() throws IOException {

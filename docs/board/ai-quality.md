@@ -65,31 +65,15 @@ At cold Stockfish 19 H17/H19, `…Bb4` loses 0/0‰ relative to the free search,
 
 The verified position also informs Game Review, which still evaluates the actual played move with its own policy. Existing French/Ruy lines and sound sacrifices retain their own guards. The former [Nimzo native goal](../../atf-tests/src/test/java/ro/atf/chess/NimzoHintBenchmarkTest.java) now passes and is covered in the component suite. Original bad receipts remain immutable counterexamples; later free-reply failures, score calibration and global Elo are separate obligations. Native live play already selected `…Bb4` here, so this correction is not evidence of a game-strength increase.
 
-## Queen recaptures at the hint frontier
+## Search frontier and exchange evaluation
 
-A completed verification PV that ends with a queen taking a pawn must include a
-legal non-pawn recapture in its score before that exchange can support the hint.
-Reconfirmation begins only at the already completed seed horizon or deeper; a
-preliminary shallow challenger cannot change that frontier. Every compared root
-is recalculated at the same horizon, and all attempts consume the same public
-200k allowance. An interrupted comparison retains the last completed ranking.
-Earlier equal-turn support and cache entries from another frontier mode cannot
-corroborate the new result. Selective verification cannot certify extra equivalent
-offers merely because their new provisional scores are close.
+Let `L(s)` be the legal moves of state `s`. For target square `q`, the recapture set is `R(s,q) = {m ∈ L(s) | destination(m) = q and victim(s,m) exists}`. Attack geometry may select work. The legal move set decides which replies enter the score.
 
-Once this frontier is active, close the complete queen exchange, including a
-queen capturing another queen and legal king, rook or knight recaptures. A common
-prefix does not authorize restoring an older unresolved seed PV. A veto may retain
-the incumbent only with its newly scored continuation and actual completed depth;
-without a completed safe continuation, no unproved seed is published.
+At a node selected for extension, search legal evasions when the king is in check. Outside check the score is `max(e(s), max{-V(s after m) | m ∈ C(s)})`, where `e` is the static value and `C(s)` contains the eligible continuations. A targeted exchange uses `R(s,q)`; an ordinary tactical frontier can also admit captures and promotions elsewhere. Terminal outcomes keep their own scores.
 
-This is a search correction, not an appended display move, sacrifice ban or
-position-specific opening exception. Pinned recaptures remain illegal, and
-`…Qxg3+ hxg3 …Rh1#` must remain a proved mate. Ordinary opponent decisions and
-Game Review keep their separate policies. The [component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java)
-cover the actual Caro–Kann prefix, both-color frontier responses, cache modes,
-bounded scores and a Sicilian counterexample. [Learning evidence](../testing/engine/puzzles/learning-archive.md)
-keeps native strength and hint quality distinct.
+For a root comparison at horizon `h`, evaluate all roots under the same extension mode and charge every visit to the same allowance. A mode change requires recomputing the roots. Cache identity includes horizon and mode. Cutoff bounds retain their type, and interruption preserves the last completed result.
+
+The displayed continuation comes from its own completed score. Its nominal horizon and the length of its legal variation are distinct. Follow [the selection rules](#selective-hint-comparison-and-move-by-move-audit) and [the executable frontier checks](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java).
 
 ## Adaptive foreground budget
 
@@ -132,28 +116,17 @@ The adaptive profile's game-strength estimate requires its own paired league.
 
 ## Hint exchange verification
 
-After `1.e4`, the old hint ended at `…Nc6 Bb5 …Nd4 Bc4 …Nxc2+` before `Qxc2`. The preview appended that recapture after ranking, while the public selector retained the losing leader. The initial-board variation had the same defect with `Bxd7+`. Both failures are search regressions with legal moves.
+The ordinary hint allowance covers the seed, tactical exchanges and root comparison together. Read the typed limits in [the match policy](../../chess-core/src/main/resources/match-ai.yaml). The [dynamic coaching contract](#dynamic-coaching-frontier) defines its separately charged proof.
 
-Ordinary hint search charges its initial horizons, exchange frontier and root comparison to one 200,000-node allowance. The separately charged forcing reserve follows the [dynamic coaching contract](#dynamic-coaching-frontier). Capture and recapture use the same frontier when ranking alternatives. Alpha-beta cutoffs are bounds and cannot enter the exact-result cache. Playback preserves the scored line and the source checkpoint. A static replay estimate cannot silently replace that ranking.
-
-The historical Chess Lab hint repair study (2026-11-17) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
-
-[Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java) · [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java) · [Opening profiles](../../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java)
+A shared starting position and the completed scored variation identify the hint. The preview preserves both. A static replay estimate is independent of the ranking. [Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java) · [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
 
 ## Selective hint comparison and move-by-move audit
 
-The hint retains the incumbent and a challenger observed at another completed horizon. Both phases reuse the same exact-cache entries and ordering within one decision budget. A cutoff remains a bound. A full-window value inside its original window can be exact even when discarded child branches produced bounds. Warm, cold, disabled-cache, and interrupted-search controls verify this distinction.
+Keep the seed leader and at least one challenger observed at another completed horizon. Compare them on one horizon with compatible cache entries. A value inside the original window can be exact even when discarded children returned bounds.
 
-An H6 reversal must use earlier H4 evidence. H5 uses H4 and H7 uses H6. The current even-horizon table cannot corroborate itself. An unsupported reversal retains the actual seed depth and publishes no accepted comparison. Search and comparison depths remain distinct from the number of replayed plies.
+For a reversal at comparison depth `h`, corroboration uses an earlier even horizon. The latest eligible depth is `h − 2` when `h` is even and `h − 1` when it is odd. It must come from completed work in the same mode. Without that support, publish the seed result at its actual depth.
 
-| Position | Chess common-horizon comparison | Published result at 200k | Stockfish 19 H19 expected score |
-|---|---|---|---|
-| `e4 c5 Nf3 d6 d4` | H6, `…cxd4 −48` versus `…Nd7 −82 cp` | Keep `…cxd4`; exclude `…Nd7` from equivalent suggestions | 477‰ versus 268‰ |
-| `e4 c6 d4` | H5, `…d5 +1` versus `…d6 −33 cp` | Replace `…d6` with `…d5` | 468‰ versus 383.5‰ |
-
-The Stockfish numbers compare the tested roots with opposing replies free. They are not Chess centipawns or Elo. On the matched 200k controls, 13 of 14 existing leaders stayed the same and the main Caro–Kann leader improved. A first candidate regressed the Catalan and the pre-`Nxc2` control and was rejected. Correcting self-corroboration preserved both incumbents. The initially sealed four-position transfer sample retained its leaders. After inspection it becomes regression evidence, without establishing a general strength gain. A separately added control after `e4 e5` changes `Nf3` to `Nc3`: Stockfish H19 gives +27 versus +4 cp, or 523‰ versus 503‰. This balanced theoretical alternative has a measured 20‰ loss and is reported separately from the 14 matched controls.
-
-[Audit protocol and collection](../testing/engine/hint-audit.md) · [Frontier contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+Assess a root using fresh free and forced oracle phases on the same position, perspective, depth and options. Grade the first reply and endpoint separately. [Audit protocol](../testing/engine/hint-audit.md) · [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ## First move-by-move collection
 
@@ -850,81 +823,32 @@ Actual Game Review retains all moves and emits no study Elo, but nine classifica
 
 The three capped games all retain result `*`. They produce no new Elo or candidate ΔElo. The separately qualified native Hard calibration remains 1,507, conservative 95% interval 1,357–1,656, from 100 games. Four full-history lessons are external study data, not runtime FEN overrides. [Current unresolved work](../feedback/README.md)
 
-## Caro–Kann hint and forcing-pawn recapture verification
+## Extension eligibility
 
-After `1.e4 c6 2.d4 d5 3.e5 c5 4.Nc3 Nc6 5.dxc5 d4 6.e6`, the hint now selects `…dxc3` instead of `…fxe6`. The former H6 comparison ended after `Qxd8` without the legal knight recapture. Closing only a check was insufficient: a later piece capture could remain unanswered. Broad closure regressed an independent history and was rejected.
+| Trigger | Required proof |
+|---|---|
+| Competing capture roots | All selected roots are captures. One captures a pawn and a root taking another piece admits a legal checking pawn capture. |
+| A candidate line ends in an open exchange | At or beyond the seed horizon, the ending capture admits a legal recapture under the configured predicate. Recompute the whole comparison on activation. |
 
-The accepted scope compares pawn and piece captures only when taking the piece allows a legal opposing pawn capture with check. At the ordinary frontier it can follow the last capture's square for at most two further plies, including legal check evasions. Stand-pat remains unavailable in check while this extension is active. Its allowance is `hint.verification-recapture-plies` in schema 8; zero disables it. Seed search, ordinary native play and the evaluation bar retain their policies. Cache identity includes the recapture mode, so a seed value cannot impersonate the extended proof. Cutoffs and interrupted work never become exact cache entries. The selective comparison can replace the leader without introducing new equivalent offers.
+The extension allowance and its zero setting come from [the match policy](../../chess-core/src/main/resources/match-ai.yaml). Each route applies its own legality predicate before scoring. [Competing captures](../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java) · [Closing the scored exchange](../../atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java)
 
-The corrected public result uses seed H4 and a completed common H5, within exactly 200k total visits. It is not relabeled H6. Both roots remain available diagnostically; `…fxe6` is not offered as equivalent. Stockfish H17/H19 confirms zero expected-score loss for `…dxc3`; the old first hint lost 576‰ at H19. The preceding White `Nce2` hint remains intact.
+## Scored line continuity
 
-Replaying the same 60 historical checkpoints changes only this public decision. All native Hard decisions, their depths, nodes and PVs, the displayed estimates, and all Italian/Sicilian hint outputs are identical. The new collection has 954 raw Stockfish queries. Large-loss counts at H19 improve from 12 to 11 first hints and from 15 to 14 offered moves, with 10 first opposing PV replies still deficient. The absolute quality benchmark still fails at the unchanged 150‰ boundary. These capped replays produce no new Elo.
+After a selective comparison, publish the leader with the variation and depth from that comparison. A shared prefix is insufficient to substitute a variation from an earlier mode. Position identity, actual completed depth, score and total work remain attached to the result across the bulb, manual board, destination tap and preview.
 
-Sixteen development histories exposed the rejected general scope. After freezing sixteen other PGN histories with a potential forcing-pawn context, two leaders improve at both oracle depths: H19 loss falls from 243.5‰ to 8‰ and from 88‰ to zero, without a new leader loss in that set. These are distinct historical game checkpoints, not sixteen statistically independent opening families. The first case retains a deficient secondary offer at 243.5‰; it remains open work. Actual Game Review preserves all sixty turns and its previous nine classification disagreements. A hint correction does not certify review grades.
+Verify legal continuations and the exact cache mode before replacing a recommendation. Review and foreground play own their own evaluation routes. [Continuity components](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Evidence and scope](../testing/engine/hard-hint-study.md)
 
-The historical Chess Lab Caro hint recapture study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+## Preference on exact score ties
 
-## Italian queen recapture and hint continuity
+A defensive preference is eligible only when two non-mating values are exactly equal. The quiet move must add safe defense to an already pinned minor. Require the piece behind the ray, a legal defense by the added defender and freedom from immediate capture of that defender. Check the attacker's own pin when the target behind the ray is a queen.
 
-After `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Nc3 Qf6`, the public hint selects only `Nd5`, replacing `Na4`. The old line ended after `Nd5 Qd6 O-O Na5 Bb5 Bxf2+ Rxf2 Qxd5`, before White's legal `exd5` wins the queen. Stockfish 19 H17/H19 confirms zero expected-score loss for `Nd5`; the previous `Na4` lost 467‰ at H19. The accepted H6 continuation is `Nd5 Qd8 O-O Nf6 Nxf6 gxf6`, not the old unrecaptured exchange.
+Publish the preferred move and retain the other root in the diagnostic result. [Predicate](../../chess-core/src/main/java/ro/atf/chess/HintPinSupport.java) · [Component counterexamples](../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
 
-The shared hint search rechecks its completed H3 only when a unique non-mating quiet leader creates a new attack on the opposing queen outside the repertoire. It may resolve one legal pawn recapture of a queen at the tactical frontier, within `hint.verification-recapture-plies` and the same total 200k. A geometric attack allocates work; actual recapture legality is checked separately, including pins. Seed and comparison inherit the same mode, whose identity is part of the exact cache key. Interrupted confirmation keeps the already completed horizon; an incomplete deeper search is not advertised as finished. Diagnostic comparisons may activate this mode from the supplied roots. Neither ordinary native play nor the evaluation bar receives the extension.
+## Root coverage and ranking
 
-The public result retains seed H4, comparison/selection H6 and 200k total visits. The explicit cold `Nd5/Na4` comparison completes H5, with +92/+70 cp; this compressed native gap is not calibrated to Stockfish. Selective recapture can replace the leader without creating new equivalent offers. Bulb, playable preview, comparison and destination tap use the calculated line and preserve the original history. [Components](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Policy](../../chess-core/src/main/resources/match-ai.yaml)
+For a defensive comparison with two roots, add an eligible missing theory root once. Then consider at most one legal quiet queen move that adds distinct pressure on both an undefended pawn and an opposing minor. The pressure order compares affected pawns, then affected minors, then canonical move order. Excluded and duplicate roots remain outside the list.
 
-Producer `3b1e7ed1a4f2659b544d29732848d8078c5f3abc` replays the same sixty historical checkpoints. Every native report and displayed estimate is identical. Only two first recommendations change: `Na4 → Nd5` and later `Bb5 → Be2`; Sicilian and Caro–Kann leaders stay intact. At H19 the matched counts become 9/60 deficient leaders, 12/83 deficient offers and 9/83 deficient first opposing replies, compared with 11/60, 14/83 and 10/83. Integrity passes; the unchanged absolute 150‰ quality floor still fails. Actual Game Review remains identical on those sixty moves and retains its nine known classification disagreements.
-
-The rejected broad activation regressed an independent leader from 132‰ to 274‰ loss. Its sixteen inspected histories are development controls, not a fresh validation claim. After narrowing and freezing sixteen other opening histories, one leader improves from 339.5‰ to 17‰ and another declines from 0‰ to 13.5‰; no new leader crosses 150‰ there. The development set separately retains a 0‰ to 18.5‰ decrease. These targeted queen-pressure samples do not prove global strength or perfect secondary offers.
-
-The historical Chess Lab Italian Nd5 hints study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
-
-The first opposing PV reply at the target improves from 273‰ to 13.5‰ loss at H19. At the later corrected Italian leader, however, reply loss rises from 24.5‰ to 86‰. Both stay below the frozen large-loss boundary; neither proves an optimal full continuation.
-
-## Sicilian exact ties and pin reinforcement
-
-After `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4`, the public hint now offers only `…Nbd7`. Both it and `…Nc6` still score −21 cp at completed H5; seed H3 and the total 200k ceiling are unchanged. The former root order hid a relevant difference: `…Nbd7` adds a defender to Nf6, relatively pinned by Bg5 to Qd8. Stockfish 19 H17/H19 independently grades the selected root; H19 loss falls from 358‰ for `…Nc6` to 33‰ for `…Nbd7`. The free H19 oracle prefers `…Qb6`, so the correction does not prove a globally optimal hint or a calibrated native score.
-
-`HintPinSupport` applies only after score equality. A quiet bishop or knight must safely add a new defense to another minor already pinned against its king or queen. A defender pinned to its king, a directly capturable defender, a missing royal piece behind the ray, or a queen-pin attacker itself pinned to its king invalidates that preference. Unequal centipawn values and mate scores remain primary. An accepted defensive tie yields one public offer; the other root remains in the diagnostic comparison. This does not weaken support requirements for numerical reversals or add a FEN, opening-ID or oracle lookup. [Preference](../../chess-core/src/main/java/ro/atf/chess/HintPinSupport.java) · [Components](../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
-
-Bulb, manual board, destination tap and explicit comparison share the same hint kernel and scored PV. The native −21/−21 equality is preserved rather than replaced by Stockfish values. The H19 cost of the first displayed opposing reply remains 21.5‰; neither it nor the remaining continuation is certified optimal. Native play, the bar, cache semantics and Game Review remain unchanged on all sixty matched checkpoints. Only Sicilian phase13 changes. Large-loss counts become 8/60 leaders, 11/82 offers and 9/82 first opposing replies; absolute quality still fails at the unchanged 150‰ floor.
-
-The earlier frontier prototypes are rejected. Resolving a checking queen capture alone did not change the target. A full pawn-threat extension selected `…Nbd7` while still stopping a different exchange before its legal recapture; closing that exchange removed its apparent advantage. Passing the old component controls did not qualify that chess result. The [Stockfish terminology](https://official-stockfish.github.io/docs/stockfish-wiki/Terminology.html) describes why quiescence matters, but does not establish the correctness of these bounded prototypes. Retain their source snapshots and witnesses instead of treating the selected move alone as proof.
-
-Producer `b90f181b707a3a7dd4c67147a31208534b69f0e2` retains all native reports and the other 59 complete hints. Sixty-four geometrically selected PGN histories have identical old/new outputs; the first sixteen receive H17/H19 root checks. This establishes preservation, not activation or independent gains. Two new twenty-ply thematic studies follow forced `…Nbd7` and inferior `…Nc6` prefixes, then six fresh played plies each. They overlap the inspected Sicilian prefix and do not form a strength league. The audit validates 284 new raw requests and retains original identities for 85 unchanged oracle projections from the earlier 1190-request bundle. All 100 current native receipts are newly captured; old native receipts are never relabeled as current. [Audit contract](../testing/engine/hard-hint-study.md)
-
-The historical Chess Lab Sicilian knight hints study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
-
-## Sicilian four-root coverage
-
-After the same `7.f4` prefix, the hint now compares `…Nbd7`, `…Nc6`, `…Be7` and `…Qb6`
-at completed H5 within one total 200k allowance. The raw scores remain −21/−21/−25/−29 cp.
-`HintCandidateCoverage` adds a missing native-theory challenger to a two-root defensive
-comparison, then at most one safe quiet queen move creating new pressure on an undefended
-pawn and a minor. It adds work, not a score bonus, FEN lookup or automatic theory answer.
-All four scored roots remain diagnostic; only `…Nbd7` is publicly offered.
-
-Stockfish 19 H17/H19 checks every compared root, first opposing PV reply and endpoint.
-At H19 the four forced-root losses are 33/358/10.5/11‰. Free H19 selects `…Qb6`; the separately
-forced queen search differs by 11‰, so it is not reported as an invented exact zero.
-First opposing replies cost 21.5/15.5/69.5/37‰ respectively. Their legal lines are audited,
-not certified as best play at every later ply. Wider coverage does not repair the native
-numerical underranking of the queen and bishop.
-
-The matched sixty-phase replay changes only the target hint comparison/PV. Italian and
-Caro–Kann hints, all native decisions, estimates, checkpoints and played moves remain identical.
-Sixty-four frozen transfer outputs are also identical. Historical large-loss counts remain
-8/60 first hints, 11/82 offers and 9/82 first opposing replies. Two new twenty-ply studies use
-`…Qb6` and `…Be7` prefixes; with these forty phases included, counts are 15/100 leaders,
-19/142 offers and 15/142 replies. These new cohorts expose residual weaknesses rather than
-establish a paired regression or an Elo change.
-
-The source-qualified audit retains 100 fresh native phases, 308 new raw Stockfish requests
-and 958 source-preserving exact-query projections. Free/forced scores must share one oracle
-producer as well as history, depth and options. Mixing valid raw requests from two runs is
-rejected. The 119 component/report checks and scoped qualification pass; absolute hint
-quality still fails at the unchanged 150‰ boundary.
-
-The historical Chess Lab Sicilian candidate coverage study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+All selected roots consume the same comparison budget and are ranked by the scored search. Grade the selected root, first opposing reply and endpoint separately. [Coverage policy](../../chess-core/src/main/java/ro/atf/chess/HintCandidateCoverage.java) · [Component checks](../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java)
 
 ## Qualified rook mate readmission
 

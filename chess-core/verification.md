@@ -135,11 +135,11 @@ frame and whole documented continuation is replayed by the actual rules.
 
 [Hint frontier](../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Opening contracts](../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java) · [Web replay parity](../atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java)
 
-`HintRecaptureRegressionTest` protects the forcing pawn/piece capture comparison, the preceding good hint, warm/cold/disabled cache identity, interrupted exchanges and bounded YAML. [Measured Caro–Kann correction](../docs/board/ai-quality.md#carokann-hint-and-forcing-pawn-recapture-verification)
+`HintRecaptureRegressionTest` protects legal checking capture replies, completed-root comparisons, mode-aware cache and the bounded policy. [Extension eligibility](../docs/board/ai-quality.md#extension-eligibility)
 
-`HintQueenRecaptureTest` protects the Italian developing queen attack, the legal pawn recapture, scoped seed/comparison cache, completed-budget fallback, manual-board/tap identity and sound queen offers. Disabling the allowance must reproduce the old first hint. [Measured Italian correction](../docs/board/ai-quality.md#italian-queen-recapture-and-hint-continuity)
+`HintQueenRecaptureTest` protects the legal recapture, the scoped cache, the completed-budget fallback and the shared scored variation. [Scored line continuity](../docs/board/ai-quality.md#scored-line-continuity)
 
-`HintPinSupportTest` governs exact-score defensive ties, safe reinforcement of a relatively pinned minor, counterexamples, both colors, numerical precedence, preserved history and the shared manual/game hint path. The target stays H5 at 200k, with −21/−21 cp unchanged. [Sicilian audit](../docs/board/ai-quality.md#sicilian-exact-ties-and-pin-reinforcement)
+`HintPinSupportTest` verifies numerical precedence, legal defense, color symmetry and the scored variation in the public hint. [Exact-score preference](../docs/board/ai-quality.md#preference-on-exact-score-ties)
 
 ### Offline hint collection
 
