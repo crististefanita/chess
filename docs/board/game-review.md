@@ -14,22 +14,30 @@ Game Review aggregates complete provider-bound Stockfish Lite comparisons on Web
 ## From match to report
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Move["Durable AI move"] -->|queues| Work["Complete provider-bound comparison"]
-    Work -->|saves each ply| Journal["Per-ply observations"]
-    Final["Game Review"] -->|joins missing work| Work
-    Journal -->|aggregates without search| Report["Grades, graph and accuracy"]
-    Report -->|adds when eligible| Elo["Result-based Elo"]
-    Report -->|saves| Archive["Finished-game archive"]
+    Move["Saved move"] -->|queues| Work["Compare roots"]
+    Final["Game Review"] -->|joins| Work
+    Work -->|commits| Journal["Ply journal"]
+    Journal -->|feeds| Report["Review"]
+    Report -->|archives| Archive["Finished game"]
 ```
 
 <details>
 <summary><strong>Legend — when the report is calculated and saved</strong></summary>
 
 - An active match and study require enabled analysis and at least one move.
+- Each complete comparison is committed to its provider-bound journal. The final review aggregates those observations and saves them with the finished game.
 - The report calculates grades and accuracy. An eligible finished match adds
   Elo, and saving requires an existing archive entry.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [StockfishReviewJournal.java](../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
+- [ReviewIncrementalPersistenceComponentTest.java](../../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java)
 
 </details>
 
@@ -42,26 +50,29 @@ flowchart LR
 - **Native legacy scope.** A ply is a move by one side. The original analyzer identifies root moves that immediately lead to an automatic draw by material, repetition or the quiet-move counter. It compares both roots at one completed depth, starting at three plies and attempting six with a tactical extension and an ordinary allowance of 85,000 additional nodes. Exhaustion retains the previous completed result. These native settings and the formula below describe historical/native evidence, not the Stockfish policy. [Search](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java) · [Configuration](../../chess-core/src/main/resources/game-review.yaml)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    P["Position and history"] -->|feeds| Q["Common depth"]
-    R["Verified reply"] -->|feeds| Q
-    Q -->|evaluates| B["Recommended score"]
-    Q -->|evaluates| M["Played score"]
-    B -->|compares| L["Loss in per mille"]
-    M -->|compares| L
-    L -->|classifies| C["Grade"]
-    Y["YAML thresholds"] -->|define| C
-    L -->|aggregates| A["Accuracy"]
-    C -->|"Exclude book and forced moves"| A
-    M -->|converts| W["White perspective"]
-    W -->|plots| G["Graph point"]
+    History["Exact history"] -->|replays| Pair["Best and played"]
+    Depth["Common depth"] -->|qualifies| Pair
+    Pair -->|compares| Loss["Loss"]
+    Loss -->|classifies| Grade["Move grade"]
+    Grade -->|filters| Accuracy["Accuracy"]
+    Pair -->|plots White| Plot["Played score"]
 ```
 
 <details>
 <summary><strong>Legend — how the scores flow</strong></summary>
 
-- The comparison uses the completed depth for both moves. The graph shows
-  each played score from White's perspective.
+- Both roots use the same completed depth and provider. The loss drives classification.
+- Accuracy excludes book and forced moves. The graph displays the played score from White's perspective.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- [game-review.yaml](../../chess-core/src/main/resources/game-review.yaml)
 
 </details>
 
@@ -103,6 +114,7 @@ accuracy = round(100 - total losses / (10 × number of moves with a choice))
 ## How Elo is estimated
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     A["AI reference rating"] -->|anchors| E["Elo estimate"]
     B["Match result"] -->|informs| E
@@ -114,9 +126,16 @@ flowchart LR
 <details>
 <summary><strong>Legend — eligibility for an Elo estimate</strong></summary>
 
-- The reference rating and result produce an estimate when there are enough
-  moves with a choice. Playing moves on behalf of the AI limits the report
-  to positional data.
+- The configured opponent rating and the match outcome supply the estimate after ten decisions with a choice.
+- Playing for the opponent limits the result to positional review. The report keeps the accuracy and grades.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [GameReviewPolicy.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewPolicy.java)
+- [GameReviewTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java)
 
 </details>
 
@@ -148,26 +167,28 @@ estimate = reference Elo + Elo difference
 - The identified opening name appears when the review opens. The first navigation action or line activation removes it from the report. **Opening details** in the actions menu shows the name and ECO code on demand.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    L["Move list"] -->|selects| C["Review cursor"]
-    G["Graph point"] -->|selects| C
-    N["Arrows and jump"] -->|moves| C
-    C -->|synchronizes| B["Board position"]
-    C -->|synchronizes| S["Score and grade"]
-    C -->|positions| M["Graph marker"]
-    C -->|"Why?"| E["Full-screen replay, reason, and score"]
-    E -->|opens| R["Compared lines"]
-    C -->|"Lightbulb"| R
-    R -->|"Arrows"| P["Replay the line from the common position"]
-    P -->|"Back to selected move"| C
-    P -->|saves| A["Resume bookmark"]
+    Controls["List, graph, arrows"] -->|select| Cursor["Review cursor"]
+    Cursor -->|synchronizes| View["Board and report"]
+    Cursor -->|opens| Replay["Compared lines"]
+    Replay -->|restores| Cursor
+    Replay -->|saves| Bookmark["Resume bookmark"]
 ```
 
 <details>
 <summary><strong>Legend — review cursor and lines</strong></summary>
 
-- The list, graph, and arrows send the selection to the same cursor.
-- The lines preserve the origin move and selected step for reopening.
+- The list, graph and arrows select one shared cursor. Board, report and marker follow it.
+- Line replay retains the source move and step. Back returns to the selected move.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [GameReviewSession.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewSession.java)
+- [GameReviewGraphParityTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java)
 
 </details>
 

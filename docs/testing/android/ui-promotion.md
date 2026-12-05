@@ -58,6 +58,9 @@ Use `ui: {}` when the diff requires no supplemental UI evidence. Do not synthesi
 
 ## Commands
 
+<details>
+<summary><strong>Validate the promotion request</strong></summary>
+
 <!-- chess-pair: example -->
 ```powershell
 . ./release-tools/scripts/ReleaseWorkspace.ps1
@@ -65,6 +68,8 @@ $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./releas
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification $version $commit $apk $promotionRequest
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate publication $version $commit $apk $tagCommit $readmeCommit $readmeFile $repository $assetUrl $channel $httpStatus $downloadedApk $promotionRequest
 ```
+
+</details>
 
 Publication repeats the same admission checks. The authenticated download adapter requires `-PromotionRequest` and checks qualification before contacting GitHub. Retain the frozen producer checkout and request until publication completes. An old raw-only qualification/publication command is rejected. `ReleaseGate verify-evidence` retains the former eight-argument raw component/native verification form and explicitly reports `promotion is NOT_RUN`; it cannot qualify or publish.
 

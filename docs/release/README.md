@@ -9,14 +9,14 @@ Qualification and publication enforce compact UI evidence from the reviewed Git 
 
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Pinned source"] -->|builds| APK["Identified APK"]
-    Source -->|selects checks| Tests["Required probes"]
-    Tests -->|records| Evidence["Receipts and Extent"]
-    APK -->|binds identity| Gate["ReleaseGate"]
-    Evidence -->|reconciles| Gate
-    Gate -->|admits publication| Publish["Release and<br/>download"]
+    Source["Pinned source"] -->|builds| APK["APK"]
+    Source -->|selects| Tests["Probes"]
+    Tests -->|records| Evidence["Receipts"]
+    APK -->|binds| Gate["ReleaseGate"]
+    Evidence -->|supports| Gate
+    Gate -->|admits| Publish["Publication"]
 ```
 
 <details>
@@ -28,9 +28,19 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ReleaseGate.java](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
+- [PromotionQualification.java](../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java)
+
+</details>
+
 ## Checks selected from the reviewed diff
 
 Pin the candidate commit and its full reviewed ancestor. Use the same pair for the Git diff, the test-change review and promotion. Read both sides of a rename.
+
+Use the [JVM suite commands](../testing/README.md#jvm-suites) to run the selected checks. Review the [original Extent comparisons](../testing/README.md#extent-reporting) alongside the receipts.
 
 | Need | Selection | Evidence owner |
 |---|---|---|
@@ -80,6 +90,9 @@ Publication also delivers the current edition to the developer checkout's `relea
 - Stage outside both checkouts under `C:\work\sah`. Preserve a prior local directory there for recovery, check for concurrent changes, then replace only the destination `release/`. Repeating an identical sync returns `UNCHANGED`.
 - Finish with `ReleaseGate local-delivery`. Missing, changed or extra files fail the gate. `local-sync.yaml` identifies the publication commit, qualified producer and exact inventory; it does not qualify experimental working source. The generated APK and this local receipt stay outside Git.
 
+<details>
+<summary><strong>Refresh the identified local release</strong></summary>
+
 ```powershell
 git fetch origin
 $publication = git rev-parse origin/main_RO
@@ -89,6 +102,8 @@ $work = 'C:\work\sah\.studii\release-sync'
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
 ```
+
+</details>
 
 The workspace must already exist. The classpath resolver reads the selected Governance Kit and Core pins and includes the runtime libraries copied by Maven. `PublishedReleaseArchiveTest` runs offline, with auditable negative cases for a stale README, retagged producer, truncated APK, changed Extent, missing download evidence and unsafe destinations.
 
@@ -121,12 +136,17 @@ that explains the evidence, rather than rewriting a qualified artifact.
 
 Allocate one [private Maven repository](../../release-tools/README.md#build-and-commands) per candidate worktree before running sequential commands. Each checkout can read the same warm cache without reinstalling its ATF files into another JVM’s repository.
 
+<details>
+<summary><strong>Verify the committed EN/RO pair</strong></summary>
+
 ```powershell
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
 git push --atomic origin "${enCommit}:refs/heads/main" "${roCommit}:refs/heads/main_RO"
 ```
+
+</details>
 
 The pair gate verifies the tracked Markdown inventory, ordered structure,
 corresponding links and heading destinations, and byte-identical published
@@ -212,6 +232,9 @@ commit against the TestChangeReview receipt and requires passing documentation,
 release, and Extent controls.
 
 
+<details>
+<summary><strong>Capture the preflight identity</strong></summary>
+
 ```powershell
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
@@ -223,11 +246,16 @@ $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./releas
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
 
+</details>
+
 Preflight requires the expected source commit and a declared execution ID in all three governance receipts and the Git review receipt. XML headers do not establish execution: nonempty, unique testcases must match the suite and count, with no failure/error/skipped descendants. Missing, duplicate or foreign identity fails admission. The CLI requires the run ID; old header-only inputs are not new-run evidence. Historical archive readers remain unchanged. The preflight source is the tested Git candidate, not an APK producer from another explicitly identified stage.
 
 - Run the suites from the same TMP checkout and choose fresh report paths.
 - Save the fresh component Surefire directory before the Android publisher writes other XML files there.
 - Build the Web bundle from the candidate commit in TMP and pass it through both `chess.study.bundle` and `chess.web.bundle`. If either is absent, worker or list probes are skipped and strict qualification rejects the suite. [Web build](../../web/README.md#build-and-verification)
+
+<details>
+<summary><strong>Collect the release receipts</strong></summary>
 
 ```powershell
 $runId = [guid]::NewGuid().ToString('N')
@@ -239,6 +267,8 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   # Move the suite's Surefire receipts to $componentReceipts before Android publication.
   # Run signed sanity with -SourceCommit $commit -QualificationRunId $runId.
 ```
+
+</details>
 
 Create the [promotion request](../testing/android/ui-promotion.md#receipt-contract) with the preflight, component and native evidence. Use the same request for the [qualification and publication commands](../testing/android/ui-promotion.md#commands).
 
@@ -323,10 +353,15 @@ For changes to game lists, run the signed probe for both menus. The runner keeps
 
 </details>
 
+<details>
+<summary><strong>Run the required Android scopes</strong></summary>
+
 ```powershell
 ./scripts/run-android-sanity.ps1 -Adb <adb> -Serial <serial> -LeaseFile <lease-file> `
   -Distribution -MatchMenusOnly -SourceCommit <sha>
 ```
+
+</details>
 
 If the release also changes the board or hints, run the analysis flow with `-AnalysisOnly -IncludeManualAnalysis -IncludeMatchSlots -IncludeMatchArchive`.
 
@@ -336,12 +371,17 @@ If the release also changes the board or hints, run the analysis flow with `-Ana
 
 - After publication, run verification with the existing GitHub authentication in Git Credential Manager. The output directory is fresh and stays in TMP.
 
+<details>
+<summary><strong>Verify the authenticated download</strong></summary>
+
 ```powershell
 ./release-tools/scripts/verify-authenticated-download.ps1 -Repository crististefanita/chess `
   -Version <version> -CandidateCommit <sha> -QualifiedApk <qualified-apk> `
   -PromotionRequest <schema-1-promotion-yaml> `
   -OutputDirectory <new-external-study-directory>
 ```
+
+</details>
 
 ## Advisory Context
 
@@ -353,6 +393,9 @@ Historical citations retain the fingerprints published with their releases.
 
 After compilation, call `ReleaseRag` from the TMP copy with the source root and affected paths:
 
+<details>
+<summary><strong>Retrieve the guides affected by the diff</strong></summary>
+
 ```powershell
 $paths = @(git -C $checkout diff --name-only --no-renames $reviewBase $candidateCommit)
 . "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
@@ -360,15 +403,17 @@ $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch re
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 ```
 
+</details>
+
 - Pass the paths from the Git checkout to the command in TMP. RAG reports each as `COVERED` or `NEEDS_REVIEW`, including mixed lists.
 - Each citation identifies its document, anchor, line, hash and check. **Qualification and Publication** citations also print the steps in order.
 - Keep the output in the release directory. Run qualification and publication checks separately.
 
-With a build receipt, use the [schema 2 plan](../../release-tools/README.md#hard-and-feedback-planning) to bind the ordered JVM selection to the committed diff. Record `SEPARATE_CHECK` routes with their own evidence. Resolve `NEEDS_REVIEW` paths before treating the selection as complete. Use `--index` and `--evidence` to reconcile the plan with the original Surefire results.
+With a build receipt, use the [schema 2 plan](../../release-tools/README.md#advisory-evidence) to bind the ordered JVM selection to the committed diff. Record `SEPARATE_CHECK` routes with their own evidence. Resolve `NEEDS_REVIEW` paths before treating the selection as complete. Use `--index` and `--evidence` to reconcile the plan with the original Surefire results.
 
 ### LangGraph pilot
 
-The read-only pilot compares the ordered JVM classes in the supplied schema 2 plan with the classes selected from the reviewed Git diff. It lists separate checks, required compact scopes and paths that need review. The pilot observes original Surefire receipts and keeps their digests in an external checkpoint. The qualification and publication commands above still decide release admission. [Run and resume the pilot](../../release-tools/README.md#langgraph-pilot)
+The [LangGraph pilot](../../release-tools/README.md#langgraph-pilot) reviews the ordered JVM plan against the Git diff and the original Surefire XML. Its external checkpoint records which receipts match, which are missing and which are invalid. Separate platform scopes retain their own evidence.
 
 ## Separate application and instrumentation revisions
 

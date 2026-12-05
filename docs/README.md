@@ -12,20 +12,19 @@ Start with the guide that answers your question. Verify claims about behavior ag
 | How are AI opponents measured and game reviews interpreted? | [AI protocol](board/ai-quality.md#checks-for-every-change) · [Game Review](board/game-review.md) · [APK review recovery](testing/android/apk-review.md) |
 | What needs checking before a change? | [Choosing a test level](testing/README.md#choosing-the-test-level) · [Extent reporting](testing/README.md#extent-reporting) |
 | How do I verify a feature on Web and APK? | [Web guide](../web/README.md) · [Parity matrix](../web/parity.md) |
-| How is an APK qualified and where is the release evidence? | [Release process](release/README.md#qualification-and-publication) · [Published releases](../release/README.md) |
+| How do I orient a release review or run its tools? | [Release process](release/README.md#qualification-and-publication) · [Release tools and LangGraph](../release-tools/README.md#langgraph-pilot) · [Published releases](../release/README.md) |
 | Which assumptions still need evidence? | [Feedback](feedback/README.md) |
 
 Ordinary Hard and puzzle-goal solvers have separate evidence: [native puzzle studies](testing/engine/puzzles/hard-puzzle-study.md).
 
-
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Change or question"] -->|locate owner| Guide["Area guide"]
-    Guide -->|traces to| Source["Code and<br/>configuration"]
-    Source -->|observed by| Check["Adequate test layer"]
-    Check -->|updates contract| Guide
-    Check -->|remaining gap| Feedback["Active feedback"]
+    Change["Change"] -->|finds| Guide["Owner guide"]
+    Guide -->|cites| Source["Source"]
+    Source -->|selects| Check["Check"]
+    Check -->|updates| Guide
+    Check -->|opens| Gap["Feedback"]
 ```
 
 <details>
@@ -34,6 +33,14 @@ flowchart LR
 - This is a reading and maintenance map, not a build dependency graph.
 - The owner guide connects a claim to current code and the test layer that observes it; unresolved acceptance stays in feedback.
 - The module, architecture, testing and release links above lead to the detailed contracts.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [docs/governance](governance/README.md)
+- [documentation-lifecycle.md](testing/documentation-lifecycle.md)
 
 </details>
 

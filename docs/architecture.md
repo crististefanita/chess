@@ -10,7 +10,7 @@ Use this map to identify the owner, shared contract and executable evidence befo
 The Java rules and YAML catalogs are shared inputs. Android and Web own their rendering, platform storage and lifecycle adapters.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel {font-size:12px}","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Data["YAML"] -->|configures| Core["Java engine"]
     Core -->|compiles| Android["Android adapter"]
@@ -28,11 +28,21 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [build.gradle](../android/app/build.gradle)
+- [Build-ChessWeb.ps1](../web/Build-ChessWeb.ps1)
+- [engine-worker.mjs](../web/src/main/web/engine-worker.mjs)
+
+</details>
+
 ## Session Changes and Resumption
 
 An accepted command advances the recorded game and its revision. A stale or unavailable command preserves both.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"}}}%%
 stateDiagram-v2
     state "Ready" as Ready
     state "Unchanged" as Unchanged
@@ -54,12 +64,20 @@ stateDiagram-v2
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ChessGameSession.java](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
+- [MatchStore.java](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+
+</details>
+
 ## Opponent, Hint and Review
 
 These callers answer different questions. A legal recorded line proves neither optimal play nor an independently measured rating.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel {font-size:12px}","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Opponent["Opponent"] -->|plays| Move["Actual move"]
     Hint["Public hint"] -->|explains| Lines["Scored lines"]
@@ -76,12 +94,20 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [MatchHint.java](../chess-core/src/main/java/ro/atf/chess/MatchHint.java)
+- [GameReview.java](../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+
+</details>
+
 ## Evidence and Qualification
 
 The test evaluates the comparison once. Reporting publishes that result; qualification reconciles its exact identity and inventory with the execution receipts.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel {font-size:12px}","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Test["Test"] -->|compares| Checks["Assertions"]
     Checks -->|publishes| Jar["ATF Reporting"]
@@ -99,6 +125,15 @@ flowchart LR
 - `ComponentQualification` checks commit, run, suite and the exact testcase set in Surefire and Extent. Native qualification additionally binds the signed APK, device phases and captured PNGs.
 - Static artifact inspection needs an independently declared evidence profile. Browser checks address the live selected owner and disclosure, not hidden templates or another projected view.
 - A component proof does not substitute for native or Web rendering. [Release qualification](release/README.md#qualification-and-publication) owns the promotion decision; RAG stays advisory.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ExtentAudit.java](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
+- [ComponentQualification.java](../release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java)
+- [NativeQualification.java](../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
 
 </details>
 

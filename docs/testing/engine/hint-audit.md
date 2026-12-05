@@ -14,6 +14,9 @@ and engine digest must identify the qualified source and compiled runtime.
 Retain the source/class manifest before and after generation. A label supplied
 by the caller alone does not attest which engine ran.
 
+<details>
+<summary><strong>Collect the original hint audit</strong></summary>
+
 ```powershell
 Set-Location $checkout
 mvn test '-Dtest=HintAuditSessionTest#collectsShortRankedPathsAndAnIdenticalPositionBudgetGrid' `
@@ -21,6 +24,8 @@ mvn test '-Dtest=HintAuditSessionTest#collectsShortRankedPathsAndAnIdenticalPosi
   "-Dchess.hintAudit.run=$runId" "-Dchess.hintAudit.revision=$sourceCommit" `
   "-Dchess.hintAudit.engineDigest=$engineDigest"
 ```
+
+</details>
 
 Set `TEMP`, `TMP`, and the JVM temporary directory to the external workspace
 before building. An explicitly selected collector without its required output

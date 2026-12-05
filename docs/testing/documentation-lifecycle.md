@@ -31,6 +31,8 @@ Localized non-Markdown metadata also requires the EN/RO check, including Java gu
 
 The shared RAG catalog owns selectors, document paths and ordered verification identifiers. Edition text supplies headings and prose with one placeholder for each identifier. Pair verification checks the bytes of the catalog and retriever in both branches. The locale checks reject missing placeholders and test that a changed owner or command breaks the pair. [Catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java) · [Catalog tests](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
 
+The optional [LangGraph pilot](../../release-tools/README.md#langgraph-pilot) reviews the exact JVM selection and original Surefire receipts. Qualification governs APK and platform evidence. A planning result leaves open criteria with their owners.
+
 ## Evidence storage and archived paths
 
 The local laboratory stages builds and collects PGN, UCI and Extent while a result is under review. To open a live issue, commit the smallest replayable history, expected behavior, counterexample and oracle receipt or pinned project report. Any qualified release evidence follows the release catalog.

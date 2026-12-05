@@ -98,16 +98,14 @@ the preview as a new source. Reopening captures the current source again.
 and windows up to 480 dp high, leaving more height for the same square.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Visible source<br/>square"] -->|measure current side| Capture["Capture once at<br/>opening"]
-    Capture -->|CSS pixels| Web["Web CSS side in<br/>pixels"]
-    Capture -->|native pixels| APK["APK<br/>ReplayBoardLayout"]
-    Web -->|bounded rows| Frame["Fixed board and<br/>control rows"]
-    APK -->|measured bounds| Frame
-    Frame -->|remaining area| Details["Remaining height<br/>for scrolling<br/>explanation"]
-    Step["Step or branch"] -->|reuse captured side| Position["Position and text"]
-    Position -->|update pieces and<br/>captions| Frame
+    Square["Source square"] -->|captures| Size["Fixed size"]
+    Size -->|sets CSS px| Web["Web"]
+    Size -->|sets pixels| Android["Android"]
+    Web -->|lays out| Frame["Replay frame"]
+    Android -->|lays out| Frame
+    Step["Move or branch"] -->|updates| Frame
 ```
 
 <details>
@@ -130,18 +128,27 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ReplayBoardLayout.java](../../chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java)
+- [AnalysisReplayDialog.java](../../android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java)
+- [ChessWebBoardSizingTest.java](../../atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java)
+
+</details>
+
 Rotation keeps the chosen variation and every line cursor. The recreated
 APK source captures its new board side before reopening the same continuation.
 An inline AI hint stays inline; Back closes the replay and restores its source.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Open["Open replay"] -->|pause| Save["Save source, full<br/>lines and cursors"]
-    Save -->|rotation| Recreate["Recreate source and<br/>recompute analysis"]
-    Recreate -->|validate| Match{Exact source and lines?}
-    Match -->|yes| Restore["Restore branch and<br/>cursors"]
-    Match -->|no| Reject["Discard stale<br/>replay"]
+    Open["Open replay"] -->|pauses| Save["Save replay"]
+    Save -->|recreates| Source["Source and lines"]
+    Source -->|compares| Match{"Exact match?"}
+    Match -->|yes| Restore["Restore cursors"]
+    Match -->|no| Drop["Discard replay"]
 ```
 
 <details>
@@ -150,6 +157,14 @@ flowchart LR
 - `ReplayCheckpoint` validates the source, mode, ordered UCI signatures, branch and cursor bounds.
 - `MatchAnalysisView` owns calculation cancellation and exact-line restoration.
 - `ChessActivity` and `AnalysisActivity` save small values in instance state; no UI object is retained.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ReplayCheckpoint.java](../../chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java)
+- [QuestReplayTest.java](../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
 
 </details>
 

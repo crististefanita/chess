@@ -17,7 +17,6 @@ This guide owns the writing, navigation and review rules. The [documentation ind
 - **Test strategy.** Keep level selection, acceptance boundaries and links in the [strategy](../testing/README.md). Place executable procedures beside the owning system and its evidence. Keep an existing section anchor as a route when moving a referenced procedure.
 - **Format.** One title, semantic Markdown, and language tags on fenced blocks.
   Use tables for comparisons and numbered steps for procedures.
-  Each diagram answers one question and has its legend immediately below.
   Use `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` or `classDiagram`, with executable content after the type. Label flow relationships with concise verbs.
 - **Documentation groups.** Each group under `docs/` has a `README.md` and at most eight immediate entries: its index, Markdown guides and child groups containing guides. Organize by responsibility and update links after a move. Build outputs and release dossiers live outside this tree.
 - **Visible prose.** In the strategy, governance and [AI quality](../board/ai-quality.md) guides, use at most three sentences per visible paragraph. Follow at most two consecutive paragraphs of two or more sentences with a list, table or diagram. Put secondary rationale and long examples in a closed disclosure.
@@ -29,18 +28,25 @@ This guide owns the writing, navigation and review rules. The [documentation ind
 - **Feedback.** State the observation, priority, owner, evidence, and closure criteria.
   Move each confirmed rule into its guide and remove the closed item.
 - **Evidence.** Build and measure in an owned external directory under `C:\work\sah`; TMP in older commands means disposable staging, not a required Windows directory. Promoted evidence stays in the identified release dossier.
+- **Legends and references.** Explain owners, relationships and evidence limits in short top-level bullets. Keep the legend, source links and commands in separate disclosures.
+- Keep the smallest useful recipe visible. Collapse longer command blocks with a task-specific label and leave prerequisites and expected evidence near the recipe.
+- Use a horizontal flowchart for ownership or evidence flow. Keep a state or sequence diagram where transitions or message order are the subject.
 
-
-- **Legends.** Immediately after every Mermaid diagram, use one closed `<details>` with a `Legend` summary and short top-level `- ` bullets. Explain the actual owners, arrows and evidence limit; a generic sentence does not become an explanation merely by passing the structural guard. Keep tables, commands and procedures in their own sections.
+The automated checks below protect parts of this contract. Review the diagram's claims, source references and rendering in both editions.
 
 ## Documentation Checks
 
 Run from the TMP copy with JDK 21. If you use `-o`, the selected Maven repository
 must already contain the dependencies and plugins.
 
+<details>
+<summary><strong>Run the governance suite</strong></summary>
+
 ```powershell
 mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' '-Dchess.extent=target/doc-governance.html'
 ```
+
+</details>
 
 `ChessGovernanceSuite` includes `SourceBoundaryGovernanceTest` for production
 import boundaries, plus `DocumentationGovernanceTest`,

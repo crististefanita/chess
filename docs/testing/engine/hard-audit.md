@@ -45,12 +45,17 @@ Build in an external workspace under `C:\work\sah`, with `TEMP`, `TMP` and the J
 
 Independently replay SAN PGN and raw receipts. Record the manifest digest outside the received bundle, then explicitly select the benchmark publisher from the external checkout:
 
+<details>
+<summary><strong>Collect the original Hard league observations</strong></summary>
+
 ```powershell
 mvn test '-Dtest=HardLeagueAuditTest#publishesEveryNativeMoveAndThePairedHardRating' `
   "-Dchess.hardLeague.output=$bundle" "-Dchess.hardLeague.manifestDigest=$trustedDigest" `
   "-Dchess.hardLeague.revision=$measuredCommit" "-Dchess.extent=$freshExtent" `
   "-Dchess.qualification.commit=$verifierCommit" "-Dchess.qualification.runId=$runId"
 ```
+
+</details>
 
 The publisher fails for an absent bundle, wrong source, modified artifact, missing analyses, incomplete color pairs or invented result. It emits assertions for every native decision and PV, then one source-qualified rating. `qualified-rating.json` separates local performance Elo from the difference relative to the anchor.
 

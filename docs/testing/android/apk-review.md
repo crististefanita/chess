@@ -5,16 +5,14 @@ Android and Web derive grades, accuracy, player comparison, graph points and rep
 ## Incremental work
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    A[Saved game ID and full history] -->|Validate identity| B[Restore provider-bound complete pairs]
-    B -->|Read prefix| C{Missing move comparisons?}
-    C -->|Yes| D[Stockfish free and played searches]
-    D -->|Collect exact rounds| E[Validate legal lines and common completed depth]
-    E -->|Accept complete pair| F[Commit pair to MatchStore]
-    F -->|Successful transaction| G[Publish progress]
-    G -->|Next ply| C
-    C -->|No| H[Aggregate grades, graph and player table]
-    H -->|Preserve archive identity| I[Save completed review and cursor separately]
+    Save["Saved game"] -->|validates| Pair{"Missing pairs?"}
+    Pair -->|yes| Search["Compare roots"]
+    Search -->|commits| Journal["Exact pair"]
+    Journal -->|reports| Progress["Progress"]
+    Progress -->|next ply| Pair
+    Pair -->|no| Archive["Archive review"]
 ```
 
 <details>
@@ -24,6 +22,14 @@ flowchart LR
 - Only complete common-depth pairs cross the persistence boundary.
 - A failed write stops the path before progress or completion.
 - Aggregation uses restored observations; it does not initiate another search.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
+- [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
 
 </details>
 

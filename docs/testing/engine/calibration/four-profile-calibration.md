@@ -25,10 +25,15 @@ Set `SAH_STUDY_ROOT` to `C:\work\sah`. Follow the [archive admission contract](.
 
 Run the suite after collection:
 
+<details>
+<summary><strong>Run the four-profile calibration</strong></summary>
+
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=FourProfileCalibrationSuite' `
   "-Dchess.fourProfiles=$evidence" "-Dchess.extent=$report"
 ```
+
+</details>
 
 Use the repository's documented external build/classpath preparation before invoking the collector. `league`, `puzzles` and `summarize` take an external output directory, the independently pinned desktop anchor executable, and the pinned Lite JS loader. Keep compiled playing classes frozen during collection. `league-resume` is only for a documented exact-prefix technical continuation. Preserve previous plans and ledgers; never overwrite a successful result.
 
@@ -76,12 +81,17 @@ Run [AnchorCalibrationSuite](../../../../atf-tests/src/test/java/ro/atf/chess/su
 
 The collector checks the actual JS/WASM bytes and license assets against the product manifest before starting a new run; a provider label alone is insufficient. Component negatives substitute the loader and WASM independently. Prepare the verified classpath and dependencies as described above, then use a fresh external directory:
 
+<details>
+<summary><strong>Refresh the independent anchor</strong></summary>
+
 ```powershell
 java -cp $classpath ro.atf.chess.AnchorCalibration $evidence $anchor $lite
 mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
   "-Dchess.anchorRefresh=$evidence" "-Dchess.extent=$report" `
   "-DargLine=-Djava.io.tmpdir=$scratch"
 ```
+
+</details>
 
 Keep `$scratch` beneath `SAH_STUDY_ROOT`. These are calibration PGNs, not automatically admitted learning games: maximum coaching after every ply and full Game Review have their own admission contract. [Stockfish's rating interpretation](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish) explains why an anchor label does not certify human Elo under arbitrary budgets.
 

@@ -26,6 +26,9 @@ Expected score is `W + D/2` in permille for the side to move. Retain raw free an
 
 Generate in a clean external checkout at an explicit path outside the repository. Pin source, compiled runtime, producer, protocol, YAML and oracle binary before play. Keep source and classes unchanged during generation. After independent replay, retain the expected file digests outside the received bundle.
 
+<details>
+<summary><strong>Run the offline hint comparison</strong></summary>
+
 ```powershell
 $common = @(
   "-Dchess.hardHintStudy.output=$bundle",
@@ -41,6 +44,8 @@ mvn test '-Dtest=HardHintStudyBenchmarkTest#publishesEveryPlayedMoveAndEveryOffe
 mvn test '-Dtest=HardHintStudyBenchmarkTest#measuredHintsMeetTheFrozenLargeLossFloor' `
   "-Dchess.extent=$freshQualityExtent" @common
 ```
+
+</details>
 
 Publication replays native and hint evidence without Stockfish or an emulator. Every raw row, played phase, planned oracle request and offered root must be present. Missing digests, an empty study or a substituted phase fail. The measured producer commit remains distinct from the later verifier commit.
 

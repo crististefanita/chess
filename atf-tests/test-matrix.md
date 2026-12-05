@@ -61,11 +61,16 @@ Use the default entry point for offline checks. Select a suite for a boundary, o
 
 From the TMP copy, with JDK 21, Maven, and Node.js available on PATH, run the suite you need. Allocate `$mavenRepo` separately in each parallel checkout. [Private repository setup](../release-tools/README.md#build-and-commands)
 
+<details>
+<summary><strong>Run the JVM selection</strong></summary>
+
 ```powershell
 mvn @mavenRepo test "-Dchess.extent=$workRoot/jvm.html"
 mvn @mavenRepo test '-Dtest=ChessComponentSuite' "-Dchess.extent=$workRoot/components.html"
 mvn @mavenRepo test '-Dtest=ChessGovernanceSuite' "-Dchess.extent=$workRoot/governance.html"
 ```
+
+</details>
 
 - In the IDE, run the suite class as a JUnit test. For a single case, use its class or method directly, for example `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.
 - Use a fresh Extent file for each run. `ChessJvmSuite` is the safe default report and excludes every `benchmark`-tagged test. Run `ChessBenchmarkSuite` separately with its documented inputs to collect or replay external evidence.

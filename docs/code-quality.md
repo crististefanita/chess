@@ -8,7 +8,7 @@ class-count or line-count targets.
 ## Ownership and dependency direction
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":28,"rankSpacing":38,"padding":10}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Android["Android adapter"] -->|uses shared rules| Core["chess-core"]
     Web["Web adapter"] -->|uses shared rules| Core
@@ -29,6 +29,14 @@ flowchart LR
   remain test-scoped dependencies.
 - The arrows describe dependency direction, not a claim that the adapters share
   rendering code.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [SourceBoundaryGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java)
+- [architecture.md](architecture.md)
 
 </details>
 
@@ -66,9 +74,14 @@ topology. This guide owns only the change-review rules below.
 
 Run the project governance suite from a clean TMP source copy:
 
+<details>
+<summary><strong>Run source and architecture governance</strong></summary>
+
 ```powershell
 mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' '-Dchess.extent=target/engineering-governance.html'
 ```
+
+</details>
 
 The import guard admits required production roots and parses their current files in one shared compiler task. Comments and quoted import examples cannot create a dependency; Unicode-escaped Java tokens remain executable facts. Missing or empty required roots fail. Only the independent release validator may use the common governance namespace; game modules remain isolated.
 

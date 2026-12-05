@@ -7,7 +7,7 @@ Start with the smallest check that can observe the change. Use a platform probe 
 ### From change to evidence
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: From change to evidence
     accDescr: A change selects a JVM component or a platform probe. Each produces evidence for Extent.
@@ -23,6 +23,15 @@ flowchart LR
 - **JVM check** exercises a rule, state transition or adapter with controlled inputs.
 - **Platform probe** observes real Android or Web behavior. Extent imports the original receipt.
 - **Extent** shows the measured comparisons. Qualification reviews their source and scope.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [test-matrix.md](../../atf-tests/test-matrix.md)
+- [docs/testing/android](android/README.md)
+- [web/tests](../../web/tests/README.md)
 
 </details>
 
@@ -183,9 +192,14 @@ JaCoCo measures bytecode coverage. Complete games belong to replay integrity or 
 
 Use the [test change register guide](../governance/ATF_Test_Changes_Baseline.md#reviewing-a-change) to review the protected diff, choose the smallest proof and fill in the [YAML control](test-changes.yaml).
 
+<details>
+<summary><strong>Review the change against its Git base</strong></summary>
+
 ```powershell
 mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
 ```
+
+</details>
 
 - Set reviewBase to the full SHA of the common ancestor chosen for review and testChangeExtent to a fresh HTML path in TMP. The test archives the decision and writes a separate Extent report for the executed methods.
 - The distribution preflight accepts the receipt for a clean Git candidate and a distinct baseline. [Preflight](../release/README.md#qualification-and-publication)
@@ -197,7 +211,7 @@ Read the original comparison first. The scenario and phase tie it to the executi
 ### Reading a comparison
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Reading a comparison in Extent
     accDescr: Open the scenario, select TEST BODY, then inspect Assertions.
@@ -211,6 +225,14 @@ flowchart LR
 - **Scenario** identifies the exact method or native probe and carries the execution status.
 - **TEST BODY** contains the assertions required for an audited JVM PASS. Setup and teardown remain visible in their own phases.
 - **Assertions** shows expected, observed and verdict for each comparison. Native actions and captures stay attached to their observed step.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ExtentAudit.java](../../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
+- [ExtentGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
 
 </details>
 

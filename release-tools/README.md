@@ -28,8 +28,9 @@ The module uses the pinned Governance Kit and SnakeYAML. The kit supplies the sh
 Git pipe readers and the input writer use independent daemon threads. Components verify a large input and repeated binary batches with one virtual-thread carrier; the existing 20-second process deadline is unchanged. This prevents a blocked stream reader from starving the writer on a small JVM.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    RAG["Advisory RAG"] -->|selects checks| Gate["Evidence gates"]
+    RAG["Advisory RAG"] -->|writes| Plan["JVM review plan"]
     Scripts["Delivery scripts"] -->|invokes| Gate
     Scripts -->|loads existing identity| Signing["Protected signing record"]
     Tests["ATF component suites"] -->|tests compiled artifact| Gate
@@ -39,10 +40,18 @@ flowchart LR
 <details>
 <summary><strong>Legend — authority and ownership</strong></summary>
 
-- RAG cites guidance and selects checks.
+- RAG cites guidance and writes the advisory JVM plan. The gate evaluates release evidence independently.
 - Gates admit verified evidence; scripts perform explicit delivery steps.
 - The signing identity is loaded unchanged.
 - Test integration supplies original Extent assertions without making the production JAR depend on the game or ATF reporting.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ReleaseRag.java](src/main/java/ro/atf/chess/release/ReleaseRag.java)
+- [ReleaseGate.java](src/main/java/ro/atf/chess/release/ReleaseGate.java)
 
 </details>
 
@@ -58,6 +67,9 @@ Build in an external worktree under `C:\work\sah`, with its own Maven repository
 
 Use a fresh writable Maven repository per parallel checkout. Maven 3.9+ can read an existing cache as a fallback and keeps writes in the private repository. Use `-o` only with a warm fallback. Omit `-CacheRepository` when starting without a local cache. The root bootstrap still installs the checked-in JARs and POMs from `lib/` into the private repository. An absent checked-in artifact blocks the build even if the fallback has an older copy. Reuse the same arguments for sequential commands in one checkout. [Argument tests](scripts/tests/MavenRepositoryArguments.Tests.ps1)
 
+<details>
+<summary><strong>Build and inspect the standalone CLI</strong></summary>
+
 ```powershell
 $cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
 $mavenRepo = @(./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot -CacheRepository $cache)
@@ -67,6 +79,8 @@ $releaseJar = "release-tools/target/chess-release-tools-$version.jar"
 java -jar $releaseJar links README.md
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag release-tools pom.xml
 ```
+
+</details>
 
 The PowerShell adapters resolve the checkout from layout markers rather than the current directory or a fixed parent count. They can use the compiled module and `target/lib` automatically; an explicit classpath remains supported. Run the ATF components from the root with `-pl atf-tests -am`. [Suite selection](../docs/testing/README.md#jvm-suites)
 
@@ -87,6 +101,9 @@ RAG is advisory. Coverage is navigation, not completed qualification or measured
 `ReleaseRag --plan` derives the schema 2 JVM plan from the committed Git diff between the reviewed ancestor and the clean checkout identified by the existing build receipt. It resolves the catalog’s direct test classes to tracked, unambiguous owners in catalog order. The same candidate, base and run ID produce identical plan bytes. [Plan and index tests](../atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java)
 
 Run from a fresh external candidate checkout with an existing build receipt and a full reviewed ancestor in `$base`. Prepare the external `$workRoot` and an empty external `$receipts` directory. Run the exact `JVM_SELECTOR` with its commit, run ID and plan hash. `SEPARATE_CHECK` identifies suite entry points, benchmark classes and commands whose evidence is managed separately. `NEEDS_REVIEW` identifies unmapped paths.
+
+<details>
+<summary><strong>Generate a plan and reconcile the native results</strong></summary>
 
 <!-- chess-pair: example -->
 ```powershell
@@ -112,6 +129,8 @@ if ($LASTEXITCODE) { exit $LASTEXITCODE }
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
 ```
 
+</details>
+
 <!-- chess-pair: translated -->
 `--index` reads a schema 2 plan and checks the original Surefire XML alongside the destination index. It requires the complete planned inventory and verifies each XML’s original source, run ID, plan hash, whole selector and successful cases before recording the raw file hashes. Each output file must have a fresh path. Keep the original plan bytes to replay `--evidence`.
 
@@ -122,7 +141,43 @@ Pair review guards the marked example byte for byte after line-ending normalizat
 
 ## LangGraph pilot
 
+The optional pilot replays a release review from the committed diff, schema 2 JVM plan, and original Surefire XML. It writes an external checkpoint. Release qualification and publication keep their existing authority.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Advisory LangGraph review
+    accDescr: Java reconstructs the plan and verifies the receipts. LangGraph compares them and saves an advisory checkpoint.
+    Inputs["Diff and plan"] -->|reviews| Java["ReleaseRag"]
+    XML["Surefire XML"] -->|supplies| Java
+    Java -->|returns facts| Graph["LangGraph"]
+    Previous["Prior checkpoint"] -->|pins resume| Graph
+    Graph -->|writes| Result["Advisory record"]
+```
+
+<details>
+<summary><strong>Legend — plan, resume and authority</strong></summary>
+
+- Java rebuilds the ordered JVM selection from Git and checks the raw XML against the exact run and plan.
+- LangGraph checks the prior identity, compares selections and reconciles observed receipts.
+- A resumed run may add missing planned XML. Changed or removed pinned XML is invalid.
+- The result lists separate checks and unresolved paths for review. The pilot leaves native probes and release admission to their owners.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [pilot.mjs](langgraph/pilot.mjs)
+- [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [RagLangGraphPilotAudit.java](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+
+</details>
+
 Run the optional pilot with Node and JDK 21. Copy the [pilot directory](langgraph/) to an external work directory and install its locked dependencies with `npm ci --ignore-scripts`. Use the original build receipt and schema 2 plan prepared above. Set `$pilot` to the external `pilot.mjs` path.
+
+<details>
+<summary><strong>Start and resume an advisory checkpoint</strong></summary>
 
 <!-- chess-pair: example -->
 ```powershell
@@ -132,8 +187,18 @@ node $pilot start $releaseJar $checkout $buildReceipt $base $run $plan $receipts
 node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipts $resumed $initial
 ```
 
-`DIFFERENT` marks an omitted, added or reordered class. `NEEDS_REVIEW` marks an unmapped path. `PENDING` leaves absent JVM receipts open. A foreign, unexpected, failed, removed or changed receipt yields `RECEIPTS_INVALID`. The original bytes can be revalidated and missing receipts can arrive under the same run and complete selector. Replacing admitted bytes requires a new plan and run. Use a fresh checkpoint path for every observation.
+</details>
 
-`RECEIPTS_MATCHED` identifies a complete JVM inventory for this observation. Exit 0 records an advisory match or pending evidence. Exit 2 records a difference or an evidence issue. Exit 1 rejects the inputs or an invalid resume. The checkpoint pins the commit, review base, run ID and hashes of the build receipt, exact plan and observed receipts. The pilot lists the additional scopes for review and leaves test execution, signing and publication to their existing commands.
+| Observation | Result | Exit |
+|---|---|---|
+| The diff and ordered plan select different classes. | `DIFFERENT` | 2 |
+| A receipt is foreign, failed, unexpected or no longer matches an admitted digest. | `RECEIPTS_INVALID` | 2 |
+| A path needs review and receipt validation found no invalid result. | `NEEDS_REVIEW` | 2 |
+| A planned JVM receipt is still absent. | `PENDING` | 0 |
+| Every planned JVM receipt passed and matched. | `RECEIPTS_MATCHED` | 0 |
+
+An invalid input or resume exits with 1. Use a fresh path for each checkpoint. The checkpoint pins commit, review base, run ID and the digests of the build receipt, exact plan and observed XML. Replacing admitted XML requires a new plan and run.
 
 For the offline Extent check, run `RagLangGraphPilotAudit` with `-Dchess.langgraph.dir=<external-pilot-directory>` and `-Dchess.extent=<external-report.html>`. The test imports the original Node assertions. [Pilot audit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+
+For a direct Node run from the external directory, set `CHESS_ASSERTIONS_MODULE` to the [project assertion adapter](../web/tests/support/atf-node.mjs). `RagLangGraphPilotAudit` supplies that path when it imports the original assertions into Extent.

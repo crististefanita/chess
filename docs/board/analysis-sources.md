@@ -22,16 +22,13 @@ Chess Lab consumes measured Stockfish 19 references in **Openings**. The APK and
 | Board-to-board estimate inside legacy replay | [HintPreview](../../chess-core/src/main/java/ro/atf/chess/HintPreview.java) | A static material/position delta is not a Stockfish measurement. If retained as an auxiliary value, it must be labelled separately and never substitute for the provider's evaluation or add an unscored PV suffix. |
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    SF["Stockfish 19 offline"] -->|measures| YAML["Opening reference YAML"]
-    YAML -->|loads exact prefix| Ref["Reference bar and lines"]
-    YAML -->|selects a measured root| Opponent["Shared opponent move"]
-    Live["Calculated coaching"] -->|requests full history| SFLocal["Stockfish Lite"]
-    SFLocal -->|returns validated comparisons| Journal["Provider-bound work"]
-    Journal -->|aggregates| Final["Final report"]
-    Ref -->|replays legal moves| Preview["Replay board"]
-    Preview -->|estimates displayed boards| Static["Native static delta"]
+    Offline["Stockfish 19"] -->|measures| Catalog["Opening YAML"]
+    Catalog -->|offers| Reference["Exact-prefix lines"]
+    History["Full history"] -->|requests| Lite["Stockfish Lite"]
+    Lite -->|returns| Journal["Validated analysis"]
+    Journal -->|feeds| Review["Game Review"]
 ```
 
 <details>
@@ -42,6 +39,15 @@ flowchart LR
 - Java validates legal replay for both transports.
 - Stored references keep their original measured depth and source; they are not relabelled as new live searches.
 - Native proof-based catalog checking is independent of the coaching provider.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml)
+- [StockfishCoaching.java](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [stockfish-broker.mjs](../../web/src/main/web/stockfish-broker.mjs)
 
 </details>
 

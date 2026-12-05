@@ -33,7 +33,7 @@ Android and Web use the same rules, catalogs, and Java match contracts from
 navigation.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Core["Java and YAML"] -->|packages| Native["Android APK"]
     Core -->|compiles| Bundle["TeaVM bundle"]
@@ -58,6 +58,15 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [Build-ChessWeb.ps1](Build-ChessWeb.ps1)
+- [engine-worker.mjs](src/main/web/engine-worker.mjs)
+- [build.gradle](../android/app/build.gradle)
+
+</details>
+
 ## Build and verification
 
 - Run from the root of the Chess checkout in TMP using PowerShell 7, JDK 21, Maven, and Node.js. Choose `$workRoot` in a directory outside the checkout.
@@ -69,11 +78,16 @@ below document the existing optional driver; run them only when that browser
 route is permitted. Record the method actually used and keep unexecuted
 rendering checks open. JVM and worker results qualify their own contracts.
 
+<details>
+<summary><strong>Build and verify the local bundle</strong></summary>
+
 ```powershell
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
 $report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
 mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
 ```
+
+</details>
 
 The explicit check requires the compiled bundle and compares actual JVM and worker results for the same resources and positions. The report identifies each data and rules group. The JVM check remains in the component suite. [Web parity](../docs/testing/README.md#web-engine-parity)
 
@@ -222,11 +236,16 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 
 The Edge check computes two distinct analyses with the real worker and verifies both positions after reload. Use a fresh evidence directory when checking the public destination as well.
 
+<details>
+<summary><strong>Inspect an archived review</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --archives $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.reviews.receipt=$receipt"
 ```
+
+</details>
 
 For the public destination, pass the URL from the README as the last Node argument and add `-Dchess.web.archive.reviews.public=true` when publishing to Extent.
 
@@ -238,11 +257,16 @@ For the public destination, pass the URL from the README as the last Node argume
 
 The Edge check verifies the flow, the new match's save, and the original archive after reload. Use a fresh evidence directory.
 
+<details>
+<summary><strong>Verify continuing from Game Review</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --review-continue $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.continuation.receipt=$receipt"
 ```
+
+</details>
 
 For the public destination, pass the URL from the README as the last Node argument and add `-Dchess.web.archive.continuation.public=true` when publishing to Extent. [Component and sanity checks](../docs/testing/README.md#saved-games-archive-and-continuation)
 
@@ -283,6 +307,9 @@ For the public destination, pass the URL from the README as the last Node argume
 
 Run the focus component tests with Node through Maven. Extent records each expected contract. The Edge check uses the keyboard at 1.3× text scale on the same four-ply mate position used for APK qualification. [Test strategy](../docs/testing/README.md#saved-games-archive-and-continuation)
 
+<details>
+<summary><strong>Record focus and keyboard evidence</strong></summary>
+
 ```powershell
 $componentReport = Join-Path $workRoot 'review-focus-components.html'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityTest' "-Dchess.extent=$componentReport"
@@ -292,6 +319,8 @@ node ./web/tests/publication/browser-game-review.mjs $site $focusFixture $eviden
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.web.bundle=$site" "-Dchess.web.focus.fixture=$focusFixture" "-Dchess.web.focus.receipt=$receipt"
 ```
+
+</details>
 
 Use the classpath from the graph check and a fresh evidence directory. For a public deployment, pass the URL from the README as the last Node argument and add `-Dchess.web.focus.public=true`.
 
@@ -303,11 +332,16 @@ Use the classpath from the graph check and a fresh evidence directory. For a pub
 
 The Edge check records values and focus changes from the browser accessibility tree. Use the keyboard check fixture and a fresh directory for each language.
 
+<details>
+<summary><strong>Run the screen-reader probe</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs --accessibility $site $focusFixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityPublication' "-Dchess.web.bundle=$site" "-Dchess.web.accessibility.fixture=$focusFixture" "-Dchess.web.accessibility.receipt=$receipt"
 ```
+
+</details>
 
 For the public check, pass the URL from the README as the last argument and add `-Dchess.web.accessibility.public=true`. For a speech check, record the reader, language, and messages actually sent to the synthesizer. [Test strategy](../docs/testing/README.md#talkback-probe)
 
@@ -402,11 +436,16 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebStudyPublication' "-Dchess.web.st
 
 With the build's `$site`, `$edge` pointing to the Edge executable, and a fresh `$evidence` directory in TMP, play the match through the UI and publish the receipt. Extent verifies resume, the fresh review, and screenshots bound to the tested bundle. [Shared and native checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
 
+<details>
+<summary><strong>Run fresh analysis in an active match</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --active $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebGamePublication' "-Dchess.web.bundle=$site" "-Dchess.web.game.receipt=$receipt"
 ```
+
+</details>
 
 ## Game Review
 
@@ -419,6 +458,9 @@ Run the component tests first, then the Edge check on the real build and the Ext
 
 After running the tests above, choose `$fixture` and a fresh `$evidence` directory in TMP. Set `$edge` to the Edge executable.
 
+<details>
+<summary><strong>Run the JVM Game Review selection</strong></summary>
+
 ```powershell
 $cpFile = Join-Path $workRoot 'game-review-classpath.txt'
 mvn -B -ntp -pl atf-tests dependency:build-classpath "-Dmdep.outputFile=$cpFile"
@@ -429,3 +471,5 @@ node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $e
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewPublication' "-Dchess.web.bundle=$site" "-Dchess.web.review.fixture=$fixture" "-Dchess.web.review.receipt=$receipt"
 ```
+
+</details>

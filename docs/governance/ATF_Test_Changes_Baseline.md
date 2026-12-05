@@ -16,13 +16,14 @@ Chess owns the controls for changes to its tests and qualification. The [local Y
 Review a new baseline against its own protected diff. Keep the original result with the sources and selectors that produced it. A base that already includes the change needs no new entry for that change.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Reviewing a protected test change
     accDescr: The Git diff selects the local control. The JUnit proof supplies the Extent reports and the candidate review receipt.
-    Diff["Git base and protected diff"] -->|selects| Control["Local YAML control"]
-    Control -->|names| Method["Exact JUnit method"]
-    Method -->|produces| Extent["Original Extent proof"]
-    Extent -->|supports| Release["Candidate qualification"]
+    Diff["Git diff"] -->|selects| Control["YAML control"]
+    Control -->|names| Method["JUnit method"]
+    Method -->|produces| Extent["Extent"]
+    Extent -->|supports| Gate["Qualification"]
 ```
 
 <details>
@@ -34,9 +35,20 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [test-changes.yaml](../testing/test-changes.yaml)
+- [TestChangePolicyTest.java](../../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java)
+
+</details>
+
 ## Recorded controls
 
 The latest declarations open individually. Use the reviewed Git base to find earlier controls. A control on the same path with a different base belongs to a different review. [YAML source](../testing/test-changes.yaml)
+
+<details>
+<summary><strong>List the available review bases</strong></summary>
 
 ```powershell
 node scripts/render-test-change-register.cjs --list-bases
@@ -44,14 +56,21 @@ node scripts/render-test-change-register.cjs --base $reviewBase
 node scripts/render-test-change-register.cjs --base $reviewBase --path $changedPath
 ```
 
+</details>
+
 The lookup returns recorded YAML for the exact base and optional path. Missing matches and ambiguous base/path pairs fail. Eligibility on the candidate's actual diff is checked by `TestChangeReview`. [Release check selection](../release/README.md#checks-selected-from-the-reviewed-diff)
 
 After changing the YAML, refresh and check the declarations shown below.
+
+<details>
+<summary><strong>Regenerate the localized register</strong></summary>
 
 ```powershell
 node scripts/render-test-change-register.cjs
 node scripts/render-test-change-register.cjs --check
 ```
+
+</details>
 
 <!-- test-change-register:start -->
 

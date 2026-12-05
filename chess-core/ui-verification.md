@@ -168,7 +168,7 @@ The native AI-match probe waits for a completed verified hint rather than treati
 `UiChrome` defines control sizes and Back destinations. Android applies the policy in native views. Web consumes generated constants and routes.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Shared navigation policy
     accDescr: Java UiChrome feeds Android and Web. Both adapters share the same navigation policy.
@@ -177,11 +177,19 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — policy and rendered evidence</summary>
+<summary><strong>Legend — policy and rendered evidence</strong></summary>
 
 - **Android** applies the policy through `ChessHeader` and `CenteredControls`.
 - **Web** receives the output of `GenerateUiChrome` for the DOM and CSS.
 - **Shared cases** check both adapters. Native and MCP captures establish the actual rendered behavior.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [UiChrome.java](src/main/java/ro/atf/chess/UiChrome.java)
+- [BoardPanelLayoutTest.java](../atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java)
 
 </details>
 

@@ -1,10 +1,8 @@
 # Chess Lab
 
-Chess Lab lets you play chess against AI, solve puzzles and study openings on Android and in the browser. Shared Java code owns legal play and learning state. Calculated coaching uses Stockfish Lite on Web and Android. The deployed Web game offers Native Basic, Advanced and Hard, plus a separate Stockfish Lite opponent that uses the shared Hard repertoire before engine search. The signed Android edition 0.18.1 includes the same opponent option. Platform adapters present the game, while the test and release tools make behavior and delivered artifacts auditable.
+Chess Lab is a chess app for Android and the browser. Play an AI opponent, solve puzzles, or study openings with shared Java rules and learning state.
 
-The [coaching contract](web/stockfish.md) governs Stockfish hints, the evaluation bar and Game Review on both platforms. Native Hard improvement follows a separate [A/B and Elo protocol](docs/testing/hard-ab-elo.md).
-
-[Stockfish Lite reliability and Elo calibration](docs/testing/engine/calibration/lite-opponent.md) documents playable unscored decisions, exact coaching, the focused component suite and the bounded pilot/final measurement.
+Native Basic, Advanced and Hard use the built-in search. Stockfish Lite provides calculated coaching and a separate opponent option on Web and Android 0.18.1. The Lite opponent uses the shared Hard repertoire before searching.
 
 <a id="play"></a>
 <a id="jocul"></a>
@@ -29,6 +27,8 @@ The [coaching contract](web/stockfish.md) governs Stockfish hints, the evaluatio
 
 The stack below separates the delivered game from build tools and verification. Linked declarations own versions and dependency scopes.
 
+[Coaching contract](web/stockfish.md) · [Native Hard A/B and Elo](docs/testing/hard-ab-elo.md) · [Stockfish Lite reliability and calibration](docs/testing/engine/calibration/lite-opponent.md)
+
 <a id="technology-stack"></a>
 <a id="tehnologii-folosite"></a>
 <details>
@@ -47,7 +47,7 @@ The stack below separates the delivered game from build tools and verification. 
 | ExtentReports / Spark | Reporting's renderer uses FreeMarker templates and Jsoup HTML inspection, through the consumed `test` dependency. | [Pinned Reporting POM](lib/atf-reporting-1.0.0-j25.pom), [Reporting adoption](lib/README.Reporting.md) |
 | JUnit 5 / JUnit Platform | Component, governance and benchmark suites with explicit assertion and evidence contracts. | [Test POM](atf-tests/pom.xml), [suite owners](atf-tests/src/test/java/ro/atf/chess/suites) |
 | Playwright for Java | Explicit browser interactions and rendered-Web checks, in `test` scope. Android probes use ADB/instrumentation. | [Test POM](atf-tests/pom.xml), [test strategy](docs/testing/README.md) |
-| Node.js | Mock DOM/worker components, protocol tests, packaging and native assertion receipts imported into Extent. | [Web components](web/tests), [assertion bridge](web/tests/support/atf-node.mjs) |
+| Node.js | Mock DOM/worker components, protocol tests, packaging and native assertion receipts imported into Extent. | [Web components](web/tests), [assertion bridge](web/tests/support/atf-node.mjs) · [pilot dependencies](release-tools/langgraph/package.json) |
 | PowerShell | External Web builds, workspace preparation and focused Android sanity. | [Web build](web/Build-ChessWeb.ps1), [release workspace](release-tools/scripts/ReleaseWorkspace.ps1) |
 | Git / GitHub Releases | Versioned source, paired documentation branches and signed APK assets with complete download verification. | [Release process](docs/release/README.md), [authenticated download verifier](release-tools/scripts/verify-authenticated-download.ps1) |
 | GitHub Actions / GitHub Pages | Publishes the qualified Web commit after validating the request and static tree identity. | [Pages workflow](.github/workflows/chess-pages.yml), [publication request](web/publication.request), [Actions runs](https://github.com/crististefanita/chess/actions) |
@@ -69,29 +69,31 @@ Android and Web submit commands to the same state contract. Legal moves, catalog
 The published Web game and signed Android edition 0.18.1 include the playable Stockfish Lite opponent. Android qualification exercises the packaged engine and both formerly stopped positions on the exact signed APK.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Android["Android UI"]
-    Web["Web UI"]
-    Worker["TeaVM worker"]
-    Engine["chess-core<br/>rules and state"]
-    Stockfish["Stockfish Lite<br/>coaching and opponent"]
-    Projection["Position and legal actions"]
-    Android -->|submits commands| Engine
-    Android -->|runs coaching separately| Stockfish
-    Web -->|sends revisioned requests| Worker
-    Worker -->|runs compiled engine| Engine
-    Worker -->|requests analysis| Stockfish
-    Stockfish -->|returns scored variants| Worker
-    Engine -->|returns public projection| Projection
+    Android["Android UI"] -->|sends commands| Engine["Chess Core"]
+    Web["Web UI"] -->|sends requests| Worker["TeaVM worker"]
+    Worker -->|runs| Engine
+    Android -->|runs| Lite["Stockfish Lite"]
+    Worker -->|requests| Lite
+    Engine -->|projects| Position["Legal position"]
 ```
 
 <details>
 <summary><strong>Legend — shared engine and adapter boundaries</strong></summary>
 
-- The diagram follows runtime commands. The Web worker contains the engine compiled with TeaVM; it does not call a remote JVM to decide legal moves.
-- Java owns rules, Native AI search, catalog interpretation and save contracts. The Web broker and Android process run Stockfish Lite for coaching and the optional Stockfish opponent; Java validates its returned moves and variants. [Analysis and opponent ownership](web/stockfish.md)
-- A JVM or worker assertion establishes a state transition. Native pixels, browser layout, accessibility and process restart require the corresponding platform probe. [Architecture atlas](docs/architecture.md)
+- Android and the TeaVM worker execute shared Java rules. The Web client sends revisioned requests to its local worker.
+- Each adapter calls its own Stockfish Lite transport. Java validates legal moves and returned variants.
+- A shared assertion verifies a state transition. Platform probes establish layout, accessibility and restart behavior.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ChessGameSession.java](chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
+- [AndroidStockfish.java](android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
+- [engine-worker.mjs](web/src/main/web/engine-worker.mjs)
 
 </details>
 
@@ -118,35 +120,33 @@ Source areas and build modules have different roles. Only the two rows marked `M
 The [root POM](pom.xml) declares two Maven modules: `release-tools` produces the release library and CLI, and `atf-tests` consumes that artifact. Android and Web keep their own build entry points.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Java engine + YAML"]
-    Android["Android :app"]
-    Worker["TeaVM worker"]
-    Tests["atf-tests<br/>JVM"]
-    Tools["release-tools"]
-    Receipts["Platform receipts"]
-    Extent["Extent HTML"]
-    Gate["ReleaseGate"]
-    Source -->|Gradle packages| Android
-    Source -->|TeaVM compiles| Worker
-    Source -->|Maven compiles| Tests
-    Tools -->|provides its JAR| Tests
-    Receipts -->|publish verified observations| Tests
-    Tests -->|records assertions| Extent
-    Android -->|candidate identity| Gate
-    Extent -->|qualified evidence| Gate
+    Core["Java and YAML"] -->|feeds| Android["Android"]
+    Core -->|feeds| Web["Web worker"]
+    Core -->|feeds| Tests["JVM tests"]
+    Tools["Release tools"] -->|supplies JAR| Tests
+    Tests -->|publishes| Extent["Extent"]
+    Extent -->|supports| Gate["ReleaseGate"]
+    Android -->|pins APK| Gate
 ```
 
 <details>
 <summary><strong>Legend — builds, reports and acceptance scope</strong></summary>
 
-- **Gradle** declares `:app` and includes `chess-core/src/main/java` and `chess-core/src/main/resources` in the Android build.
-- **Maven** declares `release-tools` and `atf-tests`; it compiles `release-tools/src/main/java` into an independent JAR. The consumer compiles `chess-core/src/main/java` and loads `chess-core/src/main/resources`.
-- **ATF libraries** supply `atf-reporting`, `atf-test-kit`, `atf-governance-kit` and `atf-core` with `test` scope in the test consumer. The independent release validator also uses common governance mechanisms; those dependencies do not enter game code. [Test POM](atf-tests/pom.xml) · [Release POM](release-tools/pom.xml) · [Android Gradle](android/app/build.gradle)
-- The Web build prepares the same catalog resources for TeaVM. Worker parity compares actual packaged behavior with JVM expectations; it is an explicit check, not an inference from source sharing.
-- Extent records the selected assertions and imported platform evidence. Missing, foreign or incomplete receipts must not become accepted device/browser results.
-- `ReleaseGate` checks the identified candidate and publication evidence. A report file by itself does not qualify a release. [Release contract](docs/release/README.md)
+- **Gradle** packages `:app` with `chess-core/src/main/java` and `chess-core/src/main/resources`.
+- **Maven** builds `release-tools` from `release-tools/src/main/java`. Its `atf-tests` consumer also compiles `chess-core/src/main/java` and loads `chess-core/src/main/resources`.
+- **ATF libraries** use `atf-reporting`, `atf-test-kit`, `atf-governance-kit` and `atf-core` with `test` scope in the test consumer.
+- Extent presents JVM assertions and identified platform receipts. ReleaseGate checks the APK and the qualified evidence.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [pom.xml](pom.xml)
+- [Build-ChessWeb.ps1](web/Build-ChessWeb.ps1)
+- [ReleaseGate.java](release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
 
 </details>
 
@@ -157,9 +157,14 @@ flowchart LR
 
 Use JDK 21 and Maven in an isolated study copy with its own outputs and Maven cache. This focused entry checks shared rules, suite boundaries and the documentation contract; it does not build an APK or exercise a browser.
 
+<details>
+<summary><strong>Run the focused checks</strong></summary>
+
 ```powershell
 mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,SuiteGovernanceTest,DocumentationGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
+
+</details>
 
 | Layer | Establishes | Separate acceptance |
 |---|---|---|
@@ -173,20 +178,14 @@ Legal play and analysis correctness do not establish playing strength. Benchmark
 ### A governed change
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Requirement["Changed<br/>behavior"]
-    Owner["Engine or<br/>adapter owner"]
-    Selection["Affected<br/>checks and guides"]
-    Review["Evidence<br/>review"]
-    Contract["Current<br/>contract"]
-    Gap["Active<br/>feedback"]
-    Requirement -->|locate| Owner
-    Owner -->|trace| Selection
-    Selection -->|verify| Review
-    Review -->|accepted| Contract
-    Review -->|gap| Gap
-    Gap -->|correct| Owner
+    Change["Change"] -->|finds| Owner["Owner"]
+    Owner -->|selects| Check["Verification"]
+    Check -->|records| Review["Review"]
+    Review -->|updates| Guide["Guide"]
+    Review -->|records| Gap["Open feedback"]
+    Gap -->|routes to| Owner
 ```
 
 <details>
@@ -195,6 +194,14 @@ flowchart LR
 - RAG maps a change to affected guides and checks. Selection helps choose evidence; passing only a selection step does not prove the selected behavior.
 - Review component results and the required platform receipts before updating the owning contract. Keep implementation facts and commands aligned with the live code.
 - Remove fulfilled feedback items after their durable contract is documented where useful. EN/RO editions keep the same paths, examples and diagram topology.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [ReleaseRag.java](release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java)
+- [documentation-lifecycle.md](docs/testing/documentation-lifecycle.md)
 
 </details>
 

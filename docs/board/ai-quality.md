@@ -39,16 +39,17 @@ Position history determines legal repetition and continues to matter after a cac
 The initial search prepares the ranking. The adaptive controller charges later visits against the configured base of 100,000 and maximum of 200,000. [Typed policy](../../chess-core/src/main/resources/hard-adaptive.yaml)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Native Hard decisions under one allowance
     accDescr: Every additional visit uses the current allowance. An interrupted or unqualified deeper result falls back to the last eligible result.
-    A["Legal root set"] -->|expands| B["Iteration at depth h"]
-    B -->|checks| C{"Budget allows the visit"}
-    C -->|continues| B
-    C -->|interrupts| F["Last eligible result"]
-    B -->|completes| D{"Publication rule"}
-    D -->|accepts| E["Score and legal line at h"]
-    D -->|retains| F
+    Roots["Legal roots"] -->|starts| Iteration["Depth h"]
+    Iteration -->|checks| Budget{"Budget?"}
+    Budget -->|continues| Iteration
+    Budget -->|interrupts| Last["Last result"]
+    Iteration -->|finishes| Rule{"Eligible?"}
+    Rule -->|publishes| Score["Score and line"]
+    Rule -->|retains| Last
 ```
 
 <details>
@@ -57,6 +58,14 @@ flowchart LR
 - The controller may grant the configured reserve while the search stack is still active.
 - A completed comparison supplies an exact score or a typed bound under its own window.
 - At the final horizon, a changed leader needs one of the explicit confirmation routes before publication.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [match-ai.yaml](../../chess-core/src/main/resources/match-ai.yaml)
+- [AiDocumentationBudgetTest.java](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java)
 
 </details>
 
@@ -291,24 +300,31 @@ If a quiet non-pawn offer is immediately captured in the proposed line, verify l
 Freeze the revision, effective budgets, cache, source histories and Stockfish settings before evaluating new families. Work from the smallest component or suite that covers the changed decision.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Native Hard qualification
-    accDescr: Reproducible position evidence precedes a paired match. LangGraph separately reviews the release plan and receipts.
-    A["Frozen revisions and families"] -->|replays| B["Native choices and controls"]
-    B -->|grades| C["Stockfish H17 and H19"]
-    C -->|qualifies| D["Color-reversed duel"]
-    C -->|records| E["Extent and feedback"]
-    D -->|reports| E
-    F["Git diff and reviewed plan"] -->|checks| G["LangGraph review"]
-    E -->|supplies receipts| G
+    accDescr: Reproducible position evidence precedes a paired match. The diagram shows Native Hard measurement.
+    Inputs["Frozen inputs"] -->|replays| Native["Native choices"]
+    Native -->|compares| Oracle["H17 and H19"]
+    Oracle -->|qualifies| Pair["Paired games"]
+    Oracle -->|records| Proof["Evidence"]
+    Pair -->|reports| Proof
 ```
 
 <details>
-<summary><strong>Legend — position evidence, matches and release review</strong></summary>
+<summary><strong>Legend — position and paired-match evidence</strong></summary>
 
 - Native decisions retain legal roots, completed depth, charged visits and the reported line.
 - The position gate checks new families and keeps the frozen rook controls. Qualifying results may enter paired games.
-- LangGraph checks the release plan against the Git diff and original receipts. Release qualification owns admission.
+- Record the position verdict and paired outcome with their original evidence. See the separate release-review route below.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [match-ai-benchmark.yaml](../../atf-tests/src/test/resources/match-ai-benchmark.yaml)
+- [hard-ab-elo.md](../testing/hard-ab-elo.md)
 
 </details>
 
@@ -321,9 +337,14 @@ flowchart LR
 
 Run the benchmark in a clean external build with `$stockfish` pointing to the pinned Stockfish executable.
 
+<details>
+<summary><strong>Run the selected benchmark suite</strong></summary>
+
 ```powershell
 mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" '-Dchess.extent=target/match-ai-benchmark.html'
 ```
+
+</details>
 
 Expected score is `E = W + D/2` in permille. Compare forced roots at each common completed depth. Keep the UCI score and mate type alongside WDL when expected score saturates. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
 

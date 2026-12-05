@@ -6,6 +6,7 @@ Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g6
 The library owns reusable mechanisms. Chess owns admitted inputs, module policy and evidence decisions.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Sources["Admitted sources"] -->|provide input| Kit["Shared mechanisms"]
     Kit -->|return facts| Policy["Chess policy"]
@@ -19,6 +20,14 @@ flowchart LR
 - The library parses input and returns typed facts or diagnostics.
 - Chess selects the profile and retains original negative assertions.
 - JUnit and Extent record executed checks; library adoption is not game or release qualification.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [library-provenance.json](library-provenance.json)
+- [SharedGovernanceAdoptionTest.java](../atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java)
 
 </details>
 

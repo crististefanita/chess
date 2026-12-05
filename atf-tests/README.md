@@ -18,11 +18,12 @@ Shared source, Markdown, Maven and XML mechanisms are executed by Governance Kit
 - The old root-package `Checks` and `ExtentAudit` are compatibility adapters. They add no comparison, phase or publishing implementation; the extension supplies only the legacy parameter type and instance. Remove them after their last consumer migrates.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Old["Existing root tests"] -->|use compatibility names| Adapter["Thin adapters"]
-    Adapter -->|delegate audit behavior| Audit["Public audit API"]
-    Docs["Diagram governance"] -->|imports| Audit
-    Audit -->|publishes original comparisons| Extent["ATF Reporting"]
+    Legacy["Root tests"] -->|uses| Adapter["Adapters"]
+    Adapter -->|delegates| Audit["Audit API"]
+    Docs["Diagram tests"] -->|uses| Audit
+    Audit -->|publishes| Report["Reporting"]
 ```
 
 <details>
@@ -34,15 +35,29 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [Checks.java](src/test/java/ro/atf/chess/audit/Checks.java)
+- [ExtentAudit.java](src/test/java/ro/atf/chess/audit/ExtentAudit.java)
+- [MarkdownVisualContract.java](src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java)
+
+</details>
+
 ## Focused governance suite
 
 `ChessDiagramGovernanceSuite` selects the two diagram test classes and their twelve original methods in `ro.atf.chess.governance.documentation`. It is a focused subset; `ChessGovernanceSuite` remains their sole primary owner, and `ChessJvmSuite` discovers them through that owner.
 
 From an isolated checkout with JDK 21, a prepared Maven repository and an external work directory:
 
+<details>
+<summary><strong>Run the diagram suite</strong></summary>
+
 ```powershell
 mvn -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/diagram-governance.html"
 ```
+
+</details>
 
 Use a fresh report path. Running the focused subset and its primary suite is two executions with overlapping tests, not additional coverage. Benchmarks and native/browser publishers retain their existing separate input gates.
 
@@ -50,11 +65,16 @@ Use a fresh report path. Running the focused subset and its primary suite is two
 
 Run from an external source snapshot with JDK 21 and an existing external `$workRoot`. Use a fresh Extent path for every execution.
 
+<details>
+<summary><strong>Measure and verify MatchStore</strong></summary>
+
 <!-- chess-pair: example -->
 ```powershell
 $flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
 mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-store.html" clean verify
 ```
+
+</details>
 
 - The default selection contains `MatchStoreTest`, `MatchLedgerReviewTest` and `MatchStoreRecoveryTest`. The profile uses one Surefire fork and preserves caller JVM flags. `verify` enforces the measured floor of 167 executed branches and 168 executed lines in `MatchStore`.
 - To measure a smaller comparison cohort, set `-Dchess.coverage.tests=<selector>` and run `clean test jacoco:report@match-store-coverage-report`. Use the default `clean verify` for the coverage gate.

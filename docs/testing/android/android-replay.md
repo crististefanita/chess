@@ -17,21 +17,31 @@ For a release, the [UI scope policy](ui-promotion.md) decides which receipts are
 
 Build the signed app and its instrumentation in the external checkout. Reserve a clean emulator and set `$adb`, `$serial` and `$leaseFile` for that device. Use the reviewed commit and the same qualification run ID as the component suite.
 
+<details>
+<summary><strong>Capture the compact replay probe</strong></summary>
+
 <!-- chess-pair: example -->
 ```powershell
 ./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile `
     -Distribution -ReplayCompactOnly -SourceCommit $commit -QualificationRunId $runId
 ```
 
+</details>
+
 The probe uses a 720 × 1280 portrait profile at 320 dpi and 1.3× font scale. It starts with independent RO and EN fixtures and restores the former display settings. Each locale opens Opening theory and both **Why?** variations, scrolls the explanation, moves along the line and returns. Compare the board and controls across branches and steps. The packaged legacy replay fixture checks geometry and navigation. Current Stockfish coaching has its own probe. [Stockfish analysis](apk-review.md#focused-checks)
 
 Set `$receipt` to `replay-compact-ro/replay-compact-ro.txt` under the printed run directory. Keep both locale folders together. The publisher writes `android-replay-compact.html` beside them.
+
+<details>
+<summary><strong>Publish the compact replay receipt</strong></summary>
 
 <!-- chess-pair: example -->
 ```powershell
 mvn -B -ntp -pl atf-tests -am test '-Dtest=AndroidSanityPublication#publishReplayCompactSanity' `
     '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.android.receipt=$receipt"
 ```
+
+</details>
 
 Extent binds 12 original assertions and four captures to the APK, commit, display profile, device and shared run ID. It requires distinct processes for the two locales.
 
@@ -63,10 +73,15 @@ Never inject an extra candidate into the UI to make a navigation probe pass.
 Publish from the external full checkout, with `<run>` set to the runner's
 printed directory:
 
+<details>
+<summary><strong>Publish the source-sized replay receipt</strong></summary>
+
 ```powershell
 mvn -B -ntp test '-Dtest=AndroidSanityPublication#publishSourceReplaySanity' `
     '-Dchess.android.receipt=<run>'
 ```
+
+</details>
 
 `android-source-sized-replay.html` embeds the native checks and four captures
 per profile/language. It verifies the run, process, APK, receipt/capture hashes

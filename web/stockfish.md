@@ -21,31 +21,44 @@ The bar displays White's engine evaluation on the shared gradual centipawn scale
 ## Request and validation
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 sequenceDiagram
-    participant UI as Displayed position
-    participant Native as Native opponent worker
-    participant Coach as Stockfish Lite worker
+    participant UI as Position
+    participant Native as Native worker
+    participant Lite as Stockfish Lite
     participant Java as Java validator
-    UI->>Native: Calculate a Native opponent move when selected
-    UI->>Coach: Analyze full history independently
-    Coach-->>Java: Exact scores and legal principal variations
-    Java-->>UI: Source-bound hint and evaluation
-    UI->>Coach: Calculate opponent move when Stockfish is selected and no Hard-book reply applies
-    Coach-->>Java: Exact bestmove and full search evidence
-    Java-->>UI: Revision-bound legal opponent decision
-    Native-->>UI: Revision-bound Native opponent decision
+    par Coaching
+        UI->>Lite: Analyze full history
+        Lite-->>Java: Exact scores and lines
+        Java-->>UI: Source-bound coaching
+    and Opponent turn
+        alt Native selected
+            UI->>Native: Choose move
+            Native-->>UI: Revision-bound reply
+        else Lite selected without a book reply
+            UI->>Lite: Choose move
+            Lite-->>Java: Bestmove and raw trace
+            Java-->>UI: Validated legal reply
+        end
+    end
 ```
 
 <details>
-<summary>Legend — independent computation and state</summary>
+<summary><strong>Legend — independent computation and state</strong></summary>
 
-- Android uses separate owners for the Native opponent, Stockfish opponent, displayed coaching and review.
-- Web uses a revision-bound turn worker and the Stockfish broker.
-- In Stockfish mode, the selected search root is checked against the same checkpoint and Java legal-move list before it is applied.
-- Errors fail the bot turn closed and expose retry; they never silently substitute Native Hard.
-- The independent Native choices remain unchanged.
-- Replacing a displayed analysis position cancels its coaching owner; old replies cannot overwrite the new bar.
-- Components compare each mode's route and decisions independently.
+- Coaching and opponent work use independent requests. Both start from full source history.
+- Native workers return a revision-bound move. The selected Lite opponent searches when the Hard repertoire has no reply.
+- Java validates provider evidence, context and legality. An unavailable opponent result exposes retry.
+- Changing the position cancels its coaching request. Late replies cannot replace the current display.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [stockfish-broker.mjs](src/main/web/stockfish-broker.mjs)
+- [StockfishCoaching.java](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [ChessWebStockfishTransportTest.java](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
 
 </details>
 

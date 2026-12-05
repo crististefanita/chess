@@ -25,10 +25,15 @@
 
 - For Mate in 1, higher weights place positions with the corresponding feature later. A tiebreaker from 1 to 9 applies only when the base score is the same. Remaining ties follow the ID, and the score in the ordering file increases strictly. The generator rejects a position with multiple solutions. Run from the TMP checkout with JDK 21 and Maven. For independent verification, set `$chessJs` to the CommonJS file from chess.js 1.4.0. Add `-Offline` when dependencies are already cached, or `-MavenRepo` when using another Maven repository.
 
+<details>
+<summary><strong>Measure classic mate-in-one order</strong></summary>
+
 ```powershell
 ./scripts/update-mate-one-order.ps1 -ChessJs $chessJs
 ./scripts/update-mate-one-order.ps1 -Write -ChessJs $chessJs
 ```
+
+</details>
 
 - The first command compares the existing order with the calculated order. The second regenerates the order after changing the weights. After a reviewed change to positions or solutions, add `-RefreshOracle` to the second command, then run the catalog suites. Chess.js recomputes the proof from the positions exported by the project's YAML parser.
 
@@ -50,9 +55,14 @@
 
 - For a working selection, save the `rows-<offset>.json` pages in TMP with 100 rows per page. Keep the published IDs when integrating the verified positions. [Initial subset revision](https://huggingface.co/datasets/lczerolens/lichess-puzzles-mate-in-2/tree/8c195a0696c30c8371d276db0467e833f1b72468)
 
+<details>
+<summary><strong>Import and verify the mate-in-two catalog</strong></summary>
+
 ```powershell
 node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> <catalog-TMP.yaml>
 ```
+
+</details>
 
 ## Mate in three moves
 

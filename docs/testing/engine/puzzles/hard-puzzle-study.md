@@ -32,9 +32,14 @@ profile. Do not promote its failed-stage results into a whole-catalog success ra
 From the external checkout, provide the exact native data directory, producer revision and
 independently pinned digests for `native.jsonl`, `identity.json` and `catalog.json`:
 
+<details>
+<summary><strong>Run the bounded puzzle study</strong></summary>
+
 ```powershell
 mvn test '-Dtest=HardPuzzleStudyBenchmarkTest' "-Dchess.puzzleStudy.output=$study" "-Dchess.puzzleStudy.revision=$producer" "-Dchess.puzzleStudy.nativeSha256=$nativeHash" "-Dchess.puzzleStudy.identitySha256=$identityHash" "-Dchess.puzzleStudy.catalogSha256=$catalogHash" "-Dchess.extent=$study/puzzles.html"
 ```
+
+</details>
 
 The integrity method must validate the complete catalog, raw digests, order, origin, actual
 budget, legal PVs, material ledger and independently recomputed acceptance. Native receipts
@@ -59,9 +64,14 @@ Use `RookRootReentryTest` for the two formerly omitted mate roots, both colors a
 defenses. `NativeMateAudit` owns the shared native traversal. Run the complete portable
 benchmark from the external checkout to recompute every existing mating exercise:
 
+<details>
+<summary><strong>Run the separate mate-defense benchmark</strong></summary>
+
 ```powershell
 mvn test '-Dtest=NativeMateDefenseBenchmarkTest' "-Dchess.extent=$study/native-mates.html"
 ```
+
+</details>
 
 It calls the ordinary opponent before consulting the educational acceptance result. Every
 legal defender move is explored, every actual native choice retains its depth, nodes and PV,

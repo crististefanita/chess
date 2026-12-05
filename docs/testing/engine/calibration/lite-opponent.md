@@ -18,10 +18,15 @@ Extent assertion cells are intentionally compact previews. `Checks.evidence` pub
 
 `stockfish-opponent-stops.json` contains the two original checkpoints and observed engine rows. Components replay both failures, reject illegal or stale bestmoves, preserve the raw failed coaching exchange and reject invented exact scores. The compiled Web probe also runs both checkpoints through the real pinned WASM and Java validation.
 
+<details>
+<summary><strong>Run the reproducible Lite components</strong></summary>
+
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
   "-Dchess.stockfish.bundle=$site" "-Dchess.extent=$report"
 ```
+
+</details>
 
 Supply the external qualified Web build as `$site`. Without it, the compiled-runtime test is explicitly skipped. `LiteOpponentSuite` imports original Node assertion values into ATF Extent; a TAP count or a missing assertion cannot qualify the test. The suite also covers strict coaching, provider isolation, rating mathematics and calibration-policy negatives.
 

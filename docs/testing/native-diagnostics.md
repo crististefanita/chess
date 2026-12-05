@@ -15,15 +15,16 @@ Let `s` be the state after the last legal move `m` and `q` its destination. The 
 Search at most one extra ply from `R(s,q)` and charge its visits to the original allowance. Keep the nominal horizon in the report. Cache an exact recapture value under a key that includes `q`. An ordinary leaf has no capture target. [Definitions of the frontier](../board/ai-quality.md#search-frontier-and-exchange-evaluation)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Native recapture frontier
     accDescr: The file-pin predicate selects legal recaptures and the remaining budget determines whether the iteration completes.
-    A["Nominal horizon h"] -->|tests capture| B{"File-pin trigger P"}
-    B -->|rejects| C["Ordinary leaf"]
-    B -->|admits| D["Score legal recaptures on q"]
-    D -->|checks budget| E{"Comparison complete"}
-    E -->|returns| F["Keep score or bound at h"]
-    E -->|falls back| G["Retain last complete iteration"]
+    Horizon["Horizon h"] -->|tests| Pin{"Pin trigger P?"}
+    Pin -->|no| Leaf["Ordinary leaf"]
+    Pin -->|yes| Capture["Recaptures on q"]
+    Capture -->|uses visits| Complete{"Complete?"}
+    Complete -->|yes| Bound["Score or bound"]
+    Complete -->|no| Last["Last iteration"]
 ```
 
 <details>
@@ -33,6 +34,14 @@ flowchart LR
 - **Square q** limits the extra ply to legal recaptures on the capture destination.
 - **Exact cache** shares the configured capacity across frontier and ordinary entries. A hit still consumes its visit.
 - **Completion** determines what the search can retain within the shared allowance.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [NativeHardFilePinTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java)
+- [NativeHardQueenFileTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
 
 </details>
 
