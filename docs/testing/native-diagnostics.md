@@ -8,7 +8,33 @@ Use this procedure to diagnose a decision on current Native Hard. Check [open ac
 2. Trace the played move and a competing root at the same horizon. Record whether each relevant reply was generated, reached, interrupted or completed. Keep its window, bound, principal line and cost.
 3. For an evaluation hypothesis, compare the same completed leaf positions first. For an ordering hypothesis, change only order and measure which comparisons complete within the original allowance.
 
-At the Native Hard frontier, let `m` be the last legal move and `q` its destination. The trigger requires an occupied capture target, a reply side outside check, and a king-file ray containing an allied king and knight followed by an opposing rook or queen with no intervening piece. Search at most one additional ply from `R(s,q)`. The visits share the original allowance. The ordinary horizon remains on the report. Since this value depends on `q`, bypass the ordinary leaf cache. [Frontier definitions](../board/ai-quality.md#search-frontier-and-exchange-evaluation)
+## Native recapture frontier
+
+Let `s` be the state after the last legal move `m` and `q` its destination. The trigger `P(s,m)` requires an occupied capture target and a reply side outside check. The king-file ray must contain the allied king and knight followed by an opposing rook or queen, with no piece between them.
+
+Search at most one extra ply from `R(s,q)` and charge its visits to the original allowance. Keep the nominal horizon in the report. Cache an exact recapture value under a key that includes `q`. An ordinary leaf has no capture target. [Definitions of the frontier](../board/ai-quality.md#search-frontier-and-exchange-evaluation)
+
+```mermaid
+flowchart LR
+    accTitle: Native recapture frontier
+    accDescr: The file-pin predicate selects legal recaptures and the remaining budget determines whether the iteration completes.
+    A["Nominal horizon h"] -->|tests capture| B{"File-pin trigger P"}
+    B -->|rejects| C["Ordinary leaf"]
+    B -->|admits| D["Score legal recaptures on q"]
+    D -->|checks budget| E{"Comparison complete"}
+    E -->|returns| F["Keep score or bound at h"]
+    E -->|falls back| G["Retain last complete iteration"]
+```
+
+<details>
+<summary><strong>Legend — scope, budget and completion</strong></summary>
+
+- **Predicate P** checks the capture, the king-file ray and the reply side.
+- **Square q** limits the extra ply to legal recaptures on the capture destination.
+- **Exact cache** shares the configured capacity across frontier and ordinary entries. A hit still consumes its visit.
+- **Completion** determines what the search can retain within the shared allowance.
+
+</details>
 
 ## Independent oracle
 
@@ -17,6 +43,12 @@ Use cold free and forced searches of the exact history at each fixed horizon. Re
 For a root, expected score is `E = pW + pD / 2`. Compare two forced roots by subtracting their expected scores at each fixed horizon. A free search provides the reference for absolute loss. Report the two values before aggregating.
 
 Freeze independent families, both colors, nearby counterexamples and alternative defenses before tuning. Record choices and costs per position before reporting the verdict. An improved decision and a measured change in playing strength require separate gates.
+
+| Observation | Interpretation |
+|---|---|
+| A root has the same value at a common completed horizon while the last completed horizons differ | Attribute the changed selection to search completion before changing the evaluation. |
+| A root value changes at the same horizon under the same search contract | Trace the first differing legal reply, bound or leaf value. |
+| Oracle deltas have different signs across fixed horizons | Keep the case for diagnosis and qualify the change on the frozen controls. |
 
 ## File-pin transfer
 
@@ -32,6 +64,7 @@ Use [the independent family and its controls](../../atf-tests/src/test/resources
 |---|---|
 | Played histories, original cold oracle and a legality counterexample | [Fresh game witness component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) |
 | File-pin trigger, legal recaptures and fixed-budget decision evidence | [Native file-pin component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
+| Recapture key, charged reuse and scores at a common completed horizon | [Queen-file search component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
 | Portable diagnostic inputs, incomplete oracle coverage and frontier defenses | [Native diagnostic component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
 | Candidate position, commands and exact reproduced result | [Documentation lifecycle](documentation-lifecycle.md) |
 
