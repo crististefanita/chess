@@ -80,6 +80,8 @@ Stabiliți orizontul nominal înainte de a schimba evaluarea frunzei. Comparați
 
 Legați FEN-ul, prefixul legal, tipul limitei și identitatea oracolului de [martorul de componentă](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java). Dovada recapturii rămâne separată de varianta nominală. [Căutarea și liniștirea în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
 
+Compară garda în interiorul fiecărui buget și bugetele în interiorul fiecărei revizii. Pentru mutări impuse la rădăcină, cu scor exact în aceeași poziție, notează `E = V + R/2` în miimi. Calculează separat `Δgardă = E(live) − E(reper)` și `Δbuget = E(adaptiv) − E(fix)` la H17 și H19. Schimbarea unei replici ulterioare sub aceeași mutare publicată nu este suficientă pentru a trece poarta pe poziții.
+
 ## Dovezi executabile
 
 | Ce se verifică | Responsabil |
@@ -89,6 +91,7 @@ Legați FEN-ul, prefixul legal, tipul limitei și identitatea oracolului de [mar
 | Cheia recapturii, vizita taxată și scorurile la orizont comun | [Componenta căutării cu legare de damă](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
 | Intrările portabile, acoperirea incompletă a oracolului și apărările la frontieră | [Componenta diagnosticelor Native](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
 | Ramurile de recaptură, criteriul de la rădăcină și contraexemplele în ambele culori | [Martorul frontierei schimbului](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) |
+| Activări noi ale gărzii, WDL în ambele culori, efectul bugetului și martorii de turn | [Componenta de transfer a recapturii](../../atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java) |
 | Poziția candidatului, comenzile și rezultatul exact reprodus | [Ciclul documentației](documentation-lifecycle.md) |
 
 Folosiți selectorul componentei pentru un raport Extent auditabil. Benchmarkul opțional raportează fiecare ID și observație pe baza intrărilor executabile. Păstrați cel mai mic istoric reproductibil și recepția originală lângă testul responsabil. Fișele individuale rămân în datele testelor.
