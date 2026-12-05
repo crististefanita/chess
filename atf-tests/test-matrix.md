@@ -60,6 +60,8 @@ Folosiți punctul implicit pentru verificările offline. Alegeți o suită pentr
 
 `SuiteGovernanceTest` verifică separarea suitei implicite de benchmarkuri și porțile intrărilor. Proba fără intrări invocă și clasele cu recepții, fără proprietăți, și cere omiterea cazurilor benchmark. Protocoalele studiilor dețin argumentele suplimentare de revizie și amprentă.
 
+`SuiteGovernanceTest` verifică și intrarea separată pentru auditul opțional LangGraph. Selectează `RagLangGraphPilotAudit` cu `chess.langgraph.dir` și o cale Extent nouă. [Comanda auditului LangGraph](../release-tools/README.md#pilotul-langgraph)
+
 Din copia TMP, cu JDK 21, Maven și Node.js disponibil în PATH, rulați suita necesară. Alocă `$mavenRepo` separat în fiecare checkout paralel. [Configurarea depozitului privat](../release-tools/README.md#build-și-comenzi)
 
 <details>

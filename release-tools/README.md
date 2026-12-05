@@ -199,6 +199,19 @@ node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipt
 
 O intrare sau o reluare invalidă are codul 1. Folosește o cale nouă pentru fiecare checkpoint. Acesta fixează commitul, baza de revizuire, ID-ul rulării și amprentele pentru recepția de build, plan și XML-urile observate. Înlocuirea unui XML admis cere un plan și o rulare noi.
 
-Pentru verificarea offline în Extent, rulați `RagLangGraphPilotAudit` cu `-Dchess.langgraph.dir=<director-extern-pilot>` și `-Dchess.extent=<raport-extern.html>`. Testul importă aserțiunile Node originale. [Auditul pilotului](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+Intrarea `RagLangGraphPilotAudit` aparține dovezilor consultative și rulează separat de suita JVM implicită. Selectează clasa direct și indică directorul extern al pilotului, cu dependențele fixate, prin `chess.langgraph.dir`. JUnit omite auditul când proprietatea lipsește sau este goală.
+
+Folosește un raport Extent nou pentru a păstra aserțiunile Node originale și identitatea rulării. [Sursa auditului](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+
+<details>
+<summary><strong>Rulează auditul opțional LangGraph</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+$pilotDir = Split-Path -Parent $pilot
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=RagLangGraphPilotAudit' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.langgraph.dir=$pilotDir" "-Dchess.extent=$workRoot/langgraph-audit.html"
+```
+
+</details>
 
 Pentru rularea directă cu Node din directorul extern, setează `CHESS_ASSERTIONS_MODULE` la [adaptorul de aserțiuni al proiectului](../web/tests/support/atf-node.mjs). `RagLangGraphPilotAudit` furnizează această cale când importă aserțiunile originale în Extent.

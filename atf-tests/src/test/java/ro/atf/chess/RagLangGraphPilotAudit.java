@@ -1,6 +1,5 @@
 package ro.atf.chess;
 
-import atf.testkit.AtfComponentTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -9,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,7 +20,7 @@ import ro.atf.chess.audit.node.NodeTapReceipt;
 import ro.atf.chess.release.ReleaseRag;
 
 /** Opt-in audit of the actual graph on its locked external Node runtime. */
-@AtfComponentTest
+@Tag("advisory-evidence")
 @EnabledIfSystemProperty(named = "chess.langgraph.dir", matches = ".+")
 @ExtendWith(ExtentAudit.class)
 class RagLangGraphPilotAudit {

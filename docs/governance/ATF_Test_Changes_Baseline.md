@@ -75,6 +75,38 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-ADVISORY-SUITE-INVENTORY</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ADVISORY-SUITE-INVENTORY
+    base: "426a3fbda90dc02115797df3a73b301153b25c05"
+    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Păstrează complet inventarul independent și auditul consultativ în afara selecțiilor primare și implicite."
+    allowDelete: false
+```
+
+</details>
+
+<details>
+<summary><strong>CHESS-ADVISORY-AUDIT-ENTRY</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ADVISORY-AUDIT-ENTRY
+    base: "426a3fbda90dc02115797df3a73b301153b25c05"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Clasifică auditul LangGraph ca dovadă consultativă separată și verifică activarea explicită și raportarea Extent."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-DIAGRAM-GUIDE-SCAN</strong></summary>
 
 ```yaml
@@ -85,38 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     test: ro.atf.chess.DocumentationGovernanceTest#authoredGuidesKeepPortableMarkdownAndExplainedDiagrams
     contract: "Aplică regulile diagramelor ghidurilor întreținute și exclude dosarele edițiilor istorice."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-DIAGRAM-NATIVE-PROBES</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-DIAGRAM-NATIVE-PROBES
-    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
-    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
-    contract: "Verifică diagramele localizate valide și respinge independent etichetele extinse și sursele invalide."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-DIAGRAM-COMPACT-SOURCES</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-DIAGRAM-COMPACT-SOURCES
-    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
-    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
-    contract: "Verifică etichetele compacte și secțiunea colapsată adiacentă cu legături locale valide către surse."
     allowDelete: false
 ```
 
