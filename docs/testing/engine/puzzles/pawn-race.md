@@ -1,4 +1,4 @@
-# Training-060: preserve the pawn race and demonstrate the payoff
+# Verifying a pawn race
 
 [Tactical curriculum](../../../board/quest-curation.md) · [Original independent diagnosis](../search/hard-continuation-copies.md#genuine-regression-versus-curriculum-mismatch)
 

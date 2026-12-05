@@ -17,7 +17,7 @@ Select here for move legality, hints and measured search quality. The component 
 - [Separate anchor refresh](../docs/testing/engine/calibration/four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
 - [Six-copy continuation study](../docs/testing/engine/search/hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
 - [Decision-local cache reuse](../docs/testing/engine/search/hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
-- [Training-060 curation](../docs/testing/engine/puzzles/training-060-curation.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
+- [Pawn race](../docs/testing/engine/puzzles/pawn-race.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
 
 </details>
 

@@ -83,7 +83,7 @@ final class RagEditionText {
                     "## Engine and projection",
                     "{} and {}");
             case AI -> new Wording(
-                    "## Checks for every change",
+                    "### Checks for every change",
                     "{}, {} and {}: Stockfish and the offline league");
             case ADAPTIVE -> new Wording(
                     "### Adaptive Hard budget",

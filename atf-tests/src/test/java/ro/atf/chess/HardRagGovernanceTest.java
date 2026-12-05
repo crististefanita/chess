@@ -48,6 +48,23 @@ class HardRagGovernanceTest {
         }
     }
 
+    @Test void aiGuidanceCitesTheNestedVerificationSection(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        String owner = "docs/board/ai-quality.md";
+        var changes = List.of("chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java",
+                "chess-core/src/main/resources/match-ai.yaml");
+        var citations = ReleaseRag.inspect(root, changes).citations().stream()
+                .filter(citation -> citation.path().equals(owner))
+                .toList();
+
+        check.same("The matched AI paths share one verification citation", 1, citations.size());
+        var citation = citations.getFirst();
+        check.same("The AI checks are cited at level three in the active edition", true,
+                List.of("### Checks for every change", "### Control la fiecare schimbare").contains(citation.heading()));
+        check.same("The citation points to the exact section line in the verification guide",
+                citation.heading(), Files.readAllLines(root.resolve(owner)).get(citation.line() - 1));
+    }
+
     @Test void mixedDiffDeduplicatesHardGuidanceWithoutInventingLibraryWork(Checks check) throws IOException {
         String path = PATHS.getFirst();
         var inventory = ReleaseRag.inspect(ProjectRoot.locate(), List.of(path, path.replace('/', '\\'), PATHS.get(6), "misc/new.bin"));

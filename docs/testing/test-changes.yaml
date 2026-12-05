@@ -3754,3 +3754,11 @@ testChanges:
     test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
     contract: "Keep independent suite discovery complete and the advisory audit outside the primary and default selections."
     allowDelete: false
+
+  - id: CHESS-RAG-AI-HEADING
+    base: "e5c68af958b2ea260e0bf8207ec9e00baa3ccbf7"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    test: ro.atf.chess.HardRagGovernanceTest#aiGuidanceCitesTheNestedVerificationSection
+    contract: "Verify that AI implementation and policy changes cite the exact level-three verification heading in the active edition."
+    allowDelete: false

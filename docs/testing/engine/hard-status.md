@@ -30,7 +30,7 @@ For the current three-profile baseline and its original 300-game cohort, use [cu
 
 The baseline snapshot belongs to source **`85b1c478575d3c31065161c55aa02cffcd0e7eee`**. The recorded objective-blind replay includes the bounded queen-reply and outside-pawn corrections below; that measurement kept its curriculum, ordinary 100k→200k allowance and displayed app ratings fixed. The Elo table still belongs to the baseline, not the corrected player. Baseline calibration is independent of candidate-promotion gates: an incomplete puzzle catalog does not prevent measuring the existing player, and a rating estimate does not qualify a candidate.
 
-The route/stage counts below describe the **frozen pre-curation curriculum**. The later [training-060 correction](puzzles/training-060-curation.md) preserves the ID/key but replaces the invalid payoff with a longer verified line. Do not present old denominators or solved-route counts as a fresh measurement of that revised dataset, or infer a playing-strength change from curation alone.
+The route/stage counts below describe the **frozen pre-curation curriculum**. The later [Pawn race](puzzles/pawn-race.md) preserves the ID/key but replaces the invalid payoff with a longer verified line. Do not present old denominators or solved-route counts as a fresh measurement of that revised dataset, or infer a playing-strength change from curation alone.
 
 ## Puzzle results
 

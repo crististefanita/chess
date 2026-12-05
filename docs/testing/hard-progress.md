@@ -46,7 +46,7 @@ Freeze the live public route and identify every experimental arm. Keep parent an
 | Study | Reuse |
 |---|---|
 | [Three-profile calibration](engine/calibration/current-profile-calibration.md) | Interpret the relative anchor and replay scope for its frozen cohort. |
-| [Continuation copies](engine/search/hard-continuation-copies.md) · [Catalog curation](engine/puzzles/training-060-curation.md) | Check whether a missed line is an engine failure or an invalid training target. |
+| [Continuation copies](engine/search/hard-continuation-copies.md) · [Catalog curation](engine/puzzles/pawn-race.md) | Check whether a missed line is an engine failure or an invalid training target. |
 | [Selective repair](engine/search/hard-selective-repair.md) | Read the paired result together with its extra cost and transfer limits. |
 | [Cache reuse](engine/search/hard-cache-reuse.md) | Check history, typed bounds and charged work under its own matched comparison. |
 | [Checked forcing frontier](engine/search/native-forcing-frontier.md) | Keep first-move correctness separate from the verified continuation. |
