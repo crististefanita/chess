@@ -28,7 +28,7 @@ flowchart LR
 
 </details>
 
-Copilul extern veto repară training-056/091/096 și păstrează cele opt chei recuperate. Pe cele 1.238 trasee **înghețate înaintea corecției training-060**, obține **1.222 chei / 1.193 trasee**, față de main **1.214/1.188** și primul selectiv **1.222/1.190**. Nicio cheie acceptată nu se pierde. Cele trei trasee strict pierdute sunt alternativele sănătoase tactic-003/training-040 și vechiul final otrăvit training-060. [Corecția curriculumului](../puzzles/training-060-curation.md) închide separat defectul; nu recalifică retrospectiv măsurarea înghețată.
+Copilul extern veto repară training-056/091/096 și păstrează cele opt chei recuperate. Pe cele 1.238 trasee **înghețate înaintea corecției training-060**, obține **1.222 chei / 1.193 trasee**, față de main **1.214/1.188** și primul selectiv **1.222/1.190**. Nicio cheie acceptată nu se pierde. Cele trei trasee strict pierdute sunt alternativele sănătoase tactic-003/training-040 și vechiul final otrăvit training-060. [Corecția curriculumului](../puzzles/pawn-race.md) închide separat defectul; nu recalifică retrospectiv măsurarea înghețată.
 
 Catalogul consumat este separat de meciul **100 perechi/200 jocuri** de mai jos. Niciun rezultat nu dovedește toate apărările sau promovează automat motorul. Selectorul runtime main rămâne neschimbat până la integrare explicită.
 

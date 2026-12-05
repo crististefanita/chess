@@ -31,7 +31,7 @@ Pentru reperul curent al celor trei profiluri și lotul original de 300 de parti
 Instantaneul reperului aparține sursei **`85b1c478575d3c31065161c55aa02cffcd0e7eee`**. Rejucarea curentă fără obiectiv declarat include corecțiile limitate pentru replica damei și cursa pionului exterior descrise mai jos; catalogul, alocația obișnuită 100k→200k și ratingurile afișate rămân neschimbate. Tabelul Elo aparține în continuare reperului, nu adversarului corectat. Calibrarea reperului este independentă de porțile promovării unui candidat: catalogul incomplet nu împiedică măsurarea adversarului existent, iar estimarea ratingului nu califică un candidat.
 
 
-Numerele etapelor/traseelor de mai jos descriu **catalogul înghețat anterior curării**. [Corecția training-060](puzzles/training-060-curation.md) păstrează ID/cheie, dar înlocuiește finalul invalid cu o linie verificată mai lungă. Numărătorii vechi nu sunt măsurare nouă și nu implică o schimbare de forță.
+Numerele etapelor/traseelor de mai jos descriu **catalogul înghețat anterior curării**. [Cursa pionilor](puzzles/pawn-race.md) păstrează ID/cheie, dar înlocuiește finalul invalid cu o linie verificată mai lungă. Numărătorii vechi nu sunt măsurare nouă și nu implică o schimbare de forță.
 
 ## Rezultatele problemelor
 

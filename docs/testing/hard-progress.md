@@ -46,7 +46,7 @@ flowchart LR
 | Studiu | Reutilizare |
 |---|---|
 | [Calibrarea celor trei profiluri](engine/calibration/current-profile-calibration.md) | Interpretează ancora relativă și scopul rejucării în lotul său fixat. |
-| [Copiile continuării](engine/search/hard-continuation-copies.md) · [Curarea catalogului](engine/puzzles/training-060-curation.md) | Verifică dacă o linie ratată vine din căutare sau dintr-o țintă de antrenament invalidă. |
+| [Copiile continuării](engine/search/hard-continuation-copies.md) · [Curarea catalogului](engine/puzzles/pawn-race.md) | Verifică dacă o linie ratată vine din căutare sau dintr-o țintă de antrenament invalidă. |
 | [Corecția selectivă](engine/search/hard-selective-repair.md) | Citește rezultatul pereche împreună cu lucrul suplimentar și limitele transferului. |
 | [Reutilizarea cache-ului](engine/search/hard-cache-reuse.md) | Verifică istoricul, limitele tipizate și lucrul taxat în comparația sa dedicată. |
 | [Frontiera forțată verificată](engine/search/native-forcing-frontier.md) | Verifică separat prima mutare și continuarea demonstrată. |

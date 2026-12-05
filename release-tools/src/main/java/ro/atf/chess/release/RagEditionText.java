@@ -83,7 +83,7 @@ final class RagEditionText {
                     "## Motor și proiecție",
                     "{} și {}");
             case AI -> new Wording(
-                    "## Control la fiecare schimbare",
+                    "### Control la fiecare schimbare",
                     "{}, {} și {}: Stockfish și liga offline");
             case ADAPTIVE -> new Wording(
                     "### Buget adaptiv Hard",

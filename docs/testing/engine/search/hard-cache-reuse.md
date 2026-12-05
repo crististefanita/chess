@@ -62,4 +62,4 @@ Rădăcina este `SAH_STUDY_ROOT`, colecția .studii/cache-reuse/. cache-plan-v1/
 
 Rularea este închisă la 100 de jocuri, sub cele 100 de perechi/200 planificate. Comparatorul rămâne părintele cu limite tipizate și cache dezactivat. Nu estimăm ΔElo din prefixul asimetric, nu moștenim Elo-ul altui copil și nu calificăm Android. Registrele fără indicii Lite și analiză finală sunt excluse din învățare. O cohortă nouă cere autorizare explicită.
 
-[Corecția training-060](../puzzles/training-060-curation.md) închide separat un defect de curriculum, păstrând ID/progres și obiectivul +200. Linia mai lungă nu rescrie catalogul înghețat sau dovedește joc Native mai puternic.
+[Cursa pionilor](../puzzles/pawn-race.md) închide separat un defect de curriculum, păstrând ID/progres și obiectivul +200. Linia mai lungă nu rescrie catalogul înghețat sau dovedește joc Native mai puternic.

@@ -1,4 +1,4 @@
-# Training-060: cursa pionilor și câștigul demonstrat
+# Validarea unei curse de pioni
 
 [Curriculum tactic](../../../board/quest-curation.md) · [Diagnosticul independent](../search/hard-continuation-copies.md#regresie-reală-și-referință-curriculară-nepotrivită)
 

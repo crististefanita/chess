@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-RAG-AI-HEADING</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-RAG-AI-HEADING
+    base: "7057a530eafdb4d9bfff9983428f4a8f94e70d19"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    test: ro.atf.chess.HardRagGovernanceTest#aiGuidanceCitesTheNestedVerificationSection
+    contract: "Verifică dacă schimbările implementării și politicii AI citează titlul exact de nivel 3 din ediția activă."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-ADVISORY-SUITE-INVENTORY</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
     test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
     contract: "Clasifică auditul LangGraph ca dovadă consultativă separată și verifică activarea explicită și raportarea Extent."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-DIAGRAM-GUIDE-SCAN</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-DIAGRAM-GUIDE-SCAN
-    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
-    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
-    test: ro.atf.chess.DocumentationGovernanceTest#authoredGuidesKeepPortableMarkdownAndExplainedDiagrams
-    contract: "Aplică regulile diagramelor ghidurilor întreținute și exclude dosarele edițiilor istorice."
     allowDelete: false
 ```
 

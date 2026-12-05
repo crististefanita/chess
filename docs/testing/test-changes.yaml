@@ -3641,3 +3641,11 @@ testChanges:
     test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
     contract: "Păstrează complet inventarul independent și auditul consultativ în afara selecțiilor primare și implicite."
     allowDelete: false
+
+  - id: CHESS-RAG-AI-HEADING
+    base: "7057a530eafdb4d9bfff9983428f4a8f94e70d19"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    test: ro.atf.chess.HardRagGovernanceTest#aiGuidanceCitesTheNestedVerificationSection
+    contract: "Verifică dacă schimbările implementării și politicii AI citează titlul exact de nivel 3 din ediția activă."
+    allowDelete: false

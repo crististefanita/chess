@@ -17,7 +17,7 @@ Aici se aleg verificările de legalitate, indicii și forță măsurată. Compon
 - [Recalibrarea separată a ancorei](../docs/testing/engine/calibration/four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
 - [Studiul celor șase copii](../docs/testing/engine/search/hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
 - [Cache pe decizie](../docs/testing/engine/search/hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
-- [Curarea training-060](../docs/testing/engine/puzzles/training-060-curation.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
+- [Cursa pionilor](../docs/testing/engine/puzzles/pawn-race.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
 
 </details>
 
