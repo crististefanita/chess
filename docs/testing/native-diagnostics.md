@@ -4,6 +4,24 @@
 
 Tabelul curent urmărește mutările jucate de Native Hard. Prioritățile și criteriile de promovare sunt în [feedback-ul Hard](../feedback/hard.md) și în [protocolul de măsurare](hard-ab-elo.md).
 
+## Martori din partide noi
+
+Native Hard a jucat două partide noi din Petroff, cu culorile inversate, pe sursa `dd43a4595b8bba767a6139d9d4500d0acba60fb5`. A câștigat cu albul în 113 semimutări și a pierdut cu negrul în 199. Adversarul Stockfish 19 a folosit `UCI_Elo=1500` și 6.000 de noduri pentru a obține poziții de diagnostic.
+
+Probele Stockfish 19 pornesc la rece și refac istoricul complet la H17 și H19. Tabelul arată pierderea scorului așteptat WDL la mie, din perspectiva jucătorului Native. Ambele orizonturi folosesc un fir, 32 MiB hash și forță completă.
+
+| Culoare Native și semimutare | Jucată | Alegere liberă | Pierdere WDL H17 / H19 |
+|---|---|---|---:|
+| Alb 12 | `Nd2` | `Nc3` | 189,5 / 290 |
+| Alb 26 | `Ne4` | `f3` | 861,5 / 870 |
+| Negru 7 | `…d5` | `…Nxe4` | 403 / 440,5 |
+
+După `14.Ne4 Re8`, turnul leagă calul de rege. Componenta verifică faptul că `Nc5` este ilegală pe tabla cu legătură și devine legală după ce regele pleacă de pe coloana e și negrul joacă `…Nd7`. Ambele căutări libere preferă `f3`, urmată de dezvoltare sau de asigurarea regelui înaintea mutării calului.
+
+Native H5 a înregistrat `…d5` ca replică principală și a evaluat `Ne4` la +220 cp. Urmăriți vizitarea și ordonarea replicii `…Re8` la același buget în [prioritatea curentă](../feedback/hard.md#priorități-curente).
+
+[Fixture-ul portabil](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) cuprinde ambele istorice și fazele originale la rece. Rulați [`NativeHardLiveGameTest`](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) pentru rejucare, legătură și contraexemplu, plus respingerea istoricului străin. Folosiți protocolul partidelor pereche pentru măsurarea forței de joc.
+
 ## Registrul diagnostic Native păstrat
 
 Reluarea din 4 decembrie 2026 folosește selectorul live `LEGACY` și reface istoricul complet anterior fiecărei mutări. Coloana de lucru arată adâncimea atinsă și nodurile suplimentare. Pierderea se măsoară față de jocul liber Stockfish la H17/H19, pe recepțiile compatibile păstrate în repo.

@@ -10,7 +10,7 @@ Native Hard este un adversar separat. [Prioritățile Hard](hard.md) dețin for�
 
 | Prioritate | Lacună | Dovada închiderii |
 |---|---|---|
-| P1 | Completarea îndrumării exacte | Reproduceți indiciile/analizele Advanced incomplete cu contextele originale, limita brută și motivul opririi. Completați îndrumarea exactă fără a transforma un bestmove nescoreat în evaluare. Disponibilitatea adversarului nu este admitere la învățare. [Limitele originale](../testing/engine/calibration/current-profile-calibration.md#eșecurile-colectorului-și-continuarea-tehnică) |
+| P1 | Completarea îndrumării exacte | Exercitați indiciile Advanced și analiza finală pe sursa curentă. Dacă problema reapare, fixați poziția reproductibilă, limitele și motivul opririi în testul responsabil. Îndrumarea exactă cere o linie cu scor din aceeași cerere. |
 | P1 | Calibrarea calității Lite | Comparați contexte independente și sacrificii/recapturi cu un profesor mai puternic identificat separat. Păstrați diferențele CP/mat/WDL, configurația și incertitudinea; dimensiunea pachetului nu înseamnă forță Full sau Elo Native. |
 | P2 | Matricea ciclului de viață și randării | Completați rotația RO/EN la text mărit, restaurarea replay-ului deschis și anularea/restartul pe APK-ul semnat identificat și bundle-ul Web servit. Componentele își păstrează domeniul propriu. |
 | P2 | Calificare · intrarea în replay | Mutați fixture-ul YAML de randare păstrat în compatibilitatea componentelor Android. Acceptarea release-ului rămâne pe intrările curente ale utilizatorului și Why, cu aceleași negative de proveniență; fixture-ul nu demonstrează o rută curentă de îndrumare. |
@@ -19,4 +19,4 @@ Native Hard este un adversar separat. [Prioritățile Hard](hard.md) dețin for�
 
 Închideți doar criteriul demonstrat de rularea legată de sursă. Păstrați eșecurile brute și recepțiile originale; o rută de restart reparată nu completează altă cerere de scor. [Responsabilitatea calibrării](../testing/engine/calibration/four-profile-calibration.md) separă disponibilitatea, ratingul relativ și admiterea la învățare.
 
-Păstrați buildurile și Extent auditabil în `C:\work\sah`. [Ciclul documentației](../testing/documentation-lifecycle.md) guvernează căile istorice și recepțiile încheiate. [Procesul de release](../release/README.md#calificare-și-publicare) rămâne proprietarul promovării și descărcării.
+Păstrați cazurile reproductibile și proveniența la proprietarul din proiect. [Ciclul documentației](../testing/documentation-lifecycle.md) guvernează materialul temporar și recepțiile încheiate. [Procesul de release](../release/README.md#calificare-și-publicare) rămâne proprietarul promovării și descărcării.

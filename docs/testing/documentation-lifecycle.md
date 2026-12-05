@@ -11,7 +11,7 @@ Folosiți sursa live pentru comportament, un document proprietar pentru contract
 | Intrarea în produs și descărcări | README-ul proiectului | Găsește utilizatorul jocul curent fără zgomot intern de testare? |
 | Comportament stabil și granițe | Ghidul arhitecturii, tablei sau release-ului | Ce sursă și gardă implementează contractul? |
 | Acceptare neîndeplinită | Feedbackul domeniului | Ce mai eșuează, cine deține problema și ce observație o închide? |
-| Execuții și experimente respinse | Studiul extern original sau dovezile ediției | Ce sursă, setări, aserțiuni și limite susțin verdictul? |
+| Execuții și experimente respinse | Fixture portabil în proiect sau dovezile ediției | Ce sursă, setări, aserțiuni și limite susțin verdictul? |
 
 ## Ciclul feedbackului
 
@@ -33,9 +33,9 @@ Catalogul comun RAG deține selectorii, căile documentelor și identificatorii 
 
 ## Stocarea dovezilor și căile arhivate
 
-Buildurile și măsurătorile originale sunt în `C:\work\sah`, în afara checkout-ului sursă. Fiecare rulare identifică sursa, dependențele, configurația, aserțiunile originale și datele PGN/UCI necesare. Extent deține auditul uman; fișierele brute separate rămân doar dacă ajută replay-ul sau diagnosticul dincolo de raport.
+Laboratorul local găzduiește buildurile și colectează PGN, UCI și Extent pe durata analizei. Pentru o problemă activă, comiteți cel mai mic istoric rejucabil, comportamentul așteptat, contraexemplul și recepția oracolului sau raportul din proiect fixat pe sursă. Dovezile de release calificate urmează catalogul edițiilor.
 
-După curățarea laboratorului, o cale absolută veche păstrează proveniența, nu promite că directorul este încă expandat. Consultați README-ul rădăcinii și manifestul arhivei verificate; restaurați originalul selectat prin hash-ul înregistrat. Păstrați verdictul și sursa. Replay-ul unei recepții istorice nu o transformă într-un experiment live nou.
+Folosiți arhivele locale pentru recuperare și comparație istorică. O sarcină nouă cere reproducere pe sursa curentă. Înregistrați selectorul executabil la proprietarul din proiect înainte de a trata observația drept regresie deschisă.
 
 ## Limitele verificării
 
