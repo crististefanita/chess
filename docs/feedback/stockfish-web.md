@@ -14,6 +14,7 @@ Native Hard is a separate opponent. [Hard priorities](hard.md) own its playing-s
 | P1 | Lite quality calibration | Compare independent contexts and sacrifices/recaptures against a separately identified stronger teacher. Preserve CP/mate/WDL disagreements, configuration and uncertainty; package size is not Full-equivalent strength or Native Elo. |
 | P2 | Lifecycle and rendering matrix | Complete RO/EN enlarged-text rotation, open replay restoration and cancellation/restart observations on the identified signed APK and served Web bundle. Components retain their own scope. |
 | P2 | Qualification · replay entry | Move the retained YAML renderer fixture into Android component compatibility. Keep release acceptance on current user entries and Why, with the same provenance negatives; the fixture does not establish a current coaching route. |
+| P2 | Stable coaching navigation | Point the [project introduction](../../README.md) and the [game review guide](../board/game-review.md) straight to the [provider contract](../../web/stockfish.md). Verify both editions lead to the same owner. Keep unfinished coaching and delivery work in this register. |
 
 ## Closure and evidence
 
