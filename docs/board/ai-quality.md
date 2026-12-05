@@ -60,11 +60,7 @@ en passant își păstrează semantica. [Componente diferențiale și invariante
 
 ## Dezvoltarea Nimzo verificată
 
-După `1.d4 Nf6 2.c4 e6 3.Nc3`, teoria jocului știa deja `…Bb4`, iar îndrumarea compara doar `…Nc6` și `…Be7`. Lărgirea listei generice singură a coborât orizontul complet de la H6 la H5 și a fost respinsă. Corecția calificată folosește [repertoriul verificat](../../chess-core/src/main/resources/ai-repertoire.yaml) existent pentru poziția exactă, cu aceeași identitate a rocadei și culorii la mutare, fără bonus pozițional ori replică adversă prestabilită.
-
-La Stockfish 19 rece H17/H19, `…Bb4` pierde 0/0‰ față de căutarea liberă, iar `…Be7` pierde 249,5/249,5‰. Linia publică efectivă este recalculată la H6 în aceeași alocație ordinară de 200k: `…Bb4 Nf3 …Nc6 a3 …Bxc3+ bxc3`. Toate cele șase semimutări ipotetice au faze independente libere/forțate și nicio pierdere stabilă de minimum 150‰; pierderea maximă este 63/63‰ la `a3`. Martorul francez `…Be7` pierde 36/77,5‰ și rămâne legal: nu este o interdicție globală a dezvoltării nebunului. [Contracte native, oracol și domeniu](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
-
-Poziția verificată informează și Game Review, care continuă să evalueze mutarea jucată efectiv prin propria politică. Liniile Franceză/Spaniolă și sacrificiile corecte își păstrează gărzile. Vechiul [scop nativ Nimzo](../../atf-tests/src/test/java/ro/atf/chess/NimzoHintBenchmarkTest.java) trece acum și este acoperit în suita de componente. Recepțiile vechi greșite rămân contraexemple imuabile; erorile ulterioare ale replicilor libere, calibrarea scorului și Elo global sunt obligații separate. Jocul Native alegea deja `…Bb4` aici, deci această corecție nu dovedește creșterea forței de joc.
+Folosiți repertoriul verificat pentru pozițiile exacte cu recomandare calificată. Păstrați legalitatea, culoarea la mutare și drepturile de rocadă în identitatea poziției. Auditați separat decizia adversarului și îndrumarea. [Componente Nimzo și domeniu](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
 
 ## Frontiera căutării și evaluarea schimburilor
 
@@ -178,225 +174,46 @@ mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" 
   bugete. O partidă neterminată contribuie cu un interval, iar Elo relativ se
   raportează împreună cu incertitudinea.
 
-<details>
-<summary><strong>Repere istorice Hard6 și experimente respinse</strong></summary>
+### Diagnosticul deciziei
 
-### Reper Hard6 fără cache exact
-
-Secțiunea păstrează rezultatele Hard6 înaintea cache-ului exact descris mai jos; valorile nu reprezintă comportamentul candidatului live actual.
-
-Hard a păstrat plafonul de 44.000 de noduri, iar Basic și Advanced nu și-au schimbat profunzimea sau bugetul. O probă fără filtrul de stabilitate a coborât Intermezzo la 22/24. Varianta păstrată în candidatul live acceptă rezultatul de la adâncimea 6 numai dacă mutarea lider coincide cu cea de la adâncimea 5; altfel folosește rezultatul complet anterior.
-
-Transferul Hard a trecut podelele înghețate: mat în 1 500/500, mat în 2 300/300, mat în 3 190/200, tactici 87/100, antrenament 40/48 și Intermezzo 24/24. Liga internă a măsurat Hard–Advanced la 20/1/0/3 și Elo pereche central +417 (interval 95% +172…∞), față de reperul anterior 19/1/0/4 și +374. Este o singură ligă internă, cu trei partide neterminate; diferența modestă nu constituie o nouă calibrare Elo.
-
-Ultima calibrare externă Stockfish 19 înaintea probei Hard6 a estimat 1296/1406/1544 pentru Basic/Advanced/Hard, cu intervale empirice largi. Ancorele afișate în aplicație rămân însă cele verificate și guvernate în `game-review.yaml`: 1340/1461/1549, legate de observațiile cu sursa `b5c1ef3`. Nu am transferat calibrarea TMP în aplicație; ratingul Hard6 cere trei sesiuni externe pe același set de 12 deschideri și culori. Proba curentă a rămas offline. Rapoartele Extent și rejucările experimentelor sunt păstrate în TMP, nu sunt artifacte de release.
-
-### A/B offline respinse
-
-PVS aplicat pe toate iterațiile a coborât Mat în 3 la 188/200, sub podeaua 190, și a fost respins fără liga de joc. PVS numai la adâncimea finală a trecut toate podelele, dar liga a rămas 20/1/0/3 și +417, identic cu Hard6 fără PVS; complexitatea în plus nu a adus forță măsurată. LMR pentru mutări liniștite târzii a trecut transferul, dar atât pragul după mutarea a patra, cât și cel după a opta au coborât Hard–Advanced la 19/1/1/3 și +338. Ambele variante LMR sunt respinse. Niciuna nu a fost copiată în codul live; rapoartele sunt în TMP.
-
-Extensia tactică la fiecare frunză a coborât Antrenamentul la 36/48, sub
-pragul 39. Extensia numai din șah a coborât matul în trei la 185/200, iar
-ordonarea killer la 169/200. Aceste variante au fost respinse înaintea ligii.
-
-</details>
-
-- Pentru fiecare dintre cele trei confruntări, liga pornește din 12 deschideri și inversează culorile. Motorul folosește alegerile din aplicație și păstrează istoricul pentru repetiție. Partidele încă active la 160 de semimutări sunt înregistrate ca neterminate. La calcul, fiecare astfel de partidă poate contribui între zero și un punct. Punctul central folosește mijlocul acestui interval. Intervalul empiric de 95% provine din 10.000 de reeșantionări ale perechilor întregi, cu ambele limite pentru partidele neterminate. Diferențele Elo sunt `400 log10(p / (1 − p))`, unde `p` este scorul confruntării. [Setul ligii](../../atf-tests/src/test/resources/ai-league.yaml) · [Metoda perechilor în Fishtest](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html)
-
-- Ancora externă folosește Stockfish 19, `UCI_Elo 1500`, un fir și cererea de 6.000 de noduri pe mutare, cu culorile inversate în aceleași 12 deschideri. Rezultatul este performanța față de această configurație. Stockfish își calibrează opțiunea Elo într-un protocol de timp diferit, iar selecția la putere limitată introduce variație între rulări. [Setul ancorei](../../atf-tests/src/test/resources/ai-anchor.yaml) · [Calibrarea opțiunii Stockfish](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish)
-
-- Folosește căi noi de raport și rejucare în fiecare checkout TMP. [Depozitul Maven privat](../../release-tools/README.md#build-și-comenzi) permite măsurătorilor simultane să citească un cache populat și să instaleze independent artefactele ATF.
-
-```powershell
-mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.league=$leagueTsv" "-Dchess.extent=$leagueHtml"
-mvn @mavenRepo test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish" "-Dchess.anchor=$anchorTsv" "-Dchess.extent=$anchorHtml"
-```
-
-- Extent consemnează rezultatele pe perechi, iar TSV păstrează secvențele UCI integrale. Pentru stil, comparați capturile și șahurile pe mutare, rocadele pe loc de joc și adâncimea medie încheiată. Folosiți aceleași deschideri și același plafon la fiecare comparație.
-
-### Rezultatele ligii interne
-
-- Bilanțurile pereche, intervalele Elo și observațiile de stil din liga internă.
-
-<details>
-<summary><strong>Perechi, condiții și incertitudine</strong></summary>
-
-| Confruntare | V / R / Î / N | Diferență Elo centrală înainte → după | Interval 95% după |
-|---|---:|---:|---:|
-| Advanced – Basic | 19 / 2 / 3 / 0 | +120 → +280 | +154 … +470 |
-| Hard – Advanced | 10 / 11 / 2 / 1 | +232 → +120 | +14 … +211 |
-| Hard – Basic | 19 / 3 / 1 / 1 | +470 → +338 | +120 … +669 |
-
-V, R, Î și N înseamnă victorii, remize, înfrângeri și partide neterminate pentru primul profil. În această ligă, Basic a finalizat în medie adâncimea 3,00, Advanced 3,94 și Hard 4,43. Capturile au reprezentat 20,5%, 23,1% și 24,7% dintre mutările lor. Șahurile au reprezentat 5,9%, 11,9% și 15,1%. Cele 11 remize dintre Hard și Advanced au venit prin repetiție. În Alehină, cu Hard la alb, Stockfish a evaluat la `+8,57` poziția de la începutul ciclului, la semimutarea 36, într-o căutare fără istoricul partidei.
-
-</details>
-
-### Retestarea pentru 0.7.0
-
-- Tag-ul Git păstrează redarea din 0.7.0 și rezultatele pereche.
-
-<details>
-<summary><strong>Ținte și praguri de transfer independent</strong></summary>
-
-| Confruntare | V / R / Î / N | Diferență Elo centrală | Interval empiric 95% |
-|---|---:|---:|---:|
-| Advanced – Basic | 19 / 2 / 3 / 0 | +280 | +154 … +470 |
-| Hard – Advanced | 14 / 7 / 2 / 1 | +191 | +104 … +307 |
-| Hard – Basic | 22 / 0 / 1 / 1 | +470 | +191 … ∞ |
-
-Hard a câștigat toate cele opt partide din Pirc și Benoni, din ambele perspective, contra Basic și Advanced. În partida Alehină Hard–Advanced, a jucat `Nc3` după semimutarea 44 și a ieșit din ciclul care ducea anterior la remiză la 52. Stockfish indică +6,71 pentru ieșire, cu istoricul partidei și pierdere WDL de 0‰. Partida a ajuns la plafonul de 160 de semimutări. Stockfish arată −5,19 pentru alb la finalul probei. În partida cu culorile inversate, Hard a câștigat la semimutarea 108. Intrările și procedurile curente ale ligii sunt păstrate împreună cu benchmarkul activ, nu legate de un singur replay arhivat.
-
-</details>
-
-### Conversia avantajului în Alehină
-
-- Controlul istoric compară ieșirea din repetiție și alegerea după rejucarea a 72 de semimutări.
-
-<details>
-<summary><strong>Rezultate pe profil și capitol</strong></summary>
-
-Reluarea istorică oprește partida după 72 de semimutări. Hard juca `Qc5`, către a treia apariție a poziției. Stockfish 19 la adâncimea 13, cu toate mutările precedente, dă 0,00 pentru `Qc5`. Cu istoricul în căutare, Hard alege `Qxf6+`: +6,62 în căutarea restrânsă, față de +7,11 pentru aceeași mutare în căutarea liberă. Pierderea WDL este 0‰. Hard finalizează adâncimea 5 în 12.557 de noduri suplimentare, sub plafonul neschimbat de 44.000. [Poziția și mutările de control](../../atf-tests/src/test/resources/alekhine-conversion.yaml)
-
-Din deschiderea inițială, Hard alb joacă `Nf4` după semimutarea 44 și câștigă la 153. Din poziția istorică de la 72, după schimbul damelor, Hard ajunge la plafon cu −0,29 pentru alb. Această probă păstrează apărarea Advanced și același plafon de 160 de semimutări.
-
-| Liga de antrenament · 72 de partide | V / R / Î / N | Diferență Elo centrală | Interval empiric 95% |
-|---|---:|---:|---:|
-| Advanced – Basic | 19 / 2 / 3 / 0 | +280 | +154 … +470 |
-| Hard – Advanced | 15 / 7 / 2 / 0 | +211 | +137 … +307 |
-| Hard – Basic | 22 / 0 / 1 / 1 | +470 | +191 … ∞ |
-
-Față de 0.7.0, 69 din 72 de partide au același rezultat. Hard transformă în victorii partida neterminată din Alehină și remiza din Gambitul regelui. Victoria Hard alb din Benoni modern devine remiză: la prima divergență, după 112 de semimutări, Stockfish evaluează noul `Kf4` la 0,00 și fostul `Kf6` la −1,75. Singura partidă rămasă la plafon este Petroff Hard–Basic, cu aceeași secvență ca înainte. Adâncimile medii finalizate sunt 3,00, 3,94 și 4,43 pentru Basic, Advanced și Hard.
-
-#### Rejucarea finalului de turnuri
-
-`RookEndgameHistoryTest` reconstruiește aceeași partidă completă până la semimutările 96, 108 și 112. Cazul de la 108 separă evaluarea numai după tablă de evaluarea cu istoricul păstrat: fără istoric, `a7a8` duce în linia de remiză; cu istoricul, Hard evită repetiția și joacă `h2h4`.
-
-Pentru comparație independentă, trimiteți istoricul integral la Stockfish prin `position startpos moves ...` și evaluați mutările restrânse la adâncimea 13. Același fixture și aceeași comandă se folosesc pentru fiecare versiune.
-
-```text
-f5f6 g7f6 g1f1 a7a5 a1b1 b7b5 b1b5 e8d8 e2c3 d8c8 c3e2 a5a4
-b5f5 c8c2 f2f4 c2a2 e2c1 a2d2 f1e1 d2g2 c1d3 f8g7 f5a5 h8e8
-```
-
-| Ply | Hard cu istoric | Stockfish 19, d13 | Pierdere așteptată | Noduri Hard |
-|---:|---|---|---:|---:|
-| 96 | `Kf1` | `Kf1`, +2,86 | 0‰ | 39.504 |
-| 108 | `h2h4` | `h1g1`, +5,38; `h2h4`, +4,08 | 0‰ | 41.376 |
-| 112 | `a7a8` | `d3e1`, +2,63; `a7a8`, +2,40 | 0‰ | 8.045 |
-
-La 108, Stockfish evaluează `a7a8` la 500‰, iar `h1g1` la 1.000‰. Cheia de repetare include tabla, partea la mutare, drepturile de rocadă și doar un en passant legal. Cheia transpoziției păstrează și traseul căutării, astfel încât o valoare cu repetiție să nu fie reutilizată pe un traseu diferit. Toate cele trei decizii respectă limita Hard; profilurile Basic, Advanced și Indiciu nu folosesc această cale.
-
-Verificarea acoperă regresia istorică și setul fix de 10 poziții Stockfish. Nu recalibrați Elo-ul Hard din aceste trei poziții: comparația de ligă completă rămâne necesară pentru o nouă estimare. [Următorul control](../feedback/README.md)
-
-#### Transferul Hard către colecția de quest-uri
-
-`HardQuestTransferBenchmarkTest` măsoară mutarea aleasă de adversarul Hard
-pe catalogul încărcat la execuție. La mat se verifică prima cheie; la
-exercițiile materiale, soluția catalogului. Pragul de Antrenament tactic
-folosește lotul fix `training-001`–`training-048`; Extent afișează și totalul
-capitolului activ. [Praguri](../../atf-tests/src/test/resources/hard-quest-transfer.yaml)
-
-Rezultatele de mai jos sunt reperul istoric al experimentului de ordonare,
-anterior catalogului și politicii actuale.
-
-| Capitol | Rezolvat de Hard |
-|---|---:|
-| Mat în 1 | 500 / 500 |
-| Mat în 2 | 300 / 300 |
-| Mat în 3 | 190 / 200 |
-| Tactici | 86 / 100 |
-| Antrenament | 39 / 48 |
-| Intermezzo | 24 / 24 |
-
-Ordonarea șahurilor la rădăcina căutării Hard ridică transferul M3 de la 172 la 190 fără creșterea plafonului de noduri. Rămân 10 poziții M3, 14 tactice și 9 de antrenament de diagnosticat. Testul păstrează podelele de regresie în suita benchmark și publică nodurile, adâncimea și exemplele ratate în Extent.
-
-#### Liga paralelă și reglajul ordonării șahurilor
-
-Pe 12 noiembrie 2026, am comparat bonusurile 5.000 și 10.000 pe aceleași 72 de partide, cu cel mult trei workeri, aceleași deschideri, culori și bugete. Ambele rulări au trecut, iar fiecare partidă s-a rejucat din checkpoint.
-
-| Bonus | Hard–Advanced V / R / Î / N | Elo central | Interval 95% | Hard–Basic V / R / Î / N | Noduri Hard / tură |
-|---:|---:|---:|---:|---:|---:|
-| 5.000 | 19 / 2 / 1 / 2 | +338 | +154 … ∞ | 22 / 1 / 1 / 0 | 29.891 |
-| 10.000 | 19 / 2 / 2 / 1 | +307 | +154 … +669 | 22 / 1 / 1 / 0 | 29.518 |
-
-Advanced–Basic a rămas identic la 18 / 3 / 3 / 0 și +255 Elo, cu intervalul +137…+417. Între 5.000 și 10.000 s-a schimbat rezultatul unei singure partide: Vienna, Advanced cu albele contra Hard cu negrele, s-a încheiat cu victorie albă în loc să rămână neterminată la plafon. Stockfish 19 la adâncimea 13 a evaluat prima divergență `e8g8`→`f5c2` la −915→−926 cp; pierderea WDL a rămas 0‰ pentru ambele alegeri. Așadar liga nu demonstrează o creștere Elo la 10.000; poziția era deja pierdută pentru Hard, iar intervalele sunt largi.
-
-Am ales 10.000 pentru câștigul măsurat în colecția de quest-uri: Mat în 3 a urcat la 172/200 față de 170/200 la 5.000, celelalte capitole nu au scăzut, iar media ponderată a nodurilor pe toate cele 1.172 de poziții a coborât cu 16,6%, de la aproximativ 7.554 la 6.299. Setul fix de 10 poziții Stockfish a rămas 10/10, cu pierdere WDL 0‰ pentru Hard. Aceste rezultate nu justifică recalibrarea Elo-ului. Extensia tactică globală și varianta limitată la poziții în șah au fost respinse: prima a coborât Antrenamentul la 35/48 și a încălcat porțile Stockfish, iar a doua Matul în 3 la 166/200. Rapoartele Extent și TSV rămân în TMP.
-
-Am verificat și bonusuri de 15.000 și 20.000 pe aceleași 1.172 de quest-uri și pe poarta Stockfish. Ambele au păstrat aceleași rezultate ca 10.000 în toate capitolele și 10/10 contra Stockfish; media ponderată a scăzut doar la aproximativ 6.255 și 6.254 de noduri, sub 1% față de 10.000. Nu există câștig de transfer care să justifice bonusul mai mare, deci plafonul și valoarea de 10.000 rămân. Măsurătorile de timp din rulările concurente nu sunt folosite pentru comparație.
-
-Am testat separat ordonarea mutărilor la rădăcină: Hard caută mai întâi șahurile și păstrează ordinea evaluării în interiorul grupurilor de șah și non-șah. Basic, Advanced, Indiciul, repertoriul și finalurile speciale de turnuri nu intră pe această cale. Pe toate quest-urile, M3 a urcat la 190/200, Antrenamentul a rămas 39/48, iar celelalte capitole nu s-au schimbat; media ponderată a nodurilor a coborât de la 6.299 la aproximativ 5.703. Setul Stockfish a rămas 10/10.
-
-Liga pereche de 72 de partide a păstrat scorul Hard–Basic la 22/1/1/0 și Advanced–Basic la 18/3/3/0. Hard–Advanced a trecut de la 19/2/2/1, +307 Elo, la 19/3/1/1, +338 Elo; o victorie a albului în Vienna, cu Hard negru, s-a transformat în remiză prin repetiție. Intervalele 95% se suprapun larg (+154…+669 față de +191…+669), deci rezultatul susține lipsa unei regresii în eșantion, nu o creștere Elo confirmată. Media Hard a coborât de la 29.518 la 29.305 noduri pe tură.
-
-O sortare mai agresivă a tuturor mutărilor rădăcină după capturi și activitate a dat tot 190/200 la M3, dar Hard–Advanced a scăzut la 14/6/2/2 (+191 Elo central). Am respins-o; câștigul la puzzle-uri nu justifică o slăbire în joc. Estimările absolute Elo se actualizează doar după cele trei sesiuni Stockfish 19 descrise mai jos.
-
-</details>
+Comparați rădăcinile legale la același orizont, buget și cache. Calculați diferența de scor așteptat prin interogări Stockfish la rece, H17/H19. Numărați comparațiile încheiate și păstrați diferența dintre o limită tipizată și un scor exact. [Procedura de diagnostic Native](../testing/native-diagnostics.md)
 
 ### Rezultatele ancorei externe
 
-- Reperul extern măsoară performanța în configurația Stockfish documentată.
+Pentru o estimare nouă, puneți motorul Native curent să joace contra unei configurații Stockfish fixate. Înghețați executabilul, nivelul, bugetul de noduri, plafonul de joc și familiile noi înainte de sesiune. Inversați culorile în fiecare pereche.
 
-<details>
-<summary><strong>Condiții Stockfish, estimări și limite</strong></summary>
-
-Pe sursa ediției 0.9.0, trei sesiuni au folosit aceleași 12 poziții și culorile inversate, câte 24 de partide pe profil în fiecare sesiune. Stockfish 19 a rămas la `UCI_Elo 1500`, 6.000 de noduri cerute pe mutare și un fir. Plafonul a rămas la 160 de semimutări, iar profilurile Chess și-au păstrat bugetele.
-
-| Profil | V / R / Î / N | Estimare în protocol | Interval empiric 95% | Estimări pe sesiuni |
-|---|---:|---:|---:|---:|
-| Basic | 12 / 2 / 43 / 15 | 1340 | 1139–1481 | 1380 / 1328 / 1309 |
-| Advanced | 16 / 2 / 24 / 30 | 1461 | 1183–1684 | 1471 / 1411 / 1500 |
-| Hard | 31 / 1 / 21 / 19 | 1549 | 1369–1739 | 1573 / 1573 / 1500 |
-
-Din cele 216 partide, 64 au rămas active la plafon. Fiecare contribuie cu un interval de scor între zero și un punct. Calculul agregă cele trei perechi ale fiecărei deschideri înaintea celor 10.000 de reeșantionări. Deschiderea rămâne unitatea independentă. Hard conduce la estimarea centrală, iar intervalele celor trei profiluri se suprapun. `GameReviewGovernanceTest` recalculează toate cele trei repere folosite în aplicație. [Rezultatele perechilor și proveniența](../../atf-tests/src/test/resources/ai-anchor-observations.yaml)
-
-În cele trei sesiuni istorice, Advanced a ajuns la plafon în cinci dintre cele șase partide Benoni modern. Stockfish 19 la adâncimea 13 a estimat 0‰ pentru Advanced la pozițiile finale ale celor cinci, inclusiv două poziții cu mat forțat. În calculul ancorei, toate cinci păstrează intervalul de partidă neterminată.
-
-Reevaluarea istoricului complet din aceste sesiuni și din sesiunea de după corecția Alehină a găsit prima pierdere majoră a negrului la semimutarea 10. `…Ng4` a pierdut 335‰ în toate cele patru față de `…d6`. Cu albul, prima pierdere a apărut la semimutarea 11 după `…g6`, `…Na6` sau `…h6`, cu 379‰, 285‰ și 173‰. Repertoriul Advanced folosește `…d6`, `d6` după `…g6` și `e4` după `…Na6` sau `…h6`. Regulile se potrivesc pe poziția exactă și păstrează bugetul Advanced. [Replici și niveluri](../../chess-core/src/main/resources/ai-repertoire.yaml)
-
-Pentru reproducere, folosiți o copie TMP și trei căi noi pentru TSV și Extent. Fiecare execuție validează perechile și reia toate mutările până la rezultatul înregistrat.
-
-```powershell
-foreach ($index in 1..3) {
-    mvn -B -ntp test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish" `
-        "-Dchess.anchor=$scratch/anchor-$index.tsv" "-Dchess.extent=$scratch/anchor-$index.html"
-    if ($LASTEXITCODE) { throw "Sesiunea $index a eșuat" }
-}
+```mermaid
+flowchart LR
+    accTitle: Calibrarea Native Hard
+    accDescr: Un lot înghețat de poziții și un plan de partide pereche verifică separat transferul deciziilor și forța de joc.
+    A["Native curent și Stockfish fixat"] -->|îngheață| B["Poziții și deschideri pereche"]
+    B -->|verifică| C["Auditul deciziilor la H17 și H19"]
+    B -->|rulează| D["Partide pereche în ambele culori"]
+    D -->|estimează| E["Elo relativ și incertitudine"]
 ```
 
-Retestarea anterioară după corecția Alehină a acoperit 72 de partide.
+<details>
+<summary><strong>Legendă — decizii, partide și calibrare</strong></summary>
 
-| Profil | V / R / Î / N | Performanță centrală în protocol | Interval empiric 95% |
-|---|---:|---:|---:|
-| Basic | 2 / 0 / 17 / 5 | 1245 | −∞ … 1442 |
-| Advanced | 11 / 1 / 8 / 4 | 1544 | 1346 … 1755 |
-| Hard | 6 / 0 / 14 / 4 | 1380 | 1083 … 1558 |
-
-Au rămas 13 partide la plafon. Advanced are cea mai mare estimare centrală contra configurației Stockfish, iar Hard conduce liga directă. Intervalele ancorei se suprapun; ordinea estimărilor nu stabilește ordinea absolută a profilurilor.
-
-Prima măsurare, păstrată ca reper:
-
-| Profil | V / R / Î / N | Performanță centrală în protocol | Interval empiric 95% |
-|---|---:|---:|---:|
-| Basic | 6 / 0 / 13 / 5 | 1396 | 1083 … 1589 |
-| Advanced | 8 / 0 / 8 / 8 | 1500 | 1162 … 1732 |
-| Hard | 5 / 0 / 11 / 8 | 1411 | 955 … 1654 |
-
-În prima măsurare, 21 dintre cele 72 de partide au rămas active la plafon. Variația între rulări apare și la Basic și Advanced, ale căror reguli de căutare au rămas aceleași. Pentru o comparație între versiuni, păstrați bugetul și plafonul și repetați perechile în mai multe sesiuni.
-
-#### Calibrare exploratorie a ordonării șahurilor · 12 noiembrie 2026
-
-Am rulat trei sesiuni noi pe candidatul local cu prioritate stabilă pentru șahuri la rădăcina căutării Hard. Stockfish 19 a folosit `UCI_Elo 1500`, cererea de 6.000 de noduri pe mutare și un fir; fiecare profil a jucat 72 de partide pe aceleași 12 deschideri, cu ambele culori. Limita de 160 de semimutări și bugetele profilurilor au rămas neschimbate. Hash-ul executabilului Stockfish a corespuns ancorei.
-
-| Profil | V / R / Î / N | Elo estimat | Interval pereche 95% |
-|---|---:|---:|---:|
-| Basic | 7 / 0 / 56 / 9 | 1212 | 1008–1369 |
-| Advanced | 23 / 0 / 30 / 19 | 1466 | 1237–1654 |
-| Hard | 34 / 0 / 23 / 15 | 1553 | 1411–1718 |
-
-Intervalul reeșantionează cele 12 deschideri ca unități independente și tratează fiecare partidă neterminată ca scor între zero și un punct. Rulările au generat rapoarte Extent și TSV în TMP; fixture-ul, pragurile și bugetele nu s-au schimbat. Aceste valori descriu candidatul din copia locală, nu sunt promovate în `game-review.yaml` sau `ai-anchor-observations.yaml`: codul nu are încă un commit de proveniență pentru această calibrare. Intervalele sunt largi și se suprapun, deci rezultatul nu dovedește o creștere Elo și nici o separare statistică sigură între niveluri. Recalibrarea guvernată se face după fixarea sursei într-un commit și păstrarea hash-urilor rapoartelor.
+- Auditul măsoară completarea căutării și pierderea de scor așteptat pe aceeași poziție.
+- Partidele folosesc același start în ambele culori. Intervalul reeșantionează perechi întregi.
+- O partidă neterminată contribuie cu un interval de scor. Proba de observație lasă ratingul aplicației neschimbat.
 
 </details>
+
+| Scop | Metodă și dovezi |
+|---|---|
+| Înțelegerea căutării | Rețineți rădăcina aleasă, adâncimea încheiată, vizitele taxate și prima replică ce schimbă evaluarea. [Componente](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java) |
+| Observarea forței curente | Păstrați rezultatele originale și raportați Elo relativ, intervalul și sensibilitatea la neterminate. [Calibrarea pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo) |
+| Reproducerea reperului aplicației | Folosiți ancorele versionate și recepțiile lor originale. [Fixture-ul ancorei](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Analiza partidei](game-review.md) |
+
+Într-un checkout extern curat, setați calea executabilului fixat în `$stockfish` și alegeți un director de rezultate gol, `$study`. Selectorul rulează perechile configurate și scrie rezultatul lângă Extent.
+
+```powershell
+mvn -B -ntp -pl atf-tests -am test `
+    '-Dtest=AiAnchorBenchmarkTest' '-Dsurefire.failIfNoSpecifiedTests=false' `
+    "-Dchess.stockfish=$stockfish" "-Dchess.anchor=$study/anchor.tsv" "-Dchess.extent=$study/anchor.html"
+```
 
 ## Analiza partidei
 
@@ -454,150 +271,19 @@ Când corecția la trei semimutări inversează semnul evaluării de la două, b
 
 </details>
 
-## Rezultatul de referință al primei extinderi
-
-- Prima extindere furnizează valori istorice de control pentru cele patru profiluri.
-
-<details>
-<summary><strong>Prima extindere pe lot și profil</strong></summary>
-
-| Profil | Aceeași mutare ca Stockfish, înainte / după | Pierdere medie, înainte / după | Pierderi mari, înainte / după |
-|---|---:|---:|---:|
-| Basic | 5 / 6 din 10 | 202,7‰ / 202,4‰ | 2 / 2 |
-| Advanced | 7 / 7 din 10 | 2,7‰ / 14,1‰ | 0 / 0 |
-| Hard | 7 / 8 din 10 | 2,7‰ / 11,7‰ | 0 / 0 |
-| Indiciu | 7 / 8 din 10 | 20,2‰ / 2,4‰ | 1 / 0 |
-
-După calibrarea Hard, pierderea medie a acestui profil pe suita mixtă a scăzut de la 11,7‰ la 0‰. Regresia tactică din Siciliană păstrează `Nxe5` la Hard și la indiciu. Acest caz folosește altă poziție decât lecția Najdorf. Pragurile ambelor suite au rămas aceleași.
-
-</details>
-
 ## Cache exact pentru Hard
 
-- Hard reutilizează liniile căutate complet, în limita capacității configurate.
+Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de la rădăcină, obiectivul și modul de extensie. Păstrați pătratul țintă când recaptura are țintă fixată. O citire din cache consumă în continuare o vizită. [Componente de recaptură și întrerupere](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
 
-<details>
-<summary><strong>Politica și măsurătorile cache-ului exact</strong></summary>
-
-Am activat reutilizarea liniilor căutate complet numai pe calea adversarului Hard. Intrarea este cheia poziției (inclusiv partea la mutare, rocada și captura en passant legală), semimutările rămase, distanța față de rădăcină, obiectivul evaluării și extensia tactică. Păstrarea distanței evită reutilizarea unui scor de mat cu altă valoare. Cache-ul acceptă numai rezultate exacte; o întrerupere alpha-beta sau un rezultat incomplet nu poate deveni oracol pentru o altă ramură. Căutările Basic, Advanced, indiciul, bara și analiza de partidă rămân pe calea existentă.
-
-Capacitatea este configurabilă în `match-ai.yaml`: 500 de intrări la 1.000 de noduri Hard suplimentare, cu plafon de 50.000. La bugetul actual de 44.000 rezultă maximum 22.000 de intrări. Am comparat și plafonul de 44.000; acesta nu a îmbunătățit rata la quest-uri sau liga, așa că păstrăm varianta cu memorie mai mică.
-
-Am rulat aceeași ligă pe 12 deschideri noi, ambele culori, 24 de partide pentru fiecare pereche de profiluri, în copii TMP cu cod Hard6 identic în afara cache-ului. Advanced–Basic a rămas 16/7/1/0 în ambele. Hard6 față de Hard6+cache a fost:
-
-| Pereche | Hard6 de referință | Hard6 cu cache exact | Estimare internă centrală |
-|---|---:|---:|---:|
-| Hard–Basic | 20/3/1/0 | 22/1/1/0 | +374 → +470 |
-| Hard–Advanced | 21/1/0/2 | 23/1/0/0 | +470 → +669 |
-
-Aceste conversii sunt doar scoruri relative în liga Chess și nu reprezintă Elo extern. Pe setul înghețat existent, câștigul a fost mai mic: o remiză a devenit victorie în Hard–Advanced. Podelele de transfer au rămas neschimbate: M1 500/500, M2 300/300, M3 194/200, tactici 87/100, antrenament 39/48 și Intermezzo 24/24. Testul de guvernanță verifică factorul, plafonul, dezactivarea și respinge valorile din afara intervalului.
-
-[Terminologia oficială Stockfish despre transpoziții și căutare](https://official-stockfish.github.io/docs/stockfish-wiki/Terminology.html) explică rolul tabelului de transpoziții în reutilizarea pozițiilor. Documentația nu oferă o creștere Elo garantată pentru această implementare.
-
-Reperele configurate în aplicație provin din sursa anterioară căutării Hard6. Verificarea plafonului Advanced și a progresului Hard folosește partide cu executabilul Stockfish 19 local, identificat prin amprenta din `ai-anchor-observations.yaml`. Estimările depind de adversar, buget și protocol. [Calibrarea UCI Elo în Stockfish](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish)
-
-</details>
-
-### Prototip local de limite alpha-beta · neintegrat
-
-- Prototipul a ratat paritatea la mat în trei și a rămas în afara aplicației.
-
-<details>
-<summary><strong>Partide pereche și probe de conversie</strong></summary>
-
-Datele de mai jos descriu un prototip rulat separat în TMP, nu codul candidatului. Aplicația păstrează exclusiv linii exacte; nu memorează și nu reutilizează limite alpha-beta. Prototipul nu a fost promovat deoarece reducerea nodurilor la Mat în doi a venit cu o poziție mai puțin rezolvată la Mat în trei. Nu prezentați rezultatele sale drept comportament livrat.
-
-Primul prototip păstrează adâncimea și distanța de la rădăcină în cheie. O limită inferioară se poate reutiliza dacă atinge beta, iar o limită superioară dacă este cel mult alpha. La nivelul care întoarce variantele către rădăcină se reutilizează numai linii exacte. Proba diferențială a verificat 60 de cazuri cu ferestre înguste, reutilizare și revenire la fereastră completă. Scorul final a coincis cu cel calculat fără cache. [Implementarea de referință Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
-
-Cu 44.000 de noduri și 22.000 de intrări, prototipul a trecut pragurile de transfer. Mat în două a rămas la 300/300, cu o medie de 12.430 de noduri față de 13.377. Mat în trei a coborât de la 194 la 193/200. Tactica a rămas la 87/100, antrenamentul la 39/48 și Intermezzo la 24/24.
-
-În primele cinci înfrângeri din prima serie de calibrare, prima pierdere majoră identificată de Stockfish la adâncimea 12 a apărut la semimutările 10, 13, 34, 17 și 16. Hard consumase toate cele 44.000 de noduri în fiecare poziție. Cazul cel mai sever din eșantion a fost Gambitul Regelui cu negrul la semimutarea 16. Stockfish a dat `d7d5` la +91 cp și mutarea Hard `d7d6` la −339 cp.
-
-În duelul cu versiunea live, prototipul a obținut 11 victorii, 4 remize și 9 înfrângeri în 24 de partide, cu culori inversate și plafon de 160 de semimutări. Estimarea diferenței este +29 Elo, cu interval de 95% între −58 și +120. Ordonarea după mutarea memorată la aceeași adâncime a produs un fișier de rejucare identic. Preluarea ordinii din iterația anterioară a trecut pragurile de transfer, dar a crescut media la Mat în trei de la 13.705 la 14.573 de noduri față de prototipul cu limite.
-
-</details>
+O limită inferioară poate tăia dacă atinge beta. O limită superioară poate tăia dacă este cel mult alfa. Cache-ul încălzit trebuie să reproducă scorul și linia legală ale ferestrei complete. O ramură întreruptă nu contribuie cu valoare exactă sau cu o iterație încheiată. [Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ### Calibrarea versiunii live
 
-- Calibrarea externă consemnează sursa, distribuția rezultatelor și incertitudinea.
-
-<details>
-<summary><strong>Verificări la același orizont al rădăcinii</strong></summary>
-
-Sursa `0e6a62f` a jucat 216 partide în trei serii, cu Stockfish 19 la `UCI_Elo 1500`, un fir, 6.000 de noduri cerute pe mutare și maximum 160 de semimutări. Am folosit cele 12 deschideri din protocolul de calibrare și am inversat culorile. Intervalele de 95% reeșantionează deschiderile, iar partidele active la plafon contribuie între zero și un punct.
-
-| Profil | Victorii / remize / înfrângeri / neterminate | Elo estimat | Interval 95% |
-|---|---:|---:|---:|
-| Basic | 7 / 1 / 49 / 15 | 1268 | 922–1442 |
-| Advanced | 23 / 3 / 30 / 16 | 1466 | 1316–1615 |
-| Hard | 30 / 2 / 23 / 17 | 1534 | 1396–1672 |
-
-Advanced cu 10.000 de noduri suplimentare și patru semimutări a jucat încă 72 de partide după același protocol. A obținut 19 victorii, 3 remize, 35 înfrângeri și 15 partide neterminate. Estimarea centrală a coborât de la 1466 la 1421, cu intervalul 1245–1553. În suita de zece poziții, pierderea medie Advanced a rămas la 14,1‰ și au existat zero pierderi majore. Estimarea centrală este sub plafonul cerut de 1450, iar intervalul încă îl traversează.
-
-</details>
-
-### Captura de la capătul căutării Hard
-
-- Candidatul a îmbunătățit pozițiile tactice fixe, iar partidele pereche i-au măsurat impactul mai larg.
-
-<details>
-<summary><strong>Acoperirea și verificările candidatului Hard</strong></summary>
-
-În poziția Siciliană din suita fixă, căutarea de patru semimutări alege `Nxe5` și vede replica. La cinci semimutări, caută `Nc3` și mută aceeași captură la capătul variantei. Prototipul a păstrat clasamentul par când liderul la adâncime impară amâna captura până la orizont.
-
-Prototipul a crescut de la 9/10 la 10/10 alegeri identice cu Stockfish. Pierderea medie a scăzut de la 45,9‰ la 0‰, iar scorurile din cele 1.172 de probleme au rămas la 500/500, 300/300, 194/200, 87/100, 39/48 și 24/24. În duelul cu versiunea live a înregistrat 8 victorii, 6 remize și 10 înfrângeri. Diferența estimată este −29 Elo, cu interval de 95% între −89 și 0. Contra Stockfish, după 72 de partide, a obținut 1519 Elo (1357–1691) față de 1534 pentru referință. Duelul a dus la retragerea prototipului din codul live.
-
-Comparația indiciului cu Hard pe 12 deschideri are o diferență cumulată de 281‰ față de 257‰. În Catalană, indiciul alege `c4d5` cu o pierdere de 49‰, iar Hard alege `b1c3` cu 25‰.
-
-</details>
-
-### Matul demonstrat și reutilizarea pozițiilor
-
-- Probele măsoară echivalența mutărilor și costul înainte de acceptarea unei schimbări în căutare.
-
-<details>
-<summary><strong>Praguri și controale istorice</strong></summary>
-
-Acceptarea unui mat demonstrat la ultima adâncime, indiferent de liderul anterior, a păstrat toate scorurile pe probleme. În 24 de partide, fiecare pereche cu culori inversate a produs aceeași secvență de mutări și duelul s-a încheiat cu 9 victorii, 6 remize și 9 înfrângeri. Prototipul rămâne în TMP.
-
-Reutilizarea pozițiilor generate pentru ordonarea șahurilor a păstrat mutarea, adâncimea și nodurile pe 48 de poziții. Medianele au fost 594 și 639 ms față de 535 și 304 ms pentru referință în două rulări alternante. Alte probe rulau pe aceeași mașină, astfel că măsurarea are variație de sarcină. Implementarea cu hărți de poziții a fost respinsă.
-
-</details>
-
-### Bugetul experimental de 88.000 de noduri
-
-- Bugetul mai mare rămâne un experiment cu probe separate de forță și latență.
-
-<details>
-<summary><strong>Progresul căutării și lotul de comparație</strong></summary>
-
-La șase semimutări și 88.000 de noduri suplimentare, Hard a obținut 34 de victorii, o remiză, 19 înfrângeri și 18 partide neterminate după 72 de partide contra Stockfish 19. Estimarea este 1573 Elo (1432–1798), față de 1534 (1396–1672) la 44.000. În Mat în trei, rezultatul a crescut de la 194 la 198/200. Celelalte cinci categorii au păstrat scorurile. Media la tactică a crescut de la 29.626 la 45.761 de noduri. Pe zece poziții fixe a rămas aceeași pierdere medie de 45,9‰, cu o pierdere majoră în Siciliană.
-
-Reeșantionarea perechilor după deschidere, cu jumătate de punct pentru partidele neterminate, estimează diferența la +39 Elo, cu interval de 95% între −54 și +132. Pe 48 de poziții, mediana a crescut de la 534 la 916 ms. Perechea de măsurări a rulat pe aceeași mașină, cu duelul JVM activ în fundal.
-
-</details>
+Înghețați sursa de lucru, politica efectivă și executabilul de referință. Măsurați vizitele taxate separat de timpul de execuție. Comparați căutarea fixă cu cea adaptivă înainte de a testa o schimbare de resurse în partide pereche. [Procedura curentă a ancorei](#rezultatele-ancorei-externe)
 
 ## Calibrarea Basic cu adâncime selectivă
 
-- Probele pereche susțin adâncimea selectivă pentru Basic în politica sa curentă de noduri.
-
-<details>
-<summary><strong>Politica de adâncime Basic și controalele</strong></summary>
-
-Am jucat câte 72 de partide per variantă, în trei sesiuni, cu Stockfish 19 la `UCI_Elo 1500` și 6.000 de noduri cerute pe mutare. Am folosit aceleași 12 deschideri cu culori inversate și plafonul de 160 de semimutări. V, R, Î și N înseamnă victorii, remize, înfrângeri și partide neterminate pentru Basic.
-
-| Variantă | V / R / Î / N | Elo estimat | Interval 95% |
-|---|---:|---:|---:|
-| Referință la trei semimutări | 7 / 1 / 49 / 15 | 1268 | 922–1442 |
-| Două semimutări | 3 / 0 / 63 / 6 | 1083 | −∞–1322 |
-| Două semimutări, trei în șah | 4 / 0 / 59 / 9 | 1151 | −∞–1346 |
-| Basic livrat, lotul de referință | 2 / 0 / 63 / 7 | 1067 | −∞–1253 |
-| Basic livrat, 12 deschideri separate | 2 / 1 / 63 / 6 | 1067 | −∞–1245 |
-| Basic livrat, ambele loturi | 4 / 1 / 126 / 13 | 1067 | 638–1225 |
-
-Excepția pentru șah a estimat 1253 Elo pe încă 72 de partide cu 12 deschideri diferite. Două semimutări în toate pozițiile au estimat 1173 Elo pe aceleași deschideri noi, dar testul de conversie a prins un final de turn încheiat fără mat la plafonul de 30 de semimutări. Codul acordă a treia semimutare numai în finalurile elementare cu turnul ori dama contra regelui și trece din nou testele de conversie. Estimarea centrală este sub 1200 în ambele loturi, cu intervale care depășesc 1200. Ratingul istoric din `game-review.yaml` rămâne legat de dovada și commitul său. [Protocolul Stockfish](#calibrarea-versiunii-live)
-
-</details>
+Basic caută două semimutări în poziții obișnuite. Contra unui rege singur, folosiți încă o semimutare pentru conversia elementară cu turn sau damă. Păstrați controalele de mat și pozițiile obișnuite din familii noi la recalibrare. [Configurația căutării](../../chess-core/src/main/resources/match-ai.yaml) · [Protocolul de calibrare](#rezultatele-ancorei-externe)
 
 ## Recaptura Hard la orizont
 

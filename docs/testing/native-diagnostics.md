@@ -44,6 +44,8 @@ Numărați o rădăcină doar după ce căutarea întoarce un scor sau o limită
 
 Calificați separat căutarea fixă și cea adaptivă, cu aceeași capacitate de cache. Verificați ambele culori, familii independente, controalele pentru turn și WDL la rece pentru alegerile schimbate. [Verificare executabilă](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
 
+Când extindeți ordonarea dincolo de predicatul legării, comparați costul aceluiași orizont înainte de a număra rădăcinile câștigate. Testați separat ordinea replicilor, ordinea rădăcinilor și rezerva de buget. Mutarea preferată oferă o informație de ordonare. Căutarea trebuie să dovedească scorul sau limita în fereastra curentă. [Selecția mutărilor în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
+
 ## Oracol independent
 
 Rulați căutări la rece, libere și forțate, pe istoricul exact la fiecare orizont fixat. Înregistrați identitatea motorului, opțiunile, adâncimea atinsă, WDL și linia legală. Un candidat cu acoperire incompletă sau mixtă rămâne necalificat. O pierdere mare cere atingerea pragului stabilit la ambele adâncimi.
