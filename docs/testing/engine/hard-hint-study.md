@@ -24,7 +24,7 @@ Expected score is `W + D/2` in permille for the side to move. Retain raw free an
 
 ## Offline publication
 
-Generate in a clean external checkout under `C:\work\sah`. Pin source, compiled runtime, producer, protocol, YAML and oracle binary before play. Keep source and classes unchanged during generation. After independent replay, retain the expected file digests outside the received bundle.
+Generate in a clean external checkout at an explicit path outside the repository. Pin source, compiled runtime, producer, protocol, YAML and oracle binary before play. Keep source and classes unchanged during generation. After independent replay, retain the expected file digests outside the received bundle.
 
 ```powershell
 $common = @(
@@ -54,11 +54,7 @@ These studies do not estimate Elo or prove optimal play against every defense. U
 
 ## Reference source-qualified collection
 
-The November 18 collection uses producer `e320379212dbb55afb392351da559b1cf949ac4d`: three study games capped at 20 plies, 60 played positions, 83 offered variations and 960 oracle requests. The positions include both native and shadow decisions. At H19, 12 first suggestions, 15 offered variations and 10 opposing PV replies lose at least 150‰. Native choices have three such gaps across all 60 positions, two on its 21 actual turns. Game Review has nine stable classification disagreements across H17/H19.
-
-The quality benchmark therefore fails; the evidence benchmark passes. The live playing engine is unchanged. The applicable native Elo remains 1,507, conservative 95% interval 1,357–1,656, from the separately qualified 100 games. No Elo is inferred from the three unfinished paths.
-
-The historical Chess Lab H6 recapture hint games study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+Read an original collection through its frozen plan, oracle phases and quality verdict. Use project-owned cases to rerun a rule. The [archive admission contract](puzzles/learning-archive.md) defines how to retain a new collection.
 
 ## Follow-up
 
@@ -66,26 +62,12 @@ Keep the corrected Caro–Kann pair before and after `6.e6` as a regression cont
 
 ## Comparing the corrected Caro–Kann hint
 
-The forcing-pawn correction is measured on a paired replay of exactly the same historical moves. Its producer is `5858e65e02b96e15ca8238d1d68cc2db70f2b6d8`; historical opponent replies are explicitly marked as replayed, not new Stockfish games. All sixty native reports and displayed estimates match the reference. Only the public hint after `6.e6` changes.
-
-The new plan contains 954 cold H17/H19 requests covering all played and offered roots, first opposing PV replies and endpoints. Integrity passes; absolute quality remains FAIL with 11/60 deficient leaders, 14/83 deficient offered moves and 10/83 deficient first opposing PV replies. Qualify the targeted improvement and independent transfer separately from that absolute floor. Keep rejected runs, source identity and raw receipts intact. [Extension eligibility](../../board/ai-quality.md#extension-eligibility)
-
-`HintRecaptureRegressionTest` verifies the Caro pair, diagnostic comparison, preview and tap identity, interrupted budgets, exact-cache mode separation and bounded YAML. Disabling the new allowance must reproduce `…fxe6` and fail the target test. New PGN transfer histories are frozen before evaluation, then become regression cases after inspection. A positive hint delta is not a native-game Elo delta. [Components](../../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java)
+Keep the same played history and separate the public hint, manual comparison and native decision. A changed tactical frontier must recompute any exposed score under its new mode. [Mode, budget and continuity checks](../../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java)
 
 ## Italian comparison and new thematic histories
 
-Producer `3b1e7ed1a4f2659b544d29732848d8078c5f3abc` fixes `Nd5/Na4` after `4…Qf6`. Keep the same sixty historical phases for the matched comparison, with native choices and displayed estimates preserved. Record the two additional sixteen-ply branches as fresh thematic studies, not as a replacement baseline or a rating league. Their opening prefixes overlap deliberately; `Na4` is a labeled inferior-prefix counterexample.
-
-All 92 played phases have paired native/hint evidence. The 1190-query raw plan also covers diagnostic comparison roots, with their actual histories and horizons. Source and compiled runtime remain frozen during generation; an independent chess-rules replay verifies every PGN and checkpoint. The integrity report passes. The absolute-quality report still fails: the matched sixty retain 9 large-loss leaders, 12 deficient offers and 9 deficient first opposing replies. New thematic observations are reported separately, without pooling them into an apparent improvement.
-
-`HintQueenRecaptureTest` covers public and manual-board identity, an explicit cold common-horizon comparison, legal and pinned recaptures in both colors, geometric allocation versus legality, exact cache modes, incomplete budgets and a sound queen sacrifice. Setting the existing recapture allowance to zero reproduces `Na4` and genuinely fails the target assertion. No emulator is needed for these search contracts. Validation preserves the small 13.5‰ leader decline and the 322.5‰ improvement; it must not claim zero regressions or exact score calibration. [Scored line continuity](../../board/ai-quality.md#scored-line-continuity) · [Components](../../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java)
+Check legal and pinned recaptures in both colors with a cold common-horizon comparison. Keep a sound sacrifice and an interrupted comparison as controls. [Recapture components](../../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java)
 
 ## Reusing unchanged oracle evidence without relabeling
 
-The Sicilian study captures 100 current native phases: sixty matched checkpoints and two twenty-ply thematic branches. Its producer is `b90f181b707a3a7dd4c67147a31208534b69f0e2`. Each new native record retains its actual actor, checkpoint, source and chain digest. A forced prefix is not presented as Hard's actual choice.
-
-Fifteen phases receive new cold H17/H19 queries; 85 reuse oracle projections only after the complete current entry and played root match the pinned original. Preserve the original oracle run/source, original raw file and independently trusted digest. Validate those raw receipts with their original plan, then match the exact current history, root and horizon through `StockfishStudyAudit.phase`. Never copy an old oracle or native receipt under a new source identity. A changed public suggestion and a foreign history are explicit rejection cases. The study verifies 284 new requests and the original 1190 receipts, without calling them independent samples.
-
-The dedicated study Extent keeps integrity, targeted qualification and absolute quality as distinct outcomes. All 100 phases are projected once, including every offered root, first opposing PV reply, endpoint and diagnostic comparison. It still does not exhaust every deeper defense. The matched quality counts are 8/60, 11/82 and 9/82; the 40 thematic observations are reported separately. Independent PGN replay preserves every move, and actual Game Review retains the previous nine matched classification disagreements. The study publisher remains in the external dossier; the reusable raw validators and functional checks remain in the project. [Preference on exact score ties](../../board/ai-quality.md#preference-on-exact-score-ties)
-
-`HintPinSupportTest` checks an unchanged common H5, nonnumeric tie selection, the sole offered move, comparison/manual-board/tap identity, legal preview, safe and unsafe defenders, both colors, small budgets and precedence of numerical or mating evidence. The original compiled engine must fail the target test with `…Nc6`; other assertions must not be weakened to obtain a green report. Sixty-four preserved transfer outputs are not evidence that the rule activated on new families. [Components](../../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
+Reuse a receipt only when history, root, depth and oracle identity match the current query. Keep the original raw verdict and provenance. Compare separately the hint, preview and manual-board decision when an exact tie changes the order. [Oracle validator](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [Tie controls](../../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)

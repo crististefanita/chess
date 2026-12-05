@@ -36,6 +36,14 @@ flowchart LR
 
 </details>
 
+## Ordering at a shared horizon
+
+At H5, reuse the stored reply to order the first two levels below a root move when the side to move at the root has a knight pinned on the king’s file. Compare the stored reply with the generated legal moves. If there is a match, explore it first. The stored move contributes no score or bound.
+
+Count each root only after its search returns a score or a valid bound. Keep total legal roots and completed comparisons together for each horizon. An early cutoff supplies a typed bound. Budget interruption keeps the last eligible result under the existing stability rule.
+
+Qualify fixed and adaptive search separately at the same cache capacity. Require both colors, independent families, rook controls and cold WDL checks for changed choices. [Executable review](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+
 ## Independent oracle
 
 Use cold free and forced searches of the exact history at each fixed horizon. Record the engine identity, options, reached depth, WDL and legal line. A candidate with missing or mixed coverage stays unqualified. Require the established loss floor at both horizons before calling a decision a large loss.

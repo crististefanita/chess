@@ -75,6 +75,8 @@ For a root comparison at horizon `h`, evaluate all roots under the same extensio
 
 The displayed continuation comes from its own completed score. Its nominal horizon and the length of its legal variation are distinct. Follow [the selection rules](#selective-hint-comparison-and-move-by-move-audit) and [the executable frontier checks](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java).
 
+[Native ordering and diagnostic flow](../testing/native-diagnostics.md#ordering-at-a-shared-horizon)
+
 ## Adaptive foreground budget
 
 `hard-adaptive.yaml` configures a base allowance of 100,000 and a maximum of
@@ -130,83 +132,19 @@ Assess a root using fresh free and forced oracle phases on the same position, pe
 
 ## First move-by-move collection
 
-Historical study `opening-hints-v1` has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
-
-The H17/H19 audit separates the first recommendation from the deliberately played rank. It finds five leader decisions with at least 150‰ expected-score loss at H19. One deliberately selected `Bg5` loses 484.5‰ while that position's leader loses 9‰. Neither number establishes an Elo rating. The first collection remains immutable when later algorithms are evaluated.
-
-| Control | Actual API and allowance | Chosen root, SF H19 | Verified alternative, SF H19 |
-|---|---|---|---|
-| Italian decision 5 | Hint, 100k in the path; same root at 200k | `…Bxf2+`, −311 cp / 0‰ | `…Qg6`, −49 cp / 444‰ |
-| Same full position | Actual Hard, 100k additional nodes | `…Na5`, −120 cp / 155.5‰ | `…Qg6`, −49 cp / 444‰ |
-| Italian decision 3 | Hint, 200k | `…Qd6`, −379 cp / 0‰ | `…Qd8`, −197 cp / 10‰ |
-
-The Italian losses also reproduce on the prior engine. After the bishop capture, `Kxf2 …Qc5+ d4` is a real defense and the later knight fork matters. The hint's shallow credit and shortlist are distinct from the actual foreground Hard decision. In the matched White Caro–Kann grid after `…d5`, selected depths are H5/H5/H4 at 50k/100k/200k. A larger allowance therefore does not imply a deeper selected result or a stronger move. These are explicit follow-up cases, not a passed global-strength gate.
-
-The first three Italian probes were rejected before the credit correction documented below; these historical results belong to source `a7e71d9`. The independent foreground Hard check preserved the move and depth on all 24 v1 histories against the prior engine. Five node costs changed, including two reserve uses from 100k to 200k. This sample establishes neither identical cost nor an Elo gain.
-
-<details>
-<summary><strong>Rejected Italian probes and the retained contract</strong></summary>
-
-| Probe | Local result | Reason for rejection |
-|---|---|---|
-| V1 · raw credit filtering and removal of H2 fallback | S5 reaches `…Qg6` | Sicilian S7 changes `N1c3` to `Bg5`, SF H19 499.5‰ to 24‰; the Italian S1 200k control changes `…Nge7` to `…Qf6`, 243.5‰ to 26.5‰ |
-| V2 · restore H3 and book fallback | Preserves Sicilian S7 | Still regresses the Italian S1 control |
-| V3 · retain the raw eligible domain before credit pruning | Retains the relevant alternative | Cannot complete H4 within the 50k seed; S5 falls back to H3 and `…Bxf2+`; 78/79 component gate fails |
-
-The rejected probes showed that broad filtering can starve the seed or regress another leader. The correction below separates the refuted material offer from a balanced exchange and retains diagnostic challengers. Actual Hard `…Na5` remains a separate P1. Old receipts and sound-sacrifice controls remain evidence, never runtime FEN bans or automatic training labels. [Frozen controls](../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
-
-</details>
-
-[Audit protocol](../testing/engine/hint-audit.md) · [Open algorithm feedback](../feedback/README.md)
-
+Compare the chosen root, the first opposing reply and the endpoint separately. Preserve the actual played rank, original history and both cold oracle phases. A fixed-position comparison measures decision quality. A paired game sample measures playing strength. [Audit procedure](../testing/engine/hint-audit.md)
 
 ## Italian credit correction and native Hard calibration
 
-Earlier-horizon credit cannot sustain an immediate material offer contradicted by raw H4 evidence. Search retains the exact values and bounds observed before credit pruning; it does not add another search. Only a credit-backed incumbent offering net material outside the raw window is demoted. The balanced `…Bxb5` exchange and still-uncertain historical challengers remain available. Public suggestions stay distinct from comparison candidates. Fallback scores exclude ordering credit; preference can use evidence from other horizons and does not promise numeric sorting by those raw scores.
+Earlier-horizon credit can nominate a candidate. Demote a material offer when its raw completed score leaves the admissible window. Keep balanced exchanges and challengers whose bounds leave the outcome open. [Credit and sound-sacrifice checks](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
 
-At Italian S5 the 200k hint recommends only `…Qg6`. Cold Stockfish 19 with free replies confirms at H19 `…Bxf2+` −311 cp / 0‰, `…Qg6` −49 cp / 444‰ and `…Nge7` −169 cp / 30.5‰. H17 preserves the order. In the distinct Traxler context the same `…Bxf2+` remains Stockfish's free leader at H17/H19 and Chess preserves it; non-mating sacrifices are not banned. The color-inverted Italian position retains the `Qg3` defense.
-
-Among 44 identical-position, identical-budget hint requests, only the Italian S5 leader changes. Sicilian and Caro–Kann leaders stay unchanged; four new histories retain their leaders and alternatives. All 24 compared native Hard decisions keep move, depth and nodes. These samples do not qualify every offered alternative: Sicilian `Bg5` remains open. [Credit regressions](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
-
-The November 18 calibration uses source `772251450f5d8cf337f8f31c18734f5601043e8d`, 50 paired starts and 100 games against Stockfish 19 `UCI_Elo 1500`, one thread and 6,000 requested nodes. Each of the 12,522 played plies has the actual native Hard analysis: 1,600 prefixes, 5,462 Hard turns and 5,460 before Stockfish replies. Independent PGN/JSONL replay and the Extent publisher verify the whole sample.
-
-| Profile | W / D / L / unfinished | Central local Elo | Conservative 95% interval | Unfinished all lost / won |
-|---|---|---|---|---|
-| Native adaptive Hard 100k–200k | 39 / 3 / 37 / 21 | 1,507 | 1,357–1,656 | 1,433 / 1,581 |
-
-The bootstrap uses openings as units with 20,000 samples. The cap is 220 plies; unfinished games remain distinct from draws. The difference from the configured anchor is +7 Elo, interval −143…+156. This is not a human rating or evidence of improvement over the previous Hard: the correction concerns hints and the native decision algorithm is unchanged. The app's anchors retain their governed evidence.
-
-The historical Chess Lab Italian calibration study (2026-11-17) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
-
+Calibrate the foreground opponent through the actual playing route and pair both colors under a fixed configuration. Keep unfinished outcomes visible and separate from draws. [League protocol](../testing/hard-ab-elo.md)
 
 ## Native frontier study and quest audit
 
-On November 18 source `6d14986` retains `…Na5` at H5 and 100k. Its native line `…Na5 Nb5 …Qc6 Nxe5 …Nxc4` stops before `Nxc6`, winning the queen. Stockfish H19 confirms +867 cp / 1,000‰ for `Nxc6`, but −545 cp / 0‰ for the tempting check `Nxc7+`. Immediately after `…Na5`, the quiet defense `Be2` gives White 912‰ against 478.5‰ for `Nb5`. The first capture or check does not certify the best reply.
+A quiet defense can invalidate an apparently forcing line before the first capture. An exchange may also continue beyond the printed line. Verify the legal alternatives and the exchange at the same horizon with one shared allowance. An isolated root probe diagnoses the line only. [Executable oracle witnesses](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
 
-Separate H6 root probes score `…Na5 −154 cp` and `…Qg6 −170 cp`, both exact. Each probe has its own 200k ceiling without previous iterations; this is not a complete decision at that cost. After their continuations, Stockfish H19 finds favorable `…Qxe5` and `…Nxe5` recaptures at +306 and +493 cp for Black. The pair therefore retains an evaluation error and unresolved exchange beyond root coverage alone.
-
-| Experimental probe | Italian result | Verification | Verdict |
-|---|---|---|---|
-| Uniform two-ply tactical frontier | `…Qg6`, completed H4 and 200k | 83/87 components; three H19 losses of at least 150‰ across 32 families | Rejected |
-| Same frontier with an even-horizon guard | Same focal H4 result | Local ablation without separate transfer qualification | Experimental |
-| Frontier only for a legal queen capture | Reintroduces `…Bxf2+`, H5 and 200k | The oracle still refutes the offer | Rejected at the focus case |
-
-The upstream implementation distinguishes stand-pat evaluation from check evasions and filters captures with static exchange evaluation. Treat these as separate hypotheses without copying numeric thresholds. [Stockfish 19 tactical search](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp#L1484-L1687)
-
-The 32 families come from archived games, not globally unseen games. Positions were fixed before candidate comparison and oracle grading. At H19 the 15 changed choices have six WDL gains, six losses and three ties; aggregate difference is −513‰, or −16.03‰ over all 32 positions. Basic and Advanced retain move, depth and nodes in all 37 requests, including focus controls. The reference passes 87/87 components. No candidate enters the live engine or a duel; candidate ΔElo is not measured. Hard's local 1,507 Elo remains the 100-game estimate, 95% interval 1,357–1,656.
-
-The puzzle benchmark incorrectly used the explicit 44k allowance for every adaptive decision. The new audit retains 44k for exact repertoire and the adaptive YAML ceiling for other positions. It rejects overspending either ceiling, an empty report, foreign accounting and substituted material. Frozen accuracy floors and the `training-048` boundary stay unchanged. Each position calls the actual Hard opponent analysis once without supplying the puzzle key or objective; Extent retains its move, depth, nodes and actual PV.
-
-| Chapter | Accepted first decisions | Retained floor |
-|---|---|---|
-| Mate in 1 | 500/500 | 500 |
-| Mate in 2 | 300/300 | 300 |
-| Mate in 3 | 198/200 | 190 |
-| Tactics | 93/100 | 86 |
-| Training | 94/114; 40/48 on the frozen sample | 39/48 |
-| Intermezzo | 24/24 | 24 |
-
-The historical Chess Lab native Italian study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+Use the actual opponent policy to audit exercise choices. Track each selected move, its completed depth, charged visits and the resulting variation. Check the configured repertoire and adaptive ceilings independently. [Exercise benchmark](../testing/engine/puzzles/hard-puzzle-study.md)
 
 ## Checks for every change
 
@@ -805,23 +743,7 @@ Basic lost all 12 games against the 1500 anchor. The run against 1320 gives a fi
 
 ## Paired native/hint study and recapture rejection
 
-The 18 November producer `e320379212dbb55afb392351da559b1cf949ac4d` records three 20-ply opening studies. At every checkpoint it captures native Hard, public hints and the displayed estimate before play. The native allowance remains at most 200k additional nodes; hints retain their separate 200k total. The production engine is unchanged.
-
-| H19 observation | Measured result |
-|---|---:|
-| First hints with loss at least 150‰ | 12/60 |
-| Offered variants with that loss | 15/83 |
-| First opposing PV replies with that loss | 10/83 |
-| Native recommendations with that loss, including shadow positions | 3/60 |
-| Actual played Hard decisions with that loss | 2/21 |
-
-All 960 raw Stockfish H17/H19 receipts replay successfully. Evidence integrity passes; the separate chess-quality benchmark fails. The first opposing reply and endpoints are covered, not every later hypothetical defense. After Caro–Kann `6.e6`, native `…dxc3` preserves the win while the first hint `…fxe6` loses 576‰. The White bar estimate is +36 cp where Stockfish reports −411 cp for White. Italian `Nd5/Na4` loses 467‰ in the hint and Sicilian `…Be7/…Nc6` loses 358‰. [Protocol and both verdicts](../testing/engine/hard-hint-study.md)
-
-The targeted recapture prototype closes `…Qxe5 / …Nxe5` at the isolated H6 leaves and ranks `…Qg6 −50` above `…Na5 −80 cp`, reversing the reference pair. Warm, cold, disabled and narrow-window tests preserve that local result. Individual isolated roots have separate caps; they do not prove complete-decision accounting. The full candidate chooses the unsound `…Bxf2+` and loses controls 019/021/022 by 478.5‰, 191.5‰ and 516‰ at H19. It is rejected and remains outside production.
-
-Actual Game Review retains all moves and emits no study Elo, but nine classification disagreements remain stable at both oracle depths. The played roots are audited; review alternative lines are replayed legally without claiming independent grading of every alternative. [Review findings](game-review.md#measured-review-limitations)
-
-The three capped games all retain result `*`. They produce no new Elo or candidate ΔElo. The separately qualified native Hard calibration remains 1,507, conservative 95% interval 1,357–1,656, from 100 games. Four full-history lessons are external study data, not runtime FEN overrides. [Current unresolved work](../feedback/README.md)
+Record the foreground decision, offered hints and displayed estimate at the same checkpoint. Grade each through its own contract and retain the original oracle receipt. A local recapture improvement requires a full candidate decision and independent transfer before promotion. [Comparison procedure](../testing/engine/hard-hint-study.md)
 
 ## Extension eligibility
 
@@ -852,167 +774,19 @@ All selected roots consume the same comparison budget and are ranked by the scor
 
 ## Qualified rook mate readmission
 
-The 18 November closed-mate producer `cc37530be13cf5ade582b3e1d42784fcc4b28e21`
-recovers `mate3-04iY6` (`Kc4`, replacing `Kxd4`) and `mate3-019gx` (`Ra4+`, replacing
-`Ra8+`). The selected proofs complete H5 at 19,865 and 75,415 additional nodes.
-Both forced mates are checked against every legal defense, including the color-reversed
-positions. Native analysis receives no quest ID, key, defense or declared mate length.
-
-Ordinary rook search keeps its validated shortlist and completes its configured horizon
-first. If it has no winning mate, roots omitted from that shortlist may re-enter for a
-mate proof. Checks are ordered first, and deeper odd proof horizons start beyond the
-already searched H3. A narrow mate-threshold search only nominates a candidate. It must
-then complete a full-window confirmation at the same proof horizon, using the same
-remaining allowance, cache and repetition context. Only a confirmed positive mate replaces
-the incumbent; a failed or interrupted proof leaves the completed choice intact. The
-selected report records H5 when H5 proved the mate, rather than borrowing the prior H7 label.
-
-At a 19,864-node adaptive base, confirmation is interrupted and `Kxd4`/H7 survives.
-At 19,865, the exact `Kc4`/H5 proof completes. The maximum remains 200k in both probes,
-so cache capacity and the shared ceiling remain fixed. Existing repetition and draw
-controls pass. [Implementation](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java)
-· [Targeted component tests](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
-
-General readmission at every depth was rejected: it improved three catalog stages but
-lost wins in `held-rook-08` and `held-rook-12` at both Stockfish depths. Spending the budget
-on more roots prevented the old winning H7 response from completing. The qualified mate-only
-scope preserves these controls. A second cohort of 24 new legal rook/pawn compositions,
-frozen after the algorithm and before its outputs, has no root-WDL regression at H17/H19.
-They are verification positions, not new public puzzles or Elo games.
+Finish the configured rook horizon first. When no winning mate is available, a narrow threshold search can nominate an omitted root. Accept it only after full-window confirmation at the same proof horizon under the same allowance and repetition context. Otherwise retain the finished result. Report the horizon that proved the mate. [Budget boundary and repetition controls](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
 
 ### Rook-mate qualification baseline
 
-| Observation | Qualified result |
-|---|---:|
-| Canonical native exercises complete | 1,184/1,238, previously 1,182 |
-| Canonical stages accepted | 2,223/2,303, previously 2,221 |
-| Previously accepted stages lost | 0 |
-| Existing mate-in-1 / mate-in-2 / mate-in-3 chapters | 500/500 · 300/300 · 200/200 |
-| All legal defending continuations in the mate chapters | 1,500 terminal branches, zero failed |
-| Current educational stages still unaccepted | 80 in 54 material exercises |
-
-The exhaustive mate audit retains the 1,000 actually selected initial moves, then records
-1,236 fresh native continuation decisions. Its independent receipt replay consumes every
-legal defender branch exactly once. The portable `NativeMateDefenseBenchmarkTest` independently
-recomputes all 2,236 native choices, with the same 1,500 mating leaves. It shares
-`NativeMateAudit` with the targeted tests; no emulator, external data directory or declared-goal
-solver is required. [Commands and distinction from objective-aware solvers](../testing/engine/puzzles/hard-puzzle-study.md)
-
-Stockfish H17/H19 now grades all 80 remaining canonical misses, not a selected sample.
-57 stages have a loss of at least 150‰ at both depths; 22 preserve the win at both depths
-despite missing the educational goal; one has a smaller or depth-sensitive loss.
-Among the 54 first missed educational stages, 43 have a large WDL loss at both depths. Calling these the chronological first WDL losses additionally requires checking the previously accepted prefixes. Later stages
-after a reference intervention remain marked conditional evidence, not independent games.
-All 80 inspected curriculum keys stay below the existing large-loss boundary at both depths.
-
-`training-051` remains `Ke6` instead of winning `Rc8+`; both oracle depths confirm win→draw. This is the recorded baseline; the current [outside-pawn correction](pawn-race.md) closes that control.
-The mate fix does not claim this non-mating endgame solved. This baseline identified
-`training-107:1`: six pieces, `c5` instead of `h8=Q`, H5 and 14,652 additional nodes,
-with a 500‰ loss at both depths. Its qualified promotion recovery and the newly exposed
-conversion gap are recorded below. The unchanged winning alternatives and mate gate remain controls.
-
-Full-catalog mean additional work rises from 14,371.56 to 15,537.58 nodes; p95 stays at
-100k and the maximum at 200k. These are deterministic work counts, not isolated latency or
-an Elo measurement. Ordinary native H3 remains separately unbudgeted. The 146 component/report
-checks pass; the new portable full-mate benchmark also passes. The all-exercises-solved
-quality verdict remains FAIL for the 54 incomplete material exercises.
-
-The historical Chess Lab rook root re-entry study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+Check the first choice and every legal defense without supplying the quest key to native play. Grade unresolved material stages separately and keep the first independently verified WDL loss attached to its legal prefix. [Exhaustive mate benchmark](../testing/engine/puzzles/hard-puzzle-study.md)
 
 ## Closed promotion confirmation
 
-`training-107:1` exposed a stopping defect, not a lack of nodes. After `f6g7 f8d8`, H4
-ranks `h8=Q` at +167 cp and gives `c5` an upper bound of −109. H5 prefers the cooperative
-`c5 Re8 h8=Q Rxh8 Kxh8` at +190. The completed H6 reverses that order: `c5 Rd7+` is
-−115, while `h8=Q Rxh8 Kxh8` is +183. The final stability veto previously kept H5.
-
-Full-window confirmation resolves `c5` at H4 to −279 cp, rather than its preliminary
-−109 upper bound. The mechanism never treats that bound as an exact comparison score.
-
-The [promotion policy](../../chess-core/src/main/resources/hard-promotion-exchange.yaml)
-allows one structural exception. The actual PV must close a promotion, its capture and a
-legal recapture on the promotion square, retaining at least the configured material gain.
-Full-window candidate/incumbent comparisons must be exact, positive and strictly better
-at both prior-even and final-even horizons. All verification uses the same native allowance;
-incomplete confirmation preserves the old leader and completed depth. No curriculum key,
-FEN, oracle score or bonus is read by the runtime policy. [Implementation](../../chess-core/src/main/java/ro/atf/chess/PromotionExchangePolicy.java)
-· [Components](../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java)
-
-| Observation | Qualified result |
-|---|---:|
-| Actual promotion choice | `h8=Q`, H6, 15,589 additional nodes |
-| Canonical native exercises complete | 1,184 → 1,185 / 1,238 |
-| Canonical stages accepted | 2,223 → 2,224 / 2,303; zero losses |
-| Feature disabled | Identical move, depth, nodes and PV on all 2,303 reference decisions |
-| Untouched thematic compositions | 48 positions / 24 geometry families; 12 changed choices, no WDL regression at H17/H19 |
-| Extended opposing play | 178 actual plies across six contexts and two arms; 90 native decision checkpoints |
-| Independent oracle audit | 463 cold H17/H19 queries, with raw commands, exact scores and legal PVs |
-
-At 15,588 diagnostic base nodes, confirmation is interrupted and `c5`/H5 remains. At 15,589,
-the exact comparisons finish and `h8=Q`/H6 replaces it. Both keep the 200k maximum and cache
-capacity. A foreign loaded-policy snapshot is rejected by the current catalog publisher.
-The runtime ceiling stays adaptive 100k→200k additional nodes; initial H3 remains unbudgeted.
-Mean catalog work changes from 15,537.58 to 15,537.99 additional nodes. No latency or Elo gain
-is claimed. Basic and Advanced retain their complete analyses at each compared context.
-
-**Limit of the promotion-only baseline.** In free play the reference draws by repetition
-after `c5`. The candidate reaches `h8=Q Rxh8 Kxh8 Ke4`, then loses the win with `Kg7` instead
-of `a4`; both oracle horizons confirm 500‰ loss. That line finishes as a bare-king draw after
-12 plies. That gap is closed by the [bounded conversion proof](#bounded-pawn-ending-conversion) below. `training-051` still chooses
-`Ke6` instead of winning `Rc8+`. This is the recorded baseline; the current [outside-pawn correction](pawn-race.md) closes that control. The 79 remaining canonical misses comprise 56 large WDL losses,
-22 win-preserving goal misses and one smaller/depth-sensitive case. Their 53 first educational
-misses include 42 large losses; accepted prefixes still need checking before claiming first
-chronological WDL loss. The all-exercises-solved verdict remains FAIL for 53 exercises.
-
-The historical Chess Lab Hard training-107 promotion study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+When a deeper iteration changes the leader, verify the promotion exchange from completed search evidence. Check both roots to the same depth and confirm the opponent’s reply within the original allowance. Preserve the incumbent on incomplete evidence. [Promotion verification](../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java)
 
 ## Bounded pawn-ending conversion
 
-After `h8=Q Rxh8 Kxh8 Ke4`, ordinary Hard genuinely completes H6 and prefers `Kg7` at
-+104 cp. This time the stability veto is not the cause. The horizon values the remaining
-pawn after its partner falls, rather than the tempo that lets `a4` win. The [pawn policy](../../chess-core/src/main/resources/hard-pawn-promotion.yaml)
-adds a bounded proof for at most two own pawns against a bare king, without changing weights,
-repertoire, Basic/Advanced or the ordinary H6 search.
-
-`PawnPushProof` accepts a winning plan only after every legal defending king reply has a
-winning continuation. It may choose pawn moves and king moves that strictly decrease an
-escort potential. Pawn progress and captures are irreversible; the king potential prevents
-internal cycles. Prior game positions remain forbidden, and a claimable fifty-move draw
-rejects the proof. A queen must survive every immediate legal capture and cannot stalemate.
-The terminal goal is safe queen material, not an invented mate. Missing or interrupted proof
-means unknown and preserves the ordinary decision. [Proof implementation](../../chess-core/src/main/java/ro/atf/chess/PawnPushProof.java)
-
-| Observation | Qualified result |
-|---|---:|
-| Required position | `a4`; ordinary H6 plus a separate 23-ply proof |
-| Shared work | 2,568 ordinary + 14,325 proof = 16,893 additional nodes |
-| Reference conversion | Draw in both colors, eight plies each |
-| Actual candidate conversion against free Stockfish H19 | Checkmate in 37 plies as White and 31 as Black |
-| Native game WDL losses at H17/H19 | Zero on both candidate paths |
-| Untouched thematic positions | 24 positions, two changed choices, zero root-WDL regressions |
-| Existing canonical catalog | All 2,303 decisions, scores, work and PVs unchanged; 1,185/1,238 complete |
-| Existing mate chapters | All 1,000 retain every legal defending branch |
-
-`SearchReport.depth` remains the completed ordinary horizon. Optional `pawnProof` records
-the separate plan length, node work, cache limit, quiet counter, history and winning-strategy
-digests. It is not a claim that every root was searched to H23. The proof shares the existing
-adaptive 100k→200k additional-node allowance and cache capacity; H3 remains separately unbudgeted.
-At a diagnostic 5k maximum, incomplete proof preserves `Kg7`/H6 and publishes no certificate.
-[Proof and negative components](../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java)
-
-The source-bound audit records 84 actually played plies across reference/candidate and both
-colors, with 313 cold oracle queries. Six fresh H17/H19 queries confirm the unchanged control:
-`training-051` still chooses drawing `Ke6` instead of winning `Rc8+`. This is the recorded baseline; the current [outside-pawn correction](pawn-race.md) closes that control. The 79 educational misses
-in 53 exercises remain open. Neither two mirrored conversions nor the transfer roots establish
-an Elo gain. Full held-out conversion and broader material scopes remain separate work.
-
-The 128 focused component/report checks, complete native mate benchmark, final receipt-reader
-checks and four raw-evidence checks pass. Native JSON decoding is shared by the catalog and
-`HardQuestAudit`; legacy receipts without a proof remain readable. Longer native PVs require
-their retained certificate, and replay rejects substituted work, history, opposing coverage,
-strategy or evaluation. [Repeatable audit contract](../testing/engine/puzzles/hard-puzzle-study.md#auditing-winning-plan-certificates)
-
-The historical Chess Lab Hard promotion conversion study (2026-11-18) has been retired from the active learning archive. The retirement inventory is `C:\work\sah\.studii\metadata\retired-studies.json`; source history remains in pinned Git references. Use the [current admission contract](../testing/engine/puzzles/learning-archive.md) and newly recorded journals instead of deleted game bodies. Historical scores above are not a new current-source Elo estimate.
+Derive promotion plans from the board and legal replies. Search under the current budget and report proof, draw and interruption separately. [Pawn race algorithm](pawn-race.md) · [Component proof](../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java)
 
 ## Native secondary-move verification
 
