@@ -2,7 +2,7 @@
 
 Chess Lab lets you play chess against AI, solve puzzles and study openings on Android and in the browser. Shared Java code owns legal play and learning state. Calculated coaching uses Stockfish Lite on Web and Android. The deployed Web game offers Native Basic, Advanced and Hard, plus a separate Stockfish Lite opponent that uses the shared Hard repertoire before engine search. The signed Android edition 0.18.1 includes the same opponent option. Platform adapters present the game, while the test and release tools make behavior and delivered artifacts auditable.
 
-The [coaching contract](docs/feedback/stockfish-web.md) governs Stockfish hints, the evaluation bar and Game Review on both platforms. Native Hard improvement follows a separate [A/B and Elo protocol](docs/testing/hard-ab-elo.md).
+The [coaching contract](web/stockfish.md) governs Stockfish hints, the evaluation bar and Game Review on both platforms. Native Hard improvement follows a separate [A/B and Elo protocol](docs/testing/hard-ab-elo.md).
 
 [Stockfish Lite reliability and Elo calibration](docs/testing/engine/calibration/lite-opponent.md) documents playable unscored decisions, exact coaching, the focused component suite and the bounded pilot/final measurement.
 
