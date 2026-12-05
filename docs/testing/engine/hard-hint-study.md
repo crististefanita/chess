@@ -24,7 +24,7 @@ Scorul așteptat este `W + D/2` în miimi, pentru culoarea la mutare. Păstreaz�
 
 ## Publicarea offline
 
-Generează dintr-o copie curată externă, sub `C:\work\sah`. Fixează sursa, clasele compilate, producătorul, protocolul, YAML-ul și binarul oracolului înainte de joc. Păstrează sursa și clasele neschimbate în timpul generării. După rejucarea independentă, ține amprentele de încredere în afara colecției primite.
+Generează dintr-o copie curată externă, la o cale explicită din afara depozitului. Fixează sursa, clasele compilate, producătorul, protocolul, YAML-ul și binarul oracolului înainte de joc. Păstrează sursa și clasele neschimbate în timpul generării. După rejucarea independentă, ține amprentele de încredere în afara colecției primite.
 
 ```powershell
 $common = @(
@@ -54,11 +54,7 @@ Studiile nu estimează Elo și nu dovedesc joc optim împotriva oricărei apăr�
 
 ## Colecția de referință legată de sursă
 
-Colecția din 18 noiembrie folosește producătorul `e320379212dbb55afb392351da559b1cf949ac4d`: trei partide de studiu limitate la 20 de semimutări, 60 de poziții jucate, 83 de variante oferite și 960 de cereri de oracol. Pozițiile includ decizii efective și de control. La H19, 12 prime sugestii, 15 variante oferite și 10 replici adverse din PV pierd cel puțin 150‰. Alegerile native au trei asemenea lacune pe toate cele 60 de poziții, două la cele 21 de mutări efective Hard. Game Review are nouă neconcordanțe stabile de clasificare între H17 și H19.
-
-Benchmarkul de calitate eșuează; cel de integritate trece. Motorul de joc live este neschimbat. Elo nativ aplicabil rămâne 1.507, cu interval conservator 95% 1.357–1.656, din cele 100 de partide calificate separat. Cele trei trasee neterminate nu produc Elo.
-
-Studiul istoric Chess Lab despre partidele cu indiciile H6 de recaptură (2026-11-18) a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
+Consultați o colecție originală prin planul înghețat, fazele oracolului și verdictul de calitate. Reexecutați regulile pe cazurile păstrate în proiect. [Contractul de admitere](puzzles/learning-archive.md) definește păstrarea unei colecții noi.
 
 ## Continuare
 
@@ -66,26 +62,12 @@ Păstrează perechea Caro–Kann corectată înainte și după `6.e6` ca martor 
 
 ## Compararea indiciului Caro–Kann corectat
 
-Corecția după pionul forțant este măsurată pe rejucarea pereche a exact acelorași mutări istorice. Producătorul este `5858e65e02b96e15ca8238d1d68cc2db70f2b6d8`; replicile istorice ale adversarului sunt marcate explicit ca rejucări, nu partide Stockfish noi. Toate cele șaizeci de rapoarte native și evaluări afișate coincid cu reperul. Se schimbă numai indiciul public de după `6.e6`.
-
-Noul plan are 954 de cereri reci H17/H19 pentru toate rădăcinile jucate și oferite, primele replici adverse din PV și capetele liniilor. Integritatea trece; calitatea absolută rămâne FAIL cu 11/60 lideri deficitari, 14/83 mutări oferite deficitare și 10/83 prime replici adverse deficitare. Califică îmbunătățirea țintită și transferul independent separat de pragul absolut. Păstrează intacte rulările respinse, identitatea sursei și recepțiile brute. [Eligibilitatea extensiei](../../board/ai-quality.md#eligibilitatea-extensiei)
-
-`HintRecaptureRegressionTest` verifică perechea Caro, comparația diagnostică, identitatea redării și atingerii, bugetele întrerupte, separarea modurilor din cache și YAML plafonat. Dezactivarea noii limite trebuie să reproducă `…fxe6` și să eșueze în testul țintit. Istoriile PGN noi de transfer sunt înghețate înainte de evaluare, apoi devin martori de regresie după inspecție. Progresul indiciului nu este ΔElo al jocului nativ. [Componente](../../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java)
+Mențineți istoricul jucat și verificați separat indiciul public, comparația manuală și decizia nativă. O frontieră schimbată recalculează scorurile expuse în modul nou. [Controale de mod, buget și continuitate](../../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java)
 
 ## Comparația italiană și istorii tematice noi
 
-Producătorul `3b1e7ed1a4f2659b544d29732848d8078c5f3abc` corectează `Nd5/Na4` după `4…Qf6`. Păstrează aceleași șaizeci de faze istorice pentru comparația pereche, cu alegerile native și estimările afișate intacte. Înregistrează cele două ramuri suplimentare de șaisprezece semimutări ca studii tematice noi, nu ca reper înlocuit sau ligă de rating. Prefixele lor se suprapun intenționat; `Na4` este contraexemplul etichetat de prefix inferior.
-
-Toate cele 92 de faze jucate au dovezi pereche nativ/indiciu. Planul brut de 1190 cereri acoperă și rădăcinile comparației diagnostice, cu istoricul și orizontul efectiv. Sursa și runtime-ul compilat rămân înghețate în timpul generării; rejucarea independentă prin regulile șahului verifică fiecare PGN și checkpoint. Raportul de integritate trece. Raportul absolut de calitate încă eșuează: cele șaizeci pereche păstrează 9 lideri cu pierdere mare, 12 oferte deficitare și 9 prime replici adverse deficitare. Observațiile tematice noi sunt separate, fără agregare într-un progres aparent.
-
-`HintQueenRecaptureTest` acoperă identitatea indiciului public și a tablei manuale, comparația rece la orizont comun, recapturi legale și pioni legați în ambele culori, alocare geometrică versus legalitate, modurile cache-ului exact, bugete incomplete și un sacrificiu corect de damă. Valoarea zero a limitei existente de recaptură reproduce `Na4` și eșuează real în aserțiunea țintită. Nu este necesar emulator pentru aceste contracte de căutare. Validarea păstrează scăderea mică de 13,5‰ a unui lider și îmbunătățirea de 322,5‰; nu trebuie să pretindă regresii zero sau calibrare exactă a scorului. [Continuitatea variantei evaluate](../../board/ai-quality.md#continuitatea-variantei-evaluate) · [Componente](../../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java)
+Verificați recapturile legale și legate, în ambele culori, prin căutări la rece la același orizont. Păstrați drept controale un sacrificiu corect și o comparație întreruptă. [Componente de recaptură](../../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java)
 
 ## Refolosirea dovezilor de oracol fără reetichetare
 
-Studiul sicilian capturează 100 de faze native curente: șaizeci de checkpoint-uri pereche și două ramuri tematice de douăzeci de semimutări. Producătorul este `b90f181b707a3a7dd4c67147a31208534b69f0e2`. Fiecare înregistrare nativă nouă păstrează actorul real, checkpoint-ul, sursa și digestul înlănțuit. Prefixul forțat nu este prezentat ca alegere efectivă a lui Hard.
-
-Cincisprezece faze primesc cereri reci H17/H19 noi; 85 refolosesc proiecții de oracol doar după egalitatea intrării curente complete și a rădăcinii jucate cu originalul fixat. Păstrează sursa/rularea originală a oracolului, fișierul brut original și digestul de încredere independent. Validează recepțiile brute cu planul lor original, apoi leagă exact istoricul curent, rădăcina și orizontul prin `StockfishStudyAudit.phase`. Nu copia recepții de oracol sau native vechi sub o sursă nouă. O sugestie publică schimbată și un istoric străin sunt cazuri explicite de respingere. Studiul verifică 284 de cereri noi și cele 1190 de recepții originale, fără să le declare eșantioane independente.
-
-Extent-ul dedicat studiului păstrează integritatea, calificarea țintită și calitatea absolută drept rezultate distincte. Toate cele 100 de faze sunt proiectate o dată, inclusiv fiecare rădăcină oferită, prima replică adversă din PV, capătul liniei și comparația diagnostică. Tot nu epuizează fiecare apărare mai adâncă. Numerele de calitate pereche sunt 8/60, 11/82 și 9/82; cele 40 de observații tematice sunt separate. Rejucarea PGN independentă păstrează fiecare mutare, iar Game Review efectiv păstrează cele nouă neconcordanțe pereche anterioare de clasificare. Publicatorul studiului rămâne în dosarul extern; validatoarele brute reutilizabile și componentele funcționale rămân în proiect. [Preferința la egalitate exactă](../../board/ai-quality.md#preferința-la-egalitate-exactă-de-scor)
-
-`HintPinSupportTest` verifică H5 comun neschimbat, selecția nenumerică la egalitate, unica mutare oferită, identitatea comparației/tablei manuale/atingerii, redarea legală, apărători siguri și nesiguri, ambele culori, bugete mici și prioritatea scorului numeric sau de mat. Motorul compilat original trebuie să eșueze la țintă cu `…Nc6`; celelalte aserțiuni nu sunt slăbite pentru raport verde. Șaizeci și patru de ieșiri de transfer păstrate nu dovedesc activarea regulii în familii noi. [Componente](../../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
+Reutilizați o recepție doar dacă istoricul, rădăcina, adâncimea și identitatea oracolului coincid cu cererea curentă. Păstrați verdictul original și proveniența. Când egalitatea exactă schimbă ordinea, comparați separat indiciul, previzualizarea și decizia de pe tabla manuală. [Validatorul oracolului](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [Controale de egalitate](../../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)

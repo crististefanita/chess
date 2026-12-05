@@ -748,6 +748,7 @@ public final class TacticalAnalysis {
         budget.principalVariationSearch = prioritizeChecks && tacticalExtension == 0;
         budget.quietMoveOrdering = prioritizeChecks ? new QuietMoveOrdering() : null;
         budget.verifyFilePinRecapture = prioritizeChecks;
+        budget.orderNativeReplies = prioritizeChecks && hasFilePinnedKnight(root.position(), root.position().turn());
         int exchangeLimit = MatchAiPolicy.CURRENT.pawnExchangeNodes;
         var pawnCandidate = prioritizeChecks && gap == 0 && exchangeLimit > 0 && !shallowScores.isEmpty() && !root.position().isCheck()
                 ? pawnExchangeCandidate(root.position(), base) : null;
@@ -1265,12 +1266,13 @@ public final class TacticalAnalysis {
         if (objective == Objective.POSITION) {
             moves = new ArrayList<>(moves);
             if (budget != null && budget.checkOrderBonus > 0) {
+                var priorReply = budget.preferredReply(position, left, distance);
                 var order = new HashMap<Move, Integer>();
                 var detected = new HashMap<Move, Boolean>();
                 for (Move move : moves) {
                     boolean givesCheck = position.playGenerated(move).isCheck();
                     detected.put(move, givesCheck);
-                    int score = moveOrder(position, move) + (budget.reuseFrontierWork && move.equals(budget.preferred.get(position.searchKey())) ? 1_000_000 : 0)
+                    int score = moveOrder(position, move) + (move.equals(priorReply) ? 1_000_000 : 0)
                             + (givesCheck ? budget.checkOrderBonus : 0)
                             + (givesCheck ? 0 : budget.quietMoveOrdering.bonus(position, move, false));
                     order.put(move, score);
@@ -1654,6 +1656,7 @@ public final class TacticalAnalysis {
         private boolean principalVariationSearch;
         private boolean verifyCheckingQueen;
         private boolean verifyFilePinRecapture;
+        private boolean orderNativeReplies;
         private boolean reuseFrontierWork;
         private final int allocated;
         private HardAdaptivePolicy.Budget adaptive;
@@ -1711,6 +1714,12 @@ public final class TacticalAnalysis {
         void reuseFrontierWork() {
             // Distance + remaining depth identifies the old horizon; its exact entries cannot hit the next one.
             transpositions.clear();bounds.clear();reuseFrontierWork = true;
+        }
+
+        Move preferredReply(ChessPosition position, int left, int distance) {
+            // Use prior replies at the first two levels of the five-ply search when the root has a file pin.
+            boolean nativeReply = orderNativeReplies && distance <= 2 && left + distance == MatchAiPolicy.BASE_PLIES + 2;
+            return reuseFrontierWork || nativeReply ? preferred.get(position.searchKey()) : null;
         }
 
         void prefer(ChessPosition.SearchKey key, Move move) {

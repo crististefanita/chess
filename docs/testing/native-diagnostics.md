@@ -36,6 +36,14 @@ flowchart LR
 
 </details>
 
+## Ordonarea la orizont comun
+
+La H5, folosiți replica memorată pentru a ordona primele două niveluri după o mutare la rădăcină când partea la mutare are un cal legat pe coloana regelui. Verificați dacă replica apare între mutările legale generate. Dacă apare, căutați-o prima. Mutarea memorată nu furnizează scor sau limită.
+
+Numărați o rădăcină doar după ce căutarea întoarce un scor sau o limită validă. Raportați pentru fiecare orizont totalul rădăcinilor legale și comparațiile încheiate. Tăierea produce o limită tipizată. La întrerupere, rămâne ultimul rezultat eligibil după regula de stabilitate existentă.
+
+Calificați separat căutarea fixă și cea adaptivă, cu aceeași capacitate de cache. Verificați ambele culori, familii independente, controalele pentru turn și WDL la rece pentru alegerile schimbate. [Verificare executabilă](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+
 ## Oracol independent
 
 Rulați căutări la rece, libere și forțate, pe istoricul exact la fiecare orizont fixat. Înregistrați identitatea motorului, opțiunile, adâncimea atinsă, WDL și linia legală. Un candidat cu acoperire incompletă sau mixtă rămâne necalificat. O pierdere mare cere atingerea pragului stabilit la ambele adâncimi.

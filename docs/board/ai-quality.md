@@ -76,6 +76,8 @@ La orizontul `h`, comparați toate rădăcinile în același mod de extindere ș
 
 Continuitatea afișată provine din propriul scor încheiat. Orizontul nominal și lungimea variantei legale sunt distincte. Urmați [regulile de selecție](#comparația-selectivă-a-indiciului-și-auditul-mutărilor) și [verificările executabile ale frontierei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java).
 
+[Ordonarea nativă și fluxul de diagnostic](../testing/native-diagnostics.md#ordonarea-la-orizont-comun)
+
 ## Buget adaptiv în prim-plan
 
 `hard-adaptive.yaml` configurează o alocație de bază de 100.000 și un maxim de
@@ -132,83 +134,19 @@ Evaluați o rădăcină cu faze libere și forțate proaspete, cu aceeași pozi�
 
 ## Prima colecție de audit mutare cu mutare
 
-Studiul istoric `opening-hints-v1` a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](../testing/engine/puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
-
-Auditul H17/H19 separă prima recomandare de rangul jucat intenționat. Găsește cinci decizii ale liderului cu pierdere de scor așteptat de cel puțin 150‰ la H19. Un `Bg5` selectat intenționat pierde 484,5‰, iar liderul acelei poziții pierde 9‰. Niciun număr nu stabilește un rating Elo. Prima colecție rămâne imuabilă când evaluăm algoritmi ulteriori.
-
-| Martor | API efectiv și alocație | Rădăcină aleasă, SF H19 | Alternativă verificată, SF H19 |
-|---|---|---|---|
-| Decizia italiană 5 | Indiciu, 100k pe traseu; aceeași rădăcină la 200k | `…Bxf2+`, −311 cp / 0‰ | `…Qg6`, −49 cp / 444‰ |
-| Aceeași poziție completă | Hard efectiv, 100k noduri suplimentare | `…Na5`, −120 cp / 155,5‰ | `…Qg6`, −49 cp / 444‰ |
-| Decizia italiană 3 | Indiciu, 200k | `…Qd6`, −379 cp / 0‰ | `…Qd8`, −197 cp / 10‰ |
-
-Pierderile italiene se reproduc și cu motorul precedent. După captura nebunului, `Kxf2 …Qc5+ d4` este o apărare reală și contează furculița ulterioară de cal. Creditul superficial și candidații indiciului sunt distincte de decizia Hard efectivă. În grila Caro–Kann cu albul după `…d5`, adâncimile selectate sunt H5/H5/H4 la 50k/100k/200k. O alocație mai mare nu implică deci un rezultat selectat mai adânc sau o mutare mai puternică. Acestea sunt cazuri explicite pentru continuare, fără a reprezenta o poartă de forță globală trecută.
-
-Primele trei probe italiene au fost respinse înaintea corecției de credit documentate mai jos; aceste rezultate istorice aparțin sursei `a7e71d9`. Verificarea independentă a Hard-ului efectiv păstrează mutarea și adâncimea pe toate cele 24 de istorice v1 față de motorul precedent. Cinci costuri în noduri diferă, inclusiv două utilizări ale rezervei de la 100k la 200k. Eșantionul nu dovedește cost identic sau câștig Elo.
-
-<details>
-<summary><strong>Probe italiene respinse și contractul păstrat</strong></summary>
-
-| Probă | Rezultat local | Motivul respingerii |
-|---|---|---|
-| V1 · filtrarea creditului brut și eliminarea rezervei H2 | S5 ajunge la `…Qg6` | S7 sicilian schimbă `N1c3` în `Bg5`, SF H19 de la 499,5‰ la 24‰; martorul italian S1 la 200k schimbă `…Nge7` în `…Qf6`, de la 243,5‰ la 26,5‰ |
-| V2 · restabilește rezerva H3 și cea de teorie | Păstrează S7 sicilian | Produce în continuare regresie în martorul italian S1 |
-| V3 · păstrează domeniul brut eligibil înaintea eliminării după credit | Păstrează alternativa relevantă | Nu încheie H4 în cele 50k ale căutării inițiale; S5 revine la H3 și `…Bxf2+`; poarta de componente 78/79 eșuează |
-
-Probele respinse au arătat că filtrarea largă poate epuiza căutarea inițială sau regresa alt lider. Corecția de mai jos separă oferta materială infirmată de schimbul echilibrat și păstrează candidații diagnostici. Hard efectiv `…Na5` rămâne un P1 separat. Vechile recepții și martorii de sacrificiu rămân dovezi; nu devin interdicții FEN sau etichete automate. [Martori înghețați](../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
-
-</details>
-
-[Protocolul auditului](../testing/engine/hint-audit.md) · [Feedback algoritmic deschis](../feedback/README.md)
-
+Comparați separat rădăcina aleasă, prima replică adversă și poziția finală. Păstrați rangul mutării jucate, istoricul și cele două căutări la rece. Comparația pe poziție fixă măsoară calitatea deciziei. Partidele pereche măsoară forța de joc. [Procedura de audit](../testing/engine/hint-audit.md)
 
 ## Corecția creditului italian și calibrarea Hard nativ
 
-Creditul orizontului anterior nu poate susține o ofertă materială imediată infirmată de dovezile brute H4. Căutarea păstrează valorile exacte și limitele observate înaintea filtrării după credit; nu face o căutare suplimentară. Numai liderul susținut de credit care oferă material net și iese din fereastra brută este demovat. Schimbul echilibrat `…Bxb5` și candidații istorici încă incerți rămân disponibili. Sugestiile publice sunt distincte de candidații comparației. Scorul unei reveniri exclude creditul de ordonare; preferința poate folosi dovezi de la alte orizonturi, deci nu promite sortare numerică după acele scoruri brute.
+Creditul dintr-un orizont anterior poate nominaliza o mutare. Retrogradați o cedare de material când scorul brut încheiat iese din fereastra admisă. Păstrați schimburile echilibrate și alternativele pentru care limitele lasă verdictul deschis. [Verificarea creditului și a sacrificiilor corecte](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
 
-În S5 italian, indiciul la 200k recomandă numai `…Qg6`. Stockfish 19 rece, cu replici libere, confirmă la H19 `…Bxf2+` −311 cp / 0‰, `…Qg6` −49 cp / 444‰ și `…Nge7` −169 cp / 30,5‰. H17 păstrează aceeași ordine. În contextul Traxler distinct, același `…Bxf2+` rămâne liderul liber Stockfish la H17/H19 și este păstrat de Chess; sacrificiile fără mat nu sunt interzise. Poziția italiană cu culorile inversate păstrează apărarea `Qg3`.
-
-Dintre 44 de cereri de indiciu pe poziții pereche și bugete identice, numai liderul italian S5 se schimbă. Liderii Sicilianei și Caro–Kann rămân identici; patru istorice noi își păstrează liderii și alternativele. Toate cele 24 de decizii Hard native comparate păstrează mutarea, adâncimea și nodurile. Aceste mostre nu califică toate alternativele oferite: `Bg5` sicilian rămâne deschis. [Regresii de credit](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
-
-Calibrarea din 18 noiembrie folosește sursa `772251450f5d8cf337f8f31c18734f5601043e8d`, 50 de starturi pereche și 100 de partide contra Stockfish 19 `UCI_Elo 1500`, un fir și 6.000 de noduri solicitate. Fiecare dintre cele 12.522 de mutări jucate are analiza efectivă Hard: 1.600 în prefixe, 5.462 la mutarea Hard și 5.460 înaintea replicii Stockfish. Rejucarea independentă PGN/JSONL și publicatorul Extent verifică întregul lot.
-
-| Profil | V / R / Î / neterminate | Elo local central | Interval conservator 95% | Neterminate toate pierdute / câștigate |
-|---|---|---|---|---|
-| Hard nativ adaptiv 100k–200k | 39 / 3 / 37 / 21 | 1.507 | 1.357–1.656 | 1.433 / 1.581 |
-
-Bootstrap-ul păstrează deschiderea ca unitate, cu 20.000 de eșantioane. Plafonul este 220 de semimutări; neterminatele rămân distincte de remize. Diferența față de ancora configurată este +7 Elo, cu interval −143…+156. Nu este rating uman și nu demonstrează creștere față de Hard anterior: corecția privește indiciul, iar algoritmul deciziei native nu s-a schimbat. Ancorele aplicației rămân guvernate de dovezile lor.
-
-Studiul istoric Chess Lab despre calibrarea Italianei (2026-11-17) a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](../testing/engine/puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
-
+Calibrați adversarul prin ruta lui efectivă de joc, în ambele culori și cu configurația fixată. Păstrați partidele neterminate distincte de remize. [Protocolul ligii](../testing/hard-ab-elo.md)
 
 ## Studiul frontierei native și auditul puzzle-urilor
 
-La 18 noiembrie, sursa `6d14986` păstrează `…Na5` la H5 și 100k. Linia nativă `…Na5 Nb5 …Qc6 Nxe5 …Nxc4` se oprește înainte de `Nxc6`, care câștigă dama. Stockfish H19 confirmă +867 cp / 1.000‰ pentru `Nxc6`, dar −545 cp / 0‰ pentru șahul tentant `Nxc7+`. În poziția imediat după `…Na5`, apărarea liniștită `Be2` are 912‰ pentru alb, față de 478,5‰ pentru `Nb5`. Prima captură sau primul șah nu certifică replica optimă.
+O apărare liniștită poate infirma o linie aparent forțată înaintea primei capturi. Schimbul poate continua și dincolo de linia afișată. Verificați alternativele legale și schimbul la același orizont într-un singur buget. Proba pe o rădăcină izolată servește diagnosticului liniei. [Martorii executabili ai oracolului](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
 
-Comparația separată a rădăcinilor la H6 dă nativ `…Na5 −154 cp` și `…Qg6 −170 cp`, ambele exacte. Fiecare probă are propriul plafon de 200k și nu include iterațiile anterioare; nu reprezintă o decizie completă la acel cost. După continuările lor, Stockfish H19 găsește recapturile favorabile `…Qxe5` și `…Nxe5`, la +306 și +493 cp pentru negru. Perechea păstrează deci o eroare de scor și un schimb neîncheiat, independent de simpla acoperire a rădăcinilor.
-
-| Probă experimentală | Italiană | Verificare | Verdict |
-|---|---|---|---|
-| Frontieră tactică uniformă de două semimutări | `…Qg6`, H4 complet și 200k | 83/87 componente; pe 32 de familii, trei pierderi H19 de cel puțin 150‰ | Respinsă |
-| Aceeași frontieră cu protecția orizontului par | Același rezultat focal H4 | Ablație locală, fără calificare de transfer separată | Experimentală |
-| Frontieră doar la capturarea legală a damei | Reintroduce `…Bxf2+`, H5 și 200k | Oferta rămâne infirmată de oracol | Respinsă la cazul focal |
-
-Sursa originală separă evaluarea de repaus de evadările din șah și filtrează capturile prin evaluarea statică a schimbului. Sunt ipoteze distincte de verificat, fără copierea pragurilor numerice. [Căutarea tactică Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp#L1484-L1687)
-
-Cele 32 de familii provin din partide arhivate, nu dintr-un lot global nou. Selecția pozițiilor a fost fixată înainte de compararea candidatului și evaluarea oracolului. La H19, cele 15 alegeri schimbate au șase câștiguri, șase pierderi și trei egalități WDL; diferența cumulată este −513‰, adică −16,03‰ pe toate cele 32 de poziții. Basic și Advanced păstrează mutarea, adâncimea și nodurile în toate cele 37 de cereri, inclusiv martorii focali. Reperul trece 87/87 componente. Niciun candidat nu intră în motorul live sau în duel; nu există ΔElo candidat măsurat. Reperul Hard de 1.507 Elo local rămâne cel din 100 de partide, cu IC 95% 1.357–1.656.
-
-Benchmarkul puzzle-urilor folosea eronat plafonul de rezervă explicită 44k pentru toate deciziile adaptive. Auditul nou păstrează 44k pentru repertoriul exact și plafonul YAML adaptiv pentru celelalte poziții. Respinge depășirea fiecărui plafon, raportul gol, contabilizarea străină și materialul substituit. Păstrează pragurile înghețate și granița `training-048`. Fiecare poziție apelează o singură dată analiza adversarului Hard, fără a-i furniza cheia sau obiectivul puzzle-ului; Extent păstrează alegerea, adâncimea, nodurile și PV-ul efectiv.
-
-| Capitol | Prime decizii acceptate | Prag păstrat |
-|---|---|---|
-| Mat în 1 | 500/500 | 500 |
-| Mat în 2 | 300/300 | 300 |
-| Mat în 3 | 198/200 | 190 |
-| Tactici | 93/100 | 86 |
-| Antrenament | 94/114; 40/48 în lotul înghețat | 39/48 |
-| Intermezzo | 24/24 | 24 |
-
-Studiul istoric Chess Lab despre Italiana nativă (2026-11-18) a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](../testing/engine/puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
+Auditați problemele cu politica efectivă a adversarului. Înregistrați mutarea, adâncimea încheiată, vizitele taxate și varianta rezultată. Verificați separat plafoanele repertoriului și căutării adaptive. [Benchmarkul de probleme](../testing/engine/puzzles/hard-puzzle-study.md)
 
 ## Control la fiecare schimbare
 
@@ -805,23 +743,7 @@ Basic a pierdut toate cele 12 partide contra ancorei 1500. Rularea contra 1320 o
 
 ## Studiul pereche nativ/indiciu și respingerea recapturii
 
-Producătorul din 18 noiembrie `e320379212dbb55afb392351da559b1cf949ac4d` înregistrează trei studii de deschidere a câte 20 de semimutări. La fiecare checkpoint capturează Hard nativ, indiciile publice și evaluarea afișată înainte de joc. Bugetul nativ rămâne de cel mult 200k suplimentare; indiciile păstrează totalul separat de 200k. Motorul de producție este neschimbat.
-
-| Constatare H19 | Rezultat măsurat |
-|---|---:|
-| Prime indicii cu pierdere de cel puțin 150‰ | 12/60 |
-| Variante oferite cu acea pierdere | 15/83 |
-| Prime replici adverse din PV cu acea pierdere | 10/83 |
-| Recomandări native cu acea pierdere, inclusiv poziții de control | 3/60 |
-| Decizii Hard efectiv jucate cu acea pierdere | 2/21 |
-
-Toate cele 960 de recepții brute Stockfish H17/H19 se rejucă valid. Integritatea trece; benchmarkul separat de calitate șahistă eșuează. Sunt acoperite prima replică adversă și capetele liniilor, nu fiecare apărare ipotetică ulterioară. După `6.e6` din Caro–Kann, `…dxc3` nativ păstrează câștigul, iar primul indiciu `…fxe6` pierde 576‰. Bara pentru alb afișează +36 cp acolo unde Stockfish raportează −411 cp pentru alb. `Nd5/Na4` din Italiană pierde 467‰ în indiciu, iar `…Be7/…Nc6` din Siciliană 358‰. [Protocolul și ambele verdicte](../testing/engine/hard-hint-study.md)
-
-Prototipul de recaptură țintită închide `…Qxe5 / …Nxe5` în frunzele H6 izolate și ordonează `…Qg6 −50` înainte de `…Na5 −80 cp`, inversând reperul. Probele cache încălzit, rece, dezactivat și cu fereastră îngustă păstrează rezultatul local. Rădăcinile izolate au plafoane separate; nu dovedesc contabilizarea deciziei complete. Candidatul complet alege sacrificiul nesănătos `…Bxf2+` și pierde martorii 019/021/022 cu 478,5‰, 191,5‰ și 516‰ la H19. Este respins și rămâne în afara producției.
-
-Game Review efectiv păstrează toate mutările și nu emite Elo pentru studiu, dar nouă neconcordanțe de clasificare persistă la ambele adâncimi ale oracolului. Rădăcinile jucate sunt auditate; liniile alternative sunt rejucate legal fără a pretinde evaluarea independentă a fiecărei alternative. [Constatările analizei](game-review.md#limitările-măsurate-ale-analizei)
-
-Cele trei partide limitate păstrează rezultatul `*`. Nu produc Elo sau ΔElo nou al candidatului. Calibrarea nativă Hard calificată separat rămâne 1.507, cu interval conservator 95% 1.357–1.656, din 100 de partide. Patru lecții cu istoric complet sunt date externe de studiu, nu excepții FEN în runtime. [Lucrul rămas deschis](../feedback/README.md)
+Înregistrați decizia de joc, indiciile oferite și estimarea afișată la aceeași poziție. Evaluați fiecare prin contractul propriu și păstrați recepția originală a oracolului. O recaptură corectată local cere o decizie completă a candidatului și transfer independent înainte de promovare. [Procedura de comparație](../testing/engine/hard-hint-study.md)
 
 ## Eligibilitatea extensiei
 
@@ -852,171 +774,19 @@ Toate rădăcinile alese consumă același buget și sunt clasate prin căutarea
 
 ## Readmiterea calificată a rădăcinilor pentru mat
 
-Producătorul din 18 noiembrie `cc37530be13cf5ade582b3e1d42784fcc4b28e21` recuperează
-`mate3-04iY6` (`Kc4`, în loc de `Kxd4`) și `mate3-019gx` (`Ra4+`, în loc de `Ra8+`).
-Dovezile selectate încheie H5 la 19.865 și 75.415 noduri suplimentare. Ambele probleme
-sunt verificate contra tuturor apărărilor legale, inclusiv cu culorile inversate. Analiza
-nativă nu primește ID-ul, cheia, apărarea sau lungimea declarată a problemei.
-
-Căutarea obișnuită de turn păstrează lista scurtă validată și își încheie întâi orizontul
-configurat. Dacă nu are mat câștigător, rădăcinile eliminate pot reintra pentru o dovadă
-de mat. Șahurile sunt ordonate primele; orizonturile impare pornesc dincolo de H3 deja
-calculat. Fereastra îngustă doar nominalizează candidatul. Urmează obligatoriu confirmarea
-cu fereastră completă la același orizont de dovadă, din același buget rămas, cache și context
-de repetiții. Numai matul pozitiv confirmat înlocuiește decizia. Eșecul sau întreruperea
-păstrează alegerea încheiată. Raportul selectat arată H5 când dovada este H5, fără eticheta H7 împrumutată.
-
-La baza adaptivă de 19.864 de noduri, confirmarea se întrerupe și rămâne `Kxd4`/H7.
-La 19.865 se încheie dovada exactă `Kc4`/H5. Maximul rămâne 200k în ambele probe, astfel
-încât cache-ul și plafonul comun sunt fixe. Martorii existenți de repetiție și remiză trec.
-[Implementare](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java) ·
-[Componente țintite](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
-
-Readmiterea generală la fiecare adâncime este respinsă: recuperează trei etape din catalog,
-dar pierde victorii în `held-rook-08` și `held-rook-12` la ambele adâncimi Stockfish. Costul
-rădăcinilor suplimentare împiedică încheierea răspunsului câștigător H7. Domeniul calificat,
-limitat la dovada matului, păstrează acești martori. Al doilea lot, cu 24 de compoziții
-legale noi de turnuri/pioni, înghețat după algoritm și înaintea ieșirilor sale, nu are regresii
-WDL la H17/H19. Sunt poziții de verificare, nu probleme publice noi sau partide Elo.
+Încheiați mai întâi orizontul configurat pentru turnuri. Dacă nu există mat câștigător, o căutare cu prag de mat poate nominaliza o rădăcină omisă. Acceptați-o numai după confirmarea cu fereastră completă la același orizont, buget și context de repetare. În rest, păstrați rezultatul încheiat. Raportați orizontul la care s-a dovedit matul. [Pragul de buget și controalele de repetare](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
 
 ### Reperul calificării maturilor cu turnuri
 
-| Observație | Rezultat calificat |
-|---|---:|
-| Probleme native canonice complete | 1.184/1.238, anterior 1.182 |
-| Etape canonice acceptate | 2.223/2.303, anterior 2.221 |
-| Etape anterior acceptate pierdute | 0 |
-| Capitolele curente mat în 1 / mat în 2 / mat în 3 | 500/500 · 300/300 · 200/200 |
-| Toate continuările adverse legale din capitolele de mat | 1.500 ramuri terminale, zero ratate |
-| Etape didactice încă neacceptate | 80 în 54 de probleme materiale |
-
-Auditul exhaustiv păstrează cele 1.000 de mutări inițiale efectiv selectate, apoi înregistrează
-1.236 de decizii native noi de continuare. Rejucarea independentă a recepțiilor consumă fiecare
-ramură legală o singură dată. `NativeMateDefenseBenchmarkTest`, portabil în proiect, recalculează
-independent toate cele 2.236 de alegeri native și aceleași 1.500 de frunze de mat. Reutilizează
-`NativeMateAudit` împreună cu testele țintite; nu cere emulator, date externe sau solver cu
-obiectiv declarat. [Comenzi și separarea solverelor](../testing/engine/puzzles/hard-puzzle-study.md)
-
-Stockfish H17/H19 evaluează acum toate cele 80 de etape canonice încă ratate, nu un eșantion
-favorabil. 57 pierd cel puțin 150‰ la ambele adâncimi; 22 păstrează victoria la ambele,
-deși ratează obiectivul didactic; una are pierdere mai mică sau dependentă de adâncime.
-Din cele 54 de prime ratări didactice, 43 au pierdere WDL mare la ambele adâncimi. Pentru a le numi prime pierderi WDL cronologice, trebuie verificate și prefixele anterior acceptate. Etapele ulterioare
-unei intervenții de referință rămân dovezi condiționate, nu partide independente.
-Toate cele 80 de chei didactice inspectate rămân sub limita existentă de pierdere mare la ambele adâncimi.
-
-`training-051` rămâne la `Ke6`, nu `Rc8+` câștigător; ambele orizonturi confirmă victorie→remiză. Acesta este reperul înregistrat; [corecția curentă a pionului exterior](pawn-race.md) închide martorul.
-Fixul de mat nu declară acest final rezolvat. Acest reper a identificat `training-107:1`:
-șase piese, `c5` în loc de `h8=Q`, H5 și 14.652 de noduri suplimentare, cu pierdere 500‰
-la ambele adâncimi. Recuperarea calificată a promovării și noua lacună de conversie sunt
-înregistrate mai jos. Alternativele câștigătoare păstrate și poarta completă de mat rămân martori.
-
-Pe catalog, media muncii suplimentare crește de la 14.371,56 la 15.537,58 de noduri;
-p95 rămâne 100k, iar maximul 200k. Sunt costuri deterministe, nu latență izolată sau măsurare
-Elo. Baza H3 nativă rămâne separat nebugetată. Cele 146 de verificări de componentă/raport
-trec, precum și noul benchmark portabil complet de mat. Verdictul „toate problemele rezolvate”
-rămâne FAIL pentru cele 54 de probleme materiale incomplete.
-
-Studiul istoric Chess Lab despre reverificarea turnului la rădăcină (2026-11-18) a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](../testing/engine/puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
+Verificați prima alegere și fiecare apărare legală fără să transmiteți cheia problemei motorului nativ. Evaluați separat etapele de material nerezolvate și legați prima pierdere WDL confirmată independent de prefixul legal. [Benchmarkul exhaustiv de mat](../testing/engine/puzzles/hard-puzzle-study.md)
 
 ## Confirmarea promovării prin schimb închis
 
-`training-107:1` a expus o eroare de oprire, nu lipsa nodurilor. După `f6g7 f8d8`, H4
-clasează `h8=Q` la +167 cp și dă lui `c5` o limită superioară de −109. H5 preferă linia
-cooperantă `c5 Re8 h8=Q Rxh8 Kxh8` la +190. H6 încheiat inversează ordinea: `c5 Rd7+` este
-−115, iar `h8=Q Rxh8 Kxh8` este +183. Veto-ul final de stabilitate păstra anterior H5.
-
-Confirmarea cu fereastră completă rezolvă `c5` la H4 cu −279 cp, nu cu limita superioară
-preliminară de −109. Mecanismul nu tratează acea limită ca scor exact de comparație.
-
-[Politica promovării](../../chess-core/src/main/resources/hard-promotion-exchange.yaml)
-permite o singură excepție structurală. PV-ul efectiv trebuie să închidă promovarea, capturarea
-ei și o recaptură legală pe caseta promovării, păstrând câștigul material minim configurat.
-Comparațiile candidat/lider cu fereastră completă trebuie să fie exacte, pozitive și strict mai
-bune la ambele orizonturi pare, precedent și final. Verificarea folosește aceeași alocație nativă;
-confirmarea întreruptă păstrează liderul și adâncimea încheiată anterioare. Politica runtime nu
-citește chei didactice, FEN-uri, scoruri de oracol sau bonusuri. [Implementare](../../chess-core/src/main/java/ro/atf/chess/PromotionExchangePolicy.java)
-· [Componente](../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java)
-
-| Observație | Rezultat calificat |
-|---|---:|
-| Alegerea efectivă a promovării | `h8=Q`, H6, 15.589 de noduri suplimentare |
-| Probleme native canonice complete | 1.184 → 1.185 / 1.238 |
-| Etape canonice acceptate | 2.223 → 2.224 / 2.303; zero pierdute |
-| Funcționalitate dezactivată | Aceleași mutări, adâncimi, noduri și PV-uri în toate cele 2.303 decizii de referință |
-| Compoziții tematice neatinse | 48 de poziții / 24 de familii geometrice; 12 alegeri schimbate, fără regresie WDL la H17/H19 |
-| Joc advers extins | 178 de semimutări efective în șase contexte și două brațe; 90 de puncte de decizie nativă |
-| Audit independent de oracol | 463 de interogări H17/H19 cu cache gol, comenzi brute, scoruri exacte și PV-uri legale |
-
-La baza diagnostică de 15.588 de noduri, confirmarea se întrerupe și rămâne `c5`/H5. La 15.589,
-comparațiile exacte se încheie și `h8=Q`/H6 îl înlocuiește. Ambele păstrează maximul de 200k și
-capacitatea cache-ului. Publicarea curentă respinge un instantaneu străin al politicii încărcate.
-Plafonul runtime rămâne adaptiv 100k→200k noduri suplimentare; H3 inițial rămâne nebugetat.
-Media pe catalog se schimbă de la 15.537,58 la 15.537,99 noduri suplimentare. Nu se declară un
-câștig de latență sau Elo. Basic și Advanced păstrează analiza completă în fiecare context comparat.
-
-**Limita reperului anterior de promovare.** În joc liber, referința remizează prin
-repetiție după `c5`. Candidatul ajunge la `h8=Q Rxh8 Kxh8 Ke4`, apoi pierde victoria cu `Kg7`
-în loc de `a4`; ambele orizonturi confirmă 500‰ pierdut. Linia se încheie cu remiză și regi goi
-după 12 semimutări. Lacuna este închisă prin [dovada limitată de conversie](#conversia-limitată-a-finalurilor-de-pioni) de mai jos.
-`training-051` alege încă `Ke6`, nu `Rc8+` câștigător. Acesta este reperul înregistrat; [corecția curentă a pionului exterior](pawn-race.md) închide martorul. Cele 79 de ratări canonice rămase cuprind
-56 de pierderi WDL mari, 22 de obiective ratate cu victoria păstrată și un caz mai mic/dependent
-de adâncime. Din cele 53 de prime ratări didactice, 42 au pierdere mare; verifică și prefixele
-acceptate înainte de a declara prima pierdere WDL cronologică. Verdictul „toate problemele
-rezolvate” rămâne FAIL pentru 53 de probleme.
-
-Studiul istoric Chess Lab despre promovarea Hard din training-107 (2026-11-18) a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](../testing/engine/puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
+Când iterația mai adâncă schimbă liderul, verificați schimbul de promovare pe baza rezultatelor încheiate. Comparați ambele rădăcini la aceeași adâncime și confirmați replica adversă în bugetul inițial. Păstrați liderul anterior dacă dovada rămâne incompletă. [Verificarea promovării](../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java)
 
 ## Conversia limitată a finalurilor de pioni
 
-După `h8=Q Rxh8 Kxh8 Ke4`, Hard obișnuit încheie efectiv H6 și preferă `Kg7` la
-+104 cp. De această dată, veto-ul de stabilitate nu este cauza. Orizontul apreciază pionul
-rămas după pierderea celuilalt, nu tempoul prin care `a4` câștigă. [Politica pionilor](../../chess-core/src/main/resources/hard-pawn-promotion.yaml)
-adaugă o dovadă limitată pentru cel mult doi pioni proprii contra regelui singur, fără să
-schimbe ponderile, repertoriul, Basic/Advanced sau căutarea obișnuită H6.
-
-`PawnPushProof` acceptă un plan câștigător numai după ce fiecare replică legală a regelui
-advers are o continuare câștigătoare. Poate alege mutări de pioni și mutări de rege care reduc
-strict un potențial de escortă. Avansul pionilor și capturile sunt ireversibile; potențialul
-regelui împiedică ciclurile interne. Pozițiile anterioare ale partidei rămân interzise, iar
-remiza revendicabilă la cincizeci de mutări respinge dovada. Dama trebuie să evite orice
-captură legală imediată și să nu producă pat. Obiectivul terminal este dama sigură, nu un mat
-inventat. Dovada lipsă sau întreruptă înseamnă necunoscut și păstrează decizia obișnuită.
-[Implementarea dovezii](../../chess-core/src/main/java/ro/atf/chess/PawnPushProof.java)
-
-| Observație | Rezultat calificat |
-|---|---:|
-| Poziția cerută | `a4`; H6 obișnuit plus dovadă separată de 23 de semimutări |
-| Muncă în buget comun | 2.568 obișnuite + 14.325 în dovadă = 16.893 de noduri suplimentare |
-| Conversia referinței | Remiză în ambele culori, câte opt semimutări |
-| Conversia efectivă contra replicilor libere Stockfish H19 | Mat în 37 de semimutări cu alb și 31 cu negru |
-| Pierderi WDL native la H17/H19 | Zero pe ambele trasee ale candidatului |
-| Poziții tematice neatinse | 24 de poziții, două alegeri schimbate, zero regresii WDL la rădăcină |
-| Catalogul canonic existent | Toate cele 2.303 de decizii, scoruri, costuri și PV-uri păstrate; 1.185/1.238 complete |
-| Capitolele de mat existente | Toate cele 1.000 păstrează fiecare ramură adversă legală |
-
-`SearchReport.depth` rămâne orizontul obișnuit încheiat. Câmpul opțional `pawnProof` păstrează
-separat lungimea planului, nodurile, limita cache-ului, contorul mutărilor fără progres și
-amprentele istoricului și strategiei câștigătoare. Nu afirmă că fiecare rădăcină a fost căutată
-până la H23. Dovada împarte alocația adaptivă existentă de 100k→200k noduri suplimentare și
-capacitatea cache-ului; H3 rămâne separat nebugetat. La maximul diagnostic de 5k, dovada
-întreruptă păstrează `Kg7`/H6 și nu publică certificat.
-[Componentele dovezii și cazurile negative](../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java)
-
-Auditul legat de sursă înregistrează 84 de semimutări efective pentru referință/candidat și
-ambele culori, cu 313 interogări de oracol cu cache gol. Șase interogări H17/H19 noi confirmă
-martorul păstrat: `training-051` alege încă `Ke6` de remiză, nu `Rc8+` câștigător. Acesta este reperul înregistrat; [corecția curentă a pionului exterior](pawn-race.md) închide martorul. Cele 79 de
-ratări didactice în 53 de probleme rămân deschise. Două conversii în oglindă sau rădăcinile
-de transfer nu stabilesc un câștig Elo. Conversia completă pe loturi independente și domeniile
-materiale mai largi rămân lucrări separate.
-
-Trec cele 128 de verificări țintite de componentă/raport, benchmarkul nativ complet de mat,
-verificările finale ale cititorului și patru verificări de dovezi brute. Decodarea JSON nativă
-este comună catalogului și `HardQuestAudit`; recepțiile vechi fără dovadă rămân citibile.
-PV-urile native mai lungi cer certificatul păstrat, iar rejucarea respinge costuri, istoric,
-acoperire adversă, strategie sau evaluare substituite.
-[Contractul repetabil al auditului](../testing/engine/puzzles/hard-puzzle-study.md#auditarea-certificatelor-planurilor-câștigătoare)
-
-Studiul istoric Chess Lab despre conversia promovării Hard (2026-11-18) a fost retras din arhiva activă de învățare. Inventarul retragerii este `C:\work\sah\.studii\metadata\retired-studies.json`; istoricul sursă rămâne în referințele Git fixate. Folosește [contractul actual de admitere](../testing/engine/puzzles/learning-archive.md) și jurnalele noi în locul partidelor șterse. Scorurile istorice de mai sus nu reprezintă o estimare Elo nouă pe sursa actuală.
+Derivați planurile de promovare din poziție și din replicile legale. Căutați în bugetul curent și raportați distinct dovada, remiza și întreruperea. [Algoritmul curselor de pioni](pawn-race.md) · [Proba de componentă](../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java)
 
 ## Verificarea mutărilor secundare native
 
