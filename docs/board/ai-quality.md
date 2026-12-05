@@ -59,11 +59,7 @@ existing semantics. [Differential components and invariants](../testing/README.m
 
 ## Verified Nimzo development
 
-After `1.d4 Nf6 2.c4 e6 3.Nc3`, live theory already knew `…Bb4`, while coaching compared only `…Nc6` and `…Be7`. Widening the generic shortlist alone lowered its completed horizon from H6 to H5 and was rejected. The qualified correction uses the existing exact-position [verified repertoire](../../chess-core/src/main/resources/ai-repertoire.yaml), with the same castling/turn identity and no positional bonus or scripted opposing reply.
-
-At cold Stockfish 19 H17/H19, `…Bb4` loses 0/0‰ relative to the free search, while `…Be7` loses 249.5/249.5‰. The actual public line is recalculated at H6 within the unchanged 200k ordinary allowance: `…Bb4 Nf3 …Nc6 a3 …Bxc3+ bxc3`. All six hypothetical plies have independent free/forced teacher phases and no stable loss of at least 150‰; the largest loss is 63/63‰ on `a3`. The French control `…Be7` loses 36/77.5‰ and stays legal: this is not a global ban of bishop development. [Native, oracle and scope contracts](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
-
-The verified position also informs Game Review, which still evaluates the actual played move with its own policy. Existing French/Ruy lines and sound sacrifices retain their own guards. The former [Nimzo native goal](../../atf-tests/src/test/java/ro/atf/chess/NimzoHintBenchmarkTest.java) now passes and is covered in the component suite. Original bad receipts remain immutable counterexamples; later free-reply failures, score calibration and global Elo are separate obligations. Native live play already selected `…Bb4` here, so this correction is not evidence of a game-strength increase.
+Use verified repertoire entries for exact positions that already carry a qualified recommendation. Keep move legality, active color and castling rights in the position identity. Keep the actual opponent and coaching routes separate when auditing a recommendation. [Nimzo and scope components](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
 
 ## Search frontier and exchange evaluation
 
@@ -176,227 +172,46 @@ mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" 
   budgets. An unfinished game contributes an interval, and relative Elo is
   reported with its uncertainty.
 
-<details>
-<summary><strong>Historical Hard6 benchmarks and rejected experiments</strong></summary>
+### Decision diagnostics
 
-### Hard6 benchmark before the exact cache
-
-This section preserves Hard6 results before the exact cache described below.
-These figures measure the earlier candidate.
-
-Hard kept the 44,000-node cap, and Basic and Advanced retained their depths and budgets. A check without the stability filter dropped Intermezzo to 22/24. The version kept in the live candidate accepts the depth-6 result only if its leading move matches the one from depth 5. Otherwise it uses the prior complete result.
-
-Hard transfer met the frozen floors: mate in 1 500/500, mate in 2 300/300, mate in 3 190/200, tactics 87/100, training 40/48, and Intermezzo 24/24. The internal league measured Hard–Advanced at 20/1/0/3 and central paired Elo of +417 (95% interval +172…∞), versus the earlier benchmark of 19/1/0/4 and +374. This is one internal league with three unfinished games. The modest difference falls short of a new Elo calibration.
-
-The last external Stockfish 19 calibration before the Hard6 check estimated 1296/1406/1544 for Basic/Advanced/Hard, with wide empirical intervals. The anchors displayed in the app are still the verified, governed ones in `game-review.yaml`: 1340/1461/1549, linked to observations from source `b5c1ef3`. The TMP calibration remains separate from the app. A Hard6 rating requires three external sessions using the same set of 12 openings and both colors. The current check stayed offline. The Extent reports and experiment replays are kept in TMP, outside the release artifacts.
-
-### Rejected offline A/B experiments
-
-PVS applied to all iterations dropped Mate in 3 to 188/200, below the 190 floor, and was rejected before league play. PVS only at the final depth met all floors, but the league remained at 20/1/0/3 and +417, the same as Hard6 without PVS. The added complexity brought no measured strength. LMR for late quiet moves met the transfer criteria, but both the threshold after the fourth move and the threshold after the eighth lowered Hard–Advanced to 19/1/1/3 and +338. Both LMR variants were rejected. The live code retains the previous behavior, with reports in TMP.
-
-A tactical extension at every leaf lowered Training to 36/48, below the
-threshold of 39. An extension from check only lowered mate in three to
-185/200, and killer ordering dropped it to 169/200. These variants were
-rejected before league play.
-
-</details>
-
-- For each of the three matchups, the league starts from 12 openings and reverses the colors. The engine uses the app's decisions and retains history for repetition. Games still active at 160 plies are recorded as unfinished. Each unfinished game can contribute between zero and one point to the calculation. The central estimate uses the midpoint of this interval. The empirical 95% interval comes from 10,000 resamples of entire pairs, using both bounds for unfinished games. Elo differences are `400 log10(p / (1 − p))`, where `p` is the matchup score. [League set](../../atf-tests/src/test/resources/ai-league.yaml) · [Paired method in Fishtest](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html)
-
-- The external anchor uses Stockfish 19, `UCI_Elo 1500`, one thread, and a request for 6,000 nodes per move, reversing colors in the same 12 openings. The result is the performance against that configuration. Stockfish calibrates its Elo option under a different time protocol, and limited-strength selection introduces variation across runs. [Anchor set](../../atf-tests/src/test/resources/ai-anchor.yaml) · [Stockfish option calibration](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish)
-
-- Use a fresh report and replay path in each TMP checkout. The [private Maven repository](../../release-tools/README.md#build-and-commands) lets simultaneous measurements read a warm dependency cache while installing their own ATF artifacts separately.
-
-```powershell
-mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.league=$leagueTsv" "-Dchess.extent=$leagueHtml"
-mvn @mavenRepo test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish" "-Dchess.anchor=$anchorTsv" "-Dchess.extent=$anchorHtml"
-```
-
-- Extent records the paired results, while the TSV preserves the complete UCI sequences. To compare style, look at captures and checks per move, castling by seat, and average completed depth. Use the same openings and cap for every comparison.
-
-### Internal league results
-
-- Paired records, Elo intervals, and playing-style observations from the internal league.
-
-<details>
-<summary><strong>Pairing, conditions, and uncertainty</strong></summary>
-
-| Matchup | W / D / L / U | Central Elo difference before → after | 95% interval after |
-|---|---:|---:|---:|
-| Advanced – Basic | 19 / 2 / 3 / 0 | +120 → +280 | +154 … +470 |
-| Hard – Advanced | 10 / 11 / 2 / 1 | +232 → +120 | +14 … +211 |
-| Hard – Basic | 19 / 3 / 1 / 1 | +470 → +338 | +120 … +669 |
-
-W, D, L, and U denote wins, draws, losses, and unfinished games for the first profile. In this league, Basic completed an average depth of 3.00, Advanced 3.94, and Hard 4.43. Captures accounted for 20.5%, 23.1%, and 24.7% of their moves. Checks accounted for 5.9%, 11.9%, and 15.1%. The 11 draws between Hard and Advanced came from repetition. In the Alekhine, with Hard as White, Stockfish evaluated the position at the start of the cycle on ply 36 at `+8.57` in a search without game history.
-
-</details>
-
-### Retest for 0.7.0
-
-- The Git tag retains the 0.7.0 replay and the paired results.
-
-<details>
-<summary><strong>Independent transfer targets and floors</strong></summary>
-
-| Matchup | W / D / L / U | Central Elo difference | Empirical 95% interval |
-|---|---:|---:|---:|
-| Advanced – Basic | 19 / 2 / 3 / 0 | +280 | +154 … +470 |
-| Hard – Advanced | 14 / 7 / 2 / 1 | +191 | +104 … +307 |
-| Hard – Basic | 22 / 0 / 1 / 1 | +470 | +191 … ∞ |
-
-Hard won all eight Pirc and Benoni games from both sides against Basic and Advanced. In the Alekhine Hard–Advanced game, it played `Nc3` after ply 44 and left the cycle that had previously led to a draw at 52. Stockfish reports +6.71 for the exit, with game history and a WDL loss of 0‰. The game reached the 160-ply cap. Stockfish shows −5.19 for White at the end of the check. In the reversed-color game, Hard won at ply 108. Current league inputs and procedures are maintained with the active benchmark rather than linked to a single archived replay.
-
-</details>
-
-### Converting the advantage in the Alekhine
-
-- The historical control compares the repetition exit and the choice after replaying 72 plies.
-
-<details>
-<summary><strong>Puzzle results by profile and chapter</strong></summary>
-
-The historical replay stops after 72 plies. Hard played `Qc5`, heading toward the third occurrence of the position. At depth 13 with all preceding moves, Stockfish 19 gives `Qc5` 0.00. With history in the search, Hard chooses `Qxf6+`: +6.62 in the restricted search, versus +7.11 for the same move in the unrestricted search. The WDL loss is 0‰. Hard completes depth 5 in 12,557 additional nodes, below the unchanged 44,000 cap. [Control position and moves](../../atf-tests/src/test/resources/alekhine-conversion.yaml)
-
-From the initial opening, Hard as White plays `Nf4` after ply 44 and wins at 153. From the historical position at 72, after the queen trade, Hard reaches the cap with −0.29 for White. This check retains Advanced's defense and the same 160-ply cap.
-
-| Training league · 72 games | W / D / L / U | Central Elo difference | Empirical 95% interval |
-|---|---:|---:|---:|
-| Advanced – Basic | 19 / 2 / 3 / 0 | +280 | +154 … +470 |
-| Hard – Advanced | 15 / 7 / 2 / 0 | +211 | +137 … +307 |
-| Hard – Basic | 22 / 0 / 1 / 1 | +470 | +191 … ∞ |
-
-Compared with 0.7.0, 69 of the 72 games have the same result. Hard turns the unfinished Alekhine game and the King's Gambit draw into wins. Hard's win as White in the Modern Benoni becomes a draw. At the first divergence after 112 plies, Stockfish evaluates the new `Kf4` at 0.00 and the previous `Kf6` at −1.75. The only game still at the cap is Petroff Hard–Basic, with the same sequence as before. Average completed depths for Basic, Advanced, and Hard are 3.00, 3.94, and 4.43.
-
-#### Replaying the rook endgame
-
-`RookEndgameHistoryTest` reconstructs the same full game up to plies 96, 108, and 112. The case at 108 distinguishes board-only evaluation from evaluation with history preserved. Without history, `a7a8` leads to the drawing line. With history, Hard avoids repetition and plays `h2h4`.
-
-For an independent comparison, send Stockfish the full history with `position startpos moves ...` and evaluate the restricted moves at depth 13. Use the same fixture and command for each version.
-
-```text
-f5f6 g7f6 g1f1 a7a5 a1b1 b7b5 b1b5 e8d8 e2c3 d8c8 c3e2 a5a4
-b5f5 c8c2 f2f4 c2a2 e2c1 a2d2 f1e1 d2g2 c1d3 f8g7 f5a5 h8e8
-```
-
-| Ply | Hard with history | Stockfish 19, d13 | Expected loss | Hard nodes |
-|---:|---|---|---:|---:|
-| 96 | `Kf1` | `Kf1`, +2.86 | 0‰ | 39,504 |
-| 108 | `h2h4` | `h1g1`, +5.38 and `h2h4`, +4.08 | 0‰ | 41,376 |
-| 112 | `a7a8` | `d3e1`, +2.63 and `a7a8`, +2.40 | 0‰ | 8,045 |
-
-At 108, Stockfish evaluates `a7a8` at 500‰ and `h1g1` at 1,000‰. The repetition key includes the board, the side to move, castling rights, and an en passant capture only when legal. The transposition key also preserves the search path, so it avoids reusing a repetition-dependent value along a different path. All three choices respect Hard's limit. Basic, Advanced, and Hint use their respective search paths.
-
-Verification covers the historical regression and the fixed set of 10 Stockfish positions. Recalibrating Hard's Elo requires the full league comparison beyond these three positions. [Next check](../feedback/README.md)
-
-#### Hard transfer to the puzzle collection
-
-`HardQuestTransferBenchmarkTest` measures the move chosen by the Hard opponent
-on the catalog loaded at runtime. Mate cases check the first key move, and
-material exercises check the catalog solution. The Tactical Training threshold
-uses the fixed `training-001`–`training-048` batch. Extent also shows the total
-for the active chapter. [Thresholds](../../atf-tests/src/test/resources/hard-quest-transfer.yaml)
-
-The results below are the historical benchmark for the ordering experiment,
-before the current catalog and policy.
-
-| Chapter | Solved by Hard |
-|---|---:|
-| Mate in 1 | 500 / 500 |
-| Mate in 2 | 300 / 300 |
-| Mate in 3 | 190 / 200 |
-| Tactics | 86 / 100 |
-| Training | 39 / 48 |
-| Intermezzo | 24 / 24 |
-
-Ordering checks at the Hard search root raises M3 transfer from 172 to 190 under the same node cap. Ten M3 positions, 14 tactics positions, and nine training positions remain to be diagnosed. The test retains the regression floors in the benchmark suite and publishes nodes, depth, and missed examples in Extent.
-
-#### Parallel league and check-order tuning
-
-On November 12, 2026, we compared bonuses of 5,000 and 10,000 on the same 72 games, with up to three workers and the same openings, colors, and budgets. Both runs passed, and every game replayed from its checkpoint.
-
-| Bonus | Hard–Advanced W / D / L / U | Central Elo | 95% interval | Hard–Basic W / D / L / U | Hard nodes / turn |
-|---:|---:|---:|---:|---:|---:|
-| 5,000 | 19 / 2 / 1 / 2 | +338 | +154 … ∞ | 22 / 1 / 1 / 0 | 29,891 |
-| 10,000 | 19 / 2 / 2 / 1 | +307 | +154 … +669 | 22 / 1 / 1 / 0 | 29,518 |
-
-Advanced–Basic stayed at 18 / 3 / 3 / 0 and +255 Elo, with an interval of +137…+417. Only one game's result changed between 5,000 and 10,000: Vienna, with Advanced as White against Hard as Black, ended in a White win after previously remaining unfinished at the cap. At depth 13, Stockfish 19 evaluated the first divergence from `e8g8` to `f5c2` at −915→−926 cp. The WDL loss remained 0‰ for both choices. The league gives insufficient evidence of an Elo increase at 10,000 because the position was already lost for Hard and the intervals are wide.
-
-We chose 10,000 for the measured gain on the puzzle collection: Mate in 3 rose to 172/200 from 170/200 at 5,000, the other chapters held steady, and weighted mean nodes over all 1,172 positions fell by 16.6%, from about 7,554 to 6,299. The fixed set of 10 Stockfish positions stayed at 10/10, with a 0‰ WDL loss for Hard. These results leave Elo unchanged. The global tactical extension and the variant limited to positions in check were rejected. The first lowered Training to 35/48 and breached the Stockfish gates, and the second lowered Mate in 3 to 166/200. Extent reports and TSV files remain in TMP.
-
-We also checked bonuses of 15,000 and 20,000 on the same 1,172 puzzles and the Stockfish gate. Both preserved the same chapter results as 10,000 and 10/10 against Stockfish. The weighted mean dropped by less than 1% relative to 10,000, to approximately 6,255 and 6,254 nodes. With transfer unchanged, the cap and value of 10,000 remain in place. Timing measurements from concurrent runs are excluded from comparison.
-
-We separately tested root move ordering: Hard searches checks first and preserves evaluation order within the checking and non-checking groups. Basic, Advanced, Hint, the repertoire, and special rook endgames follow their own paths. Across all puzzles, M3 increased to 190/200, Training stayed at 39/48, and the other chapters held steady. The weighted mean dropped from 6,299 to about 5,703 nodes. The Stockfish set stayed at 10/10.
-
-The paired 72-game league kept Hard–Basic at 22/1/1/0 and Advanced–Basic at 18/3/3/0. Hard–Advanced moved from 19/2/2/1 and +307 Elo to 19/3/1/1 and +338 Elo. A White win in the Vienna, with Hard as Black, became a repetition draw. The 95% intervals overlap widely (+154…+669 versus +191…+669), so the sample supports the absence of regression and yields insufficient evidence to confirm an Elo increase. Hard's mean dropped from 29,518 to 29,305 nodes per turn.
-
-A more aggressive sort of all root moves by captures and activity also scored 190/200 in M3, but Hard–Advanced fell to 14/6/2/2 (+191 central Elo). We rejected it because the improvement on puzzles came at the cost of game strength. Absolute Elo estimates are updated only after the three Stockfish 19 sessions described below.
-
-</details>
+Compare legal roots under the same horizon, allowance and cache. Use cold Stockfish queries at H17/H19 to compare expected scores. Record completed root comparisons and distinguish a typed bound from an exact score. [Native diagnostic procedure](../testing/native-diagnostics.md)
 
 ### External anchor results
 
-- The external anchor measures performance under the documented Stockfish configuration.
+For a fresh estimate, play the current Native runtime against a pinned Stockfish configuration. Freeze the binary, strength setting, node allowance, game cap and new opening families before starting. Reverse colors within each pair.
 
-<details>
-<summary><strong>Stockfish conditions, estimates, and study limits</strong></summary>
-
-On the 0.9.0 source, three sessions used the same 12 positions with colors reversed, for 24 games per profile per session. Stockfish 19 stayed at `UCI_Elo 1500`, one thread, and a request for 6,000 nodes per move. The cap stayed at 160 plies, and the Chess profiles retained their budgets.
-
-| Profile | W / D / L / U | Estimate under the protocol | Empirical 95% interval | Session estimates |
-|---|---:|---:|---:|---:|
-| Basic | 12 / 2 / 43 / 15 | 1340 | 1139–1481 | 1380 / 1328 / 1309 |
-| Advanced | 16 / 2 / 24 / 30 | 1461 | 1183–1684 | 1471 / 1411 / 1500 |
-| Hard | 31 / 1 / 21 / 19 | 1549 | 1369–1739 | 1573 / 1573 / 1500 |
-
-Of the 216 games, 64 were still active at the cap. Each contributes a score interval from zero to one point. The calculation aggregates the three pairs for each opening before the 10,000 resamples. The opening remains the independent unit. Hard leads by central estimate, and the three profiles' intervals overlap. `GameReviewGovernanceTest` recalculates all three benchmarks used by the app. [Paired results and provenance](../../atf-tests/src/test/resources/ai-anchor-observations.yaml)
-
-In the three historical sessions, Advanced hit the cap in five of the six Modern Benoni games. At depth 13, Stockfish 19 estimated 0‰ for Advanced in all five final positions, including two positions with forced mate. The anchor calculation retains the unfinished-game interval for all five.
-
-Re-evaluation of the full history from these sessions and the session after the Alekhine fix found Black's first major loss at ply 10. `…Ng4` lost 335‰ in all four games relative to `…d6`. As White, the first loss occurred at ply 11 after `…g6`, `…Na6`, or `…h6`, with losses of 379‰, 285‰, and 173‰. The Advanced repertoire uses `…d6`, `d6` after `…g6`, and `e4` after `…Na6` or `…h6`. The rules match the exact position and preserve the Advanced budget. [Replies and levels](../../chess-core/src/main/resources/ai-repertoire.yaml)
-
-To reproduce, use a TMP checkout and three new TSV and Extent paths. Each run validates its game pairs and replays every move through the recorded result.
-
-```powershell
-foreach ($index in 1..3) {
-    mvn -B -ntp test '-Dtest=AiAnchorBenchmarkTest' "-Dchess.stockfish=$stockfish" `
-        "-Dchess.anchor=$scratch/anchor-$index.tsv" "-Dchess.extent=$scratch/anchor-$index.html"
-    if ($LASTEXITCODE) { throw "Session $index failed" }
-}
+```mermaid
+flowchart LR
+    accTitle: Native Hard calibration
+    accDescr: A frozen position set and a paired game plan answer separate questions about decision transfer and playing strength.
+    A["Current Native and pinned Stockfish"] -->|freezes| B["Positions and opening pairs"]
+    B -->|checks| C["H17 and H19 decision audit"]
+    B -->|plays| D["Paired games in both colors"]
+    D -->|estimates| E["Relative Elo and uncertainty"]
 ```
 
-The earlier retest after the Alekhine fix covered 72 games.
+<details>
+<summary><strong>Legend — decisions, games and calibration</strong></summary>
 
-| Profile | W / D / L / U | Central performance under the protocol | Empirical 95% interval |
-|---|---:|---:|---:|
-| Basic | 2 / 0 / 17 / 5 | 1245 | −∞ … 1442 |
-| Advanced | 11 / 1 / 8 / 4 | 1544 | 1346 … 1755 |
-| Hard | 6 / 0 / 14 / 4 | 1380 | 1083 … 1558 |
-
-Thirteen games remained at the cap. Advanced has the highest central estimate against the Stockfish configuration, and Hard leads the head-to-head league. The anchor intervals overlap, so the estimate ordering does not establish the absolute ordering of the profiles.
-
-The first measurement remains the benchmark:
-
-| Profile | W / D / L / U | Central performance under the protocol | Empirical 95% interval |
-|---|---:|---:|---:|
-| Basic | 6 / 0 / 13 / 5 | 1396 | 1083 … 1589 |
-| Advanced | 8 / 0 / 8 / 8 | 1500 | 1162 … 1732 |
-| Hard | 5 / 0 / 11 / 8 | 1411 | 955 … 1654 |
-
-In the first measurement, 21 of the 72 games were still active at the cap. Variation across runs also appears for Basic and Advanced, whose search rules remained the same. For a version comparison, keep the budget and cap fixed and repeat the pairs across several sessions.
-
-#### Exploratory check-order calibration · November 12, 2026
-
-We ran three new sessions on the local candidate with stable priority for checks at the Hard search root. Stockfish 19 used `UCI_Elo 1500`, one thread, and a request for 6,000 nodes per move. Each profile played 72 games in the same 12 openings, with both colors. The 160-ply limit and profile budgets held steady. The Stockfish executable hash matched the anchor.
-
-| Profile | W / D / L / U | Estimated Elo | Paired 95% interval |
-|---|---:|---:|---:|
-| Basic | 7 / 0 / 56 / 9 | 1212 | 1008–1369 |
-| Advanced | 23 / 0 / 30 / 19 | 1466 | 1237–1654 |
-| Hard | 34 / 0 / 23 / 15 | 1553 | 1411–1718 |
-
-The interval resamples the 12 openings as independent units and treats each unfinished game as a score between zero and one point. The runs generated Extent reports and TSV files in TMP, with the same fixture, thresholds, and budgets. These figures describe the local-checkout candidate and stay out of `game-review.yaml` and `ai-anchor-observations.yaml` while the source lacks a provenance commit for this calibration. The wide, overlapping intervals give insufficient evidence of either an Elo increase or reliable statistical separation between levels. Governed recalibration follows once the source is pinned to a commit and the report hashes are retained.
+- The position audit measures search completion and expected-score loss on the same board.
+- Games pair both colors of the same start. The interval resamples whole opening pairs.
+- An unfinished game contributes a score range. An observational run leaves the app rating unchanged.
 
 </details>
+
+| Need | Method and evidence |
+|---|---|
+| Understand the search | Record the chosen root, completed depth, charged visits and the first materially different reply. [Components](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java) |
+| Observe playing strength | Retain original game results and report relative Elo, confidence interval and unfinished sensitivity. [Paired calibration](../testing/hard-ab-elo.md#paired-games-and-elo) |
+| Reproduce the app reference | Use the checked-in anchors and their original receipts. [Anchor fixture](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Game Review](game-review.md) |
+
+In a clean external checkout, set the path to the pinned binary in `$stockfish` and use an empty output directory `$study`. The selector replays the configured pairs and writes the result beside Extent.
+
+```powershell
+mvn -B -ntp -pl atf-tests -am test `
+    '-Dtest=AiAnchorBenchmarkTest' '-Dsurefire.failIfNoSpecifiedTests=false' `
+    "-Dchess.stockfish=$stockfish" "-Dchess.anchor=$study/anchor.tsv" "-Dchess.extent=$study/anchor.html"
+```
 
 ## Game review
 
@@ -454,150 +269,19 @@ When the three-ply correction reverses the sign of the two-ply evaluation, the b
 
 </details>
 
-## Baseline results for the first expansion
-
-- The first expansion provides historical control values for the four profiles.
-
-<details>
-<summary><strong>First expansion by holdout and profile</strong></summary>
-
-| Profile | Same move as Stockfish, before / after | Average loss, before / after | Large losses, before / after |
-|---|---:|---:|---:|
-| Basic | 5 / 6 out of 10 | 202.7‰ / 202.4‰ | 2 / 2 |
-| Advanced | 7 / 7 out of 10 | 2.7‰ / 14.1‰ | 0 / 0 |
-| Hard | 7 / 8 out of 10 | 2.7‰ / 11.7‰ | 0 / 0 |
-| Hint | 7 / 8 out of 10 | 20.2‰ / 2.4‰ | 1 / 0 |
-
-After calibrating Hard, its average loss on the mixed suite dropped from 11.7‰ to 0‰. The Sicilian tactical regression preserves `Nxe5` for Hard and the hint. This case uses a different position from the Najdorf lesson. Both suites kept the same thresholds.
-
-</details>
-
 ## Exact cache for Hard
 
-- Hard reuses completely searched lines within the configured capacity.
+Cache an exact line under the position, remaining depth, distance from the root, objective and active extension mode. Preserve the target square for a targeted recapture. A cached visit still consumes one visit. [Recapture and interruption components](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
 
-<details>
-<summary><strong>Exact-cache policy and measurements</strong></summary>
-
-We enabled reuse of completely searched lines only for the Hard opponent. The entry uses the position key, including side to move, castling rights, and legal en passant capture, along with plies remaining, distance from the root, evaluation objective, and tactical extension. Keeping the distance prevents a mate score from being reused with a different value. The cache accepts only exact results and excludes alpha-beta cutoffs and incomplete results as oracles for another branch. Basic, Advanced, hint, bar, and game review searches keep their existing paths.
-
-Configure capacity in `match-ai.yaml` at 500 entries per 1,000 additional Hard nodes, capped at 50,000. The current budget of 44,000 gives up to 22,000 entries. We also compared a cap of 44,000, which left puzzle and league results unimproved, so we kept the lower-memory version.
-
-We ran the same league on 12 new openings with both colors and 24 games for every pair of profiles, in TMP checkouts with identical Hard6 code outside the cache. Advanced–Basic stayed at 16/7/1/0 in both. Hard6 versus Hard6 with the cache produced these results:
-
-| Pair | Baseline Hard6 | Hard6 with exact cache | Central internal estimate |
-|---|---:|---:|---:|
-| Hard–Basic | 20/3/1/0 | 22/1/1/0 | +374 → +470 |
-| Hard–Advanced | 21/1/0/2 | 23/1/0/0 | +470 → +669 |
-
-These conversions report relative scores within the Chess league. External Elo uses the separate anchor protocol. On the existing frozen set, the improvement was smaller: one draw became a win in Hard–Advanced. Transfer floors stayed unchanged: M1 500/500, M2 300/300, M3 194/200, tactics 87/100, training 39/48, and Intermezzo 24/24. The governance test checks the factor, cap, and disabled state and rejects out-of-range values.
-
-[Official Stockfish terminology for transpositions and search](https://official-stockfish.github.io/docs/stockfish-wiki/Terminology.html) explains how a transposition table reuses positions. Elo improvement for this implementation remains unverified.
-
-The app's configured benchmarks come from the source preceding Hard6 search. Verification of the Advanced ceiling and Hard's progress uses games with the local Stockfish 19 executable identified by the hash in `ai-anchor-observations.yaml`. Estimates depend on the opponent, budget, and protocol. [Stockfish UCI Elo calibration](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish)
-
-</details>
-
-### Local alpha-beta bounds prototype · not integrated
-
-- The prototype failed the mate-in-three parity requirement and stayed outside the app.
-
-<details>
-<summary><strong>Paired games and conversion evidence</strong></summary>
-
-The figures below describe a separate TMP prototype. The app keeps only exact lines and excludes alpha-beta bounds from both storage and reuse. Promotion was rejected because using fewer nodes in Mate in 2 cost one solved position in Mate in 3. Cite these results only when discussing the prototype.
-
-The first prototype keeps depth and distance from the root in the key. A lower bound can be reused if it reaches beta, and an upper bound if it is at most alpha. At the level that returns variations to the root, only exact lines are reused. The differential check verified 60 cases involving narrow windows, reuse, and return to a full window. The final score matched the calculation without caching. [Stockfish 19 reference implementation](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
-
-With 44,000 nodes and 22,000 entries, the prototype met the transfer thresholds. Mate in 2 stayed at 300/300, with an average of 12,430 nodes versus 13,377. Mate in 3 dropped from 194 to 193/200. Tactics stayed at 87/100, training at 39/48, and Intermezzo at 24/24.
-
-In the first five losses from the first calibration series, Stockfish's first major loss at depth 12 occurred at plies 10, 13, 34, 17, and 16. Hard had spent all 44,000 nodes in each position. The most severe sample was the King's Gambit as Black at ply 16. Stockfish assessed `d7d5` at +91 cp and Hard's `d7d6` at −339 cp.
-
-Against the live version, the prototype recorded 11 wins, 4 draws, and 9 losses in 24 games, with colors reversed and a 160-ply cap. The estimated difference is +29 Elo, with a 95% interval from −58 to +120. Ordering by the stored move at the same depth produced an identical replay file. Carrying the previous iteration's ordering forward met the transfer thresholds, but raised Mate in 3 mean nodes from 13,705 to 14,573 compared with the bounds prototype.
-
-</details>
+A lower bound can cut when it reaches beta. An upper bound can cut when it is at most alpha. A warmed cache must reproduce the full-window score and legal line. An interrupted child contributes neither an exact value nor a completed iteration. [Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ### Live-version calibration
 
-- External calibration records the source, result distribution, and uncertainty.
-
-<details>
-<summary><strong>Checks at the same root horizon</strong></summary>
-
-Source `0e6a62f` played 216 games in three series against Stockfish 19 at `UCI_Elo 1500`, one thread, a request for 6,000 nodes per move, and at most 160 plies. We used the calibration protocol's 12 openings with colors reversed. The 95% intervals resample openings, and games still active at the cap contribute between zero and one point.
-
-| Profile | Wins / draws / losses / unfinished | Estimated Elo | 95% interval |
-|---|---:|---:|---:|
-| Basic | 7 / 1 / 49 / 15 | 1268 | 922–1442 |
-| Advanced | 23 / 3 / 30 / 16 | 1466 | 1316–1615 |
-| Hard | 30 / 2 / 23 / 17 | 1534 | 1396–1672 |
-
-Advanced with 10,000 additional nodes and four plies played another 72 games under the same protocol. It recorded 19 wins, 3 draws, 35 losses, and 15 unfinished games. The central estimate fell from 1466 to 1421, with an interval of 1245–1553. In the ten-position suite, Advanced's average loss stayed at 14.1‰, with zero large losses. The central estimate is below the requested 1450 ceiling, and the interval still crosses it.
-
-</details>
-
-### The capture at Hard's search horizon
-
-- The candidate improved the fixed tactical positions and the paired games measured its broader impact.
-
-<details>
-<summary><strong>Hard candidate coverage and checks</strong></summary>
-
-In the Sicilian position from the fixed suite, the four-ply search chooses `Nxe5` and sees the reply. At five plies it searches `Nc3` and moves the same capture to the end of the variation. The prototype retained the even-depth ranking when the odd-depth leader deferred the capture to the horizon.
-
-The prototype improved from 9/10 to 10/10 exact matches with Stockfish. Average loss fell from 45.9‰ to 0‰, and scores on the 1,172 puzzles stayed at 500/500, 300/300, 194/200, 87/100, 39/48, and 24/24. In the head-to-head against the live version, it recorded 8 wins, 6 draws, and 10 losses. The estimated difference is −29 Elo, with a 95% interval from −89 to 0. Against Stockfish it achieved 1519 Elo (1357–1691) after 72 games, compared with 1534 for the baseline. The head-to-head result led to removing the prototype from the live code.
-
-The comparison of the hint and Hard over 12 openings shows cumulative losses of 281‰ and 257‰. In the Catalan, the hint chooses `c4d5` with a 49‰ loss, and Hard chooses `b1c3` with 25‰.
-
-</details>
-
-### Proved mate and position reuse
-
-- The checks measure move equivalence and cost before accepting a search change.
-
-<details>
-<summary><strong>Historical gates and controls</strong></summary>
-
-Accepting a proved mate at the final depth regardless of the previous leader preserved every puzzle score. Across 24 games, every color-reversed pair produced the same move sequence, and the head-to-head ended with 9 wins, 6 draws, and 9 losses. The prototype stays in TMP.
-
-Reusing positions generated to order checks preserved move choice, depth, and nodes across 48 positions. Medians were 594 and 639 ms versus 535 and 304 ms for the baseline in two alternating runs. Other checks were running on the same machine, so the measurements reflect varying load. The implementation using position maps was rejected.
-
-</details>
-
-### Experimental 88,000-node budget
-
-- The larger budget remains an experiment with separate strength and latency evidence.
-
-<details>
-<summary><strong>Search progress and comparison set</strong></summary>
-
-At six plies and 88,000 additional nodes, Hard recorded 34 wins, one draw, 19 losses, and 18 unfinished games across 72 games against Stockfish 19. The estimate is 1573 Elo (1432–1798), compared with 1534 (1396–1672) at 44,000. Mate in 3 rose from 194 to 198/200. The other five categories kept their scores. Average nodes in Tactics rose from 29,626 to 45,761. Across ten fixed positions, average loss stayed at 45.9‰, with one large loss in the Sicilian.
-
-Resampling pairs by opening, with half a point for each unfinished game, estimates the difference at +39 Elo with a 95% interval from −54 to +132. Across 48 positions, median time rose from 534 to 916 ms. Both measurements ran on the same machine with the JVM head-to-head active in the background.
-
-</details>
+Freeze the working source, effective search policy and reference binary. Measure charged work independently of wall time. Compare fixed and adaptive search before testing a resource change in paired games. [Current anchor procedure](#external-anchor-results)
 
 ## Calibrating Basic with selective depth
 
-- The paired evidence supports a selective Basic depth under its existing node policy.
-
-<details>
-<summary><strong>Basic depth policy and controls</strong></summary>
-
-We played 72 games per variant, in three sessions, against Stockfish 19 with `UCI_Elo 1500` and a request for 6,000 nodes per move. We used the same 12 openings with reversed colors and a 160-ply cap. W, D, L, and U denote Basic's wins, draws, losses, and unfinished games.
-
-| Variant | W / D / L / U | Estimated Elo | 95% interval |
-|---|---:|---:|---:|
-| Three-ply baseline | 7 / 1 / 49 / 15 | 1268 | 922–1442 |
-| Two plies | 3 / 0 / 63 / 6 | 1083 | −∞–1322 |
-| Two plies, three when in check | 4 / 0 / 59 / 9 | 1151 | −∞–1346 |
-| Shipped Basic, baseline set | 2 / 0 / 63 / 7 | 1067 | −∞–1253 |
-| Shipped Basic, 12 separate openings | 2 / 1 / 63 / 6 | 1067 | −∞–1245 |
-| Shipped Basic, both sets | 4 / 1 / 126 / 13 | 1067 | 638–1225 |
-
-The exception for check estimated 1253 Elo over another 72 games on 12 different openings. Two plies in all positions estimated 1173 Elo on the same new openings, but the conversion test caught a rook endgame that reached the 30-ply cap without mate. The code grants a third ply only in elementary rook or queen endings against a king and passes the conversion tests again. The central estimate is below 1200 in both sets, with intervals extending above 1200. The historical rating in `game-review.yaml` stays bound to its evidence and commit. [Stockfish protocol](#live-version-calibration)
-
-</details>
+Basic uses two plies in ordinary positions. Against a bare king, allow a third ply for elementary rook or queen conversion. Keep both mating controls and ordinary positions from new families when recalibrating. [Search configuration](../../chess-core/src/main/resources/match-ai.yaml) · [Calibration protocol](#external-anchor-results)
 
 ## Hard recapture at the horizon
 

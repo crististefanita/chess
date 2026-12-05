@@ -44,6 +44,8 @@ Count each root only after its search returns a score or a valid bound. Keep tot
 
 Qualify fixed and adaptive search separately at the same cache capacity. Require both colors, independent families, rook controls and cold WDL checks for changed choices. [Executable review](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
 
+When extending ordering beyond the file-pin predicate, compare the cost of the same horizon before counting additional roots. Test reply order, root order and the budget extension separately. A preferred move is an ordering observation. The search must prove its score or bound in the current window. [Stockfish 19 move selection](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
+
 ## Independent oracle
 
 Use cold free and forced searches of the exact history at each fixed horizon. Record the engine identity, options, reached depth, WDL and legal line. A candidate with missing or mixed coverage stays unqualified. Require the established loss floor at both horizons before calling a decision a large loss.
