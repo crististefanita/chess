@@ -188,6 +188,39 @@ flowchart LR
 
 - Navigation and manual play for both colors follow the individual analysis flow. [Chess.com Analysis Board](https://support.chess.com/en/articles/8583825-how-do-i-use-the-analysis-board)
 
+### Analysis board evidence
+
+Run these components to check history, terminal legality, study capacity and Web return. The Web adapter reports the original Node assertions for stale replies, isolated bookmarks, focus return and unavailable storage. Check real rendering or native focus only when that boundary changes.
+
+<details>
+<summary><strong>Selectors and Extent comparisons</strong></summary>
+
+<!-- chess-pair: example -->
+```text
+analysis-history
+ro.atf.chess.AnalysisLineTest#exploresBothColorsFromHistoryAndPreservesTheOriginalCheckpoint(ro.atf.chess.Checks)
+Both colors are playable and the divergent move replaces only the study suffix
+Previous, next and reset address exact positions
+The checkpoint and result of the saved game are unaffected
+
+terminal-study
+ro.atf.chess.AnalysisLineTest#historyKeepsSpecialMoveRightsAndRejectsIllegalOrTerminalPlay(ro.atf.chess.Checks)
+An attempted move for the inactive color is rejected
+A new move at mate is rejected
+Earlier positions in a finished game can start a playable analysis branch
+
+save-study
+ro.atf.chess.MatchSlotsTest#aStudyContinuationOccupiesOnlyTheFreeSlotAndCannotDisplaceTenGames(ro.atf.chess.Checks)
+The continuation takes the tenth place
+A full list has no replacement target for a study line
+
+study-web-return
+ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser(ro.atf.chess.Checks)
+The script covers session recovery, localized feedback and Analysis board controls
+```
+
+</details>
+
 ## Game against the computer
 
 - The main menu groups **New game**, **Saved games**, and **Finished games** under **Games**. Puzzles, openings, and the analysis board are in **Study**, and the player's name is in **Profile**. Both game lists open as dedicated screens in the style of the **Puzzles** menu. **Back** stays visible while you scroll and returns to the screen you came from.

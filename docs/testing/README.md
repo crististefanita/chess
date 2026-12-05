@@ -68,6 +68,21 @@ Use the exact method and Extent assertion labels in the feature guide. [Game flo
 
 </details>
 
+## Coverage by product journey
+
+| Player goal | First verification | Platform evidence when needed |
+|---|---|---|
+| Play a legal move and reach a result | [Move legality and outcomes](../../chess-core/verification.md#position-legality-invariants) | One gesture or native input check when input changes |
+| Create, save and review a game | [Game flow evidence](../board/README.md#game-flow-evidence) | Installed restart or browser reload when persistence integration changes |
+| Solve a puzzle and unlock the next one | [Puzzle flow evidence](../board/README.md#puzzle-flow-evidence) | TalkBack focus or signed upgrade when the component cannot observe it |
+| Follow an opening and replay its line | [Opening flow evidence](../board/openings.md#opening-flow-evidence) | One real control when keyboard, input or rendering changes |
+| Explore history and save a separate study | [Analysis board evidence](../board/README.md#analysis-board-evidence) | Source, cursor and focus after return from review on the affected platform |
+| Change language or player profile | [Menu and pieces](../../web/README.md#main-menu-and-pieces) | Rendered labels or accessibility when the platform adapter changes |
+
+For each changed behavior, name the player action, observable outcome and nearest refusal or recovery case. Report the covered behaviors and remaining platform observations separately.
+
+JaCoCo measures bytecode coverage. Complete games belong to replay integrity or playing-strength measurements, with their own evidence.
+
 ## Engine and projection
 
 [Rules, projections and independent oracles](../../chess-core/verification.md#engine-and-projection)

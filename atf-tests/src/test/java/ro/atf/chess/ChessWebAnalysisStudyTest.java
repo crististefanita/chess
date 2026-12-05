@@ -5,12 +5,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
+import ro.atf.chess.audit.node.NodeTapReceipt;
 
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
@@ -22,14 +25,19 @@ class ChessWebAnalysisStudyTest {
     @Test void analysisStudyUsesMockWorkersWithoutABrowser(Checks check) throws IOException, InterruptedException {
         Path root = ProjectRoot.locate();
         Path log = output.resolve("study-analysis.tap");
-        var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
+        String run = UUID.randomUUID().toString();
+        var builder = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
                 root.resolve("web/tests/analysis-study.test.mjs").toString()).directory(root.toFile())
-                .redirectErrorStream(true).redirectOutput(log.toFile()).start();
+                .redirectErrorStream(true).redirectOutput(log.toFile());
+        builder.environment().put("ATF_NODE_RUN_ID", run);
+        var process = builder.start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();
         check.same("The manual study mock-worker scenarios complete", true, finished);
+        String tap = Files.readString(log);
+        if (process.exitValue() != 0) check.evidence("Original Node TAP", tap);
         check.same("All mocked responses and localized scores pass", 0, process.exitValue());
-        var passed = Files.readString(log).lines().map(PASS::matcher).filter(Matcher::matches).map(result -> result.group(1)).toList();
+        var passed = tap.lines().map(PASS::matcher).filter(Matcher::matches).map(result -> result.group(1)).toList();
         check.same("The script covers session recovery, localized feedback and Analysis board controls", List.of(
                 "Mounted analysis restores its bookmark and requests one evaluation for each position",
                 "Late evaluation after a seek or route exit cannot replace the chosen board",
@@ -45,5 +53,9 @@ class ChessWebAnalysisStudyTest {
                 "Selecting an offscreen analysis move scrolls only the strip in either direction",
                 "Analysis replay captures the source before hiding its meter and keeps the size through stepping",
                 "Analysis options use the shared anchored menu and preserve the board on dismissal in RO and EN"), passed);
+        for (var assertion : NodeTapReceipt.read(tap, run, Set.copyOf(passed))) {
+            check.observed(assertion.get("case").asText() + " · " + assertion.get("name").asText(),
+                    assertion.get("expected").asText(), assertion.get("actual").asText(), assertion.get("passed").booleanValue());
+        }
     }
 }

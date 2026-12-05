@@ -3450,3 +3450,19 @@ testChanges:
     test: ro.atf.chess.release.RagPlanPreparationTest#pilotReportsTheGitSelectionAndValidatesPartialOriginalReceipts
     contract: "Keep the exact Git selector and admit only original XML from the bound execution while identifying missing and unexpected reports."
     allowDelete: false
+
+  - id: CHESS-ANALYSIS-FLOW-EVIDENCE
+    base: "8e413498f9ba187e1e3ed504b3f3f04079edec65"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theAnalysisBoardGuideKeepsHistoryLegalitySlotsAndWebReturnAuditable
+    contract: "Bind the analysis journey to exact component assertions for history, terminal legality, slot capacity and Web return."
+    allowDelete: false
+
+  - id: CHESS-WEB-STUDY-ORIGINAL-ASSERTIONS
+    base: "8e413498f9ba187e1e3ed504b3f3f04079edec65"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    test: ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser
+    contract: "Preserve the exact offline study inventory and import original Node comparison values from the same execution."
+    allowDelete: false

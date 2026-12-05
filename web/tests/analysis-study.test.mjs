@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { assert, test } from './support/atf-node.mjs';
 import { analysisHintDescription, analysisScore, analysisStudySession, createAnalysisStudy } from '../src/main/web/study-analysis.mjs';
 import { matchAnalysisNavigation, routeForHash, studyHashes, watchRouteHistory, writeModeHash } from '../src/main/web/study-navigation.mjs';
 
@@ -252,10 +251,10 @@ async function mountAnalysis(openingState, locale = 'en') {
         home: () => assert.fail('The study stays open'), board: () => ({ render() {} }),
         call: async (action, { index }) => {
             commands.push(action);
-            if (action === 'resume') return openingState;
+            if (action === 'resume' || action === 'evaluate') return openingState;
             if (action === 'flip') return { ...openingState, blackBelow: !openingState.blackBelow };
-            assert.equal(action, 'seek');
-            return { ...openingState, ply: index };
+            if (action === 'seek') return { ...openingState, ply: index };
+            assert.fail('Unexpected analysis fixture action: ' + action);
         },
     });
     await view.open();
@@ -264,8 +263,9 @@ async function mountAnalysis(openingState, locale = 'en') {
 
 test('Analysis places evaluation to the left and all history controls in APK order', async () => {
     const evaluation = { ending: 'HORIZON', centipawns: 20, whiteShare: .55 };
-    const { root } = await mountAnalysis(frame(1, 1, { blackBelow: true, sideToMove: 'BLACK', history: ['e2e4'], promotions: [], evaluation }));
+    const { root, commands } = await mountAnalysis(frame(1, 1, { blackBelow: true, sideToMove: 'BLACK', history: ['e2e4'], promotions: [], evaluation }));
     const stage = root.children.find(item => item.className === 'analysis-study-stage');
+    assert.deepEqual(commands, ['resume'], 'The restored evaluation is displayed without a second request');
     const [top, panel, bottom] = stage.children[0].children;
     const [meter, board] = panel.children;
     assert.equal(meter.attributes.get('role'), 'meter');
@@ -281,10 +281,11 @@ test('Analysis places evaluation to the left and all history controls in APK ord
     assert.equal(toolbar.children[2].tag, 'nav');
     assert.equal(toolbar.children[2].children[1].attributes.get('aria-current'), 'step');
 
-    const { root: replay } = await mountAnalysis(frame(1, 1, { history: ['e2e4'], promotions: [], preview: {
+    const { root: replay, commands: replayCommands } = await mountAnalysis(frame(1, 1, { history: ['e2e4'], promotions: [], preview: {
         kind: 'THEORY', sideToMove: 'BLACK', ply: 0, total: 4, branch: 0,
         branches: ['e7e5', 'c7c5', 'e7e6'], name: { en: 'Italian Game' }, eco: 'C54', idea: { en: 'Control the center' },
     } }));
+    assert.deepEqual(replayCommands, ['resume', 'evaluate'], 'A restored position without an evaluation requests one');
     const details = replay.children.find(item => item.className === 'analysis-study-replay-details');
     const replayToolbar = replay.children.find(item => item.className?.includes('analysis-study-toolbar'));
     const variants = replay.children.find(item => item.className === 'analysis-study-variants');
@@ -303,7 +304,7 @@ test('Analysis places evaluation to the left and all history controls in APK ord
 
 test('Analysis bulb is a muted outline until a recommendation is revealed', async () => {
     const opening = frame(1, 0, { analysis: true, history: [], promotions: [], hint: { count: 0 } });
-    const { root, view, setFrame } = await mountAnalysis(opening);
+    const { root, view, commands, setFrame } = await mountAnalysis(opening);
     const toolbar = root.children.find(item => item.className?.includes('analysis-study-toolbar'));
     const bulb = toolbar.children.at(-1);
     const icon = bulb.children[0];
@@ -315,6 +316,7 @@ test('Analysis bulb is a muted outline until a recommendation is revealed', asyn
     assert.equal(bulb.attributes.get('aria-label'), 'Show AI variation');
     setFrame({ ...opening, hint: { count: 3, move: 'e2e4', number: 1 } });
     await view.seek(0);
+    assert.deepEqual(commands, ['resume', 'evaluate', 'seek'], 'Seeking the same revision does not repeat the evaluation request');
     assert.equal(bulb.attributes.get('aria-pressed'), true);
     assert.equal(bulb.attributes.get('aria-label'), 'Show next AI variation');
 });

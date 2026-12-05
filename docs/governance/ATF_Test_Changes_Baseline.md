@@ -56,6 +56,38 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-WEB-STUDY-ORIGINAL-ASSERTIONS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-WEB-STUDY-ORIGINAL-ASSERTIONS
+    base: "8e413498f9ba187e1e3ed504b3f3f04079edec65"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    test: ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser
+    contract: "Preserve the exact offline study inventory and import original Node comparison values from the same execution."
+    allowDelete: false
+```
+
+</details>
+
+<details>
+<summary><strong>CHESS-ANALYSIS-FLOW-EVIDENCE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ANALYSIS-FLOW-EVIDENCE
+    base: "8e413498f9ba187e1e3ed504b3f3f04079edec65"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theAnalysisBoardGuideKeepsHistoryLegalitySlotsAndWebReturnAuditable
+    contract: "Bind the analysis journey to exact component assertions for history, terminal legality, slot capacity and Web return."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-LANGGRAPH-PARTIAL-RECEIPTS</strong></summary>
 
 ```yaml
@@ -66,38 +98,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
     test: ro.atf.chess.release.RagPlanPreparationTest#pilotReportsTheGitSelectionAndValidatesPartialOriginalReceipts
     contract: "Keep the exact Git selector and admit only original XML from the bound execution while identifying missing and unexpected reports."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-NATIVE-HARD-ALEKHINE-ORACLE</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-NATIVE-HARD-ALEKHINE-ORACLE
-    base: "3f21e7fe8457f89ff03930b4ee5058284d4e4dfd"
-    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnesses.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
-    test: ro.atf.chess.NativeHardDiagnosticTest#alekhineReceiptRequiresTheExactPositionAndBothQualityOracles
-    contract: "Retain the original loss and reject unknown or foreign alternatives while grading independently measured choices at H17 and H19."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-PROMOTION-GUIDE-OWNER</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-PROMOTION-GUIDE-OWNER
-    base: "acba59d7e7d611d192b4431cd0d853d99f95d7bb"
-    from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
-    test: ro.atf.chess.UiPromotionGateTest#authenticatedAdapterRequiresAdmissionBeforeNetworkUse
-    contract: "Require the same preflight order and verify the actual citation to the relocated Android promotion guide."
     allowDelete: false
 ```
 
