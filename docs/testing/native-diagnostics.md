@@ -80,6 +80,8 @@ Establish the nominal horizon before changing the leaf evaluator. Compare the sa
 
 Bind FEN, legal prefix, bound type and oracle identity to the [component witness](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java). The recapture proof is separate from the nominal variation. [Stockfish 19 search and quiescence](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
 
+Compare the guard within each budget and compare the budgets within each revision. For exact forced roots from the same position, set `E = W + D/2` in permille. Compute `Δguard = E(live) − E(parent)` and `Δbudget = E(adaptive) − E(fixed)` separately at H17 and H19. A change to a later reply under the same published root cannot by itself pass the positional gate.
+
 ## Executable evidence
 
 | What to verify | Owner |
@@ -89,6 +91,7 @@ Bind FEN, legal prefix, bound type and oracle identity to the [component witness
 | Recapture key, charged reuse and scores at a common completed horizon | [Queen-file search component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
 | Portable diagnostic inputs, incomplete oracle coverage and frontier defenses | [Native diagnostic component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
 | Recapture branches, root eligibility and both-color counterexamples | [Exchange frontier witness](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) |
+| New guard activations, both-color WDL, budget attribution and rook controls | [Recapture transfer component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java) |
 | Candidate position, commands and exact reproduced result | [Documentation lifecycle](documentation-lifecycle.md) |
 
 Use the component selector for an auditable Extent report. The optional benchmark reports each ID and observation from the executable inputs. Store the smallest reproducible history and original receipt with the owning test. Keep individual case records out of this guide.
