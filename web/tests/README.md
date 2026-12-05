@@ -22,14 +22,17 @@ Păstrează un responsabil funcțional pentru fiecare fișier. Ține fixture-uri
 ## De la modificare la Extent
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Selecția testelor Web și dovezile
-    accDescr: Diff-ul selectează verificările, runnerul înregistrează aserțiunile, iar LangGraph verifică recepțiile.
+    accDescr: Verificările JVM selectate pot importa aserțiuni Node în Extent. LangGraph revizuiește separat recepțiile JVM originale.
     D["Diff Git"] -->|selectează| R["Plan RAG"]
-    R -->|indică| T["Selector Node sau JVM"]
-    T -->|înregistrează| E["Extent și recepții"]
-    R -->|leagă| L["Revizuire LangGraph"]
-    E -->|furnizează| L
+    R -->|indică| T["Selector JVM"]
+    N["TAP Node"] -->|intră în wrapper| T
+    T -->|înregistrează| E["Extent"]
+    T -->|produce| X["XML Surefire"]
+    R -->|leagă| L["LangGraph"]
+    X -->|furnizează| L
 ```
 
 <details>
@@ -37,7 +40,16 @@ flowchart LR
 
 - RAG indică `WebTestPackagesGovernanceTest` pentru căile de teste Web. Stockfish și Pages au și propriile verificări de componentă.
 - Wrapperul JVM importă în Extent valorile originale ale aserțiunilor Node. Testele workerului folosesc buildul TeaVM. Randarea are o probă proprie.
-- LangGraph verifică diff-ul, selectorii exacți și recepțiile originale. [Revizuirea release-ului](../../docs/release/README.md#pilotul-langgraph)
+- LangGraph verifică planul JVM ordonat și XML-urile Surefire originale. Rulările Node directe și probele de platformă au dovezi separate. [Revizuirea ediției](../../docs/release/README.md#pilotul-langgraph)
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [NodeTapReceipt.java](../../atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java)
+- [WebTestPackagesGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java)
 
 </details>
 
@@ -49,8 +61,13 @@ node --test web/tests/navigation/line-navigation.test.mjs
 
 Folosește același build extern pentru WASM și pentru workerii de studiu. [Verificarea buildului](../README.md#build-și-verificare)
 
+<details>
+<summary><strong>Rulează componentele pe pachetul extern</strong></summary>
+
 ```powershell
 $env:J7_STOCKFISH_BUNDLE = $site
 $env:J7_STUDY_WEB_SITE = $site
 node --test 'web/tests/**/*.test.mjs'
 ```
+
+</details>

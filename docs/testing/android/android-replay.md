@@ -17,21 +17,31 @@ La publicare, [politica domeniilor UI](ui-promotion.md) stabilește recepțiile 
 
 Construiți aplicația semnată și instrumentarea în checkout-ul extern. Rezervați un emulator curat și setați `$adb`, `$serial` și `$leaseFile` pentru el. Folosiți commitul revizuit și ID-ul de calificare al suitei de componente.
 
+<details>
+<summary><strong>Capturează proba redării compacte</strong></summary>
+
 <!-- chess-pair: example -->
 ```powershell
 ./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile `
     -Distribution -ReplayCompactOnly -SourceCommit $commit -QualificationRunId $runId
 ```
 
+</details>
+
 Proba folosește portret 720 × 1280, 320 dpi și font 1,3×. Pornește cu date independente pentru RO și EN și restaurează setările anterioare. În fiecare limbă deschide Teoria deschiderilor și ambele variante **De ce?**, derulează explicația, parcurge linia și revine. Comparați tabla și comenzile între ramuri și pași. Datele de test ale redării YAML verifică geometria și navigarea. Analiza Stockfish curentă are o probă proprie. [Analiza Stockfish](apk-review.md#verificări-țintite)
 
 Setați `$receipt` la `replay-compact-ro/replay-compact-ro.txt` din dosarul rulării afișat de runner. Păstrați împreună dosarele ambelor limbi. Publicatorul scrie lângă ele `android-replay-compact.html`.
+
+<details>
+<summary><strong>Publică recepția redării compacte</strong></summary>
 
 <!-- chess-pair: example -->
 ```powershell
 mvn -B -ntp -pl atf-tests -am test '-Dtest=AndroidSanityPublication#publishReplayCompactSanity' `
     '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.android.receipt=$receipt"
 ```
+
+</details>
 
 Extent leagă 12 aserțiuni originale și patru capturi de APK, commit, profilul de afișare, dispozitiv și ID-ul comun al rulării. Procesele celor două limbi trebuie să fie distincte.
 
@@ -64,10 +74,15 @@ pentru a face proba de navigare să treacă.
 Publicați din checkoutul extern complet, cu `<run>` egal cu directorul
 afișat de runner:
 
+<details>
+<summary><strong>Publică recepția redării la dimensiunea sursei</strong></summary>
+
 ```powershell
 mvn -B -ntp test '-Dtest=AndroidSanityPublication#publishSourceReplaySanity' `
     '-Dchess.android.receipt=<run>'
 ```
+
+</details>
 
 `android-source-sized-replay.html` include verificările native și patru capturi
 per profil/limbă. Verifică execuția, procesul, APK-ul, hashurile recepției și

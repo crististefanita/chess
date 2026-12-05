@@ -25,10 +25,15 @@
 
 - Pentru Mat în 1, ponderile mai mari mută mai târziu pozițiile care au caracteristica respectivă. O departajare de la 1 la 9 se aplică numai la același scor de bază. Egalitățile rămase urmează ID-ul, iar scorul din fișierul de ordine crește strict. Generatorul refuză o poziție cu mai multe soluții. Rulați din copia TMP, cu JDK 21 și Maven. Pentru verificarea independentă, setați `$chessJs` la fișierul CommonJS din chess.js 1.4.0. Adăugați `-Offline` dacă dependențele sunt deja în cache sau `-MavenRepo` dacă folosiți alt depozit Maven.
 
+<details>
+<summary><strong>Măsoară ordinea problemelor de mat într-o mutare</strong></summary>
+
 ```powershell
 ./scripts/update-mate-one-order.ps1 -ChessJs $chessJs
 ./scripts/update-mate-one-order.ps1 -Write -ChessJs $chessJs
 ```
+
+</details>
 
 - Prima comandă compară ordinea existentă cu cea calculată. A doua regenerează ordinea după modificarea ponderilor. După o schimbare revizuită de poziții sau soluții, adăugați `-RefreshOracle` la a doua comandă, apoi rulați suitele de catalog. Chess.js recalculează dovada din pozițiile exportate de parserul YAML al proiectului.
 
@@ -50,9 +55,14 @@
 
 - Pentru o selecție de lucru, salvați în TMP paginile `rows-<offset>.json` cu 100 de rânduri pe pagină. Păstrați ID-urile publicate când integrați pozițiile verificate. [Revizia subsetului inițial](https://huggingface.co/datasets/lczerolens/lichess-puzzles-mate-in-2/tree/8c195a0696c30c8371d276db0467e833f1b72468)
 
+<details>
+<summary><strong>Importă și verifică problemele de mat în două mutări</strong></summary>
+
 ```powershell
 node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> <catalog-TMP.yaml>
 ```
+
+</details>
 
 ## Mat în trei mutări
 

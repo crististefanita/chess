@@ -39,16 +39,17 @@ Istoricul poziției determină repetiția legală și rămâne relevant la reuti
 Căutarea inițială pregătește clasamentul. Controlerul adaptiv taxează vizitele suplimentare din baza configurată de 100.000 și până la plafonul de 200.000. [Politica tipizată](../../chess-core/src/main/resources/hard-adaptive.yaml)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Deciziile Native Hard într-un singur buget
     accDescr: Fiecare vizită consumă din bugetul curent. O iterație întreruptă sau neconfirmată păstrează ultimul rezultat eligibil.
-    A["Rădăcini legale"] -->|extinde| B["Iterație la adâncimea h"]
-    B -->|verifică| C{"Bugetul permite vizita"}
-    C -->|continuă| B
-    C -->|întrerupe| F["Ultimul rezultat eligibil"]
-    B -->|încheie| D{"Regula de publicare"}
-    D -->|acceptă| E["Scor și linie legală la h"]
-    D -->|păstrează| F
+    Roots["Rădăcini legale"] -->|pornește| Iteration["Adâncime h"]
+    Iteration -->|verifică| Budget{"Buget?"}
+    Budget -->|continuă| Iteration
+    Budget -->|întrerupe| Last["Ultimul rezultat"]
+    Iteration -->|încheie| Rule{"Eligibil?"}
+    Rule -->|publică| Score["Scor și linie"]
+    Rule -->|păstrează| Last
 ```
 
 <details>
@@ -57,6 +58,14 @@ flowchart LR
 - Controlerul poate acorda rezerva configurată cât timp stiva căutării este activă.
 - O comparație încheiată furnizează un scor exact sau o limită tipizată în fereastra ei.
 - La ultimul orizont, un lider schimbat cere una dintre confirmările explicite înainte de publicare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [match-ai.yaml](../../chess-core/src/main/resources/match-ai.yaml)
+- [AiDocumentationBudgetTest.java](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java)
 
 </details>
 
@@ -291,24 +300,31 @@ Dacă o piesă oferită fără captură este luată imediat în linia propusă, 
 Înghețați revizia, bugetele efective, cache-ul, istoriile sursă și setările Stockfish înainte de evaluarea familiilor noi. Alegeți cea mai mică suită sau componentă care acoperă decizia schimbată.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Calificarea Native Hard
-    accDescr: Dovezile din poziții preced duelul pereche. LangGraph verifică separat planul de release și recepțiile.
-    A["Revizii și familii înghețate"] -->|rejoacă| B["Alegeri native și martori"]
-    B -->|evaluează| C["Stockfish H17 și H19"]
-    C -->|califică| D["Duel cu culori inversate"]
-    C -->|documentează| E["Extent și feedback"]
-    D -->|raportează| E
-    F["Diff Git și plan revizuit"] -->|verifică| G["Revizuire LangGraph"]
-    E -->|furnizează recepții| G
+    accDescr: Dovezile din poziții preced duelul pereche. Diagrama urmărește măsurarea pentru Native Hard.
+    Inputs["Intrări fixate"] -->|rejoacă| Native["Alegeri Native"]
+    Native -->|compară| Oracle["H17 și H19"]
+    Oracle -->|califică| Pair["Partide pereche"]
+    Oracle -->|înregistrează| Proof["Dovezi"]
+    Pair -->|raportează| Proof
 ```
 
 <details>
-<summary><strong>Legendă — poziții, duel și verificarea release-ului</strong></summary>
+<summary><strong>Legendă — dovezi pe poziții și partide pereche</strong></summary>
 
 - Deciziile native păstrează mutarea legală, adâncimea încheiată, vizitele taxate și varianta raportată.
 - Poarta pozițiilor verifică familiile noi și păstrează martorii de turn. Rezultatele calificate pot intra în partide pereche.
-- LangGraph verifică planul de release față de diff-ul Git și recepțiile originale. Calificarea release-ului decide admiterea.
+- Consemnează verdictul pe poziții și rezultatul pereche cu dovezile originale. Ruta pentru revizuirea ediției este separată, mai jos.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [match-ai-benchmark.yaml](../../atf-tests/src/test/resources/match-ai-benchmark.yaml)
+- [hard-ab-elo.md](../testing/hard-ab-elo.md)
 
 </details>
 
@@ -321,9 +337,14 @@ flowchart LR
 
 Rulați benchmarkul dintr-un build extern curat, cu executabilul Stockfish fixat în `$stockfish`.
 
+<details>
+<summary><strong>Rulează suita de referință</strong></summary>
+
 ```powershell
 mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" '-Dchess.extent=target/match-ai-benchmark.html'
 ```
+
+</details>
 
 Scorul așteptat este `E = V + R/2` în miimi. Comparați rădăcinile forțate la fiecare adâncime comună încheiată. Păstrați scorul UCI și tipul de mat lângă WDL când scorul așteptat este saturat. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
 

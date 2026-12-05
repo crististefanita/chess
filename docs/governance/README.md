@@ -17,7 +17,6 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
 - **Strategia de testare:** păstrați alegerea nivelului, limitele de acceptare și legăturile în [strategie](../testing/README.md). Comenzile și dovezile stau în ghidul responsabil. La mutarea unei proceduri citate, păstrați ancora secțiunii ca rută către noul ghid.
 - **Format:** un titlu, Markdown semantic și blocuri cu limbaj declarat.
   Folosiți tabele pentru comparații și pași ordonați pentru proceduri.
-  Diagrama răspunde unei singure întrebări și are legenda imediat sub ea.
   Folosiți `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` sau `classDiagram`, cu conținut executabil după tip. Etichetați relațiile de flux prin verbe scurte.
 - **Grupuri de documente.** Fiecare grup din `docs/` are `README.md` și cel mult opt intrări imediate: indexul, ghidurile Markdown și subgrupurile care conțin documentație. Grupați după responsabilitate și actualizați linkurile la mutare. Buildurile și dosarele edițiilor stau în afara acestui arbore.
 - **Proză vizibilă.** În strategie, în ghidul de guvernanță și în ghidul despre [calitatea AI](../board/ai-quality.md) folosiți cel mult trei propoziții într-un paragraf vizibil. După cel mult două paragrafe consecutive cu minimum două propoziții, folosiți o listă, un tabel sau o diagramă. Păstrați explicațiile secundare și exemplele lungi într-un bloc pliabil închis.
@@ -29,18 +28,25 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
 - **Feedback:** observație, prioritate, responsabilitate, probă și criteriu de
   închidere. Promovați regula confirmată în ghidul ei și eliminați punctul închis.
 - **Dovezi.** Construiți și măsurați într-un director extern deținut sub `C:\work\sah`; TMP în comenzile vechi înseamnă staging temporar, nu directorul Windows obligatoriu. Dovezile promovate rămân în dosarul ediției identificate.
+- **Legende și referințe.** Explică responsabilii, relațiile și limitele dovezilor prin puncte scurte. Pune legenda, legăturile către surse și comenzile în zone pliabile separate.
+- Păstrează vizibilă comanda scurtă de care cititorul are nevoie. Pliază blocurile lungi sub un titlu precis și lasă prerechizitele și dovezile așteptate lângă comandă.
+- Folosește un flux orizontal pentru responsabilități sau dovezi. Păstrează diagramele de stare ori secvență pentru tranziții și ordinea mesajelor.
 
-
-- **Legende.** Imediat după fiecare diagramă Mermaid, folosiți un singur `<details>` închis, cu sumar `Legendă` și bullets scurte `- ` la nivel principal. Explicați responsabilii, săgețile și limita dovezilor; trecerea gărzii structurale nu transformă o propoziție generică în explicație. Păstrați tabelele, comenzile și procedurile în secțiunile proprii.
+Testele automate de mai jos acoperă o parte din contract. Revizuiește afirmațiile din diagrame, referințele și randarea în ambele ediții.
 
 ## Verificarea documentației
 
 Rulați din copia TMP, cu JDK 21. Dacă folosiți `-o`, depozitul Maven ales
 trebuie să conțină deja dependențele și pluginurile.
 
+<details>
+<summary><strong>Rulează suita de guvernanță</strong></summary>
+
 ```powershell
 mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' '-Dchess.extent=target/doc-governance.html'
 ```
+
+</details>
 
 `ChessGovernanceSuite` include `SourceBoundaryGovernanceTest` pentru limitele
 importurilor de producție, plus `DocumentationGovernanceTest`,

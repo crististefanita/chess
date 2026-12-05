@@ -25,10 +25,15 @@ SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](.
 
 Rulați suita după colectare:
 
+<details>
+<summary><strong>Rulează calibrarea celor patru profiluri</strong></summary>
+
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=FourProfileCalibrationSuite' `
   "-Dchess.fourProfiles=$evidence" "-Dchess.extent=$report"
 ```
+
+</details>
 
 Pregătiți buildul extern și classpathul documentat. league, puzzles și summarize primesc directorul extern, executabilul ancorei fixate și încărcătorul Lite. Clasele de joc rămân înghețate. league-resume este exclusiv o continuare tehnică documentată; nu suprascrie rezultate.
 
@@ -76,12 +81,17 @@ Rulați [AnchorCalibrationSuite](../../../../atf-tests/src/test/java/ro/atf/ches
 
 Colectorul verifică octeții JS/WASM și licențele față de manifestul produsului înaintea unei rulări noi; eticheta furnizorului nu este suficientă. Negativele de componentă substituie separat loaderul și WASM. Pregătiți classpath-ul și dependențele verificate conform pașilor anteriori, apoi folosiți un director extern nou:
 
+<details>
+<summary><strong>Actualizează reperul independent</strong></summary>
+
 ```powershell
 java -cp $classpath ro.atf.chess.AnchorCalibration $evidence $anchor $lite
 mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
   "-Dchess.anchorRefresh=$evidence" "-Dchess.extent=$report" `
   "-DargLine=-Djava.io.tmpdir=$scratch"
 ```
+
+</details>
 
 Păstrați `$scratch` sub `SAH_STUDY_ROOT`. Sunt PGN-uri de calibrare, nu partide admise automat la învățare: indiciul maxim după fiecare semimutare și Game Review complet au propriul contract de admitere. [Interpretarea ratingului Stockfish](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish) explică de ce eticheta ancorei nu certifică Elo uman la bugete arbitrare.
 

@@ -62,11 +62,16 @@ Folosiți punctul implicit pentru verificările offline. Alegeți o suită pentr
 
 Din copia TMP, cu JDK 21, Maven și Node.js disponibil în PATH, rulați suita necesară. Alocă `$mavenRepo` separat în fiecare checkout paralel. [Configurarea depozitului privat](../release-tools/README.md#build-și-comenzi)
 
+<details>
+<summary><strong>Rulează selecția JVM</strong></summary>
+
 ```powershell
 mvn @mavenRepo test "-Dchess.extent=$workRoot/jvm.html"
 mvn @mavenRepo test '-Dtest=ChessComponentSuite' "-Dchess.extent=$workRoot/components.html"
 mvn @mavenRepo test '-Dtest=ChessGovernanceSuite' "-Dchess.extent=$workRoot/governance.html"
 ```
+
+</details>
 
 - În IDE, porniți clasa suitei ca test JUnit. Pentru un singur caz, folosiți clasa sau metoda direct, de exemplu `-Dtest=ChessMatchTest#historyPreservesCastlingAndEnPassant`.
 - Folosiți un fișier Extent nou la fiecare rulare. `ChessJvmSuite` exclude toate cazurile `benchmark`; rulați `ChessBenchmarkSuite` separat, cu intrările documentate pentru colectarea sau replay-ul dovezilor externe.

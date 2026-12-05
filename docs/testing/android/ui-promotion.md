@@ -58,6 +58,9 @@ Folosiți `ui: {}` când diff-ul nu cere dovezi UI suplimentare. Nu sintetizați
 
 ## Comenzi
 
+<details>
+<summary><strong>Validează cererea de promovare</strong></summary>
+
 <!-- chess-pair: example -->
 ```powershell
 . ./release-tools/scripts/ReleaseWorkspace.ps1
@@ -65,6 +68,8 @@ $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./releas
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate qualification $version $commit $apk $promotionRequest
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate publication $version $commit $apk $tagCommit $readmeCommit $readmeFile $repository $assetUrl $channel $httpStatus $downloadedApk $promotionRequest
 ```
+
+</details>
 
 Publicarea repetă aceleași verificări de admitere. Adaptorul de descărcare autentificată cere `-PromotionRequest` și verifică calificarea înainte să contacteze GitHub. Păstrați checkout-ul înghețat al producătorului și cererea până la încheierea publicării. O comandă veche de calificare/publicare doar cu recepții brute este respinsă. `ReleaseGate verify-evidence` păstrează forma anterioară cu opt argumente pentru verificarea brută componente/native și raportează explicit `promotion is NOT_RUN`; nu poate califica sau publica.
 

@@ -18,10 +18,15 @@ Celulele aserțiunilor Extent au previzualizare compactă. Checks.evidence publi
 
 stockfish-opponent-stops.json păstrează ambele checkpointuri și ieșirile observate. Componentele reproduc erorile, resping bestmove ilegal/vechi, păstrează schimbul de coaching eșuat și resping scoruri exacte inventate. Proba Web compilată execută aceleași cazuri cu WASM fixat și validare Java.
 
+<details>
+<summary><strong>Rulează componentele Lite reproductibile</strong></summary>
+
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
   "-Dchess.stockfish.bundle=$site" "-Dchess.extent=$report"
 ```
+
+</details>
 
 $site este buildul Web extern calificat. Fără el, proba compilată este omisă explicit. LiteOpponentSuite importă valorile originale Node în ATF Extent; numărul TAP sau lipsa aserțiunilor nu califică rularea. Acoperă și coaching strict, izolarea furnizorilor, matematica ratingului și negativele politicii.
 

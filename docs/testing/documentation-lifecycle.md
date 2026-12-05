@@ -31,6 +31,8 @@ Metadatele localizate din afara Markdown cer și ele verificarea EN/RO, inclusiv
 
 Catalogul comun RAG deține selectorii, căile documentelor și identificatorii de verificare în ordine. Textul ediției furnizează titlurile și proza, cu un substituent pentru fiecare identificator. Verificarea perechii compară octeții catalogului și ai retrieverului în ambele ramuri. Testele resping un substituent lipsă și verifică respingerea unei schimbări de responsabil sau de comandă într-o singură ediție. [Catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java) · [Testele catalogului](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
 
+[Pilotul opțional LangGraph](../../release-tools/README.md#pilotul-langgraph) revizuiește selecția JVM exactă și XML-urile Surefire originale. Calificarea verifică dovezile APK și de platformă. Rezultatul planificării lasă criteriile deschise la responsabilii lor.
+
 ## Stocarea dovezilor și căile arhivate
 
 Laboratorul local găzduiește buildurile și colectează PGN, UCI și Extent pe durata analizei. Pentru o problemă activă, comiteți cel mai mic istoric rejucabil, comportamentul așteptat, contraexemplul și recepția oracolului sau raportul din proiect fixat pe sursă. Dovezile de release calificate urmează catalogul edițiilor.

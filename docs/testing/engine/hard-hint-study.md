@@ -26,6 +26,9 @@ Scorul așteptat este `W + D/2` în miimi, pentru culoarea la mutare. Păstreaz�
 
 Generează dintr-o copie curată externă, la o cale explicită din afara depozitului. Fixează sursa, clasele compilate, producătorul, protocolul, YAML-ul și binarul oracolului înainte de joc. Păstrează sursa și clasele neschimbate în timpul generării. După rejucarea independentă, ține amprentele de încredere în afara colecției primite.
 
+<details>
+<summary><strong>Rulează comparația offline a indiciilor</strong></summary>
+
 ```powershell
 $common = @(
   "-Dchess.hardHintStudy.output=$bundle",
@@ -41,6 +44,8 @@ mvn test '-Dtest=HardHintStudyBenchmarkTest#publishesEveryPlayedMoveAndEveryOffe
 mvn test '-Dtest=HardHintStudyBenchmarkTest#measuredHintsMeetTheFrozenLargeLossFloor' `
   "-Dchess.extent=$freshQualityExtent" @common
 ```
+
+</details>
 
 Publicarea rejucă dovezile native și de indiciu fără Stockfish sau emulator. Fiecare rând brut, fază jucată, cerere de oracol și rădăcină oferită trebuie să existe. Lipsa amprentelor, studiul gol sau substituirea unei faze eșuează. Commit-ul producătorului măsurat rămâne distinct de commit-ul verificatorului ulterior.
 

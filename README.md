@@ -1,10 +1,8 @@
 # Chess Lab
 
-Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android și în browser. Codul Java comun deține jocul legal și starea învățării. Analiza calculată folosește Stockfish Lite pe Web și Android. Jocul Web publicat oferă adversarii Native Basic, Advanced și Hard, precum și opțiunea jucabilă separată Stockfish Lite, care folosește repertoriul Hard comun înaintea căutării. Ediția Android semnată 0.18.1 include aceeași opțiune de adversar. Adaptoarele prezintă jocul, iar testele și livrarea fac auditabile comportamentul și artefactele.
+Chess Lab este o aplicație de șah pentru Android și browser. Poți juca împotriva unui adversar AI, rezolva probleme și studia deschideri. Regulile și progresul sunt partajate prin codul Java comun.
 
-[Contractul analizei](web/stockfish.md) guvernează indiciile, bara și Analiza partidei pe ambele platforme. Îmbunătățirea Native Hard are un [protocol A/B și Elo](docs/testing/hard-ab-elo.md) separat.
-
-[Fiabilitatea și calibrarea Elo Stockfish Lite](docs/testing/engine/calibration/lite-opponent.md) documentează deciziile legale fără scor, analiza exactă, suita focalizată și măsurarea pilot/final cu plafon declarat.
+Native Basic, Advanced și Hard folosesc căutarea proprie. Stockfish Lite oferă analiză calculată și o opțiune separată de adversar pe Web și în ediția Android 0.18.1. Adversarul Lite folosește repertoriul Hard comun înainte să caute.
 
 <a id="play"></a>
 <a id="jocul"></a>
@@ -29,6 +27,8 @@ Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android �
 
 Stiva de mai jos separă jocul livrat de uneltele de build și verificare. Declarațiile legate dețin versiunile și scope-urile dependențelor.
 
+[Contractul analizei](web/stockfish.md) · [Protocolul A/B și Elo pentru Native Hard](docs/testing/hard-ab-elo.md) · [Fiabilitatea și calibrarea Stockfish Lite](docs/testing/engine/calibration/lite-opponent.md)
+
 <a id="technology-stack"></a>
 <a id="tehnologii-folosite"></a>
 <details>
@@ -47,7 +47,7 @@ Stiva de mai jos separă jocul livrat de uneltele de build și verificare. Decla
 | ExtentReports / Spark | Rendererul Reporting folosește șabloane FreeMarker și inspecție HTML Jsoup, prin dependența consumată în scope `test`. | [POM Reporting fixat](lib/atf-reporting-1.0.0-j25.pom), [adoptare Reporting](lib/README.Reporting.md) |
 | JUnit 5 / JUnit Platform | Suite de componente, guvernanță și benchmark, cu contracte explicite de aserțiuni și dovezi. | [POM teste](atf-tests/pom.xml), [owneri suite](atf-tests/src/test/java/ro/atf/chess/suites) |
 | Playwright for Java | Interacțiuni browser și verificări Web randate explicite, în scope `test`. Probele Android folosesc ADB/instrumentare. | [POM teste](atf-tests/pom.xml), [strategia de testare](docs/testing/README.md) |
-| Node.js | Componente DOM/worker cu mock, teste de protocol, împachetare și recepții originale importate în Extent. | [Componente Web](web/tests), [punte de aserțiuni](web/tests/support/atf-node.mjs) |
+| Node.js | Componente DOM/worker cu mock, teste de protocol, împachetare și recepții originale importate în Extent. | [Componente Web](web/tests), [punte de aserțiuni](web/tests/support/atf-node.mjs) · [dependențele pilotului](release-tools/langgraph/package.json) |
 | PowerShell | Builduri Web externe, pregătirea workspace-ului și sanity Android focalizat. | [Build Web](web/Build-ChessWeb.ps1), [workspace de release](release-tools/scripts/ReleaseWorkspace.ps1) |
 | Git / GitHub Releases | Surse versionate, ramuri de documentație aliniate și APK-uri semnate, cu verificarea descărcării complete. | [Proces de release](docs/release/README.md), [verificator de download autentificat](release-tools/scripts/verify-authenticated-download.ps1) |
 | GitHub Actions / GitHub Pages | Publică commitul Web calificat după validarea cererii și a identității arborelui static. | [Workflow Pages](.github/workflows/chess-pages.yml), [cerere de publicare](web/publication.request), [rulări Actions](https://github.com/crististefanita/chess/actions) |
@@ -69,30 +69,31 @@ Android și Web transmit comenzi aceluiași contract de motor. Mutările legale,
 Jocul Web publicat și ediția Android semnată 0.18.1 includ adversarul jucabil Stockfish Lite. Calificarea Android verifică motorul inclus și ambele poziții anterior blocate pe APK-ul semnat exact.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Android["Android UI"]
-    Web["Web UI"]
-    Worker["TeaVM worker"]
-    Engine["chess-core<br/>reguli și stare"]
-    Stockfish["Stockfish Lite<br/>analiză și adversar"]
-    Projection["Poziție și acțiuni legale"]
-    Android -->|transmite comenzi| Engine
-    Android -->|rulează analiza separat| Stockfish
-    Web -->|trimite cereri cu revizie| Worker
-    Worker -->|rulează motorul compilat| Engine
-    Worker -->|cere analiză| Stockfish
-    Stockfish -->|întoarce variante evaluate| Worker
-    Engine -->|întoarce proiecția publică| Projection
+    Android["UI Android"] -->|trimite comenzi| Engine["Chess Core"]
+    Web["UI Web"] -->|trimite cereri| Worker["Worker TeaVM"]
+    Worker -->|execută| Engine
+    Android -->|rulează| Lite["Stockfish Lite"]
+    Worker -->|solicită| Lite
+    Engine -->|proiectează| Position["Poziție legală"]
 ```
 
 <details>
 <summary><strong>Legendă — motor comun și limitele adaptoarelor</strong></summary>
 
-- Diagrama urmărește comenzile la execuție. Workerul Web conține motorul compilat cu TeaVM; nu apelează un JVM la distanță pentru a decide mutările legale.
-- Java deține regulile, căutarea adversarului Native, interpretarea catalogului și salvările. Brokerul Web și procesul Android rulează Stockfish Lite; Java validează variantele independent de căutarea adversarului. [surse, opțiuni și verificări](web/stockfish.md).
+- Android și workerul TeaVM execută regulile Java comune. Clientul Web trimite cereri cu revizie workerului local.
+- Fiecare adaptor apelează propriul transport Stockfish Lite. Java validează mutările legale și variantele întoarse.
+- O aserțiune comună verifică o tranziție de stare. Probele de platformă verifică aspectul, accesibilitatea și restartul.
 
-- O aserțiune JVM sau de worker demonstrează o tranziție de stare. Pixelii nativi, layoutul browserului, accesibilitatea și restartul procesului cer proba de platformă corespunzătoare. [Atlasul arhitecturii](docs/architecture.md)
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ChessGameSession.java](chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
+- [AndroidStockfish.java](android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
+- [engine-worker.mjs](web/src/main/web/engine-worker.mjs)
 
 </details>
 
@@ -119,35 +120,33 @@ Zonele de surse și modulele de build au roluri diferite. Numai cele două rând
 [POM-ul rădăcină](pom.xml) declară două module Maven: `release-tools` produce biblioteca și CLI-ul de release, iar `atf-tests` consumă acel artefact. Android și Web își păstrează punctele proprii de construire.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Motor Java + YAML"]
-    Android["Android :app"]
-    Worker["TeaVM worker"]
-    Tests["atf-tests<br/>JVM"]
-    Tools["release-tools"]
-    Receipts["Recepții de platformă"]
-    Extent["Extent HTML"]
-    Gate["ReleaseGate"]
-    Source -->|Gradle împachetează| Android
-    Source -->|TeaVM compilează| Worker
-    Source -->|Maven compilează| Tests
-    Tools -->|furnizează JAR-ul| Tests
-    Receipts -->|publică observații verificate| Tests
-    Tests -->|înregistrează aserțiuni| Extent
-    Android -->|identitate candidat| Gate
-    Extent -->|dovezi calificate| Gate
+    Core["Java și YAML"] -->|alimentează| Android["Android"]
+    Core -->|alimentează| Web["Worker Web"]
+    Core -->|alimentează| Tests["Teste JVM"]
+    Tools["Unelte release"] -->|furnizează JAR| Tests
+    Tests -->|publică| Extent["Extent"]
+    Extent -->|susține| Gate["ReleaseGate"]
+    Android -->|fixează APK| Gate
 ```
 
 <details>
 <summary><strong>Legendă — builduri, rapoarte și scopul acceptanței</strong></summary>
 
-- **Gradle** declară `:app` și include `chess-core/src/main/java` și `chess-core/src/main/resources` în buildul Android.
-- **Maven** declară `release-tools` și `atf-tests`; compilează `release-tools/src/main/java` într-un JAR independent. Consumatorul compilează `chess-core/src/main/java` și încarcă `chess-core/src/main/resources`.
-- **Biblioteci ATF** oferă `atf-reporting`, `atf-test-kit`, `atf-governance-kit` și `atf-core` cu scope `test` în consumatorul de teste. Validatorul independent de release folosește și mecanismele comune de guvernanță; aceste dependențe nu intră în codul jocului. [POM-ul testelor](atf-tests/pom.xml) · [POM release](release-tools/pom.xml) · [Gradle Android](android/app/build.gradle)
-- Buildul Web pregătește aceleași resurse de catalog pentru TeaVM. Paritatea workerului compară comportamentul pachetului efectiv cu așteptările JVM; este o verificare explicită, fără a fi dedusă din sursele comune.
-- Extent înregistrează aserțiunile selectate și dovezile de platformă importate. Recepțiile absente, străine sau incomplete nu trebuie transformate în rezultate acceptate de dispozitiv/browser.
-- `ReleaseGate` verifică identitatea candidatului și dovezile publicării. Un fișier de raport nu califică singur o livrare. [Contract de livrare](docs/release/README.md)
+- **Gradle** împachetează `:app` cu `chess-core/src/main/java` și `chess-core/src/main/resources`.
+- **Maven** construiește `release-tools` din `release-tools/src/main/java`. Consumatorul `atf-tests` compilează și `chess-core/src/main/java` și încarcă `chess-core/src/main/resources`.
+- **Biblioteci ATF** oferă `atf-reporting`, `atf-test-kit`, `atf-governance-kit` și `atf-core` cu scope `test` în consumatorul de teste.
+- Extent prezintă aserțiunile JVM și recepțiile de platformă identificate. ReleaseGate verifică APK-ul și dovezile calificate.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [pom.xml](pom.xml)
+- [Build-ChessWeb.ps1](web/Build-ChessWeb.ps1)
+- [ReleaseGate.java](release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
 
 </details>
 
@@ -158,9 +157,14 @@ flowchart LR
 
 Folosește JDK 21 și Maven într-o copie izolată de studiu, cu ieșiri și cache Maven proprii. Această intrare focalizată verifică reguli comune, limitele suitelor și contractul documentației; nu construiește un APK și nu exercită un browser.
 
+<details>
+<summary><strong>Rulează verificările focalizate</strong></summary>
+
 ```powershell
 mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,SuiteGovernanceTest,DocumentationGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
+
+</details>
 
 | Nivel | Demonstrează | Acceptanță separată |
 |---|---|---|
@@ -174,20 +178,14 @@ Jocul legal și corectitudinea analizei nu demonstrează forța de joc. Benchmar
 ### O schimbare guvernată
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Requirement["Comportament<br/>schimbat"]
-    Owner["Responsabil motor<br/>sau adaptor"]
-    Selection["Verificări și<br/>ghiduri afectate"]
-    Review["Revizuire<br/>dovezi"]
-    Contract["Contract<br/>actual"]
-    Gap["Feedback<br/>activ"]
-    Requirement -->|localizează| Owner
-    Owner -->|urmărește| Selection
-    Selection -->|verifică| Review
-    Review -->|acceptat| Contract
-    Review -->|lacună| Gap
-    Gap -->|corectează| Owner
+    Change["Schimbare"] -->|arată| Owner["Responsabil"]
+    Owner -->|alege| Check["Verificare"]
+    Check -->|înregistrează| Review["Revizuire"]
+    Review -->|actualizează| Guide["Ghid"]
+    Review -->|deschide| Gap["Feedback activ"]
+    Gap -->|trimite la| Owner
 ```
 
 <details>
@@ -196,6 +194,14 @@ flowchart LR
 - RAG mapează schimbarea la ghidurile și verificările afectate. Selecția ajută alegerea dovezilor; reușita doar a etapei de selecție nu demonstrează comportamentul selectat.
 - Revizuiește rezultatele componentelor și recepțiile de platformă necesare înainte de a actualiza contractul responsabil. Păstrează informațiile de implementare și comenzile aliniate cu codul live.
 - Elimină elementele de feedback îndeplinite după documentarea contractului durabil acolo unde este util. Edițiile EN/RO păstrează aceleași căi, exemple și topologie a diagramelor.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ReleaseRag.java](release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java)
+- [documentation-lifecycle.md](docs/testing/documentation-lifecycle.md)
 
 </details>
 

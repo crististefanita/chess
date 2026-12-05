@@ -21,28 +21,44 @@ Bara afișează evaluarea albului pe scara progresivă comună în centipioni. +
 ## Cerere și validare
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 sequenceDiagram
-    participant UI as Poziția afișată
-    participant Native as Workerul adversarului Native
-    participant Coach as Workerul Stockfish Lite
-    participant Java as Validatorul Java
-    UI->>Native: Calculează mutarea adversarului
-    UI->>Coach: Analizează independent istoricul complet
-    Coach-->>Java: Scoruri exacte și variante principale legale
-    Java-->>UI: Indiciu și evaluare legate de sursă
-    Native-->>UI: Decizie adversă legată de revizie
+    participant UI as Poziție
+    participant Native as Worker Native
+    participant Lite as Stockfish Lite
+    participant Java as Validator Java
+    par Analiză
+        UI->>Lite: Analizează istoricul complet
+        Lite-->>Java: Scoruri și linii exacte
+        Java-->>UI: Analiză legată de sursă
+    and Mutarea adversarului
+        alt Opțiune Native
+            UI->>Native: Alege mutarea
+            Native-->>UI: Răspuns legat de revizie
+        else Opțiune Lite fără replică în repertoriu
+            UI->>Lite: Alege mutarea
+            Lite-->>Java: Bestmove și traseul brut
+            Java-->>UI: Răspuns legal validat
+        end
+    end
 ```
 
 <details>
-<summary>Legendă — calcul și stare independente</summary>
+<summary><strong>Legendă — calcul și stare independente</strong></summary>
 
-- Android separă responsabilii adversarului Native, adversarului Stockfish, analizei afișate și analizei finale.
-- Web folosește un worker al mutării legat de revizie și brokerul Stockfish.
-- În modul Stockfish, rădăcina aleasă este verificată față de același checkpoint și lista Java de mutări legale înainte de aplicare.
-- Erorile opresc mutarea și expun reîncercarea; nu înlocuiesc implicit motorul cu Native Hard.
-- Alegerile Native independente rămân neschimbate.
-- Înlocuirea poziției analizate anulează responsabilul calculului; răspunsurile vechi nu pot suprascrie bara nouă.
-- Componentele compară independent traseul și deciziile fiecărui mod.
+- Analiza și mutarea adversarului folosesc cereri independente. Ambele pornesc de la istoricul complet.
+- Workerii Native întorc o mutare legată de revizie. Adversarul Lite caută dacă repertoriul Hard nu are o replică.
+- Java validează dovezile furnizorului, contextul și legalitatea. Un răspuns indisponibil al adversarului permite reîncercarea.
+- Schimbarea poziției anulează cererea ei de analiză. Un răspuns întârziat nu înlocuiește afișajul curent.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [stockfish-broker.mjs](src/main/web/stockfish-broker.mjs)
+- [StockfishCoaching.java](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [ChessWebStockfishTransportTest.java](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
 
 </details>
 

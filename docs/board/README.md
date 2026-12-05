@@ -98,16 +98,14 @@ măsoare previzualizarea ca sursă nouă. Redeschiderea măsoară sursa curentă
 înguste și în ferestrele de cel mult 480 dp înălțime, lăsând mai mult loc tablei.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Tabla sursă<br/>vizibilă"] -->|măsoară latura curentă| Capture["Capturare o dată la<br/>deschidere"]
-    Capture -->|pixeli CSS| Web["Latură Web în<br/>pixeli CSS"]
-    Capture -->|pixeli nativi| APK["APK<br/>ReplayBoardLayout"]
-    Web -->|rânduri limitate| Frame["Tablă și rânduri de<br/>comenzi fixe"]
-    APK -->|dimensiuni măsurate| Frame
-    Frame -->|spațiul rămas| Details["Înălțime rămasă<br/>pentru explicația<br/>derulabilă"]
-    Step["Pas sau variantă"] -->|refolosește latura| Position["Poziție și text"]
-    Position -->|actualizează piesele<br/>și textul| Frame
+    Square["Pătrat sursă"] -->|capturează| Size["Latură fixă"]
+    Size -->|setează px CSS| Web["Web"]
+    Size -->|setează pixeli| Android["Android"]
+    Web -->|aranjează| Frame["Cadru de redare"]
+    Android -->|aranjează| Frame
+    Step["Mutare sau ramură"] -->|actualizează| Frame
 ```
 
 <details>
@@ -130,18 +128,27 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ReplayBoardLayout.java](../../chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java)
+- [AnalysisReplayDialog.java](../../android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java)
+- [ChessWebBoardSizingTest.java](../../atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java)
+
+</details>
+
 Rotația păstrează varianta aleasă și cursorul fiecărei linii. Sursa APK
 recreată măsoară noua latură înainte să redeschidă aceeași continuare.
 Indiciul AI simplu rămâne simplu; Back închide redarea și revine la sursă.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Open["Redare deschisă"] -->|pauză| Save["Salvează sursa,<br/>liniile complete și<br/>cursorii"]
-    Save -->|rotație| Recreate["Recreează sursa și<br/>recalculează<br/>analiza"]
-    Recreate -->|validează| Match{Aceeași sursă și aceleași linii?}
-    Match -->|da| Restore["Restaurează<br/>varianta și<br/>cursorii"]
-    Match -->|nu| Reject["Respinge redarea<br/>expirată"]
+    Open["Deschide redarea"] -->|pune pauză| Save["Salvează redarea"]
+    Save -->|recreează| Source["Sursă și linii"]
+    Source -->|compară| Match{"Corespund exact?"}
+    Match -->|da| Restore["Reface cursorii"]
+    Match -->|nu| Drop["Respinge redarea"]
 ```
 
 <details>
@@ -150,6 +157,14 @@ flowchart LR
 - `ReplayCheckpoint` validează sursa, modul, semnăturile UCI ordonate, varianta și limitele cursorilor.
 - `MatchAnalysisView` deține anularea calculului și restaurarea liniilor exacte.
 - `ChessActivity` și `AnalysisActivity` salvează valori mici în starea instanței; niciun obiect UI nu este reținut.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ReplayCheckpoint.java](../../chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java)
+- [QuestReplayTest.java](../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
 
 </details>
 

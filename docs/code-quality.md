@@ -7,7 +7,7 @@ stabili ownerul unei schimbări, apoi alegeți dovezile din [strategia de testar
 ## Proprietatea și direcția dependențelor
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":28,"rankSpacing":38,"padding":10}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Android["Adaptor Android"] -->|folosește regulile comune| Core["chess-core"]
     Web["Adaptor Web"] -->|folosește regulile comune| Core
@@ -29,6 +29,14 @@ flowchart LR
   Test Kit rămân dependențe cu scope de test.
 - Săgețile arată direcția dependențelor, nu afirmă că adaptoarele partajează
   codul de randare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [SourceBoundaryGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java)
+- [architecture.md](architecture.md)
 
 </details>
 
@@ -70,9 +78,14 @@ topologiei build-ului. Acest ghid deține doar regulile de revizie de mai jos.
 
 Rulați suita de guvernanță a proiectului dintr-o copie curată în TMP:
 
+<details>
+<summary><strong>Rulează guvernanța surselor și arhitecturii</strong></summary>
+
 ```powershell
 mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' '-Dchess.extent=target/engineering-governance.html'
 ```
+
+</details>
 
 Verificarea importurilor analizează fișierele din toate directoarele de producție obligatorii într-o singură invocare a compilatorului. Comentariile și exemplele între ghilimele nu introduc dependențe. Compilatorul recunoaște tokenurile Java scrise cu secvențe Unicode. Controlul eșuează dacă un director obligatoriu lipsește sau este gol. Numai validatorul independent de release poate folosi pachetele bibliotecii de guvernanță. Modulele jocului rămân independente.
 

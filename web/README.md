@@ -33,7 +33,7 @@ partidă din `chess-core`. Ecranele, tabla și navigarea aparțin adaptorului
 fiecărei platforme.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Core["Java și YAML"] -->|împachetează| Native["Android APK"]
     Core -->|compilează| Bundle["Pachet TeaVM"]
@@ -58,6 +58,15 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Build-ChessWeb.ps1](Build-ChessWeb.ps1)
+- [engine-worker.mjs](src/main/web/engine-worker.mjs)
+- [build.gradle](../android/app/build.gradle)
+
+</details>
+
 ## Build și verificare
 
 - Rulați din rădăcina copiei Chess în TMP cu PowerShell 7, JDK 21, Maven și Node.js. Alegeți `$workRoot` într-un director extern copiei.
@@ -70,11 +79,16 @@ când acel traseu de browser este permis. Consemnați metoda efectiv folosită �
 păstrați deschise verificările de randare nerulate. Rezultatele JVM și ale
 workerului califică propriile contracte.
 
+<details>
+<summary><strong>Construiește și verifică pachetul local</strong></summary>
+
 ```powershell
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
 $report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
 mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
 ```
+
+</details>
 
 Proba explicită cere pachetul compilat și compară rezultatele efective din JVM și worker pentru aceleași resurse și poziții. Raportul indică fiecare grup de date și de reguli. Verificarea JVM rămâne în suita componentelor. [Paritatea Web](../docs/testing/README.md#paritatea-web-a-motorului)
 
@@ -223,11 +237,16 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 
 Proba Edge calculează două analize distincte cu workerul real și verifică ambele poziții după reîncărcare. Folosiți un director nou pentru dovezi, inclusiv când validați destinația publică.
 
+<details>
+<summary><strong>Verifică analiza unei partide arhivate</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --archives $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.reviews.receipt=$receipt"
 ```
+
+</details>
 
 Pentru destinația publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.archive.reviews.public=true` la publicarea Extent.
 
@@ -239,11 +258,16 @@ Pentru destinația publică, transmiteți URL-ul din README ca ultim argument No
 
 Proba verifică în Edge fluxul, salvarea partidei noi și arhiva originală după reîncărcare. Folosiți un director nou pentru dovezi.
 
+<details>
+<summary><strong>Verifică reluarea din Analiza partidei</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --review-continue $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.continuation.receipt=$receipt"
 ```
+
+</details>
 
 Pentru destinația publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.archive.continuation.public=true` la publicarea Extent. [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
@@ -284,6 +308,9 @@ Pentru destinația publică, transmiteți URL-ul din README ca ultim argument No
 
 Rulați componentele de focus cu Node prin Maven. Extent consemnează fiecare contract așteptat. Proba Edge folosește tastatura la font 1,3× pe aceeași poziție de mat în patru semimutări folosită la calificarea APK. [Strategia de testare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
+<details>
+<summary><strong>Înregistrează dovezile de focus și tastatură</strong></summary>
+
 ```powershell
 $componentReport = Join-Path $workRoot 'review-focus-components.html'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityTest' "-Dchess.extent=$componentReport"
@@ -293,6 +320,8 @@ node ./web/tests/publication/browser-game-review.mjs $site $focusFixture $eviden
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.web.bundle=$site" "-Dchess.web.focus.fixture=$focusFixture" "-Dchess.web.focus.receipt=$receipt"
 ```
+
+</details>
 
 Folosiți classpath-ul din proba graficului și un director nou pentru dovezi. Pentru difuzarea publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.focus.public=true`.
 
@@ -304,11 +333,16 @@ Folosiți classpath-ul din proba graficului și un director nou pentru dovezi. P
 
 Proba Edge păstrează valorile și schimbările de focus din arborele de accesibilitate al browserului. Folosiți fixture-ul de la proba tastaturii și câte un director nou pentru fiecare limbă.
 
+<details>
+<summary><strong>Rulează proba cu cititorul de ecran</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs --accessibility $site $focusFixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityPublication' "-Dchess.web.bundle=$site" "-Dchess.web.accessibility.fixture=$focusFixture" "-Dchess.web.accessibility.receipt=$receipt"
 ```
+
+</details>
 
 Pentru proba publică, transmiteți URL-ul din README ca ultim argument și adăugați `-Dchess.web.accessibility.public=true`. Într-o probă de vorbire înregistrați cititorul, limba și mesajele efectiv trimise sintetizatorului. [Strategia de testare](../docs/testing/README.md#proba-talkback)
 
@@ -403,11 +437,16 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebStudyPublication' "-Dchess.web.st
 
 Cu `$site` din build, `$edge` la executabilul Edge și un dosar `$evidence` nou în TMP, rulați partida prin interfață și publicați recepția. Extent verifică reluarea, analiza nouă și capturile legate de pachetul testat. [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 
+<details>
+<summary><strong>Rulează analiza proaspătă în partida activă</strong></summary>
+
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --active $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebGamePublication' "-Dchess.web.bundle=$site" "-Dchess.web.game.receipt=$receipt"
 ```
+
+</details>
 
 ## Analiza partidei
 
@@ -420,6 +459,9 @@ Rulați întâi testele de componentă, apoi proba din Edge pe buildul real și 
 
 După rularea testelor de mai sus, alegeți `$fixture` și un `$evidence` nou în TMP. Setați `$edge` la executabilul Edge.
 
+<details>
+<summary><strong>Rulează selecția JVM pentru Analiza partidei</strong></summary>
+
 ```powershell
 $cpFile = Join-Path $workRoot 'game-review-classpath.txt'
 mvn -B -ntp -pl atf-tests dependency:build-classpath "-Dmdep.outputFile=$cpFile"
@@ -430,3 +472,5 @@ node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $e
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewPublication' "-Dchess.web.bundle=$site" "-Dchess.web.review.fixture=$fixture" "-Dchess.web.review.receipt=$receipt"
 ```
+
+</details>

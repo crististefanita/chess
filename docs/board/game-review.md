@@ -14,22 +14,30 @@ Analiza partidei agregă comparații complete Stockfish Lite pe Web și Android.
 ## De la partidă la raport
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Move["Mutare AI salvată"] -->|programează| Work["Comparație completă cu furnizor identificat"]
-    Work -->|salvează fiecare semimutare| Journal["Observații pe semimutare"]
-    Final["Analiza partidei"] -->|așteaptă lucrul lipsă| Work
-    Journal -->|agregă fără căutare| Report["Categorii, grafic și precizie"]
-    Report -->|adaugă când este eligibil| Elo["Elo din rezultat"]
-    Report -->|salvează| Archive["Arhiva partidelor încheiate"]
+    Move["Mutare salvată"] -->|planifică| Work["Compară rădăcini"]
+    Final["Analiza partidei"] -->|se alătură| Work
+    Work -->|salvează| Journal["Jurnal pe mutare"]
+    Journal -->|alimentează| Report["Raport"]
+    Report -->|arhivează| Archive["Partidă încheiată"]
 ```
 
 <details>
 <summary><strong>Legendă — când se calculează și se salvează raportul</strong></summary>
 
 - Partida în curs și studiul cer analiza activă și cel puțin o mutare.
+- Fiecare comparație completă intră în jurnalul furnizorului. Analiza finală agregă observațiile și le salvează cu partida încheiată.
 - Raportul calculează categoriile și precizia. Elo se adaugă pentru partida
   încheiată eligibilă, iar salvarea cere o intrare prezentă în arhivă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [StockfishReviewJournal.java](../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
+- [ReviewIncrementalPersistenceComponentTest.java](../../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java)
 
 </details>
 
@@ -42,26 +50,29 @@ flowchart LR
 - **Domeniul Native istoric.** O semimutare este mutarea unei singure culori. Înaintea fiecăreia, motorul recuperează poziția și istoricul. La rădăcina căutării identifică mutările care duc imediat la remiză automată prin material, repetiție sau numărul de semimutări fără pion ori captură. Analiza compară cea mai bună variantă găsită și mutarea jucată la aceeași adâncime finalizată. Căutarea pornește de la trei semimutări și încearcă să ajungă la șase, cu extensie tactică și un buget ordinar de 85.000 de noduri suplimentare pe poziție. Dacă o iterație depășește bugetul, rămâne rezultatul iterației precedente. Aceste setări și formula de mai jos descriu dovezile Native istorice, nu politica Stockfish. [Căutarea](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java) · [Configurația](../../chess-core/src/main/resources/game-review.yaml)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    P["Poziție și istoric"] -->|alimentează| Q["Adâncime comună"]
-    R["Replică verificată"] -->|intră în| Q
-    Q -->|evaluează| B["Scor recomandat"]
-    Q -->|evaluează| M["Scor jucat"]
-    B -->|compară| L["Pierdere în miimi"]
-    M -->|compară| L
-    L -->|clasifică| C["Categorie"]
-    Y["Praguri YAML"] -->|delimitează| C
-    L -->|agregă| A["Precizie"]
-    C -->|"Exclude cartea și mutarea forțată"| A
-    M -->|convertește| W["Perspectiva albului"]
-    W -->|proiectează| G["Punct pe grafic"]
+    History["Istoric exact"] -->|reia| Pair["Optimă și jucată"]
+    Depth["Adâncime comună"] -->|califică| Pair
+    Pair -->|compară| Loss["Pierdere"]
+    Loss -->|clasifică| Grade["Calificativ"]
+    Grade -->|filtrează| Accuracy["Precizie"]
+    Pair -->|redă pentru alb| Plot["Scorul jucat"]
 ```
 
 <details>
 <summary><strong>Legendă — traseul scorurilor</strong></summary>
 
-- Comparația folosește adâncimea încheiată pentru ambele mutări. Graficul
-  exprimă fiecare scor jucat din perspectiva albului.
+- Ambele rădăcini folosesc aceeași adâncime completă și același furnizor. Pierderea stabilește calificativul.
+- Precizia exclude mutările teoretice și forțate. Graficul arată scorul jucat din perspectiva albului.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- [game-review.yaml](../../chess-core/src/main/resources/game-review.yaml)
 
 </details>
 
@@ -103,6 +114,7 @@ precizie = rotunjire(100 - suma pierderilor / (10 × numărul de mutări cu aleg
 ## Cum se estimează Elo
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     A["Reper AI"] -->|ancorează| E["Estimare Elo"]
     B["Rezultatul partidei"] -->|informează| E
@@ -114,9 +126,16 @@ flowchart LR
 <details>
 <summary><strong>Legendă — eligibilitatea estimării Elo</strong></summary>
 
-- Reperul și rezultatul produc estimarea dacă există suficiente mutări cu
-  alegere. Intervenția jucătorului pentru AI limitează raportul la datele
-  poziționale.
+- Reperul configurat al adversarului și rezultatul partidei dau estimarea după zece decizii cu alternative.
+- Dacă jucătorul mută pentru adversar, raportul rămâne pozițional și păstrează precizia și calificativele.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [GameReviewPolicy.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewPolicy.java)
+- [GameReviewTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java)
 
 </details>
 
@@ -148,26 +167,28 @@ estimare = Elo de referință + diferență Elo
 - Numele deschiderii identificate apare la intrare. Prima navigare sau activarea variantei îl retrage din raport. **Detalii despre deschidere** din meniul de acțiuni afișează la cerere numele și codul ECO.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    L["Listă de mutări"] -->|selectează| C["Cursor analiză"]
-    G["Punct pe grafic"] -->|selectează| C
-    N["Săgeți și salt"] -->|mută| C
-    C -->|sincronizează| B["Poziție pe tablă"]
-    C -->|sincronizează| S["Scor și categorie"]
-    C -->|poziționează| M["Marcaj pe grafic"]
-    C -->|"De ce?"| E["Redare pe tot ecranul, motiv și scor"]
-    E -->|deschide| R["Linii comparate"]
-    C -->|"Bec"| R
-    R -->|"Săgeți"| P["Parcurge linia din poziția comună"]
-    P -->|"Înapoi la mutarea selectată"| C
-    P -->|salvează| A["Marcaj de reluare"]
+    Controls["Listă, grafic, săgeți"] -->|selectează| Cursor["Cursorul analizei"]
+    Cursor -->|sincronizează| View["Tablă și raport"]
+    Cursor -->|deschide| Replay["Linii comparate"]
+    Replay -->|restaurează| Cursor
+    Replay -->|salvează| Bookmark["Reper de reluare"]
 ```
 
 <details>
 <summary><strong>Legendă — cursorul și liniile de analiză</strong></summary>
 
-- Lista, graficul și săgețile trimit selecția către același cursor.
-- Liniile păstrează mutarea de origine și pasul ales pentru redeschidere.
+- Lista, graficul și săgețile aleg același cursor. Tabla, raportul și marcajul îl urmează.
+- Rejucarea păstrează mutarea sursă și pasul. Înapoi revine la mutarea selectată.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [GameReviewSession.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewSession.java)
+- [GameReviewGraphParityTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java)
 
 </details>
 

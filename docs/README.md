@@ -12,20 +12,19 @@ Porniți de la ghidul care răspunde întrebării. Verificați afirmațiile desp
 | Cum se măsoară adversarii AI și cum se interpretează analiza unei partide? | [Protocolul AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) · [Recuperarea analizei APK](testing/android/apk-review.md) |
 | Ce trebuie verificat înaintea unei schimbări? | [Alegerea nivelului de testare](testing/README.md#alegerea-nivelului) · [Raportare Extent](testing/README.md#raportare-extent) |
 | Cum se verifică o funcție pe Web și APK? | [Ghidul Web](../web/README.md) · [Matricea de paritate](../web/parity.md) |
-| Cum se califică un APK și unde sunt dovezile ediției? | [Procesul de release](release/README.md#calificare-și-publicare) · [Edițiile publicate](../release/README.md) |
+| Cum pregătesc revizuirea unei ediții sau rulez instrumentele? | [Procesul de livrare](release/README.md#calificare-și-publicare) · [Instrumentele de release și LangGraph](../release-tools/README.md#pilotul-langgraph) · [Ediții publicate](../release/README.md) |
 | Ce ipoteze mai cer dovezi? | [Feedback](feedback/README.md) |
 
 Adversarul Hard și solverele cu obiectiv de puzzle au dovezi distincte: [studiu puzzle nativ](testing/engine/puzzles/hard-puzzle-study.md).
 
-
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Schimbare sau<br/>întrebare"] -->|identifică<br/>responsabilul| Guide["Ghidul ariei"]
-    Guide -->|urmărește| Source["Cod și configurație"]
-    Source -->|observat prin| Check["Nivel adecvat de<br/>test"]
-    Check -->|actualizează contractul| Guide
-    Check -->|lacună rămasă| Feedback["Feedback activ"]
+    Change["Schimbare"] -->|arată| Guide["Ghid responsabil"]
+    Guide -->|citează| Source["Sursă"]
+    Source -->|indică| Check["Verificare"]
+    Check -->|actualizează| Guide
+    Check -->|deschide| Gap["Feedback"]
 ```
 
 <details>
@@ -34,6 +33,14 @@ flowchart LR
 - Aceasta este o hartă de lectură și întreținere, fără a reprezenta dependențe de build.
 - Ghidul responsabil leagă afirmația de codul actual și de nivelul de test care o observă; acceptanța nerezolvată rămâne în feedback.
 - Linkurile de mai sus către module, arhitectură, testare și livrare conduc la contractele detaliate.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [docs/governance](governance/README.md)
+- [documentation-lifecycle.md](testing/documentation-lifecycle.md)
 
 </details>
 

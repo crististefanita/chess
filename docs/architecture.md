@@ -10,7 +10,7 @@ Folosiți harta pentru a identifica ownerul, contractul comun și dovada executa
 Regulile Java și cataloagele YAML sunt intrări comune. Android și Web dețin adaptoarele pentru randare, stocare și ciclul de viață al platformei.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel {font-size:12px}","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Data["YAML"] -->|configurează| Core["Motor Java"]
     Core -->|compilează| Android["Adaptor Android"]
@@ -28,11 +28,21 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [build.gradle](../android/app/build.gradle)
+- [Build-ChessWeb.ps1](../web/Build-ChessWeb.ps1)
+- [engine-worker.mjs](../web/src/main/web/engine-worker.mjs)
+
+</details>
+
 ## Schimbarea și reluarea sesiunii
 
 O comandă acceptată avansează partida înregistrată și revizia. O comandă expirată sau indisponibilă le păstrează pe ambele.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"}}}%%
 stateDiagram-v2
     state "Pregătită" as Ready
     state "Nemodificată" as Unchanged
@@ -54,12 +64,20 @@ stateDiagram-v2
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ChessGameSession.java](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
+- [MatchStore.java](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+
+</details>
+
 ## Adversarul, indiciul și analiza
 
 Acești calleri răspund unor întrebări diferite. O linie legală înregistrată nu dovedește joc optim sau un rating măsurat independent.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel {font-size:12px}","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Opponent["Adversar"] -->|joacă| Move["Mutare efectivă"]
     Hint["Indiciu public"] -->|explică| Lines["Linii evaluate"]
@@ -76,12 +94,20 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [MatchHint.java](../chess-core/src/main/java/ro/atf/chess/MatchHint.java)
+- [GameReview.java](../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+
+</details>
+
 ## Dovezi și calificare
 
 Testul evaluează comparația o singură dată. Reporting publică rezultatul; calificarea reconciliază identitatea și inventarul exact cu recepțiile execuției.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel {font-size:12px}","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Test["Test"] -->|compară| Checks["Aserțiuni"]
     Checks -->|publică| Jar["ATF Reporting"]
@@ -99,6 +125,15 @@ flowchart LR
 - `ComponentQualification` verifică commitul, rularea, suita și setul exact de cazuri în Surefire și Extent. Calificarea nativă leagă suplimentar APK-ul semnat, fazele dispozitivului și PNG-urile capturate.
 - Inspecția statică a artefactului cere un profil de dovezi declarat independent. Probele browser urmăresc ownerul și disclosure-ul selectat live, nu template-urile ascunse sau altă proiecție.
 - O probă de componentă nu înlocuiește randarea nativă sau Web. [Calificarea ediției](release/README.md#calificare-și-publicare) deține promovarea; RAG rămâne consultativ.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ExtentAudit.java](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
+- [ComponentQualification.java](../release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java)
+- [NativeQualification.java](../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
 
 </details>
 

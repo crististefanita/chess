@@ -5,16 +5,14 @@ Android și Web derivă categoriile mutărilor, precizia, comparația jucător�
 ## Lucru incremental
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    A[ID salvat și istoric complet] -->|Validare identitate| B[Restaurare perechi complete legate de furnizor]
-    B -->|Citire prefix| C{Lipsesc comparații?}
-    C -->|Da| D[Căutări Stockfish liber și jucat]
-    D -->|Colectare iterații exacte| E[Validare linii legale și adâncime comună]
-    E -->|Acceptare pereche completă| F[Confirmare pereche în MatchStore]
-    F -->|Tranzacție reușită| G[Publicare progres]
-    G -->|Următoarea semimutare| C
-    C -->|Nu| H[Agregare categorii, grafic și tabel]
-    H -->|Păstrare identitate arhivă| I[Salvare separată review și cursor]
+    Save["Partidă salvată"] -->|validează| Pair{"Lipsesc perechi?"}
+    Pair -->|da| Search["Compară rădăcini"]
+    Search -->|salvează| Journal["Pereche exactă"]
+    Journal -->|afișează| Progress["Progres"]
+    Progress -->|mutarea următoare| Pair
+    Pair -->|nu| Archive["Analiză arhivată"]
 ```
 
 <details>
@@ -24,6 +22,14 @@ flowchart LR
 - Numai perechile complete la adâncime comună trec granița persistenței.
 - Scrierea eșuată oprește progresul și finalizarea.
 - Agregarea folosește observațiile restaurate; nu inițiază altă căutare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
+- [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
 
 </details>
 

@@ -32,9 +32,14 @@ Rezultatele pe ratări nu devin procent de reușită pe întreg catalogul.
 Din copia externă, transmite directorul exact, revizia producătoare și amprentele fixate
 independent pentru `native.jsonl`, `identity.json` și `catalog.json`:
 
+<details>
+<summary><strong>Rulează studiul de probleme cu limitele stabilite</strong></summary>
+
 ```powershell
 mvn test '-Dtest=HardPuzzleStudyBenchmarkTest' "-Dchess.puzzleStudy.output=$study" "-Dchess.puzzleStudy.revision=$producer" "-Dchess.puzzleStudy.nativeSha256=$nativeHash" "-Dchess.puzzleStudy.identitySha256=$identityHash" "-Dchess.puzzleStudy.catalogSha256=$catalogHash" "-Dchess.extent=$study/puzzles.html"
 ```
+
+</details>
 
 Metoda de integritate validează catalogul complet, amprentele brute, ordinea, originea,
 bugetul efectiv, PV-urile legale, bilanțul material și acceptarea recalculată independent.
@@ -57,9 +62,14 @@ Folosește `RookRootReentryTest` pentru cele două rădăcini de mat omise, ambe
 apărările legale. `NativeMateAudit` deține parcurgerea nativă comună. Rulează benchmarkul
 portabil complet din copia externă pentru a recalcula fiecare problemă de mat existentă:
 
+<details>
+<summary><strong>Rulează separat testul de apărare la mat</strong></summary>
+
 ```powershell
 mvn test '-Dtest=NativeMateDefenseBenchmarkTest' "-Dchess.extent=$study/native-mates.html"
 ```
+
+</details>
 
 Apelează adversarul obișnuit înainte să consulte acceptarea didactică. Explorează fiecare
 apărare legală, păstrează adâncimea, nodurile și PV-ul fiecărei alegeri native, iar fiecare

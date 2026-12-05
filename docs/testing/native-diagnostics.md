@@ -15,15 +15,16 @@ Fie `s` starea după ultima mutare legală `m` și `q` destinația ei. Predicatu
 Examinați cel mult o semimutare din `R(s,q)` și taxați vizitele din bugetul inițial. Păstrați orizontul nominal în raport. Memorați scorul exact al recapturii cu `q` în cheie. O frunză obișnuită are cheie fără țintă. [Definițiile frontierei](../board/ai-quality.md#frontiera-căutării-și-evaluarea-schimburilor)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Frontiera Native de recaptură
     accDescr: Predicatul de legare selectează recapturile legale, iar bugetul rămas determină dacă iterația se încheie.
-    A["Orizont nominal h"] -->|verifică mutarea| B{"Predicatul de legare P"}
-    B -->|respinge| C["Frunză obișnuită"]
-    B -->|admite| D["Evaluează recapturile legale pe q"]
-    D -->|verifică bugetul| E{"Comparație încheiată"}
-    E -->|returnează| F["Păstrează scorul sau limita la h"]
-    E -->|revine| G["Păstrează ultima iterație completă"]
+    Horizon["Orizont h"] -->|verifică| Pin{"Declanșator P?"}
+    Pin -->|nu| Leaf["Frunză obișnuită"]
+    Pin -->|da| Capture["Recapturi pe q"]
+    Capture -->|taxează vizite| Complete{"Complet?"}
+    Complete -->|da| Bound["Scor sau limită"]
+    Complete -->|nu| Last["Ultima iterație"]
 ```
 
 <details>
@@ -33,6 +34,14 @@ flowchart LR
 - **Pătratul q** limitează semimutarea suplimentară la recapturile legale pe destinația capturii.
 - **Cache-ul exact** împarte capacitatea configurată între frontieră și frunzele obișnuite. O reutilizare consumă în continuare o vizită.
 - **Încheierea comparației** stabilește ce poate păstra căutarea din bugetul comun.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [NativeHardFilePinTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java)
+- [NativeHardQueenFileTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
 
 </details>
 

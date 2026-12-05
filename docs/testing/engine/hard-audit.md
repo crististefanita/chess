@@ -45,12 +45,17 @@ Construiește într-un spațiu extern din `C:\work\sah`, cu `TEMP`, `TMP` și di
 
 Rejucă independent PGN-ul SAN și recepțiile brute. Păstrează amprenta manifestului în afara colecției primite, apoi selectează explicit publicatorul benchmark din copia externă:
 
+<details>
+<summary><strong>Colectează observațiile originale din liga Hard</strong></summary>
+
 ```powershell
 mvn test '-Dtest=HardLeagueAuditTest#publishesEveryNativeMoveAndThePairedHardRating' `
   "-Dchess.hardLeague.output=$bundle" "-Dchess.hardLeague.manifestDigest=$trustedDigest" `
   "-Dchess.hardLeague.revision=$measuredCommit" "-Dchess.extent=$freshExtent" `
   "-Dchess.qualification.commit=$verifierCommit" "-Dchess.qualification.runId=$runId"
 ```
+
+</details>
 
 Publicatorul eșuează pentru colecție absentă, sursă greșită, artefact modificat, analize lipsă, culori nepereche sau rezultat inventat. Emite aserțiuni pentru fiecare decizie nativă și PV, urmate de ratingul legat de sursă. `qualified-rating.json` separă Elo de performanță local de diferența față de ancoră.
 

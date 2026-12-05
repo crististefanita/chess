@@ -9,14 +9,14 @@ Calificarea și publicarea impun dovezile UI compacte din diff-ul Git revizuit. 
 
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Sursă fixată"] -->|construiește| APK["APK identificat"]
-    Source -->|selectează verificări| Tests["Probe necesare"]
-    Tests -->|înregistrează| Evidence["Recepții și Extent"]
-    APK -->|leagă identitatea| Gate["ReleaseGate"]
-    Evidence -->|reconciliază| Gate
-    Gate -->|admite publicarea| Publish["Livrare și<br/>descărcare"]
+    Source["Sursă fixată"] -->|construiește| APK["APK"]
+    Source -->|selectează| Tests["Probe"]
+    Tests -->|înregistrează| Evidence["Recepții"]
+    APK -->|leagă| Gate["ReleaseGate"]
+    Evidence -->|susține| Gate
+    Gate -->|admite| Publish["Publicare"]
 ```
 
 <details>
@@ -28,9 +28,19 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ReleaseGate.java](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
+- [PromotionQualification.java](../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java)
+
+</details>
+
 ## Verificări selectate din diff-ul revizuit
 
 Fixați commitul candidat și SHA-ul complet al strămoșului revizuit. Folosiți aceeași pereche pentru diff, revizuirea testelor și promovare. Citiți ambele căi ale unei redenumiri.
+
+Folosește [comenzile suitelor JVM](../testing/README.md#suite-jvm) pentru verificările selectate. Revizuiește [comparațiile originale din Extent](../testing/README.md#raportare-extent) alături de recepții.
 
 | Nevoie | Selecție | Sursa dovezii |
 |---|---|---|
@@ -80,6 +90,9 @@ Publicarea livrează ediția curentă și în directorul `release/` al checkout-
 - Pregătește copia în afara ambelor checkout-uri, sub `C:\work\sah`. Păstrează acolo vechiul director local pentru recuperare, verifică modificările concurente și înlocuiește doar `release/` de la destinație. Repetarea aceleiași sincronizări întoarce `UNCHANGED`.
 - Încheie prin `ReleaseGate local-delivery`. Fișierele lipsă, modificate sau suplimentare blochează poarta. `local-sync.yaml` identifică publicarea, producătorul calificat și inventarul exact; nu califică sursele experimentale din checkout. APK-ul generat și această recepție locală rămân în afara Git.
 
+<details>
+<summary><strong>Actualizează ediția locală identificată</strong></summary>
+
 ```powershell
 git fetch origin
 $publication = git rev-parse origin/main_RO
@@ -89,6 +102,8 @@ $work = 'C:\work\sah\.studii\release-sync'
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
 ```
+
+</details>
 
 Spațiul de lucru trebuie să existe. Adaptorul citește versiunile fixate pentru Governance Kit și Core și include bibliotecile necesare la rulare copiate de Maven. `PublishedReleaseArchiveTest` rulează offline, cu aserțiuni auditabile pentru README depășit, tag mutat, APK trunchiat, Extent modificat, dovadă de download lipsă și destinații nesigure.
 
@@ -122,12 +137,17 @@ rescrieți un artefact calificat.
 
 Alocă un [depozit Maven privat](../../release-tools/README.md#build-și-comenzi) pentru fiecare worktree candidat înaintea comenzilor secvențiale. Checkout-urile pot citi simultan același cache populat, iar fiecare instalează bibliotecile ATF în depozitul său privat.
 
+<details>
+<summary><strong>Verifică perechea EN/RO comisă</strong></summary>
+
 ```powershell
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
 git push --atomic origin "${enCommit}:refs/heads/main" "${roCommit}:refs/heads/main_RO"
 ```
+
+</details>
 
 Poarta perechii verifică inventarul Markdown urmărit, ordinea structurii,
 linkurile și destinațiile titlurilor corespondente și identitatea în octeți a
@@ -212,6 +232,9 @@ commitul curent cu recepția TestChangeReview și cere verdict favorabil
 pentru controalele de documentație, release și Extent.
 
 
+<details>
+<summary><strong>Capturează identitatea pentru preflight</strong></summary>
+
 ```powershell
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
@@ -223,11 +246,16 @@ $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./releas
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
 ```
 
+</details>
+
 Preflight cere commitul sursei așteptate și ID-ul execuției declarat în cele trei recepții de guvernanță și recepția Git. Antetul XML nu dovedește execuția: cazurile trebuie să fie reale, unice și în acord cu suita și numărul declarat, fără descendenți failure/error/skipped. Identitatea lipsă, duplicată sau străină blochează admiterea. CLI-ul cere ID-ul rulării; intrările vechi doar cu antet nu dovedesc o execuție nouă. Cititorii arhivelor istorice rămân neschimbați. Sursa preflight este candidatul Git testat, nu producătorul APK din altă etapă identificată explicit.
 
 - Rulați suitele din același checkout TMP și alegeți căi noi pentru rapoarte.
 - Salvați directorul Surefire nou al componentelor înainte ca publicatorul Android să scrie alte XML-uri în el.
 - Construiți pachetul Web din commitul candidat în TMP și furnizați-l prin `chess.study.bundle` și `chess.web.bundle`. Dacă lipsește oricare, probele workerului sau ale listelor sunt omise, iar calificarea strictă respinge suita. [Buildul Web](../../web/README.md#build-și-verificare)
+
+<details>
+<summary><strong>Colectează recepțiile ediției</strong></summary>
 
 ```powershell
 $runId = [guid]::NewGuid().ToString('N')
@@ -239,6 +267,8 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
   # Mutați recepțiile Surefire ale suitei în $componentReceipts înainte de publicarea Android.
   # Rulați sanity-ul semnat cu -SourceCommit $commit -QualificationRunId $runId.
 ```
+
+</details>
 
 Creați [cererea de promovare](../testing/android/ui-promotion.md#contractul-recepțiilor) cu dovezile de preflight, componente și Android. Folosiți aceeași cerere în [comenzile de calificare și publicare](../testing/android/ui-promotion.md#comenzi).
 
@@ -321,10 +351,15 @@ Pentru schimbări la listele de partide, rulați proba semnată a celor două me
 
 </details>
 
+<details>
+<summary><strong>Rulează verificările Android necesare</strong></summary>
+
 ```powershell
 ./scripts/run-android-sanity.ps1 -Adb <adb> -Serial <serial> -LeaseFile <registru> `
   -Distribution -MatchMenusOnly -SourceCommit <sha>
 ```
+
+</details>
 
 Dacă ediția schimbă și tabla sau indiciile, rulați parcursul de analiză cu `-AnalysisOnly -IncludeManualAnalysis -IncludeMatchSlots -IncludeMatchArchive`.
 
@@ -334,12 +369,17 @@ Dacă ediția schimbă și tabla sau indiciile, rulați parcursul de analiză cu
 
 - După publicare, rulați verificarea cu autentificarea GitHub existentă în Git Credential Manager. Directorul de ieșire este nou și rămâne în TMP.
 
+<details>
+<summary><strong>Verifică descărcarea autentificată</strong></summary>
+
 ```powershell
 ./release-tools/scripts/verify-authenticated-download.ps1 -Repository crististefanita/chess `
   -Version <version> -CandidateCommit <sha> -QualifiedApk <qualified-apk> `
   -PromotionRequest <schema-1-promotion-yaml> `
   -OutputDirectory <new-external-study-directory>
 ```
+
+</details>
 
 ## Context consultativ
 
@@ -351,6 +391,9 @@ documentului. Citările istorice păstrează amprentele publicate la ediția lor
 
 După compilare, apelați `ReleaseRag` din copia TMP cu rădăcina sursei și căile afectate:
 
+<details>
+<summary><strong>Găsește ghidurile afectate de diff</strong></summary>
+
 ```powershell
 $paths = @(git -C $checkout diff --name-only --no-renames $reviewBase $candidateCommit)
 . "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
@@ -358,15 +401,17 @@ $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch re
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 ```
 
+</details>
+
 - Transmiteți căile din checkout-ul Git comenzii din TMP. RAG raportează fiecare cale drept `COVERED` sau `NEEDS_REVIEW`, inclusiv listele mixte.
 - Fiecare citare indică documentul, ancora, linia, hash-ul și verificarea. Citările secțiunii **Calificare și publicare** afișează și pașii în ordine.
 - Păstrați ieșirea în dosarul ediției. Rulați separat verificările de calificare și publicare.
 
-Cu o recepție de build, folosiți [planul schema 2](../../release-tools/README.md#planificarea-hard-și-feedback) pentru a lega selecția JVM ordonată de diff-ul comis. Înregistrați rutele `SEPARATE_CHECK` cu propriile dovezi. Rezolvați căile `NEEDS_REVIEW` înainte de a considera selecția completă. Folosiți `--index` și `--evidence` pentru a reconcilia planul cu rezultatele Surefire originale.
+Cu o recepție de build, folosiți [planul schema 2](../../release-tools/README.md#dovezi-consultative) pentru a lega selecția JVM ordonată de diff-ul comis. Înregistrați rutele `SEPARATE_CHECK` cu propriile dovezi. Rezolvați căile `NEEDS_REVIEW` înainte de a considera selecția completă. Folosiți `--index` și `--evidence` pentru a reconcilia planul cu rezultatele Surefire originale.
 
 ### Pilotul LangGraph
 
-Pilotul în regim de citire compară clasele JVM, în ordine, din planul schema 2 cu clasele selectate din diff-ul Git revizuit. Afișează verificările separate, domeniile compacte obligatorii și căile de revizuit. Pilotul citește recepțiile Surefire originale și păstrează amprentele într-un checkpoint extern. Comenzile de calificare și publicare de mai sus decid admiterea ediției. [Rularea și reluarea pilotului](../../release-tools/README.md#pilotul-langgraph)
+[Pilotul LangGraph](../../release-tools/README.md#pilotul-langgraph) confruntă planul JVM ordonat cu diff-ul Git și XML-urile Surefire originale. Checkpointul extern arată ce recepții corespund, ce lipsește și ce este invalid. Probele de platformă păstrează dovezile proprii.
 
 ## Revizii distincte pentru aplicație și instrumentare
 

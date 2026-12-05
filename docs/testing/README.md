@@ -7,7 +7,7 @@ Porniți de la cea mai mică verificare care poate observa schimbarea. Folosiți
 ### De la schimbare la dovadă
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: De la schimbare la dovadă
     accDescr: Schimbarea determină un test JVM sau o probă pe platformă. Fiecare produce dovezi pentru Extent.
@@ -23,6 +23,15 @@ flowchart LR
 - **Testul JVM** verifică o regulă, o tranziție sau un adaptor cu intrări controlate.
 - **Proba UI** observă comportamentul real pe Android sau Web. Extent importă recepția originală.
 - **Extent** arată comparațiile măsurate. Calificarea verifică sursa și domeniul lor.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [test-matrix.md](../../atf-tests/test-matrix.md)
+- [docs/testing/android](android/README.md)
+- [web/tests](../../web/tests/README.md)
 
 </details>
 
@@ -183,9 +192,14 @@ JaCoCo măsoară acoperirea codului compilat. Partidele complete servesc verific
 
 Folosiți [ghidul registrului schimbărilor](../governance/ATF_Test_Changes_Baseline.md#revizuirea-unei-schimbări) pentru a revizui diff-ul protejat, a alege proba minimă și a completa [controlul YAML](test-changes.yaml).
 
+<details>
+<summary><strong>Revizuiește schimbarea față de baza Git</strong></summary>
+
 ```powershell
 mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
 ```
+
+</details>
 
 - Setați valoarea reviewBase la SHA-ul complet al strămoșului comun ales pentru revizuire și testChangeExtent la o cale HTML nouă în TMP. Testul arhivează decizia și scrie separat Extent pentru metodele executate.
 - Preflight-ul de distribuție acceptă recepția pentru un candidat Git curat și o bază distinctă. [Preflight](../release/README.md#calificare-și-publicare)
@@ -197,7 +211,7 @@ Citiți mai întâi comparația originală. Scenariul și faza o leagă de execu
 ### Cum se citește o comparație
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Citirea unei comparații în Extent
     accDescr: Deschideți scenariul, selectați TEST BODY și verificați Assertions.
@@ -211,6 +225,14 @@ flowchart LR
 - **Scenariul** identifică metoda sau proba nativă și afișează starea execuției.
 - **TEST BODY** conține aserțiunile necesare unui PASS JVM auditat. Pregătirea și închiderea rămân vizibile în fazele lor.
 - **Assertions** arată valorile așteptate, observate și verdictul. Acțiunile și capturile native rămân la pasul observat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [ExtentAudit.java](../../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
+- [ExtentGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
 
 </details>
 

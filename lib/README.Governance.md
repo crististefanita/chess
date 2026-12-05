@@ -6,6 +6,7 @@ Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g6
 Biblioteca deține mecanismele reutilizabile. Chess deține intrările admise, politica modulelor și deciziile asupra dovezilor.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Sources["Surse admise"] -->|furnizează intrări| Kit["Mecanisme comune"]
     Kit -->|returnează fapte| Policy["Politica Chess"]
@@ -19,6 +20,14 @@ flowchart LR
 - Biblioteca parsează intrarea și returnează fapte tipate sau diagnostice.
 - Chess selectează profilul și păstrează aserțiunile negative originale.
 - JUnit și Extent consemnează verificările executate; adoptarea bibliotecii nu califică jocul sau release-ul.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [library-provenance.json](library-provenance.json)
+- [SharedGovernanceAdoptionTest.java](../atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java)
 
 </details>
 

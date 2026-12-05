@@ -22,16 +22,13 @@ Chess Lab consumă referințe Stockfish 19 măsurate în **Deschideri**. APK și
 | Estimarea dintre table în redarea veche | [HintPreview](../../chess-core/src/main/java/ro/atf/chess/HintPreview.java) | Delta statică nu este măsurare Stockfish. Dacă este păstrată auxiliar, trebuie etichetată distinct și nu poate înlocui evaluarea sau adăuga un sufix PV fără scor. |
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    SF["Stockfish 19 offline"] -->|măsoară| YAML["Referințe YAML"]
-    YAML -->|încarcă prefixul exact| Ref["Bara și liniile de referință"]
-    YAML -->|selectează o rădăcină măsurată| Opponent["Mutarea comună a adversarului"]
-    Live["Analiză calculată"] -->|cere istoricul complet| SFLocal["Stockfish Lite"]
-    SFLocal -->|întoarce comparații validate| Journal["Lucru legat de furnizor"]
-    Journal -->|agregă| Final["Raport final"]
-    Ref -->|redă mutări legale| Preview["Tabla redării"]
-    Preview -->|estimează tablele afișate| Static["Delta statică Native"]
+    Offline["Stockfish 19"] -->|măsoară| Catalog["YAML deschideri"]
+    Catalog -->|oferă| Reference["Linii pe prefix"]
+    History["Istoric complet"] -->|solicită| Lite["Stockfish Lite"]
+    Lite -->|întoarce| Journal["Analiză validată"]
+    Journal -->|alimentează| Review["Analiza partidei"]
 ```
 
 <details>
@@ -42,6 +39,15 @@ flowchart LR
 - Java validează redarea legală pentru ambele transporturi.
 - Referințele memorate păstrează adâncimea și sursa inițială, fără a fi redenumite căutări noi.
 - Verificarea Native a catalogului pe bază de dovezi este independentă de furnizorul analizei.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml)
+- [StockfishCoaching.java](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [stockfish-broker.mjs](../../web/src/main/web/stockfish-broker.mjs)
 
 </details>
 

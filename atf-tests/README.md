@@ -18,11 +18,12 @@ Mecanismele comune pentru surse, Markdown, Maven și XML sunt executate de Gover
 - Vechile `Checks` și `ExtentAudit` din rădăcină sunt adaptoare compatibile. Nu adaugă implementări ale comparațiilor, fazelor sau publicării; extensia furnizează doar tipul și instanța parametrului vechi. Eliminați-le după migrarea ultimului consumator.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Old["Teste existente din rădăcină"] -->|folosesc nume compatibile| Adapter["Adaptoare subțiri"]
-    Adapter -->|deleagă auditul| Audit["API public de audit"]
-    Docs["Guvernanța diagramelor"] -->|importă| Audit
-    Audit -->|publică comparațiile originale| Extent["ATF Reporting"]
+    Legacy["Teste rădăcină"] -->|folosesc| Adapter["Adaptoare"]
+    Adapter -->|deleagă| Audit["API de audit"]
+    Docs["Teste diagrame"] -->|folosesc| Audit
+    Audit -->|publică| Report["Raportare"]
 ```
 
 <details>
@@ -34,15 +35,29 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Checks.java](src/test/java/ro/atf/chess/audit/Checks.java)
+- [ExtentAudit.java](src/test/java/ro/atf/chess/audit/ExtentAudit.java)
+- [MarkdownVisualContract.java](src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java)
+
+</details>
+
 ## Suita de guvernanță focalizată
 
 `ChessDiagramGovernanceSuite` selectează cele două clase pentru diagrame și cele douăsprezece metode originale din `ro.atf.chess.governance.documentation`. Este un subset focalizat; `ChessGovernanceSuite` rămâne proprietarul primar unic, iar `ChessJvmSuite` le descoperă prin acesta.
 
 Din checkout-ul izolat, cu JDK 21, depozit Maven pregătit și un director extern de lucru:
 
+<details>
+<summary><strong>Rulează suita diagramelor</strong></summary>
+
 ```powershell
 mvn -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/diagram-governance.html"
 ```
+
+</details>
 
 Folosiți o cale de raport nouă. Rularea subsetului și a suitei primare înseamnă două execuții cu teste suprapuse, nu acoperire suplimentară. Benchmarkurile și publicatorii nativi/browser păstrează porțile separate ale intrărilor.
 
@@ -50,11 +65,16 @@ Folosiți o cale de raport nouă. Rularea subsetului și a suitei primare însea
 
 Rulați dintr-un snapshot extern al sursei, cu JDK 21 și un `$workRoot` extern deja creat. Alegeți o cale Extent nouă pentru fiecare execuție.
 
+<details>
+<summary><strong>Măsoară și verifică MatchStore</strong></summary>
+
 <!-- chess-pair: example -->
 ```powershell
 $flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
 mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-store.html" clean verify
 ```
+
+</details>
 
 - Selecția implicită include `MatchStoreTest`, `MatchLedgerReviewTest` și `MatchStoreRecoveryTest`. Profilul folosește un singur proces Surefire și păstrează opțiunile JVM ale apelantului. `verify` aplică pragul măsurat de 167 de ramuri și 168 de linii executate în `MatchStore`.
 - Pentru a măsura un lot de comparație mai mic, setați `-Dchess.coverage.tests=<selector>` și rulați `clean test jacoco:report@match-store-coverage-report`. Pentru poarta de acoperire folosiți `clean verify` cu selecția implicită.

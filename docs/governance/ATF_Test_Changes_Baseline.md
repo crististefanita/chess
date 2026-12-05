@@ -16,13 +16,14 @@ Chess deține controalele pentru schimbările testelor și ale calificării sale
 Verificați o bază nouă pe propriul ei diff protejat. Păstrați rezultatul original cu sursele și selectorii care l-au produs. O bază care include deja schimbarea nu cere o intrare nouă pentru ea.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Revizuirea unei schimbări de test protejate
     accDescr: Diff-ul Git selectează controlul local. Proba JUnit produce rapoartele Extent și recepția de revizuire a candidatului.
-    Diff["Bază Git și diff protejat"] -->|selectează| Control["Control YAML local"]
-    Control -->|identifică| Method["Metodă JUnit exactă"]
-    Method -->|produce| Extent["Probă Extent originală"]
-    Extent -->|susține| Release["Calificarea candidatului"]
+    Diff["Diff Git"] -->|selectează| Control["Control YAML"]
+    Control -->|indică| Method["Metodă JUnit"]
+    Method -->|produce| Extent["Extent"]
+    Extent -->|susține| Gate["Calificare"]
 ```
 
 <details>
@@ -34,9 +35,20 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [test-changes.yaml](../testing/test-changes.yaml)
+- [TestChangePolicyTest.java](../../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java)
+
+</details>
+
 ## Controale înregistrate
 
 Deschideți mai jos intrările recente. Pentru controalele istorice, alegeți baza Git revizuită și restrângeți căutarea la calea exactă. Controlul aceleiași căi pe altă bază aparține altei revizuiri. [Sursa YAML](../testing/test-changes.yaml)
+
+<details>
+<summary><strong>Listează bazele de revizuire disponibile</strong></summary>
 
 ```powershell
 node scripts/render-test-change-register.cjs --list-bases
@@ -44,14 +56,21 @@ node scripts/render-test-change-register.cjs --base $reviewBase
 node scripts/render-test-change-register.cjs --base $reviewBase --path $changedPath
 ```
 
+</details>
+
 Căutarea returnează YAML-ul înregistrat pentru baza exactă și calea opțională. Lipsa unui control și perechile bază/cale ambigue produc eroare. `TestChangeReview` verifică eligibilitatea pe diff-ul real al candidatului. [Selecția verificărilor de release](../release/README.md#verificări-selectate-din-diff-ul-revizuit)
 
 După editarea YAML-ului, regenerați și verificați declarațiile afișate mai jos.
+
+<details>
+<summary><strong>Regenerează registrul localizat</strong></summary>
 
 ```powershell
 node scripts/render-test-change-register.cjs
 node scripts/render-test-change-register.cjs --check
 ```
+
+</details>
 
 <!-- test-change-register:start -->
 

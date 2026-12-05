@@ -163,7 +163,7 @@ Proba nativă a partidei cu AI așteaptă indiciul verificat complet, fără să
 `UiChrome` definește dimensiunile comenzilor și destinațiile Înapoi. Android aplică politica în elementele native. Web preia constantele și rutele generate.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Politica de navigare comună
     accDescr: UiChrome din Java alimentează Android și Web. Ambele adaptoare folosesc aceeași politică de navigare.
@@ -172,11 +172,19 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — politica și dovezile de randare</summary>
+<summary><strong>Legendă — politica și dovezile de randare</strong></summary>
 
 - **Android** aplică politica prin `ChessHeader` și `CenteredControls`.
 - **Web** folosește rezultatul `GenerateUiChrome` în DOM și CSS.
 - **Cazurile comune** verifică adaptoarele. Capturile native și MCP demonstrează randarea efectivă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [UiChrome.java](src/main/java/ro/atf/chess/UiChrome.java)
+- [BoardPanelLayoutTest.java](../atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java)
 
 </details>
 

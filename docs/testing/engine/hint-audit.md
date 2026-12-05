@@ -14,6 +14,9 @@ sursă și amprenta motorului trebuie să identifice sursa și clasele calificat
 Păstrați manifestul surselor și claselor înainte și după generare. O etichetă
 furnizată doar de apelant nu atestă ce motor a rulat.
 
+<details>
+<summary><strong>Colectează auditul original al indiciilor</strong></summary>
+
 ```powershell
 Set-Location $checkout
 mvn test '-Dtest=HintAuditSessionTest#collectsShortRankedPathsAndAnIdenticalPositionBudgetGrid' `
@@ -21,6 +24,8 @@ mvn test '-Dtest=HintAuditSessionTest#collectsShortRankedPathsAndAnIdenticalPosi
   "-Dchess.hintAudit.run=$runId" "-Dchess.hintAudit.revision=$sourceCommit" `
   "-Dchess.hintAudit.engineDigest=$engineDigest"
 ```
+
+</details>
 
 Setați `TEMP`, `TMP` și directorul temporar JVM în spațiul extern înainte de
 build. Colectorul selectat explicit fără ieșirea obligatorie eșuează. Suita
