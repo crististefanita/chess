@@ -16,11 +16,18 @@ Rulați căutări la rece, libere și forțate, pe istoricul exact la fiecare or
 
 Înghețați familiile independente, ambele culori, contraexemplele apropiate și apărările alternative înainte de reglaj. Notați alegerile și costul pe poziție înainte de verdict. Îmbunătățirea unei decizii și schimbarea măsurată a forței de joc trec prin porți distincte.
 
+## Transferul legării pe coloană
+
+Rejucați [cazurile de geometrie pereche](../../atf-tests/src/test/resources/native-hard-file-pins.yaml) în ambele culori. Colecția acoperă legarea cu turn sau damă, regele în afara coloanei, o piesă interpusă, șahul și recaptura ilegală care expune regele celui care recapturează.
+
+[Cazurile de decizie](../../atf-tests/src/test/resources/native-hard-file-pin-transfer.yaml) păstrează poziția legală, alternativa, replica și ambele faze ale oracolului la rece. Comparați politica activă cu proba în care este dezactivată, la același buget. Verificați mutarea, adâncimea și nodurile Advanced. Grupați culorile inversate și ramurile apropiate în familia de origine când verificați transferul independent.
+
 ## Dovezi executabile
 
 | Ce se verifică | Responsabil |
 |---|---|
 | Istoricul jucat, oracolul original la rece și contraexemplul de legalitate | [Componenta martorilor din partide noi](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) |
+| Activarea legării, recapturile legale și dovezile la buget fix | [Componenta legării pe coloană](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
 | Intrările portabile, acoperirea incompletă a oracolului și apărările la frontieră | [Componenta diagnosticelor Native](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
 | Poziția candidatului, comenzile și rezultatul exact reprodus | [Ciclul documentației](documentation-lifecycle.md) |
 
