@@ -65,6 +65,36 @@ class HardRagGovernanceTest {
                 citation.heading(), Files.readAllLines(root.resolve(owner)).get(citation.line() - 1));
     }
 
+    @Test void puzzleAndLeagueChangesCiteNestedAiHeadings(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        var puzzle = "chess-core/src/main/java/ro/atf/chess/";
+        var tests = "atf-tests/src/test/java/ro/atf/chess/";
+        var resources = "atf-tests/src/test/resources/";
+        checkAiCitation(check, root, List.of(puzzle + "ForcedMateSearch.java", puzzle + "HardQuestSolver.java"),
+                List.of("### Solving puzzles with a declared objective", "### Rezolvarea quest-urilor cu obiectiv declarat"));
+        checkAiCitation(check, root, List.of(tests + "AiLeagueBenchmarkTest.java", resources + "ai-league.yaml"),
+                List.of("### Offline league", "### Liga offline"));
+        checkAiCitation(check, root, List.of(tests + "PairedElo.java", resources + "ai-anchor.yaml",
+                resources + "ai-anchor-observations.yaml"),
+                List.of("#### External anchor results", "#### Rezultatele ancorei externe"));
+    }
+
+    private static void checkAiCitation(Checks check, Path root, List<String> inputs,
+            List<String> localizedHeadings) throws IOException {
+        var owner = "docs/board/ai-quality.md";
+        var lines = Files.readAllLines(root.resolve(owner));
+        var heading = localizedHeadings.stream().filter(lines::contains).findFirst().orElseThrow();
+        for (String input : inputs) {
+            var citations = ReleaseRag.inspect(root, List.of(input)).citations().stream()
+                    .filter(citation -> citation.path().equals(owner))
+                    .toList();
+            check.same("The route cites one AI section for " + input, 1, citations.size());
+            var citation = citations.getFirst();
+            check.same("The route cites the exact nested heading for " + input, heading, citation.heading());
+            check.same("The route resolves the owner line for " + input, lines.indexOf(heading) + 1, citation.line());
+        }
+    }
+
     @Test void mixedDiffDeduplicatesHardGuidanceWithoutInventingLibraryWork(Checks check) throws IOException {
         String path = PATHS.getFirst();
         var inventory = ReleaseRag.inspect(ProjectRoot.locate(), List.of(path, path.replace('/', '\\'), PATHS.get(6), "misc/new.bin"));

@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-RAG-PUZZLE-LEAGUE-HEADINGS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-RAG-PUZZLE-LEAGUE-HEADINGS
+    base: "71221852c4d0ef123af899ed059ccfcb2b9c64a8"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
+    contract: "Verify that declared puzzles, the offline league and anchor inputs cite their exact localized headings at the documented nesting levels."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-RAG-AI-HEADING</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
     test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
     contract: "Keep independent suite discovery complete and the advisory audit outside the primary and default selections."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-ADVISORY-AUDIT-ENTRY</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-ADVISORY-AUDIT-ENTRY
-    base: "004cf063096e7279262e8f962d8d8a10dd60a7f6"
-    from: atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
-    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
-    contract: "Classify the LangGraph audit as separate advisory evidence and verify its original Extent and opt-in contracts."
     allowDelete: false
 ```
 

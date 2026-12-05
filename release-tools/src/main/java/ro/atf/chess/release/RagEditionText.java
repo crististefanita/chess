@@ -92,7 +92,7 @@ final class RagEditionText {
                     "## Game and History",
                     "{}, {}, {}, {} and {}");
             case DECLARED_PUZZLES -> new Wording(
-                    "## Solving puzzles with a declared objective",
+                    "### Solving puzzles with a declared objective",
                     "{} and {}");
             case TACTICAL_HOLDOUT -> new Wording(
                     "## Tactical Training and verification set",
@@ -145,8 +145,11 @@ final class RagEditionText {
             case MANUAL_ANALYSIS -> new Wording(
                     "## Analysis Board",
                     "{}, {} and {}");
+            case AI_LEAGUE -> new Wording(
+                    "### Offline league",
+                    "{} verifies paired games and reports unfinished outcomes separately");
             case AI_ANCHOR -> new Wording(
-                    "### External anchor results",
+                    "#### External anchor results",
                     "{} and {}");
             case TALKBACK -> new Wording(
                     "## TalkBack probe",
