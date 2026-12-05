@@ -747,6 +747,7 @@ public final class TacticalAnalysis {
         budget.checkOrderBonus = prioritizeChecks ? MatchAiPolicy.CURRENT.hardOrdering.checkBonus() : 0;
         budget.principalVariationSearch = prioritizeChecks && tacticalExtension == 0;
         budget.quietMoveOrdering = prioritizeChecks ? new QuietMoveOrdering() : null;
+        budget.verifyFilePinRecapture = prioritizeChecks;
         int exchangeLimit = MatchAiPolicy.CURRENT.pawnExchangeNodes;
         var pawnCandidate = prioritizeChecks && gap == 0 && exchangeLimit > 0 && !shallowScores.isEmpty() && !root.position().isCheck()
                 ? pawnExchangeCandidate(root.position(), base) : null;
@@ -1290,17 +1291,21 @@ public final class TacticalAnalysis {
         boolean cutoff = false;
         for (Move move : moves) {
             var next = position.playGenerated(move);
+            // The final capture can look safe while a pinned defender cannot support the exchange.
+            int recaptureSquare = left == 1 && budget != null && budget.verifyFilePinRecapture
+                    && position.pieceAt(move.to()) != null && !next.isCheck()
+                    && hasFilePinnedKnight(next, position.turn()) ? move.to() : -1;
             Line child;
             // A secondary move first proves whether it can improve alpha. An in-window
             // improvement is searched again at full width before it supplies the PV.
             if (budget != null && budget.principalVariationSearch && best != null && beta - alpha > 1) {
-                child = search(next, left - 1, distance + 1, -alpha - 1, -alpha, budget, objective);
+                child = searchChild(next, left - 1, distance + 1, -alpha - 1, -alpha, budget, objective, recaptureSquare);
                 int probe = -child.score();
                 if (probe > alpha && probe < beta) {
-                    child = search(next, left - 1, distance + 1, -beta, -alpha, budget, objective);
+                    child = searchChild(next, left - 1, distance + 1, -beta, -alpha, budget, objective, recaptureSquare);
                 }
             } else {
-                child = search(next, left - 1, distance + 1, -beta, -alpha, budget, objective);
+                child = searchChild(next, left - 1, distance + 1, -beta, -alpha, budget, objective, recaptureSquare);
             }
             int score = -child.score();
             if (best == null || score > best.score()) best = child.prepend(move);
@@ -1324,6 +1329,45 @@ public final class TacticalAnalysis {
             else if (budget.reuseFrontierWork) budget.rememberBound(key, result, initialAlpha, beta);
         }
         return result;
+    }
+
+    private static Line searchChild(ChessPosition position, int left, int distance, int alpha, int beta,
+                                    SearchBudget budget, Objective objective, int recaptureSquare) {
+        if (recaptureSquare < 0) return search(position, left, distance, alpha, beta, budget, objective);
+
+        // A single immediate recapture is charged to the current budget. The frontier value
+        // depends on the preceding capture square, so keep it out of the ordinary leaf cache.
+        budget.visit();
+        var value = settle(position, 0, distance, -LIMIT, LIMIT, budget, recaptureSquare, 1);
+        if (value.moves().isEmpty()) return value;
+
+        // The extra reply changes the evaluation while the returned PV keeps its ordinary horizon.
+        int ordinaryLimit = MATE - 65;
+        int score = Math.max(-ordinaryLimit, Math.min(ordinaryLimit, value.score()));
+        return new Line(score, material(position), List.of(), Ending.HORIZON, value.exact());
+    }
+
+    private static boolean hasFilePinnedKnight(ChessPosition position, Side side) {
+        int king = position.kingSquare(side);
+        for (int step = -8; step <= 8; step += 16) {
+            var shield = nextFilePiece(position, king, step);
+            if (shield < 0) continue;
+            var knight = position.pieceAt(shield);
+            if (knight.side() != side || knight.kind() != Kind.KNIGHT) continue;
+
+            var behind = nextFilePiece(position, shield, step);
+            if (behind < 0) continue;
+            var slider = position.pieceAt(behind);
+            if (slider.side() != side && (slider.kind() == Kind.ROOK || slider.kind() == Kind.QUEEN)) return true;
+        }
+        return false;
+    }
+
+    private static int nextFilePiece(ChessPosition position, int square, int step) {
+        for (int next = square + step; next >= 0 && next < 64; next += step) {
+            if (position.pieceAt(next) != null) return next;
+        }
+        return -1;
     }
 
     private static Line searchRook(ChessPosition position, int left, int distance, int alpha, int beta, RookSearchBudget budget) {
@@ -1604,6 +1648,7 @@ public final class TacticalAnalysis {
         private Integer rootPrediction;
         private boolean principalVariationSearch;
         private boolean verifyCheckingQueen;
+        private boolean verifyFilePinRecapture;
         private boolean reuseFrontierWork;
         private final int allocated;
         private HardAdaptivePolicy.Budget adaptive;

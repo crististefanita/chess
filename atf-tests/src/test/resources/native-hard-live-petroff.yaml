@@ -1205,6 +1205,825 @@
           "g7f6",
           "f4c7"
         ]
+      },
+      "repair": {
+        "identity": {
+          "source": "ea666cd6355f88d914661e458856b291aec710b8",
+          "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+          "engine": "Stockfish 19",
+          "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+        },
+        "extraNodeCeiling": 100000,
+        "baseline": {
+          "move": "d2e4",
+          "depth": 5,
+          "score": 220,
+          "reply": "d6d5"
+        },
+        "deeperBaseline": {
+          "move": "d2e4",
+          "depth": 6,
+          "score": -145,
+          "reply": "f8e8",
+          "rootComparisonCompleted": false
+        },
+        "nominalPinLine": [
+          "d2e4",
+          "f8e8",
+          "f1d3",
+          "b8c6",
+          "f4d6"
+        ],
+        "missingRecapture": "c7d6",
+        "comparisons": [
+          {
+            "depth": 17,
+            "receipts": [
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "f2f3",
+                  "b8d7",
+                  "d2e4",
+                  "f6h4",
+                  "f4g3",
+                  "h4d8",
+                  "f1d3",
+                  "a5a4",
+                  "e1g1",
+                  "d7b6",
+                  "f1e1",
+                  "h7h6",
+                  "g3f2",
+                  "f7c4",
+                  "d3c2",
+                  "c4f7"
+                ],
+                "bestmove": "f2f3",
+                "actualDepth": 17,
+                "nodes": 245541,
+                "scoreType": "cp",
+                "score": 118,
+                "wdl": [
+                  723,
+                  277,
+                  0
+                ],
+                "expectedPermille": 861.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 25 multipv 1 score cp 118 wdl 723 277 0 nodes 245541 nps 43956 hashfull 51 tbhits 0 time 5586 pv f2f3 b8d7 d2e4 f6h4 f4g3 h4d8 f1d3 a5a4 e1g1 d7b6 f1e1 h7h6 g3f2 f7c4 d3c2 c4f7",
+                    "bestmove f2f3 ponder b8d7"
+                  ]
+                }
+              },
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 17,
+                  "root": "f1b5",
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "f1b5",
+                  "a5a4",
+                  "e1g1",
+                  "f7g6",
+                  "b5c4",
+                  "g6f7",
+                  "c4f7",
+                  "f8f7"
+                ],
+                "bestmove": "f1b5",
+                "actualDepth": 17,
+                "nodes": 109516,
+                "scoreType": "cp",
+                "score": 111,
+                "wdl": [
+                  635,
+                  365,
+                  0
+                ],
+                "expectedPermille": 817.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 17 searchmoves f1b5",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 31 multipv 1 score cp 111 wdl 635 365 0 nodes 109516 nps 54055 hashfull 19 tbhits 0 time 2026 pv f1b5 a5a4 e1g1 f7g6 b5c4 g6f7 c4f7 f8f7",
+                    "bestmove f1b5 ponder a5a4"
+                  ]
+                }
+              },
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 17,
+                  "root": "f2f3",
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "f2f3",
+                  "b8d7",
+                  "d2e4",
+                  "f6h4",
+                  "f4g3",
+                  "h4e7",
+                  "f1d3",
+                  "a5a4",
+                  "e1g1",
+                  "d7b6",
+                  "f1e1",
+                  "h7h6",
+                  "e1e2",
+                  "f7c4",
+                  "d3c4",
+                  "b6c4"
+                ],
+                "bestmove": "f2f3",
+                "actualDepth": 17,
+                "nodes": 198279,
+                "scoreType": "cp",
+                "score": 124,
+                "wdl": [
+                  777,
+                  223,
+                  0
+                ],
+                "expectedPermille": 888.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 17 searchmoves f2f3",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 30 multipv 1 score cp 124 wdl 777 223 0 nodes 198279 nps 44788 hashfull 40 tbhits 0 time 4427 pv f2f3 b8d7 d2e4 f6h4 f4g3 h4e7 f1d3 a5a4 e1g1 d7b6 f1e1 h7h6 e1e2 f7c4 d3c4 b6c4",
+                    "bestmove f2f3 ponder b8d7"
+                  ]
+                }
+              },
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 17,
+                  "root": "d2e4",
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "d2e4",
+                  "f8e8",
+                  "f2f3",
+                  "d6d5",
+                  "f4c7",
+                  "d5e4",
+                  "f1b5",
+                  "b8c6",
+                  "e1g1",
+                  "a5a4",
+                  "a2a3",
+                  "f7b3",
+                  "f3e4",
+                  "e8e4",
+                  "c7g3",
+                  "e4e6",
+                  "a1e1",
+                  "e6e1",
+                  "f1e1",
+                  "c6e7",
+                  "g3e5",
+                  "f6g5",
+                  "g2g3",
+                  "e7c6",
+                  "e5d6"
+                ],
+                "bestmove": "d2e4",
+                "actualDepth": 17,
+                "nodes": 661662,
+                "scoreType": "cp",
+                "score": -426,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ],
+                "expectedPermille": 0,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 17 searchmoves d2e4",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 42 multipv 1 score cp -426 wdl 0 0 1000 nodes 661662 nps 47519 hashfull 151 tbhits 0 time 13924 pv d2e4 f8e8 f2f3 d6d5 f4c7 d5e4 f1b5 b8c6 e1g1 a5a4 a2a3 f7b3 f3e4 e8e4 c7g3 e4e6 a1e1 e6e1 f1e1 c6e7 g3e5 f6g5 g2g3 e7c6 e5d6",
+                    "bestmove d2e4 ponder f8e8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "depth": 19,
+            "receipts": [
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "f2f3",
+                  "b8d7",
+                  "e1f2",
+                  "d7b6",
+                  "d2e4",
+                  "f6h4",
+                  "f4g3",
+                  "h4d8",
+                  "f1d3",
+                  "a5a4",
+                  "h1e1",
+                  "h7h6",
+                  "h2h4",
+                  "a8a5"
+                ],
+                "bestmove": "f2f3",
+                "actualDepth": 19,
+                "nodes": 429142,
+                "scoreType": "cp",
+                "score": 120,
+                "wdl": [
+                  740,
+                  260,
+                  0
+                ],
+                "expectedPermille": 870,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 27 multipv 1 score cp 120 wdl 740 260 0 nodes 429142 nps 173530 hashfull 87 tbhits 0 time 2473 pv f2f3 b8d7 e1f2 d7b6 d2e4 f6h4 f4g3 h4d8 f1d3 a5a4 h1e1 h7h6 h2h4 a8a5",
+                    "bestmove f2f3 ponder b8d7"
+                  ]
+                }
+              },
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 19,
+                  "root": "f1b5",
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "f1b5",
+                  "a5a4",
+                  "e1g1",
+                  "f7e8",
+                  "b5e8",
+                  "f8e8",
+                  "f1e1",
+                  "e8f8",
+                  "g2g3",
+                  "b8d7",
+                  "e1e2",
+                  "g7g5"
+                ],
+                "bestmove": "f1b5",
+                "actualDepth": 19,
+                "nodes": 378712,
+                "scoreType": "cp",
+                "score": 118,
+                "wdl": [
+                  723,
+                  277,
+                  0
+                ],
+                "expectedPermille": 861.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 19 searchmoves f1b5",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 29 multipv 1 score cp 118 wdl 723 277 0 nodes 378712 nps 157272 hashfull 75 tbhits 0 time 2408 pv f1b5 a5a4 e1g1 f7e8 b5e8 f8e8 f1e1 e8f8 g2g3 b8d7 e1e2 g7g5",
+                    "bestmove f1b5 ponder a5a4"
+                  ]
+                }
+              },
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 19,
+                  "root": "f2f3",
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "f2f3",
+                  "b8d7",
+                  "d2e4",
+                  "a5a4",
+                  "e4f6",
+                  "d7f6",
+                  "c3c4",
+                  "a8b8",
+                  "e1d2",
+                  "b7b5",
+                  "c4b5",
+                  "b8b7",
+                  "f1e2",
+                  "f7e8",
+                  "e2c4",
+                  "d6d5",
+                  "c4d3",
+                  "e8b5",
+                  "d3c2"
+                ],
+                "bestmove": "f2f3",
+                "actualDepth": 19,
+                "nodes": 489669,
+                "scoreType": "cp",
+                "score": 129,
+                "wdl": [
+                  816,
+                  184,
+                  0
+                ],
+                "expectedPermille": 908,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 19 searchmoves f2f3",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 35 multipv 1 score cp 129 wdl 816 184 0 nodes 489669 nps 146432 hashfull 97 tbhits 0 time 3344 pv f2f3 b8d7 d2e4 a5a4 e4f6 d7f6 c3c4 a8b8 e1d2 b7b5 c4b5 b8b7 f1e2 f7e8 e2c4 d6d5 c4d3 e8b5 d3c2",
+                    "bestmove f2f3 ponder b8d7"
+                  ]
+                }
+              },
+              {
+                "identity": {
+                  "source": "ea666cd6355f88d914661e458856b291aec710b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "petroff-file-pin-recapture-ea666cd6355f"
+                },
+                "fen": "rn3rk1/1pp2bpp/3p1b2/p7/3P1B2/2P5/PP1N1PPP/R3KB1R w KQ - 2 14",
+                "query": {
+                  "history": [
+                    "e2e4",
+                    "e7e5",
+                    "g1f3",
+                    "g8f6",
+                    "f3e5",
+                    "d7d6",
+                    "e5f3",
+                    "f6e4",
+                    "d2d4",
+                    "c8e6",
+                    "d1e2",
+                    "f7f5",
+                    "f3d2",
+                    "d8e7",
+                    "d2e4",
+                    "f5e4",
+                    "e2e4",
+                    "e6f7",
+                    "e4e7",
+                    "f8e7",
+                    "c1f4",
+                    "e7f6",
+                    "c2c3",
+                    "a7a5",
+                    "b1d2",
+                    "e8g8"
+                  ],
+                  "depth": 19,
+                  "root": "d2e4",
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+                },
+                "pv": [
+                  "d2e4",
+                  "f8e8",
+                  "f2f3",
+                  "d6d5",
+                  "f4c7",
+                  "d5e4",
+                  "f1b5",
+                  "b8c6",
+                  "e1g1",
+                  "a5a4",
+                  "f3e4",
+                  "e8e4",
+                  "a2a3",
+                  "f7b3",
+                  "a1e1",
+                  "a8e8",
+                  "e1e4",
+                  "e8e4",
+                  "c7b6"
+                ],
+                "bestmove": "d2e4",
+                "actualDepth": 19,
+                "nodes": 1366876,
+                "scoreType": "cp",
+                "score": -435,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ],
+                "expectedPermille": 0,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position startpos moves e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 c8e6 d1e2 f7f5 f3d2 d8e7 d2e4 f5e4 e2e4 e6f7 e4e7 f8e7 c1f4 e7f6 c2c3 a7a5 b1d2 e8g8",
+                    "go depth 19 searchmoves d2e4",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 44 multipv 1 score cp -435 wdl 0 0 1000 nodes 1366876 nps 160243 hashfull 284 tbhits 0 time 8530 pv d2e4 f8e8 f2f3 d6d5 f4c7 d5e4 f1b5 b8c6 e1g1 a5a4 f3e4 e8e4 a2a3 f7b3 a1e1 a8e8 e1e4 e8e4 c7b6",
+                    "bestmove d2e4 ponder f8e8"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {

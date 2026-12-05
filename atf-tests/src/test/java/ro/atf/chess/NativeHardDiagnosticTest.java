@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
-import java.util.TreeSet;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -21,20 +20,24 @@ import ro.atf.chess.audit.ExtentAudit;
 @ExtendWith(ExtentAudit.class)
 class NativeHardDiagnosticTest {
     private static final String REGISTER = "docs/testing/native-diagnostics.md";
-    private static final Pattern TABLE = Pattern.compile("(?s)<!-- native-hard-positions -->(.*?)<!-- /native-hard-positions -->");
-    private static final Pattern CASE_ID = Pattern.compile("(?m)^\\| `([a-z0-9-]+)` \\|");
     private static final Pattern LOCAL_PATH = Pattern.compile("(?i)(?:\\b[A-Z]:[\\\\/]|\\bfile:/{1,3})");
     private static final double LARGE_LOSS = 150;
     private static final List<Integer> DEPTHS = List.of(17, 19);
 
-    @Test void theRegisterNamesEveryPortableHardCaseOnce(Checks check) throws Exception {
+    @Test void diagnosticCasesCarryReplayableHistoriesAndFixedHorizons(Checks check) throws Exception {
+        var cases = positions();
+        check.same("The diagnostic inventory has portable inputs", true, !cases.isEmpty());
+        for (var entry : cases.entrySet()) {
+            var witness = entry.getValue();
+            check.same(entry.getKey() + " has the recorded move among the legal roots", true,
+                    witness.game().position().legalMoves().contains(ChessPosition.Move.fromUci(witness.original())));
+            check.same(entry.getKey() + " provides both oracle horizons", DEPTHS,
+                    witness.horizons().stream().map(horizon -> horizon.free().path("actualDepth").asInt()).toList());
+        }
         String guide = Files.readString(ProjectRoot.locate().resolve(REGISTER));
-        var table = TABLE.matcher(guide);
-        check.same("The current Hard table has explicit boundaries", true, table.find());
-        var ids = CASE_ID.matcher(table.group(1)).results().map(row -> row.group(1)).toList();
-        check.same("Only locally replayable positions appear in the table", new TreeSet<>(positions().keySet()), new TreeSet<>(ids));
-        check.same("A position cannot count twice", ids.size(), new TreeSet<>(ids).size());
-        check.same("The guide has no absolute filesystem evidence references", false, LOCAL_PATH.matcher(guide).find());
+        check.same("The procedure has no per-case register", List.of(),
+                cases.keySet().stream().filter(guide::contains).toList());
+        check.same("The procedure has no absolute filesystem evidence references", false, LOCAL_PATH.matcher(guide).find());
     }
 
     @Test void unknownAndMixedTeacherCoverageCannotQualifyAChoice(Checks check) {

@@ -2,6 +2,8 @@ package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
 import java.nio.file.Files;
+import java.util.List;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,6 +38,16 @@ class HardDocumentationTest {
         for (String path : new String[]{"docs/board/hard-candidates.md", "docs/feedback/hard.md"}) {
             check.same("The documented selector follows its executable policy in " + path, true,
                     Files.readString(root.resolve(path)).contains(technicalSelector));
+        }
+    }
+    @Test void hardProceduresReferToReproducibleTestsInsteadOfStudyRuns(Checks check) throws Exception {
+        var root = ProjectRoot.locate();
+        var runDetail = Pattern.compile("\\btraining-\\d+\\b|\\.studii/|publication-named-gate|publication-continuations");
+        for (String document : List.of("docs/board/hard-candidates.md", "docs/testing/native-diagnostics.md")) {
+            var prose = Files.readString(root.resolve(document));
+            check.same(document + " leaves per-run records with executable evidence", List.of(),
+                    runDetail.matcher(prose).results().map(java.util.regex.MatchResult::group).toList());
+            check.same(document + " locates executable evidence", true, prose.contains("](../../atf-tests/src/test/"));
         }
     }
 }

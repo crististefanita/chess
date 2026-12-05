@@ -5,14 +5,14 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 
 ## Evidence owners
 
-- [Fresh game witnesses](../testing/native-diagnostics.md#fresh-game-witnesses) own the new Petroff pair and the three cold confirmations.
+- [Game witnesses](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) provide legal prefixes, decisive defenses and cold oracle phases. [The diagnostic procedure](../testing/native-diagnostics.md) describes how to observe the next decision.
 - [Calibration history](../testing/engine/calibration/four-profile-calibration.md) provides the previous measurements and their scope. Select current work using newly verified positions and the owning component.
 
 ## Current priorities
 
 | Priority | Open step | Closure condition |
 |---|---|---|
-| P1 | HARD-03 · open e-file at White ply 26 | Compare `Ne4` and `f3` at the live 100,000-extra-node budget for this position. Locate whether Native H5 reaches `…Re8` and misvalues it or stops before it. The [fresh component and oracle](../testing/native-diagnostics.md#fresh-game-witnesses) fix the pin, the king-away counterexample and the two Stockfish measurements of 861.5‰ and 870‰. Require transfer on independent open-file positions before promotion. |
+| P1 | HARD-03 · transfer for file pins | Exercise the [protected capture and recapture](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) on new families where the extra reply changes a decision. Include king displacement and counterplay by the pinned side. Require replayable oracle phases and no new losses in the existing controls. |
 | P1 | HARD-03 · confirm transfer in games | After common regression and independent transfer, execute the [paired-game protocol](../testing/hard-ab-elo.md#paired-games-and-elo). Report candidate–live Delta Elo, pair-aware 95% interval, W/D/L/unfinished, unfinished sensitivity and p95. Compare the same identified Stockfish anchor before changing an absolute reference. No completed qualifying duel means NOT_MEASURED. |
 | P1 | HARD-04 · complete learning admission | [Coaching completion](stockfish-web.md) still lacks exact observations/reviews for every declared game. Require actual observations before each move on both turns and complete final analysis. Failed or retrospectively reconstructed observations stay explicit; rating PGNs are not automatically learning data. |
 | P2 | HARD-06 · qualify reusable search work | Qualify the [cache candidate](../testing/engine/search/hard-cache-reuse.md) on newly frozen paired cases. Preserve position history, typed bounds and charged nodes. Reopen a historical miss after fresh reproduction. |

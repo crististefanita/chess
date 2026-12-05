@@ -3466,3 +3466,35 @@ testChanges:
     test: ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser
     contract: "Preserve the exact offline study inventory and import original Node comparison values from the same execution."
     allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-DIAGNOSTIC-INPUTS
+    base: "ea666cd6355f88d914661e458856b291aec710b8"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    test: ro.atf.chess.NativeHardDiagnosticTest#diagnosticCasesCarryReplayableHistoriesAndFixedHorizons
+    contract: "Keep diagnostic identities unique and require legal played moves and both oracle horizons in the executable inventory. Keep local evidence paths out of the procedure."
+    allowDelete: false
+
+  - id: CHESS-HARD-DURABLE-DOCS
+    base: "ea666cd6355f88d914661e458856b291aec710b8"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    test: ro.atf.chess.HardDocumentationTest#hardProceduresReferToReproducibleTestsInsteadOfStudyRuns
+    contract: "Retain the live runtime contract and executable links while keeping temporary paths and individual study runs out of the procedures."
+    allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-RECAPTURE-COMPONENT
+    base: "ea666cd6355f88d914661e458856b291aec710b8"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    test: ro.atf.chess.NativeHardLiveGameTest#keepsTheNativeMoveInTheIndependentlyGradedWindow
+    contract: "Observe the actual Native move within the original allowance and grade it against both exact forced oracles."
+    allowDelete: false
+
+  - id: CHESS-NATIVE-HARD-RECAPTURE-WITNESS
+    base: "ea666cd6355f88d914661e458856b291aec710b8"
+    from: atf-tests/src/test/resources/native-hard-live-petroff.yaml
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    test: ro.atf.chess.NativeHardLiveGameTest#theFilePinLeavesALegalRecaptureBeyondTheNominalHorizon
+    contract: "Replay the legal settled capture from the portable prefix and preserve the original fixed-horizon grades."
+    allowDelete: false

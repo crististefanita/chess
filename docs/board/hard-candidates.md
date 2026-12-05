@@ -11,7 +11,7 @@
 | [Search](../../chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java) | Iterative alpha-beta, optional PVS, quiescence and result bounds |
 | [Adapter](../../chess-core/src/main/java/ro/atf/chess/HardMaster.java) | Context, executable decision and complete calculation accounting |
 
-The integration preserves `start(setup, openingChoice)` and `openingChoice()`, the `5|` checkpoint, history branching and the public repertoire. `TacticalAnalysis` retains the implementation from main; only the existing capture-order helper becomes accessible to the new core. The A preset does not replace native evaluation or bonuses.
+The integration preserves `start(setup, openingChoice)` and `openingChoice()`, the `5|` checkpoint, history branching and the public repertoire. A shares the capture-order calculation with `TacticalAnalysis`. The A preset does not replace native evaluation or bonuses.
 
 ## Result contract
 
@@ -36,28 +36,15 @@ Schema 5 explicitly declares `quiet-tactics`. The historical schemas 1–4 and p
 
 `decideObserved` returns the action and its one actual search report. Only an unsearched `BOOK` action may omit the report. A completed action must match the exact PV root, horizon, total cost, stop reason and certificate. Incomplete evidence can be observed without a move, while the ordinary play adapter rejects it. This prevents a league from rerunning a different search merely to obtain a PV.
 
-## Measured repair of training-078
+## Qualification of a search mechanism
 
-The named `hard-a-v6` candidate passes all **11/11 material guards**, preserving the ten previous recoveries. The actual configured-policy gate has no numeric frontier override: it reads schema 5 with `FORCING_PINS` and calls `decideObserved`, so the action, PV, horizon and work belong to the same calculation. The public selector remains `LEGACY`.
+Freeze the configured candidate identity, search policy and matched reference. Run the normal play adapter and retain its observed action, exact completed horizon, principal variation and full cost. Run diagnosis with an explicit override separately. Link the [material guard inputs](../../atf-tests/src/test/resources/hard-master-material-regressions.yaml) and mechanisms to the grade that owns them.
 
-The cause was a missing quiet forcing continuation: after two quiet rook checks and the exchanges, a rook can add a legal attack to an already absolutely pinned queen. Mode 7 includes this bounded battery reinforcement and the defender's legal replies. Off-axis attacks by an absolutely pinned attacking piece are rejected. Components include counterexamples, narrow-window/cache/incomplete-proof cases, both colors, and transfer to different files and diagonals checked against legal move generation independently of the pattern heuristic.
-
-In `training-078`, the candidate chooses `Rxe6` (`e4e6`) with a completed H5 value of +286 in its own score model. The receipt reports `EXACT` for that completed horizon and `NODE_LIMIT` for the later interrupted iteration; this does not claim a completed H8 or a perfect chess evaluation. Its 1,003,134 total visits comprise 1,000,000 core visits and 3,134 inconclusive mate-certificate visits. The captured UCI PV is:
-
-```text
-e4e6 c6f3 e6e7 g7h8 e7e8 c8e8 e1e8 h8g7 g4d7 f3f7 e8e7 b7d5 e7f7 d5f7
-```
-
-Stockfish 19 independently checked all **seven White decisions on this supplied PV** at H17/H19: each retained 1,000‰ expected WDL, with zero loss against the free best move at both depths. This is scoped evidence for the recorded continuation, not a complete-game or universal-strength claim.
-
-The actual configured-play [continuation probe](../../atf-tests/src/test/java/ro/atf/chess/Hard078ContinuationStudyTest.java) separately passes **2/2 contexts** after the four legal prefix plies. After `Rxe6 Qxf3 Re7+ Kf8`, A6 chooses `Rf1` at completed H7 with 1,004,711 total visits. After `Rxe6 Qxf3 Re7+ Kh8`, it chooses `Re8` at completed H7 with 1,003,819 total visits. Both receipts preserve the real action, PV and total cost, including the inconclusive mate proof; `NODE_LIMIT` describes the later interrupted iteration. Receipts remain in `.studii/hard-078-repair/publication-continuations/` under the study root. These two approved continuations are separate from the eleven-root gate and do not establish a complete-game result.
-The policy targets H8/Q32, TT 22k, a 1M core allowance and a separate maximum 100k mate allowance, with a 1.1M total ceiling. The next strength comparison is **A6 / FORCING_PINS against A5 / NONE on 100 new color-reversed pairs at those identical allowances**. Its ΔElo and 95% CI are not inferred from the guard results. The candidate's complete catalog, independent transfer and conversion gates remain open before any product promotion.
-
-Source-bound plans, decisions and Extent remain under `SAH_STUDY_ROOT`, in `.studii/hard-078-repair/publication-named-gate/` and the associated `reports/` directory. The first folder's `plan.txt` records `explicitOverride=false`; `verdict.txt` records `accepted=11/11` and `failedRoots=[]`. These are source-study results, not qualification of an APK.
+For tactical transfer, use both colors and positions from independent families. Keep a nearby counterexample where legality, an opponent's reply or a single tempo changes the verdict. The [operating procedure](../testing/native-diagnostics.md) describes the oracle and evidence. Use the paired run to qualify playing strength.
 
 ## Reproducible confirmation
 
-The [confirmation harness](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java) uses seed `93714689`, ten prefixes in each of ten opening families, prior equivalent-start exclusions, and 100 color-reversed pairs. Its absolute cap is 220 plies. The plan fingerprints compiled classes/resources, actual runner/statistics and copied exclusions.
+The [confirmation harness](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java) prepares fixed starts across opening families and matches both colors. The plan records the game cap and fingerprints the compiled classes, resources, runner, statistics and exclusions.
 
 The opt-in [study phases](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java) are:
 
@@ -67,7 +54,7 @@ The opt-in [study phases](../../atf-tests/src/test/java/ro/atf/chess/HardConfirm
 
 The [seven coverage components](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java) reject missing/foreign/duplicate pairs, truncated or altered ledgers, changed budgets, substituted corpus/exclusions and changed actual harness bytecode. They also verify deterministic freshness and SAN.
 
-The bootstrap interval is approximate with only ten family clusters. Publish numerical strength results only after both `run` and `replay` pass with zero unavailable decisions, and retain the unfinished-game sensitivity bounds. This experiment does not claim a complete hint/Game Review audit or promotion. The paired run is pending, so no new ΔElo is claimed.
+Publish the measured effect only after both phases pass with zero unavailable decisions. Report the family-cluster interval and unfinished-game sensitivity, especially when few independent families are sampled.
 
 ## Android compatibility of the new core
 
@@ -87,7 +74,7 @@ Example from an already compiled external checkout, with JDK21 and the temporary
 mvn -pl atf-tests test '-Dtest=HardCandidateSearchTest,HardCandidatePvsTest,HardMasterRemoteCompatibilityTest,SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit' "-Dchess.extent=$studyRoot/reports/master-components-new.html"
 ```
 
-Use a fresh Extent path for each execution. Data and reports remain under `SAH_STUDY_ROOT`, with source and receipt inventories relative to it.
+Use a fresh Extent path for each execution. Retain the portable evidence and disposition according to the [documentation lifecycle](../testing/documentation-lifecycle.md).
 
 Results from an older checkout do not qualify this integration: the evaluator and public infrastructure may differ. Strength must be measured on the actual published source, with the same starts, reversed colors, explicit allowances and confidence intervals. Correctness components are not an Elo measurement.
 

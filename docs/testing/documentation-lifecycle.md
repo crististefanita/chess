@@ -19,7 +19,7 @@ Before removing a ToDo, compare the live source, owner test and technical guide.
 
 The consumer-local [FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java) adapts J0's lifecycle practice. It rejects explicit completed statuses/checklists in both languages and keeps source-line diagnostics. It preserves open failures and fenced examples. It does not determine whether an engine or UI defect was actually repaired.
 
-Move source-bound Native witnesses to the [diagnostic reference](native-diagnostics.md); their original severity is not a new task ranking. Keep minimal compatibility links for retained references. Link and anchor governance must still pass after a move.
+Keep the [Native diagnostic procedure](native-diagnostics.md) independent of any run. Put case IDs, raw lines, node counts and verdicts in the owning test data. Link to that test from an open acceptance criterion.
 
 ## Hard and RAG authority
 
