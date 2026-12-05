@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-RAG-PUZZLE-LEAGUE-HEADINGS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-RAG-PUZZLE-LEAGUE-HEADINGS
+    base: "9c0888e3d0f93429ccb22e9169e4fc1549d1e9ec"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
+    contract: "Verifică dacă intrările pentru probleme, ligă și ancoră citează titlurile localizate exacte, la nivelurile stabilite în ghid."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-RAG-AI-HEADING</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
     test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
     contract: "Păstrează complet inventarul independent și auditul consultativ în afara selecțiilor primare și implicite."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-ADVISORY-AUDIT-ENTRY</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-ADVISORY-AUDIT-ENTRY
-    base: "426a3fbda90dc02115797df3a73b301153b25c05"
-    from: atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
-    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
-    contract: "Clasifică auditul LangGraph ca dovadă consultativă separată și verifică activarea explicită și raportarea Extent."
     allowDelete: false
 ```
 

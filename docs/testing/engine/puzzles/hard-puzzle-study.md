@@ -2,67 +2,83 @@
 
 ## Pe scurt
 
-Măsoară adversarul obișnuit înainte să alegi o îmbunătățire. Solverul cu obiectiv declarat,
-cheia corectă din catalog și decizia nativă reușită sunt observații diferite.
-[Benchmarkul](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
-auditează toate capitolele fără să dea adversarului obiectivul, cheia sau apărarea de referință.
-[Protocol AI](../../../board/ai-quality.md#control-la-fiecare-schimbare) · [Catalog](../../../board/quest-curation.md)
+Măsoară adversarul Hard obișnuit pe catalogul public. Fiecare etapă păstrează decizia efectivă, verdictul catalogului și orice intervenție pe traseul de referință. Un benchmark separat verifică matul contra fiecărei apărări legale. [Protocol AI](../../../board/ai-quality.md#control-la-fiecare-schimbare) · [Catalog](../../../board/quest-curation.md)
+
+| Ce urmărești | De unde începi |
+|---|---|
+| Colectarea din catalogul live | [Înghețare și execuție](#înghețare-și-execuție) |
+| Cele două verdicte din Extent | [Publicare și interpretare](#publicare-și-interpretare) |
+| Admiterea unei schimbări la duel | [Calificare și pașii următori](#calificare-și-pașii-următori) |
+| Verificarea unui plan câștigător | [Auditarea certificatelor planurilor câștigătoare](#auditarea-certificatelor-planurilor-câștigătoare) |
 
 ## Înghețare și execuție
 
-1. Fixează commit-ul, intrările compilate, catalogul, politica efectiv încărcată și ID-ul rulării.
-   Păstrează build-ul, deciziile brute și rapoartele Extent în studiul extern din `C:\work\sah`.
-2. Pentru fiecare problemă, construiește partida Hard obișnuită din FEN. Apelează întâi adversarul;
-   consultă `quest.assess` și cheia numai după ce ai păstrat raportul căutării efective.
-3. Păstrează fiecare etapă canonică, inclusiv ratările. După o alternativă sau greșeală,
-   continuarea pe linia de referință este intervenție marcată, nu partidă rezolvată independent.
-4. Leagă recepția de **FEN inițial + prefix canonic complet + checkpoint**. Checkpoint-ul unei
-   partide compuse nu codifică singur tabla inițială. Păstrează contoarele și en passant prin
-   `StudyFen`, nu prin formatarea istoricului care presupune poziția inițială standard.
-5. Îngheață etapele ratate înaintea comparației de bugete. YAML-urile de diagnostic rămân extern.
-   Separă adâncimea configurată, cea efectiv încheiată, nodurile suplimentare și baza H3 nebugetată.
-   Finalurile de turn pot folosi semimutarea suplimentară configurată pentru ele.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Observarea unei etape
+    accDescr: Hard decide înainte să citească soluția. Aceeași dovadă susține două verdicte distincte.
+    Position["Poziție înghețată"] -->|rulează| Choice["Decizie Hard"]
+    Choice -->|înregistrează| Receipt["Dovezi pe etapă"]
+    Receipt -->|validează| Integrity["Integritatea dovezii"]
+    Receipt -->|evaluează| Result["Calitate canonică"]
+```
 
-Reperul folosește politica adaptivă live 100k→200k, H6 plus extensia finalurilor și alocarea
-separată 44k a repertoriului. Un buget fix sau alt orizont definește alt profil de diagnostic.
-Rezultatele pe ratări nu devin procent de reușită pe întreg catalogul.
+<details>
+<summary><strong>Legendă — Observarea unei etape</strong></summary>
+
+- Adversarul primește poziția și istoricul. Catalogul își aplică obiectivul după căutare.
+- Integritatea verifică originea, lucrul taxat și varianta legală. Calitatea verifică etapele acceptate și exercițiile încheiate.
+- După o abatere, etapele ulterioare pe calea din catalog au marcaj de intervenție.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [Colectorul nativ](../../../../atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollector.java)
+- [Verificarea căutării](../../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAudit.java)
+- [Benchmarkul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
+
+</details>
+
+Fixează commitul, intrările compilate, catalogul, politicile încărcate și identitatea rulării. Păstrează buildul și rezultatele într-un director extern. Pentru fiecare etapă canonică, reține FEN-ul inițial, prefixul complet și checkpointul. Folosește `StudyFen` pentru contorul sursă și dreptul de captură en passant.
+
+Compară bugete echivalente. Politica adaptivă obișnuită oferă 100.000–200.000 de noduri suplimentare, până la H6, cu o extensie condiționată în finalurile de turn. Pozițiile acoperite de repertoriu au plafonul propriu de 44.000. H3 inițial este în afara contorului suplimentar. Evaluează o probă de buget pe etape ratate în domeniul selecției respective. [Bugetul adaptiv](../../../board/ai-quality.md#buget-adaptiv-în-prim-plan)
 
 ## Publicare și interpretare
 
-Din copia externă, transmite directorul exact, revizia producătoare și amprentele fixate
-independent pentru `native.jsonl`, `identity.json` și `catalog.json`:
+| Verdict Extent | Verificare executabilă | Dovadă |
+|---|---|---|
+| Integritate | `publishesEveryNativeCanonicalStageWithoutInventingCompleteSolutions` | Validează amprentele, catalogul complet, ordinea, originea, bugetul efectiv, PV-ul legal, contoarele și acceptarea recalculată. |
+| Catalog rezolvat complet | `nativeHardMustActuallyCompleteEveryCanonicalExerciseToClaimAllSolved` | Cere zero exerciții canonice incomplete. Pentru un exercițiu cu mai multe etape, cere acceptarea fiecărei etape pe traseul canonic fără intervenții. |
+
+Citește separat **primele mutări**, **etapele acceptate** și **exercițiile canonice complete**. Finalizarea canonică acoperă apărarea din catalog. Motorul cu obiectiv declarat și benchmarkul tuturor apărărilor publică propriile rezultate.
 
 <details>
-<summary><strong>Rulează studiul de probleme cu limitele stabilite</strong></summary>
+<summary><strong>Publică observațiile native originale</strong></summary>
+
+Transmite directorul extern, commitul producătorului și valorile SHA-256 păstrate independent pentru cele trei fișiere sursă.
 
 ```powershell
-mvn test '-Dtest=HardPuzzleStudyBenchmarkTest' "-Dchess.puzzleStudy.output=$study" "-Dchess.puzzleStudy.revision=$producer" "-Dchess.puzzleStudy.nativeSha256=$nativeHash" "-Dchess.puzzleStudy.identitySha256=$identityHash" "-Dchess.puzzleStudy.catalogSha256=$catalogHash" "-Dchess.extent=$study/puzzles.html"
+mvn -pl atf-tests -am test '-Dtest=HardPuzzleStudyBenchmarkTest' '-Dsurefire.failIfNoSpecifiedTests=false' `
+  "-Dchess.puzzleStudy.output=$study" "-Dchess.puzzleStudy.revision=$producer" `
+  "-Dchess.puzzleStudy.nativeSha256=$nativeHash" "-Dchess.puzzleStudy.identitySha256=$identityHash" `
+  "-Dchess.puzzleStudy.catalogSha256=$catalogHash" "-Dchess.extent=$study/puzzles.html"
 ```
 
 </details>
 
-Metoda de integritate validează catalogul complet, amprentele brute, ordinea, originea,
-bugetul efectiv, PV-urile legale, bilanțul material și acceptarea recalculată independent.
-Recepțiile adversarului nu pot moșteni credite de scor specifice indiciilor. A doua metodă
-trebuie să eșueze dacă rămâne o problemă incompletă; PASS la integritate nu înlocuiește calitatea.
-
-Raportează separat primele mutări, toate etapele și problemele canonice complete. Finalizarea
-cere decizii native acceptate fără intervenție pe calea de referință. Nu dovedește conversia
-contra tuturor apărărilor libere. Rezultatele solverului cu obiectiv declarat rămân distincte.
-
-Pentru verificarea externă, folosește Stockfish rece H17/H19 cu același FEN inițial, prefix,
-opțiuni și producător pentru fiecare pereche liber/forțat. Păstrează comenzile UCI, scorul exact,
-WDL și PV-ul legal. `StockfishFenAuditTest` respinge recepții din poziția standard proiectate pe
-poziții compuse, contoare modificate și comparații între origini. O etapă materială ratată poate
-păstra victoria; separă aceasta de pierderea WDL confirmată înainte să schimbi motorul sau contractul.
+La arbitraj, compară interogări Stockfish reci, libere și forțate, la H17/H19 cu același FEN, prefix, binar și opțiuni. Păstrează UCI brut, scorul exact, WDL și PV-ul legal. O ratare a obiectivului de material poate păstra victoria. Confirmă că pierderea WDL apare la ambele orizonturi înainte de a o clasifica drept regresie de joc. [Verificarea recepțiilor pentru poziții compuse](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java)
 
 ## Calificare și pașii următori
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Baseline["Reper înghețat"] -->|compară| Candidate["Candidat nativ"]
-    Candidate -->|verifică| Controls["Martori fixați"]
-    Controls -->|testează| Transfer["Familii neconsultate"]
+    accTitle: Admiterea la măsurarea forței
+    accDescr: Controalele preced transferul independent și duelul pereche. Fiecare etapă publică verdictul în Extent.
+    Controls["Martori fixați"] -->|păstrează| Transfer["Familii neconsultate"]
     Transfer -->|califică| Duel["Partide pereche"]
     Controls -->|raportează| Report["Extent"]
     Transfer -->|raportează| Report
@@ -70,127 +86,73 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — calificare înaintea măsurării</strong></summary>
+<summary><strong>Legendă — Admiterea la măsurarea forței</strong></summary>
 
-- Compară etapele acceptate la același orizont și buget. Păstrează în controale apărările la mat, întreruperea, cache-ul exact și repetiția.
-- Califică transferul pe familii înghețate înainte să inspectezi rezultatele. Partidele pereche măsoară forța după această poartă.
-- Extent păstrează etapa eșuată și contextul. Recepția validă și varianta legală dovedesc integritatea și legalitatea.
+- Martorii păstrează etapele acceptate, apărările la mat și contractele de buget.
+- Transferul folosește familii stabilite înainte de evaluare. Rezultatul său decide dacă merită măsurat ΔElo.
+- Comparația de forță cere partide cu culorile inversate și rezultate legate de aceeași sursă.
 
 </details>
 
 <details>
-<summary><strong>Referințe — martori și măsurarea forței</strong></summary>
+<summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [Martorii de turn](../../../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java) · [Benchmarkul apărării la mat](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
-- [Benchmarkul problemelor Hard](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java) · [Protocolul partidelor pereche](../../hard-ab-elo.md#partide-pereche-și-elo)
+- [Martori de turn](../../../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java) · [Toate apărările la mat](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Protocolul partidelor pereche](../../hard-ab-elo.md#partide-pereche-și-elo)
 
 </details>
 
-| Întrebare | Ce păstrăm |
+| Întrebare | Dovadă necesară |
 |---|---|
-| Poate Hard da mat contra fiecărei apărări? | Rejoacă adversarul obișnuit contra tuturor replicilor legale. Păstrează fiecare alegere, adâncime, consum, variantă și rezultat terminal în obiectivul original. |
-| Unde apare prima ratare într-un exercițiu de material? | Înregistrează FEN-ul inițial, prefixul complet, mutarea, cheia din catalog și replica liberă a adversarului. Separă ratarea didactică ce păstrează câștigul de pierderea WDL confirmată la ambele adâncimi. |
-| Poate trece rezultatul la verificarea transferului? | Păstrează etapele acceptate și variantele respinse. Prioritizează catalogul curent și ține compozițiile de diagnostic separat de exercițiile publice. |
+| Poate Hard forța matul? | Benchmarkul parcurge fiecare apărare legală și păstrează mutările, adâncimea, nodurile, variantele și rezultatul terminal. |
+| S-a îmbunătățit căutarea materială? | Păstrează etapele acceptate și compară prima ratare la un orizont comun. Reține replica adversă liberă și separă ratarea catalogului de pierderea WDL confirmată. |
+| Poate candida la duel? | Trec întâi regresiile fixe și transferul independent. Duelul pereche măsoară rezultate efective, incertitudinea și efectul partidelor neterminate. |
 
 <details>
-<summary><strong>Rulează separat testul de apărare la mat</strong></summary>
+<summary><strong>Rulează benchmarkul cu toate apărările la mat</strong></summary>
 
 ```powershell
-mvn test '-Dtest=NativeMateDefenseBenchmarkTest' "-Dchess.extent=$study/native-mates.html"
+mvn -pl atf-tests -am test '-Dtest=NativeMateDefenseBenchmarkTest' '-Dsurefire.failIfNoSpecifiedTests=false' `
+  "-Dchess.extent=$study/native-mates.html"
 ```
 
 </details>
 
-[Inventarul măsurat și mecanismul](../../../board/ai-quality.md#readmiterea-calificată-a-rădăcinilor-pentru-mat) · [Lucru deschis](../../../feedback/README.md#pe-scurt)
+Pilotul LangGraph de release confruntă planul derivat din Git cu recepțiile JVM originale. Problemele, arbitrajul și duelurile pereche își păstrează dovezile și verdictele proprii. [Revizia consultativă LangGraph](../../../../release-tools/README.md#pilotul-langgraph) · [Domeniul măsurat pentru mat](../../../board/ai-quality.md#readmiterea-calificată-a-rădăcinilor-pentru-mat) · [Lucru deschis](../../../feedback/README.md#pe-scurt)
 
 ## Politica încărcată și continuările extinse
 
-Leagă producătorul nativ de instantaneul `promotionExchangePolicy` efectiv încărcat, alături
-de politica adaptivă a nodurilor. Un YAML diagnostic schimbat este alt profil, chiar dacă
-revizia sursă și maximul de noduri coincid. Păstrează recepțiile vechi cu producătorul și
-cititorul originale; nu rescrie antetele istorice pentru a inventa o politică neîncărcată.
+| Contract | Ce păstrezi |
+|---|---|
+| Identitatea politicii | Politica încărcată pentru schimburi la promovare și plafonul adaptiv. O configurare experimentală primește propriul profil de diagnostic. |
+| Schimb la promovare | Superioritate exactă în fereastră completă la ambele orizonturi pare încheiate, captură și recaptură legale și câștig material real. Păstrează un martor de întrerupere la un nod cu același plafon și cache. |
+| Continuare liberă | Îngheață starturile și limita de semimutări. Urmează mutarea efectivă și replica liberă. Păstrează analizele pereche, paritatea Basic/Advanced, PGN-ul și motivul terminării. |
+| Pierdere la arbitraj | La fiecare orizont încheiat, raportează `max(0, E(liber) − E(forțat))` de la același arbitru. Păstrează prima pierdere verificată, cu istoric, apărare și contraexemplu. |
 
-Pentru excepția de promovare, cere dominanță exactă cu fereastră completă la ambele orizonturi
-pare încheiate, captură/recaptură legală și câștig material efectiv în PV-ul păstrat. Testează
-confirmarea întreruptă la limita de un nod, cu maxim și cache fixe. Dezactivarea funcționalității
-trebuie să refacă decizia completă, adâncimea, nodurile și PV-ul de referință. Respinge recepția
-care declară o politică străină chiar dacă amprentele fișierelor au fost recalculate.
-
-Îngheață contextele continuărilor și limita de semimutări înainte de rezultatele oracolului.
-Urmează mutarea nativă efectivă și replica adversă aleasă liber; înregistrează analizele ambelor
-brațe în fiecare poziție identică, plus martori de izolare Basic/Advanced. Evaluează fiecare
-rădăcină nativă la H17/H19, păstrează PGN-ul efectiv și explică terminarea sau limita diagnostică.
-Compară pierderea WDL ca `max(0, free expected score - forced expected score)` prin `StockfishStudyAudit`;
-scorurile exacte și PV-urile brute rămân imuabile. O etapă didactică rezolvată nu certifică
-transformarea avantajului în victorie. Păstrează prima pierdere nouă ca YAML contextual, cu
-originea completă, istoric, linie adversă și contraexemplu, separat de configurația tiparelor runtime.
-
+Mecanismul dezactivat trebuie să refacă mutarea, adâncimea, lucrul și PV-ul. YAML-ul contextual pentru studiu stă separat de politica folosită la joc. [Controale de promovare](../../../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java) · [Auditul recepțiilor oracolului](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java)
 
 ## Auditarea certificatelor planurilor câștigătoare
 
-Separă orizontul obișnuit de acoperirea planului forțat. O continuare câștigătoare lungă nu
-dovedește minimax pe toate rădăcinile la acea adâncime. Fixează `pawnPushPolicy` în metadatele
-producătorului curent și păstrează `pawnProof` cu nodurile efective, lungimea planului, contorul
-fără progres și identitatea istoricului și strategiei. Munca obișnuită și cea a dovezii trebuie
-să încapă în aceeași alocație nativă.
+- **Decodare și rejucare.** Folosește `HardQuestAudit.read` și `HardQuestAudit.validate(game, analysis)` cu partida completă. O recepție veche poate omite `pawnProof`. O variantă mai lungă decât orizontul obișnuit cere un certificat verificat.
+- **Verificarea dovezii.** Leagă `pawnPushPolicy`, amprentele strategiei și istoricului, contorul fără progres, lungimea planului, apărările, cache-ul și vizitele. Lucrul dovezii intră în bugetul deciziei.
+- **Cazuri-limită.** Verifică întreruperea, promovarea nesigură, patul, remizele cu pion de turn, istoricul străin și revendicarea la cincizeci de mutări. Măsoară separat conversia până la rezultatul terminal și planul care se termină cu o damă în siguranță.
 
-Adaptorul nativ de teste are un singur decodor explicit, inclusiv pentru colecții indexate prin mutări:
-
-```java
-var nativeSearch = HardQuestAudit.read(receipt.path("analysis"));
-HardQuestAudit.validate(game, nativeSearch);
-```
-
-Folosește partida compusă completă, nu doar tabla curentă, când există o dovadă. Recalculează
-strategia limitată cu cache-ul și vizitele declarate; respinge certificate șterse din PV-uri
-lungi, acoperire adversă, istoric, strategie, registru material sau scor modificate. JSON-ul
-nativ vechi poate omite câmpul opțional. Păstrează producătorul original; nu-i inventa metadate
-ale politicii curente.
-
-Include cazuri negative pentru buget întrerupt, promovare nesigură, pat, remiză cu pion de turn,
-istoric străin și revendicarea celor cincizeci de mutări. Păstrează deciziile Basic/Advanced în
-contexte identice. Verifică separat conversia efectivă până la mat sau remiză, față de certificatul
-care se termină cu dama sigură. Verificarea WDL la rădăcină pe loturi de transfer înghețate nu
-înlocuiește partidele complete sau dovezile Elo pereche.
-
-
-Separă contorul inițial FEN pentru remiză de cel al unei sesiuni noi construite numai din tablă.
-`ChessMatch.fromPosition` pornește la zero; `StudyFen` păstrează contorul de intrare. Prefixul
-legat de sursă nu poate furniza singur un contor inițial omis. Conversia calificată după captură
-are contoare egale după resetare; originile compuse arbitrare cer în continuare adaptorul
-explicit al contorului, urmărit în feedback.
-
-Statusul reperului și promovarea candidatului sunt operații separate. Măsoară catalogul nativ obișnuit înainte să consulți cheile, separă dovada matului cu toate apărările de etapele materiale canonice și păstrează neterminatele ca intervale de rezultat în estimarea pereche a ratingului. [Instantaneul măsurat](../hard-status.md) înregistrează sursa și protocolul reale; actualizarea statusului nu schimbă bugetele runtime, acceptanța catalogului sau ratingurile afișate.
-
-Indiciul indisponibil are eșec tipizat, fără linie sau scor final de coaching, și propriul verdict de completare. Nu trebuie să înlocuiască sau să anuleze profilul independent de joc. Păstrează prefixul durabil și fiecare tentativă inițială eșuată la recuperarea tehnică explicită; declară resetarea sesiunii profesorului. Integritatea rezultatului poate trece în timp ce completarea coachingului eșuează. O astfel de partidă nu este observație cu hint complet admisă în corpusul de învățare.
-
-O optimizare de căutare trebuie să treacă atât semantica scorurilor exacte, cât și regresia deciziilor efective la buget fix. Probele de rădăcină cu fereastră nulă pot schimba observațiile cache, activarea rezervei și adâncimea completată, chiar dacă minimax exhaustiv coincide. Păstrează egalitățile incluse, replicile adverse libere și recepțiile originale de lucru; un orizont reținut mai mic nu este automat o îmbunătățire. Păstrează integritatea defectului istoric în componente și obiectivele opționale ale adversarului curent în suita de benchmark. [Auditul înfrângerilor](../hard-status.md#primele-pierderi-confirmate-din-liga-păstrată).
+Păstrează vizibile contorul din FEN și contorul nativ. API-ul pentru partida compusă îl pornește pe cel nativ la zero. Verifică explicit originea înainte de a compara o revendicare de remiză. [Controalele dovezii cu pioni](../../../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java) · [Auditul înfrângerilor istorice](../hard-status.md#primele-pierderi-confirmate-din-liga-păstrată)
 
 ## Calificarea unei schimbări selective de frontieră
 
-Îngheață activarea din recepțiile reperului, înaintea rezultatelor candidatului ori profesorului. Lotul selectat prin activare măsoară transferul în acel domeniu, nu forța medie de joc. Exclude suprapunerea de partidă sursă, poziție canonică și oglindire de culoare cu reglajul/martorii inspectați. Păstrează versiunea setului sursă, licența, prefixul comprimat și proiecția exactă a primei mutări adverse. Nu transmite restul soluției adversarului obișnuit.
-
-Păstrează variantele largi respinse și contraexemplele lor. După inspecție, transferul ratat devine dovadă de regresie; rafinarea cere o selecție nouă neatinsă. Raportează separat recuperările de pierdere mare, schimbările WDL numerice mici și pozițiile încă pierzătoare. Verifică fiecare fază liberă/forțată H17/H19 față de rularea, sursa, FEN-ul, istoricul, rădăcina și binarul originale; rejucarea ulterioară nu schimbă identitatea.
-
-Păstrează analizele complete ale candidatului ori un reper imuabil fixat și diferențele explicite cu analizele complete schimbate. Recalculează primele mutări, exercițiile complete și fiecare etapă acceptată. Rularea cu politica dezactivată trebuie să restabilească decizia completă, PV-ul, adâncimea și lucrul reperului, nu doar mutarea. [Studiul replicii damei](../hard-status.md#verificarea-limitată-a-replicii-damei) este exemplul curent.
-
-Numai după regresiile fixe, toate apărările la mat și transferul neatins, îngheață protocolul partidelor pereche înainte de joc. Păstrează decizia nativă și tentativa maximă de indiciu pentru fiecare mutare efectivă, analiza finală și PGN-ul complet. Partidele noi cer jurnale noi legate de sursă; rejucările de poziții nu se numără ca partide. Estimează ΔElo al candidatului pe perechi de deschidere, cu intervale și sensibilitatea neterminatelor. Nu actualiza ancora reperului dintr-un câștig de puzzle și nu prezenta un duel ipotetic ca executat.
+1. **Îngheață criteriul de activare.** Selectează din recepțiile reperului, înaintea rezultatelor candidatului și ale oracolului. Exclude suprapunerile de partide sursă, poziții canonice și culori inversate. Păstrează versiunea setului, licența și proiecția exactă a primei mutări.
+2. **Măsoară transferul independent.** Păstrează variantele respinse. Separă recuperările WDL mari, diferențele mici și pozițiile încă pierzătoare. O familie inspectată devine martor de regresie. Păstrează căutarea completă a candidatului sau reperul fixat cu rândurile schimbate integral.
+3. **Joacă partide pereche după admitere.** Reține PGN-urile originale, deciziile pe mutare și rezultatele. Un studiu de coaching complet cere și indiciile originale dinaintea mutărilor și analiza finală. Un indiciu indisponibil își păstrează eșecul și proveniența. [Admiterea pentru învățare](learning-archive.md)
 
 ## Colectare nativă portabilă
 
-Rulează `ro.atf.chess.NativeCatalogCollector <director extern> <commit exact producător>` cu
-classpath-ul fixat al testelor din checkout-ul compilat. Verificarea inițială respinge observația
-existentă sau destinația din proiect. Colectorul apelează Hard obișnuit înainte să consulte cheia.
-Scrie identitatea completă, catalogul și fluxul nativ cu amprente, fără să înlocuiască fișiere.
+Rulează `ro.atf.chess.NativeCatalogCollector <director extern> <commit producător>` cu classpath-ul fixat al testelor. Folosește o destinație nouă, în afara checkout-ului. Colectorul scrie `identity.json`, `catalog.json` și `native.jsonl` cu amprente. Publicatorul adaugă `qualified-grades.json` și îl verifică la republicare.
 
-Publicarea curentă cere suplimentar instantaneele exacte `queenReplyPolicy` și `pawnBlockadePolicy`
-și **`nativeQuietPlies` efectiv** în fiecare rând. Păstrează separat contorul FEN-ului sursă:
-`ChessMatch.fromPosition` pornește acum contorul nativ de mutări liniștite de la zero.
-Câmpurile expun limita; nu repară API-ul și nu implică paritate a contorului de remiză.
-Modelele lipsă/străine și contoarele native învechite au negative de componentă.
-[Controale de metadate](../../../../atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java)
+| Intrare | Dovadă asociată |
+|---|---|
+| Identitate | Instantaneele încărcate `nativePolicy`, `promotionExchangePolicy`, `pawnPushPolicy`, `queenReplyPolicy` și `pawnBlockadePolicy` |
+| Catalog | Capitole, ID-uri stabile, FEN-uri, linii publicate și obiective |
+| Etapă | `nativeQuietPlies` efectiv, FEN-ul și prefixul sursă, analiza, acceptarea și marcajul de intervenție. Recepțiile native au creditele de indiciu goale. |
 
-Păstrează imuabile recepțiile istorice și cititorul lor compatibil inițial. Nu adăuga ulterior
-politici curente în antetul unui producător vechi. Colectarea nativă completă nouă are propria
-sursă; rejucarea numai prin cititor este identificată separat. Rezolvarea întregului catalog
-rămâne un obiectiv de calitate separat, cu eșec real cât timp există exerciții incomplete.
+Păstrează intrările istorice cu producătorul și cititorul compatibil care le-au generat și verificat. Cititorul curent respinge politicile și contoarele native absente sau străine. [Controale de metadate](../../../../atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java) · [Instantaneul măsurat](../hard-status.md)

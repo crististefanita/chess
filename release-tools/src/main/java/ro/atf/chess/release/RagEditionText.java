@@ -92,7 +92,7 @@ final class RagEditionText {
                     "## Partidă și istoric",
                     "{}, {}, {}, {} și {}");
             case DECLARED_PUZZLES -> new Wording(
-                    "## Rezolvarea quest-urilor cu obiectiv declarat",
+                    "### Rezolvarea quest-urilor cu obiectiv declarat",
                     "{} și {}");
             case TACTICAL_HOLDOUT -> new Wording(
                     "## Antrenament tactic și lot de verificare",
@@ -145,8 +145,11 @@ final class RagEditionText {
             case MANUAL_ANALYSIS -> new Wording(
                     "## Tablă de analiză",
                     "{}, {} și {}");
+            case AI_LEAGUE -> new Wording(
+                    "### Liga offline",
+                    "{} verifică partidele pereche și păstrează neterminatele separat");
             case AI_ANCHOR -> new Wording(
-                    "### Rezultatele ancorei externe",
+                    "#### Rezultatele ancorei externe",
                     "{} și {}");
             case TALKBACK -> new Wording(
                     "## Proba TalkBack",
