@@ -4,6 +4,32 @@
 
 ## Playing and scoring are separate contracts
 
+```mermaid
+flowchart LR
+    A["Pinned Lite provider"] -->|returns| B["Legal bestmove"]
+    A -->|analyzes| C["Exact analysis"]
+    B -->|records| D["Separate receipts"]
+    C -->|records| D
+```
+
+<details>
+<summary><strong>Legend — Playing and scoring</strong></summary>
+
+- The opponent contract verifies a legal bestmove and its context.
+- Coaching requires an exact observation and a legal line.
+- Archive the original UCI for success and failure.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
+- [LiteOpponentRating](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java)
+- [ChessWebStockfishTransportTest](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+
+</details>
+
 At a node limit, UCI can finish an aspiration search with a legal `bestmove` whose last score is only a lower bound. The retained Catalan and Petroff checkpoints reproduce this at 200,000 requested nodes. Requiring an exact principal variation for an opponent turn incorrectly stopped both games with `No exact PV`.
 
 Opponent search now produces `ENGINE_BESTMOVE`: provider, full position/history identity and the actual legal move. It contains no depth, score or scored lines. Java validates the context and legal move before play. Web uses the same typed boundary; Android uses the shared transport. The Hard opening repertoire still takes precedence, and provider failure never selects a Native fallback.
@@ -42,7 +68,7 @@ The packaged-engine smoke retains its original 37 coaching assertions and adds e
 
 ## Nonsaturated calibration, at most 100 games
 
-[The YAML policy](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `C:\work\sah` using frozen playing classes.
+[The YAML policy](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `SAH_STUDY_ROOT` using frozen playing classes.
 
 - Pilot: two opening families, both colors, at each predeclared anchor budget. If neither resolved score falls in the declared interval, use the predeclared fallback budget. All pilot and fallback games count toward the same ceiling.
 - Selection: choose the pilot anchor closest to 50%; report capped games separately. No final outcome selects or changes the anchor.
@@ -58,10 +84,10 @@ To audit the finished collection, add `-Dchess.liteLeague=$collection` to the su
 
 The current summary is `rating-clustered.json`. A retained older producer's `rating.json` can contain its original nominal-label fit; it is not silently overwritten. `LiteOpponentRating plan` derives the structural cluster plan, and `LiteOpponentRating summarize` performs the corrected post-collection fit using the separately identified analysis classes. Neither step changes a played move or the frozen playing engine.
 
-The retained final calibration has 40 games: 13 wins, 9 draws, 8 losses and 10 unfinished, against desktop Stockfish 19 at UCI_Elo 3190 / 4M requested nodes. Lite keeps its repertoire and 200k policy. Resolved-game performance is 3248, with a descriptive clustered/censoring 95% envelope of 3101–3411 and unfinished all-loss/all-win sensitivity of 3146–3327. Three correlated starting clusters underlie the opening labels; every pilot and interrupted attempt counts toward 98 started games. The original collection and corrected `rating-clustered.json` remain under `.studii/lite-opponent` in `C:\work\sah`. This configuration-relative result establishes neither Android execution, human Elo nor Native Hard improvement.
+The retained final calibration has 40 games: 13 wins, 9 draws, 8 losses and 10 unfinished, against desktop Stockfish 19 at UCI_Elo 3190 / 4M requested nodes. Lite keeps its repertoire and 200k policy. Resolved-game performance is 3248, with a descriptive clustered/censoring 95% envelope of 3101–3411 and unfinished all-loss/all-win sensitivity of 3146–3327. Three correlated starting clusters underlie the opening labels; every pilot and interrupted attempt counts toward 98 started games. The original collection and corrected `rating-clustered.json` remain under `.studii/lite-opponent` in `SAH_STUDY_ROOT`. This configuration-relative result establishes neither Android execution, human Elo nor Native Hard improvement.
 
 ## Evidence and delivery
 
-Set `SAH_STUDY_ROOT` to `C:\work\sah`. Follow the [archive admission contract](../puzzles/learning-archive.md) to locate the source-qualified collection through its external README; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.
+Set `SAH_STUDY_ROOT` to the external study directory. Follow the [archive admission contract](../puzzles/learning-archive.md) to locate the source-qualified collection through its external README; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.
 
 For each edition, build and sign the merged source, run bounded platform sanity and verify README-to-asset download through RAG. [Edition 0.18.0](../../../../release/0.18.0/reports/README.md) retains the exact signed APK qualification: 807 components and 75 native assertions, including both formerly stopped opponent contexts. Its original execution scopes remain separate from the earlier calibration study.

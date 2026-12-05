@@ -4,6 +4,30 @@
 
 ## Identify the actual reference
 
+```mermaid
+flowchart LR
+    A["Pinned reference"] -->|motivates| B
+    B["Isolated hypothesis"] -->|tests| C
+    C["Matched-budget test"] -->|qualifies| D["Independent transfer"]
+```
+
+<details>
+<summary><strong>Legend — From a reference to a test</strong></summary>
+
+- Record which Stockfish binary, network and strength settings the comparison uses.
+- Change a single mechanism and compare complete windows and controls.
+- A held-back family is needed before promoting the result.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
+- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+
+</details>
+
 Chess Lab's coaching package is Stockfish.js 19.0.1, source `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`, with the smaller Lite NNUE network. Lite changes the evaluation/network footprint; it does not turn the engine into a basic material counter. The maintainer documents its strength/size tradeoff in the [pinned upstream README](https://github.com/nmrugg/stockfish.js/blob/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6/README.md). Chess Lab's precise provider, build and options remain in the [integration contract](../../../../web/stockfish.md).
 
 Do not confuse that coach with the [rating anchor](../calibration/current-profile-calibration.md). Coaching requests use 200k nodes without skill limiting; the desktop calibration anchor requests 6k with `UCI_LimitStrength=true` and `UCI_Elo=1500`. They are different experiments and configurations. Beating the weakened anchor cannot imply parity with unrestricted Lite. [Upstream strength-limiting options](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html).
@@ -32,7 +56,7 @@ The consumed 17-case focus retains **17 first keys, 13 complete routes, all eigh
 
 Components pass **27/27**, including typed-bound negatives, interruptions, minimax and the actual protected continuations. Basic and Advanced retain identical full observations on **26 contexts / 52 actual calls**. These are overlapping correctness/diagnostic checks, not unique aggregate coverage, fresh transfer, serial speed or Elo. Mechanism-active source transfer and this child's own playing qualification remain separate gates.
 
-Evidence root `C:\work\sah`, collection `.studii/selective-repair/`: `bound-extension.json`, `output/bound-grade.json`, `output/bound-catalog-grade.json`, `output/bound-regression.html`. Original logs, snapshots and receipts are retained. A three-method rerun corrects inherited helper labels so a completed bound question is not described as two exact scores. The completed 100-pair campaign used the earlier veto child, not this bound prototype.
+Evidence root `SAH_STUDY_ROOT`, collection `.studii/selective-repair/`: `bound-extension.json`, `output/bound-grade.json`, `output/bound-catalog-grade.json`, `output/bound-regression.html`. Original logs, snapshots and receipts are retained. A three-method rerun corrects inherited helper labels so a completed bound question is not described as two exact scores. The completed 100-pair campaign used the earlier veto child, not this bound prototype.
 
 A later evaluation experiment may compare a trained Native model with an attributed, compatible small pretrained NNUE evaluator. Keep Native search independent of live teacher moves. Pin network/features, verify incremental updates against complete rebuilding, and govern score units, perspective and mate ranges before playing. Unknown pretraining data cannot be called a source-clean unseen test set merely because local YAML examples were excluded.
 
@@ -48,9 +72,16 @@ This is a source-backed research roadmap with one measured bound-comparison prot
 
 ## Quiet history A/B · 2026-12-03
 
+The quiet-history candidate was rejected at the tactical gate. Keep both priority cases as controls.
+
+<details>
+<summary><strong>Experiment settings and verdict</strong></summary>
+
 The experiment penalized quiet alternatives already searched before another quiet move cut off the node. It adapted the [Stockfish 19 search history idea](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp) to the existing decision-local Java history. Both arms kept the same evaluator, horizon and cache allowance. The fixed screen used 44,000 extra nodes in both arms. The three diagnostics also ran with the published adaptive policy of 100,000 base and 200,000 maximum extra nodes.
 
 - On 24 generated positions from 12 held-back opening families, B changed one move. In Nimzo-Indian, `Nf3` improved Stockfish's expected score by 72.5‰ over `dxe4` at depth 16. The other 23 choices matched. All 60 paired Basic/Advanced observations retained the same move, depth, extra nodes and returned lines.
 - King's Indian `…e6` and Scotch `…Re8+` remained missed at both budgets. Stockfish 19 confirmed both as its free first choice at depths 16 and 18. In Ruy Lopez, the Native repertoire supplies `c3`; the compared-reply failure belongs to the separate hint path.
 - The live trace reached `…e6` at H5 and bounded it below `…Bd7`. The 44k trace started `…Re8+` at H6 and stopped during the root. The live trace finished that root below `…dxc3`. Isolated full-window probes of the parent still ranked the Stockfish preference lower at H6: −250 versus −238 for `…e6` / `…Bd7`, and −335 versus −20 for `…Re8+` / `…dxc3`. These are Native scores at a diagnostic horizon. Ordering alone cannot make these completed comparisons prefer the teacher root.
 - **Rejected at the priority gate.** The one-position gain did not recover either priority case. Delta Elo remains `NOT_MEASURED`. Original Extent, working traces, UCI, scoring and the sealed plan reside in `SAH_STUDY_ROOT/studii/2026-12-03-hard-quiet-history/README.md`.
+
+</details>

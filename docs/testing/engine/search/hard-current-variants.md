@@ -2,6 +2,30 @@
 
 ## Overview
 
+```mermaid
+flowchart LR
+    A["Pinned parent"] -->|compares| B
+    B["Candidate and budget"] -->|checks| C
+    C["Parity and cost"] -->|qualifies| D["Playing-strength gate"]
+```
+
+<details>
+<summary><strong>Legend — Separate decision and speed</strong></summary>
+
+- Hold the effective policy constant while changing the mechanism.
+- Identical choices and work can establish an implementation saving.
+- A strength claim needs independent position and game results.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [SearchKeyPackingTest](../../../../atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java)
+- [NativeHorizonGuardTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java)
+
+</details>
+
 [A/B and Elo protocol](../../hard-ab-elo.md) · [Current feedback](../../../feedback/hard.md)
 
 The subsequent [checked-frontier study](native-forcing-frontier.md) reproduces the leaf defect, rejects two further integrations and retains root-only versus complete-line evidence separately. Its results do not replace this frozen speed experiment's scope.
@@ -50,10 +74,10 @@ A second probe lets the H4 leader return only after a complete H6 comparison and
 
 `NativeHorizonGuardTest` protects `training-012` and its color reflection. `hard-lessons/visible-exchanges.yaml` is test-only: its unfinished-exchange/verified-queen-sacrifice pair governs a future repair without injecting known moves into the engine.
 
-External root: `C:\work\sah`; relative folder `.studii/native-hard-current/`. `README.md` contains the plan, `RESULTS.md` the verdict, and `publication/comparison-v2.html` retains Extent with imported original expected/actual/verdict assertions, Native receipts, Stockfish phases and negative controls. Originals are under `build/<copy>/initial/components.html`. Report import is not a new execution.
+External root: `SAH_STUDY_ROOT`; relative folder `.studii/native-hard-current/`. `README.md` contains the plan, `RESULTS.md` the verdict, and `publication/comparison-v2.html` retains Extent with imported original expected/actual/verdict assertions, Native receipts, Stockfish phases and negative controls. Originals are under `build/<copy>/initial/components.html`. Report import is not a new execution.
 
 Retain FAIL for A1/A2 and objective B; do not conceal them behind passing components. The original JFR remains at `profile/parent.jfr`; streaming reads reproduce the aggregation. The redundant JSON stack export was removed.
 
 Full Larsen tracing confirms two successive causes: adaptive stopping before the first H6 root at 100k and the veto retaining `f3` after a complete H6 comparison at 500k with `Nd3` leading. At 200k the comparison remains incomplete. The cost and corroboration probes were executed and rejected for the reasons above. The next priority is the demonstrated `training-012` tactical frontier with a sound sacrifice as counterexample, not another renamed root adjustment. A3 remains experimental after failed speed confirmation; combining it with a strength change requires another arm. `Delta Elo = NOT_MEASURED`. Stockfish Lite retains ownership of hints, the bar and final analysis; APK/RAG belongs to the delivery owner.
 
-Final verification on the main copy without A3 passes 75/75 components and governance checks. Archive compatibility is repaired without changing the expected historical digest. Results, including failed experiments, are indexed under `C:\work\sah`, relative folder `.studii/native-hard-next/`. These checks precede later live synchronization and do not qualify changes added afterward.
+Final verification on the main copy without A3 passes 75/75 components and governance checks. Archive compatibility is repaired without changing the expected historical digest. Results, including failed experiments, are indexed under `SAH_STUDY_ROOT`, relative folder `.studii/native-hard-next/`. These checks precede later live synchronization and do not qualify changes added afterward.

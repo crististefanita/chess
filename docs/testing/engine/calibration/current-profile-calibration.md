@@ -4,9 +4,34 @@
 
 ## Purpose and boundaries
 
+```mermaid
+flowchart LR
+    A["Frozen profiles"] -->|plays| B
+    B["Reversed color pairs"] -->|replays| C
+    C["Resolved results"] -->|estimates| D["Family interval"]
+```
+
+<details>
+<summary><strong>Legend — Three-profile baseline</strong></summary>
+
+- Each profile plays both colors against the same configured anchor.
+- Resolved games determine the central point.
+- Unfinished outcomes remain visible in sensitivity bounds.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [AiProfileRatingTest](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java)
+- [AiProfileEvidence](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java)
+- [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
+
+</details>
+
 Measure Basic, Advanced and Hard independently of the coaching provider. A valid measurement can expose a weak player; successful evidence replay does not mean that every puzzle, PV or coaching request passed. This is an offline JVM measurement, with no browser, Android, APK or release qualification.
 
-The current freeze is `3389013a9062a41fcc0ae85717bbdbd67012760e`. The public opponent is `LEGACY`. Production source, policy files and compiled classes are pinned before play. The shared H3 work is excluded from the `LEGACY_EXTRA` counter. The adaptive policy allows up to 200k extra nodes; repertoire-dependent and completed early searches may consume less. Do not describe every decision as either 44k or 200k.
+The retained cohort uses source `3389013a9062a41fcc0ae85717bbdbd67012760e`. The public opponent is `LEGACY`. Production source, policy files and compiled classes are pinned before play. The shared H3 work is excluded from the `LEGACY_EXTRA` counter. The adaptive policy allows up to 200k extra nodes; repertoire-dependent and completed early searches may consume less. Do not describe every decision as either 44k or 200k.
 
 ## Frozen design
 
@@ -19,6 +44,11 @@ The current freeze is `3389013a9062a41fcc0ae85717bbdbd67012760e`. The public opp
 The anchor is desktop Stockfish 19. The coach is the pinned Lite WASM through Node CLI and the product transport. Their binaries, options and responsibilities are different. This does not qualify the Web or Android adapters. Missing advice never changes the Native choice.
 
 ## Measured results
+
+Read the rating and catalog results within the frozen source and anchor described above.
+
+<details>
+<summary><strong>Ratings, sensitivity and catalog outcome</strong></summary>
 
 | Profile | Resolved-game performance | Descriptive family-bootstrap 95% envelope | W / D / L / unfinished | Unfinished all-loss…all-win |
 |---|---:|---:|---|---:|
@@ -37,6 +67,8 @@ This is a **new baseline**, not a measured candidate Delta Elo or proof of impro
 | Hard | 1,214 | 1,188 | 2,198 |
 
 For Hard, all 1,000 mate exercises complete on the authored routes. Material exercises complete **188/238**: tactics 87/100, training 79/114 and intermezzo 22/24. Fifty exercises remain incomplete. These are the pinned **pre-curation** route counts; the later [training-060 correction](../puzzles/training-060-curation.md) keeps its ID/key but changes its payoff length. A new dataset needs an identified replay before claiming current totals. The benchmark calls the ordinary opponent before reading the quest verdict; it does not supply a mate objective, solution or next defense to the search. Full-route success here means the catalog's authored defense, **not every free alternative defense**. Separate all-defense proofs retain their original scope in [Hard status](../hard-status.md).
+
+</details>
 
 ## Collector failures and technical continuation
 
@@ -57,4 +89,4 @@ Four of the six predeclared Lite games have all pre-move hints and a complete fi
 5. Generate separate original ATF Extent results for **measurement integrity**, component contracts and **quality goals**. A PASS on imported evidence cannot overwrite a Native proof failure, incomplete review or unsolved catalog goal.
 6. Update the owning guide and feedback only after original outcomes and report contents are checked. A diagnostic calibration does not trigger APK publication or update a qualified in-app rating.
 
-Constant evidence root: `C:\work\sah`; current relative collection `.studii/native-measurement/`. Its README indexes the frozen plan, original failures, exact-prefix continuations, independent PGN replay, Native/puzzle ledgers, ratings, original component Extent and the three explicit quality-goal failures. Build/output artifacts stay outside this repository. The small pinned counterexample fixture is test-only, not a runtime move book.
+Constant evidence root: `SAH_STUDY_ROOT`; current relative collection `.studii/native-measurement/`. Its README indexes the frozen plan, original failures, exact-prefix continuations, independent PGN replay, Native/puzzle ledgers, ratings, original component Extent and the three explicit quality-goal failures. Build/output artifacts stay outside this repository. The small pinned counterexample fixture is test-only, not a runtime move book.

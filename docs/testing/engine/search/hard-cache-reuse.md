@@ -4,6 +4,30 @@
 
 ## Scope and cache contract
 
+```mermaid
+flowchart LR
+    A["One Hard decision"] -->|pins| B
+    B["Key and depth"] -->|stores| C
+    C["Exact score or bound"] -->|reuses| D["Charged reuse"]
+```
+
+<details>
+<summary><strong>Legend — Reuse inside a decision</strong></summary>
+
+- Context includes history, remaining depth and frontier semantics.
+- Use an exact value or a bound sufficient for the requested window.
+- Every visited hit still consumes work.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [HintFrontierTest](../../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+- [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
+
+</details>
+
 This external child extends the typed-bound candidate with one **22,000-entry shared LRU** across a Hard decision's ordinary search and selected confirmation phases. The comparison uses identical compiled code with `hard-search-reuse.yaml` enabled or disabled; budgets, evaluator and opening repertoire stay fixed. Basic and Advanced do not use the table.
 
 The table lives for one complete decision. Its owner retains the root, full prior history, quiet clock, repetition offers and opening context. No process-global score bank, cross-game lookup or reuse after the next played move is implemented. Those require separate history and mate-distance normalization contracts.
@@ -34,7 +58,7 @@ The initial paired launch was stopped before using its outcome distribution for 
 
 ## Audit and remaining decision
 
-Evidence root: `C:\work\sah`, relative collection `.studii/cache-reuse/`. `cache-plan-v1.json` and `cache-plan-v2.json` pin the distinct playing inputs. `output/catalog-grade.json`, `output/transfer-grade.json`, `output/changed-grade.json` and `output/cost-grade.json` retain the original observations. `output/admission-v2.json` distinguishes actual v2 checks from inherited evidence and retains the moderate loss. The aborted campaign, initial standard-FEN validation failure and original occupancy failure remain visible.
+Evidence root: `SAH_STUDY_ROOT`, relative collection `.studii/cache-reuse/`. `cache-plan-v1.json` and `cache-plan-v2.json` pin the distinct playing inputs. `output/catalog-grade.json`, `output/transfer-grade.json`, `output/changed-grade.json` and `output/cost-grade.json` retain the original observations. `output/admission-v2.json` distinguishes actual v2 checks from inherited evidence and retains the moderate loss. The aborted campaign, initial standard-FEN validation failure and original occupancy failure remain visible.
 
 The corrected run is closed at the requested 100-game checkpoint, short of the predeclared 100-pair/200-game comparison. The same typed-bound parent with reuse disabled remains the intended comparator. Do not estimate Delta Elo from the partial, asymmetrically paired prefix, inherit an earlier child's Elo, or claim Android/production qualification. Rating journals without complete Lite hints/final review remain excluded from learning admission. A fresh, explicitly authorized cohort would be needed to finish the 100-pair comparison.
 

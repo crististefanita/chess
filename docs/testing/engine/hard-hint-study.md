@@ -2,13 +2,38 @@
 
 ## Overview
 
+```mermaid
+flowchart LR
+    A["Same checkpoint"] -->|records| B
+    B["Move, hint and bar"] -->|compares| C
+    C["Free and forced roots"] -->|reports| D["Typed verdicts"]
+```
+
+<details>
+<summary><strong>Legend — Three evidence streams</strong></summary>
+
+- The Native move, public hint and bar estimate are distinct observations.
+- The teacher compares the same history at H17 and H19.
+- Integrity, hint quality and Game Review have distinct verdicts.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [HardHintAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
+- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- [HardHintStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
+
+</details>
+
 - **Capture.** `HardHintAuditedGame` requires the actual Hard decision, public hint and displayed estimate before every played move, including opening prefixes and the opposing turn. Repeated inspection reuses the same receipt.
 - **Oracle.** Stockfish 19 evaluates the full played history at H17 and H19 with opposing replies free. Raw UCI commands and output remain in one source-bound JSONL file.
 - **Verdicts.** Evidence integrity and chess quality are separate benchmark methods. A valid audit must still report inaccurate suggestions as a quality failure. [Publisher](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
 
 ## Paired capture
 
-Native Hard keeps its configured 100k–200k additional-node allowance; initial H3 is outside that counter. The hint has its independent 200k total, including seed, tactical frontier and comparison. The bar uses its own estimate. None of these native centipawn scores is a Stockfish score or a calibrated win probability. [Policies](../../board/ai-quality.md)
+Native Hard keeps its configured 100k–200k additional-node allowance; initial H3 is outside that counter. The Native hint’s ordinary search uses its own 200k node limit for the seed, tactical frontier and comparison. Its tactical proof has a separate node counter and ceiling. The bar uses its own estimate. None of these native centipawn scores is a Stockfish score or a calibrated win probability. [Policies](../../board/ai-quality.md)
 
 The receipt retains checkpoint, FEN, side, clocks, rights, actual native PVs, every offered hint, diagnostic comparison candidates, selected and seed horizons, nodes and displayed White estimate. Public suggestions need not equal the native choice. Playing a different legal opposing move preserves its identity rather than relabeling the suggestion as played.
 

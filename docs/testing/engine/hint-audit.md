@@ -2,13 +2,39 @@
 
 ## Overview
 
+```mermaid
+flowchart LR
+    A["Frozen hint plan"] -->|selects| B
+    B["Position and budget"] -->|searches| C
+    C["Offered variants"] -->|records| D
+    D["Trusted journal"] -->|grades| E["Cold oracle"]
+```
+
+<details>
+<summary><strong>Legend — Offline hint collection</strong></summary>
+
+- The identical-position grid isolates each requested budget.
+- The journal identifies the offered rank and actual fallback.
+- Stockfish grades the recorded choices after legal replay.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [HintAuditSessionTest](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
+- [HintTransferRegressionTest](../../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
+- [HintFrontierTest](../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+
+</details>
+
 - **Purpose.** Follow a short game one decision at a time, retain every offered hint and its opposing replies, and compare node budgets from identical positions. This is a diagnostic collection, with no Elo claim.
 - **Owner.** The test-side `HintAuditPolicy` and `HintAuditSession` consume the real engine through a single bounded call per decision. They do not train or configure the live opponent.
 - **Checks.** `HintAuditSessionTest` covers receipt integrity with mocks. Its separately tagged benchmark method creates an actual collection and an auditable Extent report. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracts](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
 
 ## Run an actual collection
 
-Use a clean external checkout and a fresh output directory under `C:\work\sah`.
+Use a clean external checkout and a fresh output directory under `SAH_STUDY_ROOT`.
 Keep the Extent file beside the raw output directory. The run ID, source commit,
 and engine digest must identify the qualified source and compiled runtime.
 Retain the source/class manifest before and after generation. A label supplied
@@ -36,8 +62,8 @@ mocked contracts without Stockfish or an emulator.
 
 The versioned YAML declares short Sicilian, Caro–Kann, and Italian prefixes,
 eight planned decisions per path, budget schedules of 50,000, 100,000, and
-200,000 nodes, and requested hint ranks 1, 2, and 3. The hard ceiling stays
-200,000. The parser rejects empty schedules, unsupported fields, illegal starts,
+200,000 nodes, and requested hint ranks 1, 2, and 3. The ordinary search ceiling is
+200,000 nodes. The receipt validates the separate tactical proof ceiling. The parser rejects empty schedules, unsupported fields, illegal starts,
 duplicate IDs, and values outside the declared bounds.
 
 Each path starts with legal opening moves and then follows its requested hint

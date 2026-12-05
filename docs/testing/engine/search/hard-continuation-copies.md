@@ -4,6 +4,30 @@
 
 ## Overview
 
+```mermaid
+flowchart LR
+    A["Frozen material cases"] -->|isolates| B
+    B["One variant change"] -->|grades| C
+    C["Common Stockfish depth"] -->|rejects| D["Quality gate"]
+```
+
+<details>
+<summary><strong>Legend — Comparing continuations</strong></summary>
+
+- The six copies share an already inspected discovery set.
+- The oracle separates a wrong result from a different catalog key.
+- Protection of earlier accepted choices is part of the gate.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java)
+- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+
+</details>
+
 Six copies, including the baseline, start from main `cda04af9388707b3533d5cb487e5f2ccbfa8e5f5`. The discovery set is the **26 consumed material exercises** where the baseline accepted the first key but later departed from the authored route. It is not a fresh holdout. Each copy also plays all 1,238 authored routes without receiving the solution before its actual decision.
 
 No experimental opponent is promoted. First-move agreement, complete authored route, independently estimated WDL, conversion to a game result and paired Delta Elo are different outcomes. Preserving a source string does not establish good chess; neither does improving ten selected strings establish general strength.
@@ -27,6 +51,11 @@ Changing the configured terminal horizon also changes where the existing termina
 
 ## Stockfish comparison and clock correction
 
+Match the quiet clock and complete history before comparing verdicts from the two engines.
+
+<details>
+<summary><strong>Original comparison and clock correction</strong></summary>
+
 The pinned unrestricted desktop Stockfish 19 compares free play, the actual Native choices and the authored reference at completed H17/H19. Each phase is cold, one thread, 32 MiB hash, with a declared ten-million-node safety cap. An unfinished horizon cannot supply a final score. The Lite product coach is a different provider.
 
 Six initial comparisons used the catalog's nonzero origin clock while the Native composed match had reset its quiet clock. Those groups are superseded and retained. Corrected phases use the actual Native history and clock; components reject reusing the uncorrected origin. Across the study, **256 raw teacher phases** remain available, including the superseded probes. The qualified target comparisons use 172 phases; the separate regression investigation uses 48. The portable target fixture retains the 156 free/baseline/reference phases required for its 26 cases.
@@ -41,6 +70,8 @@ Six initial comparisons used the catalog's nonzero origin clock while the Native
 | Selective replay | 12 | 361.88 | 302,160 |
 
 “Large” means at least 150 per-mille loss at both completed horizons. These are Stockfish estimates on consumed positions, not tablebase proofs or converted games. The H8 arm has a real local signal, but loses protected controls and twelve complete routes elsewhere. The frontier arm's lower work does not qualify an optimization while it loses the rook invasion. Concurrent timings do not establish controlled serial performance.
+
+</details>
 
 ## Genuine regression versus curriculum mismatch
 
@@ -72,4 +103,4 @@ All five original experimental promotion gates fail. No fresh-family conversion 
 
 The experiment design follows the distinction between exact/bounded search information in [Stockfish's search implementation](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp) and paired testing in [Fishtest's statistical methodology](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html). These references justify testing mechanisms and preserving pair dependence; they do not certify the local implementation or predict its gain.
 
-Evidence root: `C:\work\sah`; current relative collection `.studii/hard-continuations/`. Its README indexes the original ATF Extent reports, frozen copies, Native ledgers, corrected teacher phases, regression classification and explicitly blocked promotion. No Android, browser, APK or release qualification is claimed.
+Evidence root: `SAH_STUDY_ROOT`; current relative collection `.studii/hard-continuations/`. Its README indexes the original ATF Extent reports, frozen copies, Native ledgers, corrected teacher phases, regression classification and explicitly blocked promotion. No Android, browser, APK or release qualification is claimed.

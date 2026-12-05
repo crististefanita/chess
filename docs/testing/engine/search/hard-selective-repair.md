@@ -4,6 +4,30 @@
 
 ## Result and scope
 
+```mermaid
+flowchart LR
+    A["Parent and challenger"] -->|compares| B
+    B["Completed window"] -->|corroborates| C
+    C["Independent support"] -->|publishes| D["Same-budget choice"]
+```
+
+<details>
+<summary><strong>Legend — Corroborated veto</strong></summary>
+
+- A full window must complete before it can favor the parent.
+- Require a separate corroborating comparison for a veto.
+- Count both proof paths within the experimental ceiling.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [NativeSelectedWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java)
+- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java)
+
+</details>
+
 The new external `veto` copy repairs training-056/091/096 while retaining all eight first-key recoveries. On all 1,238 authored routes **frozen before the training-060 curation**, it reaches **1,222 first keys and 1,193 complete routes**, versus main's **1,214 / 1,188** and the original selective copy's **1,222 / 1,190**. No accepted first key is lost. The three remaining strict route losses are the independently classified healthy alternatives in tactic-003/training-040 and the former poisoned training-060 payoff. The separate [curriculum correction](../puzzles/training-060-curation.md) now closes that data defect; these frozen measurements are not silently regraded as the revised longer line.
 
 These are consumed catalog results, separate from the completed **100-pair / 200-game** candidate–main measurement below. Neither establishes every free defense or automatically promotes an engine. The runtime selector on main remains unchanged until a separate integration decision.
@@ -50,6 +74,11 @@ The reused teacher driver's original completion receipt retained consumed-study 
 
 ## Fixed paired measurement
 
+The paired measurement covers the 3M overlay. Apply the promotion criteria to this cohort and budget.
+
+<details>
+<summary><strong>Paired measurement and uncertainty</strong></summary>
+
 The frozen campaign completed **100 starts with both colors, 200 actual Native games**. Independent chess.js replay checked every recorded position and terminal/capped outcome with **zero audit failures**. The corroborated-veto child scored **140 wins, 18 draws, 37 losses and 5 unfinished games** against frozen main. A capped unfinished game is not a draw.
 
 Resolved-only **Delta Elo is +204.17**, with a pair-bootstrap 95% interval of **+136.97 to +260.49**. The start pair is the sampling unit; 20,000 resamples use the declared seed. Unfinished all-loss/all-win sensitivity is **+186.25 to +209.91**, and the additional conservative bounded-pair interval is **+77.11 to +393.21**. The censored midpoint, **+197.87**, is descriptive rather than a replacement for unfinished outcomes. These intervals describe the frozen benchmark; opening-related families limit broader extrapolation. Do not add this difference to an old anchor and label the result an independently calibrated absolute Elo.
@@ -69,6 +98,8 @@ The source-bound `output/extent.html` retains all original failed arms alongside
 
 The separate typed-bound copy was **not** the contestant. Its matched catalog choices and node saving cannot inherit this Delta Elo. Wider mechanism-active transfer and explicit production policy/default compatibility remain open before adoption. The independently corrected training-060 curriculum is separate from this playing qualification.
 
+</details>
+
 ## Component and evidence contracts
 
 - `NativeContinuationRouteTest` makes actual Native calls at all three retained histories; main passes, the old selective copy fails, and the new corroborated copy passes.
@@ -78,6 +109,6 @@ The separate typed-bound copy was **not** the contestant. Its matched catalog ch
 - `StudyFenContractTest` preserves standard-FEN double-push targets even when en passant is unavailable or pinned. The independent league runner initially compared a legal-EP-normalized chess.js FEN with standard FEN. The reproduced mismatch and failed attempt are retained; history-derived standard FEN now validates all six fields rather than ignoring en-passant differences.
 - Existing source, history, clock, raw teacher, report and false-golden-answer guards remain in force. Failed child components and stopped catalog attempts stay visibly failed/incomplete in Extent.
 
-Evidence root: `C:\work\sah`; collection `.studii/selective-repair/`. Its README indexes frozen recipes, original ATF component reports, raw teacher phases, Native ledgers, preflight failures, paired campaign and outcome bindings. Concurrent elapsed times are diagnostic; no general serial speed improvement, Android qualification, APK or release is claimed here.
+Evidence root: `SAH_STUDY_ROOT`; collection `.studii/selective-repair/`. Its README indexes frozen recipes, original ATF component reports, raw teacher phases, Native ledgers, preflight failures, paired campaign and outcome bindings. Concurrent elapsed times are diagnostic; no general serial speed improvement, Android qualification, APK or release is claimed here.
 
 The playing snapshots originate at `45b1196`. Live sync through `008b7a9` changes only `MatchEvaluation` and `PuzzleChromeLayout` in the core source tree; Native playing classes and policy resources used by the comparison remain unchanged. Recheck that boundary before any later integration; do not silently relabel a different Native baseline.

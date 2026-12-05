@@ -2,6 +2,32 @@
 
 ## Overview
 
+```mermaid
+flowchart LR
+    A["Live checkpoint"] -->|analyzes| B
+    B["Native decision"] -->|binds| C
+    C["Raw receipt"] -->|replays| D
+    D["Replayed game"] -->|publishes| E["Extent and Elo"]
+```
+
+<details>
+<summary><strong>Legend — Native receipt</strong></summary>
+
+- The selected move and search come from the same API call.
+- A legal move consumes the receipt. An invalid move keeps it pending.
+- The paired league estimates strength after independent replay.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [HardAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java)
+- [HardMoveAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
+- [HardLeagueAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
+
+</details>
+
 This guide describes the retained Native audit contracts. New calculated coaching is owned by the [Stockfish Lite contract](../../feedback/stockfish-web.md); keep the original provider on older journals rather than relabelling their hints. The [ordered improvement process](../hard-progress.md) separates audit correctness, speed and playing strength.
 
 - **One search per position.** `ChessMatch.analyzeBot(HARD)` returns the selected move and the report from that same native decision. `HardAuditedGame` caches its receipt until a legal move advances the checkpoint.
@@ -41,7 +67,7 @@ The ceiling follows the actual path: exact repertoire retains the explicit allow
 
 ## Running and publishing a calibration
 
-Build in an external workspace under `C:\work\sah`, with `TEMP`, `TMP` and the JVM temporary directory there. Freeze source, settings and paired starts before observing results. Generate a fresh bundle with a producer implementing the receipt contract. The component suite does not automatically launch a league.
+Build in an external workspace under `SAH_STUDY_ROOT`, with `TEMP`, `TMP` and the JVM temporary directory there. Freeze source, settings and paired starts before observing results. Generate a fresh bundle with a producer implementing the receipt contract. The component suite does not automatically launch a league.
 
 Independently replay SAN PGN and raw receipts. Record the manifest digest outside the received bundle, then explicitly select the benchmark publisher from the external checkout:
 

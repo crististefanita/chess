@@ -4,6 +4,31 @@
 
 ## What is measured
 
+```mermaid
+flowchart LR
+    A["Four player profiles"] -->|uses| B
+    B["Frozen starts"] -->|faces| C
+    C["Own Stockfish anchor"] -->|audits| D["Replay and verdict"]
+```
+
+<details>
+<summary><strong>Legend — Four-profile comparison</strong></summary>
+
+- The configured anchors for Native and Lite differ.
+- Offline replay binds decisions to the original source and start.
+- A saturated sample has no finite estimate.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
+- [FourProfileEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java)
+- [FourProfileQualityGoalsTest](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java)
+
+</details>
+
 The product choices are **Basic**, **Advanced**, **Hard** and **Stockfish Lite**. The first three use the Native Java opponent. Stockfish Lite uses the shared Hard repertoire followed by the pinned Lite WASM engine at 200,000 requested nodes, one thread, 32 MiB hash and MultiPV 1. Its identity is `STOCKFISH_LITE`; saved checkpoints retain this engine independently of the historical `HARD` difficulty field. Calculated coaching keeps its separate MultiPV 3 policy.
 
 The offline collector is [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java). The [calibration suite](../../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) combines rating mathematics, negative receipt controls, catalog contracts and original Node assertions imported into ATF Extent. It does not run Android or browser rendering.
@@ -21,7 +46,7 @@ The original broad Lite MultiPV 3 collection exposed an opponent-routing failure
 
 ## Replay and evidence
 
-Set `SAH_STUDY_ROOT` to `C:\work\sah`. Follow the [archive admission contract](../puzzles/learning-archive.md) to locate the source-qualified collection through its external README. The collection's `ratings.json`, original game ledgers and PGNs, complete per-profile puzzle ledgers, and ATF Extent are the evidence. This guide owns the method; numerical outcomes and unresolved quality goals stay in that collection's README and the project feedback.
+Set `SAH_STUDY_ROOT` to the external study directory. Follow the [archive admission contract](../puzzles/learning-archive.md) to locate the source-qualified collection through its external README. The collection's `ratings.json`, original game ledgers and PGNs, complete per-profile puzzle ledgers, and ATF Extent are the evidence. This guide owns the method; numerical outcomes and unresolved quality goals stay in that collection's README and the project feedback.
 
 Run the suite after collection:
 
@@ -39,9 +64,14 @@ Use the repository's documented external build/classpath preparation before invo
 
 The import tests reject changed raw bytes, foreign run IDs and rehashed foreign phases. They replay every move and result and recompute puzzle verdicts and ratings. An audit PASS confirms those observations; it does not mean all exercises were solved, that an Elo increase was measured, or that Web/APK rendering passed.
 
-The **historical 0.18.0 refresh** is retained separately under `C:\work\sah\.studii\capture-profile\measurement`, linked by the evaluation index. That cohort used its then-frozen 1500/6k Native and 3190/4M Lite anchors. It is not the current 0.18.1 measurement and must not be merged with later evidence.
+The **historical 0.18.0 refresh** is retained separately under `SAH_STUDY_ROOT/.studii/capture-profile/measurement`, linked by the evaluation index. That cohort used its then-frozen 1500/6k Native and 3190/4M Lite anchors. It is not the current 0.18.1 measurement and must not be merged with later evidence.
 
 ### Current 0.18.1 source run
+
+The 0.18.1 cohort is a pinned reference. Use the current test selectors above to produce a fresh result.
+
+<details>
+<summary><strong>Pinned cohort and follow-up checks</strong></summary>
 
 The source-qualified refresh from 2026-12-01 uses published `main` commit `17c402eed06f59a5c120376dbbd4b02c20092790`. Its complete raw receipts, per-profile puzzle ledgers, file identities and reports are in `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/README.md`, outside the source checkout. The roster is 96 games: 12 previously consumed opening families, each played with reversed colors for all four profiles. Native players face Stockfish 19 at nominal UCI_Elo 1500/6,000 nodes; Stockfish Lite faces the same executable at nominal 2600/6,000 nodes while using the pinned Lite WASM player at 200,000 requested nodes. These are separate anchor configurations, not a common human Elo scale.
 
@@ -70,6 +100,8 @@ A follow-up audited all **17 Lite catalog-route divergences** from that run agai
 The [`FourProfileCalibrationSuite`](../../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) passed 69 checks, with 0 failures/errors and 2 optional native checks skipped. It replayed all 96 match histories and recomputed every puzzle verdict/rating. The separate current-main regression collection is `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/reports/current-main-regressions.html`; its historical run recorded seven open quality assertions across King's Indian, Scotch, Ruy Lopez comparison and Review navigation, while its 18 documentation-governance assertions passed. The Review inset assertion is closed by the shared header insets and focused `NavigationGovernanceTest`; the full historical matrix has not been rerun. The default `ChessJvmSuite` now runs component and governance checks only; externally backed benchmark probes are explicitly gated and belong to `ChessBenchmarkSuite`. After updating the live feedback and strategy, a final 23-check documentation/RAG run also passed; its Extent is `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/reports/final-documentation-governance.html`. The broad default JVM suite was stopped during the long UI-promotion gate and is **not** a full-suite PASS. The checked-in test report should always name this distinction.
 
 The historical 0.18.0 refresh exposed a saturated Basic sample and substantial Lite censoring. An all-loss or all-win maximum-likelihood estimate is not a finite rating, and a degenerate bootstrap must not be presented as a reliable confidence interval. Keep the original mathematical output for replay while reporting the estimate as unavailable. Future cohorts need a disjoint pilot with anchor and censoring eligibility fixed before final outcomes. A finite point from a small resolved subset remains diagnostic; neither the cap nor an unfinished outcome may be relabeled after seeing the score.
+
+</details>
 
 ## Separate anchor refresh
 

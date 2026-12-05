@@ -1,5 +1,31 @@
 # Measured Native Hard status
 
+```mermaid
+flowchart LR
+    A["Frozen source"] -->|replays| B["Puzzle catalog"]
+    B -->|counts| C["Roots and routes"]
+    A -->|plays| D["Paired games"]
+    D -->|estimates| E["Elo versus anchor"]
+```
+
+<details>
+<summary><strong>Legend — Scope of the snapshots</strong></summary>
+
+- Catalog rows belong to the stated curriculum revision.
+- League rows keep their own configuration and unfinished games.
+- Current qualification follows the priority and paired protocols.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [HardPuzzleStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
+- [NativeMateDefenseBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [NativeHardHorizonReplyTest](../../../atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java)
+
+</details>
+
 For the current three-profile baseline and its original 300-game cohort, use [current calibration](calibration/current-profile-calibration.md). The Elo table below remains the earlier, separately identified sample; it is not merged with the current cohort or a candidate Delta Elo.
 
 The baseline snapshot belongs to source **`85b1c478575d3c31065161c55aa02cffcd0e7eee`**. The recorded objective-blind replay includes the bounded queen-reply and outside-pawn corrections below; that measurement kept its curriculum, ordinary 100k→200k allowance and displayed app ratings fixed. The Elo table still belongs to the baseline, not the corrected player. Baseline calibration is independent of candidate-promotion gates: an incomplete puzzle catalog does not prevent measuring the existing player, and a rating estimate does not qualify a candidate.
@@ -27,7 +53,12 @@ The primary teacher queries match the actual native initial quiet counter of zer
 
 ## Relative Elo snapshot
 
-The latest separate replay in `C:\work\sah\.studii\capture-profile\measurement` covers all 1,238 current exercises for each of the four profiles. Native Hard accepts 1,214 first choices and 1,187 complete routes, including all 1,000 mate exercises; the 238 material exercises contain 24 first-choice and 27 later-route gaps. Preserve the raw prefix and classify alternatives with an oracle before calling a rejected authored key a chess error. This refresh does not overwrite the frozen pre-curation snapshot or establish a candidate Delta Elo. [Four-profile method](calibration/four-profile-calibration.md)
+The retained 72-game cohort supplies a separate estimate relative to its Stockfish anchor.
+
+<details>
+<summary><strong>Cohort, settings and results</strong></summary>
+
+The retained four-profile replay in `SAH_STUDY_ROOT/.studii/capture-profile/measurement` covers the 1,238 exercises in its frozen catalog for each of the four profiles. Native Hard accepts 1,214 first choices and 1,187 complete routes, including all 1,000 mate exercises; the 238 material exercises contain 24 first-choice and 27 later-route gaps. Preserve the raw prefix and classify alternatives with an oracle before calling a rejected authored key a chess error. This refresh does not overwrite the frozen pre-curation snapshot or establish a candidate Delta Elo. [Four-profile method](calibration/four-profile-calibration.md)
 
 This retained 72-game snapshot is a measured reference, not an open instruction to repeat the same baseline. The [later three-profile calibration](calibration/current-profile-calibration.md) owns its separate 300 games and uncertainty. A new candidate still needs excluded families and paired strength evidence under [Hard’s current gates](../../feedback/hard.md), preserving explicit [fixed/adaptive allowances](../../board/ai-quality.md#adaptive-foreground-budget). Do not merge these protocols or treat either as human Elo.
 
@@ -42,6 +73,8 @@ The **72 games** use **12 opening pairs / 24 games per profile**, with colors re
 Only the midpoint gives unfinished games half a point; they are never recorded as draws. The bootstrap uses 10,000 samples of whole opening pairs. Twelve pairs leave substantial uncertainty, and extreme scores may have no finite estimate. This is performance relative to the configured protocol, **not FIDE Elo or a measured candidate ΔElo**. Do not add repeated starts to the old 600-game sample as independent new observations. [Stockfish rating context](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish).
 
 Each actual move retains pre-move shadow Hard and a maximum public hint attempt; Basic/Advanced still play their own decisions. The study retains **one unavailable hint** and **one incomplete final review**. Typed failures have no invented final coaching score or line and have a separate quality verdict. The recovered game preserves its original durable prefix; the technical Stockfish session reset retains full history and identical options with both transcripts pinned. Those local review ratings do not supply the measured Elo. The league's full hint and review continuations are not all independently H17/H19-certified, so this rating bundle does not replace the admitted learning corpus.
+
+</details>
 
 ## First confirmed losses in the retained league
 
@@ -61,7 +94,7 @@ General root null-window probing preserves exact minimax scores but fails three 
 
 [HardDefeatWitnessTest](../../../atf-tests/src/test/java/ro/atf/chess/HardDefeatWitnessTest.java) retains the five legal histories, original native work and cold teacher receipts, with wrong-history/run/score negatives. It does not require the live player to repeat a bad move. [HardDefeatBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardDefeatBenchmarkTest.java) exposes five separate quality goals; all remain FAIL on the reference and are kept out of the ordinary component suite. An unmeasured new move requires a fresh oracle phase, never an assumed improvement. [Portable fixture](../../../atf-tests/src/test/resources/hard-defeat-witnesses.yaml).
 
-The auditable external dossier is `C:\work\sah\.studii\experiments\2026-11-20-hard-losses\README.md`. Next require a completed free-reply comparison that removes the exposed-queen optimism without falling back to a worse H4 move; preserve the French/QG controls and every previously accepted stage before excluded-family transfer and a paired duel. More passing plumbing assertions do not establish stronger play.
+The auditable external dossier is `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-losses/README.md`. Next require a completed free-reply comparison that removes the exposed-queen optimism without falling back to a worse H4 move; preserve the French/QG controls and every previously accepted stage before excluded-family transfer and a paired duel. More passing plumbing assertions do not establish stronger play.
 
 ## Bounded queen-reply verification
 
@@ -81,11 +114,11 @@ There are no confirmed two-horizon degradations in the 17 cases, and all 34 Basi
 
 At the ordinary 200k ceiling, the five retained league defeats still fail their separate goals. In a **500k diagnostic overlay**, Alekhine completes H6 and selects `…Be7` at 476,986 nodes; cold H17/H19 gives 0/0‰ loss versus 997.5/996.5‰ for the old sacrifice. That overlay is not the shipped policy or a measured Elo gain. Keep the original 200k failures and the independent larger-budget result separate.
 
-[HardQueenReplyTest](../../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) covers the two catalog repairs, both strong transfer contexts, quiet-plan/sparse-ending counterexamples, pinned recapture, malformed policies, exact aspiration scores/ties and modified teacher/context rejection. The external dossier is `C:\work\sah\.studii\experiments\2026-11-20-hard-even-verification\README.md`; it retains raw receipts, rejected variants and Extent. The measured step is two material exercises and two independent large-loss recoveries. Candidate ΔElo is **not measured**; no rating anchor is changed.
+[HardQueenReplyTest](../../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) covers the two catalog repairs, both strong transfer contexts, quiet-plan/sparse-ending counterexamples, pinned recapture, malformed policies, exact aspiration scores/ties and modified teacher/context rejection. The external dossier is `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-even-verification/README.md`; it retains raw receipts, rejected variants and Extent. The measured step is two material exercises and two independent large-loss recoveries. Candidate ΔElo is **not measured**; no rating anchor is changed.
 
 ## Evidence and next study
 
-The external dossier is `C:\work\sah\.studii\experiments\2026-11-19-puzzle-status\README.md`. It links eight Extent reports, exact source/runtime/configuration pins, raw decisions, all PGNs, teacher transcripts, final reviews and 42 contextual YAML lessons. Lessons are study-only: counterexamples and excluded-family transfer are still pending, and no key is imported into runtime. The execution amendment preserves all completed results when increasing independent concurrency; interrupted attempts remain archived and unscored.
+The external dossier is `SAH_STUDY_ROOT/.studii/experiments/2026-11-19-puzzle-status/README.md`. It links eight Extent reports, exact source/runtime/configuration pins, raw decisions, all PGNs, teacher transcripts, final reviews and 42 contextual YAML lessons. Lessons are study-only: counterexamples and excluded-family transfer are still pending, and no key is imported into runtime. The execution amendment preserves all completed results when increasing independent concurrency; interrupted attempts remain archived and unscored.
 
 Use the [native puzzle protocol](puzzles/hard-puzzle-study.md), [canonical benchmark](../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java) and [all-defenses mate benchmark](../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java). [AiCalibrationObservationTest](../../../atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservationTest.java) preserves the mocked unavailable-advice contract without freezing an engine defect or changing learning-corpus admission. The initial `training-051` loss and its pawn-race handoff are now protected by portable components and actual conversion games. Keep the five retained league defeats and the remaining material catalog separate. Next isolate the first independently confirmed defect in a complete native/hint/review line; preserve every accepted stage and free-defense mate before a new paired strength study. [Open work](../../feedback/README.md).
 
@@ -109,7 +142,7 @@ Earlier candidates that chose Rc8+ but lost the pawn ending remain rejected evid
 These are conversion games, not paired opening games or a measured candidate ΔElo.
 Displayed evaluation and review classification remain independently open quality goals.
 
-The study is `C:\work\sah\.studii\experiments\2026-11-20-hard-rook-defense\README.md`.
+The study is `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-rook-defense/README.md`.
 Its source-bound cold oracle grades complete offered hint and review continuations, not only
 their first moves. Original receipts retain their actual producers when later code is tested.
 

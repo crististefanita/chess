@@ -4,6 +4,30 @@
 
 ## Scope
 
+```mermaid
+flowchart LR
+    A["Checked leaf"] -->|opens| B
+    B["All legal evasions"] -->|charges| C
+    C["Shared node budget"] -->|checks| D["Qualification gates"]
+```
+
+<details>
+<summary><strong>Legend — Closing the checked frontier</strong></summary>
+
+- Search all legal evasions while check continues.
+- Budget exhaustion leaves the iteration incomplete.
+- A local correction still needs the catalog and independent transfer gates.
+
+</details>
+
+<details>
+<summary><strong>References — code and checks</strong></summary>
+
+- [NativeFrontierRegressionTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java)
+- [HintFrontierTest](../../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+
+</details>
+
 The public opponent stays `LEGACY`. The experimental baseline is `c396c32`; test/documentation integration uses current main separately. Stockfish Lite owns product hints, the bar and review. No APK is built here.
 
 The child closes a checked leaf through all legal evasions, recursively while check continues. Visits are charged to the same adaptive 100k–200k extra-node allowance; budget/safety exhaustion interrupts the iteration. This is check-only closure, not complete capture quiescence. Components cover cold/warm/disabled cache, narrow/full windows, interruption and a sound queen sacrifice.
@@ -46,6 +70,6 @@ The rejected actual training-021 decisions finish H6 with budget remaining, so n
 
 ## Evidence
 
-Constant root: `C:\work\sah`; relative study `.studii/native-frontier/`. Its index links original Extent reports, manifests, Native ledgers and teacher phases. Teacher join IDs are posthoc, not original Native run IDs. Consumed contexts and mirrors are not new independent families.
+Constant root: `SAH_STUDY_ROOT`; relative study `.studii/native-frontier/`. Its index links original Extent reports, manifests, Native ledgers and teacher phases. Teacher join IDs are posthoc, not original Native run IDs. Consumed contexts and mirrors are not new independent families.
 
 No completed match was played: **Delta Elo = NOT_MEASURED**. Failed children remain external; qualified regression fixtures and documentation can be integrated independently.

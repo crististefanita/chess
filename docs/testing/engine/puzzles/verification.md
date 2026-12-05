@@ -2,131 +2,113 @@
 
 ## Overview
 
-Verify catalog choices, reward updates and continuation using fixed legal positions. Use the Android or Web acceptance owner for observations tied to packaging or actual input. [Testing strategy](../../README.md)
+Start with the smallest check that can observe the behavior. Use fixed legal positions for rules and saved state, and native receipts for rendered Android behavior.
+
+```mermaid
+flowchart LR
+    A["Puzzle behavior"] -->|selects| B["Rules and state"]
+    B -->|checks| C["JVM checks"]
+    A -->|selects| D["Rendered Android"]
+    D -->|captures| E["Original receipt"]
+    E -->|publishes| F["Extent"]
+```
+
+<details>
+<summary><strong>Legend — choose the layer</strong></summary>
+
+- Component tests observe the rules, history and scoring without a device.
+- The Android probe observes rendering and actions in the packaged app.
+- The publisher imports the original run and its image fingerprints.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [Puzzle replay](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java) · [Android runner](../../../../scripts/run-android-sanity.ps1) · [Receipt publisher](../../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+
+</details>
+
+| Goal | Start here |
+|---|---|
+| A legal solution, payoff or reward | [Tactics and scoring](#tactics-and-scoring) |
+| The same frame after closing or reopening | [Resuming puzzle explanations](#resuming-puzzle-explanations) |
+| Progress, board size or menu behavior | [Puzzle progress](#puzzle-progress) |
+| What the ordinary Hard opponent finds | [Native Hard puzzle studies](#native-hard-puzzle-studies) |
 
 ## Tactics and scoring
 
+| Check | What it proves |
+|---|---|
+| [Catalog and solution](../../../../atf-tests/src/test/java/ro/atf/chess/TacticsCatalogTest.java) | Unique key, legal payoff, stable IDs and replies after the published line. |
+| [Payoff and saved attempts](../../../../atf-tests/src/test/java/ro/atf/chess/QuestPayoffTest.java) | Intermediate stages, alternative endings and restored progress. |
+| [Awards](../../../../atf-tests/src/test/java/ro/atf/chess/QuestRewardsTest.java) | Streak, cap, duplicate-award prevention and separate totals. |
+| [Explanation studies](../../../../atf-tests/src/test/java/ro/atf/chess/QuestDefenseStudyTest.java) | Key, legal defense, locale and material. Hard receives the board and level before the authored answer is used for comparison. |
+
+The chapter fingerprint covers the key and result at three plies. The verifier also replays each published `payoff-line`, including legal replies after its final move. The independent set stays in test resources.
+
 <details>
-<summary><strong>Checks and limits — Tactics and scoring</strong></summary>
+<summary><strong>Verify the affected catalog or holdout</strong></summary>
 
-- `QuestRewardsTest` checks the streak across chapters, the bonus cap, restoration of an assisted attempt, previous scores, and totals. `TacticsCatalogTest` checks the unique key move, absence of an immediate mate, continuity of IDs, and gains that withstand legal replies at the end of the line.
-- `QuestPayoffTest` checks resuming from intermediate stages, captures, the alternative ending, and restoring older solutions. The YAML gives the provenance of the positions.
-- The fingerprint contains the key move and material gain recalculated by chess.js.
-
-- `QuestDefenseStudyTest` checks every study in the [explanation catalog](../../../../chess-core/src/main/resources/quest-defense-studies.yaml). It checks the key move, legal reply, language, board material balance, and compatibility with saved progress.
-- The `measuresHardOnReviewedDefensesWithoutGivingItTheLesson` probe measures key moves and subsequent moves separately. For each fixed position, the engine receives only the board and the Hard profile.
-- Agreement with the study line remains a measurement, while legality and the cap are assertions.
-
-For Tactics explanations, run `run-android-sanity.ps1 -TacticsExplanationOnly` with the ADB parameters in [Android sanity](../../README.md#android-sanity). From the board, the probe opens the normal replay for `tactic-002` and the study with the `…Kg8` reply for `tactic-043`. It verifies navigation, displayed material, and retention of points after closing.
-
-Publish `android-tactics-explanation.html` with `-Dtest=AndroidSanityPublication#publishTacticsExplanationSanity` and `-Dchess.android.receipt=<run-directory>/tactics-explanation.txt`. Extent includes the captures and checks the run ID, receipt, and PNG fingerprints reported by instrumentation.
-
-- For the last move in `training-069`, run `-TrainingFinishOnly`. `QuestPayoffTest` checks the immediate objective, the legal line after `Rd8+`, and scoring exactly once.
-- Sanity checks access to the explanation after check, replay on the board, progress retention, and reopening the explanation after solving. Publish the report with `-Dtest=AndroidSanityPublication#publishTrainingFinishSanity` and the `training-finish.txt` receipt.
+Use `$chessJs` for the installed chess.js module. Run the command that owns the changed data.
 
 ```powershell
 node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/tactics.yaml chess-core/src/main/resources/tactics.sha256
+node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/training.yaml chess-core/src/main/resources/training.sha256
+node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezzo.yaml chess-core/src/main/resources/intermezzo.sha256
+node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-transfer-holdout.yaml atf-tests/src/test/resources/tactical-transfer-holdout.sha256
 ```
 
 </details>
 
 ## Resuming puzzle explanations
 
-<details>
-<summary><strong>Checks and limits — Resuming puzzle explanations</strong></summary>
+| Contract | Component |
+|---|---|
+| Keep the saved defense and move cursor in both directions. | [Replay](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java) |
+| Show the piece hint, move hint and explanation in order. | [Hint stages](../../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) |
+| Keep the board square, 48 dp targets and space for Danger. | [Explanation layout](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java) · [Board size](../../../../atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java) |
+| Distinguish a real threat from an illegal or neutralized capture. | [Danger](../../../../atf-tests/src/test/java/ro/atf/chess/QuestDangerTest.java) |
 
-[QuestReplayTest](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
-uses catalog positions to verify the saved ply in Mate in 2, every frame in
-both directions in Mate in 3, and the exact award of 10 points.
+For a rendered replay, read `replayDisplay` in the original receipt. At 1.3× text the capture source can differ by display profile. Validate all four board corners against the reported geometry. [Capture geometry](../../../../atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java)
 
-The native probe keeps checks for the controls at larger font size, opening
-after the saved defense, board rotation, piece pixels, and progress after
-closing the explanation. Even when two moves end on the same square, the
-piece positions distinguish the defense from the final frame.
-
-- On Android 9, at 720 × 1280 logical and 320 dpi, the UI Automation screenshot can crop the physical 1080 × 1920 frame. The probe checks the board and controls in the window, then uses the full frame and checks all four board corners in the PNG.
-- At native 1080 × 1920, it uses UI Automation. Both runs use a 1.3× font scale.
-- The replayDisplay receipt records the profile and capture source. [Geometry test](../../../../atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java)
-
-</details>
+At 720 × 1280 logical resolution and 320 dpi, the Android 9 probe may need the full device frame when UI Automation crops it. At 1080 × 1920 the probe can use UI Automation. Both reference profiles use 1.3× text.
 
 ## Puzzle progress
 
+- **Saved state.** Resume by ID after catalog growth, retry a rejected write, and award a solved exercise once. Check shared streak and chapter totals at the storage boundary. [Progress](../../../../atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java) · [Store](../../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- **Navigation.** Keep options, flip and Back consistent with the allocated board area. Check locale persistence and footer targets with their component owners. [Language](../../../../atf-tests/src/test/java/ro/atf/chess/AppLanguagePreferenceTest.java) · [Chrome](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java) · [Android/Web presentation](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java)
+- **Catalog.** Check public uniqueness and keep the independent holdout separate. Consult the current test for counts. [Catalog inventory](../../../../atf-tests/src/test/java/ro/atf/chess/QuestCatalogTest.java)
+
 <details>
-<summary><strong>Checks and limits — Puzzle progress</strong></summary>
+<summary><strong>Select an Android probe and publish its receipt</strong></summary>
 
-Check scoring, navigation, saved progress, and chapter geometry in the JVM. Keep native probes for the rendered board, controls, and saved state across process restart.
+Pass the relevant switch to `scripts/run-android-sanity.ps1`. In Maven, use `-Dtest=AndroidSanityPublication#<method>` and `-Dchess.android.receipt=<receipt-path>`. Use the original run folder and its captured frames.
 
-<details>
-<summary><strong>Chapter suites, native probes, and catalog checks</strong></summary>
+| Switch | Receipt | Publication method |
+|---|---|---|
+| `-TacticsExplanationOnly` | `tactics-explanation.txt` | `publishTacticsExplanationSanity` |
+| `-TrainingFinishOnly` | `training-finish.txt` | `publishTrainingFinishSanity` |
+| `-PuzzleMateReplayOnly` | `puzzle-mate-replay.txt` | `publishPuzzleMateReplaySanity` |
+| `-PuzzleDangerOnly` | `puzzle-danger.txt` | `publishPuzzleDangerSanity` |
+| `-PuzzleUxOnly` | `puzzle-ux.txt` | `publishPuzzleUxSanity` |
 
-`AppLanguagePreferenceTest` verifies the default selection, language
-persistence, and a rejected write. `MainMenuLayoutTest` pins **Settings** in
-the Profile group. The `-PuzzleUxOnly` probe selects both languages in the
-selector, reopens the menu, and checks **Openings** after switching, with
-the game, profile, and progress preserved.
+- Run the six-chapter navigation probe in `ro` at 720 × 1280 / 320 dpi and in `en` at 1080 × 1920 / 440 dpi, both at 1.3× text. Check that opening options or flipping preserves the board geometry and that Back closes options first.
+- Use `puzzle_options`, `puzzle_flip_board`, `puzzle_main_menu`, `puzzle_points`, `puzzle_streak`, `quest_previous` and `quest_next` to identify the controls in the accessibility tree.
 
-- `QuestHintTest` covers piece → move → explanation. `PuzzleExplainLayoutTest`
-  checks the explanation structure, 48 dp controls, and space reserved for
-  **Danger**. The hint bulb, arrow, and book distinguish the three actions
-  on screen. The explanation puts the title and exit in the header. The move
-  and evidence scroll beneath the fixed board. The `-PuzzleMateReplayOnly` and
-  `-PuzzleDangerOnly` probes keep native checks of the line and marker.
-
-- The six chapter headers show chapter points and the global streak once two consecutive puzzles have been solved. The arrows and hint button sit under the board.
-- The header menu shows options in the same area, preserving the board position and side length. **Flip board** changes the orientation, and **Main menu** preserves the puzzle, ply, and rewards before returning to the main screen.
-- The system **Back** command closes the options first. From the game screen, it returns to **Puzzles**.
-- Details can scroll. The reserved area keeps one status row and room for options so that the board uses the full width when it fits.
-
-| Probe | Contract covered |
-|---|---|
-| `PuzzleChromeLayoutTest` | Compact score height at 280/320 dp, measured one- or two-line fallback, and preserved 48 dp footer targets. |
-| `PuzzleChromePresentationComponentTest` | Android/Web score clipping, compact lamp glyphs and unchanged 48 dp touch targets. |
-| Android sanity with `-PuzzleUxOnly` | Checks all six chapters in Romanian and English. Opens options, flips the board, and returns with progress preserved. Checks board geometry and control locking at bounds, during a reply, or before a solve. |
-
-- Run `-PuzzleUxOnly -PuzzleLanguage ro` at 720 × 1280 and 320 dpi and `-PuzzleUxOnly -PuzzleLanguage en` at 1080 × 1920 and 440 dpi, both at a 1.3× font scale. Publish the six checkpoints from each run with `AndroidSanityPublication#publishPuzzleUxSanity`.
-- Extent ties each comparison and embedded capture to the native receipt. The identifiers `puzzle_options`, `puzzle_flip_board`, `puzzle_main_menu`, `puzzle_points`, `puzzle_streak`, `quest_previous`, and `quest_next` let you check the controls through the accessibility tree.
-
-`BoardPanelLayoutTest` checks the maximum width of the game and replay boards
-at four widths, plus a short window and larger text. The Android probe
-`-PuzzleDangerOnly` compares the game, puzzle, and explanation in the same window.
-
-- `QuestDangerTest` checks mate in the final position, captures for both colors, a recapture that cancels the gain, stalemate, a pinned piece, and en passant. On Android, `-PuzzleDangerOnly` checks activation on request, hiding the marker when navigating, the accessible reason, and points retention.
-- Publish the `puzzle-danger.txt` receipt through `AndroidSanityPublication#publishPuzzleDangerSanity`. Extent ties the assertions and captures to the same run and APK.
-
-- `QuestStoreTest` uses the production store with in-memory preferences. It checks resuming the cursor by ID in **Tactics** and **Tactical training**, solving without duplicate points, the shared streak, and separate totals.
-- It covers legacy preferences and retry after a rejected write. `QuestProgressTest` checks the next unsolved puzzle after the catalog grows.
-
-- `QuestCatalogTest` checks 1,238 distinct public positions and 24 independent positions. `TacticsCatalogTest` checks the material proof for the 114 Tactical training exercises and the independent set.
-- `MainMenuLayoutTest` checks titles and totals. `ChessComponentSuite` runs without an emulator.
-- `DocumentationGovernanceTest` and `ReleaseGovernanceTest` verify local links, the version, and the download section.
-
-When the material catalog changes, run the key and fingerprint verification for each affected chapter. The verifier also reconstructs the lines published in `payoff-line`, including legal replies after the last move. The fingerprint continues to track the key move and the result at a three-ply horizon.
-
-```powershell
-node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/training.yaml chess-core/src/main/resources/training.sha256
-node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-transfer-holdout.yaml atf-tests/src/test/resources/tactical-transfer-holdout.sha256
-node scripts/verify-tactics.cjs $chessJs chess-core/src/main/resources/intermezzo.yaml chess-core/src/main/resources/intermezzo.sha256
-```
+Extent binds the assertions and capture fingerprints to the run and APK. [Native prerequisites](../../README.md#android-sanity) · [Receipt publisher](../../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
 
 </details>
 
-</details>
+For browser behavior use the [Web acceptance checks](../../README.md#web-engine-parity).
 
 ## Native Hard puzzle studies
 
-`HintCandidateCoverageTest` checks the four Sicilian roots, raw scores, queen safety, counterexamples, fallback and small budgets. `StockfishFenAuditTest` checks FEN origin, clocks and rejection of borrowed projections. [Procedure, inventory and limits](hard-puzzle-study.md)
+| Evidence | Owner |
+|---|---|
+| Legal candidates, exact scores, fallback and fixed budgets | [Hint candidate coverage](../../../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java) |
+| Oracle origin, clocks and full legal prefix | [FEN audit](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java) |
+| Ordinary Hard against all legal mate defenses | [Native mate benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java) |
+| Root, full continuation and rejected receipts | [Promotion negative control](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java) |
 
-`NativeMateDefenseBenchmarkTest` recomputes all mating exercises offline against every legal defense and shares `NativeMateAudit` with the focused components. [Commands and limits](hard-puzzle-study.md#qualification-and-next-steps)
-
-The Ruy accepted-offer fix is protected by `RuyReplyTest`, including the Scandinavian
-transfer counterexamples and the legal mirrored admission. `ScotchWitnessTest` retains
-the next independent root/checkmate witness. `RuyComparisonBenchmarkTest` and
-`ScotchContinuationBenchmarkTest` keep unresolved continuation quality explicitly red;
-they are not ordinary green component assertions or emulator journeys. [Audit method](learning-archive.md)
-
-`ScotchPromotionEvidenceTest` covers whole-line promotion and source substitution
-offline, using all 28 raw H17/H19 phases of a rejected repair. It shares
-`CoachingLineEvidence` with study publication. `ScotchReviewClassificationBenchmarkTest`
-adds the actual one-turn review classification to the unresolved runtime goals.
-[Root and full-line admission](learning-archive.md#root-and-full-line-admission)
+Use the [study procedure](hard-puzzle-study.md) to freeze the inventory and the [learning archive](learning-archive.md#root-and-full-line-admission) to interpret independent H17/H19 comparisons. The opt-in Ruy and Scotch continuation benchmarks record their own quality verdicts. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchContinuationBenchmarkTest.java)
