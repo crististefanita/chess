@@ -1,5 +1,31 @@
 # Statusul măsurat al Hard nativ
 
+```mermaid
+flowchart LR
+    A["Sursă înghețată"] -->|reia| B["Catalog de probleme"]
+    B -->|numără| C["Chei și trasee"]
+    A -->|joacă| D["Perechi de partide"]
+    D -->|estimează| E["Elo față de ancoră"]
+```
+
+<details>
+<summary><strong>Legendă — Domeniul măsurătorilor</strong></summary>
+
+- Rândurile de catalog aparțin reviziei declarate a curriculumului.
+- Rândurile ligii păstrează configurația și partidele neterminate.
+- Calificarea curentă urmează prioritățile și protocolul pereche.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [HardPuzzleStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
+- [NativeMateDefenseBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [NativeHardHorizonReplyTest](../../../atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java)
+
+</details>
+
 Pentru reperul curent al celor trei profiluri și lotul original de 300 de partide, folosește [calibrarea curentă](calibration/current-profile-calibration.md). Tabelul Elo de mai jos rămâne eșantionul anterior identificat separat; nu se combină cu lotul curent și nu este Delta Elo a unui candidat.
 
 Instantaneul reperului aparține sursei **`85b1c478575d3c31065161c55aa02cffcd0e7eee`**. Rejucarea curentă fără obiectiv declarat include corecțiile limitate pentru replica damei și cursa pionului exterior descrise mai jos; catalogul, alocația obișnuită 100k→200k și ratingurile afișate rămân neschimbate. Tabelul Elo aparține în continuare reperului, nu adversarului corectat. Calibrarea reperului este independentă de porțile promovării unui candidat: catalogul incomplet nu împiedică măsurarea adversarului existent, iar estimarea ratingului nu califică un candidat.
@@ -28,7 +54,12 @@ Fazele primare ale profesorului potrivesc contorul nativ inițial fără progres
 
 ## Instantaneul Elo relativ
 
-Rejucarea separată cea mai nouă, în `C:\work\sah\.studii\capture-profile\measurement`, acoperă toate cele 1.238 de exerciții curente pentru fiecare dintre cele patru profiluri. Hard Native acceptă 1.214 prime alegeri și 1.187 de trasee complete, inclusiv toate cele 1.000 de exerciții de mat; cele 238 de exerciții materiale au 24 de lacune la prima alegere și 27 ulterior. Păstrați prefixul brut și clasificați alternativele cu un oracol înainte de a numi eroare șahistă respingerea unei chei scrise. Reevaluarea nu suprascrie instantaneul înghețat dinaintea curării și nu demonstrează ΔElo al unui candidat. [Metoda celor patru profiluri](calibration/four-profile-calibration.md)
+Lotul păstrat de 72 de partide oferă o estimare separată față de ancora sa Stockfish.
+
+<details>
+<summary><strong>Lot, configurație și rezultate</strong></summary>
+
+Rejucarea arhivată a celor patru profiluri, în `SAH_STUDY_ROOT/.studii/capture-profile/measurement`, acoperă cele 1.238 de exerciții ale catalogului fixat pentru fiecare dintre cele patru profiluri. Hard Native acceptă 1.214 prime alegeri și 1.187 de trasee complete, inclusiv toate cele 1.000 de exerciții de mat; cele 238 de exerciții materiale au 24 de lacune la prima alegere și 27 ulterior. Păstrați prefixul brut și clasificați alternativele cu un oracol înainte de a numi eroare șahistă respingerea unei chei scrise. Reevaluarea nu suprascrie instantaneul înghețat dinaintea curării și nu demonstrează ΔElo al unui candidat. [Metoda celor patru profiluri](calibration/four-profile-calibration.md)
 
 Acest instantaneu păstrat de 72 de partide este un reper măsurat, nu o instrucțiune deschisă de a repeta aceeași bază. [Calibrarea ulterioară a celor trei profiluri](calibration/current-profile-calibration.md) deține cele 300 de partide separate și incertitudinea lor. Un candidat nou cere în continuare familii excluse și partide pereche conform [porților Hard curente](../../feedback/hard.md), păstrând [bugetele fixe/adaptive](../../board/ai-quality.md#buget-adaptiv-în-prim-plan) explicite. Nu combinați protocoalele și nu le tratați drept Elo uman.
 
@@ -43,6 +74,8 @@ Cele **72 de partide** folosesc **12 perechi de deschidere / 24 de partide per p
 Numai punctul central acordă partidelor neterminate jumătate de punct; ele nu sunt înregistrate ca remize. Bootstrapul folosește 10.000 de eșantioane de perechi complete. Douăsprezece perechi păstrează incertitudine mare, iar scorurile extreme pot să nu aibă o estimare finită. Aceasta este performanță relativă la protocolul configurat, **nu Elo FIDE sau ΔElo măsurat al unui candidat**. Nu adăuga starturile repetate vechiului lot de 600 de partide ca observații noi independente. [Contextul ratingului Stockfish](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish).
 
 Fiecare mutare efectivă păstrează Hard shadow și tentativa de indiciu public maxim înainte de joc; Basic/Advanced își joacă în continuare propriile decizii. Există **un indiciu indisponibil** și **o analiză finală incompletă**. Eșecurile tipizate nu au linie sau scor final de coaching inventat și au verdict separat de calitate. Partida recuperată păstrează prefixul original durabil; resetarea tehnică Stockfish păstrează istoricul complet, aceleași opțiuni și ambele transcripturi fixate. Ratingurile locale ale analizei nu furnizează Elo măsurat. Nu toate continuările de indiciu și analiză ale ligii au certificare independentă H17/H19, deci pachetul de rating nu înlocuiește corpusul admis pentru învățare.
+
+</details>
 
 ## Primele pierderi confirmate din liga păstrată
 
@@ -62,7 +95,7 @@ Proba generală cu fereastră nulă la rădăcină păstrează scorurile minimax
 
 [HardDefeatWitnessTest](../../../atf-tests/src/test/java/ro/atf/chess/HardDefeatWitnessTest.java) păstrează cele cinci istorii legale, lucrul nativ original și recepțiile profesorului rece, cu negative pentru istoric/rulare/scor străin. Nu cere adversarului live să repete o mutare greșită. [HardDefeatBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardDefeatBenchmarkTest.java) expune cinci obiective de calitate separate; toate rămân FAIL pe reper și sunt separate de suita obișnuită de componente. O mutare nouă nemăsurată cere o fază nouă a oracolului, nu presupunerea că este mai bună. [Fixture portabil](../../../atf-tests/src/test/resources/hard-defeat-witnesses.yaml).
 
-Dosarul extern auditabil este `C:\work\sah\.studii\experiments\2026-11-20-hard-losses\README.md`. Următorul pas cere o comparație completă cu replici libere care elimină optimismul damei expuse fără revenire la o mutare H4 și mai slabă; păstrează controalele Franceză/Gambitul Damei și fiecare etapă acceptată înainte de transferul pe familii excluse și duelul pereche. Mai multe aserțiuni de infrastructură trecute nu demonstrează un joc mai puternic.
+Dosarul extern auditabil este `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-losses/README.md`. Următorul pas cere o comparație completă cu replici libere care elimină optimismul damei expuse fără revenire la o mutare H4 și mai slabă; păstrează controalele Franceză/Gambitul Damei și fiecare etapă acceptată înainte de transferul pe familii excluse și duelul pereche. Mai multe aserțiuni de infrastructură trecute nu demonstrează un joc mai puternic.
 
 ## Verificarea limitată a replicii damei
 
@@ -82,11 +115,11 @@ Nu există degradări confirmate la ambele orizonturi în cele 17 cazuri, iar to
 
 La plafonul obișnuit 200k, cele cinci înfrângeri din liga păstrată ratează în continuare obiectivele separate. Într-un **profil diagnostic 500k**, Alehina încheie H6 și alege `…Be7` la 476.986 noduri; H17/H19 rece dă pierdere 0/0‰ față de 997,5/996,5‰ pentru vechiul sacrificiu. Profilul nu este politica livrată sau progres Elo măsurat. Păstrează separat ratările originale 200k și rezultatul independent cu buget mai mare.
 
-[HardQueenReplyTest](../../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) acoperă cele două reparații de catalog, ambele reușite clare de transfer, contraexemplele cu planuri liniștite/finaluri rare, recaptura legată, politici invalide, scoruri/egalități exacte la aspirație și respingerea profesorului/contextului modificat. Dosarul extern este `C:\work\sah\.studii\experiments\2026-11-20-hard-even-verification\README.md`; păstrează recepțiile brute, variantele respinse și Extent. Pasul măsurat este de două exerciții materiale și două recuperări independente de pierdere mare. ΔElo al candidatului este **nemăsurat**; niciun reper de rating nu se schimbă.
+[HardQueenReplyTest](../../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) acoperă cele două reparații de catalog, ambele reușite clare de transfer, contraexemplele cu planuri liniștite/finaluri rare, recaptura legată, politici invalide, scoruri/egalități exacte la aspirație și respingerea profesorului/contextului modificat. Dosarul extern este `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-even-verification/README.md`; păstrează recepțiile brute, variantele respinse și Extent. Pasul măsurat este de două exerciții materiale și două recuperări independente de pierdere mare. ΔElo al candidatului este **nemăsurat**; niciun reper de rating nu se schimbă.
 
 ## Dovezi și studiul următor
 
-Dosarul extern este `C:\work\sah\.studii\experiments\2026-11-19-puzzle-status\README.md`. Acesta leagă opt rapoarte Extent, identitățile exacte de sursă/runtime/configurație, deciziile brute, toate PGN-urile, transcripturile profesorului, analizele finale și 42 de lecții YAML contextuale. Lecțiile sunt numai pentru studiu: contraexemplele și transferul pe familii excluse rămân necesare, iar cheile nu intră în runtime. Amendamentul execuției păstrează toate rezultatele încheiate când crește paralelizarea independentă; încercările întrerupte rămân arhivate și nescorate.
+Dosarul extern este `SAH_STUDY_ROOT/.studii/experiments/2026-11-19-puzzle-status/README.md`. Acesta leagă opt rapoarte Extent, identitățile exacte de sursă/runtime/configurație, deciziile brute, toate PGN-urile, transcripturile profesorului, analizele finale și 42 de lecții YAML contextuale. Lecțiile sunt numai pentru studiu: contraexemplele și transferul pe familii excluse rămân necesare, iar cheile nu intră în runtime. Amendamentul execuției păstrează toate rezultatele încheiate când crește paralelizarea independentă; încercările întrerupte rămân arhivate și nescorate.
 
 Folosește [protocolul problemelor native](puzzles/hard-puzzle-study.md), [benchmarkul canonic](../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java) și [benchmarkul cu toate apărările la mat](../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java). [AiCalibrationObservationTest](../../../atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservationTest.java) păstrează contractul indiciului indisponibil cu mock, fără să fixeze un defect de motor sau să schimbe admiterea în corpusul de învățare. Pierderea inițială din `training-051` și predarea planului de pioni sunt acum protejate prin componente portabile și partide de conversie. Păstrează separat cele cinci înfrângeri din ligă și problemele materiale rămase. Izolează următorul prim defect confirmat independent din linia completă nativă/indiciu/analiză, păstrând toate etapele acceptate și matele cu apărări libere înaintea unui nou duel. [Lucru deschis](../../feedback/README.md).
 
@@ -111,7 +144,7 @@ Candidații anteriori care alegeau Rc8+ dar pierdeau finalul rămân probe respi
 Acestea sunt partide de conversie, nu perechi din deschideri sau ΔElo măsurat al candidatului.
 Evaluarea afișată și clasificarea analizei rămân obiective de calitate independente, deschise.
 
-Studiul este `C:\work\sah\.studii\experiments\2026-11-20-hard-rook-defense\README.md`.
+Studiul este `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-rook-defense/README.md`.
 Oracolul rece legat de sursă clasifică toate continuările oferite de indiciu și analiză, nu
 doar prima mutare. Recepțiile originale își păstrează producătorii când testăm cod ulterior.
 

@@ -2,14 +2,36 @@
 
 [Strategia de testare](../../README.md) · [Priorități Hard deschise](../../../feedback/hard.md) · [Protocol A/B](../../hard-ab-elo.md)
 
-
-Numărătorile traseelor aparțin catalogului anterior curării. [Corecția training-060](../puzzles/training-060-curation.md) păstrează ID/cheie, dar verifică o linie mai lungă. Nu recalificați numerele vechi ca măsurare nouă sau progres al motorului.
-
 ## Scop și limite
+
+```mermaid
+flowchart LR
+    A["Profiluri înghețate"] -->|joacă| B
+    B["Perechi cu inversare"] -->|rejoacă| C
+    C["Rezultate încheiate"] -->|estimează| D["Interval pe familii"]
+```
+
+<details>
+<summary><strong>Legendă — Reperul cu trei profiluri</strong></summary>
+
+- Fiecare profil joacă ambele culori contra aceluiași reper configurat.
+- Partidele încheiate determină valoarea centrală.
+- Partidele neterminate rămân vizibile în limitele de sensibilitate.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [AiProfileRatingTest](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java)
+- [AiProfileEvidence](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java)
+- [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
+
+</details>
 
 Măsoară Basic, Advanced și Hard independent de furnizorul de coaching. O măsurare validă poate arăta un jucător slab; rejucarea corectă a dovezilor nu înseamnă că toate puzzle-urile, PV-urile ori cererile de coaching au trecut. Este măsurare JVM offline, fără calificare browser, Android, APK sau release.
 
-Înghețarea curentă este `3389013a9062a41fcc0ae85717bbdbd67012760e`. Oponentul public este `LEGACY`. Sursa de producție, politicile și clasele compilate sunt fixate înaintea jocului. H3 comun este exclus din contorul `LEGACY_EXTRA`. Politica adaptivă admite până la 200k noduri suplimentare; căutările din repertoriu ori încheiate devreme pot consuma mai puțin. Nu descrie fiecare decizie drept 44k sau 200k.
+Lotul păstrat folosește sursa `3389013a9062a41fcc0ae85717bbdbd67012760e`. Oponentul public este `LEGACY`. Sursa de producție, politicile și clasele compilate sunt fixate înaintea jocului. H3 comun este exclus din contorul `LEGACY_EXTRA`. Politica adaptivă admite până la 200k noduri suplimentare; căutările din repertoriu ori încheiate devreme pot consuma mai puțin. Nu descrie fiecare decizie drept 44k sau 200k.
 
 ## Plan înghețat
 
@@ -22,6 +44,11 @@ Măsoară Basic, Advanced și Hard independent de furnizorul de coaching. O măs
 Ancora este Stockfish 19 desktop. Profesorul este WASM Lite fixat, prin CLI Node și transportul produsului. Binarele, opțiunile și responsabilitățile sunt diferite. Proba nu califică adaptoarele Web sau Android. Indiciul lipsă nu schimbă alegerea Native.
 
 ## Rezultate măsurate
+
+Interpretează ratingurile și rezultatele pe catalog în raport cu sursa și ancora fixate mai sus.
+
+<details>
+<summary><strong>Ratinguri, sensibilitate și rezultate pe catalog</strong></summary>
 
 | Profil | Performanță pe partide încheiate | Anvelopă descriptivă 95% prin bootstrap de familii | V / R / Î / neterminate | Neterminate tratate toate ca înfrângeri…victorii |
 |---|---:|---:|---|---:|
@@ -39,7 +66,9 @@ Este un **reper nou**, nu Delta Elo măsurată pentru candidat ori dovadă de pr
 | Advanced | 1.114 | 1.067 | 1.977 |
 | Hard | 1.214 | 1.188 | 2.198 |
 
-Hard încheie toate cele 1.000 de exerciții de mat pe traseele scrise. Exercițiile materiale sunt complete **188/238**: tactică 87/100, antrenament 79/114 și mutare intermediară 22/24. Cincizeci rămân incomplete. Benchmarkul cheamă oponentul obișnuit înainte să citească verdictul quest-ului; nu oferă căutării obiectivul de mat, soluția sau apărarea următoare. Traseul integral valid aici acoperă apărarea scrisă în catalog, **nu orice apărare alternativă liberă**. Dovezile separate pe toate apărările își păstrează domeniul original în [Starea Hard](../hard-status.md).
+Hard încheie toate cele 1.000 de exerciții de mat pe traseele scrise. Exercițiile materiale sunt complete **188/238**: tactică 87/100, antrenament 79/114 și mutare intermediară 22/24. Cincizeci rămân incomplete. Numărătorile traseelor aparțin catalogului anterior curării. [Corecția training-060](../puzzles/training-060-curation.md) păstrează ID/cheie, dar verifică o linie mai lungă. Nu recalificați numerele vechi ca măsurare nouă sau progres al motorului. Benchmarkul cheamă oponentul obișnuit înainte să citească verdictul quest-ului; nu oferă căutării obiectivul de mat, soluția sau apărarea următoare. Traseul integral valid aici acoperă apărarea scrisă în catalog, **nu orice apărare alternativă liberă**. Dovezile separate pe toate apărările își păstrează domeniul original în [Starea Hard](../hard-status.md).
+
+</details>
 
 ## Eșecurile colectorului și continuarea tehnică
 
@@ -60,4 +89,4 @@ Patru dintre cele șase partide Lite au toate indiciile și analiza finală. Cel
 5. Generează rezultate ATF Extent originale separate pentru **integritatea măsurării**, contractele componentelor și **obiectivele de calitate**. PASS la importul dovezilor nu poate suprascrie o dovadă Native eșuată, review incomplet sau catalog nerezolvat.
 6. Actualizează ghidul proprietar și feedback-ul doar după verificarea rezultatelor originale și a rapoartelor. Calibrarea diagnostică nu declanșează APK și nu schimbă ratingul calificat din aplicație.
 
-Rădăcină constantă: `C:\work\sah`; colecția relativă curentă `.studii/native-measurement/`. README-ul indexează planul înghețat, eșecurile originale, continuările prefixului exact, rejucarea PGN independentă, registrele Native/puzzle, ratingurile, Extent original de componente și cele trei obiective de calitate explicit eșuate. Buildurile și rezultatele stau în afara repository-ului. Micul fixture fixat de contraexemple servește exclusiv testelor, nu este repertoriu runtime FEN–mutare.
+Rădăcină constantă: `SAH_STUDY_ROOT`; colecția relativă curentă `.studii/native-measurement/`. README-ul indexează planul înghețat, eșecurile originale, continuările prefixului exact, rejucarea PGN independentă, registrele Native/puzzle, ratingurile, Extent original de componente și cele trei obiective de calitate explicit eșuate. Buildurile și rezultatele stau în afara repository-ului. Micul fixture fixat de contraexemple servește exclusiv testelor, nu este repertoriu runtime FEN–mutare.

@@ -4,6 +4,30 @@
 
 ## Identificarea reperului real
 
+```mermaid
+flowchart LR
+    A["Referință fixată"] -->|motivează| B
+    B["O singură ipoteză"] -->|testează| C
+    C["Probă cu buget egal"] -->|califică| D["Transfer independent"]
+```
+
+<details>
+<summary><strong>Legendă — De la referință la probă</strong></summary>
+
+- Înregistrează binarul Stockfish, rețeaua și setările folositoare comparației.
+- Schimbă un singur mecanism și compară ferestre complete cu martori.
+- Promovarea cere o familie independentă de evaluare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
+- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+
+</details>
+
 Analiza Chess Lab folosește Stockfish.js 19.0.1, sursa 0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6 și rețeaua NNUE Lite. Lite micșorează evaluatorul/rețeaua, fără a transforma motorul într-un simplu contor material. Compromisul este descris în [README-ul upstream fixat](https://github.com/nmrugg/stockfish.js/blob/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6/README.md). Identitatea și opțiunile Chess Lab apar în [contractul integrării](../../../../web/stockfish.md).
 
 Nu confundați analiza cu [ancora ratingului](../calibration/current-profile-calibration.md): analiza cere 200k fără limitare de forță, ancora desktop 6k cu UCI_LimitStrength=true/UCI_Elo=1500. Victoria asupra ancorei slăbite nu implică egalitate cu Lite nelimitat. [Opțiuni upstream](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html).
@@ -32,7 +56,7 @@ Focusul consumat păstrează **17 chei, 13 trasee, opt recuperări și 056/091/0
 
 Trec **27/27 componente**, inclusiv limite negative, întreruperi, minimax și continuări. Basic/Advanced identice pe **26 contexte/52 apeluri**. Controalele se suprapun; nu sunt acoperire unică agregată, transfer nou, viteză serială sau Elo. Transferul cu mecanism activ și calificarea de joc sunt porți separate.
 
-Rădăcină C:\work\sah, .studii/selective-repair/: bound-extension.json, output/bound-grade.json, bound-catalog-grade.json, bound-regression.html. Se păstrează logurile/snapshoturile originale. Trei metode reluate corectează etichete moștenite: întrebarea cu limită nu este două scoruri exacte. Campania de 100 perechi a folosit veto-ul anterior, nu acest prototip.
+Rădăcină `SAH_STUDY_ROOT`, .studii/selective-repair/: bound-extension.json, output/bound-grade.json, bound-catalog-grade.json, bound-regression.html. Se păstrează logurile/snapshoturile originale. Trei metode reluate corectează etichete moștenite: întrebarea cu limită nu este două scoruri exacte. Campania de 100 perechi a folosit veto-ul anterior, nu acest prototip.
 
 Un experiment ulterior poate compara modelul Native antrenat cu un evaluator NNUE mic compatibil și atribuit. Căutarea rămâne independentă de mutările profesorului live. Fixați rețeaua/trăsăturile, comparați actualizările incrementale cu reconstruirea și guvernați unitățile/perspectiva/matul. Datele de preantrenare necunoscute nu devin set independent doar prin excluderea YAML local.
 
@@ -47,9 +71,16 @@ Catalogul complet este acum regresie consumată. Cereți cazuri noi cu activare 
 Aceasta este o direcție de cercetare cu un prototip măsurat, nu un model nou antrenat sau motor promovat. Lite deține analiza; Basic/Advanced/Hard rămân adversari Native independenți.
 ## Istoricul mutărilor liniștite A/B · 2026-12-03
 
+Candidatul cu istoric pentru mutări liniștite a fost respins la verificarea tactică. Păstrează cele două cazuri prioritare ca martori.
+
+<details>
+<summary><strong>Configurația experimentului și verdictul</strong></summary>
+
 Experimentul a penalizat alternativele liniștite deja căutate înainte ca altă mutare liniștită să provoace tăierea nodului. A adaptat [ideea de istoric din căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp) la istoricul Java din fiecare decizie. Ambele variante au păstrat evaluatorul, orizontul și capacitatea cache-ului. Proba fixă a folosit 44.000 de noduri suplimentare în ambele variante. Cele trei diagnostice au rulat și cu politica adaptivă publicată, cu 100.000 de noduri suplimentare de bază și maximum 200.000.
 
 - Pe 24 de poziții generate din 12 familii rezervate, B a schimbat o mutare. În Nimzo-Indiană, `Nf3` a îmbunătățit scorul așteptat de Stockfish cu 72,5‰ față de `dxe4` la adâncimea 16. Celelalte 23 de alegeri coincid. Toate cele 60 de observații pereche Basic/Advanced păstrează mutarea, adâncimea, nodurile suplimentare și liniile returnate.
 - `…e6` în Indiana regelui și `…Re8+` în Scoțiană au rămas ratate la ambele bugete. Stockfish 19 le-a confirmat ca primă alegere liberă la adâncimile 16 și 18. În Ruy Lopez, repertoriul Native furnizează `c3`, iar eroarea replicii comparate aparține fluxului separat de indicii.
 - Trasarea live a ajuns la `…e6` la H5 și i-a limitat scorul sub `…Bd7`. La 44k, `…Re8+` a intrat în H6, dar căutarea s-a oprit în ramura ei. Trasarea live a terminat acea ramură sub `…dxc3`. Probele izolate cu fereastră completă ale reperului au clasat tot mai jos rădăcina Stockfish la H6: −250 față de −238 pentru `…e6` / `…Bd7` și −335 față de −20 pentru `…Re8+` / `…dxc3`. Sunt scoruri Native la un orizont diagnostic. Ordonarea singură nu poate schimba preferința acestor comparații complete.
 - **Respins la verificarea priorităților.** Câștigul dintr-o singură poziție nu a recuperat niciun caz prioritar. Delta Elo rămâne `NOT_MEASURED`. Extent original, trasările, UCI, scorurile și planul sigilat sunt în `SAH_STUDY_ROOT/studii/2026-12-03-hard-quiet-history/README.md`.
+
+</details>

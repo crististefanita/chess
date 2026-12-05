@@ -4,6 +4,30 @@
 
 ## Pe scurt
 
+```mermaid
+flowchart LR
+    A["Cazuri de material"] -->|izolează| B
+    B["O schimbare pe copie"] -->|evaluează| C
+    C["Orizont Stockfish comun"] -->|respinge| D["Poartă de calitate"]
+```
+
+<details>
+<summary><strong>Legendă — Compararea continuărilor</strong></summary>
+
+- Cele șase copii păstrează același lot de diagnostic deja inspectat.
+- Oracolul separă rezultatul greșit de o cheie de catalog diferită.
+- Poarta protejează alegerile acceptate anterior.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java)
+- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+
+</details>
+
 Șase copii, inclusiv reperul, pornesc din main `cda04af9388707b3533d5cb487e5f2ccbfa8e5f5`. Lotul de descoperire conține **26 de exerciții materiale consumate** unde reperul acceptă prima cheie, dar ulterior părăsește traseul scris. Nu este lot independent nou. Fiecare copie joacă și toate cele 1.238 de trasee scrise, fără soluție înaintea deciziei efective.
 
 Niciun oponent experimental nu este promovat. Acordul primei mutări, traseul complet, WDL estimat independent, conversia până la rezultat și Delta Elo în perechi sunt rezultate diferite. Păstrarea unui șir sursă nu dovedește șah bun; nici repararea a zece șiruri alese nu dovedește forță generală.
@@ -27,6 +51,11 @@ Schimbarea orizontului terminal configurat schimbă și locul unde acționează 
 
 ## Comparația Stockfish și corecția ceasului
 
+Potrivește ceasul fără progres și istoricul complet înainte de a compara verdictele motoarelor.
+
+<details>
+<summary><strong>Comparația originală și corecția ceasului</strong></summary>
+
 Stockfish 19 desktop fixat, fără limitare de forță, compară jocul liber, alegerile Native efective și referința scrisă la H17/H19 complete. Fiecare fază pornește rece, cu un fir, hash 32 MiB și plafon de siguranță declarat de zece milioane de noduri. Orizontul neterminat nu furnizează scor final. Profesorul Lite al produsului este furnizor separat.
 
 Șase comparații inițiale au folosit ceasul nenul al originii din catalog, în timp ce partida Native compusă își resetase ceasul liniștit. Grupurile sunt înlocuite și păstrate. Fazele corectate folosesc istoricul și ceasul Native efectiv; componentele resping originea necorectată. Studiul păstrează **256 de faze raw ale profesorului**, inclusiv probele înlocuite. Comparațiile țintă calificate folosesc 172 de faze; investigația separată de regresie folosește 48. Fixture-ul portabil țintă păstrează cele 156 de faze liber/reper/referință necesare celor 26 de cazuri.
@@ -41,6 +70,8 @@ Stockfish 19 desktop fixat, fără limitare de forță, compară jocul liber, al
 | Rejucare selectivă | 12 | 361,88 | 302.160 |
 
 „Mare” înseamnă pierdere de minimum 150‰ la ambele orizonturi complete. Sunt estimări Stockfish pe poziții consumate, nu dovezi tablebase sau partide convertite. H8 are un semnal local real, dar pierde martori protejați și douăsprezece trasee complete în altă parte. Consumul mai mic al variantei de frontieră nu califică optimizarea cât pierde invazia turnului. Timpii concurenți nu stabilesc performanță serială controlată.
+
+</details>
 
 ## Regresie reală și referință curriculară nepotrivită
 
@@ -74,4 +105,4 @@ Toate cele cinci porți experimentale de promovare eșuează. Nu a început o ca
 
 Planul distinge informația exactă/limitată din [implementarea căutării Stockfish](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp) și testarea pereche din [metodologia statistică Fishtest](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html). Sursele justifică verificarea mecanismelor și păstrarea dependenței perechilor; nu certifică implementarea locală și nu prezic câștigul.
 
-Rădăcină dovezi: `C:\work\sah`; colecția relativă curentă `.studii/hard-continuations/`. README-ul indexează Extent ATF original, copiile înghețate, registrele Native, fazele corectate ale profesorului, clasificarea regresiilor și promovarea explicit blocată. Nu se pretinde calificare Android, browser, APK sau release.
+Rădăcină dovezi: `SAH_STUDY_ROOT`; colecția relativă curentă `.studii/hard-continuations/`. README-ul indexează Extent ATF original, copiile înghețate, registrele Native, fazele corectate ale profesorului, clasificarea regresiilor și promovarea explicit blocată. Nu se pretinde calificare Android, browser, APK sau release.

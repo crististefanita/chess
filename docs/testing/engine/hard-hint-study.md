@@ -2,13 +2,38 @@
 
 ## Pe scurt
 
+```mermaid
+flowchart LR
+    A["Același checkpoint"] -->|înregistrează| B
+    B["Mutare, indiciu, bară"] -->|compară| C
+    C["Rădăcini libere și fixe"] -->|raportează| D["Verdicte distincte"]
+```
+
+<details>
+<summary><strong>Legendă — Trei fluxuri de dovezi</strong></summary>
+
+- Mutarea nativă, indiciul public și estimarea barei sunt observații distincte.
+- Oracolul compară același istoric la H17 și H19.
+- Integritatea, indiciile și analiza partidei au verdicte distincte.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [HardHintAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
+- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- [HardHintStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
+
+</details>
+
 - **Captură.** `HardHintAuditedGame` cere decizia Hard efectivă, indiciul public și estimarea afișată înaintea fiecărei mutări, inclusiv în prefix și la mutarea adversarului. Inspectarea repetată reutilizează aceeași recepție.
 - **Oracol.** Stockfish 19 evaluează istoricul complet la H17 și H19, cu replicile adverse libere. Comenzile și răspunsurile UCI brute rămân într-un singur JSONL legat de sursă.
 - **Verdicte.** Integritatea dovezilor și calitatea șahului sunt metode benchmark separate. Un audit valid trebuie să raporteze totuși sugestiile inexacte ca eșec de calitate. [Publicator](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
 
 ## Captura pereche
 
-Hard nativ păstrează alocația configurată de 100k–200k noduri suplimentare; căutarea H3 inițială nu intră în acel contor. Indiciul are totalul său independent de 200k, cu căutarea inițială, frontiera tactică și comparația incluse. Bara folosește estimarea proprie. Niciun scor nativ în centipioni nu este scor Stockfish sau probabilitate calibrată de victorie. [Politici](../../board/ai-quality.md)
+Hard nativ păstrează alocația configurată de 100k–200k noduri suplimentare; căutarea H3 inițială nu intră în acel contor. Căutarea obișnuită a indiciului nativ are propriul plafon de 200k de noduri pentru căutarea inițială, frontiera tactică și comparație. Dovada tactică are contor și plafon proprii. Bara folosește estimarea proprie. Niciun scor nativ în centipioni nu este scor Stockfish sau probabilitate calibrată de victorie. [Politici](../../board/ai-quality.md)
 
 Recepția păstrează checkpoint-ul, FEN-ul, culoarea, contoarele, drepturile, PV-urile native efective, toate indiciile oferite, candidații diagnostici, orizonturile selectat și inițial, nodurile și estimarea afișată pentru alb. Sugestia publică poate diferi de alegerea nativă. O altă mutare legală a adversarului își păstrează identitatea; nu eticheta sugestia drept mutare jucată.
 

@@ -2,13 +2,39 @@
 
 ## Pe scurt
 
+```mermaid
+flowchart LR
+    A["Plan înghețat"] -->|selectează| B
+    B["Poziție și buget"] -->|caută| C
+    C["Variante oferite"] -->|consemnează| D
+    D["Jurnal verificat"] -->|evaluează| E["Oracol cu cache gol"]
+```
+
+<details>
+<summary><strong>Legendă — Colectarea indiciilor</strong></summary>
+
+- Grila de poziții identice izolează fiecare buget cerut.
+- Jurnalul identifică rangul oferit și alternativa folosită.
+- Stockfish evaluează alegerile după rejucarea legală.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [HintAuditSessionTest](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
+- [HintTransferRegressionTest](../../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
+- [HintFrontierTest](../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+
+</details>
+
 - **Scop.** Urmărim o partidă scurtă decizie cu decizie, păstrăm fiecare indiciu oferit și replicile adverse și comparăm bugetele din poziții identice. Colecția este diagnostică, fără estimare Elo.
 - **Responsabilitate.** `HintAuditPolicy` și `HintAuditSession` din teste consumă motorul real printr-un singur apel plafonat pentru fiecare decizie. Nu antrenează și nu configurează adversarul live.
 - **Verificări.** `HintAuditSessionTest` acoperă integritatea recepțiilor cu mock-uri. Metoda sa cu etichetă separată de benchmark creează colecția reală și raportul Extent auditabil. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracte](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
 
 ## Rularea unei colecții reale
 
-Folosiți un checkout extern curat și un director nou de ieșire în `C:\work\sah`.
+Folosiți un checkout extern curat și un director nou de ieșire în `SAH_STUDY_ROOT`.
 Păstrați fișierul Extent lângă directorul datelor brute. ID-ul rulării, commit-ul
 sursă și amprenta motorului trebuie să identifice sursa și clasele calificate.
 Păstrați manifestul surselor și claselor înainte și după generare. O etichetă
@@ -36,7 +62,7 @@ mock-uri fără Stockfish sau emulator.
 
 YAML-ul versionat declară prefixe scurte de Siciliană, Caro–Kann și Italiană,
 opt decizii planificate pe traseu, programe de 50.000, 100.000 și 200.000 de
-noduri și rangurile cerute 1, 2 și 3 ale indiciilor. Plafonul rămâne 200.000.
+noduri și rangurile cerute 1, 2 și 3 ale indiciilor. Plafonul căutării obișnuite este de 200.000 de noduri. Recepția validează separat plafonul dovezii tactice.
 Parserul respinge programele goale, câmpurile necunoscute, starturile ilegale,
 ID-urile duplicate și valorile în afara limitelor declarate.
 

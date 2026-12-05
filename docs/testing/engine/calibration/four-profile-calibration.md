@@ -4,6 +4,31 @@
 
 ## Ce măsurăm
 
+```mermaid
+flowchart LR
+    A["Patru profiluri"] -->|folosește| B
+    B["Starturi înghețate"] -->|confruntă| C
+    C["Reper Stockfish propriu"] -->|auditează| D["Replay și verdict"]
+```
+
+<details>
+<summary><strong>Legendă — Comparația celor patru profiluri</strong></summary>
+
+- Reperul configurat diferă între Native și Lite.
+- Replay-ul offline leagă deciziile de sursă și start.
+- Un eșantion saturat are estimare nefinită.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
+- [FourProfileEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java)
+- [FourProfileQualityGoalsTest](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java)
+
+</details>
+
 Opțiunile produsului sunt **Basic**, **Advanced**, **Hard** și **Stockfish Lite**. Primele trei folosesc adversarul Java Native. Lite folosește repertoriul Hard, apoi motorul WASM fixat: 200.000 de noduri solicitate, un fir, hash 32 MiB și MultiPV 1. Identitatea STOCKFISH_LITE se păstrează separat de dificultatea istorică HARD. Analiza calculată păstrează politica MultiPV 3.
 
 Colectorul offline este [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java). [Suita de calibrare](../../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) combină matematica ratingului, controalele negative, catalogul și aserțiunile Node originale importate în Extent. Nu execută Android sau randare în browser.
@@ -21,7 +46,7 @@ Colecția Lite inițială MultiPV 3 a expus o eroare de rutare și este exclusă
 
 ## Reluare și dovezi
 
-SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](../puzzles/learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern. Colecția păstrează ratings.json, registrele și PGN-urile, încercările tuturor problemelor și Extent. Ghidul deține metoda; rezultatele și obiectivele deschise rămân în colecție și feedback.
+Configurează `SAH_STUDY_ROOT` cu directorul extern al studiilor. Urmați [contractul admiterii în arhivă](../puzzles/learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern. Colecția păstrează ratings.json, registrele și PGN-urile, încercările tuturor problemelor și Extent. Ghidul deține metoda; rezultatele și obiectivele deschise rămân în colecție și feedback.
 
 Rulați suita după colectare:
 
@@ -39,9 +64,14 @@ Pregătiți buildul extern și classpathul documentat. league, puzzles și summa
 
 Importul respinge octeți modificați, rulări străine și faze străine cu hash recalculat. Rejoacă mutările și rezultatele, apoi recalculează problemele și ratingul. PASS validează observațiile, nu rezolvarea tuturor problemelor, creșterea Elo sau randarea.
 
-Recalibrarea istorică 0.18.0 rămâne în `C:\work\sah\.studii\capture-profile\measurement`; folosește ancorele originale 1500/6k Native și 3190/4M Lite și nu se combină cu măsurarea 0.18.1.
+Recalibrarea istorică 0.18.0 rămâne în `SAH_STUDY_ROOT/.studii/capture-profile/measurement`; folosește ancorele originale 1500/6k Native și 3190/4M Lite și nu se combină cu măsurarea 0.18.1.
 
 ### Rularea sursei curente 0.18.1
+
+Lotul din ediția 0.18.1 este un reper fixat. Folosește selectorii de mai sus pentru o măsurare nouă.
+
+<details>
+<summary><strong>Lotul fixat și verificările ulterioare</strong></summary>
 
 Recalibrarea din 2026-12-01 folosește commitul publicat `17c402eed06f59a5c120376dbbd4b02c20092790`. Recepțiile brute, registrele puzzle, identitățile și rapoartele sunt în `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/README.md`. Lotul are 96 de partide: 12 familii de deschideri deja consultate, cu culori inversate pentru toate cele patru profiluri. Native joacă împotriva Stockfish 19 la UCI_Elo nominal 1500/6.000 noduri; Lite folosește WASM fixat la 200.000 noduri solicitate contra aceluiași executabil la 2600/6.000 noduri. Sunt ancore relative distincte, nu o scară Elo umană comună.
 
@@ -70,6 +100,8 @@ Cele 17 divergențe Lite au fost redate cu Stockfish 19, FEN și prefix exacte, 
 [`FourProfileCalibrationSuite`](../../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) a trecut 69 verificări, fără eșecuri/erori, cu 2 probe native opționale omise. A redat cele 96 de istorii și recalculat puzzle-urile/ratingurile. Matricea separată `SAH_STUDY_ROOT/.studii/four-profile-source-run-20261201/reports/current-main-regressions.html` consemnează șapte aserțiuni deschise în Indiana regelui, Scoțiană, Ruy Lopez și navigarea analizei; 18 aserțiuni de documentație au trecut. Insetul titlului este reparat prin politica comună și `NavigationGovernanceTest`, dar matricea completă nu a fost rerulată. Maven implicit rulează componente/guvernanță; benchmarkurile externe sunt activate explicit în `ChessBenchmarkSuite`. Cele 23 de verificări finale sunt în `reports/final-documentation-governance.html` din aceeași colecție. Suita JVM amplă a fost oprită la poarta UI și nu constituie PASS complet.
 
 O probă cu toate rezultatele câștigate sau pierdute nu are estimare maxim-verosimilă finită; păstrați ieșirea matematică brută, dar marcați ratingul indisponibil. Loturile viitoare cer pilot separat, ancoră și criteriu de neterminare fixate înainte de rezultate.
+
+</details>
 
 ## Recalibrarea separată a ancorei
 

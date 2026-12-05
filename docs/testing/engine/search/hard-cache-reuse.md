@@ -4,6 +4,30 @@
 
 ## Domeniu și contractul cache-ului
 
+```mermaid
+flowchart LR
+    A["O decizie Hard"] -->|fixează| B
+    B["Cheie și adâncime"] -->|stochează| C
+    C["Valoare sau limită"] -->|reutilizează| D["Reutilizare taxată"]
+```
+
+<details>
+<summary><strong>Legendă — Reutilizarea în cadrul deciziei</strong></summary>
+
+- Contextul include istoricul, adâncimea rămasă și semantica frontierei.
+- Folosește valoarea exactă sau limita suficientă pentru fereastra cerută.
+- Fiecare recitire vizitată se taxează.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [HintFrontierTest](../../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+- [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
+
+</details>
+
 Copilul extern extinde comparația cu limite tipizate printr-un LRU comun de **22.000 de intrări**, între căutarea obișnuită și confirmările aceleiași decizii Hard. hard-search-reuse.yaml activează/dezactivează reutilizarea în același cod compilat; bugetul, evaluatorul și repertoriul sunt fixe. Basic/Advanced nu folosesc tabelul.
 
 Proprietarul păstrează rădăcina, istoricul complet, ceasul, repetițiile și contextul de deschidere. Tabelul expiră după decizie; nu există reutilizare globală, între jocuri sau după mutarea următoare. Acestea cer contracte distincte pentru istoric și distanța la mat.
@@ -34,7 +58,7 @@ Prima lansare pereche a fost oprită înaintea reglajului: două rezultate și p
 
 ## Audit și decizia rămasă
 
-Rădăcina este C:\work\sah, colecția .studii/cache-reuse/. cache-plan-v1/v2.json fixează intrările; output/catalog-grade.json, transfer-grade.json, changed-grade.json și cost-grade.json păstrează observațiile. admission-v2.json separă controalele reale de moștenire și păstrează regresia moderată. Campania abandonată, eroarea FEN și defectul inițial de memorie rămân vizibile.
+Rădăcina este `SAH_STUDY_ROOT`, colecția .studii/cache-reuse/. cache-plan-v1/v2.json fixează intrările; output/catalog-grade.json, transfer-grade.json, changed-grade.json și cost-grade.json păstrează observațiile. admission-v2.json separă controalele reale de moștenire și păstrează regresia moderată. Campania abandonată, eroarea FEN și defectul inițial de memorie rămân vizibile.
 
 Rularea este închisă la 100 de jocuri, sub cele 100 de perechi/200 planificate. Comparatorul rămâne părintele cu limite tipizate și cache dezactivat. Nu estimăm ΔElo din prefixul asimetric, nu moștenim Elo-ul altui copil și nu calificăm Android. Registrele fără indicii Lite și analiză finală sunt excluse din învățare. O cohortă nouă cere autorizare explicită.
 

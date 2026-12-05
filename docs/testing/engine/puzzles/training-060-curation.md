@@ -4,6 +4,31 @@
 
 ## Comportament corectat
 
+```mermaid
+flowchart LR
+    A["Lecție originală"] -->|extinde| B
+    B["Extensie revizuită"] -->|auditează| C
+    C["Replay H17/H19"] -->|confirmă| D
+    D["Rezultat final Syzygy"] -->|protejează| E["Teste de migrare"]
+```
+
+<details>
+<summary><strong>Legendă — Dovezile lecției</strong></summary>
+
+- Prefixul original, ID-ul și cheia rămân legate de lecție.
+- Stockfish evaluează pas cu pas continuarea publicată.
+- Rezultatul Syzygy exact acoperă poziția finală cu șase piese.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java)
+- [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java)
+
+</details>
+
 training-060 păstrează ID-ul, FEN-ul, cheia Kxf2, poziția în dificultate și recompensele salvate. Vechiul final de trei semimutări Kxg2 pierde conform comparațiilor H17/H19 păstrate. Corecția folosește soluția Lichess originală de șapte semimutări, Kxf2 b5 e4 b6 e3 b7 e2, apoi o extensie Chess Lab de douăzeci de semimutări verificată separat; extensia nu este atribuită Lichess.
 
 Ambele tabere promovează. Promovarea albului inversează temporar materialul; cea neagră restaurează doar un pion. Lecția continuă în finalul de dame până la ...Kg3 și **+200 cp material real**, păstrat după orice replică albă legală imediată, cu jocul încă activ. Obiectivul general material închis rămâne.
@@ -20,11 +45,18 @@ hard-lessons/training-060-payoff-proof.json păstrează planul, motorul, istoric
 
 ## Confirmarea exactă a poziției finale
 
+Syzygy confirmă rezultatul poziției finale cu șase piese pentru toate apărările legale. DTZ măsoară distanța până la resetarea contorului.
+
+<details>
+<summary><strong>Poziția finală exactă și continuarea verificată</strong></summary>
+
 Reluarea independentă ajunge la FEN cu șase piese 8/8/8/K3p3/4q2p/6k1/3Q4/8 w - - 4 50. [API Lichess Syzygy](https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2FK3p3%2F4q2p%2F6k1%2F3Q4%2F8%20w%20-%20-%204%2050) răspunde **loss pentru alb**, dtz=-8, precise_dtz=-8, dtm=-58. Toate cele 25 mutări albe duc la win pentru negru. Prima apărare optimă DTZ este Qc3+. Ceasul de patru semimutări permite evenimentul de resetare; nu este blessed loss.
 
 [Contractul API](https://github.com/lichess-org/lila-tablebase#http-api) separă DTZ de distanța la mat. Linia DTZ se reia independent în 22 semimutări legale până la mat negru; resetarea este la opt, ceas maxim unsprezece. Nu pretinde mat forțat în 22 contra apărării optime pentru distanța la mat.
 
 hard-lessons/training-060-final-syzygy.json fixează semantic răspunsul și contextul. [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java) adaugă două componente pentru FEN/ceasuri, inventarul legal, categorie/DTZ, LF/CRLF și negative cu FEN/categorie/distanță schimbate. Confirmă doar poziția finală cu șase piese; cursa anterioară păstrează domeniul H17/H19. Nu implică tablebase inițial sau Elo.
+
+</details>
 
 ## Contracte de componente și upgrade
 
@@ -38,4 +70,4 @@ hard-lessons/training-060-final-syzygy.json fixează semantic răspunsul și con
 
 Catalogul material complet verifică toate liniile cu pragul +200 existent și dovezile independente ale cheii la orizont scurt. Nu schimbă căutarea adversarului, furnizorul analizei, obiectivul global, punctajul sau numărul problemelor.
 
-Rădăcină C:\work\sah, colecție .studii/cache-reuse/. curriculum-evidence/ păstrează descoperirea/profesorul înghețat; curriculum-build/ păstrează buildurile JVM, reproducerea roșie și Extent corectat. APK, browser și Android sunt în afara acestei curări.
+Rădăcină `SAH_STUDY_ROOT`, colecție .studii/cache-reuse/. curriculum-evidence/ păstrează descoperirea/profesorul înghețat; curriculum-build/ păstrează buildurile JVM, reproducerea roșie și Extent corectat. APK, browser și Android sunt în afara acestei curări.

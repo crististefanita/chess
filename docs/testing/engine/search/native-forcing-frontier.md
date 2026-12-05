@@ -4,6 +4,30 @@
 
 ## Domeniu
 
+```mermaid
+flowchart LR
+    A["Frunză în șah"] -->|deschide| B
+    B["Toate ieșirile legale"] -->|taxează| C
+    C["Buget comun"] -->|verifică| D["Porți de calificare"]
+```
+
+<details>
+<summary><strong>Legendă — Închiderea frontierei în șah</strong></summary>
+
+- Verifică toate ieșirile legale cât timp continuă șahul.
+- Epuizarea bugetului lasă iterația incompletă.
+- O corecție locală trece și prin catalog, și prin verificarea transferului.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [NativeFrontierRegressionTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java)
+- [HintFrontierTest](../../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+
+</details>
+
 Oponentul public rămâne `LEGACY`. Reperul experimental este `c396c32`; integrarea testelor și documentației folosește separat main curent. Stockfish Lite deține indiciile produsului, bara și review-ul. Aici nu construim APK.
 
 Candidatul închide frunza în șah prin toate evaziunile legale, recursiv cât timp șahul continuă. Vizitele consumă aceeași rezervă adaptivă de 100k–200k noduri suplimentare; epuizarea bugetului sau limitei de siguranță întrerupe iterația. Închiderea acoperă șahul, nu întreaga liniștire cu capturi. Componentele verifică cache gol/încălzit/dezactivat, ferestre înguste/complete, întreruperea și un sacrificiu corect de damă.
@@ -46,6 +70,6 @@ Deciziile training-021 respinse termină H6 cu buget disponibil: epuizarea nodur
 
 ## Dovezi
 
-Rădăcină constantă: `C:\work\sah`; studiu relativ `.studii/native-frontier/`. Indexul leagă Extent original, manifestele, registrele Native și fazele profesorului. ID-urile de asociere ale profesorului sunt posthoc, nu ID-urile originale ale execuției Native. Contextele consumate și reflexiile nu sunt familii independente noi.
+Rădăcină constantă: `SAH_STUDY_ROOT`; studiu relativ `.studii/native-frontier/`. Indexul leagă Extent original, manifestele, registrele Native și fazele profesorului. ID-urile de asociere ale profesorului sunt posthoc, nu ID-urile originale ale execuției Native. Contextele consumate și reflexiile nu sunt familii independente noi.
 
 Nu s-a jucat niciun duel încheiat: **Delta Elo = NOT_MEASURED**. Candidații respinși rămân externi; fixture-urile calificate de regresie și documentația se pot integra independent.

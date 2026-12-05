@@ -4,6 +4,30 @@
 
 ## Rezultat și domeniu
 
+```mermaid
+flowchart LR
+    A["Părinte și alternativă"] -->|compară| B
+    B["Fereastră completă"] -->|confirmă| C
+    C["Confirmare separată"] -->|publică| D["Alegere în buget"]
+```
+
+<details>
+<summary><strong>Legendă — Veto cu confirmare separată</strong></summary>
+
+- Fereastra completă trebuie închisă înainte să favorizeze părintele.
+- Veto-ul cere o comparație separată care susține aceeași direcție.
+- Ambele dovezi consumă din plafonul experimental.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [NativeSelectedWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java)
+- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java)
+
+</details>
+
 Copilul extern veto repară training-056/091/096 și păstrează cele opt chei recuperate. Pe cele 1.238 trasee **înghețate înaintea corecției training-060**, obține **1.222 chei / 1.193 trasee**, față de main **1.214/1.188** și primul selectiv **1.222/1.190**. Nicio cheie acceptată nu se pierde. Cele trei trasee strict pierdute sunt alternativele sănătoase tactic-003/training-040 și vechiul final otrăvit training-060. [Corecția curriculumului](../puzzles/training-060-curation.md) închide separat defectul; nu recalifică retrospectiv măsurarea înghețată.
 
 Catalogul consumat este separat de meciul **100 perechi/200 jocuri** de mai jos. Niciun rezultat nu dovedește toate apărările sau promovează automat motorul. Selectorul runtime main rămâne neschimbat până la integrare explicită.
@@ -50,6 +74,11 @@ Driverul profesorului avea formulare moștenită despre studiu consumat. Recepț
 
 ## Măsurare pereche fixată
 
+Măsurarea pereche include profilul experimental 3M. Aplică criteriile de promovare acestui lot și buget.
+
+<details>
+<summary><strong>Măsurarea pereche și incertitudinea</strong></summary>
+
 Campania a încheiat **100 starturi cu ambele culori, 200 jocuri Native reale**. chess.js a rejucat toate pozițiile și rezultatele/cazurile plafonate: zero erori de audit. Copilul are **140 victorii, 18 remize, 37 înfrângeri, 5 neterminate** contra main înghețat. Neterminata nu devine remiză.
 
 ΔElo doar pe rezultate încheiate este **+204,17**, IC bootstrap pe perechi 95% **+136,97…+260,49**, 20.000 reeșantionări cu seed declarat. Sensibilitatea neterminatelor: **+186,25…+209,91**; interval conservator suplimentar **+77,11…+393,21**. Mijlocul cenzurat **+197,87** este descriptiv. Familiile înrudite limitează extrapolarea. Nu adăugați diferența la o ancoră veche ca rating absolut recalibrat.
@@ -69,6 +98,8 @@ output/extent.html păstrează brațele eșuate și meciul reușit; nu este prom
 
 Copilul cu limite tipizate **nu a jucat**. Alegerile identice și economia de noduri nu moștenesc ΔElo. Transferul cu mecanism activ și compatibilitatea politicii implicite rămân deschise. Corecția training-060 este distinctă.
 
+</details>
+
 ## Contracte de componente și dovezi
 
 - NativeContinuationRouteTest face apeluri reale în trei istorice: main trece, vechiul selectiv pierde, coroboratul trece.
@@ -78,6 +109,6 @@ Copilul cu limite tipizate **nu a jucat**. Alegerile identice și economia de no
 - StudyFenContractTest păstrează ținta standard FEN de dublu pas chiar fără en passant legal. Mismatchul inițial al normalizării chess.js și tentativa eșuată sunt păstrate; FEN-ul derivat din istoric verifică toate șase câmpurile.
 - Se păstrează controalele de sursă, istoric, ceas, profesor brut, raport și răspuns fals de referință. Testele eșuate și cataloagele oprite rămân vizibile.
 
-Rădăcină C:\work\sah; colecție .studii/selective-repair/. README indexează rețetele, componentele originale, profesorul, registrele, eșecurile și legăturile rezultatelor. Timpii concurenți sunt diagnostici; nu pretindem viteză serială generală, Android, APK sau release.
+Rădăcină `SAH_STUDY_ROOT`; colecție .studii/selective-repair/. README indexează rețetele, componentele originale, profesorul, registrele, eșecurile și legăturile rezultatelor. Timpii concurenți sunt diagnostici; nu pretindem viteză serială generală, Android, APK sau release.
 
 Snapshoturile pornesc din 45b1196. Sync până la 008b7a9 schimbă doar MatchEvaluation/PuzzleChromeLayout în core; clasele și politicile Native comparate sunt identice. Recontrolați limita înainte de integrare; nu redenumiți un alt reper.

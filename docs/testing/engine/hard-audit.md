@@ -2,6 +2,32 @@
 
 ## Pe scurt
 
+```mermaid
+flowchart LR
+    A["Checkpoint curent"] -->|analizează| B
+    B["Decizie nativă"] -->|leagă| C
+    C["Recepție brută"] -->|rejoacă| D
+    D["Partidă rejucată"] -->|publică| E["Extent și Elo"]
+```
+
+<details>
+<summary><strong>Legendă — Recepția nativă</strong></summary>
+
+- Mutarea și căutarea provin din același apel.
+- O mutare legală consumă recepția. O mutare invalidă o lasă în așteptare.
+- Liga pereche estimează forța după rejucarea independentă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [HardAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java)
+- [HardMoveAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
+- [HardLeagueAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
+
+</details>
+
 Acest ghid păstrează contractele auditului Native. Analiza calculată nouă aparține [contractului Stockfish Lite](../../feedback/stockfish-web.md); jurnalele vechi își păstrează furnizorul, fără redenumirea indiciilor. [Procesul ordonat](../hard-progress.md) separă corectitudinea auditului, viteza și forța de joc.
 
 - **O singură căutare pe poziție.** `ChessMatch.analyzeBot(HARD)` întoarce mutarea aleasă și raportul aceleiași decizii native. `HardAuditedGame` păstrează recepția până când o mutare legală avansează checkpoint-ul.
@@ -41,7 +67,7 @@ Plafonul depinde de calea efectivă: repertoriul exact păstrează alocația exp
 
 ## Rularea și publicarea calibrării
 
-Construiește într-un spațiu extern din `C:\work\sah`, cu `TEMP`, `TMP` și directorul temporar JVM acolo. Îngheață sursa, configurarea și starturile pereche înainte de observarea rezultatelor. Generează o colecție nouă cu un producător care implementează contractul de recepție. Suita de componente nu pornește automat o ligă.
+Construiește într-un spațiu extern din `SAH_STUDY_ROOT`, cu `TEMP`, `TMP` și directorul temporar JVM acolo. Îngheață sursa, configurarea și starturile pereche înainte de observarea rezultatelor. Generează o colecție nouă cu un producător care implementează contractul de recepție. Suita de componente nu pornește automat o ligă.
 
 Rejucă independent PGN-ul SAN și recepțiile brute. Păstrează amprenta manifestului în afara colecției primite, apoi selectează explicit publicatorul benchmark din copia externă:
 

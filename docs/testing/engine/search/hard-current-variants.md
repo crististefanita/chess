@@ -2,6 +2,30 @@
 
 ## Pe scurt
 
+```mermaid
+flowchart LR
+    A["Părinte fixat"] -->|compară| B
+    B["Candidat și buget"] -->|verifică| C
+    C["Paritate și cost"] -->|califică| D["Poartă de forță"]
+```
+
+<details>
+<summary><strong>Legendă — Decizie și viteză</strong></summary>
+
+- Păstrează politica efectivă în timp ce schimbi mecanismul.
+- Aceleași alegeri și același consum pot demonstra o economie de implementare.
+- Creșterea forței cere poziții și partide independente.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [SearchKeyPackingTest](../../../../atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java)
+- [NativeHorizonGuardTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java)
+
+</details>
+
 [Protocol A/B și Elo](../../hard-ab-elo.md) · [Feedback curent](../../../feedback/hard.md)
 
 [Studiul ulterior al frontierei în șah](native-forcing-frontier.md) reproduce defectul frunzei, respinge alte două integrări și păstrează separat dovezile primei mutări și ale liniei complete. Rezultatele sale nu înlocuiesc domeniul acestui experiment de viteză înghețat.
@@ -50,10 +74,10 @@ O a doua probă permite liderului H4 să revină numai după comparația H6 comp
 
 `NativeHorizonGuardTest` protejează poziția și oglindirea pentru `training-012`. Fișierul `hard-lessons/visible-exchanges.yaml` este doar în resursele testelor: perechea schimb neterminat/sacrificiu de damă verificat guvernează viitoarea reparație și nu introduce mutări cunoscute în motor.
 
-Rădăcină externă: `C:\work\sah`; dosar relativ `.studii/native-hard-current/`. `README.md` descrie planul, `RESULTS.md` verdictul, iar `publication/comparison-v2.html` păstrează Extent cu aserțiunile originale importate, expected/actual/verdict, recepții Native, faze Stockfish și controale negative. Originalele componentelor sunt în `build/<copie>/initial/components.html`. Un import în raport nu este o nouă execuție de test.
+Rădăcină externă: `SAH_STUDY_ROOT`; dosar relativ `.studii/native-hard-current/`. `README.md` descrie planul, `RESULTS.md` verdictul, iar `publication/comparison-v2.html` păstrează Extent cu aserțiunile originale importate, expected/actual/verdict, recepții Native, faze Stockfish și controale negative. Originalele componentelor sunt în `build/<copie>/initial/components.html`. Un import în raport nu este o nouă execuție de test.
 
 Păstrează FAIL pentru A1/A2 și obiectivul B; nu ascunde aceste verdicturi în PASS-ul componentelor. JFR-ul original se păstrează în `profile/parent.jfr`; agregarea este reproductibilă prin citire în flux. Exportul JSON redundant al stivelor a fost eliminat.
 
 Trasarea deciziei complete Larsen confirmă două cauze succesive: oprirea adaptivă înaintea primei rădăcini H6 la 100k și veto-ul care păstrează `f3` după o comparație H6 completă la 500k, cu `Nd3` câștigător. Bugetul de 200k nu termină întreaga comparație. Probele de cost și corroborare au fost executate și respinse din motivele de mai sus. Prioritatea următoare este frontiera tactică demonstrată în `training-012`, cu sacrificiul corect drept contraexemplu, nu reluarea acelorași reglaje de rădăcină. A3 rămâne experimental după confirmarea de viteză nereușită; combinarea cu o schimbare de forță ar necesita un braț nou. `Delta Elo = NOT_MEASURED`. Stockfish Lite continuă să dețină ținta pentru toate indiciile, bara și analiza finală; APK/RAG aparțin proprietarului separat al livrării.
 
-Verificarea de dinaintea sync-ului ulterior, pe copia main fără A3, trece 75/75 componente și controale de guvernanță. Compatibilitatea arhivei este reparată fără schimbarea digestului istoric așteptat. Rezultatele, inclusiv experimentele FAIL, sunt indexate sub `C:\work\sah`, dosar relativ `.studii/native-hard-next/`.
+Verificarea de dinaintea sync-ului ulterior, pe copia main fără A3, trece 75/75 componente și controale de guvernanță. Compatibilitatea arhivei este reparată fără schimbarea digestului istoric așteptat. Rezultatele, inclusiv experimentele FAIL, sunt indexate sub `SAH_STUDY_ROOT`, dosar relativ `.studii/native-hard-next/`.

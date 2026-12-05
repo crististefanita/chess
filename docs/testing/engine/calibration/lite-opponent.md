@@ -4,6 +4,32 @@
 
 ## Jocul și evaluarea sunt contracte separate
 
+```mermaid
+flowchart LR
+    A["Furnizor Lite fixat"] -->|returnează| B["Bestmove legal"]
+    A -->|analizează| C["Analiză exactă"]
+    B -->|consemnează| D["Recepții distincte"]
+    C -->|consemnează| D
+```
+
+<details>
+<summary><strong>Legendă — Joc și evaluare</strong></summary>
+
+- Contractul adversarului verifică mutarea legală și contextul.
+- Indiciile cer o observație exactă și o linie legală.
+- Arhivează UCI original pentru reușită și eșec.
+
+</details>
+
+<details>
+<summary><strong>Referințe — cod și verificări</strong></summary>
+
+- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
+- [LiteOpponentRating](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java)
+- [ChessWebStockfishTransportTest](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+
+</details>
+
 La limita de noduri, UCI poate încheia o căutare cu bestmove legal, dar ultimul scor este doar limită inferioară. Checkpointurile Catalană/Petroff reproduc la 200.000. Condiția de PV exact pentru adversar oprea incorect ambele jocuri cu No exact PV.
 
 Căutarea adversarului produce acum ENGINE_BESTMOVE: furnizor, identitatea poziției/istoricului și mutarea legală reală, fără adâncime/scor/linii evaluate. Java validează contextul și legalitatea. Web folosește aceeași limită tipizată; Android, transportul comun. Repertoriul Hard are prioritate; eroarea furnizorului nu alege adversar Native de rezervă.
@@ -42,7 +68,7 @@ Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaug�
 
 ## Calibrare nesaturată, maximum 100 jocuri
 
-[Politica YAML](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) colectează într-un director extern nou sub C:\work\sah, cu clasele de joc înghețate.
+[Politica YAML](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) colectează într-un director extern nou sub `SAH_STUDY_ROOT`, cu clasele de joc înghețate.
 
 - Pilot: două familii, ambele culori, pentru fiecare buget predeclarat al ancorei. Dacă niciun scor rezolvat nu intră în interval, se folosește fallbackul declarat. Toate încercările intră în același plafon.
 - Se alege ancora pilot cea mai apropiată de 50%; neterminatele rămân separate. Rezultatele finale nu schimbă ancora.
@@ -58,10 +84,10 @@ Pentru audit adăugați -Dchess.liteLeague=$collection. Importul reia mutările,
 
 Rezumatul curent este rating-clustered.json. rating.json al producătorului vechi păstrează ajustarea nominală originală și nu este suprascris. LiteOpponentRating plan derivă clusterele, summarize calculează analiza corectată cu clase identificate separat. Niciun pas nu schimbă mutările sau motorul înghețat.
 
-Calibrarea finală păstrată are 40 de partide: 13 victorii, 9 remize, 8 înfrângeri și 10 neterminate, contra Stockfish 19 desktop la UCI_Elo 3190 / 4M noduri solicitate. Lite păstrează repertoriul și politica de 200k. Performanța pe partidele încheiate este 3248, cu anvelopă descriptivă 95% pe clustere/cenzurare de 3101–3411 și sensibilitate toate-pierdute/toate-câștigate pentru neterminate de 3146–3327. Etichetele deschiderilor provin din trei clustere inițiale corelate; fiecare pilot și încercare întreruptă intră în totalul de 98 de partide începute. Colecția originală și `rating-clustered.json` corectat rămân sub `.studii/lite-opponent` în `C:\work\sah`. Rezultatul relativ la configurație nu dovedește execuția Android, Elo uman sau progres pentru Native Hard.
+Calibrarea finală păstrată are 40 de partide: 13 victorii, 9 remize, 8 înfrângeri și 10 neterminate, contra Stockfish 19 desktop la UCI_Elo 3190 / 4M noduri solicitate. Lite păstrează repertoriul și politica de 200k. Performanța pe partidele încheiate este 3248, cu anvelopă descriptivă 95% pe clustere/cenzurare de 3101–3411 și sensibilitate toate-pierdute/toate-câștigate pentru neterminate de 3146–3327. Etichetele deschiderilor provin din trei clustere inițiale corelate; fiecare pilot și încercare întreruptă intră în totalul de 98 de partide începute. Colecția originală și `rating-clustered.json` corectat rămân sub `.studii/lite-opponent` în `SAH_STUDY_ROOT`. Rezultatul relativ la configurație nu dovedește execuția Android, Elo uman sau progres pentru Native Hard.
 
 ## Dovezi și livrare
 
-SAH_STUDY_ROOT indică C:\work\sah. Urmați [contractul admiterii în arhivă](../puzzles/learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern; corecția curentă este în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
+Configurează `SAH_STUDY_ROOT` cu directorul extern al studiilor. Urmați [contractul admiterii în arhivă](../puzzles/learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern; corecția curentă este în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
 
 Pentru fiecare ediție, construiți și semnați sursa integrată, rulați sanity limitat și verificați descărcarea README→asset prin RAG. [Ediția 0.18.0](../../../../release/0.18.0/reports/README.md) păstrează calificarea APK-ului semnat exact: 807 componente și 75 aserțiuni native, inclusiv ambele contexte anterior blocate. Domeniile execuțiilor originale rămân distincte de studiul anterior de calibrare.
