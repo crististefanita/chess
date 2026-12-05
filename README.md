@@ -2,7 +2,7 @@
 
 Chess Lab permite partide cu AI, probleme și studiul deschiderilor pe Android și în browser. Codul Java comun deține jocul legal și starea învățării. Analiza calculată folosește Stockfish Lite pe Web și Android. Jocul Web publicat oferă adversarii Native Basic, Advanced și Hard, precum și opțiunea jucabilă separată Stockfish Lite, care folosește repertoriul Hard comun înaintea căutării. Ediția Android semnată 0.18.1 include aceeași opțiune de adversar. Adaptoarele prezintă jocul, iar testele și livrarea fac auditabile comportamentul și artefactele.
 
-[Contractul analizei](docs/feedback/stockfish-web.md) guvernează indiciile, bara și Analiza partidei pe ambele platforme. Îmbunătățirea Native Hard are un [protocol A/B și Elo](docs/testing/hard-ab-elo.md) separat.
+[Contractul analizei](web/stockfish.md) guvernează indiciile, bara și Analiza partidei pe ambele platforme. Îmbunătățirea Native Hard are un [protocol A/B și Elo](docs/testing/hard-ab-elo.md) separat.
 
 [Fiabilitatea și calibrarea Elo Stockfish Lite](docs/testing/engine/calibration/lite-opponent.md) documentează deciziile legale fără scor, analiza exactă, suita focalizată și măsurarea pilot/final cu plafon declarat.
 

@@ -2,9 +2,9 @@
 
 ## Pe scurt
 
-[Contractul Lite cerut](../feedback/stockfish-web.md) stabilește Stockfish drept furnizor pentru analiza completă și intermediară, bară și grafic pe ambele platforme. Nu amestecați furnizori sau rădăcini la adâncimi diferite. Calificarea pe platforme este consemnată pe ediție; jurnalele parțiale Android durabile rămân separate de reutilizarea RAM și de arhivele complete.
+[Contractul furnizorului Stockfish Lite](../../web/stockfish.md) descrie analiza completă și intermediară, bara de evaluare și graficul mutării selectate pe Web și Android. Compară varianta liberă cu cea jucată la aceeași adâncime finalizată, folosind același furnizor. Calificarea pe platforme consemnează separat jurnalele Android persistente, reutilizarea din memorie și arhivele complete.
 
-Analiza partidei agregă comparații complete Stockfish Lite pe Web și Android. Arhivele vechi păstrează sursa. Referințele deschiderilor și delta statică a redării au proveniență separată: [harta surselor](analysis-sources.md) · [Validare și jurnale Web](../../web/stockfish.md).
+Analiza partidei agregă comparații complete Stockfish Lite pe Web și Android. Arhivele vechi păstrează sursa. Referințele deschiderilor și delta statică a redării au proveniență separată: [harta surselor](analysis-sources.md) · [Analize salvate și jurnale](../../web/stockfish.md#analize-salvate).
 
 - **Domeniu.** `GameReview` calculează categoriile, precizia și variantele jucate și recomandate pentru redare. Elo cere o partidă încheiată eligibilă. [Calculul](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
 - **Probe.** `GameReviewTest` verifică formulele, `GameReviewTimelineTest` verifică legalitatea redării, iar `GameReviewGraphParityTest` verifică navigarea între interfețe.

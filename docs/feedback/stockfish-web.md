@@ -14,7 +14,6 @@ Native Hard este un adversar separat. [Prioritățile Hard](hard.md) dețin for�
 | P1 | Calibrarea calității Lite | Comparați contexte independente și sacrificii/recapturi cu un profesor mai puternic identificat separat. Păstrați diferențele CP/mat/WDL, configurația și incertitudinea; dimensiunea pachetului nu înseamnă forță Full sau Elo Native. |
 | P2 | Matricea ciclului de viață și randării | Completați rotația RO/EN la text mărit, restaurarea replay-ului deschis și anularea/restartul pe APK-ul semnat identificat și bundle-ul Web servit. Componentele își păstrează domeniul propriu. |
 | P2 | Calificare · intrarea în replay | Mutați fixture-ul YAML de randare păstrat în compatibilitatea componentelor Android. Acceptarea release-ului rămâne pe intrările curente ale utilizatorului și Why, cu aceleași negative de proveniență; fixture-ul nu demonstrează o rută curentă de îndrumare. |
-| P2 | Navigare stabilă către îndrumare | Leagă [introducerea proiectului](../../README.md) și [ghidul de analiză a partidei](../board/game-review.md) direct de [contractul furnizorului](../../web/stockfish.md). Verifică dacă ambele ediții indică același responsabil. Păstrează aici lucrul rămas pentru îndrumare și livrare. |
 
 ## Închidere și dovezi
 
