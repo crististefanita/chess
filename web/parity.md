@@ -80,7 +80,7 @@ Pinned upload-pages-artifact 5.0.0 preserves the qualified .nojekyll. Pinned
 github-script 8 invokes the same [deployment policy](scripts/deploy-pages.mjs)
 on push and dispatch. The [workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
 checks the upload wiring and consumes the native Node assertions. The policy
-has direct [unit cases](tests/pages-deployment.test.mjs) for success, failure and
+has direct [unit cases](tests/publication/pages-deployment.test.mjs) for success, failure and
 timeout. After creation, failure reports include the validated deployment ID,
 last recognized provider status, elapsed milliseconds and cancellation outcome.
 Provider payloads and OIDC stay out of those diagnostics.

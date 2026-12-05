@@ -65,7 +65,7 @@ class MatchListsProjectionTest {
         var root = ProjectRoot.locate();
         var log = output.resolve("match-lists-worker.log");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"),
-                root.resolve("web/tests/match-lists-worker.mjs").toString(), System.getProperty("chess.web.bundle"))
+                root.resolve("web/tests/match/state/match-lists-worker.mjs").toString(), System.getProperty("chess.web.bundle"))
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean completed = process.waitFor(30, TimeUnit.SECONDS);
         if (!completed) process.destroyForcibly();

@@ -24,6 +24,7 @@ The Web build compiles the Java 17 engine with TeaVM 0.15.0 into an ES module. T
 </details>
 
 - [Web verification](verification.md) ties the worker, Node selectors and rendered probe to their evidence.
+- [Web test packages](tests/README.md) maps each feature to the lowest relevant check.
 
 ## Shared engine and platform adapters
 
@@ -113,7 +114,7 @@ Each new AI match draws one display name from the shared roster that is not alre
 Use `$site`, `$edge`, and a fresh `$evidence` directory in TMP.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --ai $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --ai $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bundle=$site" "-Dchess.web.bot.receipt=$receipt"
 ```
@@ -197,7 +198,7 @@ The lists separate active slots from archived results. The selected ply and cont
 Use `$site`, `$edge`, and a fresh `$evidence` directory in TMP.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --ledger $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --ledger $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebLedgerPublication' "-Dchess.web.bundle=$site" "-Dchess.web.ledger.receipt=$receipt"
 ```
@@ -222,7 +223,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 The Edge check computes two distinct analyses with the real worker and verifies both positions after reload. Use a fresh evidence directory when checking the public destination as well.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --archives $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --archives $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.reviews.receipt=$receipt"
 ```
@@ -238,7 +239,7 @@ For the public destination, pass the URL from the README as the last Node argume
 The Edge check verifies the flow, the new match's save, and the original archive after reload. Use a fresh evidence directory.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --review-continue $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --review-continue $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.continuation.receipt=$receipt"
 ```
@@ -265,7 +266,7 @@ $dependencies = (Get-Content -LiteralPath $cpFile -Raw).Trim()
 $cp = @('atf-tests/target/classes', 'atf-tests/target/test-classes', $dependencies) -join [IO.Path]::PathSeparator
 $fixture = Join-Path $workRoot 'review-graph.json'
 java -cp $cp ro.atf.chess.GameReviewGraphFixture $fixture
-node ./web/tests/browser-game-review.mjs $site $fixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.web.bundle=$site" "-Dchess.web.graph.fixture=$fixture" "-Dchess.web.graph.receipt=$receipt"
 ```
@@ -287,7 +288,7 @@ $componentReport = Join-Path $workRoot 'review-focus-components.html'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityTest' "-Dchess.extent=$componentReport"
 $focusFixture = Join-Path $workRoot 'review-focus.json'
 java -cp $cp ro.atf.chess.GameReviewArchiveFixture $focusFixture --focus
-node ./web/tests/browser-game-review.mjs $site $focusFixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site $focusFixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.web.bundle=$site" "-Dchess.web.focus.fixture=$focusFixture" "-Dchess.web.focus.receipt=$receipt"
 ```
@@ -303,7 +304,7 @@ Use the classpath from the graph check and a fresh evidence directory. For a pub
 The Edge check records values and focus changes from the browser accessibility tree. Use the keyboard check fixture and a fresh directory for each language.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs --accessibility $site $focusFixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs --accessibility $site $focusFixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityPublication' "-Dchess.web.bundle=$site" "-Dchess.web.accessibility.fixture=$focusFixture" "-Dchess.web.accessibility.receipt=$receipt"
 ```
@@ -402,7 +403,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebStudyPublication' "-Dchess.web.st
 With the build's `$site`, `$edge` pointing to the Edge executable, and a fresh `$evidence` directory in TMP, play the match through the UI and publish the receipt. Extent verifies resume, the fresh review, and screenshots bound to the tested bundle. [Shared and native checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --active $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --active $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebGamePublication' "-Dchess.web.bundle=$site" "-Dchess.web.game.receipt=$receipt"
 ```
@@ -424,7 +425,7 @@ mvn -B -ntp -pl atf-tests dependency:build-classpath "-Dmdep.outputFile=$cpFile"
 $classes = (Resolve-Path atf-tests/target/classes, atf-tests/target/test-classes).Path
 $runtimeClasspath = ($classes + (Get-Content -LiteralPath $cpFile -Raw).Trim()) -join [IO.Path]::PathSeparator
 java -cp $runtimeClasspath ro.atf.chess.GameReviewArchiveFixture $fixture
-node ./web/tests/browser-game-review.mjs $site $fixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewPublication' "-Dchess.web.bundle=$site" "-Dchess.web.review.fixture=$fixture" "-Dchess.web.review.receipt=$receipt"
 ```

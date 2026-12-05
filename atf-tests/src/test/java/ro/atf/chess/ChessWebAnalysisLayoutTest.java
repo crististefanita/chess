@@ -17,7 +17,7 @@ class ChessWebAnalysisLayoutTest {
     @Test void analysisKeepsItsBoardAndControlsTogether(Checks c) throws Exception {
         String run = UUID.randomUUID().toString();
         Path log = output.resolve("analysis-layout.tap");
-        String tap = NodeComponentRun.run(c, ProjectRoot.locate(), "web/tests/analysis-layout.test.mjs", log, run,
+        String tap = NodeComponentRun.run(c, ProjectRoot.locate(), "web/tests/study/analysis/analysis-layout.test.mjs", log, run,
                 "Layout components complete without a browser", "Native layout assertion process exit");
         for (var row : NodeTapReceipt.read(tap, run, Set.of(
                 "The manual board stage has intrinsic height instead of pushing all feedback to the viewport bottom",

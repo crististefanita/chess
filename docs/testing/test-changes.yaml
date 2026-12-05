@@ -3506,3 +3506,211 @@ testChanges:
     test: ro.atf.chess.NativeHardFilePinTest#qualifiesAnIndependentFilePinFamilyWithoutWdlRegressions
     contract: "Preserve the frozen independent family at the same allowance and validate both exact oracle horizons, color pairs and Advanced parity."
     allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-01
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/AnalysisCaptureParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-02
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-03
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-04
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-05
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-06
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-07
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOptionsMenuTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-08
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-09
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-10
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-11
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-12
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-13
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/HintArrowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-14
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchCapturesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-15
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchHistorySelectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-16
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-17
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSeatParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-18
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-19
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-20
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewProgressWebComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-21
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-22
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/UiChromeParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-23
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original Node test and receipt selector executable from its functional package."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-24
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-25
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-26
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+    allowDelete: false

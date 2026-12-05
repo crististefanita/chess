@@ -82,6 +82,8 @@ Bind FEN, legal prefix, bound type and oracle identity to the [component witness
 
 Compare the guard within each budget and compare the budgets within each revision. For exact forced roots from the same position, set `E = W + D/2` in permille. Compute `Δguard = E(live) − E(parent)` and `Δbudget = E(adaptive) − E(fixed)` separately at H17 and H19. A change to a later reply under the same published root cannot by itself pass the positional gate.
 
+For two replies from the same parent, compare exact H5 scores in a full window and normalize the leaf to the defending side. When the side to move changes, use `1000 − E` for WDL and negate centipawns. A new search started at a replayed leaf can expose a shorter horizon or a different continuation. The forced-reply result at the parent is the comparable oracle for ordering replies. [H5 component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java)
+
 ## Executable evidence
 
 | What to verify | Owner |

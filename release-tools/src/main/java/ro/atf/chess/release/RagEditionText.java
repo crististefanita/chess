@@ -70,6 +70,9 @@ final class RagEditionText {
             case WEB_MENUS -> new Wording(
                     "### Menu and hint parity",
                     "{}, {} and MCP compact RO/EN at 130%");
+            case WEB_TEST_PACKAGES -> new Wording(
+                    "## Functional packages",
+                    "{} checks ownership and executable Node paths");
             case WEB_STOCKFISH -> new Wording(
                     "## Verification",
                     "{}, {} with the pinned WASM, and a separate Browser MCP rendered check");

@@ -60,7 +60,7 @@ class ChessWebParityPublication {
         var inventory = String.join("\n", resources);
         var inventoryFile = Files.writeString(evidence.resolve("yaml-files.txt"), inventory);
         var jvm = ChessWebRulesComponentTest.rows(ChessWebParity.snapshot(inventory));
-        var web = ChessWebRulesComponentTest.rows(runWorker(root, "run-parity-worker.mjs", worker, inventoryFile));
+        var web = ChessWebRulesComponentTest.rows(runWorker(root, "web/tests/publication/run-parity-worker.mjs", worker, inventoryFile));
 
         check.same("Worker exercised every source YAML resource", resources, ChessWebRulesComponentTest.resourceRows(web));
         check.same("Worker executes precisely the same fixture cases as JVM", jvm.keySet(), web.keySet());
@@ -79,7 +79,7 @@ class ChessWebParityPublication {
         var root = ProjectRoot.locate();
         var fixture = root.resolve("atf-tests/src/test/resources/match-color-choices.json");
         var worker = packagedWorker(configured);
-        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "match-color-worker.mjs", worker, fixture).strip());
+        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "web/tests/match/state/match-color-worker.mjs", worker, fixture).strip());
         var cases = new ObjectMapper().readTree(fixture.toFile());
         for (var color : cases) {
             String id = color.get("id").asText();
@@ -100,7 +100,7 @@ class ChessWebParityPublication {
         check.same("The packaged worker is supplied for captured-piece parity", true, !configured.isBlank());
         var root = ProjectRoot.locate();
         var fixture = root.resolve("atf-tests/src/test/resources/match-capture-rows.json");
-        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "match-captures-worker.mjs",
+        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "web/tests/match/presentation/match-captures-worker.mjs",
                 packagedWorker(configured), fixture).strip());
         var frames = new ObjectMapper().readTree(fixture.toFile()).path("frames");
         check.same("The worker reported the named AI seat, every historical capture frame, flip and restore",
@@ -131,7 +131,7 @@ class ChessWebParityPublication {
         var root = ProjectRoot.locate();
         var worker = packagedWorker(configured);
         var fixture = root.resolve("atf-tests/src/test/resources/match-flip-cases.json");
-        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "match-flip-worker.mjs", worker, fixture).strip());
+        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "web/tests/match/state/match-flip-worker.mjs", worker, fixture).strip());
         var cases = new ObjectMapper().readTree(fixture.toFile());
         for (var example : cases) {
             String id = example.get("id").asText();
@@ -157,7 +157,7 @@ class ChessWebParityPublication {
         Path root = ProjectRoot.locate();
         Path worker = packagedWorker(configured);
         Path fixture = root.resolve("atf-tests/src/test/resources/match-automation-cases.json");
-        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "match-automation-worker.mjs", worker, fixture).strip());
+        var rows = ChessWebRulesComponentTest.rows(runWorker(root, "web/tests/match/state/match-automation-worker.mjs", worker, fixture).strip());
         var cases = new ObjectMapper().readTree(fixture.toFile());
         for (var example : cases) {
             String id = example.get("id").asText();
@@ -194,9 +194,9 @@ class ChessWebParityPublication {
         var cases = MatchAnalysisParityTest.fixture();
         var observations = new StringBuilder();
         for (var example : cases) {
-            observations.append(runWorker(root, "match-analysis-worker.mjs", worker, fixture, example.id()).strip()).append('\n');
+            observations.append(runWorker(root, "web/tests/match/analysis/match-analysis-worker.mjs", worker, fixture, example.id()).strip()).append('\n');
             if (example.historyReplay() != null) {
-                observations.append(runWorker(root, "match-analysis-worker.mjs", worker, fixture, example.id(), "restored").strip()).append('\n');
+                observations.append(runWorker(root, "web/tests/match/analysis/match-analysis-worker.mjs", worker, fixture, example.id(), "restored").strip()).append('\n');
             }
         }
         var rows = ChessWebRulesComponentTest.rows(observations.toString().strip());
@@ -285,7 +285,7 @@ class ChessWebParityPublication {
         var stdout = evidence.resolve("worker-result.txt");
         var stderr = evidence.resolve("worker-error.txt");
         var command = new ArrayList<>(List.of(System.getProperty("chess.web.node", "node"),
-                root.resolve("web/tests").resolve(script).toString(), worker.toString(), input.toString()));
+                root.resolve(script).toString(), worker.toString(), input.toString()));
         command.addAll(List.of(selection));
         String scope = selection.length == 0 ? script : script + " " + String.join(" ", selection);
         var process = new ProcessBuilder(command).redirectOutput(stdout.toFile()).redirectError(stderr.toFile()).start();

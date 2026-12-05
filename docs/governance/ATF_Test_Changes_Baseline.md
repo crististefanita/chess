@@ -56,48 +56,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-STUDY-ORIGINAL-ASSERTIONS</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGES-26</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-STUDY-ORIGINAL-ASSERTIONS
-    base: "8e413498f9ba187e1e3ed504b3f3f04079edec65"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
-    test: ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser
-    contract: "Preserve the exact offline study inventory and import original Node comparison values from the same execution."
+  - id: CHESS-WEB-PACKAGES-26
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-ANALYSIS-FLOW-EVIDENCE</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGES-25</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-ANALYSIS-FLOW-EVIDENCE
-    base: "8e413498f9ba187e1e3ed504b3f3f04079edec65"
-    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
-    test: ro.atf.chess.GameFlowDocumentationGovernanceTest#theAnalysisBoardGuideKeepsHistoryLegalitySlotsAndWebReturnAuditable
-    contract: "Bind the analysis journey to exact component assertions for history, terminal legality, slot capacity and Web return."
+  - id: CHESS-WEB-PACKAGES-25
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-LANGGRAPH-PARTIAL-RECEIPTS</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGES-24</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-LANGGRAPH-PARTIAL-RECEIPTS
-    base: "85d7db588b75106eed217439348919145494cd03"
-    from: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
-    test: ro.atf.chess.release.RagPlanPreparationTest#pilotReportsTheGitSelectionAndValidatesPartialOriginalReceipts
-    contract: "Keep the exact Git selector and admit only original XML from the bound execution while identifying missing and unexpected reports."
+  - id: CHESS-WEB-PACKAGES-24
+    base: "07463028988023fe662d06b7939d79be3c2a174b"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
+    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
     allowDelete: false
 ```
 

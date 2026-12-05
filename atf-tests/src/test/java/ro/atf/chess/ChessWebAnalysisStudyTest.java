@@ -27,7 +27,7 @@ class ChessWebAnalysisStudyTest {
         Path log = output.resolve("study-analysis.tap");
         String run = UUID.randomUUID().toString();
         var builder = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                root.resolve("web/tests/analysis-study.test.mjs").toString()).directory(root.toFile())
+                root.resolve("web/tests/study/analysis/analysis-study.test.mjs").toString()).directory(root.toFile())
                 .redirectErrorStream(true).redirectOutput(log.toFile());
         builder.environment().put("ATF_NODE_RUN_ID", run);
         var process = builder.start();

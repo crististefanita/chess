@@ -86,7 +86,7 @@ class EvaluationBarScaleTest {
         var root = ProjectRoot.locate();
         String run = UUID.randomUUID().toString();
         var log = compiled.resolve("evaluation-bar.tap");
-        String tap = NodeComponentRun.run(c, root, "web/tests/evaluation-bar-rendering.test.mjs", log, run,
+        String tap = NodeComponentRun.run(c, root, "web/tests/stockfish/evaluation-bar-rendering.test.mjs", log, run,
                 "The real Web rendering component completes within its timeout", "The original Node runner exits successfully");
         var rows = NodeTapReceipt.read(tap, run, Set.of(
                 "Moderate analysis keeps its share through both board orientations",

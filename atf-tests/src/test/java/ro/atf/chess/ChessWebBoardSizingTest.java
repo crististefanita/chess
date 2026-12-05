@@ -20,13 +20,13 @@ class ChessWebBoardSizingTest {
         var root = ProjectRoot.locate();
         var log = output.resolve("board-layout.json");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"),
-                root.resolve("web/tests/board-layout-probe.mjs").toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+                root.resolve("web/tests/board/board-layout-probe.mjs").toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();
         check.same("The CSS model probe completes", true, finished);
         check.same("The strict CSS arithmetic probe succeeds", 0, process.exitValue());
         var json = new ObjectMapper();
-        var cases = json.readTree(root.resolve("web/tests/fixtures/analysis-board-layout.json").toFile());
+        var cases = json.readTree(root.resolve("web/tests/board/fixtures/analysis-board-layout.json").toFile());
         var actual = json.readTree(log.toFile());
         check.same("All ten independent size fixtures execute", 10, actual.size());
         check.same("Fixture inventory is unchanged", cases.size(), actual.size());
@@ -45,7 +45,7 @@ class ChessWebBoardSizingTest {
     @Test void arithmeticProbeRejectsUnknownInputs(Checks check) throws Exception {
         var log = output.resolve("board-layout.tap");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                ProjectRoot.locate().resolve("web/tests/board-layout.test.mjs").toString())
+                ProjectRoot.locate().resolve("web/tests/board/board-layout.test.mjs").toString())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();

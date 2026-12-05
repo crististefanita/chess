@@ -14,7 +14,7 @@ Use the production owner to choose the row, then run its selector in the stated 
 | `atf-tests` | — | `ChessComponentSuite` | `AndroidSanityPublication#publishBoardSanity` | — | [Sources and evidence](README.md) |
 | `chess-core` | — | `ChessMatchTest#historyPreservesCastlingAndEnPassant` | — | — | [Sources and evidence](../chess-core/README.md) |
 | `release-tools` | — | `RagPlanPreparationTest` | `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot` | — | [Sources and evidence](../release-tools/README.md) |
-| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Sources and evidence](../web/README.md) |
+| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Sources and evidence](../web/README.md) |
 <!-- /chess-test-matrix -->
 
 - The dash marks a level with no entry in this map. The Android Gradle root delegates to its application. Maven compiles Chess Core as the source directory of atf-tests.

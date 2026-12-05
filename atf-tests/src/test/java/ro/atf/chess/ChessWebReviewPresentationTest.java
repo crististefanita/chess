@@ -23,7 +23,7 @@ class ChessWebReviewPresentationTest {
         var root = ProjectRoot.locate();
         String node = System.getProperty("chess.web.node", "node");
         var execution = new ProcessBuilder(node, "--test", "--test-reporter=tap",
-                root.resolve("web/tests/review-presentation.test.mjs").toString())
+                root.resolve("web/tests/review/review-presentation.test.mjs").toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean completed = execution.waitFor(30, TimeUnit.SECONDS);
         if (!completed) execution.destroyForcibly();

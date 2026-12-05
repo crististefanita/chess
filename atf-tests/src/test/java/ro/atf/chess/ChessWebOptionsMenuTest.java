@@ -22,7 +22,7 @@ class ChessWebOptionsMenuTest {
         Path root = ProjectRoot.locate();
         Path log = output.resolve("options-menu.tap");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                root.resolve("web/tests/options-menu.test.mjs").toString()).directory(root.toFile())
+                root.resolve("web/tests/navigation/options-menu.test.mjs").toString()).directory(root.toFile())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();

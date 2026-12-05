@@ -33,7 +33,7 @@ class TestMatrixGovernanceTest {
     private static final Pattern JUNIT = Pattern.compile("[A-Za-z]\\w*(?:#[A-Za-z]\\w*)?");
     private static final String EMPTY = "—";
     private static final String NODE_UNIT = "node --test --test-name-pattern \"Line cursors distinguish\" "
-            + "web/tests/line-navigation.test.mjs";
+            + "web/tests/navigation/line-navigation.test.mjs";
     private static final String WORKSPACE_CHECK =
             "pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot";
     private static final String ANDROID_PROBE = "./scripts/run-android-sanity.ps1 -AnalysisOnly";
@@ -141,7 +141,7 @@ class TestMatrixGovernanceTest {
                     .map(MethodSource.class::cast).anyMatch(method -> parts.length == 1 || method.getMethodName().equals(parts[1]));
         }
         return switch (selector) {
-            case NODE_UNIT -> Files.readString(root.resolve("web/tests/line-navigation.test.mjs"))
+            case NODE_UNIT -> Files.readString(root.resolve("web/tests/navigation/line-navigation.test.mjs"))
                     .contains("test('Line cursors distinguish");
             case WORKSPACE_CHECK -> Files.readString(root.resolve("release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1"))
                     .contains("[string]$WorkRoot");
