@@ -1,0 +1,4323 @@
+{
+  "identity": {
+    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+    "engine": "Stockfish 19",
+    "gameRun": "chess-dutch-common-frontier"
+  },
+  "baseline": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+  "trial": "exchange",
+  "cases": [
+    {
+      "id": "dutch-original",
+      "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+      "sound": "b7c6",
+      "weak": "f6g4",
+      "decisive": [
+        "f6g4",
+        "d1d5",
+        "e8f7",
+        "c6b7",
+        "c8b7",
+        "d5b7"
+      ],
+      "evasion": [
+        "f6g4",
+        "d1d5",
+        "e7e6",
+        "d5d6",
+        "g4e3",
+        "f2e3"
+      ],
+      "fixed": {
+        "live": {
+          "move": "b7c6",
+          "depth": 4,
+          "extraNodes": 100000,
+          "score": -143,
+          "activations": 0,
+          "pv": [
+            "b7c6",
+            "e3d4",
+            "e7e5",
+            "f3e5"
+          ]
+        },
+        "candidate": {
+          "move": "b7c6",
+          "depth": 5,
+          "extraNodes": 100000,
+          "score": 43,
+          "activations": 1537,
+          "pv": [
+            "b7c6",
+            "e3d4",
+            "e7e5",
+            "d4e3",
+            "a6c5"
+          ]
+        }
+      },
+      "adaptive": {
+        "live": {
+          "move": "f6g4",
+          "depth": 5,
+          "extraNodes": 200000,
+          "score": 127,
+          "activations": 0,
+          "pv": [
+            "f6g4",
+            "e3d4",
+            "e7e5",
+            "f3e5",
+            "g7e5"
+          ]
+        },
+        "candidate": {
+          "move": "b7c6",
+          "depth": 5,
+          "extraNodes": 100000,
+          "score": 43,
+          "activations": 1537,
+          "pv": [
+            "b7c6",
+            "e3d4",
+            "e7e5",
+            "d4e3",
+            "a6c5"
+          ]
+        }
+      },
+      "h5": {
+        "live": {
+          "b7c6": {
+            "score": 43,
+            "exact": true,
+            "nodes": 16370,
+            "pv": [
+              "e3d4",
+              "e7e5",
+              "d4e3",
+              "a6c5"
+            ]
+          },
+          "f6g4": {
+            "score": 127,
+            "exact": true,
+            "nodes": 8357,
+            "pv": [
+              "e3d4",
+              "e7e5",
+              "f3e5",
+              "g7e5"
+            ]
+          }
+        },
+        "candidate": {
+          "b7c6": {
+            "score": 43,
+            "exact": true,
+            "nodes": 15483,
+            "pv": [
+              "e3d4",
+              "e7e5",
+              "d4e3",
+              "a6c5"
+            ]
+          },
+          "f6g4": {
+            "score": -95,
+            "exact": true,
+            "nodes": 4862,
+            "pv": [
+              "d1d5",
+              "e7e6",
+              "d5d6",
+              "b7c6"
+            ]
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "root",
+          "identity": {
+            "source": "37b49e4c607aac11d020583867c581da01654e06",
+            "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+            "engine": "Stockfish 19",
+            "gameRun": "chess-native-unpinned-order"
+          },
+          "expected": "b7c6",
+          "weaker": "f6g4",
+          "history": [],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "b7c6",
+                  "a1b1",
+                  "f6g4",
+                  "e3d2",
+                  "a8b8",
+                  "a2a3",
+                  "a6c7",
+                  "b2b4",
+                  "e7e5",
+                  "h2h3",
+                  "g4f6",
+                  "d2e3",
+                  "e8e7",
+                  "e3a7",
+                  "b8a8",
+                  "a7b6",
+                  "a8a3",
+                  "d1c1"
+                ],
+                "bestmove": "b7c6",
+                "actualDepth": 17,
+                "nodes": 301019,
+                "scoreType": "cp",
+                "score": -35,
+                "wdl": [
+                  4,
+                  928,
+                  68
+                ],
+                "expectedPermille": 468,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 34 multipv 1 score cp -35 wdl 4 928 68 nodes 301019 nps 81976 hashfull 54 tbhits 0 time 3672 pv b7c6 a1b1 f6g4 e3d2 a8b8 a2a3 a6c7 b2b4 e7e5 h2h3 g4f6 d2e3 e8e7 e3a7 b8a8 a7b6 a8a3 d1c1",
+                    "bestmove b7c6 ponder a1b1"
+                  ]
+                },
+                "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                "identity": {
+                  "source": "37b49e4c607aac11d020583867c581da01654e06",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-native-unpinned-order"
+                }
+              },
+              "roots": {
+                "b7c6": {
+                  "query": {
+                    "history": [],
+                    "depth": 17,
+                    "root": "b7c6",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "b7c6",
+                    "a1b1",
+                    "f6g4",
+                    "e3d2",
+                    "a8b8",
+                    "a2a3",
+                    "a6c7",
+                    "b2b4",
+                    "c8e6",
+                    "h2h3",
+                    "g4e5",
+                    "f3e5",
+                    "d6e5",
+                    "d1a4",
+                    "e5e4",
+                    "f1c1",
+                    "e6f7"
+                  ],
+                  "bestmove": "b7c6",
+                  "actualDepth": 17,
+                  "nodes": 237960,
+                  "scoreType": "cp",
+                  "score": -27,
+                  "wdl": [
+                    6,
+                    944,
+                    50
+                  ],
+                  "expectedPermille": 478,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                      "go depth 17 searchmoves b7c6",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 31 multipv 1 score cp -27 wdl 6 944 50 nodes 237960 nps 63186 hashfull 48 tbhits 0 time 3766 pv b7c6 a1b1 f6g4 e3d2 a8b8 a2a3 a6c7 b2b4 c8e6 h2h3 g4e5 f3e5 d6e5 d1a4 e5e4 f1c1 e6f7",
+                      "bestmove b7c6 ponder a1b1"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                },
+                "f6g4": {
+                  "query": {
+                    "history": [],
+                    "depth": 17,
+                    "root": "f6g4",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "f6g4",
+                    "d1d5",
+                    "e8f7",
+                    "c6b7",
+                    "c8b7",
+                    "d5b7",
+                    "g4e3",
+                    "f2e3",
+                    "a6c5",
+                    "b7d5",
+                    "f7d5",
+                    "c3d5",
+                    "e7e6",
+                    "d5e7",
+                    "g8h8",
+                    "e7c6",
+                    "g7h6",
+                    "g1h1",
+                    "e6e5",
+                    "f3e1",
+                    "e5e4",
+                    "e1c2",
+                    "f8c8",
+                    "c6d4",
+                    "h6f8",
+                    "b2b4"
+                  ],
+                  "bestmove": "f6g4",
+                  "actualDepth": 17,
+                  "nodes": 472781,
+                  "scoreType": "cp",
+                  "score": -683,
+                  "wdl": [
+                    0,
+                    0,
+                    1000
+                  ],
+                  "expectedPermille": 0,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                      "go depth 17 searchmoves f6g4",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 44 multipv 1 score cp -683 wdl 0 0 1000 nodes 472781 nps 95704 hashfull 96 tbhits 0 time 4940 pv f6g4 d1d5 e8f7 c6b7 c8b7 d5b7 g4e3 f2e3 a6c5 b7d5 f7d5 c3d5 e7e6 d5e7 g8h8 e7c6 g7h6 g1h1 e6e5 f3e1 e5e4 e1c2 f8c8 c6d4 h6f8 b2b4",
+                      "bestmove f6g4 ponder d1d5"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "b7c6",
+                  "a1b1",
+                  "f6g4",
+                  "e3d2",
+                  "a8b8",
+                  "a2a3",
+                  "c8e6",
+                  "b2b3",
+                  "a6c7",
+                  "h2h3",
+                  "g4f6",
+                  "d2e3",
+                  "a7a6"
+                ],
+                "bestmove": "b7c6",
+                "actualDepth": 19,
+                "nodes": 537202,
+                "scoreType": "cp",
+                "score": -37,
+                "wdl": [
+                  4,
+                  924,
+                  72
+                ],
+                "expectedPermille": 466,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 27 multipv 1 score cp -37 wdl 4 924 72 nodes 537202 nps 94828 hashfull 103 tbhits 0 time 5665 pv b7c6 a1b1 f6g4 e3d2 a8b8 a2a3 c8e6 b2b3 a6c7 h2h3 g4f6 d2e3 a7a6",
+                    "bestmove b7c6 ponder a1b1"
+                  ]
+                },
+                "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                "identity": {
+                  "source": "37b49e4c607aac11d020583867c581da01654e06",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-native-unpinned-order"
+                }
+              },
+              "roots": {
+                "b7c6": {
+                  "query": {
+                    "history": [],
+                    "depth": 19,
+                    "root": "b7c6",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "b7c6",
+                    "a1b1",
+                    "f6g4",
+                    "e3d2",
+                    "a8b8",
+                    "a2a3",
+                    "a6c7",
+                    "b2b4",
+                    "e7e5",
+                    "h2h3",
+                    "g4f6",
+                    "d2e3",
+                    "e5e4",
+                    "f3d4",
+                    "c8e6",
+                    "b1c1",
+                    "f8f7",
+                    "b4b5",
+                    "c6b5",
+                    "c3b5",
+                    "c7b5",
+                    "d4b5"
+                  ],
+                  "bestmove": "b7c6",
+                  "actualDepth": 19,
+                  "nodes": 452620,
+                  "scoreType": "cp",
+                  "score": -27,
+                  "wdl": [
+                    6,
+                    945,
+                    49
+                  ],
+                  "expectedPermille": 478.5,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                      "go depth 19 searchmoves b7c6",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 33 multipv 1 score cp -27 wdl 6 945 49 nodes 452620 nps 83110 hashfull 89 tbhits 0 time 5446 pv b7c6 a1b1 f6g4 e3d2 a8b8 a2a3 a6c7 b2b4 e7e5 h2h3 g4f6 d2e3 e5e4 f3d4 c8e6 b1c1 f8f7 b4b5 c6b5 c3b5 c7b5 d4b5",
+                      "bestmove b7c6 ponder a1b1"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                },
+                "f6g4": {
+                  "query": {
+                    "history": [],
+                    "depth": 19,
+                    "root": "f6g4",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "f6g4",
+                    "d1d5",
+                    "e8f7",
+                    "c6b7",
+                    "c8b7",
+                    "d5b7",
+                    "g4e3",
+                    "f2e3",
+                    "a6c5",
+                    "b7d5",
+                    "a8b8",
+                    "f3g5",
+                    "f7d5",
+                    "g2d5",
+                    "g8h8",
+                    "a1b1",
+                    "g7c3",
+                    "b2c3",
+                    "e7e6"
+                  ],
+                  "bestmove": "f6g4",
+                  "actualDepth": 19,
+                  "nodes": 1277816,
+                  "scoreType": "cp",
+                  "score": -689,
+                  "wdl": [
+                    0,
+                    0,
+                    1000
+                  ],
+                  "expectedPermille": 0,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                      "go depth 19 searchmoves f6g4",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 45 multipv 1 score cp -689 wdl 0 0 1000 nodes 1277816 nps 126717 hashfull 284 tbhits 0 time 10084 pv f6g4 d1d5 e8f7 c6b7 c8b7 d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 f3g5 f7d5 g2d5 g8h8 a1b1 g7c3 b2c3 e7e6",
+                      "bestmove f6g4 ponder d1d5"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "expected": "d1d5",
+          "weaker": "e3d4",
+          "history": [
+            "f6g4"
+          ],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [
+                    "f6g4"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "d1d5",
+                  "e8f7",
+                  "c6b7",
+                  "c8b7",
+                  "d5b7",
+                  "g4e3",
+                  "f2e3",
+                  "a6c5",
+                  "b7d5",
+                  "a8b8",
+                  "f3d4",
+                  "b8b2",
+                  "a1b1",
+                  "b2b1",
+                  "d5f7",
+                  "f8f7",
+                  "f1b1",
+                  "e7e5"
+                ],
+                "bestmove": "d1d5",
+                "actualDepth": 17,
+                "nodes": 302677,
+                "scoreType": "cp",
+                "score": 661,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 37 multipv 1 score cp 661 wdl 1000 0 0 nodes 302677 nps 168998 hashfull 60 tbhits 0 time 1791 pv d1d5 e8f7 c6b7 c8b7 d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 f3d4 b8b2 a1b1 b2b1 d5f7 f8f7 f1b1 e7e5",
+                    "bestmove d1d5 ponder e8f7"
+                  ]
+                },
+                "fen": "r1b1qrk1/pp2p1bp/n1Pp2p1/5p2/2P3n1/2N1BNP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d1d5": {
+                  "query": {
+                    "history": [
+                      "f6g4"
+                    ],
+                    "depth": 17,
+                    "root": "d1d5",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "d1d5",
+                    "e7e6",
+                    "c6b7",
+                    "c8b7",
+                    "d5b7",
+                    "g4e3",
+                    "f2e3",
+                    "a6c5",
+                    "b7b4",
+                    "a8b8",
+                    "b4a3",
+                    "b8b6",
+                    "b2b4",
+                    "b6a6",
+                    "a3c1",
+                    "c5a4",
+                    "c3b5",
+                    "g7b2"
+                  ],
+                  "bestmove": "d1d5",
+                  "actualDepth": 17,
+                  "nodes": 81556,
+                  "scoreType": "cp",
+                  "score": 657,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4",
+                      "go depth 17 searchmoves d1d5",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 31 multipv 1 score cp 657 wdl 1000 0 0 nodes 81556 nps 222830 hashfull 17 tbhits 0 time 366 pv d1d5 e7e6 c6b7 c8b7 d5b7 g4e3 f2e3 a6c5 b7b4 a8b8 b4a3 b8b6 b2b4 b6a6 a3c1 c5a4 c3b5 g7b2",
+                      "bestmove d1d5 ponder e7e6"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp2p1/5p2/2P3n1/2N1BNP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                },
+                "e3d4": {
+                  "query": {
+                    "history": [
+                      "f6g4"
+                    ],
+                    "depth": 17,
+                    "root": "e3d4",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "e3d4",
+                    "e7e5",
+                    "h2h3",
+                    "e5d4",
+                    "f3d4",
+                    "g4e3",
+                    "f2e3",
+                    "e8e3",
+                    "g1h1",
+                    "g7e5",
+                    "d1d3",
+                    "e3d3",
+                    "e2d3",
+                    "a8b8",
+                    "c3b5",
+                    "e5d4",
+                    "b5d4",
+                    "b7c6",
+                    "d4c6"
+                  ],
+                  "bestmove": "e3d4",
+                  "actualDepth": 17,
+                  "nodes": 214408,
+                  "scoreType": "cp",
+                  "score": 81,
+                  "wdl": [
+                    313,
+                    686,
+                    1
+                  ],
+                  "expectedPermille": 656,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4",
+                      "go depth 17 searchmoves e3d4",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 34 multipv 1 score cp 81 wdl 313 686 1 nodes 214408 nps 126718 hashfull 39 tbhits 0 time 1692 pv e3d4 e7e5 h2h3 e5d4 f3d4 g4e3 f2e3 e8e3 g1h1 g7e5 d1d3 e3d3 e2d3 a8b8 c3b5 e5d4 b5d4 b7c6 d4c6",
+                      "bestmove e3d4 ponder e7e5"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp2p1/5p2/2P3n1/2N1BNP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [
+                    "f6g4"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "d1d5",
+                  "e8f7",
+                  "c6b7",
+                  "c8b7",
+                  "d5b7",
+                  "g4e3",
+                  "f2e3",
+                  "a6c5",
+                  "b7d5",
+                  "a8b8",
+                  "d5d2",
+                  "f7c4",
+                  "f3d4",
+                  "c5e4",
+                  "c3e4",
+                  "f5e4",
+                  "f1f8",
+                  "g7f8",
+                  "d2a5"
+                ],
+                "bestmove": "d1d5",
+                "actualDepth": 19,
+                "nodes": 1638177,
+                "scoreType": "cp",
+                "score": 700,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 46 multipv 1 score cp 700 wdl 1000 0 0 nodes 1638177 nps 51074 hashfull 353 tbhits 0 time 32074 pv d1d5 e8f7 c6b7 c8b7 d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 d5d2 f7c4 f3d4 c5e4 c3e4 f5e4 f1f8 g7f8 d2a5",
+                    "bestmove d1d5 ponder e8f7"
+                  ]
+                },
+                "fen": "r1b1qrk1/pp2p1bp/n1Pp2p1/5p2/2P3n1/2N1BNP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d1d5": {
+                  "query": {
+                    "history": [
+                      "f6g4"
+                    ],
+                    "depth": 19,
+                    "root": "d1d5",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "d1d5",
+                    "e8f7",
+                    "c6b7",
+                    "c8b7",
+                    "d5b7",
+                    "g4e3",
+                    "f2e3",
+                    "a6c5",
+                    "b7d5",
+                    "f7d5",
+                    "c3d5",
+                    "e7e6",
+                    "f3d4",
+                    "g7h6",
+                    "d5e7",
+                    "g8h8",
+                    "e7c6",
+                    "h6e3",
+                    "g1h1",
+                    "a7a5",
+                    "d4c2"
+                  ],
+                  "bestmove": "d1d5",
+                  "actualDepth": 19,
+                  "nodes": 2449396,
+                  "scoreType": "cp",
+                  "score": 696,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4",
+                      "go depth 19 searchmoves d1d5",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 44 multipv 1 score cp 696 wdl 1000 0 0 nodes 2449396 nps 53778 hashfull 531 tbhits 0 time 45546 pv d1d5 e8f7 c6b7 c8b7 d5b7 g4e3 f2e3 a6c5 b7d5 f7d5 c3d5 e7e6 f3d4 g7h6 d5e7 g8h8 e7c6 h6e3 g1h1 a7a5 d4c2",
+                      "bestmove d1d5 ponder e8f7"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp2p1/5p2/2P3n1/2N1BNP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                },
+                "e3d4": {
+                  "query": {
+                    "history": [
+                      "f6g4"
+                    ],
+                    "depth": 19,
+                    "root": "e3d4",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "e3d4",
+                    "e7e5",
+                    "h2h3",
+                    "e5d4",
+                    "f3d4",
+                    "g4e3",
+                    "f2e3",
+                    "b7c6",
+                    "d4c6",
+                    "c8b7",
+                    "d1d6",
+                    "f8f6",
+                    "c6e7",
+                    "g8f7",
+                    "e7f5",
+                    "g6f5",
+                    "g2d5",
+                    "b7d5",
+                    "d6d5",
+                    "f7f8",
+                    "f1f5",
+                    "f6f5",
+                    "d5f5",
+                    "f8g8",
+                    "a1f1",
+                    "a6c7"
+                  ],
+                  "bestmove": "e3d4",
+                  "actualDepth": 19,
+                  "nodes": 595648,
+                  "scoreType": "cp",
+                  "score": 81,
+                  "wdl": [
+                    317,
+                    682,
+                    1
+                  ],
+                  "expectedPermille": 658,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4",
+                      "go depth 19 searchmoves e3d4",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 43 multipv 1 score cp 81 wdl 317 682 1 nodes 595648 nps 196259 hashfull 110 tbhits 0 time 3035 pv e3d4 e7e5 h2h3 e5d4 f3d4 g4e3 f2e3 b7c6 d4c6 c8b7 d1d6 f8f6 c6e7 g8f7 e7f5 g6f5 g2d5 b7d5 d6d5 f7f8 f1f5 f6f5 d5f5 f8g8 a1f1 a6c7",
+                      "bestmove e3d4 ponder e7e5"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp2p1bp/n1Pp2p1/5p2/2P3n1/2N1BNP1/PP2PPBP/R2Q1RK1 w - - 1 11",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "exchange",
+          "expected": "d5b7",
+          "weaker": null,
+          "history": [
+            "f6g4",
+            "d1d5",
+            "e8f7",
+            "c6b7",
+            "c8b7"
+          ],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [
+                    "f6g4",
+                    "d1d5",
+                    "e8f7",
+                    "c6b7",
+                    "c8b7"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "d5b7",
+                  "g4e3",
+                  "f2e3",
+                  "a6c5",
+                  "b7d5",
+                  "a8b8",
+                  "d5f7",
+                  "g8f7",
+                  "f3g5",
+                  "f7g8",
+                  "g2d5",
+                  "g8h8",
+                  "a1b1",
+                  "g7c3",
+                  "b2c3",
+                  "c5a4",
+                  "b1c1",
+                  "f8f6",
+                  "g5e6",
+                  "b8b2",
+                  "e3e4",
+                  "f5e4",
+                  "f1f6",
+                  "e7f6",
+                  "e6d4",
+                  "h8g7"
+                ],
+                "bestmove": "d5b7",
+                "actualDepth": 17,
+                "nodes": 837087,
+                "scoreType": "cp",
+                "score": 669,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e8f7 c6b7 c8b7",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 41 multipv 1 score cp 669 wdl 1000 0 0 nodes 837087 nps 90300 hashfull 184 tbhits 0 time 9270 pv d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 d5f7 g8f7 f3g5 f7g8 g2d5 g8h8 a1b1 g7c3 b2c3 c5a4 b1c1 f8f6 g5e6 b8b2 e3e4 f5e4 f1f6 e7f6 e6d4 h8g7",
+                    "bestmove d5b7 ponder g4e3"
+                  ]
+                },
+                "fen": "r4rk1/pb2pqbp/n2p2p1/3Q1p2/2P3n1/2N1BNP1/PP2PPBP/R4RK1 w - - 0 13",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d5b7": {
+                  "query": {
+                    "history": [
+                      "f6g4",
+                      "d1d5",
+                      "e8f7",
+                      "c6b7",
+                      "c8b7"
+                    ],
+                    "depth": 17,
+                    "root": "d5b7",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "d5b7",
+                    "g4e3",
+                    "f2e3",
+                    "a6c5",
+                    "b7d5",
+                    "a8b8",
+                    "a1b1",
+                    "g7c3",
+                    "b2c3",
+                    "f7d5",
+                    "c4d5",
+                    "c5e4",
+                    "b1c1",
+                    "b8b2",
+                    "f3d4",
+                    "g8h8"
+                  ],
+                  "bestmove": "d5b7",
+                  "actualDepth": 17,
+                  "nodes": 522925,
+                  "scoreType": "cp",
+                  "score": 653,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e8f7 c6b7 c8b7",
+                      "go depth 17 searchmoves d5b7",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 38 multipv 1 score cp 653 wdl 1000 0 0 nodes 522925 nps 80598 hashfull 117 tbhits 0 time 6488 pv d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 a1b1 g7c3 b2c3 f7d5 c4d5 c5e4 b1c1 b8b2 f3d4 g8h8",
+                      "bestmove d5b7 ponder g4e3"
+                    ]
+                  },
+                  "fen": "r4rk1/pb2pqbp/n2p2p1/3Q1p2/2P3n1/2N1BNP1/PP2PPBP/R4RK1 w - - 0 13",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [
+                    "f6g4",
+                    "d1d5",
+                    "e8f7",
+                    "c6b7",
+                    "c8b7"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "d5b7",
+                  "g4e3",
+                  "f2e3",
+                  "a6c5",
+                  "b7d5",
+                  "a8b8",
+                  "d5f7",
+                  "g8f7",
+                  "f3g5",
+                  "f7g8",
+                  "g2d5",
+                  "g8h8",
+                  "a1b1",
+                  "g7c3",
+                  "b2c3",
+                  "c5a4",
+                  "f1c1",
+                  "a7a5"
+                ],
+                "bestmove": "d5b7",
+                "actualDepth": 19,
+                "nodes": 1509530,
+                "scoreType": "cp",
+                "score": 682,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e8f7 c6b7 c8b7",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 54 multipv 1 score cp 682 wdl 1000 0 0 nodes 1509530 nps 95606 hashfull 324 tbhits 0 time 15789 pv d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 d5f7 g8f7 f3g5 f7g8 g2d5 g8h8 a1b1 g7c3 b2c3 c5a4 f1c1 a7a5",
+                    "bestmove d5b7 ponder g4e3"
+                  ]
+                },
+                "fen": "r4rk1/pb2pqbp/n2p2p1/3Q1p2/2P3n1/2N1BNP1/PP2PPBP/R4RK1 w - - 0 13",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d5b7": {
+                  "query": {
+                    "history": [
+                      "f6g4",
+                      "d1d5",
+                      "e8f7",
+                      "c6b7",
+                      "c8b7"
+                    ],
+                    "depth": 19,
+                    "root": "d5b7",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "d5b7",
+                    "g4e3",
+                    "f2e3",
+                    "a6c5",
+                    "b7d5",
+                    "a8b8",
+                    "f3g5",
+                    "f7d5",
+                    "g2d5",
+                    "g8h8",
+                    "a1b1",
+                    "g7h6",
+                    "g5f7",
+                    "f8f7",
+                    "d5f7",
+                    "b8b2",
+                    "b1b2",
+                    "h6e3",
+                    "g1h1"
+                  ],
+                  "bestmove": "d5b7",
+                  "actualDepth": 19,
+                  "nodes": 1801606,
+                  "scoreType": "cp",
+                  "score": 694,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e8f7 c6b7 c8b7",
+                      "go depth 19 searchmoves d5b7",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 26 multipv 1 score cp 694 wdl 1000 0 0 nodes 1801606 nps 87034 hashfull 379 tbhits 0 time 20700 pv d5b7 g4e3 f2e3 a6c5 b7d5 a8b8 f3g5 f7d5 g2d5 g8h8 a1b1 g7h6 g5f7 f8f7 d5f7 b8b2 b1b2 h6e3 g1h1",
+                      "bestmove d5b7 ponder g4e3"
+                    ]
+                  },
+                  "fen": "r4rk1/pb2pqbp/n2p2p1/3Q1p2/2P3n1/2N1BNP1/PP2PPBP/R4RK1 w - - 0 13",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "minor-exchange",
+          "expected": "f2e3",
+          "weaker": null,
+          "history": [
+            "f6g4",
+            "d1d5",
+            "e7e6",
+            "d5d6",
+            "g4e3"
+          ],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [
+                    "f6g4",
+                    "d1d5",
+                    "e7e6",
+                    "d5d6",
+                    "g4e3"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "f2e3",
+                  "e8c6",
+                  "d6c6",
+                  "b7c6",
+                  "f3d4",
+                  "a8b8",
+                  "c3a4",
+                  "b8b4",
+                  "b2b3",
+                  "c6c5",
+                  "d4c6",
+                  "b4a4",
+                  "b3a4",
+                  "g7a1",
+                  "f1a1",
+                  "c8d7",
+                  "a4a5",
+                  "d7c6",
+                  "g2c6",
+                  "a6b4",
+                  "c6a4",
+                  "f8c8",
+                  "a2a3",
+                  "b4c6",
+                  "a4c6",
+                  "c8c6"
+                ],
+                "bestmove": "f2e3",
+                "actualDepth": 17,
+                "nodes": 111286,
+                "scoreType": "cp",
+                "score": 112,
+                "wdl": [
+                  631,
+                  369,
+                  0
+                ],
+                "expectedPermille": 815.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e7e6 d5d6 g4e3",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 27 multipv 1 score cp 112 wdl 631 369 0 nodes 111286 nps 27050 hashfull 18 tbhits 0 time 4114 pv f2e3 e8c6 d6c6 b7c6 f3d4 a8b8 c3a4 b8b4 b2b3 c6c5 d4c6 b4a4 b3a4 g7a1 f1a1 c8d7 a4a5 d7c6 g2c6 a6b4 c6a4 f8c8 a2a3 b4c6 a4c6 c8c6",
+                    "bestmove f2e3 ponder e8c6"
+                  ]
+                },
+                "fen": "r1b1qrk1/pp4bp/n1PQp1p1/5p2/2P5/2N1nNP1/PP2PPBP/R4RK1 w - - 0 13",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "f2e3": {
+                  "query": {
+                    "history": [
+                      "f6g4",
+                      "d1d5",
+                      "e7e6",
+                      "d5d6",
+                      "g4e3"
+                    ],
+                    "depth": 17,
+                    "root": "f2e3",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "f2e3",
+                    "e8c6",
+                    "d6c6",
+                    "b7c6",
+                    "f3d4",
+                    "a8b8",
+                    "c3a4",
+                    "c6c5",
+                    "d4c6",
+                    "b8b7",
+                    "f1d1",
+                    "a6b4",
+                    "a4c5",
+                    "b4c6",
+                    "c5b7",
+                    "c8b7",
+                    "d1d2"
+                  ],
+                  "bestmove": "f2e3",
+                  "actualDepth": 17,
+                  "nodes": 215074,
+                  "scoreType": "cp",
+                  "score": 65,
+                  "wdl": [
+                    184,
+                    815,
+                    1
+                  ],
+                  "expectedPermille": 591.5,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e7e6 d5d6 g4e3",
+                      "go depth 17 searchmoves f2e3",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 41 multipv 1 score cp 65 wdl 184 815 1 nodes 215074 nps 29134 hashfull 36 tbhits 0 time 7382 pv f2e3 e8c6 d6c6 b7c6 f3d4 a8b8 c3a4 c6c5 d4c6 b8b7 f1d1 a6b4 a4c5 b4c6 c5b7 c8b7 d1d2",
+                      "bestmove f2e3 ponder e8c6"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp4bp/n1PQp1p1/5p2/2P5/2N1nNP1/PP2PPBP/R4RK1 w - - 0 13",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [
+                    "f6g4",
+                    "d1d5",
+                    "e7e6",
+                    "d5d6",
+                    "g4e3"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                },
+                "pv": [
+                  "c6b7",
+                  "c8b7",
+                  "f2e3",
+                  "a8d8",
+                  "d6a3",
+                  "e8c6",
+                  "a1d1",
+                  "g7h6",
+                  "g1h1",
+                  "h6e3",
+                  "a3e7",
+                  "d8e8",
+                  "e7h4",
+                  "e3c5",
+                  "a2a3",
+                  "c5e7",
+                  "h4f4",
+                  "c6b6"
+                ],
+                "bestmove": "c6b7",
+                "actualDepth": 19,
+                "nodes": 348440,
+                "scoreType": "cp",
+                "score": 98,
+                "wdl": [
+                  475,
+                  525,
+                  0
+                ],
+                "expectedPermille": 737.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e7e6 d5d6 g4e3",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 33 multipv 1 score cp 98 wdl 475 525 0 nodes 348440 nps 14115 hashfull 68 tbhits 0 time 24685 pv c6b7 c8b7 f2e3 a8d8 d6a3 e8c6 a1d1 g7h6 g1h1 h6e3 a3e7 d8e8 e7h4 e3c5 a2a3 c5e7 h4f4 c6b6",
+                    "bestmove c6b7 ponder c8b7"
+                  ]
+                },
+                "fen": "r1b1qrk1/pp4bp/n1PQp1p1/5p2/2P5/2N1nNP1/PP2PPBP/R4RK1 w - - 0 13",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "f2e3": {
+                  "query": {
+                    "history": [
+                      "f6g4",
+                      "d1d5",
+                      "e7e6",
+                      "d5d6",
+                      "g4e3"
+                    ],
+                    "depth": 19,
+                    "root": "f2e3",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10"
+                  },
+                  "pv": [
+                    "f2e3",
+                    "e8c6",
+                    "d6c6",
+                    "b7c6",
+                    "f3d4",
+                    "a8b8",
+                    "c3a4",
+                    "c6c5",
+                    "d4c6",
+                    "b8b7",
+                    "f1d1",
+                    "a6b4",
+                    "a4c5",
+                    "b4c6",
+                    "c5b7",
+                    "c8b7",
+                    "a1b1",
+                    "a7a5",
+                    "d1d6",
+                    "c6d8",
+                    "b1d1"
+                  ],
+                  "bestmove": "f2e3",
+                  "actualDepth": 19,
+                  "nodes": 423831,
+                  "scoreType": "cp",
+                  "score": 74,
+                  "wdl": [
+                    246,
+                    753,
+                    1
+                  ],
+                  "expectedPermille": 622.5,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10 moves f6g4 d1d5 e7e6 d5d6 g4e3",
+                      "go depth 19 searchmoves f2e3",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 41 multipv 1 score cp 74 wdl 246 753 1 nodes 423831 nps 16553 hashfull 70 tbhits 0 time 25603 pv f2e3 e8c6 d6c6 b7c6 f3d4 a8b8 c3a4 c6c5 d4c6 b8b7 f1d1 a6b4 a4c5 b4c6 c5b7 c8b7 a1b1 a7a5 d1d6 c6d8 b1d1",
+                      "bestmove f2e3 ponder e8c6"
+                    ]
+                  },
+                  "fen": "r1b1qrk1/pp4bp/n1PQp1p1/5p2/2P5/2N1nNP1/PP2PPBP/R4RK1 w - - 0 13",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "advanced": {
+        "move": "b7c6",
+        "depth": 4,
+        "extraNodes": 8635
+      }
+    },
+    {
+      "id": "dutch-mirrored",
+      "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+      "sound": "b2c3",
+      "weak": "f3g5",
+      "decisive": [
+        "f3g5",
+        "d8d4",
+        "e1f2",
+        "c3b2",
+        "c1b2",
+        "d4b2"
+      ],
+      "evasion": [
+        "f3g5",
+        "d8d4",
+        "e2e3",
+        "d4d3",
+        "g5e6",
+        "f7e6"
+      ],
+      "fixed": {
+        "live": {
+          "move": "b2c3",
+          "depth": 4,
+          "extraNodes": 100000,
+          "score": -143,
+          "activations": 0,
+          "pv": [
+            "b2c3",
+            "e6d5",
+            "e2e4",
+            "f6e4"
+          ]
+        },
+        "candidate": {
+          "move": "b2c3",
+          "depth": 5,
+          "extraNodes": 100000,
+          "score": 43,
+          "activations": 1580,
+          "pv": [
+            "b2c3",
+            "e6d5",
+            "e2e4",
+            "d5e6",
+            "a3c4"
+          ]
+        }
+      },
+      "adaptive": {
+        "live": {
+          "move": "f3g5",
+          "depth": 5,
+          "extraNodes": 200000,
+          "score": 127,
+          "activations": 0,
+          "pv": [
+            "f3g5",
+            "e6d5",
+            "e2e4",
+            "f6e4",
+            "g2e4"
+          ]
+        },
+        "candidate": {
+          "move": "b2c3",
+          "depth": 5,
+          "extraNodes": 100000,
+          "score": 43,
+          "activations": 1580,
+          "pv": [
+            "b2c3",
+            "e6d5",
+            "e2e4",
+            "d5e6",
+            "a3c4"
+          ]
+        }
+      },
+      "h5": {
+        "live": {
+          "b2c3": {
+            "score": 43,
+            "exact": true,
+            "nodes": 15122,
+            "pv": [
+              "e6d5",
+              "e2e4",
+              "d5e6",
+              "a3c4"
+            ]
+          },
+          "f3g5": {
+            "score": 127,
+            "exact": true,
+            "nodes": 8283,
+            "pv": [
+              "e6d5",
+              "e2e4",
+              "f6e4",
+              "g2e4"
+            ]
+          }
+        },
+        "candidate": {
+          "b2c3": {
+            "score": 43,
+            "exact": true,
+            "nodes": 15753,
+            "pv": [
+              "e6d5",
+              "e2e4",
+              "d5e6",
+              "a3c4"
+            ]
+          },
+          "f3g5": {
+            "score": -95,
+            "exact": true,
+            "nodes": 4786,
+            "pv": [
+              "d8d4",
+              "e2e3",
+              "d4d3",
+              "b2c3"
+            ]
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "root",
+          "identity": {
+            "source": "37b49e4c607aac11d020583867c581da01654e06",
+            "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+            "engine": "Stockfish 19",
+            "gameRun": "chess-native-unpinned-order"
+          },
+          "expected": "b2c3",
+          "weaker": "f3g5",
+          "history": [],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "b2c3",
+                  "a8b8",
+                  "f3g5",
+                  "e6d7",
+                  "a1b1",
+                  "a7a6",
+                  "a3c2",
+                  "b7b5",
+                  "c1a3",
+                  "d8b6",
+                  "e2e4",
+                  "h7h6",
+                  "g5h3",
+                  "b5b4",
+                  "h3f2",
+                  "d7e6",
+                  "e4e5",
+                  "f6d5",
+                  "c3b4",
+                  "d5b4"
+                ],
+                "bestmove": "b2c3",
+                "actualDepth": 17,
+                "nodes": 356580,
+                "scoreType": "cp",
+                "score": -36,
+                "wdl": [
+                  4,
+                  927,
+                  69
+                ],
+                "expectedPermille": 467.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 29 multipv 1 score cp -36 wdl 4 927 69 nodes 356580 nps 36043 hashfull 72 tbhits 0 time 9893 pv b2c3 a8b8 f3g5 e6d7 a1b1 a7a6 a3c2 b7b5 c1a3 d8b6 e2e4 h7h6 g5h3 b5b4 h3f2 d7e6 e4e5 f6d5 c3b4 d5b4",
+                    "bestmove b2c3 ponder a8b8"
+                  ]
+                },
+                "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                "identity": {
+                  "source": "37b49e4c607aac11d020583867c581da01654e06",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-native-unpinned-order"
+                }
+              },
+              "roots": {
+                "b2c3": {
+                  "query": {
+                    "history": [],
+                    "depth": 17,
+                    "root": "b2c3",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "b2c3",
+                    "a8b8",
+                    "f3g5",
+                    "e6d7",
+                    "a1b1",
+                    "a7a6",
+                    "e2e4",
+                    "h7h6",
+                    "g5f3",
+                    "b7b5",
+                    "a3c2",
+                    "d7e6",
+                    "e4e5",
+                    "f6d5",
+                    "c1e3",
+                    "d8a5"
+                  ],
+                  "bestmove": "b2c3",
+                  "actualDepth": 17,
+                  "nodes": 306072,
+                  "scoreType": "cp",
+                  "score": -31,
+                  "wdl": [
+                    5,
+                    937,
+                    58
+                  ],
+                  "expectedPermille": 473.5,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                      "go depth 17 searchmoves b2c3",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 32 multipv 1 score cp -31 wdl 5 937 58 nodes 306072 nps 35957 hashfull 57 tbhits 0 time 8512 pv b2c3 a8b8 f3g5 e6d7 a1b1 a7a6 e2e4 h7h6 g5f3 b7b5 a3c2 d7e6 e4e5 f6d5 c1e3 d8a5",
+                      "bestmove b2c3 ponder a8b8"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                },
+                "f3g5": {
+                  "query": {
+                    "history": [],
+                    "depth": 17,
+                    "root": "f3g5",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "f3g5",
+                    "d8d4",
+                    "e1f2",
+                    "c3b2",
+                    "c1b2",
+                    "d4b2",
+                    "g5e6",
+                    "f7e6",
+                    "a3c4",
+                    "b2d4",
+                    "f2d4",
+                    "c6d4",
+                    "e2e3",
+                    "d4e2",
+                    "g1h1",
+                    "f6d5",
+                    "a1e1"
+                  ],
+                  "bestmove": "f3g5",
+                  "actualDepth": 17,
+                  "nodes": 753693,
+                  "scoreType": "cp",
+                  "score": -676,
+                  "wdl": [
+                    0,
+                    0,
+                    1000
+                  ],
+                  "expectedPermille": 0,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                      "go depth 17 searchmoves f3g5",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 37 multipv 1 score cp -676 wdl 0 0 1000 nodes 753693 nps 39140 hashfull 167 tbhits 0 time 19256 pv f3g5 d8d4 e1f2 c3b2 c1b2 d4b2 g5e6 f7e6 a3c4 b2d4 f2d4 c6d4 e2e3 d4e2 g1h1 f6d5 a1e1",
+                      "bestmove f3g5 ponder d8d4"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "b2c3",
+                  "a8b8",
+                  "f3g5",
+                  "e6d7",
+                  "a1b1",
+                  "a7a6",
+                  "a3c2",
+                  "b7b5",
+                  "a2a3",
+                  "e7e5",
+                  "g5e4",
+                  "f6e4",
+                  "d3e4",
+                  "d8c8",
+                  "c2e3",
+                  "e5f4",
+                  "e3d5",
+                  "d7h3",
+                  "g2h3",
+                  "c8h3",
+                  "c1f4",
+                  "c6e5",
+                  "f4e5",
+                  "g7e5",
+                  "e1f2"
+                ],
+                "bestmove": "b2c3",
+                "actualDepth": 19,
+                "nodes": 589241,
+                "scoreType": "cp",
+                "score": -32,
+                "wdl": [
+                  5,
+                  935,
+                  60
+                ],
+                "expectedPermille": 472.5,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 30 multipv 1 score cp -32 wdl 5 935 60 nodes 589241 nps 23875 hashfull 115 tbhits 0 time 24680 pv b2c3 a8b8 f3g5 e6d7 a1b1 a7a6 a3c2 b7b5 a2a3 e7e5 g5e4 f6e4 d3e4 d8c8 c2e3 e5f4 e3d5 d7h3 g2h3 c8h3 c1f4 c6e5 f4e5 g7e5 e1f2",
+                    "bestmove b2c3 ponder a8b8"
+                  ]
+                },
+                "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                "identity": {
+                  "source": "37b49e4c607aac11d020583867c581da01654e06",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-native-unpinned-order"
+                }
+              },
+              "roots": {
+                "b2c3": {
+                  "query": {
+                    "history": [],
+                    "depth": 19,
+                    "root": "b2c3",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "b2c3",
+                    "a8b8",
+                    "f3g5",
+                    "e6d7",
+                    "a1b1",
+                    "a7a6",
+                    "a3c2",
+                    "b7b5",
+                    "c1e3",
+                    "c5c4",
+                    "d3c4",
+                    "b5c4",
+                    "c2a3",
+                    "b8b1",
+                    "e1b1",
+                    "d7f5",
+                    "b1b6",
+                    "f6d5",
+                    "b6d8",
+                    "f8d8",
+                    "g2d5",
+                    "d8d5",
+                    "a3c4",
+                    "g7c3"
+                  ],
+                  "bestmove": "b2c3",
+                  "actualDepth": 19,
+                  "nodes": 429703,
+                  "scoreType": "cp",
+                  "score": -35,
+                  "wdl": [
+                    4,
+                    929,
+                    67
+                  ],
+                  "expectedPermille": 468.5,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                      "go depth 19 searchmoves b2c3",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 25 multipv 1 score cp -35 wdl 4 929 67 nodes 429703 nps 26552 hashfull 77 tbhits 0 time 16183 pv b2c3 a8b8 f3g5 e6d7 a1b1 a7a6 a3c2 b7b5 c1e3 c5c4 d3c4 b5c4 c2a3 b8b1 e1b1 d7f5 b1b6 f6d5 b6d8 f8d8 g2d5 d8d5 a3c4 g7c3",
+                      "bestmove b2c3 ponder a8b8"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                },
+                "f3g5": {
+                  "query": {
+                    "history": [],
+                    "depth": 19,
+                    "root": "f3g5",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "f3g5",
+                    "d8d4",
+                    "e1f2",
+                    "c3b2",
+                    "c1b2",
+                    "d4b2",
+                    "g5e6",
+                    "f7e6",
+                    "a3c4",
+                    "b2d4",
+                    "a1b1",
+                    "d4d7",
+                    "f2c5",
+                    "f6d5",
+                    "c4e5",
+                    "c6e5",
+                    "f4e5",
+                    "f8d8"
+                  ],
+                  "bestmove": "f3g5",
+                  "actualDepth": 19,
+                  "nodes": 4263218,
+                  "scoreType": "cp",
+                  "score": -689,
+                  "wdl": [
+                    0,
+                    0,
+                    1000
+                  ],
+                  "expectedPermille": 0,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                      "go depth 19 searchmoves f3g5",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 49 multipv 1 score cp -689 wdl 0 0 1000 nodes 4263218 nps 49784 hashfull 760 tbhits 0 time 85634 pv f3g5 d8d4 e1f2 c3b2 c1b2 d4b2 g5e6 f7e6 a3c4 b2d4 a1b1 d4d7 f2c5 f6d5 c4e5 c6e5 f4e5 f8d8",
+                      "bestmove f3g5 ponder d8d4"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+                  "identity": {
+                    "source": "37b49e4c607aac11d020583867c581da01654e06",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-native-unpinned-order"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "expected": "d8d4",
+          "weaker": "e6d5",
+          "history": [
+            "f3g5"
+          ],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [
+                    "f3g5"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "d8d4",
+                  "e1f2",
+                  "c3b2",
+                  "c1b2",
+                  "d4b2",
+                  "g5e6",
+                  "f7e6",
+                  "a3c4",
+                  "b2d4",
+                  "f2d4",
+                  "c5d4",
+                  "a1b1",
+                  "c6d8",
+                  "c4e5",
+                  "a8c8"
+                ],
+                "bestmove": "d8d4",
+                "actualDepth": 17,
+                "nodes": 119843,
+                "scoreType": "cp",
+                "score": 643,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 27 multipv 1 score cp 643 wdl 1000 0 0 nodes 119843 nps 35763 hashfull 27 tbhits 0 time 3351 pv d8d4 e1f2 c3b2 c1b2 d4b2 g5e6 f7e6 a3c4 b2d4 f2d4 c5d4 a1b1 c6d8 c4e5 a8c8",
+                    "bestmove d8d4 ponder e1f2"
+                  ]
+                },
+                "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p3N1/5P2/N1pP2P1/PP2P1BP/R1B1QRK1 b - - 1 10",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d8d4": {
+                  "query": {
+                    "history": [
+                      "f3g5"
+                    ],
+                    "depth": 17,
+                    "root": "d8d4",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "d8d4",
+                    "e2e3",
+                    "c3b2",
+                    "c1b2",
+                    "d4b2",
+                    "g5e6",
+                    "f7e6",
+                    "a3c4",
+                    "b2b5",
+                    "a1b1",
+                    "b5a4",
+                    "c4e5",
+                    "c6e5",
+                    "f4e5",
+                    "f6d5",
+                    "g2h3",
+                    "g8h8",
+                    "f1f8",
+                    "a8f8",
+                    "h3e6",
+                    "d5b4"
+                  ],
+                  "bestmove": "d8d4",
+                  "actualDepth": 17,
+                  "nodes": 71476,
+                  "scoreType": "cp",
+                  "score": 605,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5",
+                      "go depth 17 searchmoves d8d4",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 28 multipv 1 score cp 605 wdl 1000 0 0 nodes 71476 nps 32430 hashfull 17 tbhits 0 time 2204 pv d8d4 e2e3 c3b2 c1b2 d4b2 g5e6 f7e6 a3c4 b2b5 a1b1 b5a4 c4e5 c6e5 f4e5 f6d5 g2h3 g8h8 f1f8 a8f8 h3e6 d5b4",
+                      "bestmove d8d4 ponder e2e3"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p3N1/5P2/N1pP2P1/PP2P1BP/R1B1QRK1 b - - 1 10",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                },
+                "e6d5": {
+                  "query": {
+                    "history": [
+                      "f3g5"
+                    ],
+                    "depth": 17,
+                    "root": "e6d5",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "e6d5",
+                    "e2e4",
+                    "h7h6",
+                    "e4d5",
+                    "f6d5",
+                    "g5e6",
+                    "f7e6",
+                    "e1e6",
+                    "g8h7",
+                    "f4f5",
+                    "g6f5",
+                    "f1f5",
+                    "d8c8",
+                    "e6c8",
+                    "a8c8",
+                    "g2d5",
+                    "f8f5",
+                    "d5e4",
+                    "c8f8",
+                    "b2c3"
+                  ],
+                  "bestmove": "e6d5",
+                  "actualDepth": 17,
+                  "nodes": 123678,
+                  "scoreType": "cp",
+                  "score": 120,
+                  "wdl": [
+                    694,
+                    306,
+                    0
+                  ],
+                  "expectedPermille": 847,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5",
+                      "go depth 17 searchmoves e6d5",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 30 multipv 1 score cp 120 wdl 694 306 0 nodes 123678 nps 47169 hashfull 18 tbhits 0 time 2622 pv e6d5 e2e4 h7h6 e4d5 f6d5 g5e6 f7e6 e1e6 g8h7 f4f5 g6f5 f1f5 d8c8 e6c8 a8c8 g2d5 f8f5 d5e4 c8f8 b2c3",
+                      "bestmove e6d5 ponder e2e4"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p3N1/5P2/N1pP2P1/PP2P1BP/R1B1QRK1 b - - 1 10",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [
+                    "f3g5"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "d8d4",
+                  "e1f2",
+                  "c3b2",
+                  "c1b2",
+                  "d4b2",
+                  "g5e6",
+                  "f7e6",
+                  "a3c4",
+                  "b2d4",
+                  "a1b1",
+                  "d4d7",
+                  "f2c5",
+                  "a8c8",
+                  "c5b5",
+                  "c8c7",
+                  "c4e5",
+                  "d7d6",
+                  "f1c1",
+                  "f8c8",
+                  "e2e3"
+                ],
+                "bestmove": "d8d4",
+                "actualDepth": 19,
+                "nodes": 871871,
+                "scoreType": "cp",
+                "score": 660,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 43 multipv 1 score cp 660 wdl 1000 0 0 nodes 871871 nps 156165 hashfull 189 tbhits 0 time 5583 pv d8d4 e1f2 c3b2 c1b2 d4b2 g5e6 f7e6 a3c4 b2d4 a1b1 d4d7 f2c5 a8c8 c5b5 c8c7 c4e5 d7d6 f1c1 f8c8 e2e3",
+                    "bestmove d8d4 ponder e1f2"
+                  ]
+                },
+                "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p3N1/5P2/N1pP2P1/PP2P1BP/R1B1QRK1 b - - 1 10",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d8d4": {
+                  "query": {
+                    "history": [
+                      "f3g5"
+                    ],
+                    "depth": 19,
+                    "root": "d8d4",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "d8d4",
+                    "e1f2",
+                    "c3b2",
+                    "c1b2",
+                    "d4b2",
+                    "g5e6",
+                    "f7e6",
+                    "a3c4",
+                    "b2d4",
+                    "f2d4",
+                    "c6d4",
+                    "e2e3",
+                    "d4f5",
+                    "a1e1",
+                    "f6d7",
+                    "e1b1",
+                    "a8b8",
+                    "g3g4",
+                    "f5d6",
+                    "c4e5",
+                    "d7b6"
+                  ],
+                  "bestmove": "d8d4",
+                  "actualDepth": 19,
+                  "nodes": 404691,
+                  "scoreType": "cp",
+                  "score": 653,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5",
+                      "go depth 19 searchmoves d8d4",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 38 multipv 1 score cp 653 wdl 1000 0 0 nodes 404691 nps 191072 hashfull 92 tbhits 0 time 2118 pv d8d4 e1f2 c3b2 c1b2 d4b2 g5e6 f7e6 a3c4 b2d4 f2d4 c6d4 e2e3 d4f5 a1e1 f6d7 e1b1 a8b8 g3g4 f5d6 c4e5 d7b6",
+                      "bestmove d8d4 ponder e1f2"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p3N1/5P2/N1pP2P1/PP2P1BP/R1B1QRK1 b - - 1 10",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                },
+                "e6d5": {
+                  "query": {
+                    "history": [
+                      "f3g5"
+                    ],
+                    "depth": 19,
+                    "root": "e6d5",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "e6d5",
+                    "e2e4",
+                    "h7h6",
+                    "b2c3",
+                    "h6g5",
+                    "f4f5",
+                    "d5a2",
+                    "a1a2",
+                    "d8d3",
+                    "e4e5",
+                    "f6g4",
+                    "c1g5",
+                    "g4e5",
+                    "g2e4",
+                    "d3a6",
+                    "f5g6",
+                    "f7g6",
+                    "g5f4",
+                    "a8d8",
+                    "e1b1",
+                    "c5c4",
+                    "a3c2",
+                    "a6b6",
+                    "b1b6",
+                    "a7b6",
+                    "c2e3",
+                    "e5d3",
+                    "e3c4",
+                    "d3f4",
+                    "g3f4",
+                    "g7c3",
+                    "c4b6"
+                  ],
+                  "bestmove": "e6d5",
+                  "actualDepth": 19,
+                  "nodes": 554242,
+                  "scoreType": "cp",
+                  "score": 89,
+                  "wdl": [
+                    394,
+                    606,
+                    0
+                  ],
+                  "expectedPermille": 697,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5",
+                      "go depth 19 searchmoves e6d5",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 36 multipv 1 score cp 89 wdl 394 606 0 nodes 554242 nps 225760 hashfull 99 tbhits 0 time 2455 pv e6d5 e2e4 h7h6 b2c3 h6g5 f4f5 d5a2 a1a2 d8d3 e4e5 f6g4 c1g5 g4e5 g2e4 d3a6 f5g6 f7g6 g5f4 a8d8 e1b1 c5c4 a3c2 a6b6 b1b6 a7b6 c2e3 e5d3 e3c4 d3f4 g3f4 g7c3 c4b6",
+                      "bestmove e6d5 ponder e2e4"
+                    ]
+                  },
+                  "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p3N1/5P2/N1pP2P1/PP2P1BP/R1B1QRK1 b - - 1 10",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "exchange",
+          "expected": "d4b2",
+          "weaker": null,
+          "history": [
+            "f3g5",
+            "d8d4",
+            "e1f2",
+            "c3b2",
+            "c1b2"
+          ],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [
+                    "f3g5",
+                    "d8d4",
+                    "e1f2",
+                    "c3b2",
+                    "c1b2"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "d4b2",
+                  "g5e6",
+                  "f7e6",
+                  "a3c4",
+                  "b2d4",
+                  "a1b1",
+                  "d4f2",
+                  "g1f2",
+                  "a8b8",
+                  "f2g1",
+                  "g8h8",
+                  "g2c6",
+                  "b7c6"
+                ],
+                "bestmove": "d4b2",
+                "actualDepth": 17,
+                "nodes": 114903,
+                "scoreType": "cp",
+                "score": 655,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e1f2 c3b2 c1b2",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 27 multipv 1 score cp 655 wdl 1000 0 0 nodes 114903 nps 212783 hashfull 20 tbhits 0 time 540 pv d4b2 g5e6 f7e6 a3c4 b2d4 a1b1 d4f2 g1f2 a8b8 f2g1 g8h8 g2c6 b7c6",
+                    "bestmove d4b2 ponder g5e6"
+                  ]
+                },
+                "fen": "r4rk1/pp2ppbp/2n1bnp1/2p3N1/3q1P2/N2P2P1/PB2PQBP/R4RK1 b - - 0 12",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d4b2": {
+                  "query": {
+                    "history": [
+                      "f3g5",
+                      "d8d4",
+                      "e1f2",
+                      "c3b2",
+                      "c1b2"
+                    ],
+                    "depth": 17,
+                    "root": "d4b2",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "d4b2",
+                    "g5e6",
+                    "f7e6",
+                    "a3c4",
+                    "b2d4",
+                    "a1b1",
+                    "a8b8",
+                    "g2c6",
+                    "b7c6",
+                    "f2d4",
+                    "c5d4",
+                    "b1b8",
+                    "f8b8",
+                    "c4e5",
+                    "f6d5",
+                    "e5c6",
+                    "b8b2",
+                    "a2a4",
+                    "d5c3",
+                    "c6e7",
+                    "g8f8",
+                    "e7c6",
+                    "c3e2",
+                    "g1f2",
+                    "e2c3",
+                    "f2f3",
+                    "c3a4",
+                    "c6a7",
+                    "a4c3",
+                    "a7c6"
+                  ],
+                  "bestmove": "d4b2",
+                  "actualDepth": 17,
+                  "nodes": 494817,
+                  "scoreType": "cp",
+                  "score": 647,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e1f2 c3b2 c1b2",
+                      "go depth 17 searchmoves d4b2",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 39 multipv 1 score cp 647 wdl 1000 0 0 nodes 494817 nps 204554 hashfull 111 tbhits 0 time 2419 pv d4b2 g5e6 f7e6 a3c4 b2d4 a1b1 a8b8 g2c6 b7c6 f2d4 c5d4 b1b8 f8b8 c4e5 f6d5 e5c6 b8b2 a2a4 d5c3 c6e7 g8f8 e7c6 c3e2 g1f2 e2c3 f2f3 c3a4 c6a7 a4c3 a7c6",
+                      "bestmove d4b2 ponder g5e6"
+                    ]
+                  },
+                  "fen": "r4rk1/pp2ppbp/2n1bnp1/2p3N1/3q1P2/N2P2P1/PB2PQBP/R4RK1 b - - 0 12",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [
+                    "f3g5",
+                    "d8d4",
+                    "e1f2",
+                    "c3b2",
+                    "c1b2"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "d4b2",
+                  "g5e6",
+                  "f7e6",
+                  "a3c4",
+                  "b2d4",
+                  "a1b1",
+                  "f6g4",
+                  "f2d4",
+                  "g7d4",
+                  "g1h1",
+                  "a8b8",
+                  "g2c6",
+                  "b7c6",
+                  "c4a5",
+                  "f8c8",
+                  "f1c1",
+                  "g4e3",
+                  "a5b3",
+                  "b8b6",
+                  "a2a4",
+                  "c8b8",
+                  "b3d4",
+                  "c5d4",
+                  "b1b6",
+                  "a7b6"
+                ],
+                "bestmove": "d4b2",
+                "actualDepth": 19,
+                "nodes": 1228391,
+                "scoreType": "cp",
+                "score": 670,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "expectedPermille": 1000,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e1f2 c3b2 c1b2",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 38 multipv 1 score cp 670 wdl 1000 0 0 nodes 1228391 nps 46817 hashfull 269 tbhits 0 time 26238 pv d4b2 g5e6 f7e6 a3c4 b2d4 a1b1 f6g4 f2d4 g7d4 g1h1 a8b8 g2c6 b7c6 c4a5 f8c8 f1c1 g4e3 a5b3 b8b6 a2a4 c8b8 b3d4 c5d4 b1b6 a7b6",
+                    "bestmove d4b2 ponder g5e6"
+                  ]
+                },
+                "fen": "r4rk1/pp2ppbp/2n1bnp1/2p3N1/3q1P2/N2P2P1/PB2PQBP/R4RK1 b - - 0 12",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "d4b2": {
+                  "query": {
+                    "history": [
+                      "f3g5",
+                      "d8d4",
+                      "e1f2",
+                      "c3b2",
+                      "c1b2"
+                    ],
+                    "depth": 19,
+                    "root": "d4b2",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "d4b2",
+                    "g5e6",
+                    "b2a3",
+                    "e6g7",
+                    "g8g7",
+                    "a1b1",
+                    "a8c8",
+                    "f4f5",
+                    "c5c4",
+                    "d3c4",
+                    "b7b6",
+                    "f5g6",
+                    "h7g6",
+                    "b1b3",
+                    "a3d6",
+                    "b3d3",
+                    "d6e5",
+                    "d3e3"
+                  ],
+                  "bestmove": "d4b2",
+                  "actualDepth": 19,
+                  "nodes": 1146906,
+                  "scoreType": "cp",
+                  "score": 669,
+                  "wdl": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "expectedPermille": 1000,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e1f2 c3b2 c1b2",
+                      "go depth 19 searchmoves d4b2",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 36 multipv 1 score cp 669 wdl 1000 0 0 nodes 1146906 nps 49585 hashfull 250 tbhits 0 time 23130 pv d4b2 g5e6 b2a3 e6g7 g8g7 a1b1 a8c8 f4f5 c5c4 d3c4 b7b6 f5g6 h7g6 b1b3 a3d6 b3d3 d6e5 d3e3",
+                      "bestmove d4b2 ponder g5e6"
+                    ]
+                  },
+                  "fen": "r4rk1/pp2ppbp/2n1bnp1/2p3N1/3q1P2/N2P2P1/PB2PQBP/R4RK1 b - - 0 12",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "minor-exchange",
+          "expected": "f7e6",
+          "weaker": null,
+          "history": [
+            "f3g5",
+            "d8d4",
+            "e2e3",
+            "d4d3",
+            "g5e6"
+          ],
+          "phases": [
+            {
+              "h": 17,
+              "free": {
+                "query": {
+                  "history": [
+                    "f3g5",
+                    "d8d4",
+                    "e2e3",
+                    "d4d3",
+                    "g5e6"
+                  ],
+                  "depth": 17,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "c3b2",
+                  "c1b2",
+                  "f7e6",
+                  "g2c6",
+                  "b7c6",
+                  "a1d1",
+                  "d3e4",
+                  "e1e2",
+                  "a8b8",
+                  "a3c4",
+                  "f8d8",
+                  "d1c1",
+                  "d8d3",
+                  "b2e5"
+                ],
+                "bestmove": "c3b2",
+                "actualDepth": 17,
+                "nodes": 84311,
+                "scoreType": "cp",
+                "score": 97,
+                "wdl": [
+                  464,
+                  536,
+                  0
+                ],
+                "expectedPermille": 732,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e2e3 d4d3 g5e6",
+                    "go depth 17",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 17 seldepth 26 multipv 1 score cp 97 wdl 464 536 0 nodes 84311 nps 30962 hashfull 12 tbhits 0 time 2723 pv c3b2 c1b2 f7e6 g2c6 b7c6 a1d1 d3e4 e1e2 a8b8 a3c4 f8d8 d1c1 d8d3 b2e5",
+                    "bestmove c3b2 ponder c1b2"
+                  ]
+                },
+                "fen": "r4rk1/pp2ppbp/2n1Nnp1/2p5/5P2/N1pqP1P1/PP4BP/R1B1QRK1 b - - 0 12",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "f7e6": {
+                  "query": {
+                    "history": [
+                      "f3g5",
+                      "d8d4",
+                      "e2e3",
+                      "d4d3",
+                      "g5e6"
+                    ],
+                    "depth": 17,
+                    "root": "f7e6",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "f7e6",
+                    "e1c3",
+                    "d3c3",
+                    "b2c3",
+                    "f6d5",
+                    "a1b1",
+                    "c6a5",
+                    "b1b5",
+                    "b7b6",
+                    "c3c4",
+                    "d5c3",
+                    "b5a5",
+                    "b6a5",
+                    "g2a8",
+                    "f8a8",
+                    "c1d2",
+                    "a8d8",
+                    "d2c3",
+                    "g7c3",
+                    "f1b1"
+                  ],
+                  "bestmove": "f7e6",
+                  "actualDepth": 17,
+                  "nodes": 108895,
+                  "scoreType": "cp",
+                  "score": 97,
+                  "wdl": [
+                    464,
+                    536,
+                    0
+                  ],
+                  "expectedPermille": 732,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e2e3 d4d3 g5e6",
+                      "go depth 17 searchmoves f7e6",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 17 seldepth 40 multipv 1 score cp 97 wdl 464 536 0 nodes 108895 nps 37076 hashfull 16 tbhits 0 time 2937 pv f7e6 e1c3 d3c3 b2c3 f6d5 a1b1 c6a5 b1b5 b7b6 c3c4 d5c3 b5a5 b6a5 g2a8 f8a8 c1d2 a8d8 d2c3 g7c3 f1b1",
+                      "bestmove f7e6 ponder e1c3"
+                    ]
+                  },
+                  "fen": "r4rk1/pp2ppbp/2n1Nnp1/2p5/5P2/N1pqP1P1/PP4BP/R1B1QRK1 b - - 0 12",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            },
+            {
+              "h": 19,
+              "free": {
+                "query": {
+                  "history": [
+                    "f3g5",
+                    "d8d4",
+                    "e2e3",
+                    "d4d3",
+                    "g5e6"
+                  ],
+                  "depth": 19,
+                  "root": null,
+                  "options": {
+                    "Threads": 1,
+                    "Hash": 32,
+                    "UCI_LimitStrength": false,
+                    "UCI_ShowWDL": true
+                  },
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                },
+                "pv": [
+                  "c3b2",
+                  "c1b2",
+                  "f7e6",
+                  "a1d1",
+                  "d3a6",
+                  "e1c3",
+                  "f6e8",
+                  "c3c4",
+                  "a6c4",
+                  "a3c4",
+                  "a8c8",
+                  "g2h3",
+                  "e8c7",
+                  "h3g2",
+                  "c7d5",
+                  "g2h3",
+                  "c6d8",
+                  "b2g7",
+                  "g8g7",
+                  "h3e6",
+                  "d8e6",
+                  "d1d5",
+                  "b7b5",
+                  "d5e5",
+                  "c8c6",
+                  "c4d2",
+                  "f8d8",
+                  "d2e4",
+                  "a7a6"
+                ],
+                "bestmove": "c3b2",
+                "actualDepth": 19,
+                "nodes": 379486,
+                "scoreType": "cp",
+                "score": 107,
+                "wdl": [
+                  574,
+                  426,
+                  0
+                ],
+                "expectedPermille": 787,
+                "uci": {
+                  "commands": [
+                    "uci",
+                    "setoption name Threads value 1",
+                    "setoption name Hash value 32",
+                    "setoption name UCI_LimitStrength value false",
+                    "setoption name UCI_ShowWDL value true",
+                    "isready",
+                    "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e2e3 d4d3 g5e6",
+                    "go depth 19",
+                    "quit"
+                  ],
+                  "stdout": [
+                    "id name Stockfish 19",
+                    "uciok",
+                    "readyok",
+                    "info depth 19 seldepth 33 multipv 1 score cp 107 wdl 574 426 0 nodes 379486 nps 26679 hashfull 77 tbhits 0 time 14224 pv c3b2 c1b2 f7e6 a1d1 d3a6 e1c3 f6e8 c3c4 a6c4 a3c4 a8c8 g2h3 e8c7 h3g2 c7d5 g2h3 c6d8 b2g7 g8g7 h3e6 d8e6 d1d5 b7b5 d5e5 c8c6 c4d2 f8d8 d2e4 a7a6",
+                    "bestmove c3b2 ponder c1b2"
+                  ]
+                },
+                "fen": "r4rk1/pp2ppbp/2n1Nnp1/2p5/5P2/N1pqP1P1/PP4BP/R1B1QRK1 b - - 0 12",
+                "identity": {
+                  "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                  "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                  "engine": "Stockfish 19",
+                  "gameRun": "chess-dutch-common-frontier"
+                }
+              },
+              "roots": {
+                "f7e6": {
+                  "query": {
+                    "history": [
+                      "f3g5",
+                      "d8d4",
+                      "e2e3",
+                      "d4d3",
+                      "g5e6"
+                    ],
+                    "depth": 19,
+                    "root": "f7e6",
+                    "options": {
+                      "Threads": 1,
+                      "Hash": 32,
+                      "UCI_LimitStrength": false,
+                      "UCI_ShowWDL": true
+                    },
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "initialFen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10"
+                  },
+                  "pv": [
+                    "f7e6",
+                    "e1c3",
+                    "d3c3",
+                    "b2c3",
+                    "f6d5",
+                    "a1b1",
+                    "c6a5",
+                    "b1b2",
+                    "a8d8",
+                    "b2c2",
+                    "b7b6",
+                    "c1d2",
+                    "e6e5",
+                    "e3e4",
+                    "d5c7",
+                    "f4f5",
+                    "c7e8",
+                    "d2g5",
+                    "g7f6",
+                    "g5h6",
+                    "f8f7",
+                    "c2d2"
+                  ],
+                  "bestmove": "f7e6",
+                  "actualDepth": 19,
+                  "nodes": 268536,
+                  "scoreType": "cp",
+                  "score": 79,
+                  "wdl": [
+                    284,
+                    716,
+                    0
+                  ],
+                  "expectedPermille": 642,
+                  "uci": {
+                    "commands": [
+                      "uci",
+                      "setoption name Threads value 1",
+                      "setoption name Hash value 32",
+                      "setoption name UCI_LimitStrength value false",
+                      "setoption name UCI_ShowWDL value true",
+                      "isready",
+                      "position fen r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10 moves f3g5 d8d4 e2e3 d4d3 g5e6",
+                      "go depth 19 searchmoves f7e6",
+                      "quit"
+                    ],
+                    "stdout": [
+                      "id name Stockfish 19",
+                      "uciok",
+                      "readyok",
+                      "info depth 19 seldepth 38 multipv 1 score cp 79 wdl 284 716 0 nodes 268536 nps 17797 hashfull 46 tbhits 0 time 15088 pv f7e6 e1c3 d3c3 b2c3 f6d5 a1b1 c6a5 b1b2 a8d8 b2c2 b7b6 c1d2 e6e5 e3e4 d5c7 f4f5 c7e8 d2g5 g7f6 g5h6 f8f7 c2d2",
+                      "bestmove f7e6 ponder e1c3"
+                    ]
+                  },
+                  "fen": "r4rk1/pp2ppbp/2n1Nnp1/2p5/5P2/N1pqP1P1/PP4BP/R1B1QRK1 b - - 0 12",
+                  "identity": {
+                    "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                    "engine": "Stockfish 19",
+                    "gameRun": "chess-dutch-common-frontier"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "advanced": {
+        "move": "b2c3",
+        "depth": 4,
+        "extraNodes": 8534
+      }
+    }
+  ],
+  "rejectedLeafScope": [
+    {
+      "id": "dutch-original",
+      "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+      "scope": [
+        {
+          "h": 17,
+          "roots": {
+            "b7c6": 478,
+            "e8c6": 99
+          }
+        },
+        {
+          "h": 19,
+          "roots": {
+            "b7c6": 478.5,
+            "e8c6": 49
+          }
+        }
+      ]
+    },
+    {
+      "id": "dutch-mirrored",
+      "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+      "scope": [
+        {
+          "h": 17,
+          "roots": {
+            "b2c3": 473.5,
+            "e1c3": 72
+          }
+        },
+        {
+          "h": 19,
+          "roots": {
+            "b2c3": 468.5,
+            "e1c3": 86
+          }
+        }
+      ]
+    }
+  ],
+  "rejectedBroadScope": [
+    {
+      "id": "benoni-e-pawn-sixth-mirrored",
+      "fen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11",
+      "identity": {
+        "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+        "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+        "engine": "Stockfish 19",
+        "gameRun": "chess-dutch-common-frontier"
+      },
+      "better": "f2e3",
+      "weaker": "g2c6",
+      "phases": [
+        {
+          "h": 17,
+          "roots": {
+            "f2e3": {
+              "query": {
+                "history": [],
+                "depth": 17,
+                "root": "f2e3",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+              },
+              "pv": [
+                "f2e3",
+                "c8g4",
+                "d1b3",
+                "d8d7",
+                "g2c6",
+                "b7c6",
+                "e3d4",
+                "h7h6",
+                "g5f3",
+                "f8e7",
+                "c4c5",
+                "g4f3",
+                "f1f3",
+                "d7d4",
+                "c1e3",
+                "d4d5",
+                "b3d5",
+                "f6d5",
+                "e3d4",
+                "e7f6",
+                "d4f6",
+                "e8g8",
+                "b1d2",
+                "d5f6",
+                "d2c4"
+              ],
+              "bestmove": "f2e3",
+              "actualDepth": 17,
+              "nodes": 308936,
+              "scoreType": "cp",
+              "score": 75,
+              "wdl": [
+                261,
+                738,
+                1
+              ],
+              "expectedPermille": 630,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11",
+                  "go depth 17 searchmoves f2e3",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 17 seldepth 34 multipv 1 score cp 75 wdl 261 738 1 nodes 308936 nps 54342 hashfull 60 tbhits 0 time 5685 pv f2e3 c8g4 d1b3 d8d7 g2c6 b7c6 e3d4 h7h6 g5f3 f8e7 c4c5 g4f3 f1f3 d7d4 c1e3 d4d5 b3d5 f6d5 e3d4 e7f6 d4f6 e8g8 b1d2 d5f6 d2c4",
+                  "bestmove f2e3 ponder c8g4"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+            },
+            "g2c6": {
+              "query": {
+                "history": [],
+                "depth": 17,
+                "root": "g2c6",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+              },
+              "pv": [
+                "g2c6",
+                "b7c6",
+                "f2e3",
+                "d4d3",
+                "d1f3",
+                "f8e7",
+                "f3c6",
+                "c8d7",
+                "c6a6",
+                "d8c8",
+                "a6c8",
+                "a8c8",
+                "b1c3",
+                "h7h6",
+                "g5f3",
+                "d7h3",
+                "f1e1",
+                "e8g8",
+                "c1d2",
+                "f6g4"
+              ],
+              "bestmove": "g2c6",
+              "actualDepth": 17,
+              "nodes": 222433,
+              "scoreType": "cp",
+              "score": -36,
+              "wdl": [
+                3,
+                935,
+                62
+              ],
+              "expectedPermille": 470.5,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11",
+                  "go depth 17 searchmoves g2c6",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 17 seldepth 36 multipv 1 score cp -36 wdl 3 935 62 nodes 222433 nps 94773 hashfull 34 tbhits 0 time 2347 pv g2c6 b7c6 f2e3 d4d3 d1f3 f8e7 f3c6 c8d7 c6a6 d8c8 a6c8 a8c8 b1c3 h7h6 g5f3 d7h3 f1e1 e8g8 c1d2 f6g4",
+                  "bestmove g2c6 ponder b7c6"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+            }
+          }
+        },
+        {
+          "h": 19,
+          "roots": {
+            "f2e3": {
+              "query": {
+                "history": [],
+                "depth": 19,
+                "root": "f2e3",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+              },
+              "pv": [
+                "f2e3",
+                "c8g4",
+                "d1d3",
+                "f8c5",
+                "g5e4",
+                "c6e5",
+                "e4f6",
+                "g7f6",
+                "d3e4",
+                "g4e2",
+                "f1e1",
+                "e2c4",
+                "b1d2",
+                "c4f7",
+                "d2b3",
+                "f7b3",
+                "a2b3",
+                "e8g8",
+                "e1d1",
+                "d4d3",
+                "c1d2",
+                "d8e7",
+                "d1f1",
+                "g8h8"
+              ],
+              "bestmove": "f2e3",
+              "actualDepth": 19,
+              "nodes": 737587,
+              "scoreType": "cp",
+              "score": 69,
+              "wdl": [
+                211,
+                788,
+                1
+              ],
+              "expectedPermille": 605,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11",
+                  "go depth 19 searchmoves f2e3",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 19 seldepth 42 multipv 1 score cp 69 wdl 211 788 1 nodes 737587 nps 112953 hashfull 131 tbhits 0 time 6530 pv f2e3 c8g4 d1d3 f8c5 g5e4 c6e5 e4f6 g7f6 d3e4 g4e2 f1e1 e2c4 b1d2 c4f7 d2b3 f7b3 a2b3 e8g8 e1d1 d4d3 c1d2 d8e7 d1f1 g8h8",
+                  "bestmove f2e3 ponder c8g4"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+            },
+            "g2c6": {
+              "query": {
+                "history": [],
+                "depth": 19,
+                "root": "g2c6",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+              },
+              "pv": [
+                "g2c6",
+                "b7c6",
+                "f2e3",
+                "d4d3",
+                "d1f3",
+                "f8e7",
+                "f3c6",
+                "c8d7",
+                "c6a6",
+                "d8c8",
+                "a6c8",
+                "a8c8",
+                "b1c3",
+                "c8c5",
+                "g5f3",
+                "d7h3",
+                "f1d1",
+                "h3g4",
+                "d1f1",
+                "e8g8",
+                "g1g2",
+                "g4c8",
+                "c1d2",
+                "c5c4",
+                "f3e5",
+                "c8b7",
+                "g2g1",
+                "c4c8",
+                "e5d3"
+              ],
+              "bestmove": "g2c6",
+              "actualDepth": 19,
+              "nodes": 698027,
+              "scoreType": "cp",
+              "score": -53,
+              "wdl": [
+                2,
+                880,
+                118
+              ],
+              "expectedPermille": 442,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11",
+                  "go depth 19 searchmoves g2c6",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 19 seldepth 51 multipv 1 score cp -53 wdl 2 880 118 nodes 698027 nps 130692 hashfull 118 tbhits 0 time 5341 pv g2c6 b7c6 f2e3 d4d3 d1f3 f8e7 f3c6 c8d7 c6a6 d8c8 a6c8 a8c8 b1c3 c8c5 g5f3 d7h3 f1d1 h3g4 d1f1 e8g8 g1g2 g4c8 c1d2 c5c4 f3e5 c8b7 g2g1 c4c8 e5d3",
+                  "bestmove g2c6 ponder b7c6"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "r1bqkb1r/pp4pp/2n2n2/6N1/2Pp4/4p1P1/PP3PBP/RNBQ1RK1 w kq - 0 11"
+            }
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "benoni-e-pawn-sixth-original",
+      "fen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11",
+      "identity": {
+        "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+        "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+        "engine": "Stockfish 19",
+        "gameRun": "chess-dutch-common-frontier"
+      },
+      "better": "f7e6",
+      "weaker": "g7c3",
+      "phases": [
+        {
+          "h": 17,
+          "roots": {
+            "f7e6": {
+              "query": {
+                "history": [],
+                "depth": 17,
+                "root": "f7e6",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+              },
+              "pv": [
+                "f7e6",
+                "c1g5",
+                "d8b6",
+                "d1d2",
+                "g7c3",
+                "b2c3",
+                "e6d5",
+                "f1e2",
+                "b6d6",
+                "e2c4",
+                "f8e8",
+                "c4e2",
+                "b8d7",
+                "e1g1",
+                "d7f6",
+                "g5f4",
+                "d6c6",
+                "h2h3",
+                "f6e4",
+                "d2e1"
+              ],
+              "bestmove": "f7e6",
+              "actualDepth": 17,
+              "nodes": 625748,
+              "scoreType": "cp",
+              "score": 64,
+              "wdl": [
+                179,
+                820,
+                1
+              ],
+              "expectedPermille": 589,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11",
+                  "go depth 17 searchmoves f7e6",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 17 seldepth 40 multipv 1 score cp 64 wdl 179 820 1 nodes 625748 nps 70729 hashfull 112 tbhits 0 time 8847 pv f7e6 c1g5 d8b6 d1d2 g7c3 b2c3 e6d5 f1e2 b6d6 e2c4 f8e8 c4e2 b8d7 e1g1 d7f6 g5f4 d6c6 h2h3 f6e4 d2e1",
+                  "bestmove f7e6 ponder c1g5"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+            },
+            "g7c3": {
+              "query": {
+                "history": [],
+                "depth": 17,
+                "root": "g7c3",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+              },
+              "pv": [
+                "g7c3",
+                "b2c3",
+                "f7e6",
+                "d5d6",
+                "d8f6",
+                "c1d2",
+                "g4e5",
+                "f1e2",
+                "e5f3",
+                "e2f3",
+                "f6e5",
+                "d1e2",
+                "e5e2",
+                "f3e2",
+                "b8c6",
+                "d2h6",
+                "f8f7",
+                "e1c1",
+                "c8d7",
+                "h1e1"
+              ],
+              "bestmove": "g7c3",
+              "actualDepth": 17,
+              "nodes": 153062,
+              "scoreType": "cp",
+              "score": -29,
+              "wdl": [
+                4,
+                949,
+                47
+              ],
+              "expectedPermille": 478.5,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11",
+                  "go depth 17 searchmoves g7c3",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 17 seldepth 28 multipv 1 score cp -29 wdl 4 949 47 nodes 153062 nps 67696 hashfull 29 tbhits 0 time 2261 pv g7c3 b2c3 f7e6 d5d6 d8f6 c1d2 g4e5 f1e2 e5f3 e2f3 f6e5 d1e2 e5e2 f3e2 b8c6 d2h6 f8f7 e1c1 c8d7 h1e1",
+                  "bestmove g7c3 ponder b2c3"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+            }
+          }
+        },
+        {
+          "h": 19,
+          "roots": {
+            "f7e6": {
+              "query": {
+                "history": [],
+                "depth": 19,
+                "root": "f7e6",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+              },
+              "pv": [
+                "f7e6",
+                "c1g5",
+                "d8b6",
+                "d1d2",
+                "g7c3",
+                "b2c3",
+                "e6d5",
+                "f1e2",
+                "b6d6",
+                "e2c4",
+                "f8e8",
+                "c4e2",
+                "b8c6",
+                "e1g1",
+                "c8f5",
+                "e2c4",
+                "f5e4",
+                "a1d1",
+                "c6d4",
+                "c4d5",
+                "e4d5",
+                "c3d4",
+                "c5c4",
+                "g5f4"
+              ],
+              "bestmove": "f7e6",
+              "actualDepth": 19,
+              "nodes": 1483760,
+              "scoreType": "cp",
+              "score": 67,
+              "wdl": [
+                197,
+                802,
+                1
+              ],
+              "expectedPermille": 598,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11",
+                  "go depth 19 searchmoves f7e6",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 19 seldepth 49 multipv 1 score cp 67 wdl 197 802 1 nodes 1483760 nps 105545 hashfull 267 tbhits 0 time 14058 pv f7e6 c1g5 d8b6 d1d2 g7c3 b2c3 e6d5 f1e2 b6d6 e2c4 f8e8 c4e2 b8c6 e1g1 c8f5 e2c4 f5e4 a1d1 c6d4 c4d5 e4d5 c3d4 c5c4 g5f4",
+                  "bestmove f7e6 ponder c1g5"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+            },
+            "g7c3": {
+              "query": {
+                "history": [],
+                "depth": 19,
+                "root": "g7c3",
+                "options": {
+                  "Threads": 1,
+                  "Hash": 32,
+                  "UCI_LimitStrength": false,
+                  "UCI_ShowWDL": true
+                },
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "initialFen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+              },
+              "pv": [
+                "g7c3",
+                "b2c3",
+                "f7e6",
+                "d5d6",
+                "d8f6",
+                "f1e2",
+                "f6c3",
+                "c1d2",
+                "c3a3",
+                "d1c1",
+                "a3c1",
+                "a1c1",
+                "b8c6",
+                "c1c4",
+                "g4f6",
+                "d2h6",
+                "f8d8",
+                "c4f4"
+              ],
+              "bestmove": "g7c3",
+              "actualDepth": 19,
+              "nodes": 297036,
+              "scoreType": "cp",
+              "score": -36,
+              "wdl": [
+                3,
+                935,
+                62
+              ],
+              "expectedPermille": 470.5,
+              "uci": {
+                "commands": [
+                  "uci",
+                  "setoption name Threads value 1",
+                  "setoption name Hash value 32",
+                  "setoption name UCI_LimitStrength value false",
+                  "setoption name UCI_ShowWDL value true",
+                  "isready",
+                  "position fen rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11",
+                  "go depth 19 searchmoves g7c3",
+                  "quit"
+                ],
+                "stdout": [
+                  "id name Stockfish 19",
+                  "uciok",
+                  "readyok",
+                  "info depth 19 seldepth 42 multipv 1 score cp -36 wdl 3 935 62 nodes 297036 nps 141378 hashfull 55 tbhits 0 time 2101 pv g7c3 b2c3 f7e6 d5d6 d8f6 f1e2 f6c3 c1d2 c3a3 d1c1 a3c1 a1c1 b8c6 c1c4 g4f6 d2h6 f8d8 c4f4",
+                  "bestmove g7c3 ponder b2c3"
+                ]
+              },
+              "identity": {
+                "source": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+                "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+                "engine": "Stockfish 19",
+                "gameRun": "chess-dutch-common-frontier"
+              },
+              "fen": "rnbq1rk1/pp3pbp/4P1p1/2pP4/6n1/2N2N2/PP4PP/R1BQKB1R b KQ - 0 11"
+            }
+          }
+        }
+      ],
+      "history": []
+    }
+  ]
+}

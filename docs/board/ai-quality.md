@@ -14,31 +14,17 @@
 <details>
 <summary><strong>Current search policies and bounds</strong></summary>
 
-The opponent levels and hint have separately configured depths and budgets. A search keeps the last depth it evaluated completely. Hard's foreground game search starts with 100,000 additional nodes and can continue to 200,000 with the adaptive policy below. It accepts the final horizon's result only if it keeps the same leading move as the previous depth. If the leader changes, the engine stays with the last complete, stable search unless the bounded [closed-promotion confirmation](#closed-promotion-confirmation) or the [capture-root queen-reply verification](#capture-root-queen-reply-verification) or [outside-pawn confirmation](pawn-race.md) succeeds. The hint attempts up to seven plies, with a bounded two-ply frontier for captures, promotions, or escaping check. A comparison between pawn and piece captures can additionally follow at most two recapture plies when the piece capture permits a checking pawn reply. These visits use the existing comparison allowance; the nominal completed horizon is unchanged. Its completed depth and actual nodes describe the search achieved. In games and lessons, evaluation accounts for piece development, the center, king position, and the bishop pair in addition to material. The weights change according to the remaining material so an active king becomes useful in the endgame. The search checks captures, promotions, and moves that activate pieces first. Tactical tests keep their explicit material or checkmate objective. [Search policy](../../chess-core/src/main/resources/match-ai.yaml) · [Adaptive policy](../../chess-core/src/main/resources/hard-adaptive.yaml)
+| Route | Keep with the result |
+|---|---|
+| Foreground Hard | Legal root, completed depth, charged visits and the reported line. The final horizon uses the [stability rule](#adaptive-foreground-budget). |
+| Rook endings | Full repetition history, configured extension and root score window. [Policy](../../chess-core/src/main/resources/match-ai.yaml) |
+| Coaching hint | Its own budget and tactical frontier. Retain the completed score and the matching variation when switching tabs. [Hint comparison](#selective-hint-comparison-and-move-by-move-audit) |
+| Evaluation bar | A separate two-ply estimate and bounded correction from three plies. [Display contract](game-review.md) |
 
-In rook endgames, Hard uses the full history to evaluate repetitions throughout the tree, including at the root. It can extend the search by one ply beyond the profile depth, up to depth 7, within the configured adaptive allowance. The extension and the 50 cp window for root candidates are set under `rook-endgame` in YAML. Governance rejects extensions or windows outside the validated limits.
-
-In Hard games outside the repertoire and the special rook endgame, checking moves get priority in search order only. The 10,000 bonus is configurable and capped under `hard-ordering`. It does not contribute to position evaluation or change the node allowance. The hint shares this Hard ordering and its exact transposition machinery within its own allowance. Basic, Advanced, and the bar evaluation retain their existing ordering.
-
-Hard's game search also reuses exact lines for transposed positions. Incomplete entries and alpha-beta bounds are excluded from reuse. Capacity is derived from the budget and capped in `hard-transpositions`. [Exact-cache evaluation](#exact-cache-for-hard)
-
-Basic searches two plies in ordinary positions and three in elementary rook or queen endgames against a king. Both paths use zero additional nodes. Configure ordinary depth with `standard-max-plies` in YAML. Hard ends the search at the first complete horizon that proves a winning mate. [Basic calibration](#calibrating-basic-with-selective-depth) · [Mate proofs](#solving-puzzles-with-a-declared-objective)
-
-The hint uses the Hard search kernel independently of the opponent's level. Each completed horizon scores all legal roots through the same tactical frontier. Up to 150,000 nodes from the single 200,000-node allowance verify the incumbent and a challenger from another completed horizon. Both phases share the exact transposition table and ordering. Existing single-root coaching overrides retain a larger seed allocation. If a deeper iteration stops, the last complete result remains available. A changed odd-horizon leader needs confirmation at an equal-turn horizon before replacing the supported result. The list displays at most three distinct first moves within 25 cp of the leader. In a mating position, only variations with the same result and distance remain. Playback uses the scored continuation without searching again or appending an unscored reply. Its static position estimate explains the displayed board and does not rerank the search result. [Reading the difference](README.md)
-
-In Hard, in positions with equal material, the ranking available after four plies also uses the score of the same move at three. The shorter line's contribution is capped. For a quiet move, the credit falls when the provisional line suggests a gain of more than one pawn. Evaluated mates and draws retain their terminal scores. If depth six or confirmation of its changed leader does not complete, the engine keeps the last complete search. Explicit searches and coaching comparisons keep their declared budgets.
-
-Basic, Advanced, and Hard share the measured opening catalogue. A profile-specific verified override takes priority. At an exact history prefix present in [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml), a new AI game rotates pseudo-randomly among the stored Stockfish 19 root moves (up to three, each within 40 cp of the leader). Of 139 current prefixes, 133 have at least two roots and 122 have three. The persisted game ordinal gives every eligible root one turn per cycle, avoids repeating across cycle boundaries, and restores the same decision after restart. This is shared Java behavior in Web and APK, not a live-engine call during the opponent turn. When the prefix has no measured entry, the existing curated [authored theory](../../chess-core/src/main/resources/openings.yaml) and search fallback remain. Verified repertoire overrides and review-only exclusions keep their existing precedence.
-
-The game ordinal commits atomically with the new match. Cancelled setup, failed saves, ordinary resaves and human-only games do not consume another choice. Restart, history branches and ten-slot replacement preserve the original choice and therefore the exact selected opening. Checkpoint `5|ordinal|legacy-payload` wraps the existing setup encoding; a terminal decision remains outside that wrapper. Legacy checkpoints keep their byte-identical encoding and original deterministic choices. [Persistence and measured-root selection contracts](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java)
-
-Castling and en passant rights remain part of the exact position identity. A different human reply selects its corresponding branch only when that exact prefix has a measured record; a transposed but differently played history does not inherit Stockfish roots. Outside covered positions the existing deterministic theory fallback applies, and a real theory exit restores the profile's normal search. Review-only exclusions retain their scope. The live theory fallback does not enter hint generation; verified coaching overrides and searched continuations keep their scopes. Loading checks legality, duplicate positions and mates in one. [Verified YAML repertoire](../../chess-core/src/main/resources/ai-repertoire.yaml)
-
-In a cycle, Hard uses history before discarding alternatives. If the current position has already appeared twice, a move that would produce a third or later occurrence receives 0 cp at the search root. The engine compares alternatives within the same budget at the last completed depth. Among lines that remain favorable, Hard may choose a less-visited position if it retains an advantage of at least 100 cp and gives up at most 50 cp relative to the first line.
-
-The third occurrence is a signal for move choice. The game ends automatically on the fifth occurrence, and Hard can choose that draw if it sees no advantage in the cycle. [YAML policy](../../chess-core/src/main/resources/match-ai.yaml) · [Regression game](../../atf-tests/src/test/resources/repetition-regression.yaml) · [FIDE Laws, arts. 9.2 and 9.6](https://handbook.fide.com/chapter/E012023)
-
-The bar and first line of text use a separate estimate for the current position. The engine evaluates two plies, one for each side, and applies a fraction of the difference obtained at three. Both searches check exchanges at the horizon. The correction is capped at 25 cp within the display's own budget. Pressing the lightbulb preserves the displayed estimate and cycles through the lines in hint-search order.
+- **Ordering.** Checks and prior replies affect the order of work. Scores and bounds come from the current search window. [Diagnostics](../testing/native-diagnostics.md)
+- **Repertoire.** Exact history and legal state select verified candidates. A saved game ordinal reproduces its choice after restart. [Persistence component](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java)
+- **Repetition.** A repeat that offers a draw receives a neutral root score. The fifth occurrence ends the actual game. [Policy and controls](../../atf-tests/src/test/resources/repetition-regression.yaml)
+- **Transpositions.** Exact scores, typed bounds and ordering hints retain distinct contracts. [Cache](#exact-cache-for-hard)
 
 </details>
 
@@ -63,54 +49,44 @@ Use verified repertoire entries for exact positions that already carry a qualifi
 
 ## Search frontier and exchange evaluation
 
-Let `L(s)` be the legal moves of state `s`. For target square `q`, the recapture set is `R(s,q) = {m ∈ L(s) | destination(m) = q and victim(s,m) exists}`. Attack geometry may select work. The legal move set decides which replies enter the score.
-
-At a node selected for extension, search legal evasions when the king is in check. Outside check the score is `max(e(s), max{-V(s after m) | m ∈ C(s)})`, where `e` is the static value and `C(s)` contains the eligible continuations. A targeted exchange uses `R(s,q)`; an ordinary tactical frontier can also admit captures and promotions elsewhere. Terminal outcomes keep their own scores.
-
-For a root comparison at horizon `h`, evaluate all roots under the same extension mode and charge every visit to the same allowance. A mode change requires recomputing the roots. Cache identity includes horizon and mode. Cutoff bounds retain their type, and interruption preserves the last completed result.
-
-The displayed continuation comes from its own completed score. Its nominal horizon and the length of its legal variation are distinct. Follow [the selection rules](#selective-hint-comparison-and-move-by-move-audit) and [the executable frontier checks](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java).
-
-[Native ordering and diagnostic flow](../testing/native-diagnostics.md#ordering-at-a-shared-horizon)
+- **Legal continuation.** Let `L(s)` be the legal moves at state `s`. For target `q`, use `R(s,q) = { m ∈ L(s) | destination(m) = q and victim(s,m) exists }`.
+- **Frontier value.** In check, search legal evasions. Outside check, keep the maximum of the static score and the negated scores of eligible children. Terminal outcomes keep their own scores.
+- **Comparable roots.** Use the same horizon, extension mode and budget. Keep exact values and bounds distinct, and count only completed work.
+- **Reported line.** The score and variation come from the same search. Its nominal horizon does not include extra frontier visits. [Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Native diagnostics](../testing/native-diagnostics.md)
 
 ## Adaptive foreground budget
 
-`hard-adaptive.yaml` configures a base allowance of 100,000 and a maximum of
-200,000 additional nodes for normal Hard game decisions. At the base boundary,
-the same search can use the reserve if it has not completed five plies, the
-current king is in check or exposed to a heavy piece on a central file, or exact
-cache reuse is below 1% after at least 4,096 observations. An unresolved pawn
-exchange identified by the existing candidate check is also a tactical reason
-to continue its verification. The current defaults
-target six plies. Both bounds, depth, observation count, and cache threshold are
-typed configuration values.
+The initial search prepares the ranking. The adaptive controller charges later visits against the configured base of 100,000 and maximum of 200,000. [Typed policy](../../chess-core/src/main/resources/hard-adaptive.yaml)
 
-Continuation retains the current recursive stack, move ordering, and the
-transposition table of that decision. The search does not replay the root after
-requesting the reserve. A new game decision starts with its own evidence.
-Stopping preserves the last complete result. A known exchange verification can
-still spend its reserved nodes. When the fifth ply finishes, both exchange
-alternatives are compared at that same depth with the tactical extension. That
-verification shares the adaptive controller and a global spent-node offset. It
-requests the reserve only when an actual visit crosses the base boundary. The
-older exhaustion path keeps its separately reserved allowance.
+```mermaid
+flowchart LR
+    accTitle: Native Hard decisions under one allowance
+    accDescr: Every additional visit uses the current allowance. An interrupted or unqualified deeper result falls back to the last eligible result.
+    A["Legal root set"] -->|expands| B["Iteration at depth h"]
+    B -->|checks| C{"Budget allows the visit"}
+    C -->|continues| B
+    C -->|interrupts| F["Last eligible result"]
+    B -->|completes| D{"Publication rule"}
+    D -->|accepts| E["Score and legal line at h"]
+    D -->|retains| F
+```
 
-Disabling the adaptive policy restores the profile declared in `match-ai.yaml`.
-The fallback is also used by explicit comparison paths. Hint, evaluation bar,
-Basic, and Advanced keep their own budgets and entry points. Elo evidence must
-name the exact source and active policy. The experimental learned-ordering
-league is a separate source-qualified comparison.
+<details>
+<summary><strong>Legend — visits, completion and publication</strong></summary>
 
-[Component and regression checks](../testing/README.md#adaptive-hard-budget)
+- The controller may grant the configured reserve while the search stack is still active.
+- A completed comparison supplies an exact score or a typed bound under its own window.
+- At the final horizon, a changed leader needs one of the explicit confirmation routes before publication.
 
-On the main-source comparison, fixed 100,000 completed at least five plies on
-39/44 positions; fixed 200,000 and adaptive completed them on 43/44. Adaptive
-retained all 44 choices of fixed 200,000 while using 124,062 additional nodes per
-decision on average, compared with 187,184 for fixed 200,000. The reserve was used
-on 12 positions. It recovered `…Ng4` in the early queen sortie and kept the queen
-recapture in the king-shield control. All three modes still chose `…Bh3` in
-`fresh-030`. This sample measures decision transfer and cost on that source.
-The adaptive profile's game-strength estimate requires its own paired league.
+</details>
+
+| Decision | Rule |
+|---|---|
+| Continue at the base limit | Grant the reserve if the minimum horizon is unfinished, the king is exposed, the cache is cold after enough observations or an exchange proof is pending. |
+| Keep work | Retain the recursive stack, root order and transpositions of this decision. Charge reserved work to the same allowance. |
+| Accept a changed final leader | Require the applicable [promotion](#closed-promotion-confirmation), [queen reply](#capture-root-queen-reply-verification) or [outside-pawn](pawn-race.md) proof. |
+
+[Adaptive and interruption components](../../atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java)
 
 ## Hint exchange verification
 
@@ -122,13 +98,22 @@ A shared starting position and the completed scored variation identify the hint.
 
 Keep the seed leader and at least one challenger observed at another completed horizon. Compare them on one horizon with compatible cache entries. A value inside the original window can be exact even when discarded children returned bounds.
 
-For a reversal at comparison depth `h`, corroboration uses an earlier even horizon. The latest eligible depth is `h − 2` when `h` is even and `h − 1` when it is odd. It must come from completed work in the same mode. Without that support, publish the seed result at its actual depth.
+For a reversal at comparison depth `h`, use the latest eligible earlier even horizon.
+
+- **Even `h`.** Use `h − 2`.
+- **Odd `h`.** Use `h − 1`.
+- **No completed confirmation in the same mode.** Publish the seed result at its actual depth.
 
 Assess a root using fresh free and forced oracle phases on the same position, perspective, depth and options. Grade the first reply and endpoint separately. [Audit protocol](../testing/engine/hint-audit.md) · [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ## First move-by-move collection
 
-Compare the chosen root, the first opposing reply and the endpoint separately. Preserve the actual played rank, original history and both cold oracle phases. A fixed-position comparison measures decision quality. A paired game sample measures playing strength. [Audit procedure](../testing/engine/hint-audit.md)
+| Scope | Evidence |
+|---|---|
+| Fixed position | Chosen root, first opposing reply and endpoint, with played rank, original history and both cold oracle phases. |
+| Paired games | Playing strength across both colors on shared starts. |
+
+[Audit procedure](../testing/engine/hint-audit.md)
 
 ## Italian credit correction and native Hard calibration
 
@@ -138,7 +123,7 @@ Calibrate the foreground opponent through the actual playing route and pair both
 
 ## Native frontier study and quest audit
 
-A quiet defense can invalidate an apparently forcing line before the first capture. An exchange may also continue beyond the printed line. Verify the legal alternatives and the exchange at the same horizon with one shared allowance. An isolated root probe diagnoses the line only. [Executable oracle witnesses](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+Check for quiet defenses and unfinished exchanges at a common horizon under one shared allowance. An isolated root probe explains a line, and the complete search determines the published choice. [Executable oracle witnesses](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
 
 Use the actual opponent policy to audit exercise choices. Track each selected move, its completed depth, charged visits and the resulting variation. Check the configured repertoire and adaptive ceilings independently. [Exercise benchmark](../testing/engine/puzzles/hard-puzzle-study.md)
 
@@ -269,11 +254,26 @@ When the three-ply correction reverses the sign of the two-ply evaluation, the b
 
 </details>
 
+## Recapture at the Hard frontier
+
+Native Hard verifies a targeted recapture at H5 when a pawn and a queen can both legally capture the same opposing pawn on its relative sixth rank. The last capture must either take a pawn on its penultimate rank and allow a rook or queen to recapture, or exchange minor pieces and allow a pawn to recapture.
+
+- **Legality.** Use a generated legal reply on the same square. Keep check in the ordinary search path.
+- **Accounting.** Charge the targeted search to the same allowance and cache it by target square. Publish the nominal variation at H5.
+- **Evidence.** [Common-horizon comparison and controls](../testing/native-diagnostics.md#exchange-at-the-nominal-horizon).
+
 ## Exact cache for Hard
 
 Cache an exact line under the position, remaining depth, distance from the root, objective and active extension mode. Preserve the target square for a targeted recapture. A cached visit still consumes one visit. [Recapture and interruption components](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
 
-A lower bound can cut when it reaches beta. An upper bound can cut when it is at most alpha. A warmed cache must reproduce the full-window score and legal line. An interrupted child contributes neither an exact value nor a completed iteration. [Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+| Entry | Valid use |
+|---|---|
+| Lower bound | Cut at or above beta. |
+| Upper bound | Cut at or below alpha. |
+| Exact | Reuse the full-window score and legal line. |
+| Interrupted | Leave the branch and its iteration incomplete. |
+
+[Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ### Live-version calibration
 
@@ -446,19 +446,30 @@ Verify legal continuations and the exact cache mode before replacing a recommend
 
 ## Preference on exact score ties
 
-A defensive preference is eligible only when two non-mating values are exactly equal. The quiet move must add safe defense to an already pinned minor. Require the piece behind the ray, a legal defense by the added defender and freedom from immediate capture of that defender. Check the attacker's own pin when the target behind the ray is a queen.
+Apply the preference only when two non-mating values are exactly equal. Verify the added defender against three criteria.
+
+- The quiet move defends a minor that is already pinned.
+- The added defense is legal and the new defender cannot be captured immediately.
+- When the piece behind the ray is a queen, account for any pin on the attacker.
 
 Publish the preferred move and retain the other root in the diagnostic result. [Predicate](../../chess-core/src/main/java/ro/atf/chess/HintPinSupport.java) · [Component counterexamples](../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
 
 ## Root coverage and ranking
 
-For a defensive comparison with two roots, add an eligible missing theory root once. Then consider at most one legal quiet queen move that adds distinct pressure on both an undefended pawn and an opposing minor. The pressure order compares affected pawns, then affected minors, then canonical move order. Excluded and duplicate roots remain outside the list.
+For a two-root defensive comparison, add eligible, distinct moves in order.
+
+1. Add the missing theory root once.
+2. Add up to one legal quiet queen move pressuring an undefended pawn and an opposing minor. Rank by affected pawns, then affected minors, then canonical move order.
 
 All selected roots consume the same comparison budget and are ranked by the scored search. Grade the selected root, first opposing reply and endpoint separately. [Coverage policy](../../chess-core/src/main/java/ro/atf/chess/HintCandidateCoverage.java) · [Component checks](../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java)
 
 ## Qualified rook mate readmission
 
-Finish the configured rook horizon first. When no winning mate is available, a narrow threshold search can nominate an omitted root. Accept it only after full-window confirmation at the same proof horizon under the same allowance and repetition context. Otherwise retain the finished result. Report the horizon that proved the mate. [Budget boundary and repetition controls](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
+1. Finish the configured rook horizon.
+2. If a winning mate is absent, use a narrow mate threshold to nominate an omitted root.
+3. Accept it only after full-window confirmation at the same proof horizon with the same allowance and repetition context. Otherwise retain the finished result.
+
+Report the horizon that proved the mate. [Budget boundary and repetition controls](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
 
 ### Rook-mate qualification baseline
 
@@ -474,271 +485,61 @@ Derive promotion plans from the board and legal replies. Search under the curren
 
 ## Native secondary-move verification
 
-Native Hard now probes secondary moves with a null window inside its ordinary
-alpha-beta search. A result that improves alpha inside the parent window is searched
-again at full width before it supplies the principal variation. A fail-high remains
-a lower bound; a fail-low remains an upper bound. The existing exact-only cache and
-node visits retain their contracts. This mode is enabled only in ordinary Hard
-search outside theory; hint, review, Basic, Advanced and specialized rook search
-retain their policies. [Primary search reference](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+Native Hard uses a null window to test whether a secondary move can improve alpha. An improvement inside the parent window is re-searched at full width before it supplies an exact value. [Independent minimax components](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
 
-[Independent minimax components](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
-compare five legal positions at H1/H2/H3, with both modes, cold/warm caches and
-fail-high/fail-low recovery. The diagnostic full-catalog replay preserves the accepted
-result of all 2,303 canonical stages: zero gains and zero losses. It changes one
-selected move and 843 complete analysis records. Mean additional work rises from
-15,537.99 to 16,798.86 nodes; 19 horizons are shallower and five deeper. This is not
-an across-the-board speed or depth gain.
+| Result | Treatment |
+|---|---|
+| Inside the full window | Keep the exact score and its own continuation. |
+| Outside the window | Keep the bound and its direction. |
+| Interrupted work | Return to the last eligible result. |
 
-On the 106 observed positions from English, Scandinavian and the sound queen-offer
-control, replay changes one selected move. At Scandinavian ply 12, `g4` loses
-526.5/620 per mille at Stockfish H17/H19; `Ne4` loses 25.5/110.5. The selected
-ordinary horizon is H4, not the old H5, within the same 200k allowance. Six stable
-large native losses become five, with no newly confirmed large loss in this cohort.
-Basic and Advanced retain all 212 complete comparison analyses. This is a local
-quality result, not a measured Elo gain or a proof on unseen opening families.
-
-The [portable new witnesses](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml)
-retain original full histories and raw cold receipts; the new knight alternative is
-an explicitly separate replay, never a replacement for the historical pawn move.
-[Components](../../atf-tests/src/test/java/ro/atf/chess/HardContinuationWitnessTest.java)
-protect that improvement and reject substituted depth or producer. English
-`…Qf6` versus `…Nc6` and Queen's Gambit `…Qa5` remain open. The French native
-repair is qualified separately below; its hint and review still need repair.
-
-Uniform one-ply tactical closure was rejected: 24 gained and 40 lost canonical
-stages, despite repairing the isolated French choice. Continuing every checked
-frontier also remains experimental: the small legality goals improve while 13
-existing component contracts fail. The [frontier quality goals](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
-keep mandatory evasions and exhausted comparisons visible in the benchmark suite;
-they are not silently counted as a normal component PASS. Preserve sound sacrifices
-and all scoped queen-exchange controls before broadening this frontier.
-
+[Portable witnesses](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Frontier quality checks](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
 
 ## Closing a pawn recapture at the completed horizon
 
-The French witness is `Bb5+ …c6 Nc4 …Qd7 Nxf5 …exf5`. `Nxf5` captures an existing
-pawn; it is not a quiet move. At H5 the isolated bishop root scores +153 cp and
-stops at that capture. At the same full-window H6, the bishop root scores −204 cp,
-including `…exf5`, while `Nc4` scores −97 cp. Cold Stockfish H17/H19 gives the bishop
-475.5/453‰ loss and the forced knight alternative 5.5/5.5‰.
+A non-mating piece capture at an odd horizon can leave an immediate legal pawn recapture unresolved. Confirm the capture and the competing root in the same mode before accepting a new leader.
 
-Increasing the unchanged search to a diagnostic fixed 300k–500k does not finish H6.
-The first wider ordering/cache prototype does finish H6 but still returns the H5
-bishop because of the stability veto; it also regresses on a Queen's Gambit control.
-That wider activation was rejected and the control was added before narrowing the
-implementation. These are diagnostic budgets, not a new production node policy.
+- Reuse ordering hints separately from scores. Cache identity keeps horizon, mode and exactness.
+- Charge confirmation to the shared budget. If the search stops before proof, keep the eligible result.
+- Keep the scored PV and the mate or draw status attached to their own comparison.
 
-The accepted scope reuses work for a non-mating odd-horizon piece-for-pawn capture
-that permits a legal pawn recapture. Early H3 activation additionally needs a checking
-first move. Later completed odd horizons can activate the same work. The pending
-exchange opens the existing adaptive reserve; base 100k and maximum 200k remain.
-Ordering observations are capped at 4,096, never supply a score and are used only
-in that mode. Exact and separately typed bound values share the loaded cache limit.
-A bound cuts only the matching alpha/beta window and never becomes an exact value.
-The horizon key retains position, remaining depth, distance, objective and frontier
-modes. Old exact entries cannot match a different ordinary horizon; work reuse keeps
-ordering observations while discarding stale values. [Upstream search](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
-
-The ordinary stability veto remains. Its narrow exception requires a **completed**
-common-horizon root comparison and an exact incumbent line that extends the former
-PV by the legal pawn recapture. Material must change from a non-losing gain to a loss,
-and the new completed leader must beat that closed incumbent. A further legal
-recapture on the same square or a resulting check leaves this proof open. Missing,
-foreign-prefix, bounded or interrupted evidence cannot override the guard. This is
-a local exchange test, not a claim that every other tactical move is exhausted.
-
-| Focus | Result |
-|---|---|
-| French original | `Nc4`, full ordinary H6, 175,874 additional nodes |
-| French mirrored | `…Nc5`, full ordinary H6, 173,121 additional nodes |
-| Independent forced root loss | 5.5/5.5‰ at H17/H19 |
-| Scandinavian control | `Ne4` retained; 25.5/110.5‰ |
-| Queen's Gambit regression | `Bg3` retained; the rejected wider prototype chose `Bd6` |
-| Work-boundary negative | One unpaid node keeps the previous complete horizon |
-| Full canonical replay | All 2,303 acceptance outcomes and selected moves unchanged versus the preceding qualified Native source |
-| Current/prior game frames | 236 replays, three changed choices, one large French gain and no new large loss |
-
-The frame comparison reuses known opening ancestry and is not an independent league.
-Two smaller French changes include an H19 deterioration of 2.5‰; do not describe the
-result as uniformly better. The final component suite has 473 passes and four
-explicit skips. The subsequent coaching repair below closes the two French quality goals.
-
-[French components and quality goals](../../atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java)
-retain the original histories, material ledgers, both colors, actual interrupted
-searches, bound/foreign-prefix mocks, pins, further recaptures and checking recaptures.
-[Cache components](../../atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java)
-compare both bound windows with independent exhaustive minimax and enforce cache,
-ordering, horizon and mate-distance ownership. [Portable cold evidence](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
-contains 32 raw phases and the regression discovered during this study. It is not a
-runtime opening book or a learned FEN override.
-
-The public hint and Game Review keep their independent ordinary policies. The short-check
-counterplay repair below replaces weak `…Nd7` and stops grading `Bb5+` BEST. The former
-benchmark goals now run in the regular component suite. Dynamic frontier verification
-is implemented below. A shorter visible prefix with a separately browsable hidden proof
-remains [presentation work](../feedback/stockfish-web.md#closure-and-evidence).
+[Recapture components](../../atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java) · [Cache components](../../atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java) · [Portable oracle phases](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
 
 ## Dynamic coaching frontier
 
-[CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java) owns a
-separate reserve for a visible unresolved frontier in hints and Game Review. It activates
-for an unanswered check, a legal recapture after the last capture, or a legally exposed
-last important piece. A completed mate or an already closed line retains its existing
-contract. Native opponent search and Basic/Advanced policies do not use this reserve.
+Coaching verifies a proposed line through a separately charged proof. The public result uses a legal continuation and completed evidence at the declared horizon. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
 
-[coaching-proof.yaml](../../chess-core/src/main/resources/coaching-proof.yaml) configures
-the maximum reserve, allocation step and forcing safety limit. The default reserve is
-five million nodes, allocated as needed in 25,000-node steps. These are additional to the
-ordinary hint allowance of 200k or the configured review allowance. `extraNodes` still
-means ordinary work; `proof.nodes`, `proof.ordinaryNodes` and `totalNodes` make the sum
-explicit. Do not describe the complete coaching decision as capped at 200k.
-Review retains its existing H3 bootstrap outside the extra-node allowance; the summed
-counter describes charged ordinary extra work plus reserve, not that inherited bootstrap.
-
-Every compared root uses the same completed ordinary horizon and forcing policy. Hints
-retain their established offered/compared root scope; review compares every legal root
-and fully evaluates the played move. Noncompetitive roots may receive upper bounds, but
-only exact lines enter the returned ranking. The best two values remain exact. At the
-frontier, the existing initial tactical allowance remains two plies for hints and one for
-review. After that, legal recaptures on the last move's square and mandatory check evasions
-continue until settled, rather than stopping after one/two replies. The receipt records
-that initial allowance separately. A checked position searches every legal evasion and
-cannot use stand pat. Optional quiet checks
-beyond the ordinary horizon are not a claim of this quiescence search. The
-[upstream reference](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
-describes the same distinction between captures and mandatory evasions.
-
-A changed hint leader also needs a gain greater than the existing 25cp equivalence
-threshold and support from the preceding completed even horizon, paid from the same
-reserve. The receipt saves the actual threshold; restoration does not reinterpret it
-using a later configuration. Otherwise the established root retains its newly calculated,
-closed line and score; the old unfinished PV is never restored. The receipt records both
-root scores, the earlier comparison and the selected root. An unsupported challenger is
-not advertised as equivalent. This guard preserves an independently verified witness in
-which the unguarded forcing model preferred `Bxe4` over `Nxd7` and lost 335/243.5‰ WDL.
-Another cold H17/H19 control rejects a small-model reversal from Sicilian `…Nbd7` to
-`…Nc6`: the latter loses 302.5/358‰ against the teacher's free choice. No centipawn bonus
-is invented to retain the established defense. An explicit comparison must reuse the
-same public proof or omit a contradictory pair. The older exact-tie fixture is obsolete.
-
-The proof has separate COMPLETE, NODE_LIMIT and FORCING_LIMIT outcomes. Ordinary depth
-and additional forcing depth stay distinct. A hard ceiling or unfinished confirmation
-returns no scored hint lines; review throws a typed incomplete result before publishing
-any grades or graph. Cancellation propagates without a partial value cache. There is no
-transposition-value reuse across proof modes or histories. Repetition is checked on the
-actual explored path; position-only hints do not invent preexisting match history.
-
-The complete legal PV and work receipt remain available to audit. Review cache v3 retains
-them across restart and rejects a receipt for another position. Legacy v1/v2 remain readable
-with no fabricated proof. Native adapters distinguish incomplete verification from game
-over and never save a partially generated review.
-
-[Components](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java) cover continuous
-exchanges, exact node boundaries, pins, en passant, mandatory evasions, cancellation,
-incomplete publication, restart and v1 compatibility. [Cold teacher controls](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java)
-retain Stockfish H17/H19 receipts, sound queen mate and the promotion-stalemate counterexample.
-[Scope controls](../../atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java) retain
-12 additional cold phases, the real opening requiring 1,037,401 reserve nodes, original
-hint eligibility and actual draw values. A newly resolved frontier may change numerical
-scores; tests compare the new scored proof instead of preserving an optimistic old value.
-Review preserves its established recommendation on an actual exact-score tie. The English
-replay exposed `Nf3` and `e4` both at +21 after closure, replacing the old +651 horizon
-artifact. Lexical root ordering must not switch to `e4`: cold H17/H19 gives that switch
-160/111.5‰ more loss. Six retained raw phases and a component guard the tie without
-restoring the old score. `CoachingProofTest#aQuietPieceOfferIsClosedThroughTheVisiblePawnCaptureInHintAndReview`
-adds the compact witness `c4d5 …exd5 Rxd5`: Hint must include the pawn capture and rook
-recapture in its scored proof, and Game Review must close the same exchange before grading
-the played move. This guards the reported piece-for-pawn horizon without prescribing a
-global move or claiming an Elo gain.
-[Stability controls](../../atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java)
-retain both horizons and the interrupted-confirmation negative. Completion certifies the
-declared search scope, not optimal chess or an Elo improvement.
+| Input or result | Owner |
+|---|---|
+| Trigger and reserve | [Proof configuration](../../chess-core/src/main/resources/coaching-proof.yaml) |
+| Legal continuation and incomplete proof | [Coaching components](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java) |
+| Scope and stability | [Scope](../../atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java) · [Stability](../../atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java) |
+| Independent evaluation | [Cold oracle controls](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java) |
 
 ## Free counterplay after a short checking line
 
-[FrenchCoachingTest](../../atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java) protects
-`Bb5+` versus `Nc4`, both colors, missing-node negatives, real v2 cache bytes and fresh
-Stockfish H17/H19 phases. No opening name, FEN or prescribed defense enters the runtime rule.
+When an eligible quiet check ends in unsupported material compensation, compare the scored line against free opposing replies. Keep the candidate and the incumbent at a common horizon and preserve the applicable compensation threshold.
 
-The rule applies to noncapturing, nonpromoting checks. Immediate sacrifices such as sound
-Traxler `…Bxf2+` retain their existing evaluation; the wider prototype regressed that control.
-The hint already completed a deeper comparison but used the old H4 veto after the checking
-incumbent lost material. It now pays for a free-reply H5 comparison and, only when that
-shows at least a minor-for-pawn loss and more than the existing 25cp gain, a free-reply H6
-confirmation. Review scouts the short checking leader at H5; ordinary cases still use
-the equal-turn guard. The candidate must survive H6 within the existing equivalence
-window. Both complete searches share the existing finite reserve; interruption publishes
-no final hint or review score. Every legal defense remains available, including quiet moves.
+- Keep both material ledgers, all compared lines and the selection reason with the result.
+- Use known sound sacrifices and interrupted proofs as counterexamples.
+- Preserve the original receipts when reading earlier analysis cache formats.
 
-`Counterplay` retains all four scored PVs, both material ledgers, selected root and actual
-thresholds. The repair does not restore an old score, add compensation or globally remove
-the stability veto. The witness hint selects `Nc4` at −17cp, H6, with 272,932 additional
-proof nodes beyond its 200k ordinary work. Review compares every legal root, retains the
-stable knight candidate within 25cp and classifies the played bishop check using its
-actually refuted line. Independent teacher loss falls from 475.5/453‰ to 5.5/5.5‰.
-
-Review cache v3 persists counterplay evidence and still reads v1/v2. Missing optional
-counterplay fields stay absent in historical JSON, preserving original receipt digests.
-Complete-game learning continues to require a maximum ordinary hint before every move,
-a complete final review and independent teacher grading. One diagnostic game is not Elo.
+[Counterplay components](../../atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java)
 
 ## Quiet opposing offers inside a hint
 
-A safe last square does not certify the interior of a preview. In the Ruy López,
-`Ng5 …Be6 Nxe6 …fxe6 Bxe6` relied on a weak quiet opposing bishop offer. The scoped
-proof now admits that case even though its endpoint has no recapture. It searches
-all replies at the declared common horizon, including castling, and charges the
-existing finite reserve. It never bans `…Be6` by move, FEN or opening name.
+If a quiet non-pawn offer is immediately captured in the proposed line, verify legal opposing alternatives at that point. Accept a different recommendation only with complete evidence under the coaching policy.
 
-For an interior quiet offer of a non-pawn that the displayed PV actually captures
-on the very next move, forcing verification retains
-all legal captures and promotions until quiet, including captures on different
-squares. The former two-ply capture scope could miss `…Bxb3`, a recapture and then
-`…Nxd4`; repairing only the first reply left another serious hypothetical mistake.
-The ordinary same-square recapture path remains available outside this admission.
-`tacticalPlies` records the real capture scope up to the configured forcing ceiling
-(48), rather than falsely recording two plies. At that ceiling any pending capture
-or check is incomplete; filtering it away cannot fabricate a quiet result. Node and
-forcing limits publish no final score. Existing v1/v2 caches and v3 work receipts
-remain readable; the new full-scope receipt has its own round-trip component.
+- Recheck the first reply and the later continuation independently.
+- Preserve generation order, original histories and the known sound offers.
+- Keep selected depth, work counters and preview bound to the scored line.
 
-The corrected offered line is `Nc3 …O-O d3 …Be6 Be3`, −13 cp at H5, with 241,995
-charged proof nodes beyond the 200k ordinary allowance. Every one of its five moves
-has cold H17/H19 loss below 50‰. The rejected `Ng5` comparison now begins with
-`…O-O`, without the earlier +67 score or material bonus. Equal-turn confirmation
-and the 25cp threshold are retained. The French knight tempo, queen sacrifice and
-Traxler sacrifice remain independent components, not rewritten expected moves.
-
-[Components](../../atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java) retain full
-history, both colors, legal free defenses, the sound Italian `…Be6`, actual node and
-forcing exhaustion, foreign context rejection and cache identity. Raw teacher
-witnesses bind every observed hypothetical context; they are never runtime lessons.
-The diagnostic `Ng5` line still contains weak `Nc3` after castling (346/378.5‰).
-[RuyComparisonBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java)
-keeps that separate quality gap executable. A comparison is not an optimal playable
-line merely because its root score is lower; retain its independent oracle verdict.
-H7 with full captures exhausts the five-million-node proof allowance in this study;
-no H7 score or Elo improvement is claimed.
-
-The broader admission based only on a capturable opposing piece was rejected. It
-changed nine roots on 106 historical positions and introduced three large losses in
-Scandinavian hint/review. The accepted dependency matters: an attacked piece that
-the PV ignores cannot authorize this new scope. Forty-eight fresh transfer phases
-protect the qualified `…Qh5` attack against the inferior `…Bxf3` substitution at two
-positions. These are permanent component counterexamples. The broad Pirc game
-remains diagnostic under its original producer, and cannot qualify the narrowed
-revision. Start its new observed collection only after the transfer gate.
-
-Only the twelve raw phases needed by those three counterexamples are embedded in
-the offline component fixture; all forty-eight transfer phases and the complete
-original replay stay external. The reduced fixture preserves the original plan and
-raw-archive hashes, full move history and original observation identity.
+[Components](../../atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java) · [Independent comparison](../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java)
 
 ## Capture-root queen-reply verification
 
-An exposed queen at the end of H5 is a reason to verify, not evidence that the root move is bad. The ordinary player admits this path only for an actual root capture and remaining material phase at least 16/24. It starts H6 with the last completed even-horizon leader, keeps all legal roots and opposing replies, reuses sound transposition work and uses an aspiration window only to accelerate the first exact root. Bounds or window misses require re-search. A changed H6 leader must also beat the old leader in two fresh exact uncredited H4 searches inside the same adaptive allowance. If any required search is incomplete, retain H5. Never return H4 automatically or add curriculum-specific root choices.
+A root capture can leave an exposed queen at the end of the odd horizon. Recheck the eligible candidate at the configured even horizon, with the same node allowance and the applicable stability guard.
 
-[queen-reply-verification.yaml](../../chess-core/src/main/resources/queen-reply-verification.yaml) owns the enabled switch, minimum phase and aspiration window. It does not increase the node maximum or replace hint/review policies. The phase weights are the existing tapered evaluation weights; sparse endings and quiet plans keep the prior horizon guard. Malformed or unknown policy keys fail explicitly.
-
-The [current measured status](../testing/engine/hard-status.md#bounded-queen-reply-verification) separates the two repaired material exercises, independent transfer, rejected broader variants and the still-unrepaired league defeats. A 500k overlay is research evidence, not an implicit production setting or a rating. Portable [component witnesses](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) retain original teacher run identities and free replies; configuration, exhaustive score/tie and bad-receipt negatives govern the mechanism.
+- The [configuration](../../chess-core/src/main/resources/queen-reply-verification.yaml) sets activation, minimum phase and the aspiration window.
+- Proofs retain actual legal replies, the common score window and original oracle receipts.
+- The [component](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) covers configuration, exact ties and foreign receipts. [Current measurement](../testing/engine/hard-status.md#bounded-queen-reply-verification)

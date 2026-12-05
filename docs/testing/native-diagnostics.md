@@ -68,6 +68,18 @@ The [decision cases](../../atf-tests/src/test/resources/native-hard-file-pin-tra
 
 Use [the independent family and its controls](../../atf-tests/src/test/resources/native-hard-independent-file-pins.yaml) to reproduce the confirmation and the exploratory cases. A mixed sign across oracle depths remains a diagnostic observation. Qualification requires the frozen confirmation to preserve every case at both depths.
 
+## Exchange at the nominal horizon
+
+Establish the nominal horizon before changing the leaf evaluator. Compare the same legal roots at that depth with a fresh full window and one cache capacity.
+
+| Observation | Required comparison |
+|---|---|
+| Budgets publish different horizons | Match the depth, then compare the finished roots and proof type. |
+| A capture ends the visible line | Replay every relevant legal reply. Compare the static value and one charged, targeted recapture at the same frontier. |
+| The preferred root changes | Recheck every new selected move with Stockfish at H17/H19. Require both colors, independent families, rook controls and Advanced parity. |
+
+Bind FEN, legal prefix, bound type and oracle identity to the [component witness](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java). The recapture proof is separate from the nominal variation. [Stockfish 19 search and quiescence](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+
 ## Executable evidence
 
 | What to verify | Owner |
@@ -76,6 +88,7 @@ Use [the independent family and its controls](../../atf-tests/src/test/resources
 | File-pin trigger, legal recaptures and fixed-budget decision evidence | [Native file-pin component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
 | Recapture key, charged reuse and scores at a common completed horizon | [Queen-file search component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
 | Portable diagnostic inputs, incomplete oracle coverage and frontier defenses | [Native diagnostic component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
+| Recapture branches, root eligibility and both-color counterexamples | [Exchange frontier witness](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) |
 | Candidate position, commands and exact reproduced result | [Documentation lifecycle](documentation-lifecycle.md) |
 
 Use the component selector for an auditable Extent report. The optional benchmark reports each ID and observation from the executable inputs. Store the smallest reproducible history and original receipt with the owning test. Keep individual case records out of this guide.

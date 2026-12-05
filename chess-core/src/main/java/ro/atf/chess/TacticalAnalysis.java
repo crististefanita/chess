@@ -748,6 +748,7 @@ public final class TacticalAnalysis {
         budget.principalVariationSearch = prioritizeChecks && tacticalExtension == 0;
         budget.quietMoveOrdering = prioritizeChecks ? new QuietMoveOrdering() : null;
         budget.verifyFilePinRecapture = prioritizeChecks;
+        budget.verifyAdvancedPawnExchange = prioritizeChecks && hasContestedAdvancedPawn(root.position(), moves);
         budget.orderNativeReplies = prioritizeChecks && hasFilePinnedKnight(root.position(), root.position().turn());
         int exchangeLimit = MatchAiPolicy.CURRENT.pawnExchangeNodes;
         var pawnCandidate = prioritizeChecks && gap == 0 && exchangeLimit > 0 && !shallowScores.isEmpty() && !root.position().isCheck()
@@ -1289,9 +1290,9 @@ public final class TacticalAnalysis {
         boolean cutoff = false;
         for (Move move : moves) {
             var next = position.playGenerated(move);
-            // The final capture can look safe while a pinned defender cannot support the exchange.
+            // A legal recapture can change the value of an exchange at the nominal horizon.
             int recaptureSquare = left == 1 && budget != null && budget.verifyFilePinRecapture
-                    ? filePinRecaptureSquare(position, move, next) : -1;
+                    ? frontierRecaptureSquare(position, move, next, left + distance, budget.verifyAdvancedPawnExchange) : -1;
             Line child;
             // A secondary move first proves whether it can improve alpha. An in-window
             // improvement is searched again at full width before it supplies the PV.
@@ -1347,6 +1348,52 @@ public final class TacticalAnalysis {
         }
         if (key != null && result.exact()) budget.remember(key, result);
         return result;
+    }
+
+    private static int frontierRecaptureSquare(ChessPosition before, Move capture, ChessPosition after,
+                                               int horizon, boolean verifyAdvancedPawnExchange) {
+        int pinnedExchange = filePinRecaptureSquare(before, capture, after);
+        if (pinnedExchange >= 0 || !verifyAdvancedPawnExchange || horizon != 5) return pinnedExchange;
+        return advancedPawnExchangeRecaptureSquare(before, capture, after);
+    }
+
+    static int advancedPawnExchangeRecaptureSquare(ChessPosition before, Move capture, ChessPosition after) {
+        var victim = before.pieceAt(capture.to());
+        if (victim == null || after.isCheck()) return -1;
+
+        var attacker = before.pieceAt(capture.from()).kind();
+        boolean promotionSquare = victim.kind() == Kind.PAWN && attacker != Kind.PAWN
+                && capture.to() / 8 == (victim.side() == Side.WHITE ? 6 : 1);
+        boolean minorExchange = isMinor(victim.kind()) && isMinor(attacker);
+        if (!promotionSquare && !minorExchange) return -1;
+
+        for (Move reply : after.legalCapturesAndPromotions()) {
+            if (reply.to() != capture.to()) continue;
+            Kind kind = after.pieceAt(reply.from()).kind();
+            if ((promotionSquare && (kind == Kind.QUEEN || kind == Kind.ROOK))
+                    || (minorExchange && kind == Kind.PAWN)) return capture.to();
+        }
+        return -1;
+    }
+
+    static boolean hasContestedAdvancedPawn(ChessPosition board, List<Move> roots) {
+        Side opponent = board.turn().other();
+        int sixthRank = opponent == Side.WHITE ? 5 : 2;
+        long pawnCaptures = 0;
+        long queenCaptures = 0;
+        for (Move root : roots) {
+            if (root.to() / 8 != sixthRank) continue;
+            var target = board.pieceAt(root.to());
+            if (target == null || target.side() != opponent || target.kind() != Kind.PAWN) continue;
+            var attacker = board.pieceAt(root.from()).kind();
+            if (attacker == Kind.PAWN) pawnCaptures |= 1L << root.to();
+            if (attacker == Kind.QUEEN) queenCaptures |= 1L << root.to();
+        }
+        return (pawnCaptures & queenCaptures) != 0;
+    }
+
+    private static boolean isMinor(Kind kind) {
+        return kind == Kind.KNIGHT || kind == Kind.BISHOP;
     }
 
     static int filePinRecaptureSquare(ChessPosition before, Move capture, ChessPosition after) {
@@ -1656,6 +1703,7 @@ public final class TacticalAnalysis {
         private boolean principalVariationSearch;
         private boolean verifyCheckingQueen;
         private boolean verifyFilePinRecapture;
+        private boolean verifyAdvancedPawnExchange;
         private boolean orderNativeReplies;
         private boolean reuseFrontierWork;
         private final int allocated;
