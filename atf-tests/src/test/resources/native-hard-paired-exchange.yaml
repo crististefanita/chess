@@ -1,0 +1,1503 @@
+{
+  "schema": 1,
+  "source": "1a77c0ea51fdc751727d746cee889f9f8bed05ea",
+  "parent": "c9a0a230534df387d3b11bcb8f64e6496d93c0b8",
+  "openingSha256": "1be24dd87a0fa65328df3432ead72c35d3a1cb2421c2ecd40a02a8633b152f8d",
+  "journalSha256": "b548c96ae7ffcb6ac33f38712e3e1688181ad4bb01009b769a0ddc18e2f3c894",
+  "capPlies": 220,
+  "bootstrapSamples": 20000,
+  "bootstrapSeed": 4216947,
+  "effect": 25,
+  "starts": [
+    {
+      "id": "dutch-leningrad-1",
+      "family": "dutch-leningrad",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 e2e3 g6g5 d1d2 f6e8"
+    },
+    {
+      "id": "dutch-leningrad-2",
+      "family": "dutch-leningrad",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 c1f4 f8f7 d1c1 b8c6 g2h3"
+    },
+    {
+      "id": "dutch-leningrad-3",
+      "family": "dutch-leningrad",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 e2e3 e7e5 c1d2 f8e8"
+    },
+    {
+      "id": "dutch-leningrad-4",
+      "family": "dutch-leningrad",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 f3d2 f8e8 f1e1 f6g4 g2e4"
+    },
+    {
+      "id": "dutch-leningrad-5",
+      "family": "dutch-leningrad",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 a2a4 b7b6 a1a3 f5f4"
+    },
+    {
+      "id": "dutch-stonewall-1",
+      "family": "dutch-stonewall",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 d7d5 e1g1 f8d6 h2h4 c7c6 g1h2 f6h5"
+    },
+    {
+      "id": "dutch-stonewall-2",
+      "family": "dutch-stonewall",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 d7d5 e1g1 f8d6 c1d2 g7g5 d2f4 e8f8 g1h1"
+    },
+    {
+      "id": "dutch-stonewall-3",
+      "family": "dutch-stonewall",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 d7d5 e1g1 f8d6 h2h4 d6f8 b2b4 f6g4"
+    },
+    {
+      "id": "dutch-stonewall-4",
+      "family": "dutch-stonewall",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 d7d5 e1g1 f8d6 f3e1 d6e5 c1d2 c7c5 c2c3"
+    },
+    {
+      "id": "dutch-stonewall-5",
+      "family": "dutch-stonewall",
+      "moves": "d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 d7d5 e1g1 f8d6 c1f4 f6h5 e2e3 b8c6"
+    },
+    {
+      "id": "italian-1",
+      "family": "italian",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 f7f5 d1e2 c5b6"
+    },
+    {
+      "id": "italian-2",
+      "family": "italian",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b1a3 e8e7 e1g1 c6b8 f3g5"
+    },
+    {
+      "id": "italian-3",
+      "family": "italian",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c4e2 c6b8 b2b3 c5e7"
+    },
+    {
+      "id": "italian-4",
+      "family": "italian",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b1a3 c6b8 c4e6 b8c6 a3c4"
+    },
+    {
+      "id": "italian-5",
+      "family": "italian",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c4d5 g8f6 h1g1 h7h5"
+    },
+    {
+      "id": "sicilian-1",
+      "family": "sicilian",
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 b8c6 d1d3 d8c7 e1d1"
+    },
+    {
+      "id": "sicilian-2",
+      "family": "sicilian",
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 h7h5 d1e2 b7b5 c1h6 c8h3"
+    },
+    {
+      "id": "sicilian-3",
+      "family": "sicilian",
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 c8f5 e1e2 f5g6 d4f3"
+    },
+    {
+      "id": "sicilian-4",
+      "family": "sicilian",
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 f6g4 f2f4 e8d7 g2g3 d8c7"
+    },
+    {
+      "id": "sicilian-5",
+      "family": "sicilian",
+      "moves": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 c8d7 f2f3 f6h5 d1e2"
+    },
+    {
+      "id": "french-1",
+      "family": "french",
+      "moves": "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 f1d3 c5c4 b1d2 d8f6"
+    },
+    {
+      "id": "french-2",
+      "family": "french",
+      "moves": "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 d1e2 f7f5 e1d1 e8d7 g2g3"
+    },
+    {
+      "id": "french-3",
+      "family": "french",
+      "moves": "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 f1d3 f7f6 g1f3 c8d7"
+    },
+    {
+      "id": "french-4",
+      "family": "french",
+      "moves": "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 c1d2 d8d6 f1b5 d6d8 b5f1"
+    },
+    {
+      "id": "french-5",
+      "family": "french",
+      "moves": "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 c3c4 d8d6 f1d3 d6d7"
+    },
+    {
+      "id": "caro-1",
+      "family": "caro",
+      "moves": "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 c2c3 f5h3 d1e2 d8c8"
+    },
+    {
+      "id": "caro-2",
+      "family": "caro",
+      "moves": "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 d1d2 f5c8 b2b4 b7b5 e1e2"
+    },
+    {
+      "id": "caro-3",
+      "family": "caro",
+      "moves": "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 c2c4 d8d5 e4c3 d5c5"
+    },
+    {
+      "id": "caro-4",
+      "family": "caro",
+      "moves": "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 d1d3 d8b6 d3c3 g8h6 f2f4"
+    },
+    {
+      "id": "caro-5",
+      "family": "caro",
+      "moves": "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 g1f3 f5g4 e4g3 c6c5"
+    },
+    {
+      "id": "english-1",
+      "family": "english",
+      "moves": "c2c4 c7c5 b1c3 b8c6 g1f3 g8f6 f3g5 a7a5 g2g4 e7e6"
+    },
+    {
+      "id": "english-2",
+      "family": "english",
+      "moves": "c2c4 c7c5 b1c3 b8c6 g1f3 g8f6 a1b1 h8g8 b2b4 f6h5 c3a4"
+    },
+    {
+      "id": "english-3",
+      "family": "english",
+      "moves": "c2c4 c7c5 b1c3 b8c6 g1f3 g8f6 h2h3 d7d5 f3g1 a7a6"
+    },
+    {
+      "id": "english-4",
+      "family": "english",
+      "moves": "c2c4 c7c5 b1c3 b8c6 g1f3 g8f6 f3e5 d8a5 h2h3 a5a6 c3d5"
+    },
+    {
+      "id": "english-5",
+      "family": "english",
+      "moves": "c2c4 c7c5 b1c3 b8c6 g1f3 g8f6 f3d4 a8b8 d1c2 b8a8"
+    },
+    {
+      "id": "benoni-1",
+      "family": "benoni",
+      "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 b2b3 c8d7 b3b4 a7a5"
+    },
+    {
+      "id": "benoni-2",
+      "family": "benoni",
+      "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e3 b7b5 g2g3 c8b7 b2b3"
+    },
+    {
+      "id": "benoni-3",
+      "family": "benoni",
+      "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 c1f4 c8h3 g2g3 b8a6"
+    },
+    {
+      "id": "benoni-4",
+      "family": "benoni",
+      "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 a2a4 g7g5 g2g3 h8g8 c3a2"
+    },
+    {
+      "id": "benoni-5",
+      "family": "benoni",
+      "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 c3a4 e8e7 a4b6 b8c6"
+    },
+    {
+      "id": "slav-1",
+      "family": "slav",
+      "moves": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 f3e5 f6g8 b2b4 e7e6"
+    },
+    {
+      "id": "slav-2",
+      "family": "slav",
+      "moves": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 c1g5 c8h3 d1d3 h3f5 c3d1"
+    },
+    {
+      "id": "slav-3",
+      "family": "slav",
+      "moves": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 g2g3 f6g8 c1f4 h7h6"
+    },
+    {
+      "id": "slav-4",
+      "family": "slav",
+      "moves": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 c3d5 f6h5 e2e3 h5f4 f1e2"
+    },
+    {
+      "id": "slav-5",
+      "family": "slav",
+      "moves": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 c1d2 f6g4 c3b5 d8d6"
+    },
+    {
+      "id": "ruy-lopez-1",
+      "family": "ruy-lopez",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 h1g1 c6b8 c2c3 a6a5"
+    },
+    {
+      "id": "ruy-lopez-2",
+      "family": "ruy-lopez",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 a2a3 b7b6 d2d4 h7h5 h2h3"
+    },
+    {
+      "id": "ruy-lopez-3",
+      "family": "ruy-lopez",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 b2b4 f6g4 c2c4 f7f6"
+    },
+    {
+      "id": "ruy-lopez-4",
+      "family": "ruy-lopez",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 a2a3 f6g8 c2c4 a8a7 f3g5"
+    },
+    {
+      "id": "ruy-lopez-5",
+      "family": "ruy-lopez",
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 a4b5 d7d6 f3g1 c8d7"
+    }
+  ],
+  "regimes": {
+    "fixed": {
+      "cap": 100000,
+      "activity": {
+        "pairs": 3,
+        "positions": 3,
+        "decisions": 6
+      },
+      "report": {
+        "wins": 43,
+        "draws": 12,
+        "losses": 43,
+        "unfinished": 2,
+        "allLossElo": -6.949638427769096,
+        "allWinElo": 6.94963842776909,
+        "envelopeLo95": -20.87120466602865,
+        "envelopeHi95": 20.87120466602866,
+        "familyLo95": -20.87120466602865,
+        "familyHi95": 20.87120466602866,
+        "resolvedElo": 0,
+        "resolvedLo95": 0,
+        "resolvedHi95": 0,
+        "resolvedGames": 98,
+        "resolvedPairs": 49
+      },
+      "at160": {
+        "wins": 37,
+        "draws": 6,
+        "losses": 37,
+        "unfinished": 20,
+        "allLossElo": -70.43650362227247,
+        "allWinElo": 70.43650362227247,
+        "envelopeLo95": -115.22600739984539,
+        "envelopeHi95": 115.22600739984543,
+        "familyLo95": -107.53812491703198,
+        "familyHi95": 107.53812491703201,
+        "resolvedElo": 0,
+        "resolvedLo95": 0,
+        "resolvedHi95": 0,
+        "resolvedGames": 80,
+        "resolvedPairs": 40
+      },
+      "pairs": [
+        {
+          "id": "dutch-leningrad-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-leningrad-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "dutch-leningrad-3",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "dutch-leningrad-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-leningrad-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "dutch-stonewall-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "dutch-stonewall-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "italian-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "italian-2",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "italian-3",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "italian-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "italian-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "sicilian-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "sicilian-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "sicilian-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "french-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "french-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "french-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "french-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "french-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "caro-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "caro-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "caro-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "caro-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "caro-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "english-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "english-2",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "english-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "english-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "english-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "benoni-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "benoni-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "benoni-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "benoni-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "benoni-5",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "slav-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "slav-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "slav-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "slav-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "slav-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "ruy-lopez-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "ruy-lopez-2",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "ruy-lopez-3",
+          "legs": {
+            "WHITE": "U",
+            "BLACK": "U"
+          }
+        },
+        {
+          "id": "ruy-lopez-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "ruy-lopez-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        }
+      ]
+    },
+    "adaptive": {
+      "cap": 200000,
+      "activity": {
+        "pairs": 6,
+        "positions": 8,
+        "decisions": 16
+      },
+      "report": {
+        "wins": 47,
+        "draws": 4,
+        "losses": 47,
+        "unfinished": 2,
+        "allLossElo": -6.949638427769096,
+        "allWinElo": 6.94963842776909,
+        "envelopeLo95": -20.87120466602865,
+        "envelopeHi95": 20.87120466602866,
+        "familyLo95": -20.87120466602865,
+        "familyHi95": 20.87120466602866,
+        "resolvedElo": 0,
+        "resolvedLo95": 0,
+        "resolvedHi95": 0,
+        "resolvedGames": 98,
+        "resolvedPairs": 49
+      },
+      "at160": {
+        "wins": 43,
+        "draws": 4,
+        "losses": 43,
+        "unfinished": 10,
+        "allLossElo": -34.86007028756008,
+        "allWinElo": 34.86007028756011,
+        "envelopeLo95": -63.227261968963525,
+        "envelopeHi95": 63.22726196896345,
+        "familyLo95": -56.07148126601476,
+        "familyHi95": 56.0714812660147,
+        "resolvedElo": 0,
+        "resolvedLo95": 0,
+        "resolvedHi95": 0,
+        "resolvedGames": 90,
+        "resolvedPairs": 45
+      },
+      "pairs": [
+        {
+          "id": "dutch-leningrad-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-leningrad-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-leningrad-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-leningrad-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "dutch-leningrad-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "dutch-stonewall-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "dutch-stonewall-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "italian-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "italian-2",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        },
+        {
+          "id": "italian-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "italian-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "italian-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "sicilian-5",
+          "legs": {
+            "WHITE": "U",
+            "BLACK": "U"
+          }
+        },
+        {
+          "id": "french-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "french-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "french-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "french-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "french-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "caro-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "caro-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "caro-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "caro-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "caro-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "english-1",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "english-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "english-3",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "english-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "english-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "benoni-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "benoni-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "benoni-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "benoni-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "benoni-5",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "slav-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "slav-2",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "slav-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "slav-4",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "slav-5",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "ruy-lopez-1",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "ruy-lopez-2",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "ruy-lopez-3",
+          "legs": {
+            "WHITE": "W",
+            "BLACK": "L"
+          }
+        },
+        {
+          "id": "ruy-lopez-4",
+          "legs": {
+            "WHITE": "L",
+            "BLACK": "W"
+          }
+        },
+        {
+          "id": "ruy-lopez-5",
+          "legs": {
+            "WHITE": "D",
+            "BLACK": "D"
+          }
+        }
+      ]
+    }
+  },
+  "stockfish": {
+    "source": "1a77c0ea51fdc751727d746cee889f9f8bed05ea",
+    "binarySha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+    "engine": "Stockfish 19",
+    "gameRun": "chess-dutch-paired",
+    "controls": [
+      {
+        "id": "dutch-original-root",
+        "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+        "history": [],
+        "phases": [
+          {
+            "depth": 17,
+            "roots": {
+              "b7c6": {
+                "wdl": [
+                  6,
+                  944,
+                  50
+                ],
+                "nodes": 237960,
+                "score": -27,
+                "bound": "EXACT"
+              },
+              "f6g4": {
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ],
+                "nodes": 472781,
+                "score": -683,
+                "bound": "EXACT"
+              }
+            }
+          },
+          {
+            "depth": 19,
+            "roots": {
+              "b7c6": {
+                "wdl": [
+                  6,
+                  945,
+                  49
+                ],
+                "nodes": 452620,
+                "score": -27,
+                "bound": "EXACT"
+              },
+              "f6g4": {
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ],
+                "nodes": 1277816,
+                "score": -689,
+                "bound": "EXACT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "dutch-original-reply",
+        "fen": "r1b1qrk1/pp2p1bp/n1Pp1np1/5p2/2P5/2N1BNP1/PP2PPBP/R2Q1RK1 b - - 0 10",
+        "history": [
+          "f6g4"
+        ],
+        "phases": [
+          {
+            "depth": 17,
+            "roots": {
+              "d1d5": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 81556,
+                "score": 657,
+                "bound": "EXACT"
+              },
+              "e3d4": {
+                "wdl": [
+                  313,
+                  686,
+                  1
+                ],
+                "nodes": 214408,
+                "score": 81,
+                "bound": "EXACT"
+              }
+            }
+          },
+          {
+            "depth": 19,
+            "roots": {
+              "d1d5": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 2449396,
+                "score": 696,
+                "bound": "EXACT"
+              },
+              "e3d4": {
+                "wdl": [
+                  317,
+                  682,
+                  1
+                ],
+                "nodes": 595648,
+                "score": 81,
+                "bound": "EXACT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "dutch-mirrored-reply",
+        "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+        "history": [
+          "f3g5"
+        ],
+        "phases": [
+          {
+            "depth": 17,
+            "roots": {
+              "d8d4": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 71476,
+                "score": 605,
+                "bound": "EXACT"
+              },
+              "e6d5": {
+                "wdl": [
+                  694,
+                  306,
+                  0
+                ],
+                "nodes": 123678,
+                "score": 120,
+                "bound": "EXACT"
+              }
+            }
+          },
+          {
+            "depth": 19,
+            "roots": {
+              "d8d4": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 404691,
+                "score": 653,
+                "bound": "EXACT"
+              },
+              "e6d5": {
+                "wdl": [
+                  394,
+                  606,
+                  0
+                ],
+                "nodes": 554242,
+                "score": 89,
+                "bound": "EXACT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "dutch-mirrored-root",
+        "fen": "r2q1rk1/pp2ppbp/2n1bnp1/2p5/5P2/N1pP1NP1/PP2P1BP/R1B1QRK1 w - - 0 10",
+        "history": [],
+        "phases": [
+          {
+            "depth": 17,
+            "roots": {
+              "b2c3": {
+                "wdl": [
+                  5,
+                  937,
+                  58
+                ],
+                "nodes": 306072,
+                "score": -31,
+                "bound": "EXACT"
+              },
+              "f3g5": {
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ],
+                "nodes": 753693,
+                "score": -676,
+                "bound": "EXACT"
+              }
+            }
+          },
+          {
+            "depth": 19,
+            "roots": {
+              "b2c3": {
+                "wdl": [
+                  4,
+                  929,
+                  67
+                ],
+                "nodes": 429703,
+                "score": -35,
+                "bound": "EXACT"
+              },
+              "f3g5": {
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ],
+                "nodes": 4263218,
+                "score": -689,
+                "bound": "EXACT"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "divergences": [],
+    "observations": [
+      {
+        "id": "adaptive-dutch-stonewall-3-59",
+        "fen": null,
+        "history": [
+          "d2d4",
+          "f7f5",
+          "g2g3",
+          "g8f6",
+          "f1g2",
+          "e7e6",
+          "g1f3",
+          "d7d5",
+          "e1g1",
+          "f8d6",
+          "h2h4",
+          "d6f8",
+          "b2b4",
+          "f6g4",
+          "g2h3",
+          "f8b4",
+          "c2c3",
+          "b4a5",
+          "d1a4",
+          "b8c6",
+          "c1g5",
+          "d8d7",
+          "h3g4",
+          "f5g4",
+          "f3d2",
+          "h7h6",
+          "g5f4",
+          "e8g8",
+          "d2b3",
+          "b7b5",
+          "a4b5",
+          "a8b8",
+          "b5a4",
+          "a5b6",
+          "f4d2",
+          "c6d4",
+          "a4b4",
+          "d4b3",
+          "a2b3",
+          "b6f2",
+          "f1f2",
+          "b8b4",
+          "f2f8",
+          "g8f8",
+          "c3b4",
+          "d7d6",
+          "g1g2",
+          "d6e5",
+          "b1c3",
+          "e5d4",
+          "d2e1",
+          "c8d7",
+          "b4b5",
+          "g7g5",
+          "a1a4",
+          "d4e3",
+          "a4g4",
+          "h6h5",
+          "b5b6"
+        ],
+        "phases": [
+          {
+            "depth": 17,
+            "roots": {
+              "null": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 72710,
+                "score": 758,
+                "bound": "EXACT"
+              },
+              "h5g4": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 332621,
+                "score": 765,
+                "bound": "EXACT"
+              }
+            }
+          },
+          {
+            "depth": 19,
+            "roots": {
+              "null": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 171990,
+                "score": 757,
+                "bound": "EXACT"
+              },
+              "h5g4": {
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ],
+                "nodes": 597144,
+                "score": 823,
+                "bound": "EXACT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "adaptive-english-1-32",
+        "fen": null,
+        "history": [
+          "c2c4",
+          "c7c5",
+          "b1c3",
+          "b8c6",
+          "g1f3",
+          "g8f6",
+          "f3g5",
+          "a7a5",
+          "g2g4",
+          "e7e6",
+          "f1g2",
+          "f6g4",
+          "g2c6",
+          "d7c6",
+          "g5f3",
+          "d8f6",
+          "h1g1",
+          "h7h5",
+          "c3e4",
+          "f6f5",
+          "d1c2",
+          "g4f6",
+          "d2d3",
+          "f6h7",
+          "d3d4",
+          "c5d4",
+          "c1d2",
+          "h7f6",
+          "e4f6",
+          "f5f6",
+          "g1g5",
+          "d4d3"
+        ],
+        "phases": [
+          {
+            "depth": 17,
+            "roots": {
+              "null": {
+                "wdl": [
+                  198,
+                  802,
+                  0
+                ],
+                "nodes": 393773,
+                "score": 71,
+                "bound": "EXACT"
+              },
+              "c2d3": {
+                "wdl": [
+                  161,
+                  839,
+                  0
+                ],
+                "nodes": 265050,
+                "score": 65,
+                "bound": "EXACT"
+              }
+            }
+          },
+          {
+            "depth": 19,
+            "roots": {
+              "null": {
+                "wdl": [
+                  372,
+                  628,
+                  0
+                ],
+                "nodes": 508318,
+                "score": 89,
+                "bound": "EXACT"
+              },
+              "c2d3": {
+                "wdl": [
+                  773,
+                  227,
+                  0
+                ],
+                "nodes": 1059490,
+                "score": 126,
+                "bound": "EXACT"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

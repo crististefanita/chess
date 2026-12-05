@@ -65,6 +65,21 @@ Promotion requires the existing critical guards, accepted-stage regression, inde
 
 Keep equal-node, adaptive-budget and equal-time results in different rows. Native `LEGACY_EXTRA` counts omit common work and cannot be reported as total nodes or used to invent total NPS. Comparison across different engines at equal requested nodes also does not mean equal computation per node. [Fishtest statistical methods](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html)
 
+### Rating completed games and capped games
+
+| Quantity | Denominator | What it answers |
+|---|---|---|
+| Resolved ΔElo | Games with a rule-derived result | The observed conversion rate among completed games. |
+| Unfinished sensitivity | All games in the frozen roster | The range between assigning every unfinished game a loss and assigning every unfinished game a win. |
+| Paired 95% interval | Starting prefixes with both color legs | Variation across the sampled starts. Resample complete pairs and recompute each ratio. |
+| Family sensitivity | Declared families of related starts | The effect of resampling related colors and transpositions together at a broader scale. |
+
+Apply `400 log10(p/(1-p))` to `p = (W + D/2) / (W + D + L)` for resolved games. For the full roster use `p_low = (W + D/2) / N` and `p_high = (W + D/2 + U) / N`, where `N = W + D + L + U` and `U` counts unfinished games. Apply the Elo transform to the lower bootstrap quantile of `p_low` and the upper quantile of `p_high`.
+
+A pilot may predeclare a smaller fixed number of starts for each budget. Keep the requested caps, paired colors, positive effect threshold and termination rule frozen. Decisions played from a repeated source position share a pair or family in the statistical analysis. [Executable boundary and denominator checks](../../atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java) · [Stockfish's paired match model](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html#engine-match-modeling)
+
+When free and forced phases choose the same move, preserve both WDL values. The difference in score reflects the two search phases, and the difference in move choice is zero.
+
 ## Auditable result and decision
 
 Use ATF reporting/Extent for component and platform suites. Preserve original expected/actual/verdict rows, source/run identity, raw-engine outcomes and any captures needed for the claim. Reject missing assertions, changed PNGs, mismatched histories and foreign runs. A mock proves its contract, not Android execution.

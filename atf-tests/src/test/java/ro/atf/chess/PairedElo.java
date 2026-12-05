@@ -2,6 +2,7 @@ package ro.atf.chess;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.SplittableRandom;
 
 /** Uses the opening as the independent unit. An unfinished game contributes an interval. */
@@ -77,6 +78,35 @@ final class PairedElo {
         double high = openings.stream().mapToDouble(Bounds::high).average().orElseThrow();
         return new Estimate(low, high, elo((low + high) / 2), elo(lower[(int) (samples * .025)]),
                 elo(upper[(int) Math.ceil(samples * .975) - 1]));
+    }
+
+    record ResolvedEstimate(int games, int pairs, double score, double elo, double eloLow95, double eloHigh95) { }
+
+    /** Resamples complete opening clusters. Unfinished games contribute no resolved score. */
+    static Optional<ResolvedEstimate> estimateResolved(List<Pair> openings, int samples, long seed) {
+        if (openings.size() < 2 || samples < 1_000) throw new IllegalArgumentException("Insufficient paired sample");
+
+        var resolved = openings.stream().filter(pair -> pair.unfinished() < 2).toList();
+        if (resolved.size() < 2) return Optional.empty();
+        int games = resolved.stream().mapToInt(pair -> 2 - pair.unfinished()).sum();
+        double score = resolved.stream().mapToDouble(pair -> pair.wins() + pair.draws() * .5).sum() / games;
+
+        var random = new SplittableRandom(seed);
+        double[] scores = new double[samples];
+        int recorded = 0;
+        for (int draw = 0; draw < samples; draw++) {
+            double points = 0;
+            int completed = 0;
+            for (int index = 0; index < openings.size(); index++) {
+                Pair pair = openings.get(random.nextInt(openings.size()));
+                points += pair.wins() + pair.draws() * .5;
+                completed += 2 - pair.unfinished();
+            }
+            if (completed > 0) scores[recorded++] = points / completed;
+        }
+        Arrays.sort(scores, 0, recorded);
+        return Optional.of(new ResolvedEstimate(games, resolved.size(), score, elo(score),
+                elo(scores[(int) (recorded * .025)]), elo(scores[(int) Math.ceil(recorded * .975) - 1])));
     }
 
     static double elo(double score) {
