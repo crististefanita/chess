@@ -1,8 +1,10 @@
 # Web test packages
 
-## Functional packages
+## Overview
 
 Start with the smallest check that can reproduce the behavior. Use the same input for a cross-platform comparison. [Web verification](../verification.md) · [Test strategy](../../docs/testing/README.md)
+
+### Functional packages
 
 | Package | Owns |
 |---|---|
