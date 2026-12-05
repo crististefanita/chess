@@ -11,7 +11,7 @@ Use the live source to identify behavior, one owner document to state its contra
 | Product entry and downloads | Project README | Can a user find the current game without internal test noise? |
 | Stable behavior and boundaries | Architecture, board or release guide | Which source and guard implement the contract? |
 | Unmet acceptance | Domain feedback | What still fails, who owns it and which observation closes it? |
-| Execution and rejected experiments | Original external study or release evidence | Which source, settings, assertions and limitations support this verdict? |
+| Execution and rejected experiments | Portable project fixture or release evidence | Which source, settings, assertions and limitations support this verdict? |
 
 ## Feedback lifecycle
 
@@ -33,9 +33,9 @@ The shared RAG catalog owns selectors, document paths and ordered verification i
 
 ## Evidence storage and archived paths
 
-Builds and original measurements live under `C:\work\sah`, outside the source checkout. Each run identifies the source, dependencies, configuration, original assertions and necessary PGN/UCI data. Extent owns the human audit; separate raw files remain only when they support replay or diagnosis beyond the report.
+The local laboratory stages builds and collects PGN, UCI and Extent while a result is under review. To open a live issue, commit the smallest replayable history, expected behavior, counterexample and oracle receipt or pinned project report. Any qualified release evidence follows the release catalog.
 
-After laboratory cleanup, an old absolute study path remains provenance, not a promise that the directory is still expanded. Consult that root's README and verified archive manifest; restore the selected original by its recorded hash. Keep the verdict and source unchanged. Replaying a historical receipt does not make it a new live experiment.
+Use local archives for recovery and historical comparison. A new task needs reproduction on current source. Record its executable selector in the project owner before treating the finding as an open regression.
 
 ## Verification boundaries
 

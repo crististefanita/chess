@@ -4,6 +4,24 @@
 
 The current diagnostic table covers played moves by Native Hard. Current priorities and promotion criteria live in [Hard feedback](../feedback/hard.md) and the [measurement protocol](hard-ab-elo.md).
 
+## Fresh game witnesses
+
+Native Hard played two new games from the Petroff, with colors reversed, on source `dd43a4595b8bba767a6139d9d4500d0acba60fb5`. It won as White in 113 plies and lost as Black in 199. The opponent used Stockfish 19 with `UCI_Elo=1500` and 6,000 nodes, solely to produce diagnostic positions.
+
+Cold Stockfish 19 checks replay complete histories at H17 and H19. The table gives loss in expected WDL score per thousand from the Native player's perspective. Both horizons use one thread, 32 MiB hash and full strength.
+
+| Native side and ply | Played | Free choice | WDL loss H17 / H19 |
+|---|---|---|---:|
+| White 12 | `Nd2` | `Nc3` | 189.5 / 290 |
+| White 26 | `Ne4` | `f3` | 861.5 / 870 |
+| Black 7 | `…d5` | `…Nxe4` | 403 / 440.5 |
+
+After `14.Ne4 Re8`, the rook pins the knight to the king. The component verifies that `Nc5` is illegal on the pinned board and legal after the king leaves the e-file and Black plays `…Nd7`. The two free searches prefer `f3`, with development or king safety preceding the knight move.
+
+Native H5 recorded `…d5` as its principal reply and scored `Ne4` at +220 cp. Trace coverage and ranking of `…Re8` under the same budget in the [current priority](../feedback/hard.md#current-priorities).
+
+The [portable fixture](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) carries both move lists and the original cold phases. Run [`NativeHardLiveGameTest`](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) for game replay, the pin and its counterexample, and foreign-history rejection. Use the paired-game protocol for playing strength.
+
 ## Retained Native diagnostic register
 
 The replay of 4 December 2026 uses the live `LEGACY` selector and restores the complete pre-move history for each position. The work column gives achieved search depth and extra nodes. Each loss is measured against free Stockfish play at H17/H19 from the compatible receipts stored in the repository.
