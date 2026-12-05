@@ -34,6 +34,9 @@ Acest ghid deține regulile de redactare, navigare și revizie. [Indexul documen
 
 Testele automate de mai jos acoperă o parte din contract. Revizuiește afirmațiile din diagrame, referințele și randarea în ambele ediții.
 
+- **Etichetele schemelor de flux.** Folosește cel mult 18 caractere pe nod în README-ul proiectului și 24 în celelalte ghiduri. Folosește 2–16 caractere pentru relații. Pune etichetele explicite ale dreptunghiurilor sau romburilor între ghilimele, pe o singură linie.
+- **Referințe la sursă.** Pune o secțiune **Referințe** separată și colapsată imediat după fiecare legendă. Leagă fișiere existente în checkout, precum codul, testele, declarațiile de build sau ghidurile responsabile.
+
 ## Verificarea documentației
 
 Rulați din copia TMP, cu JDK 21. Dacă folosiți `-o`, depozitul Maven ales

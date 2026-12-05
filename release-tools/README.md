@@ -32,9 +32,9 @@ Cititoarele pipe-urilor Git și scriitorul intrării folosesc fire daemon indepe
 flowchart LR
     RAG["RAG consultativ"] -->|scrie| Plan["Plan JVM"]
     Scripts["Scripturi de livrare"] -->|apelează| Gate
-    Scripts -->|încarcă identitatea existentă| Signing["Identitate protejată"]
-    Tests["Suite ATF de componente"] -->|testează artefactul compilat| Gate
-    Gate -->|validează| Release["Ediția publicată și copia locală"]
+    Scripts -->|încarcă cheia| Signing["Identitate protejată"]
+    Tests["Suite ATF de componente"] -->|testează JAR| Gate
+    Gate -->|validează| Release["Ediție și copie"]
 ```
 
 <details>

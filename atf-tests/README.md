@@ -48,6 +48,8 @@ flowchart LR
 
 `ChessDiagramGovernanceSuite` selectează cele două clase pentru diagrame și cele douăsprezece metode originale din `ro.atf.chess.governance.documentation`. Este un subset focalizat; `ChessGovernanceSuite` rămâne proprietarul primar unic, iar `ChessJvmSuite` le descoperă prin acesta.
 
+Cazurile focalizate acoperă limitele etichetelor, legendele colapsate și referințele către surse existente. Verificarea documentației aplică aceleași controale ghidurilor întreținute.
+
 Din checkout-ul izolat, cu JDK 21, depozit Maven pregătit și un director extern de lucru:
 
 <details>

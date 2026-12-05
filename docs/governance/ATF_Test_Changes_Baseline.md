@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGES-26</strong></summary>
+<summary><strong>CHESS-DIAGRAM-GUIDE-SCAN</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGES-26
-    base: "2281c3376ac9b46b938b37fb62e05a7bf2c7873c"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
-    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+  - id: CHESS-DIAGRAM-GUIDE-SCAN
+    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#authoredGuidesKeepPortableMarkdownAndExplainedDiagrams
+    contract: "Aplică regulile diagramelor ghidurilor întreținute și exclude dosarele edițiilor istorice."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGES-25</strong></summary>
+<summary><strong>CHESS-DIAGRAM-NATIVE-PROBES</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGES-25
-    base: "2281c3376ac9b46b938b37fb62e05a7bf2c7873c"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
-    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+  - id: CHESS-DIAGRAM-NATIVE-PROBES
+    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Verifică diagramele localizate valide și respinge independent etichetele extinse și sursele invalide."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGES-24</strong></summary>
+<summary><strong>CHESS-DIAGRAM-COMPACT-SOURCES</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGES-24
-    base: "2281c3376ac9b46b938b37fb62e05a7bf2c7873c"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
-    contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
+  - id: CHESS-DIAGRAM-COMPACT-SOURCES
+    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Verifică etichetele compacte și secțiunea colapsată adiacentă cu legături locale valide către surse."
     allowDelete: false
 ```
 

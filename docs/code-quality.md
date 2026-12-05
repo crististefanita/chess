@@ -9,10 +9,10 @@ stabili ownerul unei schimbări, apoi alegeți dovezile din [strategia de testar
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Android["Adaptor Android"] -->|folosește regulile comune| Core["chess-core"]
-    Web["Adaptor Web"] -->|folosește regulile comune| Core
-    Tests["Componente JVM"] -->|verifică contractele domeniului| Core
-    Tests -->|verifică rutele și dovezile| Governance["release-tools și guvernanță"]
+    Android["Adaptor Android"] -->|folosește reguli| Core["chess-core"]
+    Web["Adaptor Web"] -->|folosește reguli| Core
+    Tests["Componente JVM"] -->|verifică reguli| Core
+    Tests -->|verifică dovezi| Governance["Guvernanță release"]
 ```
 
 <details>

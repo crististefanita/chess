@@ -8,9 +8,9 @@ Biblioteca deține mecanismele reutilizabile. Chess deține intrările admise, p
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Sources["Surse admise"] -->|furnizează intrări| Kit["Mecanisme comune"]
+    Sources["Surse admise"] -->|furnizează| Kit["Mecanisme comune"]
     Kit -->|returnează fapte| Policy["Politica Chess"]
-    Policy -->|consemnează verdicte| Evidence["JUnit și Extent"]
+    Policy -->|consemnează| Evidence["JUnit și Extent"]
 ```
 
 <details>

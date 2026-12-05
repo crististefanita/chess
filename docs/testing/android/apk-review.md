@@ -11,7 +11,7 @@ flowchart LR
     Pair -->|da| Search["Compară rădăcini"]
     Search -->|salvează| Journal["Pereche exactă"]
     Journal -->|afișează| Progress["Progres"]
-    Progress -->|mutarea următoare| Pair
+    Progress -->|următorul pas| Pair
     Pair -->|nu| Archive["Analiză arhivată"]
 ```
 

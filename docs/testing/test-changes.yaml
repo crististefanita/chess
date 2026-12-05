@@ -3601,3 +3601,27 @@ testChanges:
     test: ro.atf.chess.WebTestPackagesGovernanceTest#executableReferencesResolveToOwnedNodeFiles
     contract: "Keep the original JVM probe and its relocated packaged Node entry point executable."
     allowDelete: false
+
+  - id: CHESS-DIAGRAM-COMPACT-SOURCES
+    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Verifică etichetele compacte și secțiunea colapsată adiacentă cu legături locale valide către surse."
+    allowDelete: false
+
+  - id: CHESS-DIAGRAM-NATIVE-PROBES
+    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
+    contract: "Verifică diagramele localizate valide și respinge independent etichetele extinse și sursele invalide."
+    allowDelete: false
+
+  - id: CHESS-DIAGRAM-GUIDE-SCAN
+    base: "53e53ddc59523a580ca6a391a81bf2cc28edea4d"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#authoredGuidesKeepPortableMarkdownAndExplainedDiagrams
+    contract: "Aplică regulile diagramelor ghidurilor întreținute și exclude dosarele edițiilor istorice."
+    allowDelete: false
