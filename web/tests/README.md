@@ -1,8 +1,10 @@
 # Pachetele de teste Web
 
-## Pachete funcționale
+## Pe scurt
 
 Pornește de la verificarea cea mai mică ce poate reproduce comportamentul. Folosește aceleași date când compari platformele. [Verificare Web](../verification.md) · [Strategia de testare](../../docs/testing/README.md)
+
+### Pachete funcționale
 
 | Pachet | Responsabilitate |
 |---|---|
@@ -45,7 +47,7 @@ flowchart LR
 node --test web/tests/navigation/line-navigation.test.mjs
 ```
 
-Folosește același build extern pentru WASM și pentru workerii de studiu. [Build](../README.md)
+Folosește același build extern pentru WASM și pentru workerii de studiu. [Verificarea buildului](../README.md#build-și-verificare)
 
 ```powershell
 $env:J7_STOCKFISH_BUNDLE = $site
