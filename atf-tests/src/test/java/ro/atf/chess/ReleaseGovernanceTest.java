@@ -550,15 +550,18 @@ class ReleaseGovernanceTest {
     }
 
     @Test void ragRoutesWebStockfishChangesToPinnedEngineEvidence(Checks check) throws IOException {
-        var paths = List.of("web/src/main/web/stockfish-analysis.mjs", "web/tests/analysis-study.test.mjs",
-                "web/tests/stockfish-analysis.test.mjs", "web/tests/stockfish-integration.test.mjs",
-                "web/tests/stockfish-presentation.test.mjs", "web/stockfish.md");
+        var paths = List.of("web/src/main/web/stockfish-analysis.mjs", "web/tests/study/analysis/analysis-study.test.mjs",
+                "web/tests/stockfish/stockfish-analysis.test.mjs", "web/tests/stockfish/stockfish-integration.test.mjs",
+                "web/tests/stockfish/stockfish-presentation.test.mjs", "web/stockfish.md");
         var inventory = ReleaseRag.inspect(ProjectRoot.locate(), paths);
         check.same("Every changed Stockfish source, fixture and guide has an explicit RAG owner", paths, inventory.covered());
         check.same("The Stockfish routes leave no unresolved paths", List.of(), inventory.needsReview());
         check.same("The route cites protocol, real-WASM and separate browser checks",
-                List.of("web/stockfish.md|## Verificare|ChessWebStockfishTransportTest, node --test web/tests/stockfish*.test.mjs cu WASM-ul fixat și verificare separată a randării în Browser MCP"),
-                inventory.citations().stream().map(item -> item.path() + "|" + item.heading() + "|" + item.check()).toList());
+                List.of("web/stockfish.md|## Verificare|ChessWebStockfishTransportTest, node --test web/tests/stockfish/stockfish*.test.mjs cu WASM-ul fixat și verificare separată a randării în Browser MCP"),
+                inventory.citations().stream().filter(item -> item.path().equals("web/stockfish.md"))
+                        .map(item -> item.path() + "|" + item.heading() + "|" + item.check()).toList());
+        check.same("The package route adds executable path governance", true, inventory.citations().stream()
+                .anyMatch(item -> item.path().equals("web/tests/README.md") && item.check().contains("WebTestPackagesGovernanceTest")));
     }
 
     @Test void ragSelectsDocumentationAndAuditChecksBeforeDistribution(Checks check) throws IOException {

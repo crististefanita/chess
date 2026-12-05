@@ -19,7 +19,7 @@ class MatchHistorySelectionTest {
         var log = Files.createTempFile("match-history-worker-", ".log");
         try {
             var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"),
-                    ProjectRoot.locate().resolve("web/tests/match-history-worker.mjs").toString(), System.getProperty("chess.study.bundle"))
+                    ProjectRoot.locate().resolve("web/tests/match/state/match-history-worker.mjs").toString(), System.getProperty("chess.study.bundle"))
                     .redirectErrorStream(true).redirectOutput(log.toFile()).start();
             boolean done = process.waitFor(30, TimeUnit.SECONDS);
             if (!done) process.destroyForcibly();
@@ -59,8 +59,8 @@ class MatchHistorySelectionTest {
         var log = Files.createTempFile("match-history-", ".tap");
         try {
             var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                    ProjectRoot.locate().resolve("web/tests/match-history.test.mjs").toString(),
-                    ProjectRoot.locate().resolve("web/tests/line-navigation.test.mjs").toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+                    ProjectRoot.locate().resolve("web/tests/match/state/match-history.test.mjs").toString(),
+                    ProjectRoot.locate().resolve("web/tests/navigation/line-navigation.test.mjs").toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
             boolean done = process.waitFor(30, TimeUnit.SECONDS);
             if (!done) process.destroyForcibly();
             check.same("Web history components finish", true, done);

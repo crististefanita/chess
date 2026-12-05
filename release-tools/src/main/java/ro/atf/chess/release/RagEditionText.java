@@ -70,6 +70,9 @@ final class RagEditionText {
             case WEB_MENUS -> new Wording(
                     "### Paritatea meniurilor și indiciilor",
                     "{}, {} și verificare în MCP pe profil compact RO/EN la 130%");
+            case WEB_TEST_PACKAGES -> new Wording(
+                    "## Pachete funcționale",
+                    "{} verifică responsabilitățile și căile Node executabile");
             case WEB_STOCKFISH -> new Wording(
                     "## Verificare",
                     "{}, {} cu WASM-ul fixat și verificare separată a randării în Browser MCP");

@@ -82,6 +82,8 @@ Legați FEN-ul, prefixul legal, tipul limitei și identitatea oracolului de [mar
 
 Compară garda în interiorul fiecărui buget și bugetele în interiorul fiecărei revizii. Pentru mutări impuse la rădăcină, cu scor exact în aceeași poziție, notează `E = V + R/2` în miimi. Calculează separat `Δgardă = E(live) − E(reper)` și `Δbuget = E(adaptiv) − E(fix)` la H17 și H19. Schimbarea unei replici ulterioare sub aceeași mutare publicată nu este suficientă pentru a trece poarta pe poziții.
 
+Pentru două replici din același nod, compară scorurile exacte la H5 în fereastră completă și exprimă frunza din perspectiva apărătorului. Când rândul trece la cealaltă culoare, folosește `1000 − E` pentru WDL și schimbă semnul centipawnilor. Căutarea nouă din frunză poate descoperi un orizont mai scurt sau altă continuare. Rezultatul replicii impuse în nodul părinte este comparația de referință pentru ordonare. [Componenta H5](../../atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java)
+
 ## Dovezi executabile
 
 | Ce se verifică | Responsabil |

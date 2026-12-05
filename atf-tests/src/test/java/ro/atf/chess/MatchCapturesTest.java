@@ -78,7 +78,7 @@ class MatchCapturesTest {
         var root = ProjectRoot.locate();
         var log = output.resolve("web-capture-components.tap");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                root.resolve("web/tests/match-captures.test.mjs").toString())
+                root.resolve("web/tests/match/presentation/match-captures.test.mjs").toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean completed = process.waitFor(30, TimeUnit.SECONDS);
         if (!completed) process.destroyForcibly();

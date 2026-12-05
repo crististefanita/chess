@@ -74,7 +74,7 @@ Upload-pages-artifact 5.0.0 fixat păstrează .nojekyll calificat. Github-script
 8 fixat apelează aceeași [politică de publicare](scripts/deploy-pages.mjs) la push
 și la lansarea manuală. [Componenta de workflow](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
 verifică legarea uploadului și preia aserțiunile Node. Politica are
-[teste unitare directe](tests/pages-deployment.test.mjs) pentru succes, eșec și
+[teste unitare directe](tests/publication/pages-deployment.test.mjs) pentru succes, eșec și
 timeout. După creare, diagnosticul de eșec include ID-ul validat, ultima stare
 recunoscută, timpul în milisecunde și rezultatul anulării. Datele brute ale
 furnizorului și OIDC rămân în afara diagnosticului.

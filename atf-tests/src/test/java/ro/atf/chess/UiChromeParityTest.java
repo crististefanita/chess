@@ -55,7 +55,7 @@ class UiChromeParityTest {
         check.same("The Web contract is generated from Java without drift", Files.readString(generated).replace("\r\n", "\n"),
                 Files.readString(root.resolve("web/src/main/web/chrome-contract.mjs")).replace("\r\n", "\n"));
         Path log = scratch.resolve("node.tap");
-        run(check, root, log, List.of("node", "--test", "--test-reporter=tap", "web/tests/chrome-contract.test.mjs"));
+        run(check, root, log, List.of("node", "--test", "--test-reporter=tap", "web/tests/navigation/chrome-contract.test.mjs"));
         String tap = Files.readString(log);
         check.same("All five executable Web projections passed", true, tap.contains("# tests 5") && tap.contains("# pass 5") && tap.contains("# fail 0"));
     }

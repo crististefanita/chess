@@ -24,6 +24,7 @@ Buildul Web compilează motorul Java 17 cu TeaVM 0.15.0 într-un modul ES. Worke
 </details>
 
 - [Verificarea Web](verification.md) leagă workerul, selectorii Node și probele randate de dovezile lor.
+- [Pachetele de teste Web](tests/README.md) leagă fiecare funcționalitate de verificarea potrivită.
 
 ## Motor comun și adaptoare de platformă
 
@@ -114,7 +115,7 @@ MatchCaptures furnizează rândurile de capturi de sus și de jos pentru semimut
 Cu `$site`, `$edge` și un dosar `$evidence` nou în TMP:
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --ai $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --ai $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bundle=$site" "-Dchess.web.bot.receipt=$receipt"
 ```
@@ -198,7 +199,7 @@ Listele separă sloturile active de rezultatele arhivate. Semimutarea afișată 
 Cu `$site`, `$edge` și un dosar `$evidence` nou în TMP:
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --ledger $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --ledger $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebLedgerPublication' "-Dchess.web.bundle=$site" "-Dchess.web.ledger.receipt=$receipt"
 ```
@@ -223,7 +224,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 Proba Edge calculează două analize distincte cu workerul real și verifică ambele poziții după reîncărcare. Folosiți un director nou pentru dovezi, inclusiv când validați destinația publică.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --archives $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --archives $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.reviews.receipt=$receipt"
 ```
@@ -239,7 +240,7 @@ Pentru destinația publică, transmiteți URL-ul din README ca ultim argument No
 Proba verifică în Edge fluxul, salvarea partidei noi și arhiva originală după reîncărcare. Folosiți un director nou pentru dovezi.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --review-continue $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --review-continue $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "-Dchess.web.bundle=$site" "-Dchess.web.archive.continuation.receipt=$receipt"
 ```
@@ -266,7 +267,7 @@ $dependencies = (Get-Content -LiteralPath $cpFile -Raw).Trim()
 $cp = @('atf-tests/target/classes', 'atf-tests/target/test-classes', $dependencies) -join [IO.Path]::PathSeparator
 $fixture = Join-Path $workRoot 'review-graph.json'
 java -cp $cp ro.atf.chess.GameReviewGraphFixture $fixture
-node ./web/tests/browser-game-review.mjs $site $fixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.web.bundle=$site" "-Dchess.web.graph.fixture=$fixture" "-Dchess.web.graph.receipt=$receipt"
 ```
@@ -288,7 +289,7 @@ $componentReport = Join-Path $workRoot 'review-focus-components.html'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityTest' "-Dchess.extent=$componentReport"
 $focusFixture = Join-Path $workRoot 'review-focus.json'
 java -cp $cp ro.atf.chess.GameReviewArchiveFixture $focusFixture --focus
-node ./web/tests/browser-game-review.mjs $site $focusFixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site $focusFixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.web.bundle=$site" "-Dchess.web.focus.fixture=$focusFixture" "-Dchess.web.focus.receipt=$receipt"
 ```
@@ -304,7 +305,7 @@ Folosiți classpath-ul din proba graficului și un director nou pentru dovezi. P
 Proba Edge păstrează valorile și schimbările de focus din arborele de accesibilitate al browserului. Folosiți fixture-ul de la proba tastaturii și câte un director nou pentru fiecare limbă.
 
 ```powershell
-node ./web/tests/browser-game-review.mjs --accessibility $site $focusFixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs --accessibility $site $focusFixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityPublication' "-Dchess.web.bundle=$site" "-Dchess.web.accessibility.fixture=$focusFixture" "-Dchess.web.accessibility.receipt=$receipt"
 ```
@@ -403,7 +404,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebStudyPublication' "-Dchess.web.st
 Cu `$site` din build, `$edge` la executabilul Edge și un dosar `$evidence` nou în TMP, rulați partida prin interfață și publicați recepția. Extent verifică reluarea, analiza nouă și capturile legate de pachetul testat. [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 
 ```powershell
-node ./web/tests/browser-game-review.mjs $site --active $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site --active $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebGamePublication' "-Dchess.web.bundle=$site" "-Dchess.web.game.receipt=$receipt"
 ```
@@ -425,7 +426,7 @@ mvn -B -ntp -pl atf-tests dependency:build-classpath "-Dmdep.outputFile=$cpFile"
 $classes = (Resolve-Path atf-tests/target/classes, atf-tests/target/test-classes).Path
 $runtimeClasspath = ($classes + (Get-Content -LiteralPath $cpFile -Raw).Trim()) -join [IO.Path]::PathSeparator
 java -cp $runtimeClasspath ro.atf.chess.GameReviewArchiveFixture $fixture
-node ./web/tests/browser-game-review.mjs $site $fixture $evidence $edge
+node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewPublication' "-Dchess.web.bundle=$site" "-Dchess.web.review.fixture=$fixture" "-Dchess.web.review.receipt=$receipt"
 ```

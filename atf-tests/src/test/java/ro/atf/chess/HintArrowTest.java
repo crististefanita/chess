@@ -58,7 +58,7 @@ class HintArrowTest {
         var examples = examples();
         mapper.writeValue(input.toFile(), examples);
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"),
-                root.resolve("web/tests/hint-arrow-probe.mjs").toString(), input.toString())
+                root.resolve("web/tests/board/hint-arrow-probe.mjs").toString(), input.toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();

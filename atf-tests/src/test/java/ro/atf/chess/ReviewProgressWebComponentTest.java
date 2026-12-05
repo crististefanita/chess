@@ -14,7 +14,7 @@ class ReviewProgressWebComponentTest {
     @TempDir Path output;
     @Test void mockedWorkerAndStorageGovernIncrementalReviewWithoutBrowser(Checks check) throws Exception {
         var root = ProjectRoot.locate(); var tap = output.resolve("review-progress.tap");
-        var process = new ProcessBuilder("node", "--test", "--test-reporter=tap", root.resolve("web/tests/review-progress.test.mjs").toString())
+        var process = new ProcessBuilder("node", "--test", "--test-reporter=tap", root.resolve("web/tests/review/review-progress.test.mjs").toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(tap.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();

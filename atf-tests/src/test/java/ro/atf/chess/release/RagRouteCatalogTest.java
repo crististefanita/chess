@@ -38,7 +38,7 @@ class RagRouteCatalogTest {
                 "GameReviewTest|GameReviewTimelineTest|GameReviewLayoutTest|GameReviewGraphLayoutTest|GameReviewGovernanceTest|MatchStoreTest|BoardSanity -Distribution -GameReviewOnly",
                 review.render("{}|{}|{}|{}|{}|{}|{}"));
         check.same("The Stockfish verification keeps the pinned invocation",
-                "ChessWebStockfishTransportTest|node --test web/tests/stockfish*.test.mjs",
+                "ChessWebStockfishTransportTest|node --test web/tests/stockfish/stockfish*.test.mjs",
                 RagRouteCatalog.Topic.WEB_STOCKFISH.render("{}|{}"));
         check.same("The promotion hint keeps the complete qualification command",
                 "UiPromotionGateTest|ReleaseGate qualification",

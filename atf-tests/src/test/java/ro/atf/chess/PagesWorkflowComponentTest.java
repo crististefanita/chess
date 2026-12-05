@@ -60,7 +60,7 @@ class PagesWorkflowComponentTest {
         var root = ProjectRoot.locate();
         var log = output.resolve("pages.tap");
         String run = UUID.randomUUID().toString();
-        String tap = NodeComponentRun.run(c, root, "web/tests/pages-deployment.test.mjs", log, run,
+        String tap = NodeComponentRun.run(c, root, "web/tests/publication/pages-deployment.test.mjs", log, run,
                 "The real deployment policy completes its component cases", "The original Node process succeeds");
         var rows = NodeTapReceipt.read(tap, run, Set.of(
                 "Pages deploys the exact current upload with OIDC and waits for confirmed success",

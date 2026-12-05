@@ -21,7 +21,7 @@ class ChessWebOpeningStudyTest {
         Path root = ProjectRoot.locate();
         Path tapFile = output.resolve("web-opening-study.tap");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                root.resolve("web/tests/study-openings.test.mjs").toString()).directory(root.toFile())
+                root.resolve("web/tests/study/lessons/study-openings.test.mjs").toString()).directory(root.toFile())
                 .redirectErrorStream(true).redirectOutput(tapFile.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();

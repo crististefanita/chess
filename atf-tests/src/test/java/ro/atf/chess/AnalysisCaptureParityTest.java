@@ -39,7 +39,7 @@ class AnalysisCaptureParityTest {
         var root = ProjectRoot.locate();
         var log = output.resolve("analysis-web.tap");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                root.resolve("web/tests/analysis-study.test.mjs").toString())
+                root.resolve("web/tests/study/analysis/analysis-study.test.mjs").toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean completed = process.waitFor(30, TimeUnit.SECONDS);
         if (!completed) process.destroyForcibly();

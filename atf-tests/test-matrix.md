@@ -14,7 +14,7 @@ Alegeți rândul după proprietarul codului și rulați selectorul în executoru
 | `atf-tests` | — | `ChessComponentSuite` | `AndroidSanityPublication#publishBoardSanity` | — | [Surse și dovezi](README.md) |
 | `chess-core` | — | `ChessMatchTest#historyPreservesCastlingAndEnPassant` | — | — | [Surse și dovezi](../chess-core/README.md) |
 | `release-tools` | — | `RagPlanPreparationTest` | `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot` | — | [Surse și dovezi](../release-tools/README.md) |
-| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Surse și dovezi](../web/README.md) |
+| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Surse și dovezi](../web/README.md) |
 <!-- /chess-test-matrix -->
 
 - Linia indică un nivel fără intrare în această hartă. Rădăcina Gradle Android deleagă aplicației. Maven compilează Chess Core ca director de surse al modulului atf-tests.

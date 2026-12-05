@@ -22,11 +22,11 @@ import org.junit.jupiter.api.io.TempDir;
 @ExtendWith(ExtentAudit.class)
 class ChessWebStockfishTransportTest {
     @TempDir Path output;
-    static final List<String> SCRIPTS = List.of("stockfish-client.test.mjs", "stockfish-broker.test.mjs", "stockfish-analysis.test.mjs", "stockfish-presentation.test.mjs", "stockfish-journal.test.mjs");
+    static final List<String> SCRIPTS = List.of("web/tests/stockfish/stockfish-client.test.mjs", "web/tests/stockfish/stockfish-broker.test.mjs", "web/tests/stockfish/stockfish-analysis.test.mjs", "web/tests/stockfish/stockfish-presentation.test.mjs", "web/tests/stockfish/stockfish-journal.test.mjs");
 
     @Test void nativeNodeAssertionsAreAuditableInExtent(Checks c) throws Exception {
         Path root = ProjectRoot.locate(); String run = UUID.randomUUID().toString();
-        var scripts = SCRIPTS.stream().map(script -> "web/tests/" + script).toList();
+        var scripts = SCRIPTS;
         var inventory = new LinkedHashSet<String>();
         var pattern = Pattern.compile("(?m)^test\\('([^']+)'[,)]");
         for (String script : scripts) {
@@ -47,7 +47,7 @@ class ChessWebStockfishTransportTest {
     @EnabledIfSystemProperty(named = "chess.stockfish.bundle", matches = ".+")
     void compiledPortsRunTheRealShippedEngine(Checks c) throws Exception {
         String run = UUID.randomUUID().toString(); Path log = output.resolve("compiled-stockfish.tap");
-        var invocation = new NodeComponentRun.Invocation(List.of("web/tests/stockfish-integration.test.mjs"),
+        var invocation = new NodeComponentRun.Invocation(List.of("web/tests/stockfish/stockfish-integration.test.mjs"),
                 Map.of("J7_STOCKFISH_BUNDLE", System.getProperty("chess.stockfish.bundle")), Duration.ofSeconds(210));
         var tap = NodeComponentRun.run(c, ProjectRoot.locate(), invocation, log, run,
                 "Real compiled Web integration completes", "Real WASM runner exits successfully");

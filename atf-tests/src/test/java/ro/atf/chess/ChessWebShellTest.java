@@ -25,7 +25,7 @@ class ChessWebShellTest {
         Path root = ProjectRoot.locate();
         Path evidence = output.resolve("match-menu.log");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"),
-                root.resolve("web/tests/match-menu-worker.mjs").toString(), System.getProperty("chess.study.bundle"))
+                root.resolve("web/tests/match/state/match-menu-worker.mjs").toString(), System.getProperty("chess.study.bundle"))
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(evidence.toFile()).start();
         boolean finished = process.waitFor(40, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly().waitFor();
@@ -42,7 +42,7 @@ class ChessWebShellTest {
         Path root = ProjectRoot.locate();
         Path log = output.resolve("web-shell.tap");
         var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), "--test", "--test-reporter=tap",
-                root.resolve("web/tests/home-menu.test.mjs").toString()).directory(root.toFile())
+                root.resolve("web/tests/navigation/home-menu.test.mjs").toString()).directory(root.toFile())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean finished = process.waitFor(30, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();

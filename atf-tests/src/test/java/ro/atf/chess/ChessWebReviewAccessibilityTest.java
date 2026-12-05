@@ -19,14 +19,14 @@ class ChessWebReviewAccessibilityTest {
     @TempDir Path output;
 
     @Test void focusPolicyRunsWithoutABrowserOrEmulator(Checks check) throws IOException, InterruptedException {
-        runNode(check, "review-focus.test.mjs", List.of(
+        runNode(check, "web/tests/review/accessibility/review-focus.test.mjs", List.of(
                 "History navigation stays within recorded moves", "Graph and history preserve their own entry targets",
                 "Explanation enters from Back and returns to its opener", "A toolbar command keeps priority before neighboring controls",
                 "Revealing focus scrolls only the necessary distance"));
     }
 
     @Test void announcementPolicyRunsWithoutABrowserOrEmulator(Checks check) throws IOException, InterruptedException {
-        runNode(check, "review-announcement.test.mjs", List.of(
+        runNode(check, "web/tests/review/review-announcement.test.mjs", List.of(
                 "Move text speaks the recorded move and position in both languages",
                 "Graph text adds the White score without losing the move or cursor",
                 "A committed slider change publishes one textual value and keeps unchanged renders silent",
@@ -35,11 +35,11 @@ class ChessWebReviewAccessibilityTest {
     }
 
     private void runNode(Checks check, String script, List<String> expected) throws IOException, InterruptedException {
-        var log = output.resolve(script + ".tap");
+        var log = output.resolve(Path.of(script).getFileName() + ".tap");
         var root = ProjectRoot.locate();
         String node = System.getProperty("chess.web.node", "node");
         var execution = new ProcessBuilder(node, "--test", "--test-reporter=tap",
-                root.resolve("web/tests").resolve(script).toString())
+                root.resolve(script).toString())
                 .directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean completed = execution.waitFor(30, TimeUnit.SECONDS);
         if (!completed) execution.destroyForcibly();
