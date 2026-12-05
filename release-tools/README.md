@@ -199,6 +199,19 @@ node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipt
 
 An invalid input or resume exits with 1. Use a fresh path for each checkpoint. The checkpoint pins commit, review base, run ID and the digests of the build receipt, exact plan and observed XML. Replacing admitted XML requires a new plan and run.
 
-For the offline Extent check, run `RagLangGraphPilotAudit` with `-Dchess.langgraph.dir=<external-pilot-directory>` and `-Dchess.extent=<external-report.html>`. The test imports the original Node assertions. [Pilot audit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+The `RagLangGraphPilotAudit` entry belongs to advisory evidence and runs separately from the default JVM suite. Select it directly and supply the locked external pilot directory in `chess.langgraph.dir`. JUnit skips the audit when the property is absent or empty.
+
+Use a fresh Extent report to retain the original Node assertions and run identity. [Audit source](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+
+<details>
+<summary><strong>Run the optional LangGraph audit</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+$pilotDir = Split-Path -Parent $pilot
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=RagLangGraphPilotAudit' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.langgraph.dir=$pilotDir" "-Dchess.extent=$workRoot/langgraph-audit.html"
+```
+
+</details>
 
 For a direct Node run from the external directory, set `CHESS_ASSERTIONS_MODULE` to the [project assertion adapter](../web/tests/support/atf-node.mjs). `RagLangGraphPilotAudit` supplies that path when it imports the original assertions into Extent.

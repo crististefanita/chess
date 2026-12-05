@@ -59,6 +59,8 @@ Use the default entry point for offline checks. Select a suite for a boundary, o
 
 `SuiteGovernanceTest` verifies the default/benchmark suite boundary and these input gates. The targeted clean-input run also invokes the receipt-backed classes without properties and asserts that their benchmark cases are skipped. The individual study protocols own the additional revision and digest arguments.
 
+`SuiteGovernanceTest` also verifies the separate opt-in LangGraph audit. Select `RagLangGraphPilotAudit` with `chess.langgraph.dir` and a fresh Extent path. [LangGraph audit command](../release-tools/README.md#langgraph-pilot)
+
 From the TMP copy, with JDK 21, Maven, and Node.js available on PATH, run the suite you need. Allocate `$mavenRepo` separately in each parallel checkout. [Private repository setup](../release-tools/README.md#build-and-commands)
 
 <details>

@@ -75,6 +75,38 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-ADVISORY-SUITE-INVENTORY</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ADVISORY-SUITE-INVENTORY
+    base: "004cf063096e7279262e8f962d8d8a10dd60a7f6"
+    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Keep independent suite discovery complete and the advisory audit outside the primary and default selections."
+    allowDelete: false
+```
+
+</details>
+
+<details>
+<summary><strong>CHESS-ADVISORY-AUDIT-ENTRY</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ADVISORY-AUDIT-ENTRY
+    base: "004cf063096e7279262e8f962d8d8a10dd60a7f6"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Classify the LangGraph audit as separate advisory evidence and verify its original Extent and opt-in contracts."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-DIAGRAM-GUIDE-SCAN</strong></summary>
 
 ```yaml
@@ -85,38 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
     test: ro.atf.chess.DocumentationGovernanceTest#authoredGuidesKeepPortableMarkdownAndExplainedDiagrams
     contract: "Apply the diagram policy across maintained guides while leaving historical release dossiers outside the scan."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-DIAGRAM-NATIVE-PROBES</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-DIAGRAM-NATIVE-PROBES
-    base: "3eb8c82a395e5b3df81ef4e9edda32a7ae28fad0"
-    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
-    contract: "Exercise valid localized diagrams and independently reject widened labels and invalid sources."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-DIAGRAM-COMPACT-SOURCES</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-DIAGRAM-COMPACT-SOURCES
-    base: "3eb8c82a395e5b3df81ef4e9edda32a7ae28fad0"
-    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-    test: ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest#typeCheckingPreservesTheExistingEdgeAndLegendRequirements
-    contract: "Enforce compact flow labels and an adjacent collapsed disclosure with valid local source links."
     allowDelete: false
 ```
 

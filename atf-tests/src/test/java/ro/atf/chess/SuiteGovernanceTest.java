@@ -41,6 +41,7 @@ class SuiteGovernanceTest {
         var nativePublishers = new TreeSet<String>();
         var browserPublishers = new TreeSet<String>();
         var explicitReview = new TreeSet<String>();
+        var advisoryAudits = new TreeSet<String>();
         var webPublishers = new TreeSet<String>();
         for (var method : methods(all)) {
             var source = (MethodSource) method.getSource().orElseThrow();
@@ -65,6 +66,13 @@ class SuiteGovernanceTest {
             if (Arrays.stream(extensions).flatMap(annotation -> Arrays.stream(annotation.value())).noneMatch(ro.atf.chess.audit.ExtentAudit.class::isAssignableFrom)) {
                 unaudited.add(name(source));
             }
+            if (tags.contains("advisory-evidence")) {
+                advisoryAudits.add(source.getClassName());
+                if (tags.stream().anyMatch(Set.of("component", "governance", "benchmark", "web-parity")::contains)) {
+                    wronglyTagged.add(name(source));
+                }
+                continue;
+            }
             if (tags.contains("web-parity")) {
                 webPublishers.add(source.getClassName());
                 if (tags.contains("component")) wronglyTagged.add(name(source));
@@ -76,6 +84,11 @@ class SuiteGovernanceTest {
         check.same("Native publishers keep a separate entry point", Set.of(AndroidSanityPublication.class.getName(), TalkBackPublication.class.getName()),
                 nativePublishers);
         check.same("The Git review is selected only with an explicit base", Set.of(TestChangeReview.class.getName()), explicitReview);
+        check.same("The advisory audit has exactly one separately selected owner",
+                Set.of(RagLangGraphPilotAudit.class.getName()), advisoryAudits);
+        var pilotGate = RagLangGraphPilotAudit.class.getAnnotation(EnabledIfSystemProperty.class);
+        check.same("LangGraph audit requires the explicit external runtime property", "chess.langgraph.dir", gate(pilotGate));
+        check.same("LangGraph audit requires a nonempty external runtime value", ".+", pilotGate.matches());
         check.same("Web artifact parity proofs have an explicit entry point",
                 Set.of(ChessWebParityPublication.class.getName()), webPublishers);
         check.same("Browser publishers require explicit driver receipts",
