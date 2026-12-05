@@ -2,52 +2,91 @@
 
 ## Overview
 
-[Open feedback](../feedback/hard.md) · [Measurement protocol](hard-ab-elo.md) · [Stockfish Lite ownership](../feedback/stockfish-web.md)
+Start from the open criterion. Reproduce the actual decision, test one change and record the smallest evidence that can settle the question. [Open feedback](../feedback/hard.md) · [Measurement protocol](hard-ab-elo.md) · [Stockfish Lite ownership](../feedback/stockfish-web.md)
 
-The [current calibration](engine/calibration/current-profile-calibration.md) measures all three profiles and authored puzzle routes, with original-prefix technical continuations and explicit quality failures. Use its scope before interpreting a newer Elo point as an algorithmic gain.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Choose the smallest experiment that answers the question
+    accDescr: Follow the evidence from reproducing a decision to an exact speed comparison or a paired strength comparison.
+    A["Current priority"] -->|reproduce| B["Reproduced decision"]
+    B -->|profile| C["Exact optimization"]
+    B -->|isolate| D["Strength hypothesis"]
+    C -->|verify| E["Parity and cost"]
+    D -->|qualify| F["Transfer and games"]
+    E -->|publish| G["Evidence and verdict"]
+    F -->|publish| G
+```
 
-The [continuation copies](engine/search/hard-continuation-copies.md) distinguish three genuine playing regressions from an invalid curriculum reference. The selective successor preserves its recoveries and repairs the three regressions; the separate [training-060 curation](engine/puzzles/training-060-curation.md) now closes the source/goal mismatch without changing Native play or weakening the material objective. A benchmark reference must be independently validated before it becomes a learning target.
+<details>
+<summary><strong>Legend — Choose the smallest experiment that answers the question</strong></summary>
 
-The [selective repair](engine/search/hard-selective-repair.md) retains all eight first-key gains and repairs the three actual continuations in an experimental corroborated-veto copy. Its catalog reaches 1,222 keys / 1,193 routes. The completed 100-pair match measures Delta Elo **+204.17 [95% +136.97 to +260.49]**, with 140 wins / 18 draws / 37 losses / 5 unfinished and zero audit failures. Mean extra work is 5.45 times main. A 24-source preliminary transfer has only one extra confirmation; wider mechanism activity and explicit policy integration remain necessary. The separate typed-bound child saves 2.64% extra work on all 2,219 matched catalog contexts but inherits no playing result.
+- Reproduce the live decision and its first relevant failure before choosing a change.
+- An exact optimization needs parity and repeatable cost improvement. A behavior change needs transfer and game evidence.
+- Close feedback only for the criterion demonstrated by its source-bound receipt.
 
-The [cache successor](engine/search/hard-cache-reuse.md) has its own matched enable/disable comparison. Keep its corrected proof-memory boundary, scoped work/CPU results and paired measurement distinct from the earlier strength claim. The frozen curriculum predates the corrected training-060 line; do not inflate progress by silently regrading old receipts.
+</details>
 
-Treat root correctness and the explanation's continuation as separate gates. The [checked-frontier study](engine/search/native-forcing-frontier.md) captures a winning Native first move followed by an unclosed queen offer; a first-choice PASS alone cannot close that mechanism. Preserve the stored counterexample without requiring future engines to repeat its bad PV.
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java)
+- [HardConfirmationCoverageTest](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java)
+- [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java)
+
+</details>
 
 ## Working baseline
 
-Start from current main and identify every experimental copy. A3 changes only exact-key construction from board occupancy; it changes no budget, repertoire, evaluation or move. Speed confirmation and playing-strength improvement are separate outcomes. [Initial A3 qualification and rejected experiments](engine/search/hard-current-variants.md)
+Freeze the live public route and identify every experimental arm. Keep parent and candidate on the same starts, cache and budget accounting. Give a budget change its own experiment. [Runtime and candidate contract](../board/hard-candidates.md)
+
+<details>
+<summary><strong>Prior studies and how to reuse them</strong></summary>
+
+| Study | Reuse |
+|---|---|
+| [Three-profile calibration](engine/calibration/current-profile-calibration.md) | Interpret the relative anchor and replay scope for its frozen cohort. |
+| [Continuation copies](engine/search/hard-continuation-copies.md) · [Catalog curation](engine/puzzles/training-060-curation.md) | Check whether a missed line is an engine failure or an invalid training target. |
+| [Selective repair](engine/search/hard-selective-repair.md) | Read the paired result together with its extra cost and transfer limits. |
+| [Cache reuse](engine/search/hard-cache-reuse.md) | Check history, typed bounds and charged work under its own matched comparison. |
+| [Checked forcing frontier](engine/search/native-forcing-frontier.md) | Keep first-move correctness separate from the verified continuation. |
+| [Candidate variants](engine/search/hard-current-variants.md) | Read A3 as a search-key experiment with parity and an incomplete performance case on dense positions. |
+
+</details>
 
 ## Execution order
 
-1. **Close audit defects.** An old receipt must retain its original shape and digest. Omit newly introduced fields only when null; preserve and verify actual new data. Reproduce, repair, and retain both Extent results. Keep the original fixture.
-2. **Confirm optimization before integration.** A3 preserved correctness but failed dense-context confirmation, so it remains experimental. Use dense and sparse controls, alternating order and fresh serial JVMs for the next candidate. Preserve ordered moves, PVs, depths and reported nodes. A large Elo league is unnecessary to prove an exact refactor; a favorable mean for one position type does not establish general speed.
-3. **Locate the first cause of a playing failure.** In Larsen, isolated H6 comparisons and the actual decision are different measurements. Record complete/incomplete iterations, per-root cost, score type, free reply and stopping reason. A better score in a forced pair does not prove that a complete decision can adopt it.
-4. **Test one general mechanism in a strength candidate.** Cover the cause and counterexamples with components, then excluded families and conversion. Preserve justified vetoes until contextual evidence can replace them. PVS already exists; an active option is not a new improvement.
-5. **Train and verify with games and puzzles.** Turn each game's first confirmed WDL decline into a study position with defenses and counterexamples. Keep the source game, transpositions and reflections in one partition. YAML records the lesson and general conditions, not a FEN-to-move override credited as learning.
-6. **Measure Delta Elo.** A legal candidate may receive a diagnostic pilot before promotion; tactical FAIL remains visible. Promotion requires the agreed gates and confirmation on 100 new pairs. Retain pair-aware 95% CI, W/D/L and unfinished games. No new completed games means `NOT_MEASURED`, never an invented zero Elo.
+| Step | Evidence to collect |
+|---|---|
+| 1 · Repair audit integrity | Verify the original fixture and digest. Omit a newly introduced receipt field only when null and preserve any observed new value. Keep the failing and corrected Extent assertions. |
+| 2 · Qualify an exact optimization | Compare legal move order, decisions, PVs, depth and charging. Alternate arm order in fresh warmed JVMs. Include both dense and sparse controls. |
+| 3 · Reproduce the first playing failure | Compare roots at a shared horizon. Record generation, order, completed roots, bounds, reply and cost. Distinguish an isolated root result from the actual full decision. |
+| 4 · Test one general mechanism | Add the nearest counterexamples and compare on frozen independent families. Keep Basic and Advanced unchanged within a Hard-only scope. Measure conversion and defense through the recorded ending. |
+| 5 · Turn verified losses into study data | Keep each source game and equivalent positions together. Use YAML for the general conditions, decisive defense, counterexample and oracle provenance. |
+| 6 · Compare playing strength | After tactical and transfer admission, run the paired comparison under the measurement protocol. Report `NOT_MEASURED` when the resolved sample is insufficient. |
 
-After three failed mechanisms, revisit the cause and loss family instead of renaming the same ordering variation. Budget adjustment is separate from algorithm change. Budgets are configurable; do not reduce depth to improve a timing claim.
+When a tactical guard fails, any match with that legal candidate remains diagnostic. After three failed variants of the same mechanism, revisit the evidence or choose another confirmed loss family. [Reproduction and oracle procedure](native-diagnostics.md)
 
 ## The two directions after A3
 
-| Candidate | Objective | Evidence before promotion |
+| Direction | Question | Qualification |
 |---|---|---|
-| Speed | Reprofile A3; optimize one actual cost | Oracle, parity and measured CPU. Hypotheses include incremental keys, position copies and generation allocations; they are not promises. |
-| Strength | Repair the confirmed mechanism in a complete decision | Correct minimax and bounds, free replies, controls, transfer and complete results, then its own Delta Elo. |
+| Speed | Where does the actual decision spend time or allocate memory? | Independent legality check, identical decision and work, repeatable CPU and wall-time measurements |
+| Strength | Which legal reply or score changes the decision? | Typed bounds and legal lines, independent transfer, conversion and paired ΔElo with uncertainty |
 
-Compare each candidate against the same baseline. Combining them creates another identified arm; do not attribute extra-budget improvement to an algorithm or change repertoire silently.
+Name each arm and keep the shared parent visible. Check any combination as a separate arm.
 
 ## Coach and learning journal
 
-Stockfish Lite owns the target for calculated hints and evaluations in AI games, manual/local analysis, openings, puzzle explanations, the bar and final review on Web/APK. The Native opponent is separate. Platform integration and gaps belong to [their feedback](../feedback/stockfish-web.md), while APK/RAG belongs to the delivery owner.
+Stockfish Lite owns calculated coaching. The Native opponent owns its played move. Preserve both at the same legal checkpoint when a study claims complete coaching. [Coaching acceptance](../feedback/stockfish-web.md)
 
-Before every actual White/Black move, retain the actual Native observation and pre-move Lite hint with complete history and engine identity. Retain the complete final analysis. The separate offline oracle compares free and played choices at a common horizon; it neither replaces Hard's decision nor reconstructs missing observations retrospectively.
-
-For a composed position, preserve its initial FEN and subsequent moves explicitly. An artificial game checkpoint alone does not prove origin. Verify the restored Native position before oracle scoring and reject mismatched origins. The first `training-012` probe in this round was invalidated by this control and rerun with explicit origin; the invalid attempt is not a playing result.
+- **Before each played move.** Keep the actual actor, its decision and the original observations on both turns with full history and provider identity.
+- **After the game.** Keep the complete final review. An offline oracle can independently compare free and played roots at a shared horizon. Record aborted or missing work with its own status.
+- **For composed starts.** Store the initial FEN and subsequent move prefix. Recreate the position, including clocks and applicable repetition history, before joining an oracle phase.
+- **Before learning admission.** Replay source, moves and observations against their receipt. Preserve alternative defenses and evidence boundaries. [Learning archive](engine/puzzles/learning-archive.md)
 
 ## Clean feedback and evidence
 
-Feedback keeps current gaps and closure criteria. After verification, move durable behavior and lessons to the owning technical guide, retain the evidence link and remove the completed ToDo. A rejected experiment remains documented without dominating the next round.
+Keep open criteria in feedback and durable mechanisms in their owning guide or executable fixture. Record the disposition of a rejected variant with its evidence. Close a criterion after its source-bound checks pass.
 
-Keep builds and evidence externally under `C:\work\sah`, with paths relative to that root. Each study retains an index, Extent with original assertions, necessary PGN/journal data and only logs that add information absent from the report. An imported report is not a new test execution.
+Under the external `SAH_STUDY_ROOT`, keep a study index, Extent with original assertions, and the PGN or journal needed for replay. Keep a separate log when it adds evidence that Extent does not contain. Record imported evidence with its original run identity.

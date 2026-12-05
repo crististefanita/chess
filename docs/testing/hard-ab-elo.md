@@ -2,90 +2,158 @@
 
 ## Purpose and ownership
 
-Improve the Java opponent using reproducible evidence. Stockfish Lite owns product hints, the evaluation bar and reviews; it is a teacher observation, not a replacement move generator for Native Hard. The Windows Stockfish executable can be a separate offline referee. Never assign its rating or a longer PV to the Java opponent. [Coaching contract](../feedback/stockfish-web.md) · [Current priorities](../feedback/hard.md)
+Measure the Java opponent with a frozen comparison. Stockfish Lite provides calculated coaching on Web and Android. A separately pinned desktop Stockfish process can judge a played move or serve as a rating anchor. Each observation keeps its own provider and purpose. [Coaching contract](../feedback/stockfish-web.md) · [Current priorities](../feedback/hard.md)
 
-This protocol is version-independent. Store experiments under `C:\work\sah`, with evidence paths relative to that root. The APK, RAG and publication work belong to the separate delivery owner; documentation and offline comparisons do not qualify an APK.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Eligibility for Hard comparisons
+    accDescr: Component evidence determines whether a legal candidate moves to transfer or remains diagnostic.
+    A["Frozen parent"] -->|qualifies| B["Comparable arms"]
+    B -->|checks| C["Component checks"]
+    C -->|passes| D["Independent transfer"]
+    D -->|confirms| E["Paired comparison"]
+    C -->|quality FAIL| F["Diagnostic only"]
+```
+
+<details>
+<summary><strong>Legend — Eligibility for Hard comparisons</strong></summary>
+
+- Arms inherit the same source assumptions, history and accounting. Identify the one change under test.
+- Components protect legality, bounds and receipts. Check independent families and conversion before admitting a promotion match.
+- A legal candidate with a tactical quality failure can enter a separately labelled diagnostic match.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [HardMoveAudit](../../atf-tests/src/test/java/ro/atf/chess/HardMoveAudit.java)
+- [NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
+- [HardQuestTransferBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+
+</details>
 
 ## Freeze the real parent
 
-Record the immutable source commit, working-tree diff, source/build hashes, Java version, actual public selector, YAML/repertoire digests, node-accounting definition and starting-position partition before evaluation. Read the configured opponent rather than assuming that a class named Master or Next is live. Opening changes require a fresh baseline; an earlier Elo does not certify a new book policy.
+Read the public selector in `hard-runtime.yaml`. The current value is `LEGACY`. Keep experimental adapters and their policy IDs explicit. A repertoire change starts a new baseline. [Runtime settings](../../chess-core/src/main/resources/hard-runtime.yaml)
 
-Call `analyzeBot` once per Native decision and retain that decision's own report. Computing another search only to attach a longer PV changes the observation. A move actually played must match the audited Native choice; the accompanying Stockfish hint must not silently become the opponent.
+| Freeze before the first run | Record |
+|---|---|
+| Source and build | Commit, local diff, source and class hashes, Java version and actual adapter |
+| Play policy | YAML and repertoire digests, cache capacity, node limit and accounting mode |
+| Comparison | Starts, family membership, both colors, limits and stopping rule |
 
-| Arm | Changes | Primary acceptance |
+| Arm | Change | Evidence |
 |---|---|---|
-| Parent | Frozen current public Native opponent | Reproducible source, policy, moves and accounting. |
-| A: speed | One representation/allocation/bit-operation optimization | Identical ordered legal moves, perft, decisions, completed depths and same-work counters. Measure allocation, process/thread CPU and wall time in fresh serial JVM forks. |
-| B: strength | One general search or evaluation mechanism | Legal minimax/bound behavior, critical counterexamples, independent-family transfer and full-game conversion, followed by its own paired match. |
-| Budget study | Fixed and adaptive resource policies | Report separately from algorithm changes. Freeze the adaptive trigger before holdout evaluation; charge confirmation, forcing and resumed work. |
+| Parent | Frozen public opponent | Reproducible move, depth and cost |
+| A · speed | One exact implementation change | Ordered legal moves, perft and search parity. Compare allocation, CPU and wall time in at least four warmed serial JVM forks with alternating arm order. |
+| B · strength | One search or evaluation mechanism | Legal bounds, counterexamples, independent transfer and conversion, then a direct paired match |
+| Budget study | Fixed, adaptive or equal-time configuration | Keep the regimes separate. Freeze any adaptive trigger before holdout and charge verification, forcing and resumed work. |
 
-A strength test must not quietly incorporate A, a new book, a new budget and a new evaluator at once. After individual qualification, their combination is another explicitly named arm.
+Give a combined change its own arm after the individual experiments. `LEGACY_EXTRA` excludes shared initial H3 work. State total work only when it was measured. Report p95 for matched states and, when adaptive, for decisions that actually used the extension. [Budget definition](../board/ai-quality.md#adaptive-foreground-budget)
 
 ## Components before large campaigns
 
-- Compare exact scores and bound types against exhaustive minimax on small legal positions. Cover EXACT/LOWER/UPPER entries, interrupted iterations, cold/warm/disabled cache, repetitions, move clocks, en passant, castling, mate distance and promotion.
-- A checked leaf cannot stand pat. An unfinished capture/check continuation is not an exact final score. Preserve valid sacrifices and counterexamples where a capture is unsound; do not encode a FEN-to-solution override.
-- For speed work, compare against an independent legal-move oracle and perft. Include pinned pieces, discovered attacks, king captures, en passant and promotion order. Equal node counts alone do not establish equal search semantics.
-- For N→N+1 reuse, retain full history, turn, rights, clocks, policy and remaining depth. Revalidate cached bounds in their current window. A persisted lesson or cached result is not evidence of generalization.
-- Keep Basic and Advanced unchanged unless that scope is explicitly authorized. Refactoring an experimental candidate must not silently select it as the public opponent.
+| Question | Smallest useful check |
+|---|---|
+| Did search semantics change? | Compare exact scores and EXACT/LOWER/UPPER bounds with exhaustive minimax. Exercise interrupted searches and cold, warm and disabled cache. |
+| Is the frontier legal? | Cover checks, pins, discovered attacks, en passant, castling, draws, mate distance and promotions. Resolve legal check evasions or confirm mate. An unfinished forcing line cannot supply an exact value. |
+| Can work be reused? | Bind turn, history, rights, clocks, policy and remaining depth. Validate the bound in the current window. |
+| Do other levels behave the same? | Compare Basic and Advanced decisions, completed depth and nodes. Keep differences explicit when either level is in scope. |
 
-Use at least four independent warmed JVM forks for an initial speed comparison, alternating arm order. Report every fork and the work actually executed. Allocation savings with inconsistent CPU/wall results remain unqualified as a speed claim. At equal nodes, exact refactoring should preserve strength; possible strength gains from spending saved time require a separate equal-time experiment.
+An exact refactor earns a speed claim from repeatable measurements and parity. A separate equal-time experiment measures any strength from spending the saved time.
 
 ## Puzzle and game evidence
 
-Partition by source game and position family, keeping transpositions and color-reversed equivalents together. Freeze study, validation and final holdout membership before teacher scoring or tuning. A consumed failure becomes a regression control, not another fresh holdout.
+Freeze study, validation and final holdout families before oracle scoring and tuning. Keep each source game, its transpositions and color mirrors in one partition. Count a consulted miss in regression.
 
-For puzzles report first move, complete line, free alternative defenses and eventual conversion separately. Use Syzygy where applicable, retaining side, rights, clocks and the applicable draw rules. YAML lessons need general preconditions, a best defense, a counterexample and an excluded-family transfer check. Exact stored solutions may serve the educational catalog, but cannot count as a search improvement.
+For puzzles report the first move, full line, alternative defenses and conversion separately. Preserve rule state in Syzygy checks. A reusable YAML lesson includes a general condition, the best defense, a counterexample and evidence from excluded families.
 
-For every actual White and Black ply in an audited game retain:
+<details>
+<summary><strong>Evidence to retain for an audited playing and coaching study</strong></summary>
 
-1. Run/game/ply identity, full prefix, FEN, actor and actual Native decision/report with source, policy, depth and measured work.
-2. Stockfish's hint for that same pre-move context, original UCI, provider/build/network identity, options, actual nodes, completed depth, score, WDL and legal PVs.
-3. The played-root and free-root comparison from the same referee at a common completed depth. Keep raw CP/mate when WDL saturates. Do not compare Native centipawns directly with Stockfish centipawns.
-4. The actual executed move, followed by the complete final review linked to the same game history. Missing work remains missing; never reconstruct an unaudited game and call its earlier hints observed.
+| Record | Bound to the same legal pre-move history |
+|---|---|
+| Native move | Run, game and ply, initial FEN and full prefix, actor, selector, completed depth, charged work and decision |
+| Coaching | Pre-move Lite observation and raw UCI, provider/build/network identity, options, reached depth, nodes, score, WDL and legal PV |
+| Independent oracle | Free and forced played-root searches at the same completed horizon. Keep raw centipawns or mate values when WDL saturates. |
+| Completion | Actual executed move and final review when the study claims complete coaching. Record missing observations explicitly. |
 
-For one referee and perspective, WDL loss is `max(0, E(best) - E(played))`, where `E = W + D/2` in per-mille units. This is expected score, not the probability that a particular human will win. PV length, completed depth and selective depth are separate measurements. [Stockfish's UCI definitions](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
+Call `analyzeBot` once for the observed Native decision and retain its original report. On Native turns the executed move matches the audited choice. A Native analysis on the other actor's turn is a shadow. A later search is a separate observation.
 
-Cluster first significant losses by mechanism and cumulative verified WDL loss. Fix the highest-impact reproducible family rather than rotating through named puzzles indefinitely. After three failed mechanism experiments, review the hypothesis and evidence before starting another near-identical run; do not loosen the guards.
+</details>
+
+Use expected score `E = W + D/2` in per mille for the same referee and side to move. Loss is `max(0, E(free) − E(played))`. Keep both WDL values even if the free and forced searches choose the same move. Keep completed depth, selective depth and PV length as separate fields. [Stockfish's UCI definitions](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
+
+Group first verified losses by mechanism, frequency and cumulative WDL loss. After three unsuccessful variants of the same mechanism, revisit the cause and evidence before tuning again.
 
 ## Separate correctness, diagnosis and promotion
 
-Illegal moves, invalid draw/mate handling, corrupt bounds or false receipts block match interpretation. A legal candidate that fails a tactical quality guard may still enter a clearly marked **diagnostic, non-promotable** match to measure tradeoffs. Such a match does not repair the failed gate, relax its threshold or supply a qualified release rating.
+| Disposition | Evidence |
+|---|---|
+| Blocked | Illegal move, rule failure, corrupt bound or invalid receipt |
+| Diagnostic only | Legal candidate with a tactical quality failure. Preserve that failure beside any game result. |
+| Eligible for promotion comparison | Critical controls and accepted stages preserved, independent transfer and conversion passed |
+| Promote, reject or inconclusive | Judge the direct paired match against the frozen criteria and report the resource cost. |
 
-Promotion requires the existing critical guards, accepted-stage regression, independent transfer and full-game conversion. Then compare the candidate directly with the frozen parent; recalibrating unchanged live code against an anchor alone does not measure candidate improvement.
+A fresh anchor measurement describes the configured opponent. Candidate improvement requires a direct match with its frozen parent.
 
 ## Paired games and Elo
 
-- Freeze 100 genuinely new starts/prefixes for an initial candidate–parent comparison: two color-reversed games per start, 200 games total. Preserve complete PGNs, engine options, exits and the result of every game.
-- Estimate uncertainty with the starting pair as the independent cluster, or use a documented pentanomial/SPRT model. Moves and color-mirrored puzzle cases are not independent match samples.
-- Predeclare the confirmation batch and stopping rule. If uncertainty is too wide, extend with new pairs under that rule; do not keep checking until a positive interval appears. A larger confirmation can use 200–1,000 pairs according to the intended effect and resources.
-- Report W/D/L and unfinished games separately. Finish capped games where practical. Otherwise report sensitivity to all unfinished games being wins or losses; do not silently count them as draws in a promoted rating.
-- For resolved games, `p = (W + D/2)/(W + D + L)` and `Delta Elo = 400 log10(p/(1-p))`. Boundary scores have unbounded estimates. Pair-aware confidence intervals and the censored-game policy are required beside the point estimate.
-- Stockfish configured at `UCI_Elo` 1500/1600/1700 supplies protocol-specific external anchors. Record executable, network, strength options, time/nodes and hardware. The setting is not a certified human rating under our different control. Report relative estimates and intervals; do not average or inherit incompatible campaigns.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Paired rating from the candidate perspective
+    accDescr: Each start is replayed with reversed colors. The resolved point and unfinished sensitivity are calculated separately.
+    A["Frozen start"] -->|plays| B["Color-reversed pair"]
+    B -->|estimates| C["Resolved ΔElo"]
+    B -->|bounds| D["Unfinished envelope"]
+    C -->|reports| E["Reported result"]
+    D -->|reports| E
+```
 
-Keep equal-node, adaptive-budget and equal-time results in different rows. Native `LEGACY_EXTRA` counts omit common work and cannot be reported as total nodes or used to invent total NPS. Comparison across different engines at equal requested nodes also does not mean equal computation per node. [Fishtest statistical methods](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html)
+<details>
+<summary><strong>Legend — Paired rating from the candidate perspective</strong></summary>
+
+- Keep both color legs together. Group related starts by declared family when estimating family-level sensitivity.
+- The resolved estimate uses games with a result. The envelope gives unfinished games their all-loss and all-win extremes.
+- Report counts, intervals and censoring with the estimate. Preserve unbounded endpoints.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [PairedElo](../../atf-tests/src/test/java/ro/atf/chess/PairedElo.java)
+- [PairedEloResolvedTest](../../atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java)
+- [NativeHardPairedExchangeTest](../../atf-tests/src/test/java/ro/atf/chess/NativeHardPairedExchangeTest.java)
+
+</details>
+
+Use both colors from the same start. The initial full candidate–parent comparison is planned around 100 new pairs, with a smaller predeclared pilot permitted. Freeze the practical effect threshold and confirmatory stopping rule before scoring. Size any independent confirmation from the pilot uncertainty. [Fishtest statistical methods](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html)
+
+| Measurement | What it compares |
+|---|---|
+| Direct candidate–parent | Two source-pinned Native variants under a declared resource policy |
+| Internal profile league | Basic, Advanced and Hard under the configured `AiLeagueBenchmarkTest` roster |
+| External calibration | Each measured revision against the same pinned Stockfish configuration. State executable, network, options, requested and observed work and hardware. |
 
 ### Rating completed games and capped games
 
-| Quantity | Denominator | What it answers |
+| Quantity | Population | Calculation |
 |---|---|---|
-| Resolved ΔElo | Games with a rule-derived result | The observed conversion rate among completed games. |
-| Unfinished sensitivity | All games in the frozen roster | The range between assigning every unfinished game a loss and assigning every unfinished game a win. |
-| Paired 95% interval | Starting prefixes with both color legs | Variation across the sampled starts. Resample complete pairs and recompute each ratio. |
-| Family sensitivity | Declared families of related starts | The effect of resampling related colors and transpositions together at a broader scale. |
+| Resolved point | Games with a rule-derived result | `p = (W + D/2)/(W + D + L)` |
+| Unfinished sensitivity | All games in the frozen roster | `p_low = (W + D/2)/N` and `p_high = (W + D/2 + U)/N`, where `N = W + D + L + U` |
+| Resolved 95% interval | Paired starts | Resample whole pairs and recompute the resolved ratio. Discard resamples with zero completed games. |
+| Broader uncertainty | Paired starts or declared families | Recompute both unfinished bounds per resample. The lower 2.5% and upper 97.5% quantiles form the envelope. |
 
-Apply `400 log10(p/(1-p))` to `p = (W + D/2) / (W + D + L)` for resolved games. For the full roster use `p_low = (W + D/2) / N` and `p_high = (W + D/2 + U) / N`, where `N = W + D + L + U` and `U` counts unfinished games. Apply the Elo transform to the lower bootstrap quantile of `p_low` and the upper quantile of `p_high`.
+Transform any score `p` with `400 log10(p/(1-p))`. Scores of 0 and 1 map to infinite endpoints. `PairedElo.estimateResolved` needs at least two starts with one or more completed games each. An insufficient resolved sample is `NOT_MEASURED` in the paired candidate report.
 
-A pilot may predeclare a smaller fixed number of starts for each budget. Keep the requested caps, paired colors, positive effect threshold and termination rule frozen. Decisions played from a repeated source position share a pair or family in the statistical analysis. [Executable boundary and denominator checks](../../atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java) · [Stockfish's paired match model](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html#engine-match-modeling)
-
-When free and forced phases choose the same move, preserve both WDL values. The difference in score reflects the two search phases, and the difference in move choice is zero.
+Report W/D/L/U, resolved ΔElo and its 95% interval, and the unfinished sensitivity separately. If a midpoint over unfinished bounds is retained, label it as descriptive. Keep equal-node, adaptive and equal-time measurements distinct. Anchor-relative points apply to the pinned control. [Stockfish's paired match model](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html#engine-match-modeling)
 
 ## Auditable result and decision
 
-Use ATF reporting/Extent for component and platform suites. Preserve original expected/actual/verdict rows, source/run identity, raw-engine outcomes and any captures needed for the claim. Reject missing assertions, changed PNGs, mismatched histories and foreign runs. A mock proves its contract, not Android execution.
+Publish the original expected, actual and verdict rows in Extent. Bind evidence to source, run and history. Retain the study index, complete PGNs and replayable decision journal under the external `SAH_STUDY_ROOT`; keep raw referee or coaching records needed to reproduce the claim. [League receipt controls](../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
 
-Govern the rating result itself with components: known W/D/L fixtures and boundary scores; paired interval/seed reproducibility; mirrored starts kept in one cluster; missing and duplicate games; changed PGN/result; foreign engine/source/options; unfinished-game policy; and a point estimate without its interval. Zero completed games must produce `NOT_MEASURED`, not zero Delta Elo or a retained rating relabelled as new.
-
-The minimum useful study is an index, self-contained Extent, complete PGNs and the per-move/final-review journal needed for replay. Keep additional logs only for unresolved failures or independent verification. Do not scatter duplicated captures and summaries into the project.
-
-Every iteration ends with: parent/candidate IDs; changed mechanism; tests and critical regressions; fresh transfer; conversion/defense; W/D/L/unfinished; candidate–parent Delta Elo with 95% interval or `NOT_MEASURED`; actual resource costs; and an explicit promote/reject/inconclusive decision. An unchanged choice on a small screen is neither a measured zero Delta Elo nor proof of improvement.
+Record the parent and candidate, the single change, regression and transfer verdicts, conversion, W/D/L/U, ΔElo with uncertainty or `NOT_MEASURED`, charged work and p95. State the decision and the criterion that determined it. The release workflow owns APK qualification.
