@@ -8,7 +8,33 @@ Folosiți procedura pentru a investiga o decizie a motorului Native Hard curent.
 2. Urmăriți mutarea jucată și o alternativă la același orizont. Notați dacă replica relevantă a fost generată, vizitată, întreruptă sau încheiată. Păstrați fereastra, limita, varianta principală și costul.
 3. Pentru o ipoteză de evaluare, comparați întâi aceleași poziții finale încheiate. Pentru ordonare, schimbați numai ordinea și măsurați ce comparații se încheie în bugetul inițial.
 
-La frontiera Native Hard, fie `m` ultima mutare legală și `q` destinația ei. Declanșarea cere o țintă ocupată a capturii, o parte la replică aflată în afara șahului și o rază pe coloană cu un rege și un cal aliați, urmați de un turn sau o damă adversă, fără piese interpuse. Examinați cel mult o semimutare suplimentară din `R(s,q)`. Vizitele consumă bugetul inițial. Raportul păstrează orizontul obișnuit. Valoarea care depinde de `q` ocolește cache-ul obișnuit al frunzelor. [Definițiile frontierei](../board/ai-quality.md#frontiera-căutării-și-evaluarea-schimburilor)
+## Frontiera Native de recaptură
+
+Fie `s` starea după ultima mutare legală `m` și `q` destinația ei. Predicatul `P(s,m)` cere o țintă ocupată a capturii și o parte la replică aflată în afara șahului. Raza pe coloana regelui trebuie să conțină regele și calul aliați, urmați de un turn sau o damă adversă, fără piese interpuse.
+
+Examinați cel mult o semimutare din `R(s,q)` și taxați vizitele din bugetul inițial. Păstrați orizontul nominal în raport. Memorați scorul exact al recapturii cu `q` în cheie. O frunză obișnuită are cheie fără țintă. [Definițiile frontierei](../board/ai-quality.md#frontiera-căutării-și-evaluarea-schimburilor)
+
+```mermaid
+flowchart LR
+    accTitle: Frontiera Native de recaptură
+    accDescr: Predicatul de legare selectează recapturile legale, iar bugetul rămas determină dacă iterația se încheie.
+    A["Orizont nominal h"] -->|verifică mutarea| B{"Predicatul de legare P"}
+    B -->|respinge| C["Frunză obișnuită"]
+    B -->|admite| D["Evaluează recapturile legale pe q"]
+    D -->|verifică bugetul| E{"Comparație încheiată"}
+    E -->|returnează| F["Păstrează scorul sau limita la h"]
+    E -->|revine| G["Păstrează ultima iterație completă"]
+```
+
+<details>
+<summary><strong>Legendă — domeniu, buget și încheiere</strong></summary>
+
+- **Predicatul P** verifică mutarea de captură, raza regelui și partea la replică.
+- **Pătratul q** limitează semimutarea suplimentară la recapturile legale pe destinația capturii.
+- **Cache-ul exact** împarte capacitatea configurată între frontieră și frunzele obișnuite. O reutilizare consumă în continuare o vizită.
+- **Încheierea comparației** stabilește ce poate păstra căutarea din bugetul comun.
+
+</details>
 
 ## Oracol independent
 
@@ -17,6 +43,12 @@ Rulați căutări la rece, libere și forțate, pe istoricul exact la fiecare or
 Pentru o rădăcină, scorul așteptat este `E = pV + pR / 2`. Comparați două rădăcini forțate prin diferența scorurilor așteptate la fiecare orizont fix. Căutarea liberă oferă reperul pierderii absolute. Raportați cele două valori înainte de agregare.
 
 Înghețați familiile independente, ambele culori, contraexemplele apropiate și apărările alternative înainte de reglaj. Notați alegerile și costul pe poziție înainte de verdict. Îmbunătățirea unei decizii și schimbarea măsurată a forței de joc trec prin porți distincte.
+
+| Observație | Interpretare |
+|---|---|
+| Valoarea rădăcinii este aceeași la orizont comun, iar ultimele orizonturi complete diferă | Explicați alegerea prin încheierea căutării înainte de a modifica evaluarea. |
+| Valoarea rădăcinii diferă la același orizont și același contract | Urmăriți prima replică legală, limită sau valoare de frunză care diferă. |
+| Diferențele oracolului au semne opuse la adâncimile fixe | Păstrați cazul pentru diagnostic și calificați schimbarea pe martorii înghețați. |
 
 ## Transferul legării pe coloană
 
@@ -32,6 +64,7 @@ Folosiți [familia independentă și martorii ei](../../atf-tests/src/test/resou
 |---|---|
 | Istoricul jucat, oracolul original la rece și contraexemplul de legalitate | [Componenta martorilor din partide noi](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) |
 | Activarea legării, recapturile legale și dovezile la buget fix | [Componenta legării pe coloană](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
+| Cheia recapturii, vizita taxată și scorurile la orizont comun | [Componenta căutării cu legare de damă](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
 | Intrările portabile, acoperirea incompletă a oracolului și apărările la frontieră | [Componenta diagnosticelor Native](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
 | Poziția candidatului, comenzile și rezultatul exact reprodus | [Ciclul documentației](documentation-lifecycle.md) |
 

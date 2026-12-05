@@ -1238,11 +1238,7 @@ public final class TacticalAnalysis {
 
     private static Line search(ChessPosition position, int left, int distance, int alpha, int beta, SearchBudget budget, Objective objective) {
         if (budget != null) budget.visit();
-        // Cache only exact lines; the key preserves mate distance, objective, horizon and tactical extension.
-        var key = budget != null && budget.transpositionLimit > 0
-                ? new SearchTranspositionKey(position.searchKey(), left, distance, objective, budget.tacticalExtension,
-                        budget.recaptureExtension, budget.queenRecaptureExtension, budget.queenPieceRecaptureExtension,
-                        budget.verifyCheckingQueen) : null;
+        var key = budget == null ? null : budget.key(position, left, distance, objective, -1);
         if (key != null) {
             var cached = budget.transpositions.get(key);
             var bound = budget.reuseFrontierWork ? budget.bounds.get(key) : null;
@@ -1334,16 +1330,21 @@ public final class TacticalAnalysis {
                                     SearchBudget budget, Objective objective, int recaptureSquare) {
         if (recaptureSquare < 0) return search(position, left, distance, alpha, beta, budget, objective);
 
-        // A single immediate recapture is charged to the current budget. The frontier value
-        // depends on the preceding capture square, so keep it out of the ordinary leaf cache.
+        // A cached recapture still spends its visit. The capture square distinguishes it from the ordinary leaf.
         budget.visit();
-        var value = settle(position, 0, distance, -LIMIT, LIMIT, budget, recaptureSquare, 1);
-        if (value.moves().isEmpty()) return value;
+        var key = budget.key(position, 0, distance, objective, recaptureSquare);
+        var cached = key == null ? null : budget.transpositions.get(key);
+        if (cached != null) return cached;
 
-        // The extra reply changes the evaluation while the returned PV keeps its ordinary horizon.
-        int ordinaryLimit = MATE - 65;
-        int score = Math.max(-ordinaryLimit, Math.min(ordinaryLimit, value.score()));
-        return new Line(score, material(position), List.of(), Ending.HORIZON, value.exact());
+        var result = settle(position, 0, distance, -LIMIT, LIMIT, budget, recaptureSquare, 1);
+        if (!result.moves().isEmpty()) {
+            // The extra reply affects the score while the returned PV keeps its nominal horizon.
+            int ordinaryLimit = MATE - 65;
+            int score = Math.max(-ordinaryLimit, Math.min(ordinaryLimit, result.score()));
+            result = new Line(score, material(position), List.of(), Ending.HORIZON, result.exact());
+        }
+        if (key != null && result.exact()) budget.remember(key, result);
+        return result;
     }
 
     static int filePinRecaptureSquare(ChessPosition before, Move capture, ChessPosition after) {
@@ -1538,7 +1539,7 @@ public final class TacticalAnalysis {
 
     private record SearchTranspositionKey(ChessPosition.SearchKey position, int left, int distance, Objective objective,
                                          int tacticalExtension, int recaptureExtension, int queenRecaptureExtension,
-                                         int queenPieceRecaptureExtension, boolean verifyCheckingQueen) { }
+                                         int queenPieceRecaptureExtension, boolean verifyCheckingQueen, int recaptureSquare) { }
 
     private record RookSearchPath(RookSearchPath previous, ChessPosition.SearchKey position) { }
 
@@ -1683,6 +1684,12 @@ public final class TacticalAnalysis {
             this.transpositions = transpositionLimit > 0 ? new HashMap<>() : Map.of();
             this.bounds = transpositionLimit > 0 ? new HashMap<>() : Map.of();
             this.preferred = transpositionLimit > 0 ? new HashMap<>() : Map.of();
+        }
+
+        SearchTranspositionKey key(ChessPosition position, int left, int distance, Objective objective, int recaptureSquare) {
+            if (transpositionLimit == 0) return null;
+            return new SearchTranspositionKey(position.searchKey(), left, distance, objective, tacticalExtension,
+                    recaptureExtension, queenRecaptureExtension, queenPieceRecaptureExtension, verifyCheckingQueen, recaptureSquare);
         }
 
         void remember(SearchTranspositionKey key, Line line) {
