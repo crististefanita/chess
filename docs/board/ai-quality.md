@@ -13,33 +13,19 @@
 - **Recomandări Stockfish.** Partida AI Web și Tabla de analiză folosesc același rezultat MultiPV exact legat de sursă (MultiPV 3). Oferă cel mult trei linii legale: liderul și alternative la maximum 60 cp și 50 de puncte de scor așteptat; poate rămâne și o linie cu aceeași distanță de mat. Același rezultat furnizează taburile cu mutări și redarea; schimbarea tabului nu caută din nou. [Politica proiecției](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Politica furnizorului](../../web/src/main/web/stockfish-analysis.mjs) · [Contractul componentelor](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
 
 <details>
-<summary><strong>Politici și limite ale căutării curente</strong></summary>
+<summary><strong>Politicile și limitele căutării</strong></summary>
 
-Nivelul adversarului și indiciul au adâncimi și bugete configurate separat. O căutare păstrează ultima adâncime evaluată complet. Căutarea Hard pentru mutarea curentă pornește cu 100.000 de noduri suplimentare și poate continua până la 200.000 prin politica adaptivă de mai jos. Acceptă rezultatul de la ultimul orizont numai dacă păstrează aceeași mutare lider ca adâncimea precedentă. În caz de schimbare a liderului, rămâne la ultima căutare completă și stabilă, exceptând [confirmarea limitată a promovării prin schimb închis](#confirmarea-promovării-prin-schimb-închis) ori [verificarea replicii damei după captura de la rădăcină](#verificarea-replicii-damei-după-captura-de-la-rădăcină), ori [confirmarea pionului exterior](pawn-race.md). Indiciul încearcă până la șapte semimutări, cu o frontieră tactică plafonată la două semimutări pentru capturi, promovări sau ieșirea din șah. Comparația dintre o captură de pion și una de piesă poate urmări suplimentar cel mult două semimutări de recaptură când luarea piesei permite replica unui pion cu șah. Vizitele folosesc bugetul existent al comparației; orizontul nominal complet rămâne neschimbat. Adâncimea completă și nodurile efective descriu căutarea realizată. În partide și lecții, evaluarea adaugă la material dezvoltarea pieselor, centrul, poziția regelui și perechea de nebuni. Ponderea termenilor se schimbă odată cu materialul rămas, astfel încât un rege activ să fie util în final. Căutarea verifică întâi capturile, promovările și mutările care activează piesele. Testele de tactică păstrează obiectivul lor explicit de material sau mat. [Politica de căutare](../../chess-core/src/main/resources/match-ai.yaml) · [Politica adaptivă](../../chess-core/src/main/resources/hard-adaptive.yaml)
+| Rută | Ce păstrăm în rezultat |
+|---|---|
+| Hard în joc | Mutarea legală, adâncimea încheiată, vizitele taxate și linia publicată. Ultimul orizont aplică [regula de stabilitate](#buget-adaptiv-în-prim-plan). |
+| Finaluri de turnuri | Istoricul complet de repetare, extensia configurată și fereastra de scor la rădăcină. [Politica](../../chess-core/src/main/resources/match-ai.yaml) |
+| Indiciu de coaching | Bugetul propriu și frontiera tactică. La schimbarea filei rămân împreună scorul încheiat și varianta lui. [Comparația indiciului](#comparația-selectivă-a-indiciului-și-auditul-mutărilor) |
+| Bara de evaluare | Estimare separată la două semimutări și corecție limitată de la trei. [Contractul afișării](game-review.md) |
 
-În finalul de turnuri, Hard folosește istoricul integral pentru a evalua repetițiile în arbore, inclusiv la rădăcină. Poate extinde căutarea cu o semimutare peste adâncimea profilului, până la adâncimea 7, în alocația adaptivă configurată. Extensia și fereastra de 50 cp pentru candidații rădăcină sunt fixate în `rook-endgame` din YAML. Guvernanța respinge extensii sau ferestre în afara limitelor validate.
-
-În jocurile Hard din afara repertoriului și a finalului special de turnuri, mutările care dau șah primesc prioritate numai în ordinea de căutare. Bonusul de 10.000 este configurabil și plafonat în `hard-ordering`. El nu se adună la evaluarea poziției și nu modifică alocația de noduri. Indiciul reutilizează această ordonare Hard și mecanismul transpozițiilor exacte în propria alocație. Basic, Advanced și evaluarea barei păstrează ordonarea anterioară.
-
-Calea de joc Hard reutilizează și liniile exacte pentru poziții transpozate. Intrările incomplete sau limitele alpha-beta nu sunt refolosite. Capacitatea este derivată și plafonată din buget în `hard-transpositions`. [Evaluarea cache-ului exact](#cache-exact-pentru-hard)
-
-Basic caută două semimutări în pozițiile obișnuite și trei în finalurile elementare cu turnul ori dama contra regelui. Ambele căi folosesc zero noduri suplimentare. Adâncimea obișnuită se configurează prin `standard-max-plies` în YAML. Hard încheie căutarea la primul orizont complet care dovedește un mat câștigător. [Calibrarea Basic](#calibrarea-basic-cu-adâncime-selectivă) · [Dovezi de mat](#rezolvarea-quest-urilor-cu-obiectiv-declarat)
-
-Căutarea ordinară a indiciului folosește nucleul de căutare Hard independent de nivelul adversarului. Fiecare orizont complet evaluează toate mutările legale de la rădăcină prin aceeași frontieră tactică. Până la 150.000 de noduri din alocația unică de 200.000 verifică liderul și un candidat de la alt orizont complet. Ambele faze împart cache-ul exact și ordonarea. Replicile verificate cu o singură rădăcină păstrează o alocație inițială mai mare. O iterație mai adâncă întreruptă păstrează ultimul rezultat complet. Un lider schimbat la orizont impar cere confirmare la un orizont cu ture egale înainte de a înlocui rezultatul susținut. Lista arată cel mult trei prime mutări distincte, la maximum 25 cp sub lider. La mat rămân doar variantele cu același rezultat și aceeași distanță. Rejucarea folosește continuarea evaluată, fără o căutare nouă sau o replică adăugată fără evaluare. Estimarea statică explică tabla afișată și nu reordonează rezultatul căutării. [Citirea diferenței](README.md)
-
-La Hard, într-o poziție cu material egal, clasamentul disponibil după patru semimutări folosește și scorul aceleiași mutări la trei. Contribuția liniei mai scurte este limitată. Pentru o mutare liniștită, creditul scade când linia provizorie sugerează un câștig de peste un pion. Maturile și remizele evaluate păstrează scorul terminal. Dacă adâncimea șase sau confirmarea liderului schimbat la acea adâncime nu se încheie, motorul păstrează ultima căutare completă. Căutările explicite și comparațiile pentru îndrumare folosesc bugetele declarate.
-
-Basic, Advanced și Hard împart catalogul măsurat al deschiderilor. Suprascrierea verificată a profilului are prioritate. La un prefix exact prezent în [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml), partida nouă rotește pseudoaleator rădăcinile Stockfish 19 memorate (până la trei, fiecare la maximum 40 cp de lider). Din 139 de prefixe curente, 133 au cel puțin două rădăcini și 122 au trei. Ordinalul persistat oferă fiecare rădăcină eligibilă o dată pe ciclu, evită repetarea la granițe și restaurează decizia după restart. Este comportament Java comun Web/APK, fără apel live al motorului la tura adversarului. În lipsa prefixului măsurat se păstrează [teoria redactată](../../chess-core/src/main/resources/openings.yaml) și căutarea. Suprascrierile verificate și excluderile pentru review își păstrează prioritatea.
-
-Numărul partidei se salvează atomic cu partida nouă. Configurarea anulată, salvările eșuate, resalvările și partidele doar între oameni nu consumă altă alegere. Restartul, ramificarea istoricului și înlocuirea celor zece sloturi păstrează alegerea originală și deschiderea selectată. Salvarea `5|ordinal|legacy-payload` învelește codificarea existentă a configurației; o decizie terminală rămâne în exterior. Salvările vechi își păstrează codificarea identică și alegerile deterministe originale. [Contractele persistării și deciziilor native](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java)
-
-Drepturile de rocadă și en passant fac parte din identitatea exactă. Alt răspuns uman selectează ramura doar dacă acel prefix are măsurare; o transpoziție cu istoric diferit nu moștenește rădăcinile Stockfish. În afara pozițiilor acoperite rămâne teoria deterministă existentă; ieșirea reală din teorie restaurează căutarea profilului. Excluderile pentru review își păstrează domeniul. Teoria de rezervă nu intră în generarea indiciilor; suprascrierile verificate și continuările căutate își păstrează domeniul. Încărcarea verifică legalitate, duplicate și mat într-o mutare. [Repertoriu YAML verificat](../../chess-core/src/main/resources/ai-repertoire.yaml)
-
-Într-un ciclu, Hard folosește istoricul înainte de a elimina alternativele. Dacă poziția curentă a mai apărut de două ori, o mutare care ar produce a treia apariție sau mai mult primește 0 cp la rădăcina căutării. Motorul compară alternativele în același buget, la ultima adâncime încheiată. Între liniile încă favorabile, Hard poate alege o poziție vizitată de mai puține ori dacă păstrează cel puțin 100 cp avantaj și cedează cel mult 50 cp față de prima linie.
-
-A treia apariție este un semnal pentru alegerea mutării. Partida se încheie automat la a cincea apariție, iar Hard poate alege acea remiză dacă nu vede un avantaj în ciclu. [Politica YAML](../../chess-core/src/main/resources/match-ai.yaml) · [Partida de regresie](../../atf-tests/src/test/resources/repetition-regression.yaml) · [Regulile FIDE, art. 9.2 și 9.6](https://handbook.fide.com/chapter/E012023)
-
-Bara și prima linie de text folosesc o estimare separată pentru poziția curentă. Motorul evaluează două semimutări, câte una pentru fiecare parte, și aplică o parte din diferența obținută la trei. Ambele căutări verifică schimburile la orizont. Corecția este limitată la 25 cp, în bugetul propriu al afișajului. Apăsarea becului păstrează estimarea afișată și parcurge variantele în ordinea căutării de indicii.
+- **Ordonare.** Șahurile și replicile memorate stabilesc ordinea căutării. Scorurile și limitele provin din fereastra curentă. [Diagnostic](../testing/native-diagnostics.md)
+- **Repertoriu.** Istoricul exact și starea legală selectează candidații verificați. Ordinalul salvat reproduce alegerea după restart. [Componenta de persistență](../../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java)
+- **Repetare.** Repetarea care oferă remiză primește scor neutru la rădăcină. A cincea apariție încheie partida. [Politică și controale](../../atf-tests/src/test/resources/repetition-regression.yaml)
+- **Transpoziții.** Scorul exact, limita tipizată și indiciul de ordonare au contracte distincte. [Cache](#cache-exact-pentru-hard)
 
 </details>
 
@@ -64,55 +50,44 @@ Folosiți repertoriul verificat pentru pozițiile exacte cu recomandare califica
 
 ## Frontiera căutării și evaluarea schimburilor
 
-Fie `L(s)` mulțimea mutărilor legale din starea `s`. Pentru pătratul `q`, mulțimea recapturilor este `R(s,q) = {m ∈ L(s) | destinație(m) = q și există o piesă capturată de m}`. Geometria atacului poate aloca lucru. Numai răspunsurile legale intră în scor.
-
-Într-un nod ales pentru extindere, căutați ieșirile legale din șah. În afara șahului, scorul este `max(e(s), max{−V(s după m) | m ∈ C(s)})`, unde `e` este valoarea statică, iar `C(s)` conține continuările eligibile. Un schimb țintit folosește `R(s,q)`. Frontiera tactică obișnuită poate include capturi și promovări pe alte pătrate. Rezultatele terminale își păstrează scorurile.
-
-La orizontul `h`, comparați toate rădăcinile în același mod de extindere și taxați fiecare vizită în bugetul comun. Schimbarea modului cere reevaluarea rădăcinilor. Identitatea din cache include orizontul și modul. Limitele își păstrează tipul, iar întreruperea păstrează ultimul rezultat complet.
-
-Continuitatea afișată provine din propriul scor încheiat. Orizontul nominal și lungimea variantei legale sunt distincte. Urmați [regulile de selecție](#comparația-selectivă-a-indiciului-și-auditul-mutărilor) și [verificările executabile ale frontierei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java).
-
-[Ordonarea nativă și fluxul de diagnostic](../testing/native-diagnostics.md#ordonarea-la-orizont-comun)
+- **Continuarea legală.** Fie `L(s)` mutările legale ale stării `s`. Pentru ținta `q`, folosiți `R(s,q) = { m ∈ L(s) | destinație(m) = q și există o piesă capturată }`.
+- **Valoarea frontierei.** În șah, căutați ieșirile legale. În afara șahului, păstrați maximul dintre scorul static și scorurile negate ale copiilor eligibili. Rezultatele terminale păstrează scorurile proprii.
+- **Rădăcini comparabile.** Folosiți același orizont, mod de extindere și buget. Păstrați distincte scorurile exacte și limitele și numărați numai lucrul încheiat.
+- **Linia raportată.** Scorul și varianta provin din aceeași căutare. Orizontul nominal exclude vizitele suplimentare de frontieră. [Componente de frontieră](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Diagnostic Native](../testing/native-diagnostics.md)
 
 ## Buget adaptiv în prim-plan
 
-`hard-adaptive.yaml` configurează o alocație de bază de 100.000 și un maxim de
-200.000 de noduri suplimentare pentru deciziile normale de joc Hard. La pragul
-de bază, aceeași căutare poate folosi rezerva dacă nu a încheiat cinci semimutări,
-regele curent este în șah ori expus unei piese grele pe o coloană centrală, sau
-reutilizarea exactă a cache-ului este sub 1% după cel puțin 4.096 de observații.
-Un schimb de pion încă nerezolvat, identificat prin verificarea candidatului
-existent, este și el un motiv tactic pentru continuarea verificării. Valorile
-implicite curente țintesc șase semimutări. Ambele limite, adâncimea, numărul
-de observații și pragul cache-ului sunt valori configurate cu tip verificat.
+Căutarea inițială pregătește clasamentul. Controlerul adaptiv taxează vizitele suplimentare din baza configurată de 100.000 și până la plafonul de 200.000. [Politica tipizată](../../chess-core/src/main/resources/hard-adaptive.yaml)
 
-Continuarea păstrează stiva recursivă, ordinea mutărilor și tabelul de transpoziții
-ale aceleiași decizii. Căutarea nu reia rădăcina după solicitarea rezervei.
-O nouă decizie de joc pornește cu propriile observații.
-Oprirea păstrează ultimul rezultat complet. Verificarea unui schimb cunoscut
-poate consuma în continuare nodurile rezervate. Când se încheie a cincea
-semimutare, ambele alternative ale schimbului sunt comparate la aceeași
-adâncime, cu extensia tactică. Verificarea folosește același controller adaptiv
-și costul cumulat al nodurilor. Solicită rezerva numai când o vizită efectivă
-depășește pragul de bază. Calea veche de epuizare păstrează alocația sa rezervată.
+```mermaid
+flowchart LR
+    accTitle: Deciziile Native Hard într-un singur buget
+    accDescr: Fiecare vizită consumă din bugetul curent. O iterație întreruptă sau neconfirmată păstrează ultimul rezultat eligibil.
+    A["Rădăcini legale"] -->|extinde| B["Iterație la adâncimea h"]
+    B -->|verifică| C{"Bugetul permite vizita"}
+    C -->|continuă| B
+    C -->|întrerupe| F["Ultimul rezultat eligibil"]
+    B -->|încheie| D{"Regula de publicare"}
+    D -->|acceptă| E["Scor și linie legală la h"]
+    D -->|păstrează| F
+```
 
-Dezactivarea politicii adaptive restabilește profilul declarat în `match-ai.yaml`.
-Acesta este folosit și de căile de comparație explicită. Indiciul, bara de evaluare,
-Basic și Advanced își păstrează bugetele și punctele de intrare. Dovezile Elo
-trebuie să identifice sursa exactă și politica activă. Liga experimentală de
-ordonare învățată are propria comparație cu sursa identificată.
+<details>
+<summary><strong>Legendă — vizite, încheiere și publicare</strong></summary>
 
-[Verificări de componentă și regresie](../testing/README.md#buget-adaptiv-hard)
+- Controlerul poate acorda rezerva configurată cât timp stiva căutării este activă.
+- O comparație încheiată furnizează un scor exact sau o limită tipizată în fereastra ei.
+- La ultimul orizont, un lider schimbat cere una dintre confirmările explicite înainte de publicare.
 
-În comparația pe sursa main, plafonul fix de 100.000 a încheiat cel puțin cinci
-semimutări în 39/44 de poziții. Plafonul fix de 200.000 și cel adaptiv le-au
-încheiat în 43/44. Adaptivul a păstrat toate cele 44 de alegeri de la 200.000 fix,
-cu o medie de 124.062 de noduri suplimentare pe decizie, față de 187.184 pentru
-200.000 fix. Rezerva a fost folosită în 12 poziții. A recuperat `…Ng4` după
-ieșirea timpurie a damei și a păstrat recaptura cu dama în controlul apărării
-regelui. Toate cele trei moduri au ales în continuare `…Bh3` în `fresh-030`.
-Acest eșantion măsoară transferul deciziei și costul pe acea sursă. Estimarea
-forței de joc a profilului adaptiv cere propria ligă de partide pereche.
+</details>
+
+| Decizie | Regulă |
+|---|---|
+| Continuarea la limita de bază | Acordați rezerva dacă orizontul minim e incomplet, regele e expus, cache-ul e rece după suficiente observații sau există o probă de schimb în curs. |
+| Păstrarea lucrului | Refolosiți stiva recursivă, ordinea rădăcinilor și transpozițiile deciziei. Taxați lucrul rezervat din același buget. |
+| Acceptarea unui lider final schimbat | Cereți dovada aplicabilă de [promovare](#confirmarea-promovării-prin-schimb-închis), [replică a damei](#verificarea-replicii-damei-după-captura-de-la-rădăcină) sau [pion exterior](pawn-race.md). |
+
+[Componentele bugetului adaptiv și ale întreruperii](../../atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java)
 
 ## Verificarea schimburilor din indiciu
 
@@ -124,13 +99,22 @@ Poziția inițială comună și varianta evaluată identifică indiciul. Previzu
 
 Păstrați liderul inițial și cel puțin o alternativă observată la alt orizont încheiat. Comparați-i la același orizont cu intrări compatibile în cache. O valoare din interiorul ferestrei inițiale poate fi exactă chiar dacă ramurile eliminate au întors limite.
 
-La o inversare a liderului la adâncimea `h`, confirmarea folosește un orizont par anterior. Cea mai mare adâncime eligibilă este `h − 2` pentru `h` par și `h − 1` pentru `h` impar. Confirmarea provine din lucru încheiat în același mod. În lipsa ei, publicați rezultatul inițial la adâncimea efectivă.
+La o inversare a liderului la adâncimea `h`, folosiți cel mai recent orizont par anterior eligibil.
+
+- **`h` par.** Folosiți `h − 2`.
+- **`h` impar.** Folosiți `h − 1`.
+- **Confirmare neîncheiată în același mod.** Publicați rezultatul inițial la adâncimea efectivă.
 
 Evaluați o rădăcină cu faze libere și forțate proaspete, cu aceeași poziție, perspectivă, adâncime și opțiuni. Evaluați separat prima replică și capătul variantei. [Protocol de audit](../testing/engine/hint-audit.md) · [Contractele componentei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ## Prima colecție de audit mutare cu mutare
 
-Comparați separat rădăcina aleasă, prima replică adversă și poziția finală. Păstrați rangul mutării jucate, istoricul și cele două căutări la rece. Comparația pe poziție fixă măsoară calitatea deciziei. Partidele pereche măsoară forța de joc. [Procedura de audit](../testing/engine/hint-audit.md)
+| Domeniu | Dovezi |
+|---|---|
+| Poziție fixă | Rădăcina aleasă, prima replică adversă și poziția finală, cu rangul mutării, istoricul și cele două căutări la rece. |
+| Partide pereche | Forța de joc în ambele culori, din aceleași poziții de start. |
+
+[Procedura de audit](../testing/engine/hint-audit.md)
 
 ## Corecția creditului italian și calibrarea Hard nativ
 
@@ -140,7 +124,7 @@ Calibrați adversarul prin ruta lui efectivă de joc, în ambele culori și cu c
 
 ## Studiul frontierei native și auditul puzzle-urilor
 
-O apărare liniștită poate infirma o linie aparent forțată înaintea primei capturi. Schimbul poate continua și dincolo de linia afișată. Verificați alternativele legale și schimbul la același orizont într-un singur buget. Proba pe o rădăcină izolată servește diagnosticului liniei. [Martorii executabili ai oracolului](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+Verificați apărările liniștite și schimburile neîncheiate la un orizont comun, cu un singur buget. Proba pe o rădăcină izolată explică linia, iar căutarea completă stabilește alegerea publicată. [Martorii executabili ai oracolului](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
 
 Auditați problemele cu politica efectivă a adversarului. Înregistrați mutarea, adâncimea încheiată, vizitele taxate și varianta rezultată. Verificați separat plafoanele repertoriului și căutării adaptive. [Benchmarkul de probleme](../testing/engine/puzzles/hard-puzzle-study.md)
 
@@ -271,11 +255,26 @@ Când corecția la trei semimutări inversează semnul evaluării de la două, b
 
 </details>
 
+## Recaptura la frontiera Hard
+
+Native Hard verifică o recaptură țintită la H5 când un pion advers de pe linia a șasea relativă poate fi capturat legal atât cu un pion, cât și cu dama. Ultima captură trebuie fie să ia un pion de pe penultima lui linie și să permită recaptura cu turnul ori dama, fie să schimbe două piese ușoare și să permită recaptura cu un pion.
+
+- **Legalitate.** Folosiți o replică legală generată pe aceeași casetă. Lăsați șahul în căutarea obișnuită.
+- **Buget.** Taxați căutarea țintită din același plafon și memorați-o după caseta țintă. Publicați varianta nominală H5.
+- **Dovezi.** [Comparația la orizont comun și martorii](../testing/native-diagnostics.md#schimbul-la-orizontul-nominal).
+
 ## Cache exact pentru Hard
 
 Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de la rădăcină, obiectivul și modul de extensie. Păstrați pătratul țintă când recaptura are țintă fixată. O citire din cache consumă în continuare o vizită. [Componente de recaptură și întrerupere](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
 
-O limită inferioară poate tăia dacă atinge beta. O limită superioară poate tăia dacă este cel mult alfa. Cache-ul încălzit trebuie să reproducă scorul și linia legală ale ferestrei complete. O ramură întreruptă nu contribuie cu valoare exactă sau cu o iterație încheiată. [Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+| Intrare | Utilizare validă |
+|---|---|
+| Limită inferioară | Tăiere la beta sau peste beta. |
+| Limită superioară | Tăiere la alfa sau sub alfa. |
+| Exactă | Refolosește scorul ferestrei complete și linia legală. |
+| Întreruptă | Lasă ramura și iterația neîncheiate. |
+
+[Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ### Calibrarea versiunii live
 
@@ -448,19 +447,30 @@ Verificați continuările legale și modul exact al cache-ului înainte de schim
 
 ## Preferința la egalitate exactă de scor
 
-Preferința defensivă se aplică numai la egalitatea exactă a două valori de poziție, fără mat. Mutarea fără captură trebuie să adauge o apărare sigură unei piese ușoare deja legate. Verificați piesa din spatele razei, apărarea legală și faptul că noul apărător nu poate fi capturat imediat. Pentru o damă în spatele razei, verificați și legarea atacatorului.
+Aplicați preferința la egalitatea exactă a două valori de poziție, fără mat. Verificați trei condiții pentru apărătorul adăugat.
+
+- Mutarea liniștită apără o piesă ușoară deja legată.
+- Apărarea este legală, iar noul apărător nu poate fi capturat imediat.
+- Dacă în spatele razei se află o damă, luați în calcul și legarea atacatorului.
 
 Publicați mutarea preferată și păstrați cealaltă rădăcină în rezultatul diagnostic. [Predicat](../../chess-core/src/main/java/ro/atf/chess/HintPinSupport.java) · [Contraexemple executabile](../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
 
 ## Acoperirea și clasarea rădăcinilor
 
-Într-o comparație defensivă cu două rădăcini, adăugați o singură dată mutarea de teorie eligibilă care lipsește. Evaluați apoi cel mult o mutare legală a damei fără captură, care adaugă presiune atât pe un pion neapărat, cât și pe o piesă ușoară adversă. Ordonarea compară numărul pionilor, apoi al pieselor ușoare, apoi ordinea canonică a mutărilor. Excludeți rădăcinile interzise și duplicatele.
+Într-o comparație defensivă cu două rădăcini, adăugați mutări eligibile și distincte în ordine.
+
+1. Adăugați o singură dată mutarea de teorie care lipsește.
+2. Adăugați cel mult o mutare liniștită legală a damei care atacă un pion neapărat și o piesă ușoară adversă. Ordonați după pionii atacați, piesele ușoare atacate și ordinea canonică.
 
 Toate rădăcinile alese consumă același buget și sunt clasate prin căutarea evaluată. Evaluați separat rădăcina aleasă, prima replică adversă și capătul variantei. [Politica de acoperire](../../chess-core/src/main/java/ro/atf/chess/HintCandidateCoverage.java) · [Verificări de componentă](../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java)
 
 ## Readmiterea calificată a rădăcinilor pentru mat
 
-Încheiați mai întâi orizontul configurat pentru turnuri. Dacă nu există mat câștigător, o căutare cu prag de mat poate nominaliza o rădăcină omisă. Acceptați-o numai după confirmarea cu fereastră completă la același orizont, buget și context de repetare. În rest, păstrați rezultatul încheiat. Raportați orizontul la care s-a dovedit matul. [Pragul de buget și controalele de repetare](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
+1. Încheiați orizontul configurat pentru turnuri.
+2. Dacă nu există mat câștigător, căutați cu prag de mat o rădăcină omisă.
+3. Acceptați-o doar după confirmarea cu fereastră completă la același orizont, buget și context de repetiție. Altfel păstrați rezultatul încheiat.
+
+Raportați orizontul care a demonstrat matul. [Martori de buget și repetiție](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
 
 ### Reperul calificării maturilor cu turnuri
 
@@ -476,271 +486,61 @@ Derivați planurile de promovare din poziție și din replicile legale. Căutaț
 
 ## Verificarea mutărilor secundare native
 
-Hard nativ verifică mutările secundare cu o fereastră nulă în căutarea alpha-beta
-obișnuită. Un rezultat care îmbunătățește alpha în interiorul ferestrei părintelui este
-recăutat cu fereastra completă înainte de a furniza varianta principală. Un fail-high
-rămâne limită inferioară, iar un fail-low limită superioară. Cache-ul numai cu valori
-exacte și taxarea nodurilor își păstrează contractele. Modul este activ numai în
-căutarea Hard obișnuită din afara teoriei; indiciul, analiza finală, Basic, Advanced și
-căutarea specială de turnuri își păstrează politicile. [Referința primară a căutării](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+Hard nativ testează mutarea secundară cu fereastră nulă pentru a afla dacă îmbunătățește alfa. Dacă rezultatul rămâne în fereastra părinte, căutarea îl verifică la lățime completă înainte de a-l folosi ca valoare exactă. [Componente minimax independente](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
 
-[Componentele cu minimax independent](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
-compară cinci poziții legale la H1/H2/H3, cu ambele moduri, cache rece/cald și revenire
-după fail-high/fail-low. Rejucarea diagnostică a întregului catalog păstrează rezultatul
-acceptat al tuturor celor 2.303 etape canonice: zero câștigate și zero pierdute. Schimbă
-o singură mutare selectată și 843 de analize complete. Lucrul suplimentar mediu crește
-de la 15.537,99 la 16.798,86 noduri; 19 orizonturi sunt mai scurte și cinci mai adânci.
-Aceasta nu este o creștere generală de viteză sau adâncime.
+| Rezultat | Tratament |
+|---|---|
+| În interiorul ferestrei complete | Păstrați scorul exact și continuarea lui. |
+| În afara ferestrei | Păstrați limita și sensul ei. |
+| Lucru întrerupt | Reveniți la ultimul rezultat eligibil. |
 
-Pe cele 106 poziții observate din Engleză, Scandinavă și martorul sacrificiului corect
-de damă, rejucarea schimbă o singură mutare selectată. La semimutarea 12 din Scandinavă,
-`g4` pierde 526,5/620‰ la Stockfish H17/H19, iar `Ne4` pierde 25,5/110,5‰. Orizontul
-obișnuit selectat este H4, nu vechiul H5, în aceeași alocație de 200k. Cele șase
-pierderi native mari stabile devin cinci, fără o pierdere mare nouă confirmată în acest
-lot. Basic și Advanced păstrează toate cele 212 analize complete comparate. Este un
-rezultat local de calitate, nu o creștere Elo măsurată sau dovadă pe familii nevăzute.
-
-[Martorii portabili noi](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml)
-păstrează istoriile integrale originale și recepțiile brute reci; alternativa nouă cu
-calul este o rejucare explicit separată, niciodată înlocuitorul mutării istorice de pion.
-[Componentele](../../atf-tests/src/test/java/ro/atf/chess/HardContinuationWitnessTest.java)
-protejează îmbunătățirea și resping adâncimea sau producătorul substituit. Engleza
-`…Qf6` față de `…Nc6` și Gambitul Damei `…Qa5` rămân deschise. Reparația nativă
-franceză este calificată separat mai jos; indiciul și analiza încă necesită reparație.
-
-Închiderea tactică uniformă de o semimutare a fost respinsă: 24 de etape canonice
-câștigate și 40 pierdute, deși repară alegerea franceză izolată. Continuarea fiecărei
-frontiere în șah rămâne experimentală: scopurile mici de legalitate se îmbunătățesc,
-dar 13 contracte componente existente eșuează. [Scopurile de calitate ale frontierei](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
-păstrează evadările obligatorii și comparațiile epuizate vizibile în suita benchmark;
-nu sunt numărate tacit ca PASS în componentele obișnuite. Păstrează sacrificiile
-corecte și toți martorii schimburilor de dame înainte de a lărgi această frontieră.
-
+[Martori portabili](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Verificările frontierei](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
 
 ## Închiderea recapturii de pion la orizontul complet
 
-Martorul francez este `Bb5+ …c6 Nc4 …Qd7 Nxf5 …exf5`. `Nxf5` capturează un pion
-existent; nu este o mutare liniștită. La H5 rădăcina izolată a nebunului are +153 cp
-și se oprește la captură. La același H6 cu fereastră completă, nebunul are −204 cp,
-cu `…exf5` inclus, iar `Nc4` are −97 cp. Stockfish rece H17/H19 măsoară pierderea
-475,5/453‰ pentru nebun și 5,5/5,5‰ pentru alternativa forțată cu calul.
+O captură de piesă fără mat, la orizont impar, poate lăsa o recaptură legală imediată de pion nerezolvată. Confirmați captura și rădăcina concurentă în același mod înainte de a accepta un lider nou.
 
-Creșterea căutării neschimbate la 300k–500k fixe, în diagnostic, nu încheie H6.
-Primul prototip cu ordonare/cache mai larg încheie H6, dar întoarce tot nebunul H5
-din cauza veto-ului de stabilitate; introduce și o regresie în Gambitul Damei.
-Activarea largă a fost respinsă, iar martorul a fost adăugat înainte de restrângerea
-implementării. Acestea sunt bugete diagnostice, nu o politică nouă de producție.
+- Refolosiți ordonarea separat de scor. Identitatea cache-ului păstrează orizontul, modul și exactitatea.
+- Taxați confirmarea din același buget. Păstrați rezultatul eligibil dacă dovada se întrerupe.
+- Legați varianta evaluată și starea de mat sau remiză de comparația lor.
 
-Scopul acceptat reutilizează lucrul pentru o captură piesă–pion la orizont impar,
-fără mat dovedit, care permite recaptură legală de pion. Activarea timpurie H3 cere
-suplimentar șah la prima mutare. Orizonturile impare complete ulterioare pot activa
-același lucru. Schimbul neîncheiat deschide rezerva adaptivă existentă; baza rămâne
-100k și maximul 200k. Observațiile de ordonare sunt plafonate la 4.096, nu furnizează
-scor și sunt folosite numai în acest mod. Valorile exacte și limitele etichetate
-separat împart plafonul cache-ului încărcat. O limită taie numai fereastra alpha/beta
-potrivită și nu devine valoare exactă. Cheia păstrează poziția, adâncimea rămasă,
-distanța, obiectivul și modurile frontierei. Intrările exacte vechi nu pot corespunde
-altui orizont obișnuit; reutilizarea păstrează ordonarea și elimină valorile depășite.
-[Referința căutării](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
-
-Veto-ul obișnuit de stabilitate rămâne. Excepția restrânsă cere o comparație **completă**
-a rădăcinilor la același orizont și o linie exactă a liderului vechi care prelungește
-PV-ul anterior cu recaptura legală de pion. Materialul trebuie să treacă de la câștig
-nepierzător la pierdere, iar liderul nou complet să depășească liderul vechi închis.
-O altă recaptură legală pe aceeași casetă sau șahul rezultat lasă dovada deschisă.
-Dovada lipsă, din alt prefix, limitată sau întreruptă nu poate ocoli protecția. Este
-un test local al schimbului, nu afirmația că toate celelalte tactici sunt epuizate.
-
-| Probă | Rezultat |
-|---|---|
-| Franceză originală | `Nc4`, H6 obișnuit complet, 175.874 noduri suplimentare |
-| Franceză oglindită | `…Nc5`, H6 obișnuit complet, 173.121 noduri suplimentare |
-| Pierderea rădăcinii forțate independente | 5,5/5,5‰ la H17/H19 |
-| Martor Scandinavă | `Ne4` păstrat; 25,5/110,5‰ |
-| Regresie Gambitul Damei | `Bg3` păstrat; prototipul larg respins alegea `Bd6` |
-| Negativ la limita de lucru | Un nod neplătit păstrează orizontul complet anterior |
-| Rejucarea canonică integrală | Toate cele 2.303 rezultate de acceptare și mutările alese rămân identice cu sursa Native calificată anterior |
-| Poziții din partidele curente/anterioare | 236 rejucări, trei alegeri schimbate, un câștig mare în Franceză și nicio pierdere mare nouă |
-
-Comparația pozițiilor reutilizează familii de deschideri cunoscute, fără să fie ligă
-independentă. Două schimbări franceze mai mici includ o degradare H19 de 2,5‰; nu
-descrie rezultatul drept uniform mai bun. Suita finală de componente are 473 de
-reușite și patru omiteri explicite. Corecția ulterioară de coaching de mai jos închide cele două scopuri franceze.
-
-[Componentele franceze și scopurile de calitate](../../atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java)
-păstrează istoriile originale, bilanțul material, ambele culori, căutări întrerupte
-reale, mock-uri de limită/prefix străin, legături, recapturi ulterioare și recapturi
-cu șah. [Componentele cache-ului](../../atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java)
-compară ambele ferestre cu minimax exhaustiv independent și guvernează cache-ul,
-ordonarea, orizontul și distanța de mat. [Dovezile reci portabile](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
-conțin 32 de faze brute și regresia găsită în studiu. Nu sunt carte de deschidere
-la execuție sau suprascriere învățată după FEN.
-
-Indiciul public și Game Review își păstrează politicile obișnuite independente. Corecția
-contrajocului după șah scurt înlocuiește `…Nd7` slab și nu mai clasifică `Bb5+` BEST.
-Fostele scopuri benchmark rulează acum în suita normală de componente. Verificarea dinamică a
-frontierei este implementată mai jos. Prefixul vizibil mai scurt și dovada ascunsă
-accesibilă separat rămân [lucru de prezentare](../feedback/stockfish-web.md#închidere-și-dovezi).
+[Componente de recaptură](../../atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java) · [Componente de cache](../../atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java) · [Fazele portabile ale oracolului](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
 
 ## Frontiera dinamică de coaching
 
-[CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java) deține o
-rezervă separată pentru frontiera vizibilă neîncheiată din indicii și Analiza partidei.
-Se activează la șah fără evadare, recaptură legală după ultima captură sau ultima piesă
-importantă rămasă legal expusă. Matul complet și liniile deja închise își păstrează
-contractul. Căutarea adversarului nativ și politicile Basic/Advanced nu folosesc rezerva.
+Îndrumarea verifică linia propusă printr-o probă taxată separat. Rezultatul public folosește o continuare legală și dovezi încheiate la orizontul declarat. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
 
-[coaching-proof.yaml](../../chess-core/src/main/resources/coaching-proof.yaml) configurează
-rezerva maximă, pasul de alocare și limita de siguranță a șirului forțat. Rezerva implicită
-este de cinci milioane de noduri, alocate la nevoie în pași de 25.000. Se adaugă alocației
-obișnuite a indiciului de 200k sau celei configurate pentru analiză. `extraNodes` rămâne
-lucrul obișnuit; `proof.nodes`, `proof.ordinaryNodes` și `totalNodes` arată explicit suma.
-Nu descrie decizia completă de coaching ca fiind plafonată la 200k.
-Analiza păstrează inițializarea H3 existentă în afara alocației suplimentare; suma arată
-lucrul suplimentar obișnuit taxat plus rezerva, fără acea inițializare moștenită.
-
-Fiecare rădăcină comparată folosește același orizont obișnuit complet și aceeași politică
-forțată. Indiciile păstrează domeniul rădăcinilor oferite/comparate; analiza compară toate
-mutările legale și evaluează integral mutarea jucată. Rădăcinile necompetitive pot primi
-limite superioare, însă numai liniile exacte intră în clasamentul întors. Primele două
-valori rămân exacte. La frontieră se păstrează alocația tactică inițială: două semimutări
-pentru indicii, una pentru analiză. Apoi recapturile legale pe ultima casetă și evadările
-obligatorii continuă până la încheiere, fără oprire după una/două replici. Recepția separă
-alocația inițială. În șah se caută toate evadările legale, fără evaluare statică pe loc.
-Șahurile liniștite opționale dincolo de orizontul obișnuit nu sunt o promisiune a acestei
-căutări de liniștire. [Referința din amonte](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
-descrie aceeași distincție între capturi și evadările obligatorii.
-
-Un lider nou al indiciului cere un câștig peste pragul existent de echivalență de 25cp și
-sprijin la orizontul par complet anterior, plătit din aceeași rezervă. Recepția salvează
-pragul efectiv; restaurarea nu îl reinterpretează folosind o configurație ulterioară.
-Altfel, rădăcina stabilită păstrează linia și scorul nou calculate,
-închise; vechiul PV neîncheiat nu este restaurat. Recepția păstrează ambele scoruri,
-comparația anterioară și rădăcina aleasă. Un challenger nesusținut nu este prezentat ca
-echivalent. Protecția păstrează un martor independent în care modelul forțat fără gardă
-prefera `Bxe4` în loc de `Nxd7` și pierdea 335/243,5‰ WDL.
-Alt martor rece H17/H19 respinge inversarea mică din Siciliană de la `…Nbd7` la `…Nc6`:
-ultima pierde 302,5/358‰ față de alegerea liberă a profesorului. Nu se inventează un bonus
-de centipioni pentru apărarea stabilită. Comparația explicită reutilizează aceeași dovadă
-publică sau omite perechea contradictorie. Vechiul fixture de egalitate exactă este depășit.
-
-Dovada separă rezultatele COMPLETE, NODE_LIMIT și FORCING_LIMIT. Adâncimea obișnuită
-rămâne distinctă de extensia forțată. Un plafon sau o confirmare neîncheiată nu întorc
-linii de indiciu evaluate; analiza aruncă rezultatul tipizat incomplet înainte să publice
-note sau grafic. Anularea se propagă fără cache de valori parțiale. Nu se reutilizează
-valori de transpoziție între modurile dovezii sau istorii. Repetiția se verifică pe traseul
-efectiv explorat; indiciile poziționale nu inventează istoricul anterior al partidei.
-
-PV-ul legal integral și recepția lucrului rămân accesibile auditului. Cache-ul de analiză
-v3 le păstrează după restart și respinge dovada altei poziții. Versiunile v1/v2 rămân lizibile,
-fără dovadă inventată. Adaptoarele native disting verificarea incompletă de finalul
-partidei și nu salvează o analiză generată parțial.
-
-[Componentele](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java) acoperă schimburi
-continue, pragul exact de noduri, legături, en passant, evadări, anulare, publicare incompletă,
-restart și compatibilitate v1. [Controalele profesorului rece](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java)
-păstrează recepțiile Stockfish H17/H19, matul cu sacrificiu corect de damă și contraexemplul
-promovării cu pat.
-[Controalele domeniului](../../atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java) păstrează
-12 faze reci suplimentare, ieșirea reală din deschidere care cere 1.037.401 noduri de rezervă,
-eligibilitatea indiciilor și valorile reale ale remizelor. O frontieră închisă poate schimba
-scorurile numerice; testele verifică dovada nouă evaluată, fără valoarea veche optimistă.
-Analiza păstrează recomandarea stabilită la o egalitate numerică exactă. Replay-ul Englezei
-a găsit `Nf3` și `e4` la +21 după închidere, înlocuind artefactul vechi de orizont +651.
-Ordinea lexicală nu poate schimba recomandarea în `e4`: H17/H19 rece arată o pierdere
-suplimentară de 160/111,5‰. Șase faze brute și o componentă păstrează egalitatea reală,
-fără restaurarea scorului vechi.
-[Controalele de stabilitate](../../atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java)
-păstrează ambele orizonturi și negativul confirmării întrerupte. Completarea certifică
-domeniul declarat al căutării, nu șah optim sau creștere Elo.
+| Intrare sau rezultat | Responsabil |
+|---|---|
+| Activare și rezervă | [Configurația probei](../../chess-core/src/main/resources/coaching-proof.yaml) |
+| Continuare legală și probă incompletă | [Componentele îndrumării](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java) |
+| Domeniu și stabilitate | [Domeniu](../../atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java) · [Stabilitate](../../atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java) |
+| Evaluare independentă | [Controale ale oracolului la rece](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java) |
 
 ## Contrajoc liber după o linie scurtă cu șah
 
-[FrenchCoachingTest](../../atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java) guvernează
-`Bb5+` față de `Nc4`, ambele culori, negativul nodului lipsă, cache v2 real și faze noi
-Stockfish H17/H19. Numele deschiderii, FEN-ul și apărările prescrise nu intră în regula motorului.
+Când un șah liniștit eligibil conduce la o compensație materială insuficient dovedită, comparați linia cu replicile adverse libere. Păstrați candidatul și liderul anterior la același orizont și aplicați pragul de compensație.
 
-Regula se aplică șahurilor fără captură sau promovare. Sacrificiile imediate precum corectul
-`…Bxf2+` din Traxler își păstrează evaluarea existentă; prototipul larg pierdea acel martor.
-Indiciul termina deja o comparație mai adâncă, dar folosea vechiul veto H4 după pierderea
-materialului de către liderul cu șah. Acum plătește comparația liberă H5 și, numai când
-aceasta arată cel puțin pierderea unei piese ușoare pentru pion și peste pragul existent de
-25cp, confirmarea liberă H6. Analiza verifică liderul scurt cu șah la H5; cazurile obișnuite
-folosesc în continuare garda orizonturilor pare. Candidatul trebuie să reziste la H6 în
-fereastra existentă de echivalență. Ambele căutări complete împart rezerva finită existentă;
-întreruperea nu publică scor final de indiciu sau analiză. Rămân disponibile toate apărările
-legale, inclusiv mutările liniștite.
+- Păstrați ambele bilanțuri materiale, liniile comparate și motivul selecției.
+- Folosiți sacrificiile confirmate și probele întrerupte ca martori.
+- Păstrați recepțiile originale când citiți formate anterioare de cache.
 
-`Counterplay` păstrează cele patru PV-uri evaluate, ambele bilanțuri materiale, rădăcina
-aleasă și pragurile efective. Corecția nu restaurează scorul vechi, nu adaugă compensație și
-nu elimină global veto-ul stabilității. Indiciul martor alege `Nc4` la −17cp, H6, cu 272.932
-noduri suplimentare de dovadă peste lucrul obișnuit de 200k. Analiza compară toate mutările
-legale, păstrează candidatul stabil de cal în intervalul de 25cp și clasifică șahul jucat cu
-nebunul folosind linia efectiv refutată. Pierderea față de profesor scade de la 475,5/453‰
-la 5,5/5,5‰.
-
-Cache-ul de analiză v3 păstrează dovada contrajocului și citește în continuare v1/v2.
-Câmpurile opționale absente rămân absente în JSON-ul istoric, păstrând amprentele recepțiilor.
-Învățarea din partide complete cere în continuare hint obișnuit maxim înaintea fiecărei
-mutări, analiză finală completă și evaluarea independentă a profesorului. O partidă de
-diagnostic nu măsoară Elo.
+[Componentele contrajocului](../../atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java)
 
 ## Oferte adverse liniștite în interiorul indiciului
 
-O ultimă casetă sigură nu califică interiorul previzualizării. În Spaniolă,
-`Ng5 …Be6 Nxe6 …fxe6 Bxe6` se baza pe oferta adversă slabă a nebunului. Dovada admite
-acum acest caz chiar dacă la capăt nu există recaptură. Caută toate replicile la
-orizontul comun declarat, inclusiv rocada, și taxează rezerva finită existentă.
-Nu interzice `…Be6` după mutare, FEN sau numele deschiderii.
+Dacă o piesă oferită fără captură este luată imediat în linia propusă, verificați alternativele adverse legale în poziția respectivă. Acceptați o recomandare schimbată cu dovada completă cerută de politica îndrumării.
 
-Pentru oferta adversă liniștită a unei piese pe care PV-ul afișat chiar o capturează
-la mutarea imediat următoare, verificarea forțată păstrează
-toate capturile și promovările legale până la liniștire, inclusiv pe casete diferite.
-Vechiul domeniu de două semimutări putea rata `…Bxb3`, recaptura și apoi `…Nxd4`;
-reparația doar a primei replici lăsa altă greșeală ipotetică grosolană. Calea obișnuită
-a recapturilor pe aceeași casetă rămâne disponibilă în afara acestei admiteri.
-`tacticalPlies` arată domeniul real al capturilor până la plafonul forțat configurat
-(48), fără să raporteze fals două semimutări. La plafon, orice captură sau șah rămas
-înseamnă dovadă incompletă; filtrarea nu poate inventa liniștirea. Limitele de noduri
-și de forțare nu publică scor final. Cache-urile v1/v2 și recepțiile v3 rămân lizibile;
-recepția nouă cu domeniu complet are propria componentă de round-trip.
+- Reverificați separat prima replică și continuarea.
+- Păstrați ordinea de generare, istoriile originale și ofertele confirmate.
+- Legați adâncimea, lucrul taxat și previzualizarea de linia evaluată.
 
-Linia oferită corectată este `Nc3 …O-O d3 …Be6 Be3`, −13 cp la H5, cu 241.995 noduri
-de dovadă taxate dincolo de alocația obișnuită de 200k. Fiecare dintre cele cinci mutări
-are pierdere sub 50‰ în căutări reci H17/H19. Comparația respinsă `Ng5` începe acum cu
-`…O-O`, fără scorul anterior +67 sau bonus material. Confirmarea la orizonturi pare
-și pragul de 25cp rămân. Tempo-ul calului francez, sacrificiul de damă și cel Traxler
-rămân componente independente, fără răspunsuri așteptate rescrise.
-
-[Componentele](../../atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java) păstrează
-istoricul complet, ambele culori, apărările libere legale, `…Be6` italian corect,
-epuizarea reală a nodurilor și a forțării, respingerea contextului străin și identitatea
-cache-ului. Martorii bruți leagă fiecare context ipotetic; nu sunt lecții de runtime.
-Linia diagnostică `Ng5` păstrează încă `Nc3` slab după rocadă (346/378,5‰).
-[RuyComparisonBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java)
-păstrează executabil deficitul separat de calitate. O comparație nu devine linie optimă
-jucabilă doar fiindcă scorul rădăcinii este mai mic; păstrează verdictul independent.
-H7 cu toate capturile epuizează alocația de cinci milioane în acest studiu; nu pretindem
-scor H7 sau creștere Elo.
-
-Admiterea largă bazată doar pe o piesă adversă capturabilă a fost respinsă. Schimba
-nouă rădăcini pe 106 poziții istorice și introducea trei pierderi mari în indicii și
-analiza Scandinavă. Dependența acceptată contează: o piesă atacată, dar ignorată de
-PV, nu poate autoriza domeniul nou. Patruzeci și opt de faze noi de transfer protejează
-atacul calificat `…Qh5` împotriva substituției inferioare `…Bxf3` în două poziții.
-Contraexemplele sunt componente permanente. Partida Pirc a variantei largi rămâne
-diagnostică sub producătorul original și nu califică revizia restrânsă. Pornește
-colecția nouă observată a acesteia numai după poarta de transfer.
-
-În fixture-ul offline intră doar cele douăsprezece faze brute necesare celor trei
-contraexemple; toate cele patruzeci și opt de faze de transfer și rejucarea originală
-completă rămân externe. Fixture-ul redus păstrează amprentele planului și arhivei brute,
-istoricul integral și identitatea observației originale.
+[Componente](../../atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java) · [Comparația independentă](../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java)
 
 ## Verificarea replicii damei după captura de la rădăcină
 
-Dama expusă la final de H5 justifică verificarea, nu dovedește că mutarea inițială e greșită. Adversarul obișnuit admite această cale numai pentru o captură efectivă la rădăcină și fază materială rămasă de cel puțin 16/24. Începe H6 cu ultimul lider par complet, păstrează toate rădăcinile și replicile legale, reutilizează lucrul corect din transpoziții și folosește fereastra de aspirație numai pentru a accelera prima rădăcină exactă. Limitele ori ratarea ferestrei cer recăutare. Liderul H6 schimbat trebuie să îl bată pe cel anterior și în două căutări H4 proaspete, exacte, fără credite, din aceeași alocație adaptivă. Dacă o căutare cerută nu se încheie, păstrează H5. Nu reveni automat la H4 și nu introduce alegeri de rădăcină specifice catalogului.
+O captură la rădăcină poate lăsa dama expusă la sfârșitul orizontului impar. Reverificați candidatul eligibil la orizontul par configurat, cu același buget și regula de stabilitate aplicabilă.
 
-[queen-reply-verification.yaml](../../chess-core/src/main/resources/queen-reply-verification.yaml) deține activarea, faza minimă și fereastra de aspirație. Nu mărește plafonul de noduri și nu înlocuiește politicile indiciului/analizei. Ponderile fazei sunt cele ale evaluării existente; finalurile rare și planurile liniștite păstrează garda precedentă. Cheile invalide ori necunoscute eșuează explicit.
-
-[Statusul măsurat curent](../testing/engine/hard-status.md#verificarea-limitată-a-replicii-damei) separă cele două exerciții materiale reparate, transferul independent, variantele mai largi respinse și înfrângerile din ligă încă nereparate. Profilul 500k este dovadă de cercetare, nu o setare implicită de producție sau un rating. [Martorii portabili de componentă](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) păstrează identitatea originală a profesorului și replicile libere; negativele de configurare, scor/egalități exhaustive și recepții falsificate guvernează mecanismul.
+- [Configurația](../../chess-core/src/main/resources/queen-reply-verification.yaml) stabilește activarea, faza minimă și fereastra de aspirație.
+- Păstrați în dovadă replicile legale, fereastra comună și recepțiile originale ale oracolului.
+- [Componenta](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) acoperă configurația, egalitățile exacte și recepțiile străine. [Măsurarea curentă](../testing/engine/hard-status.md#verificarea-limitată-a-replicii-damei)

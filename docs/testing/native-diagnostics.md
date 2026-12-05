@@ -68,6 +68,18 @@ Rejucați [cazurile de geometrie pereche](../../atf-tests/src/test/resources/nat
 
 Folosiți [familia independentă și martorii ei](../../atf-tests/src/test/resources/native-hard-independent-file-pins.yaml) pentru a reproduce confirmarea și explorarea. Un semn diferit între adâncimile oracolului rămâne o observație de diagnostic. Calificarea cere păstrarea fiecărui caz înghețat la ambele adâncimi.
 
+## Schimbul la orizontul nominal
+
+Stabiliți orizontul nominal înainte de a schimba evaluarea frunzei. Comparați aceleași rădăcini legale la adâncime comună, cu fereastră completă proaspătă și aceeași capacitate a cache-ului.
+
+| Observație | Comparație necesară |
+|---|---|
+| Bugetele publică orizonturi diferite | Aliniați adâncimea și comparați rădăcinile încheiate și tipul de dovadă. |
+| O captură încheie linia vizibilă | Rejucați replicile legale relevante. Comparați valoarea statică și o recaptură țintită, taxată la aceeași frontieră. |
+| Rădăcina preferată se schimbă | Verificați fiecare nouă mutare aleasă cu Stockfish la H17/H19. Păstrați ambele culori, familiile independente, martorii de turn și paritatea Advanced. |
+
+Legați FEN-ul, prefixul legal, tipul limitei și identitatea oracolului de [martorul de componentă](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java). Dovada recapturii rămâne separată de varianta nominală. [Căutarea și liniștirea în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+
 ## Dovezi executabile
 
 | Ce se verifică | Responsabil |
@@ -76,6 +88,7 @@ Folosiți [familia independentă și martorii ei](../../atf-tests/src/test/resou
 | Activarea legării, recapturile legale și dovezile la buget fix | [Componenta legării pe coloană](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
 | Cheia recapturii, vizita taxată și scorurile la orizont comun | [Componenta căutării cu legare de damă](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
 | Intrările portabile, acoperirea incompletă a oracolului și apărările la frontieră | [Componenta diagnosticelor Native](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
+| Ramurile de recaptură, criteriul de la rădăcină și contraexemplele în ambele culori | [Martorul frontierei schimbului](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) |
 | Poziția candidatului, comenzile și rezultatul exact reprodus | [Ciclul documentației](documentation-lifecycle.md) |
 
 Folosiți selectorul componentei pentru un raport Extent auditabil. Benchmarkul opțional raportează fiecare ID și observație pe baza intrărilor executabile. Păstrați cel mai mic istoric reproductibil și recepția originală lângă testul responsabil. Fișele individuale rămân în datele testelor.
