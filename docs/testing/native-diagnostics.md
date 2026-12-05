@@ -8,11 +8,13 @@ Folosiți procedura pentru a investiga o decizie a motorului Native Hard curent.
 2. Urmăriți mutarea jucată și o alternativă la același orizont. Notați dacă replica relevantă a fost generată, vizitată, întreruptă sau încheiată. Păstrați fereastra, limita, varianta principală și costul.
 3. Pentru o ipoteză de evaluare, comparați întâi aceleași poziții finale încheiate. Pentru ordonare, schimbați numai ordinea și măsurați ce comparații se încheie în bugetul inițial.
 
-Native Hard poate verifica o recaptură legală dincolo de orizont când o captură lasă un cal legat de rege de un turn sau de o damă pe aceeași coloană. Fiecare replică este taxată din bugetul curent. Replica suplimentară ajustează scorul la frontieră, iar varianta principală raportată își păstrează orizontul. Scorul care depinde de pătratul capturii anterioare ocolește cache-ul obișnuit al frunzelor.
+La frontiera Native Hard, fie `m` ultima mutare legală și `q` destinația ei. Declanșarea cere o țintă ocupată a capturii, o parte la replică aflată în afara șahului și o rază pe coloană cu un rege și un cal aliați, urmați de un turn sau o damă adversă, fără piese interpuse. Examinați cel mult o semimutare suplimentară din `R(s,q)`. Vizitele consumă bugetul inițial. Raportul păstrează orizontul obișnuit. Valoarea care depinde de `q` ocolește cache-ul obișnuit al frunzelor. [Definițiile frontierei](../board/ai-quality.md#frontiera-căutării-și-evaluarea-schimburilor)
 
 ## Oracol independent
 
 Rulați căutări la rece, libere și forțate, pe istoricul exact la fiecare orizont fixat. Înregistrați identitatea motorului, opțiunile, adâncimea atinsă, WDL și linia legală. Un candidat cu acoperire incompletă sau mixtă rămâne necalificat. O pierdere mare cere atingerea pragului stabilit la ambele adâncimi.
+
+Pentru o rădăcină, scorul așteptat este `E = pV + pR / 2`. Comparați două rădăcini forțate prin diferența scorurilor așteptate la fiecare orizont fix. Căutarea liberă oferă reperul pierderii absolute. Raportați cele două valori înainte de agregare.
 
 Înghețați familiile independente, ambele culori, contraexemplele apropiate și apărările alternative înainte de reglaj. Notați alegerile și costul pe poziție înainte de verdict. Îmbunătățirea unei decizii și schimbarea măsurată a forței de joc trec prin porți distincte.
 
@@ -21,6 +23,8 @@ Rulați căutări la rece, libere și forțate, pe istoricul exact la fiecare or
 Rejucați [cazurile de geometrie pereche](../../atf-tests/src/test/resources/native-hard-file-pins.yaml) în ambele culori. Colecția acoperă legarea cu turn sau damă, regele în afara coloanei, o piesă interpusă, șahul și recaptura ilegală care expune regele celui care recapturează.
 
 [Cazurile de decizie](../../atf-tests/src/test/resources/native-hard-file-pin-transfer.yaml) păstrează poziția legală, alternativa, replica și ambele faze ale oracolului la rece. Comparați politica activă cu proba în care este dezactivată, la același buget. Verificați mutarea, adâncimea și nodurile Advanced. Grupați culorile inversate și ramurile apropiate în familia de origine când verificați transferul independent.
+
+Folosiți [familia independentă și martorii ei](../../atf-tests/src/test/resources/native-hard-independent-file-pins.yaml) pentru a reproduce confirmarea și explorarea. Un semn diferit între adâncimile oracolului rămâne o observație de diagnostic. Calificarea cere păstrarea fiecărui caz înghețat la ambele adâncimi.
 
 ## Dovezi executabile
 

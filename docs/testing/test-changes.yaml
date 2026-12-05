@@ -3385,3 +3385,11 @@ testChanges:
     test: ro.atf.chess.NativeHardLiveGameTest#theFilePinLeavesALegalRecaptureBeyondTheNominalHorizon
     contract: "Rejoacă schimbul legal din prefixul portabil și păstrează măsurătorile originale la orizonturile fixe."
     allowDelete: false
+
+  - id: CHESS-NATIVE-INDEPENDENT-FILE-PINS
+    base: "d839f66f52d46caf5f39d940c7f1b76ce44c67c1"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+    test: ro.atf.chess.NativeHardFilePinTest#qualifiesAnIndependentFilePinFamilyWithoutWdlRegressions
+    contract: "Păstrează familia independentă înghețată la același buget și verifică ambele orizonturi exacte, perechile de culori și paritatea Advanced."
+    allowDelete: false

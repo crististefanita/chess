@@ -136,11 +136,11 @@ Regulile efective rejucă fiecare cadru și întreaga continuare documentată.
 
 [Frontiera indiciului](../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Contractele deschiderilor](../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java) · [Paritatea rejucării Web](../atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java)
 
-`HintRecaptureRegressionTest` protejează comparația forțantă captură de pion/piesă, indiciul corect precedent, identitatea cache-ului încălzit/rece/dezactivat, schimburile întrerupte și YAML plafonat. [Corecția Caro–Kann măsurată](../docs/board/ai-quality.md#indiciul-carokann-și-verificarea-recapturii-după-pionul-cu-șah)
+`HintRecaptureRegressionTest` verifică răspunsurile legale de captură cu șah, comparația rădăcinilor încheiate, modul cache-ului și politica plafonată. [Eligibilitatea extensiei](../docs/board/ai-quality.md#eligibilitatea-extensiei)
 
-`HintQueenRecaptureTest` protejează atacul italian de dezvoltare asupra damei, recaptura legală de pion, cache-ul separat al seminței/comparației, păstrarea orizontului complet la întrerupere, identitatea tablei manuale/atingerii și ofertele corecte de damă. Dezactivarea limitei trebuie să reproducă vechiul indiciu. [Corecția italiană măsurată](../docs/board/ai-quality.md#recaptura-damei-și-continuitatea-indiciului-italian)
+`HintQueenRecaptureTest` verifică recaptura legală, modul cache-ului, revenirea la rezultatul complet și varianta evaluată comună. [Continuitatea variantei evaluate](../docs/board/ai-quality.md#continuitatea-variantei-evaluate)
 
-`HintPinSupportTest` guvernează departajările defensive ale scorurilor exacte egale, apărarea sigură a unei piese ușoare legate relativ, contraexemplele, ambele culori, prioritatea numerică, istoricul păstrat și calea comună de indiciu manual/partidă. Ținta rămâne H5 la 200k, cu −21/−21 cp neschimbat. [Audit sicilian](../docs/board/ai-quality.md#egalități-exacte-în-siciliană-și-apărarea-piesei-legate)
+`HintPinSupportTest` verifică prioritatea scorului, apărarea legală, simetria culorilor și varianta evaluată a indiciului public. [Preferința la egalitate exactă](../docs/board/ai-quality.md#preferința-la-egalitate-exactă-de-scor)
 
 ### Colecția offline de indicii
 
