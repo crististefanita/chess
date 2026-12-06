@@ -2,20 +2,20 @@
 
 ## Overview
 
-The browser runs the shared Java engine through a TeaVM worker. The Web adapter owns interaction, layout and local storage. [Stockfish coaching](stockfish.md) · [APK–Web contracts](parity.md#contracts-and-checks) · [Open findings](../docs/feedback/web-parity.md)
+Use this index to find the appropriate Web guide. [Verification](verification.md) owns test selection and receipts. [APK–Web parity](parity.md#contracts-and-checks) owns cross-platform contracts. [Stockfish coaching](stockfish.md) owns provider and search policy. [Open findings](../docs/feedback/web-parity.md)
 
 ## Build and verification
 
-Choose the smallest profile that can observe the change. Use the same position, locale and bundle when comparing rendered results.
+Each row links to a check or the guide that owns its procedure. [Select checks and evidence](verification.md#overview)
 
 | Profile | Runnable selector or browser route | Evidence to retain |
 | --- | --- | --- |
 | JVM and mocked Web UI | [ChessWebShellTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [ChessWebOpeningStudyTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Menu, lesson and focus assertions in Extent. |
 | Packaged TeaVM worker | [ChessWebParityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java), with `chess.web.bundle` | JVM and worker outcomes for the same resources and positions. |
-| Browser MCP · 1280 × 720, EN/RO | Openings → Italian lesson → replay a recommendation → close and reload. [Study probe](study.md#study-verification) | Bundle identity, source and replay bounds, 48 px tabs, scroll and resumed ply. |
-| Chromium · 740 × 420, text 130%, EN/RO | [ChessWebOpeningLandscapePlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Adjacent lesson panels, fixed board, fit and captures in its own Extent. |
+| Browser MCP · opening replay | [Study profiles and procedure](study.md#study-verification) | Served bundle, source and replay bounds, focus and restored ply. |
+| Chromium · compact landscape | [ChessWebOpeningLandscapePlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Adjacent lesson panels, fixed board, fit and captures in its own Extent. |
 | Packaged browser · saved and finished games | [ChessWebMatchListPlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Native assertions, actions and captures for lists, reload and study navigation. |
-| Browser MCP · Study, 360 × 640 and 1280 × 900 | [ChessWebStudyPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) imports the capture receipts. | Profile, revision and original capture digests. Archived APK captures serve as references. |
+| Browser MCP · Study captures | [ChessWebStudyPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) imports the capture receipts. | Profile, revision and original capture digests. Archived APK captures serve as references. |
 | Pages · published bundle | [PagesWorkflowComponentTest](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) and the [Pages delivery check](parity.md#publishing-the-link) | Component verdict, then Actions deployment and HTTPS byte comparison for the selected static tree. |
 
 [Build recipe](verification.md#web-engine-parity) · [Test packages](tests/README.md) · [Published release evidence](../release/README.md)
@@ -73,6 +73,10 @@ flowchart LR
 
 [Automatic and manual replies](games.md#ai-reply-control)
 
+### AI match options
+
+[Match menu and focus](games.md#ai-match-options)
+
 ### Analysis in an AI match
 
 [Evaluation, hints and replay](games.md#analysis-in-an-ai-match)
@@ -88,6 +92,10 @@ flowchart LR
 ## Saved and finished matches
 
 [Saved games and history](games.md#saved-and-finished-matches)
+
+## Game Review
+
+[Import and verify Game Review](game-review.md#game-review)
 
 ### Resuming an archived match review
 
@@ -115,20 +123,12 @@ flowchart LR
 
 ## Study
 
-[Puzzles, Openings and Analysis board](study.md#study)
+[Study overview](study.md#study) · [Puzzles](study.md#puzzles) · [Openings](study.md#openings) · [Analysis board](study.md#analysis-board)
 
 ### Explanations and upgrade progress
 
 [Explanations, progress and upgrade](study.md#explanations-and-upgrade-progress)
 
-### AI match options
-
-[Match menu and focus](games.md#ai-match-options)
-
 ## Local match and fresh analysis
 
 [Local match and fresh analysis](games.md#local-match-and-fresh-analysis)
-
-## Game Review
-
-[Import and verify Game Review](game-review.md#game-review)

@@ -26,7 +26,7 @@ flowchart LR
 <summary><strong>Legend — calculation per ply</strong></summary>
 
 - Stockfish Lite searches freely. When it recommends the recorded move, reuse that result. Otherwise a search restricted to the played move supplies the second line.
-- Keep the highest common completed depth with exact scores, legal lines and matching provider, build and options.
+- The [Stockfish evidence contract](stockfish.md#scores-hints-and-review) qualifies the pair at a common completed depth.
 - The journal is written before progress advances. Final review of an AI match waits for missing pairs and aggregates valid observations into grades, accuracy and the **Why?** lines.
 
 </details>
@@ -35,7 +35,7 @@ flowchart LR
 <summary><strong>References — calculation and validation</strong></summary>
 
 - [Web search policy](src/main/web/stockfish-analysis.mjs) · [Web journal](src/main/web/stockfish-journal.mjs)
-- [Evaluating a ply](../docs/board/game-review.md#evaluating-a-ply) · [Provider contract](stockfish.md#scores-hints-and-review)
+- [Evaluating a ply](../docs/board/game-review.md#evaluating-a-ply)
 
 </details>
 

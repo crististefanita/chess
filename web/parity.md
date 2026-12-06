@@ -37,7 +37,7 @@ flowchart LR
 
 | Feature | Shared contract | Evidence |
 |---|---|---|
-| Main menu | **Chess Lab** opens with **Games**, **Study**, **Profile** in order. | RO/EN labels, groups and mocked history and storage. [Menu checks](games.md#main-menu-and-pieces) |
+| Main menu | **Chess Lab** opens with **Games**, **Study**, **Profile** in order. | RO/EN labels, groups and mocked history and storage. [Menu checks](verification.md#opening-the-web-menu) |
 | Pieces and colors | Matches and Game Review share the `ChessPieceArtwork` Staunton outlines and `BoardView` colors. | Rendering component and one Web move. [Piece checks](games.md#main-menu-and-pieces) |
 | Local match | Both sides use the shared engine. Reload restores the saved checkpoint. | Castling, en passant, promotion, stalemate and draws. Verify resume with one more move. [Local match](games.md#local-match-and-fresh-analysis) |
 | AI match | White, Black or Random. Native Basic, Advanced or Hard, or Stockfish Lite. Manual control can play both sides. | Save/resume, book precedence, Java legality and failure handling. Native Elo has its own measurement. [AI setup](games.md#ai-match) · [Stockfish contract](stockfish.md#ownership) |
@@ -47,14 +47,14 @@ flowchart LR
 | Board orientation | Flip persists in an active slot. An archive preview uses temporary orientation. | Position and cursor through flip, orientation after reopen. [Checks](verification.md#board-orientation-in-a-game) |
 | Source-sized replay | Calculated and Mating lines keep the source square through steps and branches. | Components and MCP check three profiles, fixed controls and no overlap. Android rendering has its own receipt. [Replay contract](../docs/board/README.md#source-sized-replay) |
 | Web board size | Analysis board sets one adaptive limit for Puzzles, matches and Openings. | Compare square, rail and controls at equal viewport and text scale, including history and replay. [Geometry profiles](verification.md#shared-board-geometry) |
-| History and continuation | Active history can replace its slot. An archived ply starts a separate match. | Continue from Game Review on Android and Web with the archive preserved. [Continuation](game-review.md#continuing-from-game-review) |
+| History and continuation | Continuation preserves the selected prefix and protects the archived match. | Verify active-slot replacement and a separate match from the archive on both adapters. [Storage checks](verification.md#saved-games-archive-and-continuation) |
 | Saved and finished matches | Ten entries each. ID and checkpoint bind analysis and resume state. Eviction removes the entry's data. | Recover both lists and checkpoints after an update. [List and archive checks](verification.md#saved-games-archive-and-continuation) |
 | Game Review | Board, graph and move list share the selected ply. The title aligns with Back. | Header at 130% text, graph value, selected row and focus after **Why?**. Record actual NVDA speech in EN/RO separately. [Accessibility probe](game-review.md#screen-readers-in-game-review) |
 | Puzzles and training | Six chapters share catalog, hints, scoring and resumption. `QuestPayoff` supplies the line and verified threat. | Recover Tactics, Tactical training and In-between move in components and the browser. [Upgrade check](study.md#explanations-and-upgrade-progress) |
 | AI match menu | `MatchControls` owns draw, resignation and archive decisions. | Worker rejects stale or history commands and checks declined draws. Browser verifies analysis, confirmation and result after reload. [Options](games.md#ai-match-options) |
-| Openings | `OpeningLesson` owns the lesson. Compact landscape follows the native side-panel threshold. | The component checks the breakpoint. EN/RO at 740 × 420 and text 130% checks a fixed square through Next and Previous, with no page scroll. A paired signed-APK capture remains separate. [Opening profiles](study.md#study-verification) |
-| Analysis board | `AnalysisEntry` binds source, ply and orientation. Back restores the source. Study keeps its own bookmark. | JVM and worker parity, mocked navigation, storage and focus return. [Contract check](../docs/testing/README.md#analysis-board-from-a-game) |
-| Profile, language, and presentation | Local profile keeps the player name and RO/EN preference. | Enlarged text, captures, material advantage, keyboard and native accessibility. [Profile and reload](games.md#ai-match) |
+| Openings | `OpeningLesson` owns the lesson. Compact landscape follows the native side-panel threshold. | The component checks the breakpoint. EN/RO at 740 × 420 and text 130% checks a fixed square through Next and Previous, with no page scroll. A paired signed-APK capture remains separate. [Opening probes](study.md#study-verification) |
+| Analysis board | `AnalysisEntry` binds source, ply and orientation. Back restores the source. Study keeps its own bookmark. | JVM and worker parity, mocked navigation, storage and focus return. [Study flow](study.md#analysis-board) · [Contract check](../docs/testing/README.md#analysis-board-from-a-game) |
+| Profile, language, and presentation | Local profile keeps the player name and RO/EN preference. | Enlarged text, captures, material advantage, keyboard and native accessibility. [Profile and reload](games.md#main-menu-and-pieces) |
 
 ## Publishing the link
 

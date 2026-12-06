@@ -74,14 +74,9 @@ Keep the expected and measured positions in Extent. Use Browser MCP and a separa
 
 `BoardPanelLayoutTest`, `ChessWebBoardSizingTest` and `BoardSizingGovernanceTest` cover the square, evaluation rail, height budget and invalid sizes. `NavigationGovernanceTest` checks the shared title, Back and line projection. [Sizing and navigation](study.md#the-board-in-puzzles-and-matches)
 
-| Web profile | Focused rendered proof |
-| --- | --- |
-| 360 × 640 · text 130% | MCP compact fit with visible controls. |
-| 740 × 420 · text 130% | `ChessWebOpeningLandscapePlaywrightE2e` for adjacent lesson panels and no document scroll. |
-| 1280 × 720 · default | MCP Opening replay, 48 px tabs, return, and reload in EN/RO. |
-| 1280 × 900 · text 100% | MCP wide-board reference for the affected Study or game screen. |
+Use the [Study profile and command table](study.md#study-verification) for compact, desktop and landscape runs. It includes the `ChessWebOpeningLandscapePlaywrightE2e` selector.
 
-For a changed replay, record all 64 square cells, source and replay sides, control rectangles, dialog scroll range and stable positions through Next, Previous and branch changes. Bind Web observations to the served runtime and Android observations to the APK. [Replay contract](../docs/board/README.md#source-sized-replay) · [Study probes](study.md#study-verification)
+For a changed replay, record all 64 square cells, source and replay sides, control rectangles, dialog scroll range and stable positions through Next, Previous and branch changes. Bind Web observations to the served runtime and Android observations to the APK. [Replay contract](../docs/board/README.md#source-sized-replay)
 
 ### Controlling AI replies
 
