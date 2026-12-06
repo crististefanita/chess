@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import ro.atf.chess.GameReviewTimeline.Snapshot;
 
 /** Persists match slots and finished games through one atomic preferences transaction per change. */
@@ -242,12 +243,13 @@ public final class MatchStore {
             if (!id.isBlank() && id.indexOf(',') < 0) checkpoints.add(id);
         }
         if (indexesExactly(stored, checkpoints)) return stored;
-        var readable = checkpoints.stream().map(this::readArchivedMatch).filter(Objects::nonNull).toList();
-        var readableIds = Set.copyOf(readable.stream().map(ArchivedMatch::id).toList());
+        var readable = checkpoints.stream().map(this::readArchivedMatch).filter(Objects::nonNull)
+                .collect(Collectors.toList());
+        var readableIds = readable.stream().map(ArchivedMatch::id).collect(Collectors.toSet());
         if (indexesExactly(stored, readableIds)) return stored;
         return readable.stream()
                 .sorted(Comparator.comparingLong(ArchivedMatch::finishedAt).reversed().thenComparing(ArchivedMatch::id))
-                .map(ArchivedMatch::id).toList();
+                .map(ArchivedMatch::id).collect(Collectors.toList());
     }
 
     private static boolean indexesExactly(List<String> order, Set<String> ids) {

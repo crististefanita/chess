@@ -162,7 +162,7 @@ Aplicați excepția când publicarea are aprobare explicită, semnatarul s-a sch
 - Încărcați `J7_SIGNING_STORE` și `J7_SIGNING_PASSWORD` prin dot-sourcing în sesiunea de build. O înlocuire autorizată folosește `-StartNewIdentity`, cu `-ProjectIdentity` pentru înregistrarea proiectului. Inițializarea citește certificatul curent din catalog. Scriptul de continuitate acceptă și o bază explicită.
 - `signing-continuity` cere același certificat în modul `UPGRADE`. Un certificat schimbat cere `CLEAN_INSTALL`. Android nu migrează salvările între semnatari diferiți. Proba semnată compară octeții APK-ului instalat și cere un emulator fără jocul instalat. [Controale ale certificatului](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
 
-Folosiți candidatul extern, propriul depozit Maven și căi noi pentru rapoarte. Rulați perechea Gradle semnată cu `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.
+Folosiți candidatul extern, propriul depozit Maven și căi noi pentru rapoarte. Verificați compatibilitatea API Android cu `-Pj7Distribution :app:assembleRelease :app:lintRelease`. Păstrați rezultatul lint alături de recepția APK-ului semnat. Rulați `:app:assembleReleaseAndroidTest` când pregătiți verificările separate pe dispozitiv.
 
 <details>
 <summary><strong>Capturează identitatea pentru preflight</strong></summary>

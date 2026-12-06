@@ -141,7 +141,7 @@ final class RagEditionText {
                     "{} și {}");
             case MATCH_ARCHIVE -> new Wording(
                     "## Partidă și istoric",
-                    "{}, {}, {}, {}, {} și {}");
+                    "{}, {}, {}, {}, {}, {}, {} și {}");
             case MANUAL_ANALYSIS -> new Wording(
                     "## Tablă de analiză",
                     "{}, {} și {}");

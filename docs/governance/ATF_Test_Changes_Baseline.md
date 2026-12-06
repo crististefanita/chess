@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-MATCH-ARCHIVE-RAG-LINT</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-MATCH-ARCHIVE-RAG-LINT
+    base: "fd415b1127de3ae9d274bda1333c3c71a771902f"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
+    contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-ANCHOR-RAG-NESTED-HEADING</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
     test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
     contract: "O componentă Deschideri modificată citează titlul localizat de nivel 3 și păstrează responsabilitatea unică pe pachet."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-OPENING-PROVENANCE</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-OPENING-PROVENANCE
-    base: "c1d38d417097ac02036e02f575f52e57962094f6"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
-    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
-    contract: "Păstrează inventarul complet al controllerului de Deschideri și importă aserțiunile EN/RO care disting delta pentru Alb de estimarea nativă pentru Negru."
     allowDelete: false
 ```
 

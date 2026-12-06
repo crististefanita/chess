@@ -3745,3 +3745,11 @@ testChanges:
     test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
     contract: "Păstrează ruta ancorei independente la titlul real de nivel 4, alături de analiza manuală și progres."
     allowDelete: false
+
+  - id: CHESS-MATCH-ARCHIVE-RAG-LINT
+    base: "fd415b1127de3ae9d274bda1333c3c71a771902f"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
+    contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
+    allowDelete: false
