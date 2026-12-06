@@ -48,10 +48,10 @@ Compară bugete echivalente. Politica adaptivă obișnuită oferă 100.000–200
 
 ## Publicare și interpretare
 
-| Verdict Extent | Verificare executabilă | Dovadă |
-|---|---|---|
-| Integritate | `publishesEveryNativeCanonicalStageWithoutInventingCompleteSolutions` | Validează amprentele, catalogul complet, ordinea, originea, bugetul efectiv, PV-ul legal, contoarele și acceptarea recalculată. |
-| Catalog rezolvat complet | `nativeHardMustActuallyCompleteEveryCanonicalExerciseToClaimAllSolved` | Cere zero exerciții canonice incomplete. Pentru un exercițiu cu mai multe etape, cere acceptarea fiecărei etape pe traseul canonic fără intervenții. |
+| Verdict Extent | Ce confirmă |
+|---|---|
+| Integritate | Recepțiile corespund catalogului, pozițiilor și deciziilor rejucate. |
+| Toate rezolvate | Fiecare problemă se încheie pe traseul canonic, fără intervenții. |
 
 Citește separat **primele mutări**, **etapele acceptate** și **exercițiile canonice complete**. Finalizarea canonică acoperă apărarea din catalog. Motorul cu obiectiv declarat și benchmarkul tuturor apărărilor publică propriile rezultate.
 
@@ -66,6 +66,15 @@ mvn -pl atf-tests -am test '-Dtest=HardPuzzleStudyBenchmarkTest' '-Dsurefire.fai
   "-Dchess.puzzleStudy.nativeSha256=$nativeHash" "-Dchess.puzzleStudy.identitySha256=$identityHash" `
   "-Dchess.puzzleStudy.catalogSha256=$catalogHash" "-Dchess.extent=$study/puzzles.html"
 ```
+
+Folosește clasa completă pentru ambele verdicte. Pentru unul singur, înlocuiește valoarea `-Dtest` cu selectorul său de mai jos.
+
+```text
+HardPuzzleStudyBenchmarkTest#publishesEveryNativeCanonicalStageWithoutInventingCompleteSolutions
+HardPuzzleStudyBenchmarkTest#nativeHardMustActuallyCompleteEveryCanonicalExerciseToClaimAllSolved
+```
+
+Verificarea de integritate acoperă amprentele, catalogul, ordinea, originea, bugetul, PV-ul legal, contoarele și acceptarea recalculată. Verdictul „Toate rezolvate” cere zero exerciții canonice incomplete.
 
 </details>
 

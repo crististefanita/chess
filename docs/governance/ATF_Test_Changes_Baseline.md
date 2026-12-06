@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-PUZZLE-PUBLICATION-TABLE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-PUZZLE-PUBLICATION-TABLE
+    base: "1b933db999b424ef5b61b294f0dd31da18ff5f82"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
+    contract: "Păstrează tabelul de verdicte pe două coloane și ambii selectori executabili în afara tabelului."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-RAG-PUZZLE-LEAGUE-HEADINGS</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
     test: ro.atf.chess.HardRagGovernanceTest#aiGuidanceCitesTheNestedVerificationSection
     contract: "Verifică dacă schimbările implementării și politicii AI citează titlul exact de nivel 3 din ediția activă."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-ADVISORY-SUITE-INVENTORY</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-ADVISORY-SUITE-INVENTORY
-    base: "426a3fbda90dc02115797df3a73b301153b25c05"
-    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
-    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
-    contract: "Păstrează complet inventarul independent și auditul consultativ în afara selecțiilor primare și implicite."
     allowDelete: false
 ```
 

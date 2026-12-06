@@ -3657,3 +3657,11 @@ testChanges:
     test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
     contract: "Verifică dacă intrările pentru probleme, ligă și ancoră citează titlurile localizate exacte, la nivelurile stabilite în ghid."
     allowDelete: false
+
+  - id: CHESS-PUZZLE-PUBLICATION-TABLE
+    base: "1b933db999b424ef5b61b294f0dd31da18ff5f82"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
+    contract: "Păstrează tabelul de verdicte pe două coloane și ambii selectori executabili în afara tabelului."
+    allowDelete: false
