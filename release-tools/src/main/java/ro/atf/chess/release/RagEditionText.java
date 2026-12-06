@@ -156,7 +156,7 @@ final class RagEditionText {
                     "{}, {} and the TalkBack probe");
             case OPENINGS -> new Wording(
                     "## Openings",
-                    "{} and {}");
+                    "{}, {} and {}");
             case TEST_CHANGE_REVIEW -> new Wording(
                     "## Test changes against a Git baseline",
                     "{} with the explicit Git baseline and {}");

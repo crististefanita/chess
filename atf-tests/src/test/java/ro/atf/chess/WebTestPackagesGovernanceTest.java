@@ -40,6 +40,11 @@ class WebTestPackagesGovernanceTest {
                 .map(ReleaseRag.Citation::heading).toList();
         check.same("A changed opening component cites the exact localized level-three package heading",
                 List.of(reference), headings);
+        var source = "web/src/main/web/study-openings.mjs";
+        var sourceRoute = ReleaseRag.inspect(ProjectRoot.locate(), List.of(source));
+        check.same("A changed opening controller uses the opening component owner", List.of(source), sourceRoute.covered());
+        check.same("The opening controller citation selects the original audited assertions", true, sourceRoute.citations().stream()
+                .anyMatch(citation -> citation.check().contains("ChessWebOpeningStudyTest")));
         for (String name : PACKAGES.stream().sorted().toList()) {
             check.same("The guide indexes " + name, true, guide.stream().anyMatch(line -> line.contains("](" + name + "/)")));
             check.same("The documented package exists " + name, true, Files.isDirectory(root.resolve(name)));
