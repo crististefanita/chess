@@ -455,7 +455,7 @@ final class RagRouteCatalog {
                     bind(Topic.RELEASE_WORKFLOW,
                             "atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java"),
                     bind(Topic.JVM_SUITES,
-                            "docs/testing/README.md"),
+                            "docs/testing/README.md", "docs/testing/ATF_TestingStrategy.md"),
                     bind(Topic.DOCUMENTATION_INDEX,
                             "docs/README.md"),
                     bind(Topic.DOCUMENTATION_RULES,

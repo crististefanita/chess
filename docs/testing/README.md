@@ -2,38 +2,12 @@
 
 ## Overview
 
-Start with the smallest check that can observe the change. Use a platform probe when packaging, rendering or lifecycle is part of the contract.
+The [Testing strategy](ATF_TestingStrategy.md) owns level selection, acceptance and evidence. Use this index for product journeys, suite selectors and platform procedures.
 
 ### From change to evidence
 
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    accTitle: From change to evidence
-    accDescr: A change selects a JVM component or a platform probe. Each produces evidence for Extent.
-    Change["Change"] -->|selects| JVM["JVM check"]
-    Change -->|needs UI| Platform["Platform probe"]
-    JVM -->|records| Extent["Extent"]
-    Platform -->|supplies| Extent
-```
+[From change to evidence](ATF_TestingStrategy.md#from-change-to-evidence)
 
-<details>
-<summary><strong>Legend — what each route observes</strong></summary>
-
-- **JVM check** exercises a rule, state transition or adapter with controlled inputs.
-- **Platform probe** observes real Android or Web behavior. Extent imports the original receipt.
-- **Extent** shows the measured comparisons. Qualification reviews their source and scope.
-
-</details>
-
-<details>
-<summary><strong>References — source and checks</strong></summary>
-
-- [test-matrix.md](../../atf-tests/test-matrix.md)
-- [docs/testing/android](android/README.md)
-- [web/tests](../../web/tests/README.md)
-
-</details>
 
 <details>
 <summary><strong>Where to go next</strong></summary>
@@ -55,31 +29,7 @@ flowchart LR
 
 ## Choosing the Test Level
 
-Use a fixed position, one state transition or a controlled adapter input. Reserve complete games for measurements that require the final result.
-
-| Level | Use it for | Read in the evidence |
-|---|---|---|
-| Unit or JVM component | Rules, hints, replay, recovery and geometry | Expected and observed values for one contract. [JVM suites](#jvm-suites) |
-| Governance | Source/run identity, document parity and invalid receipts | The reviewed rule and the rejected counterexample. [Git baseline](#test-changes-against-a-git-baseline) |
-| Android or Web sanity | Packaging, real restart, rendering and accessibility | An original receipt and the matching capture. [UI qualification](android/ui-promotion.md) |
-| Benchmark | Transfer, paired Elo and timing | Fixed budget, independent reference and measured scope. [A/B and Elo](hard-ab-elo.md) |
-
-Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
-
-<details>
-<summary><strong>Three examples of selecting by risk</strong></summary>
-
-| Change | Smallest useful check | Platform evidence |
-|---|---|---|
-| A legal move leaves the opening line | Check that the lesson refuses it and accepts the authored move. | Use a real gesture when the adapter's input handling changes. |
-| A narrow window squeezes the replay board | Check that long explanations leave the board square unchanged. | Check one affected rendered profile when layout resources change. [Android replay](android/android-replay.md#compact-release-probe) |
-| The final review repeats a saved search | Restore the collector from stored data and verify it requests only missing work. | Use the signed probe when actual process restart or packaged provider behavior is at risk. [Android Game Review](android/apk-review.md#android-game-review-qualification) |
-
-- Opening line — `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply`.
-- Replay layout — `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare`.
-- Review restore — `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch`.
-
-</details>
+[Choosing the Test Level](ATF_TestingStrategy.md#choosing-the-test-level)
 
 ## Coverage by product journey
 
@@ -194,19 +144,7 @@ JaCoCo measures bytecode coverage. Complete games belong to replay integrity or 
 
 ## Test changes against a Git baseline
 
-Use the [test change register guide](../governance/ATF_Test_Changes_Baseline.md#reviewing-a-change) to review the protected diff, choose the smallest proof and fill in the [YAML control](test-changes.yaml).
-
-<details>
-<summary><strong>Review the change against its Git base</strong></summary>
-
-```powershell
-mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
-```
-
-</details>
-
-- Set reviewBase to the full SHA of the common ancestor chosen for review and testChangeExtent to a fresh HTML path in TMP. The test archives the decision and writes a separate Extent report for the executed methods.
-- The distribution preflight accepts the receipt for a clean Git candidate and a distinct baseline. [Preflight](../release/README.md#qualification-and-publication)
+[Test changes against a Git baseline](ATF_TestingStrategy.md#test-changes-against-a-git-baseline)
 
 ## Extent Reporting
 

@@ -99,7 +99,7 @@ class DocumentationGovernanceTest {
 
     @Test void testingAndGovernanceGuidesKeepBriefVisibleProse(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        for (String guide : List.of("docs/testing/README.md", "docs/governance/README.md")) {
+        for (String guide : List.of("docs/testing/README.md", "docs/testing/ATF_TestingStrategy.md", "docs/governance/README.md")) {
             var path = root.resolve(guide);
             check.same(guide + " follows the shared rapid-scan prose rules", List.of(),
                     visibleProseFindings(root, path, Files.readAllLines(path)));

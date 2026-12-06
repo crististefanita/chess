@@ -1,9 +1,11 @@
 package ro.atf.chess;
 
+import atf.governance.markdown.MarkdownSource;
 import atf.testkit.AtfComponentTest;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -16,6 +18,42 @@ import ro.atf.chess.release.ReleaseRag;
 @ExtendWith(ExtentAudit.class)
 class DocumentationRoutingTest {
     private static final String OWNER = "docs/governance/README.md";
+
+    private static final String STRATEGY_INDEX = "docs/testing/README.md";
+    private static final String STRATEGY_LINK = "](ATF_TestingStrategy.md)";
+    private static final String STRATEGY_OWNER = "docs/testing/ATF_TestingStrategy.md";
+    private static final String STRATEGY_MARKER = "<!-- atf-testing-strategy-owner -->";
+
+    @Test void testSelectionHasOneCanonicalOwner(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        var index = Files.readString(root.resolve(STRATEGY_INDEX));
+        var owners = new ArrayList<String>();
+        try (var guides = Files.walk(root.resolve("docs/testing"))) {
+            for (var file : guides.filter(Files::isRegularFile).filter(path -> path.toString().endsWith(".md")).toList()) {
+                if (Files.readString(file).contains(STRATEGY_MARKER)) {
+                    owners.add(root.relativize(file).toString().replace('\\', '/'));
+                }
+            }
+        }
+        check.same("The testing index leads to the sole declared strategy owner", true, validStrategyRoute(index, owners));
+    }
+
+    @Test void missingDuplicateOrMisroutedStrategyIsRejected(Checks check) {
+        String index = "[Strategy" + STRATEGY_LINK;
+        check.same("The canonical route and unique owner are accepted", true, validStrategyRoute(index, List.of(STRATEGY_OWNER)));
+        check.same("A link in a comment cannot admit the route", false,
+                validStrategyRoute("<!-- " + index + " -->", List.of(STRATEGY_OWNER)));
+        check.same("The owner is required", false, validStrategyRoute(index, List.of()));
+        check.same("A second normative document is rejected", false,
+                validStrategyRoute(index, List.of(STRATEGY_INDEX, STRATEGY_OWNER)));
+        check.same("A route to an unrelated guide is rejected", false,
+                validStrategyRoute("[Strategy](hard-progress.md)", List.of(STRATEGY_OWNER)));
+    }
+
+    private static boolean validStrategyRoute(String index, List<String> owners) {
+        return MarkdownSource.parse(index).visibleLines().stream().anyMatch(line -> line.contains(STRATEGY_LINK))
+                && owners.equals(List.of(STRATEGY_OWNER));
+    }
 
     @Test void documentEntryPointsLeadDirectlyToTheWritingOwner(Checks check) throws IOException {
         var root = ProjectRoot.locate();
