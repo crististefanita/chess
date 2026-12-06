@@ -2,42 +2,61 @@
 
 ## Overview
 
-**Play in browser** sits below the APK download link in the main README. The Web base URL opens the main menu; a direct route opens its requested screen. Progress stays local to the device. [Main README](../README.md#game)
+Open **Play in browser** from the main README for the home screen. Direct routes open their own screens. Both apps keep progress locally. [Play and download](../README.md#game)
 
 ## Contracts and checks
 
-Use one component case for the initial state, actions, and observations. Match the same outcomes before comparing rendered interfaces.
+Compare the same position, actions and expected outcome before pairing rendered captures. [Web selectors and profiles](verification.md) · [Android sanity](../docs/testing/android/sanity.md#android-sanity)
 
-- **Shared owner:** `chess-core` supplies the engine and catalog. The Android adapter writes to preferences; the Web adapter sends the same commands to the worker and stores its latest confirmed checkpoint.
-- **Component checks:** Reject stale commands and test storage write failures, upgrade progress, and saved-game compatibility with controlled inputs.
-- **UI sanity:** Keep one minimal Android or Web flow when the contract needs rendering, accessibility, or a real lifecycle event. [Test strategy](../docs/testing/README.md)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Compare APK and Web with one case
+    accDescr: The shared case fixes the expected state. Android and Web supply their own rendered observations.
+    Case["Shared case"] -->|fixes| State["Expected state"]
+    State -->|guides| APK["APK observation"]
+    State -->|guides| Web["Web observation"]
+    APK -->|supplies| Pair["Paired evidence"]
+    Web -->|supplies| Pair
+```
+
+<details>
+<summary><strong>Legend — common state and platform proof</strong></summary>
+
+- The component case covers the outcome, stale commands, write failures and upgrade cases.
+- Pair captures by position, orientation, cursor, locale and text scale. Retain the APK and served runtime identities.
+
+</details>
+
+<details>
+<summary><strong>References — fixtures and receipts</strong></summary>
+
+- [Shared board and replay](../docs/board/README.md#source-sized-replay) · [Open rendered evidence](../docs/feedback/web-parity.md)
+
+</details>
 
 | Feature | Shared contract | Evidence |
 |---|---|---|
-| Main menu | APK and the Web base URL open **Chess Lab**, with **Games**, **Study**, and **Profile** in the same order. | RO/EN labels and groups; navigation with mocked history and storage. [Menu checks](README.md#main-menu-and-pieces) |
-| Pieces and colors | Matches and Game Review share the Staunton outlines from `ChessPieceArtwork` and `BoardView` colors. | Rendering component and one move on the Web board. [Piece checks](README.md#main-menu-and-pieces) |
-| Local match | Shared engine; both colors can move, and the saved checkpoint reopens. | Castling, en passant, stalemate, promotion, draws; move, restart, resume, and move again. |
-| AI match | White, Black, or Random; Native Basic, Advanced, or Hard. The deployed Web runtime also offers Stockfish Lite: shared Hard repertoire first, then Java-validated Lite moves. The signed 0.18.0 APK includes this option. Clear **Let AI play its moves** to control both sides in the same match. | Shared checks cover selection, save/resume, book precedence, legal moves and fail-closed behavior; Native Elo remains separate. [AI reply control](README.md#ai-reply-control) |
-| Named match seats | The core names Alex, Mira, and Atlas by AI level; each adapter places the name and captures at the same top or bottom seat after flip and history navigation. | `MatchSeatParityTest`, mocked RO/EN Web labels and geometry, packaged-worker identity, then paired compact and wide rendered receipts. [Seat contract](README.md#ai-match) |
-| Captured pieces | Shared `MatchCaptures` projection selects each seat's captures and material advantage for the visible ply and board orientation. Both adapters use the same 48-unit `ChessPieceArtwork` silhouettes; Web capture icons match the APK's silhouette-only palette, outline and 82%-of-caption scale. | One recorded match fixture drives JVM, mocked DOM and packaged-worker checks for plies 13–16, flip and reload. Extent records the frame assertions; rendered parity still requires the served Web bundle and an APK receipt. [AI match](README.md#ai-match) · [Test contract](../docs/testing/README.md#analysis-in-the-ai-game) |
-| Analysis in an AI match | Setup enables the left evaluation bar and history lightbulb from the starting position; the checkpoint saves the choice. | JVM and worker compare the same ply. Real RO/EN checks verify the largest usable square, fixed board, visible controls, and replay from 1/2 with reopening at 2/2. [Contract](README.md#analysis-in-an-ai-match) · [Checks](../docs/testing/README.md#analysis-in-the-ai-game) |
-| Board orientation | **Flip board** persists in an active slot. In an archive preview the change is temporary. | Compare position and cursor before and after flipping, then orientation after reopening. [Checks](../docs/testing/README.md#board-orientation-in-a-game) |
-| Source-sized replay | Calculated and Mating lines capture the source side at opening; steps and branches retain it. Web uses fixed rows and an internal explanation scroller; APK passes measured geometry to `ReplayBoardLayout`. | Components and MCP verify source equality, no overlap and fixed controls at three profiles. Native build and layout components leave the Android visual check separate. [Contract](../docs/board/README.md#source-sized-replay) |
-| Web board size | Analysis board supplies one adaptive sizing limit for Puzzles, matches and Openings. Rails share the same width; extra text does not shrink the square again. | Compare each screen with Analysis at the same viewport and text size, then check history, replay and access to controls. [Sizing](README.md#the-board-in-puzzles-and-matches) |
-| History and continuation | Active history can replace the slot; an archived ply in Game Review starts a separate match. | Continue from Game Review on Android and Web. |
-| Saved and finished matches | `MatchStore` and `MatchArchive` keep ten entries each. ID and checkpoint bind analysis and resume position; eviction removes that entry's data. | Recover both lists after a bundle update. |
-| Game Review | A fixed board, graph, and list share the selected position. The full-width Web header places the title beside Back, as the Android header uses its leading inset. | Browser checks cover the title bounds at 130% text, graph value, row selection, and focus after **Why?**. Confirm actual NVDA speech in RO/EN separately. [Web check](README.md#screen-readers-in-game-review) |
-| Puzzles and training | Six chapters share the catalog, hints, scoring, and resumption. `QuestPayoff` supplies tactical replay and the verified threat reason. | Components and browser recover Tactics, Tactical training, and In-between move progress. [Upgrade checks](README.md#explanations-and-upgrade-progress) |
-| AI match menu | `MatchControls` defines the same actions, draw and resignation outcomes, and archive policy. | Worker checks declined offers and rejects history or stale commands. Browser checks analysis, confirmation, and result retention on reload. [Match options](README.md#ai-match-options) |
-| Openings | `OpeningLesson` shares the board and control geometry on compact and landscape profiles at 1.3× text scale. Web uses the native side-panel threshold in compact landscape. | Components bind the breakpoint and board fit; one EN/RO browser flow checks 740 × 420 without document scrolling and with a fixed square through Next/Previous. A signed-APK paired capture remains separate. [Profiles](../docs/testing/README.md#openings) |
-| Analysis board | `AnalysisEntry` binds source, ply, and orientation for both active and archived matches. Back restores the source; study keeps its own bookmark. | Shared JVM/worker cases; mock navigation, storage, and focus restoration. [Contract check](../docs/testing/README.md#analysis-board-from-a-game) |
-| Profile, language, and presentation | Local profile preserves the match name and RO/EN preference. | Verify larger text, captured pieces, material advantage, keyboard, and native accessibility equivalents. |
-
-The game guides own the product rules and platform behavior. [Matches, puzzles, and analysis](../docs/board/README.md) · [Game Review](../docs/board/game-review.md)
+| Main menu | **Chess Lab** opens with **Games**, **Study**, **Profile** in order. | RO/EN labels, groups and mocked history and storage. [Menu checks](games.md#main-menu-and-pieces) |
+| Pieces and colors | Matches and Game Review share the `ChessPieceArtwork` Staunton outlines and `BoardView` colors. | Rendering component and one Web move. [Piece checks](games.md#main-menu-and-pieces) |
+| Local match | Both sides use the shared engine. Reload restores the saved checkpoint. | Castling, en passant, promotion, stalemate and draws. Verify resume with one more move. [Local match](games.md#local-match-and-fresh-analysis) |
+| AI match | White, Black or Random. Native Basic, Advanced or Hard, or Stockfish Lite. Manual control can play both sides. | Save/resume, book precedence, Java legality and failure handling. Native Elo has its own measurement. [AI setup](games.md#ai-match) · [Stockfish contract](stockfish.md#ownership) |
+| Named match seats | A new opponent draws an unused name independently of level. Legacy saves use the level fallback. | `MatchSeatParityTest`, mocked EN/RO bounds and worker identity through flip and history. Compact and wide rendered fit still needs paired receipts. [Seat contract](games.md#ai-match) |
+| Captured pieces | `MatchCaptures` uses the displayed ply and orientation. Both adapters share the 48-unit silhouette, palette, outline and 82% caption scale. | Plies 13–16, flip and reload in JVM, mock DOM and worker. Retain the assertions and separate APK and served-Web captures for visual fit. [Capture evidence](verification.md#analysis-in-the-ai-game) |
+| Analysis in an AI match | The slot saves the option that enables the left rail and history lightbulb from the starting position. | Same ply in JVM and worker. RO/EN proof covers the usable square, visible controls, replay from 1/2 and reopening at 2/2. [Paired fixture](verification.md#native-source-sized-replay-sanity) |
+| Board orientation | Flip persists in an active slot. An archive preview uses temporary orientation. | Position and cursor through flip, orientation after reopen. [Checks](verification.md#board-orientation-in-a-game) |
+| Source-sized replay | Calculated and Mating lines keep the source square through steps and branches. | Components and MCP check three profiles, fixed controls and no overlap. Android rendering has its own receipt. [Replay contract](../docs/board/README.md#source-sized-replay) |
+| Web board size | Analysis board sets one adaptive limit for Puzzles, matches and Openings. | Compare square, rail and controls at equal viewport and text scale, including history and replay. [Geometry profiles](verification.md#shared-board-geometry) |
+| History and continuation | Active history can replace its slot. An archived ply starts a separate match. | Continue from Game Review on Android and Web with the archive preserved. [Continuation](game-review.md#continuing-from-game-review) |
+| Saved and finished matches | Ten entries each. ID and checkpoint bind analysis and resume state. Eviction removes the entry's data. | Recover both lists and checkpoints after an update. [List and archive checks](verification.md#saved-games-archive-and-continuation) |
+| Game Review | Board, graph and move list share the selected ply. The title aligns with Back. | Header at 130% text, graph value, selected row and focus after **Why?**. Record actual NVDA speech in EN/RO separately. [Accessibility probe](game-review.md#screen-readers-in-game-review) |
+| Puzzles and training | Six chapters share catalog, hints, scoring and resumption. `QuestPayoff` supplies the line and verified threat. | Recover Tactics, Tactical training and In-between move in components and the browser. [Upgrade check](study.md#explanations-and-upgrade-progress) |
+| AI match menu | `MatchControls` owns draw, resignation and archive decisions. | Worker rejects stale or history commands and checks declined draws. Browser verifies analysis, confirmation and result after reload. [Options](games.md#ai-match-options) |
+| Openings | `OpeningLesson` owns the lesson. Compact landscape follows the native side-panel threshold. | The component checks the breakpoint. EN/RO at 740 × 420 and text 130% checks a fixed square through Next and Previous, with no page scroll. A paired signed-APK capture remains separate. [Opening profiles](study.md#study-verification) |
+| Analysis board | `AnalysisEntry` binds source, ply and orientation. Back restores the source. Study keeps its own bookmark. | JVM and worker parity, mocked navigation, storage and focus return. [Contract check](../docs/testing/README.md#analysis-board-from-a-game) |
+| Profile, language, and presentation | Local profile keeps the player name and RO/EN preference. | Enlarged text, captures, material advantage, keyboard and native accessibility. [Profile and reload](games.md#ai-match) |
 
 ## Publishing the link
-
-Select the provider by purpose. Web and Android use pinned Stockfish Lite for calculated coaching and offer it as an opponent. Native Basic, Advanced and Hard remain independent options. [Provider and journals](stockfish.md) · [Published APK](../release/README.md)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -51,49 +70,43 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — source, artifact and delivery</strong></summary>
+<summary><strong>Legend — artifact and delivery identity</strong></summary>
 
-- The request identifies the static commit and its raw-tree digest. Pushes to the request on `main` and explicit dispatch select the same policy.
-- Upload hands deployment its exact artifact ID. The policy checks its name, expiry and workflow run before using Pages OIDC.
-- Compare the served bytes and verify the browser checkpoint. Keep the source revision, static commit, runtime hash and Extent receipts.
+- The request pins the static commit and tree digest. A push to `main` and manual dispatch use the same policy.
+- Deploy checks the exact artifact ID, name, expiry and workflow run before using Pages OIDC.
+- Retain the source revision, static commit, runtime hash and Extent receipts. APK evidence follows its own release gate.
 
 </details>
 
 <details>
-<summary><strong>References — publishing checks</strong></summary>
+<summary><strong>References — deployment policy and release</strong></summary>
 
-- [Pages workflow](../.github/workflows/chess-pages.yml)
-- [Deployment policy](scripts/deploy-pages.mjs)
-- [Workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+- [Pages workflow](../.github/workflows/chess-pages.yml) · [Deploy policy](scripts/deploy-pages.mjs) · [Workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+- [Web upgrade checks](verification.md#updating-the-web-bundle) · [Release process](../docs/release/README.md) · [Published APK](../release/README.md)
 
 </details>
 
-1. **Qualify the bundle.** Build in a separate external worktree. Keep the exact static tree reachable by commit or tag.
-2. **Preserve runtime URLs.** Keep prior `runtime/<SHA-256>/` directories and legacy root URLs byte for byte. Commit the new runtime, `index.html`, `.nojekyll` and the generated `.gitattributes` together. Check staged blobs against the qualified bundle. The `* -text` rule preserves those bytes.
-3. **Request publication.** Set the qualified static commit and `manifest_sha256` in [publication.request](publication.request), then push the request on `main`. Compute the digest in a POSIX shell:
-
-    ```bash
-    git ls-tree -r --full-tree "$SITE_COMMIT" | sha256sum
-    ```
-
-4. **Verify delivery.** Follow **Play in browser**, compare versioned files independently of cache, then check reload with cache, checkpoint resumption and offline play after first load.
-5. **Record and retain.** Keep the four evidence identities in the legend. Before removing temporary static branches or tags, make the static commit reachable from both permanent branches.
+| Gate | Check |
+| --- | --- |
+| Qualified bundle | Build in an external worktree. Retain older `runtime/<SHA-256>/` directories and legacy root URLs byte for byte. Commit the new runtime, `index.html`, `.nojekyll` and generated `.gitattributes` together. Check staged blobs. The `* -text` rule preserves their bytes. |
+| Pages request | Record the static commit and `manifest_sha256` in [publication.request](publication.request). Use the exact upload and deployment identities. |
+| Served bundle | Compare HTTPS bytes independently of cache. From the README game link, verify normal reload with cache, checkpoint resumption and offline play after first load. |
 
 <details>
-<summary><strong>Retain the static commit and recover a failed delivery</strong></summary>
+<summary><strong>Tree digest, retention and recovery</strong></summary>
 
-- For the generated static tree, use `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>` on each permanent branch and compare the source tree ID before and after. Merge source changes through the ordinary source workflow.
-- On a missing or ambiguous upload, inspect the run's artifact inventory. A job rerun can leave duplicate artifacts. Dispatch a fresh run on `main` with the same static commit and digest, then verify the single upload and deployed bytes.
-- A repeated error with one valid artifact calls for a compatibility check before another dispatch. Keep the failure open until deployment and byte verification pass.
-- After upload, the policy allows up to 15 seconds of backoff on transient REST lookups for the exact artifact ID. It rejects a foreign or expired receipt before requesting deployment.
-- The policy reports the validated deployment ID, last recognized provider status, elapsed milliseconds and cancellation outcome. [Policy tests](tests/publication/pages-deployment.test.mjs) · [Pages deployment API](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153)
+```bash
+git ls-tree -r --full-tree "$SITE_COMMIT" | sha256sum
+```
+
+- Keep the static commit reachable from both branches with `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>`. Verify an identical source tree before removing temporary references.
+- For a missing or ambiguous upload, inspect the artifact inventory. Dispatch a fresh run for the same commit and digest. Require one matching artifact and verify its served bytes. If one valid artifact still fails, check client compatibility. Keep the incident open until deploy and byte verification pass.
+- Transient REST lookups retry the exact ID for up to 15 seconds. Foreign or expired receipts block deploy. Keep the deployment ID, last state, elapsed time and cancellation outcome. [Policy tests](tests/publication/pages-deployment.test.mjs) · [Pages deployment API](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153)
 
 </details>
-
-[Bundle structure](README.md#web-bundle-identity) · [Test strategy](../docs/testing/README.md#updating-the-web-bundle) · [Release process](../docs/release/README.md)
 
 ## Compact boundaries and captures
 
-With enlarged text, Home reduces spacing while preserving 48 px touch targets. The Openings navigation row has a fixed height; the full text stays in the accessible button while long text is visually ellipsized. Review details locally contain visually hidden headings so only the details scroll, rather than the board or header.
-
-The compact Web probe may apply an external qualification sheet with root font at 130%, preserving every runtime file unchanged. Declare the profile and full bundle fingerprint. MCP applies the viewport to the selected tab; verify measured dimensions for every new tab. Retain the original JPEG; conversion for the PNG contract checks identical decoded pixels without resizing. Native captures retain their original bytes.
+- Preserve 48 px targets, accessible full labels and local scroll for explanations. [Web geometry profiles](verification.md#shared-board-geometry)
+- Record the measured viewport and text scale for each Browser MCP tab. Apply the 130% text sheet externally to keep runtime bytes intact. Record the full bundle fingerprint.
+- Keep original JPEG and native capture bytes. If a PNG is required, verify that conversion preserves the decoded pixels and dimensions. [Study evidence](study.md#study-verification)
