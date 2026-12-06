@@ -13,4 +13,8 @@ These guides retain the separate decisions about search order, cache, horizon an
 | Isolate a technique from Stockfish | [Stockfish lessons](hard-stockfish-lessons.md) |
 | Verify forcing moves near the horizon | [Checked forcing frontier](native-forcing-frontier.md) |
 
+- For a measured player baseline, use [Hard status](../hard-status.md).
+- For a new search change, use the matching experiment below its original budget and source identity, then apply the [transfer and paired-game protocol](../../hard-ab-elo.md).
+- Keep source-pinned findings with their original experiment. Record genuinely open acceptance in [Hard feedback](../../../feedback/hard.md).
+
 [Engine verification](../README.md)

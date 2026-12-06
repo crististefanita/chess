@@ -16,6 +16,8 @@ The register tracks the remaining differences between APK and Web.
 
 Keep revision-based transport and browser evidence collection within the Chess Web contract. Qualify changes on the owning components with the request revision and original report evidence. Report a reusable library gap to ATF J0 with the failing contract and exact library coordinate. [Chess testing](../testing/README.md)
 
+**P2 · Pages component runner.** The six direct Node deployment-policy fixtures pass. The JUnit bridge times out at 30 seconds in the recorded Windows runs, including an isolated retry. On the same source, capture launch and execution times separately and import all original TAP assertions into Extent within the existing deadline. Keep the result separate from live Pages delivery. [JUnit component](../../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Node cases](../../web/tests/publication/pages-deployment.test.mjs)
+
 ## WEB-01 · Engine and Application Contract
 
 **P1 · Chess owner.** `ChessActivity` still owns menus, history, saving and delayed replies; `WebChessGame` already consumes `ChessGameSession`. Extract the shared resumption, cancellation and delayed-result decisions from `ChessActivity` and `AnalysisActivity` into a JVM-tested owner, preserving navigation and persistence policy. [Engine and projection](../testing/README.md#engine-and-projection)

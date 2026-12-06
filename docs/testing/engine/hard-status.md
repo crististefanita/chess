@@ -26,11 +26,16 @@ flowchart LR
 
 </details>
 
-For the current three-profile baseline and its original 300-game cohort, use [current calibration](calibration/current-profile-calibration.md). The Elo table below remains the earlier, separately identified sample; it is not merged with the current cohort or a candidate Delta Elo.
+| Question | Evidence to use |
+|---|---|
+| Current rating baseline | [Three profiles, 300 games](calibration/current-profile-calibration.md) |
+| Earlier rating estimate | [72-game snapshot](#relative-elo-snapshot) |
+| Correction on the frozen catalog | [Puzzle results](#puzzle-results) |
+| Candidate promotion | [Transfer and paired gates](../../feedback/hard.md) |
 
-The baseline snapshot belongs to source **`85b1c478575d3c31065161c55aa02cffcd0e7eee`**. The recorded objective-blind replay includes the bounded queen-reply and outside-pawn corrections below; that measurement kept its curriculum, ordinary 100k→200k allowance and displayed app ratings fixed. The Elo table still belongs to the baseline, not the corrected player. Baseline calibration is independent of candidate-promotion gates: an incomplete puzzle catalog does not prevent measuring the existing player, and a rating estimate does not qualify a candidate.
+The baseline source is `85b1c478575d3c31065161c55aa02cffcd0e7eee`. The catalog replay includes the queen-reply and outside-pawn corrections on the frozen pre-curation curriculum. It retains the ordinary 100k→200k allowance and the displayed app ratings.
 
-The route/stage counts below describe the **frozen pre-curation curriculum**. The later [Pawn race](puzzles/pawn-race.md) preserves the ID/key but replaces the invalid payoff with a longer verified line. Do not present old denominators or solved-route counts as a fresh measurement of that revised dataset, or infer a playing-strength change from curation alone.
+The Elo sample measures the baseline player under its own protocol. The pawn-race recuration keeps the ID/key and replaces the invalid payoff with a longer line. Keep the original route/stage denominators with that frozen curriculum. [Revised pawn-race contract](puzzles/pawn-race.md)
 
 ## Puzzle results
 
@@ -43,13 +48,20 @@ The route/stage counts below describe the **frozen pre-curation curriculum**. Th
 | training | 95/114 | 79/114 | 275/330 |
 | intermezzo | 24/24 | 22/24 | 49/52 |
 
-Totals are **1,214/1,238** first moves, **1,188/1,238** complete canonical exercises and **2,227/2,303** stages, up by three from the original snapshot and one from the qualified queen-reply player, with zero lost stages. **50 exercises remain incomplete**; the existing all-solved goal remains FAIL. Native search receives only the position and its playing profile; the key is read after its receipt. Reference-path interventions are explicit and cannot become autonomous solutions.
+- **Full catalog.** **1,214/1,238** first moves, **1,188/1,238** complete canonical exercises and **2,227/2,303** accepted stages. That is three more stages than the original snapshot and one more than the qualified queen-reply player, with zero losses. The all-solved verdict remains **FAIL**, with **50** incomplete exercises.
+- **Mate.** All **1,000** exercises pass against every legal defense, with **2,236** native decisions, **1,236** defensive branches and **1,500** terminal mating branches. The declared-objective solver was excluded.
+- **Material.** **188/238** complete (**79.0%**) and **527/603** stages accepted. Read this separately from the **96.0%** full-catalog score.
+- **Autonomy.** Native sees the position and playing profile. Read the key after its receipt and record reference-path interventions separately.
 
-All **1,000 mating exercises** also pass against every legal defense: **2,236 native decisions**, **1,236 defensive branches** and **1,500 terminal mating branches**, within the original goal. The declared-objective solver was not used. Material exercises are weaker: **188/238 complete, 79.0%**, with **527/603** accepted stages. The easy-mate majority cannot conceal that gap behind the 96.0% global score.
+<details>
+<summary><strong>Teacher comparison and measurement controls</strong></summary>
 
-Before the queen-reply correction, against the identical preserved catalog at `ecf5291a71e49e02b846365b529dc070b4e3057a`, one choice changes with **zero gained or lost stages**. This is not a new catalog-accuracy gain. Cold Stockfish H17/H19 grades every one of the 79 unaccepted stages: **56 stable large losses**, **23 near-oracle alternatives**, and no stable large loss for the curriculum keys. **42** are first reachable large native losses without a reference intervention. Of those, 28 retain H5, nine H6, one H4 and four H7; only five consume the effective maximum allowance. Isolate score, horizon, leader confirmation and root coverage before attributing every miss to a node ceiling.
+- The comparison against the same preserved catalog at `ecf5291a71e49e02b846365b529dc070b4e3057a` changes one choice before the queen-reply correction, with **zero gained or lost stages**.
+- Cold Stockfish H17/H19 grades all 79 unaccepted stages: **56 stable large losses**, **23 near-oracle alternatives** and zero stable large losses for the curriculum keys.
+- **42** cases are first reachable large native losses without reference intervention. Of those, 28 retain H5, nine H6, one H4 and four H7. Five consume the effective maximum allowance. Check evaluation, horizon, leader confirmation and root coverage.
+- Primary teacher queries use the native initial quiet counter of zero. They preserve board, rights, en passant, full history and fullmove. The original-FEN control changes 11 numerical WDL losses and zero classifications. Composed-FEN quiet-clock support remains open.
 
-The primary teacher queries match the actual native initial quiet counter of zero while preserving the board, rights, en passant, complete history and fullmove. A separate untouched original-FEN control changes 11 numeric WDL losses and zero classifications. This assessment alignment does not repair the existing composed-FEN quiet-clock limitation.
+</details>
 
 ## Relative Elo snapshot
 

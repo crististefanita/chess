@@ -28,9 +28,11 @@ flowchart LR
 
 </details>
 
-Six copies, including the baseline, start from main `cda04af9388707b3533d5cb487e5f2ccbfa8e5f5`. The discovery set is the **26 consumed material exercises** where the baseline accepted the first key but later departed from the authored route. It is not a fresh holdout. Each copy also plays all 1,238 authored routes without receiving the solution before its actual decision.
+- **Source and allowance.** Main `cda04af9388707b3533d5cb487e5f2ccbfa8e5f5` anchors six copies. Each arm declares its own extra-node allowance below.
+- **Discovery and controls.** Use 26 already inspected material exercises where the first key held and the continuation diverged. Replay all 1,238 authored routes without supplying their solutions. Use the independent Stockfish comparisons below to classify losses.
+- **Verdict and evidence.** The five original experimental arms failed promotion. The [selective repair follow-up](hard-selective-repair.md) owns the successor's measurement. The source ledger, teacher phases and original reports are indexed at the end of this guide.
 
-No experimental opponent is promoted. First-move agreement, complete authored route, independently estimated WDL, conversion to a game result and paired Delta Elo are different outcomes. Preserving a source string does not establish good chess; neither does improving ten selected strings establish general strength.
+Read the outcomes separately: first key, complete authored route, estimated WDL, conversion and paired ΔElo.
 
 ## Separate interventions
 

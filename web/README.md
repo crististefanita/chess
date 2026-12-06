@@ -6,9 +6,13 @@ Chess Lab shares Java rules, catalogs and saved-game state between Android and t
 
 Stored opening references remain separate from live Web Stockfish searches. [Source and score conventions](../docs/board/analysis-sources.md)
 
-- [APK–Web parity matrix](parity.md) lists the shared behavior and the evidence needed on each platform.
-- [Build and verification](#build-and-verification) compares the generated Web bundle with the JVM.
-- [Feedback on Web–Android flows](../docs/feedback/web-parity.md) tracks open issues.
+| Reader need | Start here |
+|---|---|
+| Build a local bundle | [Build and verification](#build-and-verification) |
+| Check a rule or adapter | [Web verification](verification.md) · [Test packages](tests/README.md) |
+| Check a screen | [APK–Web parity matrix](parity.md) |
+| Publish qualified bytes | [Pages delivery](parity.md#publishing-the-link) |
+| Find remaining differences | [Platform feedback](../docs/feedback/web-parity.md) |
 
 <details>
 <summary><strong>Resource generation and worker portability</strong></summary>
@@ -22,9 +26,6 @@ The Web build compiles the Java 17 engine with TeaVM 0.15.0 into an ES module. T
 - The portable core uses `PortableSha256` for Hard proof IDs and Game Review checkpoint identity. It emits standard SHA-256 bytes without JCA provider discovery, preserving the existing hex and Base64 values. `PortableSha256Test` checks known vectors, padding boundaries, and parity with the JDK; `ChessWebParityPublication` compares both IDs from the compiled worker with JVM output. `TeaVmPortabilityGovernanceTest` rejects provider or class-loader lookup in production core sources. A successful Java compile is not a Web pass: build the TeaVM bundle and run `ChessWebParityPublication` before qualifying worker behavior.
 
 </details>
-
-- [Web verification](verification.md) ties the worker, Node selectors and rendered probe to their evidence.
-- [Web test packages](tests/README.md) maps each feature to the lowest relevant check.
 
 ## Shared engine and platform adapters
 
@@ -69,14 +70,37 @@ flowchart LR
 
 ## Build and verification
 
-- Run from the root of the Chess checkout in TMP using PowerShell 7, JDK 21, Maven, and Node.js. Choose `$workRoot` in a directory outside the checkout.
-- The build writes generated data, compiled output, and the `site` bundle there. For a complete local cache, add `-Offline` to the build and `-o` to Maven.
-- [Working-file location](../docs/README.md#maintenance-rules)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Local Web build and evidence
+    accDescr: The bundle feeds worker checks and rendered observations. The two routes record distinct evidence.
+    Core["Java and YAML"] -->|builds| Site["Local site"]
+    Site -->|runs worker| Parity["JVM and worker"]
+    Site -->|opens screen| Browser["Rendered probe"]
+    Parity -->|reports| Extent["Worker Extent"]
+    Browser -->|captures| Receipt["Browser evidence"]
+```
 
-Use the MCP browser for visual acceptance. The Edge command-line examples
-below document the existing optional driver; run them only when that browser
-route is permitted. Record the method actually used and keep unexecuted
-rendering checks open. JVM and worker results qualify their own contracts.
+<details>
+<summary><strong>Legend — select the evidence</strong></summary>
+
+- Run from the checkout root with PowerShell 7, JDK 21, Maven and Node.js. Put `$workRoot` outside the checkout.
+- The worker comparison uses the compiled `site`, identical positions and resources, and a fresh Extent report.
+- Use MCP for visual acceptance and record the browser method actually used. Optional Edge drivers require an approved browser route. A pending rendering check remains open.
+
+</details>
+
+<details>
+<summary><strong>References — build and checks</strong></summary>
+
+- [Build-ChessWeb.ps1](Build-ChessWeb.ps1)
+- [Worker parity](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java)
+- [Web verification](verification.md)
+
+</details>
+
+Use `-Offline` on the build and `-o` on Maven only with a complete cache. [Working files](../docs/README.md#maintenance-rules)
 
 <details>
 <summary><strong>Build and verify the local bundle</strong></summary>
