@@ -8,11 +8,11 @@ Each route owns its budget, search result and evidence. Use the linked owner for
 |---|---|
 | Native play and the adaptive reserve | [Engine and search](#engine-and-search) |
 | Repertoire and objective proofs | [Opening lessons and puzzles](#opening-lessons-and-puzzles) |
-| Native coaching, Stockfish MultiPV and Game Review | [Hints and review](#hints-and-review) |
+| Stockfish analysis and offline Native hints | [Hints and review](#hints-and-review) |
 | Stockfish audit, Elo, Extent and LangGraph | [Evidence and qualification](#evidence-and-qualification) |
 
-- **Current policy.** Hard foreground play starts with 100,000 additional nodes and can reach 200,000. [Search configuration](../../chess-core/src/main/resources/match-ai.yaml)
-- **Hint budgets.** The ordinary allowance is 200,000 nodes. Triggered forcing proof has a separate reserve of up to 5,000,000 nodes and retains its own completion status. [Proof configuration](../../chess-core/src/main/resources/coaching-proof.yaml)
+- **Current policy.** Hard foreground play starts with 100,000 additional nodes and can reach 200,000. [Search configuration](../../chess-core/src/main/resources/hard-adaptive.yaml)
+- **Hint budgets.** Ordinary Native study work has 200,000 nodes. Triggered tactical proof has a separate reserve of up to 5,000,000 nodes and its own completion status. [coaching-proof.yaml](../../chess-core/src/main/resources/coaching-proof.yaml)
 - **Displayed Elo.** Game Review reads governed release anchors. A new observational duel records relative strength with its uncertainty. [Rating anchors](../../chess-core/src/main/resources/game-review.yaml) · [Game Review](game-review.md)
 
 ## Engine and search
@@ -31,7 +31,7 @@ Position history determines legal repetition and continues to matter after a cac
 
 - **Legal continuation.** Let `L(s)` be the legal moves at state `s`. For target `q`, use `R(s,q) = { m ∈ L(s) | destination(m) = q and victim(s,m) exists }`.
 - **Frontier value.** In check, search legal evasions. Outside check, keep the maximum of the static score and the negated scores of eligible children. Terminal outcomes keep their own scores.
-- **Comparable roots.** Use the same horizon, extension mode and budget. Keep exact values and bounds distinct, and count only completed work.
+- **Comparable roots.** Use the same horizon, extension mode and budget. Separate exact scores from bounds. Count roots only after completion and charge visits from interrupted work as well.
 - **Reported line.** The score and variation come from the same search. Its nominal horizon does not include extra frontier visits. [Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Native diagnostics](../testing/native-diagnostics.md)
 
 ### Adaptive foreground budget
@@ -136,13 +136,37 @@ Derive promotion plans from the board and legal replies. Search under the curren
 
 ### Native secondary-move verification
 
-Native Hard uses a null window to test whether a secondary move can improve alpha. An improvement inside the parent window is re-searched at full width before it supplies an exact value. [Independent minimax components](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+With principal variation search enabled, a secondary move first probes a null window. A full-width search follows only when the probe improves alpha inside the current window. [Independent minimax components](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
 
-| Result | Treatment |
-|---|---|
-| Inside the full window | Keep the exact score and its own continuation. |
-| Outside the window | Keep the bound and its direction. |
-| Interrupted work | Return to the last eligible result. |
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Verifying a secondary move
+    accDescr: The null window tests whether the move can improve alpha. Only an in-window improvement gets a full-width search.
+    Move["Secondary move"] -->|probes| Narrow["Null window"]
+    Narrow -->|inside window| Full["Full-width search"]
+    Narrow -->|outside window| Bound["Typed bound"]
+    Full -->|completes| Score["Score and PV"]
+    Full -->|interrupts| Last["Last eligible result"]
+    Narrow -->|interrupts| Last
+```
+
+<details>
+<summary><strong>Legend — Verifying a secondary move</strong></summary>
+
+- A probe at or below α supplies an upper bound. A probe at or above β supplies a lower bound.
+- An improvement strictly between α and β goes through a full-width search. Keep the score, bound status and principal variation together.
+- If the iteration runs out of budget, retain the last eligible result.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [Search implementation](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java)
+- [Minimax and bound checks](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+
+</details>
 
 [Portable witnesses](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Frontier quality checks](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
 
@@ -180,31 +204,65 @@ Verify legal generation with differential components and retain the chosen root,
 
 ### Solving puzzles with a declared objective
 
-`HardQuestSolver` tests a declared mate objective against every legal defense at one, three or five plies. Material objectives require a unique key and a certified gain under the configured search. [Puzzle benchmarks](../testing/engine/puzzles/hard-puzzle-study.md)
+| Objective | Check |
+|---|---|
+| Mate in one, two or three moves | `HardQuestSolver` checks all legal defenses at horizons of 1, 3 or 5 plies. It reports budget exhaustion as a separate outcome. |
+| Material | A three-ply search requires one best line, a horizon ending and at least 200 cp of material gain. |
 
-Exhaustion returns its own result. Solver work and the extra nodes spent by the game opponent are counted separately.
+The ordinary Hard benchmark records the move before consulting the objective or key. Each route keeps its own node count and verdict. [Puzzle benchmarks](../testing/engine/puzzles/hard-puzzle-study.md)
 
 ## Hints and review
 
-The Web game and Analysis board share one source-bound Stockfish MultiPV 3 result. Retain up to three legal lines, with alternatives within 60 cp and 50 expected-score points or at the same mate distance. Tab selection reuses the recorded result. [Projection](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Provider contract](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
+Use the full FEN and move history for either route. Keep provider, options, reached depth and verified line with the result.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Product analysis and Native studies
+    accDescr: The same legal context can feed different providers. Each route keeps its own completed result.
+    Context["FEN and full history"] -->|analyzes| Lite["Stockfish Lite"]
+    Lite -->|supplies| UI["Hint, bar, review"]
+    Context -->|replays| Native["Native hint study"]
+    Native -->|validates| Audit["Native proof record"]
+```
+
+<details>
+<summary><strong>Legend — Product analysis and Native studies</strong></summary>
+
+- Calculated Web and Android analysis uses Stockfish Lite. A failed or incomplete result keeps its unavailable status.
+- The Native route below describes offline hint studies and tactical proof. Its counters and score model belong to that route.
+
+</details>
+
+<details>
+<summary><strong>References — source and checks</strong></summary>
+
+- [Stockfish coaching](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [Coaching component checks](../../atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java)
+- [Native hint audit](../testing/engine/hint-audit.md)
+
+</details>
+
+For product hints, the MultiPV projection offers up to three legal lines. Alternatives must lie within both **60 cp** and **50 WDL expected-score points**, or have the same mate distance. Changing tabs reuses the result for that context. [Projection](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Provider contract](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
 
 ### Hint exchange verification
 
-The ordinary hint allowance covers the seed, tactical exchanges and root comparison together. Read the typed limits in [the match policy](../../chess-core/src/main/resources/match-ai.yaml). The [dynamic coaching contract](#dynamic-coaching-frontier) defines its separately charged proof.
+The Native hint budget covers the seed, tactical exchanges and root comparison. The triggered proof uses its own reserve. [Match policy](../../chess-core/src/main/resources/match-ai.yaml) · [Dynamic proof](#dynamic-coaching-frontier)
 
-A shared starting position and the completed scored variation identify the hint. The preview preserves both. A static replay estimate is independent of the ranking. [Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java) · [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
+- **Scored result.** Retain the source position, completed depth, score and legal PV. [Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java)
+- **Preview.** Replay the recorded line. A static replay estimate is an auxiliary value. [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
 
 ### Selective hint comparison and move-by-move audit
 
-Keep the seed leader and at least one challenger observed at another completed horizon. Compare them on one horizon with compatible cache entries. A value inside the original window can be exact even when discarded children returned bounds.
+Keep the seed leader and at least one challenger from another completed horizon. Compare them at one depth with compatible cache entries.
 
-For a reversal at comparison depth `h`, use the latest eligible earlier even horizon.
+| If the leader changes | Verify at |
+|---|---|
+| Even depth `h` | `h − 2` |
+| Odd depth `h` | `h − 1` |
+| Confirmation incomplete in the same mode | Publish the seed at its actual depth. |
 
-- **Even `h`.** Use `h − 2`.
-- **Odd `h`.** Use `h − 1`.
-- **No completed confirmation in the same mode.** Publish the seed result at its actual depth.
-
-Assess a root using fresh free and forced oracle phases on the same position, perspective, depth and options. Grade the first reply and endpoint separately. [Audit protocol](../testing/engine/hint-audit.md) · [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+For a referee comparison, keep the same position, perspective, depth and options. Grade the root, first reply and endpoint separately. [Audit protocol](../testing/engine/hint-audit.md) · [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ### Italian credit correction and native Hard calibration
 
@@ -239,9 +297,12 @@ The extension allowance and its zero setting come from [the match policy](../../
 
 ### Scored line continuity
 
-After a selective comparison, publish the leader with the variation and depth from that comparison. A shared prefix is insufficient to substitute a variation from an earlier mode. Position identity, actual completed depth, score and total work remain attached to the result across the bulb, manual board, destination tap and preview.
+After a selective comparison, publish its own leader, variation and completed depth. Keep the following together across the bulb, manual board, destination tap and preview.
 
-Verify legal continuations and the exact cache mode before replacing a recommendation. Review and foreground play own their own evaluation routes. [Continuity components](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Evidence and scope](../testing/engine/hard-hint-study.md)
+- Exact position and cache mode.
+- Legal PV, score, completed depth and charged work.
+
+Review and foreground play retain their own evaluation routes. [Continuity components](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Evidence and scope](../testing/engine/hard-hint-study.md)
 
 ### Preference on exact score ties
 
@@ -264,7 +325,7 @@ All selected roots consume the same comparison budget and are ranked by the scor
 
 ### Dynamic coaching frontier
 
-Coaching verifies a proposed line through a separately charged proof. The public result uses a legal continuation and completed evidence at the declared horizon. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
+The Native hint study can trigger a separately charged tactical proof. An incomplete proof records its status and publishes no scored continuation. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
 
 | Input or result | Owner |
 |---|---|
@@ -297,7 +358,7 @@ If a quiet non-pawn offer is immediately captured in the proposed line, verify l
 
 ### Checks for every change
 
-Freeze the revision, effective budgets, cache, source histories and Stockfish settings before evaluating new families. Work from the smallest component or suite that covers the changed decision.
+Freeze the revision, effective budgets, cache, source histories and Stockfish settings. Select the smallest check that can observe the changed decision.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -335,33 +396,32 @@ flowchart LR
 | Playing strength | [Paired protocol and unfinished outcomes](../testing/hard-ab-elo.md#paired-games-and-elo) |
 | Diff and receipt review | [LangGraph pilot](../release/README.md#langgraph-pilot) |
 
-Run the benchmark in a clean external build with `$stockfish` pointing to the pinned Stockfish executable.
+Use a clean external build. For the fixed-position benchmark, set `$stockfish` to the pinned executable and `$report` to a new Extent path.
 
 <details>
-<summary><strong>Run the selected benchmark suite</strong></summary>
+<summary><strong>Run the fixed-position benchmark</strong></summary>
 
 ```powershell
-mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" '-Dchess.extent=target/match-ai-benchmark.html'
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=MatchAiBenchmarkTest' `
+  '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.stockfish=$stockfish" "-Dchess.extent=$report"
 ```
 
 </details>
 
-Expected score is `E = W + D/2` in permille. Compare forced roots at each common completed depth. Keep the UCI score and mate type alongside WDL when expected score saturates. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
+Expected score is `E = W + D/2` in permille. Compare forced roots at a common completed depth. Keep raw UCI score and mate type when WDL saturates. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
 
 ### Offline league
 
-| Profile | Maximum depth | Ordinary additional nodes |
-|---|---:|---:|
-| Basic | 3 | 0 |
-| Advanced | 4 | 10,000 |
-| Hard foreground | 6, with a stable leader | 100,000 base, up to 200,000 adaptively |
-| Hint | Up to 7 ordinary plies; forcing proof when triggered | 200,000 ordinary; [separate proof reserve](#dynamic-coaching-frontier) |
+| Profile | Native horizon | Additional nodes |
+|---|---|---:|
+| Basic | H2 in ordinary positions, up to H3 in elementary endings | 0 |
+| Advanced | H4 | 10,000 |
+| Hard foreground | Up to H6 with a stable leader, plus the conditional rook extension | 100,000–200,000 adaptively |
+| Hint | Offline Native reference, up to H7 ordinary | 200,000 ordinary and a separate [proof reserve](#dynamic-coaching-frontier) |
 
-- Governance requires strictly increasing depth and budget across opponent profiles. The hint uses at least Hard's configured depth and its own bounded allowance. In king-and-rook or king-and-queen endgames, all levels, the hint, and the bar use the same evaluation of the distance between the kings and the defending king's space. Tests verify conversion of the advantage into checkmate with both colors and preservation of White's perspective on the display.
+`AiLeagueBenchmarkTest` plays Basic, Advanced and Hard from the same opening prefixes with colors reversed. It reports W/D/L/U and the paired interval. Unfinished games retain their own status at the cap. [League benchmark](../../atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java)
 
-- The league protocol uses the same openings with both colors and the same
-  budgets. An unfinished game contributes an interval, and relative Elo is
-  reported with its uncertainty.
+The Native conversion tests cover elementary rook and queen endings for both colors. The product bar reports the Stockfish result from White’s perspective.
 
 #### Decision diagnostics
 
@@ -369,11 +429,11 @@ Compare legal roots under the same horizon, allowance and cache. Use cold Stockf
 
 #### External anchor results
 
-Freeze the Stockfish binary, strength setting, requested nodes and game cap before playing independent opening pairs. Report results from that anchor with the confidence interval and unfinished sensitivity.
+Freeze the Stockfish binary, strength, node request and game cap before playing opening pairs. Report the anchor-relative estimate with its paired interval and sensitivity to unfinished games.
 
-- **Current app reference.** [Original anchor fixture](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Game Review rating model](game-review.md)
+- **Displayed rating.** [Original anchor fixture](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Game Review rating model](game-review.md)
 - **Candidate strength.** [Paired calibration protocol](../testing/hard-ab-elo.md#paired-games-and-elo)
-- **Evidence selector.** `AiAnchorBenchmarkTest` replays the pinned pairs and retains the result alongside Extent.
+- **Fresh anchor run.** `AiAnchorBenchmarkTest` plays both colors against the configured Stockfish. It checks each result by replaying the recorded checkpoint and writes a new TSV with Extent. [Anchor benchmark](../../atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java)
 
 #### Live-version calibration
 
