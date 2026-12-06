@@ -162,7 +162,7 @@ Use this exception when publication has explicit approval, the signer changed, a
 - Load `J7_SIGNING_STORE` and `J7_SIGNING_PASSWORD` by dot-sourcing the signing script in the build session. An authorized replacement uses `-StartNewIdentity`, with `-ProjectIdentity` for the project record. Initialization uses the catalog for current certificate evidence; the continuity script can use an explicit baseline.
 - `signing-continuity` requires the same certificate in `UPGRADE`. A changed certificate needs `CLEAN_INSTALL`. Android does not migrate local saves across different signers. Signed distribution sanity checks the installed APK bytes and requires a device without the game package. [Certificate controls](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
 
-Use the externally staged candidate, its own Maven repository and fresh report paths. Run the signed Gradle pair with `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.
+Use the externally staged candidate, its own Maven repository and fresh report paths. Verify Android API compatibility with `-Pj7Distribution :app:assembleRelease :app:lintRelease`. Keep the lint result with the signed APK build receipt. Run `:app:assembleReleaseAndroidTest` when preparing the separate device checks.
 
 <details>
 <summary><strong>Capture the preflight identity</strong></summary>

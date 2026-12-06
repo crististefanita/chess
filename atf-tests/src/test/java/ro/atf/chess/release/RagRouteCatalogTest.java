@@ -1,6 +1,7 @@
 package ro.atf.chess.release;
 
 import atf.testkit.AtfComponentTest;
+import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,6 +30,18 @@ class RagRouteCatalogTest {
                 () -> topic.render("{} {} {}"));
         check.same("The review keeps both commands in catalog order",
                 "TestChangeReview / ReleaseGate preflight", topic.render("{} / {}"));
+    }
+
+    @Test void matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks(Checks check) {
+        var topic = RagRouteCatalog.Topic.MATCH_ARCHIVE;
+        var path = "chess-core/src/main/java/ro/atf/chess/MatchStore.java";
+        check.same("A MatchStore change reaches the archive route", true,
+                RagRouteCatalog.ROUTES.stream().anyMatch(route -> route.topic() == topic && route.matches(path)));
+        check.same("Archive recovery selects the existing JVM component and keeps lint and device checks explicit",
+                List.of("MatchListEntryTest", "MatchStoreTest", "MatchStoreRecoveryTest",
+                        "MatchArchiveTest", "MatchSlotsTest", "MainMenuLayoutTest",
+                        ":app:lintRelease", "BoardSanity -MatchMenusOnly"),
+                topic.checks());
     }
 
     @Test void ownersAndExecutableArgumentsComeFromTheSharedCatalog(Checks check) {

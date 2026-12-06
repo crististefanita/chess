@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-MATCH-ARCHIVE-RAG-LINT</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-MATCH-ARCHIVE-RAG-LINT
+    base: "60db1552e196a5c1d69dcb7c1d9f6ea722c4f5ec"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
+    contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-ANCHOR-RAG-NESTED-HEADING</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
     test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
     contract: "A changed opening component must cite the exact localized level-three package heading as well as retain unique package ownership."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-OPENING-PROVENANCE</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-OPENING-PROVENANCE
-    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
-    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
-    contract: "Keep the complete opening controller case inventory and import actual EN/RO assertions distinguishing the recorded White delta and the native Black replay estimate."
     allowDelete: false
 ```
 

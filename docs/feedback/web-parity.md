@@ -85,8 +85,6 @@ before opening the tab; this does not establish present tool availability or ren
 
 ## WEB-04 · Qualification and Publication
 
-**P1 · Android archive recovery on API 26–33.** Offline lint flags three `Stream.toList()` calls in `MatchStore.archiveOrder()` at minSdk 26. Use a compatible collection operation while preserving archive order and retry behavior. Require the MatchStore components and `lintRelease` before qualifying the next signed APK. [Archive recovery tests](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
-
 **P2 · Web upgrade continuity.** The deployed commit, catalogs and APK/Web bytes already have identified delivery receipts. Keep only the unverified upgrade journey below: saved game library, archived review and resumed ply across reload and an already open tab. [Update criterion](../testing/README.md#updating-the-web-bundle)
 
 **Closure criterion.** Start the check from **Play in browser**, below

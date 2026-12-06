@@ -141,7 +141,7 @@ final class RagEditionText {
                     "{} and {}");
             case MATCH_ARCHIVE -> new Wording(
                     "## Game and History",
-                    "{}, {}, {}, {}, {} and {}");
+                    "{}, {}, {}, {}, {}, {}, {} and {}");
             case MANUAL_ANALYSIS -> new Wording(
                     "## Analysis Board",
                     "{}, {} and {}");

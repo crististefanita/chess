@@ -3858,3 +3858,11 @@ testChanges:
     test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
     contract: "Keep the independent calibration route at its actual level-four heading, alongside manual analysis and progress."
     allowDelete: false
+
+  - id: CHESS-MATCH-ARCHIVE-RAG-LINT
+    base: "60db1552e196a5c1d69dcb7c1d9f6ea722c4f5ec"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
+    contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
+    allowDelete: false
