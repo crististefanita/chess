@@ -28,9 +28,9 @@ flowchart LR
 
 </details>
 
-The new external `veto` copy repairs training-056/091/096 while retaining all eight first-key recoveries. On all 1,238 authored routes **frozen before the training-060 curation**, it reaches **1,222 first keys and 1,193 complete routes**, versus main's **1,214 / 1,188** and the original selective copy's **1,222 / 1,190**. No accepted first key is lost. The three remaining strict route losses are the independently classified healthy alternatives in tactic-003/training-040 and the former poisoned training-060 payoff. The separate [curriculum correction](../puzzles/pawn-race.md) now closes that data defect; these frozen measurements are not silently regraded as the revised longer line.
-
-These are consumed catalog results, separate from the completed **100-pair / 200-game** candidate–main measurement below. Neither establishes every free defense or automatically promotes an engine. The runtime selector on main remains unchanged until a separate integration decision.
+- **Source and allowance.** The external `veto` copy starts from the frozen playing snapshot below and caps total extra work at 3M nodes, including confirmation.
+- **Frozen catalog.** The copy repairs training-056/091/096 and keeps all eight recovered keys. Across 1,238 routes frozen before the training-060 curation, first keys and complete routes are **1,222 / 1,193**, versus **1,214 / 1,188** on main and **1,222 / 1,190** on the first selective copy. All accepted first keys hold. The remaining strict route losses are the healthy alternatives in tactic-003 and training-040 and the former training-060 payoff. [Curriculum correction](../puzzles/pawn-race.md)
+- **Independent controls and verdict.** The teacher checks, separate source-held-out sample and 100-pair / 200-game campaign below support this experimental policy at its declared cost. Wider veto transfer and production policy integration remain open. The source-bound campaign report and ledgers are indexed at the end of this guide.
 
 ## Cause and intervention
 

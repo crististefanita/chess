@@ -2,7 +2,7 @@
 
 ## Overview
 
-The [analysis source map](analysis-sources.md) distinguishes stored opening references, Android Native coaching, live Web Stockfish analysis and persisted Game Review evidence.
+The [analysis source map](analysis-sources.md) identifies stored opening references, calculated Stockfish Lite analysis on Android and Web, and saved Game Review evidence.
 
 - **Scope.** The shared engine owns move legality. Android and Web render that position through their own adapters. [Web adapter and shared contract](../../web/README.md)
 - **Checks.** `BoardPanelLayoutTest` checks geometry, `QuestHintTest` checks hints, and `MatchActionsTest` checks game commands. `ChessWebQuestStudyTest` checks the study controls without Android.
@@ -242,13 +242,44 @@ The script covers session recovery, localized feedback and Analysis board contro
 
 ### Browse saved and finished games
 
-- **Finished games** keeps the ten most recent results in order of completion, newest first. You can reopen the board and move history for any game. If you let analysis finish, the list marks it as saved, and **📊 Game review** opens it directly. A continuation from the archive uses an empty slot and preserves the original result. When the eleventh result arrives, the oldest result and its analysis leave the archive. If the archive index is missing or damaged, reopening rebuilds the list from readable finished checkpoints. It uses recorded finish dates, with the game ID as a stable fallback for ties or unknown dates. The next successful completion commits the repaired index together with the new result. [Archive recovery checks](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From a saved or finished match to play
+    accDescr: Saved games resume in their slot. A choice from the archive opens review or a new continuation.
+    Saved["Saved games"] -->|resumes| Active["Active slot"]
+    Finished["Finished games"] -->|opens| Review["Game Review"]
+    Review -->|continues| Copy["Separate match"]
+```
 
-- **Saved games** shows only games in progress, up to ten, newest first by start time. When a game ends, it moves to **Finished games** in the same save. **New game** uses the first empty slot and can then reuse the slot of an archived game. When all slots contain active games, setup announces that the oldest saved game will be replaced. Resuming a game keeps its place in that order. For saves from earlier editions, the initial order follows slot number. If a saved game's creation order is unreadable, the list uses its slot number and keeps the original game available. [Recovery contract](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+<details>
+<summary><strong>Legend — match lists and continuation</strong></summary>
 
-- The row starts with the game number and opponent's name in **Saved games**, and with the opponent's name in **Finished games**. Below the title are the number of recorded moves and the status or result. Each move by either White or Black counts once.
+- A finished game moves from saved to finished in the same save.
+- Each list keeps up to ten entries. Active games sort by start time and results by finish time, newest first.
+- Continuing an archived position uses an available slot and preserves the original result.
 
-- The subtle label at the bottom of the row shows the local day and time. **Saved games** shows the start time, and **Finished games** shows the finish time. For older games without a date, the row shows the title and move count.
+</details>
+
+<details>
+<summary><strong>References — storage and navigation</strong></summary>
+
+- [Match storage](../../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Recovery contract](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+- [Analysis entry and review](game-review.md)
+
+</details>
+
+| Screen | What you see | What opens |
+|---|---|---|
+| Saved games | Game number, opponent, moves, status and local start time | Active match |
+| Finished games | Opponent, moves, result and local finish time | Board and history, or **📊 Game review** when saved |
+
+The row counts each move by either color. Older entries without a date keep the title and move count.
+
+- **New game.** Use the first empty slot, then an archived slot. When all slots are active, setup announces replacement of the oldest saved match. Resuming preserves its position in the list.
+- **Archive limit.** The eleventh completion evicts the oldest result and its analysis.
+- **Recovery.** An unreadable active-order value falls back to slot order. A missing or damaged archive index is rebuilt from the readable finished checkpoints, using finish dates and the match ID for ties or unknown dates. The next successful completion commits the repaired index with the new result.
 
 ### Game flow evidence
 

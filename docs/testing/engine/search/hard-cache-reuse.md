@@ -28,11 +28,19 @@ flowchart LR
 
 </details>
 
-This external child extends the typed-bound candidate with one **22,000-entry shared LRU** across a Hard decision's ordinary search and selected confirmation phases. The comparison uses identical compiled code with `hard-search-reuse.yaml` enabled or disabled; budgets, evaluator and opening repertoire stay fixed. Basic and Advanced do not use the table.
+The prototype uses one shared **22,000-entry LRU** for an ordinary Hard search and selected confirmations within the same decision. Compare the same compiled code with `hard-search-reuse.yaml` on and off at the fixed policy.
 
-The table lives for one complete decision. Its owner retains the root, full prior history, quiet clock, repetition offers and opening context. No process-global score bank, cross-game lookup or reuse after the next played move is implemented. Those require separate history and mate-distance normalization contracts.
+| Contract | Retained evidence |
+|---|---|
+| Lifetime | One Hard decision |
+| Owner | Root, history, quiet clock, repetition and opening context |
+| Key | Position, rights and en passant, depth, mate distance, objective, extensions and frontier |
+| Entry | `EXACT`, `LOWER` or `UPPER` |
+| Work | Every visited hit counts toward the inherited ceiling |
 
-Entries retain EXACT, LOWER or UPPER information. A bound may answer only a sufficient requested window; it never becomes an exact score or a displayed replacement PV. Keys preserve position/rights/en passant, remaining depth, mate distance, objective, extension flags and the ordinary versus forcing frontier. Incomplete frames publish no result; completed child frames may remain usable. Every visited cache hit is still charged as a visit, and all confirmation work remains within the inherited declared extra-node ceiling.
+- **Comparison.** Keep budget, evaluation and repertoire fixed. Basic and Advanced stay independent of this table.
+- **Window.** Reuse a bound only when it answers the requested window. The displayed PV requires its own evidence.
+- **Interrupted search.** Completed children can remain usable. Admit only complete frames. Reuse across positions or games would require separate history and mate-distance normalization.
 
 The source references are Stockfish 19's [transposition contract](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/tt.h) and [search implementation](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp). Their ideas motivate the experiment; their pruning constants and deeper-horizon values are not copied as certified Chess Lab answers.
 

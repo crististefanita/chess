@@ -68,7 +68,7 @@ The **historical 0.18.0 refresh** is retained separately under `SAH_STUDY_ROOT/.
 
 ### Current 0.18.1 source run
 
-The 0.18.1 cohort is a pinned reference. Use the current test selectors above to produce a fresh result.
+The 0.18.1 cohort is a pinned reference selected by the source commit below. Replay its original receipts to recover the observed values. When the playing sources change, freeze a new cohort before using those values as current performance.
 
 <details>
 <summary><strong>Pinned cohort and follow-up checks</strong></summary>

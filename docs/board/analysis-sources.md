@@ -2,9 +2,9 @@
 
 ## Required coaching contract
 
-The requested destination is **Stockfish Lite** for every calculated hint, evaluation bar, comparison and interim/final review, on Android, hosted Web and localhost. This applies in AI games, the manual board and openings. Opponent difficulty cannot weaken or replace the coaching provider. No missing result may silently select Native analysis. [Route matrix, incomplete work and delivery owner](../feedback/stockfish-web.md)
+Use **Stockfish Lite** for on-demand hints, the evaluation bar, comparisons and intermediate or final Game Review across Android and Web, including localhost. The selected opponent level and coaching provider are independent. If the result is missing, display the unavailable state and preserve the provider. [Implementation and acceptance](../feedback/stockfish-web.md)
 
-The following table describes the Lite candidate and the separate stored-reference paths. Catalog solutions and deterministic rule checking retain their provenance; any calculated explanatory coaching line still belongs to Stockfish. A longer PV is not a completed depth, an exhaustive proof or an Elo gain. [Measurement protocol](../testing/hard-ab-elo.md)
+Keep the provenance of stored opening measurements, catalog solutions and calculated coaching explicit. [Measurement protocol](../testing/hard-ab-elo.md)
 
 ## Scope
 
@@ -19,7 +19,7 @@ Chess Lab consumes measured Stockfish 19 references in **Openings**. The APK and
 | Documented theory paths | [OpeningTheory](../../chess-core/src/main/java/ro/atf/chess/OpeningTheory.java) | Up to three authored or ECO continuations in catalog order, without a claim that each is engine-best. |
 | AI-game and manual-board hint | [MatchHint](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) validates the provider result | Web and Android use their pinned Stockfish Lite transports. Opponent difficulty never weakens the coaching engine. Only close alternatives are offered. |
 | Intermediate and final game review | [GameReview](../../chess-core/src/main/java/ro/atf/chess/GameReview.java) validates best/played comparisons | Native [ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/ReviewJournal.java) is distinct from external Stockfish evidence. Android migration must preserve provider-bound journals; aggregation requires complete same-provider samples. |
-| Board-to-board estimate inside legacy replay | [HintPreview](../../chess-core/src/main/java/ro/atf/chess/HintPreview.java) | A static material/position delta is not a Stockfish measurement. If retained as an auxiliary value, it must be labelled separately and never substitute for the provider's evaluation or add an unscored PV suffix. |
+| Static estimate in cached Web replay | [HintPreview](../../chess-core/src/main/java/ro/atf/chess/HintPreview.java) | Separately labelled endpoint comparison from the source side to move. The recorded Stockfish delta remains a White score. |
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -56,15 +56,40 @@ flowchart LR
 - **Vertical advantage bar:** the shared Java `MatchEvaluation.whiteShare()` maps the measured White score `cp` to `0.5 + 0.5 × cp / (400 + |cp|)`. Equal play stays at 50%; +1, +3 and +8 pawns occupy about 60%, 71% and 83%. Every finite centipawn score leaves the other segment visible. Mate estimates and final results retain their endpoints; draws stay centered. Web and Android use the same projection in games, openings and the analysis board. Orientation only reverses the track direction. This display scale is not WDL or a calibrated probability; raw CP, mate distance, WDL, legal PV and provider evidence remain intact for review and grading. [Executable scale and adapter contracts](../../atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java)
 
 - **Reference score:** White centipawns at the recorded search horizon. **Ref. Δ** is the current exact-prefix score minus its parent-prefix score. Orientation does not change its sign.
-- **Replay estimate:** static endpoint minus static starting value, from the side to move at the replay source. This is a different calculation from Ref. Δ; a black-to-move source also uses a different perspective. The two values must not be presented as the same Stockfish measurement.
+- **Replay estimate:** static endpoint minus starting value, from the side to move at the replay source. Cached Web replay shows its perspective beside the values and names the reference engine separately. Live calculated replay uses the external observation. [Audited Web component](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java)
 - **Game Review:** legacy native same-horizon scores become per-mille loss, grades and accuracy under [game-review.yaml](../../chess-core/src/main/resources/game-review.yaml). External reviews retain Stockfish WDL at a common completed depth; the same contract is required for the Android migration. An eligible result can add a rating estimate under its existing opponent policy; changing the analyzer does not recalibrate an opponent.
 - **Search evidence:** PV length, completed depth and selective depth are different quantities. Record actual nodes/time and the requested cap separately. A depth-16 reference or a longer PV is neither a human Elo measurement nor a proof of every future defense; free/played comparisons require the same context, provider and completed horizon.
 
 ## Selectable lines
 
-The agreed interface offers **at most three selectable lines**. Two or three alternatives show their selectors; one line needs no selector row. Web accepts only a complete exact MultiPV batch at one finished depth; if a deeper search is interrupted partway through, it retains the latest complete batch. It never combines ranks across depths. Close alternatives are filtered after that batch is selected, so the interface shows three when three meet the thresholds and fewer when the others are materially worse. When shown, all selectors stay in one row and share the available width; long labels truncate visually while retaining their full accessible name and a 48 CSS px Web or 48 dp native target height. A tab changes only the replay branch. Each branch keeps its own ply while the dialog is open, and closing returns to the unchanged source position. Native HintPreviewDialog has three stable branch IDs; reference loading rejects a fourth line before projection.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From a completed search to a replay branch
+    accDescr: One complete MultiPV batch supplies the close alternatives. The selected branch keeps its own cursor.
+    Batch["Complete MultiPV"] -->|filters| Close["Close scores"]
+    Close -->|offers| Tabs["Up to three lines"]
+    Tabs -->|opens| Replay["Branch cursor"]
+```
 
-[HintSelectableLinesComponentTest](../../atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java) checks real catalog frames, one/two/three-line fixtures and the fourth-line negative. The Web DOM component cases exercise every selector in RO/EN, preserved cursors, Back/Next and one completed analysis request. These components do not certify pixel rendering.
+<details>
+<summary><strong>Legend — batch, selectors and return</strong></summary>
+
+- Web uses the latest complete exact batch at one finished depth. On interruption it keeps that batch and then filters close alternatives.
+- Show a selector row for two or three lines. Keep one row with visual truncation, full accessible names and targets 48 CSS px on Web or 48 dp on Android.
+- Switching branches preserves independent plies. Closing restores the source position. The Android dialog has three stable branch IDs and the reference loader rejects a fourth line.
+
+</details>
+
+<details>
+<summary><strong>References — selection and replay checks</strong></summary>
+
+- [Stockfish broker](../../web/src/main/web/stockfish-broker.mjs)
+- [HintSelectableLinesComponentTest](../../atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java)
+
+</details>
+
+Web DOM components exercise each RO/EN selector, retained cursors, Back/Next and one completed analysis request. Rendering requires separate evidence.
 
 ## Evidence and updates
 

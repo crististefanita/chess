@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-GOVKIT-TABLE-FIT-PIN</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-GOVKIT-TABLE-FIT-PIN
-    base: "be82982ace382e0745affb77d783af81128dcc2f"
-    from: pom.xml
-    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
-    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
-    contract: "Verify the pinned Governance Kit coordinate and its test and release-tool scopes. Reject mismatched POM and loaded archive identities."
+  - id: CHESS-WEB-PACKAGES-RAG-HEADING
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
+    contract: "A changed opening component must cite the exact localized level-three package heading as well as retain unique package ownership."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-PUZZLE-PUBLICATION-TABLE</strong></summary>
+<summary><strong>CHESS-OPENING-PROVENANCE</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-PUZZLE-PUBLICATION-TABLE
-    base: "be82982ace382e0745affb77d783af81128dcc2f"
-    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
-    test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
-    contract: "Use the shared visible-run check on the compact verdict table, retain its two columns and keep both runnable selectors outside it."
+  - id: CHESS-OPENING-PROVENANCE
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Keep the complete opening controller case inventory and import actual EN/RO assertions distinguishing the recorded White delta and the native Black replay estimate."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-RAG-PUZZLE-LEAGUE-HEADINGS</strong></summary>
+<summary><strong>CHESS-NODE-EXECUTABLE-REGRESSION</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-RAG-PUZZLE-LEAGUE-HEADINGS
-    base: "71221852c4d0ef123af899ed059ccfcb2b9c64a8"
-    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
-    test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
-    contract: "Verify that declared puzzles, the offline league and anchor inputs cite their exact localized headings at the documented nesting levels."
+  - id: CHESS-NODE-EXECUTABLE-REGRESSION
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Verify the configured executable path with spaces without changing the existing command and environment defaults."
     allowDelete: false
 ```
 

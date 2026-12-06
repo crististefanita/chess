@@ -42,11 +42,9 @@ Three mechanisms were tested separately, each starting from the same main. They 
 | A2 | King-pin identification with bit masks | −2.01% | −1.98% | Criterion fails | Not qualified for speed. |
 | A3 | Exact key packing from occupied-square bits | **−15.51%** | **−15.81%** | **4/4** | Initial qualification on the measured set. |
 
-For A3, aggregate elapsed time falls 16.46% in all four forks. Allocations remain effectively unchanged, +0.014%; this is not a memory-reduction claim. Each probe uses four fresh serial JVMs, 64 warmup and 64 measured observations, with alternating order. Builds and the Stockfish oracle do not run during timing. These are JVM results on one host and four timing contexts, not Android performance qualification or Elo gain.
-
-The parent profile identified search-key construction as the first Native frame in 93 of 501 CPU samples. A3 avoids packing zero to 62 empty squares: it visits `occupied` with `Long.numberOfTrailingZeros` and `bits &= bits - 1`. The four key words remain exact, without probabilistic hashing or omitted state. Turn, castling and en passant remain included. This is a refactor, not a playing policy.
-
-`SearchKeyPackingTest` independently compares previous packing across all 64 squares, more than 1,800 states, promotions, captures and special rights. Focused suites retain the independent legality oracle, perft, cache/PVS and Stockfish frontier. Native parity compares the chosen move, every ordered PV, depth, full state and original counter; equal node counts alone are insufficient.
+- **Measured cost.** A3 elapsed time falls **16.46%** in all four forks. Allocation changes by **+0.014%**. Each probe uses four fresh serial JVMs, 64 warmups and 64 measured observations in alternating order. Build and Stockfish work are outside timing. The result covers this host and these four JVM contexts.
+- **Mechanism.** The parent profile locates search-key construction in 93 of 501 CPU samples. A3 skips packing zero to 62 empty squares by iterating `occupied` with `Long.numberOfTrailingZeros` and `bits &= bits - 1`. The four exact words retain turn, castling and en passant.
+- **Parity.** `SearchKeyPackingTest` compares the former packing on all 64 squares across more than 1,800 states, including promotions, captures and special rights. Native parity includes the move, ordered PVs, depth, full state and original counter. Focused suites cover the legality oracle, perft, cache/PVS and the Stockfish frontier.
 
 ## A3 confirmation
 

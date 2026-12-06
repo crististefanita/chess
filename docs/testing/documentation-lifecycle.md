@@ -4,34 +4,49 @@
 
 ## Purpose and authority
 
-Use the live source to identify behavior, one owner document to state its contract, an executable guard to test it, and original evidence to record an execution. A generated report, a translated outline or an advisory RAG citation cannot replace another link in that chain.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From source behavior to execution evidence
+    accDescr: An owner records the behavior. Tests verify the contract and emit evidence. RAG points to guidance.
+    Source["Live source"] -->|defines| Owner["Owner guide"]
+    Rag["Advisory RAG"] -->|cites| Owner
+    Owner -->|names| Guard["Executable check"]
+    Guard -->|records| Evidence["Original receipt"]
+```
 
-| Information | Owner | Review question |
-|---|---|---|
-| Product entry and downloads | Project README | Can a user find the current game without internal test noise? |
-| Stable behavior and boundaries | Architecture, board or release guide | Which source and guard implement the contract? |
-| Unmet acceptance | Domain feedback | What still fails, who owns it and which observation closes it? |
-| Execution and rejected experiments | Portable project fixture or release evidence | Which source, settings, assertions and limitations support this verdict? |
+<details>
+<summary><strong>Legend — who owns each claim</strong></summary>
+
+- The main README owns access and downloads. Stable behavior belongs in the architecture, board or release guide.
+- Domain feedback keeps the open acceptance criterion and its owner.
+- A project fixture or edition dossier keeps the original execution, including a rejected experiment where it explains the verdict.
+
+</details>
+
+<details>
+<summary><strong>References — ownership and evidence</strong></summary>
+
+- [Documentation governance](../governance/README.md)
+- [Release procedure](../release/README.md)
+- [RAG route catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java)
+
+</details>
 
 ## Feedback lifecycle
 
-Before removing a ToDo, compare the live source, owner test and technical guide. Retain unmet criteria and partial acceptance. Move only reusable behavior to its normative owner; retain original evidence in its identified collection. A completed checklist or closed-status receipt does not remain an active backlog item.
+1. Compare the live source, the owner test and the technical guide.
+2. Keep unmet criteria and partial acceptance in active feedback. Move confirmed reusable behavior into its owner. Remove completed checklist entries and archive the original receipts.
+3. Put case IDs, lines, node counts and verdicts in the owning test data. From open feedback, link the executable case and keep the procedure reusable. [Native diagnostics](native-diagnostics.md)
 
-The consumer-local [FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java) adapts J0's lifecycle practice. It rejects explicit completed statuses/checklists in both languages and keeps source-line diagnostics. It preserves open failures and fenced examples. It does not determine whether an engine or UI defect was actually repaired.
-
-Keep the [Native diagnostic procedure](native-diagnostics.md) independent of any run. Put case IDs, raw lines, node counts and verdicts in the owning test data. Link to that test from an open acceptance criterion.
+[FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java) rejects explicit closed statuses and completed checklists in EN and RO. It preserves open failures, fenced examples and source-line diagnostics. Reproduce the behavior to establish closure.
 
 ## Hard and RAG authority
 
-Known Hard source/policy changes must cite [current priorities](../feedback/hard.md), component/transfer admission and paired Elo from the [measurement protocol](hard-ab-elo.md). Generic board checks alone are insufficient planning. [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java) covers real paths, deduplication, source hashes and missing-owner negatives.
-
-RAG remains advisory: it selects guidance, not a passed test or a promoted engine. Separate move correctness, work savings, puzzle-route acceptance, independent transfer and measured Delta Elo. Preserve the actual runtime selector and Basic/Advanced parity. No new qualifying games means NOT_MEASURED; neither a wider budget nor Stockfish's rating supplies Native Elo.
-
-Localized non-Markdown metadata also requires the EN/RO check, including Java guidance and the translated test-change registry. RAG reuses the pair gate's own localized-file inventory. [RagLocaleGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java) preserves that obligation even when a file has no reviewed advisory route; ordinary shared code does not become translated code.
-
-The shared RAG catalog owns selectors, document paths and ordered verification identifiers. Edition text supplies headings and prose with one placeholder for each identifier. Pair verification checks the bytes of the catalog and retriever in both branches. The locale checks reject missing placeholders and test that a changed owner or command breaks the pair. [Catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java) · [Catalog tests](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
-
-The optional [LangGraph pilot](../../release-tools/README.md#langgraph-pilot) reviews the exact JVM selection and original Surefire receipts. Qualification governs APK and platform evidence. A planning result leaves open criteria with their owners.
+- **Hard selection.** Cite current priorities, component and transfer admission, and paired Elo before generic board guidance. Preserve the actual runtime selector and Basic/Advanced parity. [Hard feedback](../feedback/hard.md) · [Measurement protocol](hard-ab-elo.md) · [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java)
+- **Separate verdicts.** Track move correctness, work saved, puzzle-route acceptance, independent transfer and measured Elo separately. Report `NOT_MEASURED` until qualified games supply Native Elo evidence.
+- **EN/RO.** The shared catalog owns paths, selectors and ordered verification IDs. Edition text owns headings and localized prose. Pair review compares catalog and retriever bytes and includes localized Java guidance and the test-change registry, even for an unmapped advisory route. [Locale checks](../../atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java) · [Catalog tests](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
+- **Advisory evidence.** The optional LangGraph pilot compares the exact JVM plan and original Surefire receipts. APK and platform qualification use their own gates. [LangGraph pilot](../../release-tools/README.md#langgraph-pilot)
 
 ## Evidence storage and archived paths
 

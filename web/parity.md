@@ -37,61 +37,59 @@ The game guides own the product rules and platform behavior. [Matches, puzzles, 
 
 ## Publishing the link
 
-Web coaching and the optional Web opponent use the pinned Stockfish Lite engine. Android coaching and the optional opponent use the pinned Lite process in the signed 0.18.0 APK. Native Basic, Advanced and Hard remain independent options. Legal moves, catalogs and ledger contracts remain shared; analysis scores and search lines are explicitly provider-specific. Existing native reviews remain readable and are recalculated only on request. [Source, journals and qualification](stockfish.md)
+Select the provider by purpose. Web and Android use pinned Stockfish Lite for calculated coaching and offer it as an opponent. Native Basic, Advanced and Hard remain independent options. [Provider and journals](stockfish.md) · [Published APK](../release/README.md)
 
-1. Build and qualify the bundle in TMP. Keep the exact static tree reachable from an immutable commit or tag; use a separate worktree for the staging files.
-2. Preserve previously published `runtime/<SHA-256>/` directories byte for byte and the legacy root URLs used by older open tabs. Include the new runtime directory, `index.html`, `.nojekyll` and the generated `.gitattributes` in the same commit. The `* -text` rule prevents Git from changing qualified bytes; compare staged blobs with the measured bundle before publication.
-3. Put the qualified static commit and raw-tree digest in [the publication request](publication.request), then push that file on `main`. Only a change to this file triggers the [Pages workflow](../.github/workflows/chess-pages.yml); it validates the two identities before downloading the static tree. Manual dispatch with the same values remains available. The documentation branch `main_RO` never deploys.
-    Compute `manifest_sha256` from the exact static commit. In a POSIX shell run:
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Publish a qualified Web tree
+    accDescr: The request pins the static tree. Pages validates the upload and serves the qualified bytes.
+    Tree["Static tree"] -->|pins| Request["Request on main"]
+    Request -->|triggers| Upload["Pages upload"]
+    Upload -->|passes ID| Deploy["Pages deploy"]
+    Deploy -->|serves| Proof["Verified bytes"]
+```
+
+<details>
+<summary><strong>Legend — source, artifact and delivery</strong></summary>
+
+- The request identifies the static commit and its raw-tree digest. Pushes to the request on `main` and explicit dispatch select the same policy.
+- Upload hands deployment its exact artifact ID. The policy checks its name, expiry and workflow run before using Pages OIDC.
+- Compare the served bytes and verify the browser checkpoint. Keep the source revision, static commit, runtime hash and Extent receipts.
+
+</details>
+
+<details>
+<summary><strong>References — publishing checks</strong></summary>
+
+- [Pages workflow](../.github/workflows/chess-pages.yml)
+- [Deployment policy](scripts/deploy-pages.mjs)
+- [Workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+
+</details>
+
+1. **Qualify the bundle.** Build in a separate external worktree. Keep the exact static tree reachable by commit or tag.
+2. **Preserve runtime URLs.** Keep prior `runtime/<SHA-256>/` directories and legacy root URLs byte for byte. Commit the new runtime, `index.html`, `.nojekyll` and the generated `.gitattributes` together. Check staged blobs against the qualified bundle. The `* -text` rule preserves those bytes.
+3. **Request publication.** Set the qualified static commit and `manifest_sha256` in [publication.request](publication.request), then push the request on `main`. Compute the digest in a POSIX shell:
 
     ```bash
     git ls-tree -r --full-tree "$SITE_COMMIT" | sha256sum
     ```
 
-   Before removing temporary static branches or tags, retain the qualified static
-   commit in both `main` and `main_RO` history. For this generated tree only, use
-   `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>`
-   and require the source tree ID to be identical before and after the merge.
-   Source changes still require an ordinary merge. The publication request keeps
-   the same static SHA and manifest; no special publication branch or tag is
-   required once both remote primary branches retain that ancestry.
+4. **Verify delivery.** Follow **Play in browser**, compare versioned files independently of cache, then check reload with cache, checkpoint resumption and offline play after first load.
+5. **Record and retain.** Keep the four evidence identities in the legend. Before removing temporary static branches or tags, make the static commit reachable from both permanent branches.
 
-4. Open **Play in browser**. Verify the declared versioned files and reload with the cache intact. Check checkpoint resumption and offline play after the first load; an open tab may keep the previous runtime until it reloads.
-5. Record the source revision, deployed static commit, runtime hash, and Extent receipts. Verify the served bytes independently of the browser cache.
+<details>
+<summary><strong>Retain the static commit and recover a failed delivery</strong></summary>
 
-If upload succeeds but deployment cannot find `github-pages`, inspect the run's
-artifact inventory first. This workflow combines upload and deployment in one
-job: rerunning that job can create a second same-named artifact. The official
-[artifact selector](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L72-L82)
-rejects both an empty list and an ambiguous list.
+- For the generated static tree, use `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>` on each permanent branch and compare the source tree ID before and after. Merge source changes through the ordinary source workflow.
+- On a missing or ambiguous upload, inspect the run's artifact inventory. A job rerun can leave duplicate artifacts. Dispatch a fresh run on `main` with the same static commit and digest, then verify the single upload and deployed bytes.
+- A repeated error with one valid artifact calls for a compatibility check before another dispatch. Keep the failure open until deployment and byte verification pass.
+- The policy reports the validated deployment ID, last recognized provider status, elapsed milliseconds and cancellation outcome. [Policy tests](tests/publication/pages-deployment.test.mjs) · [Pages deployment API](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153)
 
-Keep the validated static commit and digest unchanged and start a fresh manual
-workflow dispatch on `main` with those exact inputs. This creates an isolated run
-without changing or rebuilding the qualified product. Confirm one artifact and
-a successful deployment, then verify the served bytes and browser behavior.
-Treat a failed fresh attempt or a byte mismatch as an open publication failure.
-If a fresh run repeats the error while the artifact inventory contains exactly
-one completed upload, inspect uploader/deployer compatibility before another
-attempt. The current pipeline preserves the upload's exact artifact ID, validates
-its name, expiry and current run through REST, then uses OIDC with the official
-[Pages deployment API](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153).
-It does not rediscover the receipt through the runtime-scoped artifact list.
-Pinned upload-pages-artifact 5.0.0 preserves the qualified .nojekyll. Pinned
-github-script 8 invokes the same [deployment policy](scripts/deploy-pages.mjs)
-on push and dispatch. The [workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
-checks the upload wiring and consumes the native Node assertions. The policy
-has direct [unit cases](tests/publication/pages-deployment.test.mjs) for success, failure and
-timeout. After creation, failure reports include the validated deployment ID,
-last recognized provider status, elapsed milliseconds and cancellation outcome.
-Provider payloads and OIDC stay out of those diagnostics.
-Keep the static commit and tree digest unchanged
-when repairing delivery. A client-version update alone did not resolve the
-runtime-list failure in the 2026-11-26 study; only confirmed deployment and served
-bytes can close publication.
+</details>
 
-[Bundle structure](README.md#web-bundle-identity) ·
-[Test strategy](../docs/testing/README.md#updating-the-web-bundle) ·
-[Release process](../docs/release/README.md)
+[Bundle structure](README.md#web-bundle-identity) · [Test strategy](../docs/testing/README.md#updating-the-web-bundle) · [Release process](../docs/release/README.md)
 
 ## Compact boundaries and captures
 

@@ -3794,3 +3794,59 @@ testChanges:
     test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
     contract: "Check the selected Governance Kit pair, source seal and loaded archive."
     allowDelete: false
+
+  - id: CHESS-TAP-COMPLETE
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java
+    test: ro.atf.chess.audit.node.NodeTapReceiptTest#rejectsIncompleteOrContradictoryTapVerdicts
+    contract: "Accept only a complete native TAP plan with exactly one successful verdict per declared case and the original assertions."
+    allowDelete: false
+
+  - id: CHESS-TAP-COMPLETE-REGRESSION
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java
+    test: ro.atf.chess.audit.node.NodeTapReceiptTest#rejectsIncompleteOrContradictoryTapVerdicts
+    contract: "Reject truncated, contradictory or repeated case verdicts, including a bailout after the last success."
+    allowDelete: false
+
+  - id: CHESS-TAP-STOCKFISH-PROOF
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#refusesForeignEmptyAndReplacedReceipts
+    contract: "Keep the Stockfish foreign, empty and duplicate receipt negatives within a complete TAP plan."
+    allowDelete: false
+
+  - id: CHESS-NODE-EXECUTABLE
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRun.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Keep the existing Node default and preserve an explicit executable path as one argument alongside ordered scripts and original TAP identity."
+    allowDelete: false
+
+  - id: CHESS-NODE-EXECUTABLE-REGRESSION
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Verify the configured executable path with spaces without changing the existing command and environment defaults."
+    allowDelete: false
+
+  - id: CHESS-OPENING-PROVENANCE
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Keep the complete opening controller case inventory and import actual EN/RO assertions distinguishing the recorded White delta and the native Black replay estimate."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-RAG-HEADING
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
+    contract: "A changed opening component must cite the exact localized level-three package heading as well as retain unique package ownership."
+    allowDelete: false

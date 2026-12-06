@@ -222,6 +222,10 @@ For private access, read the English README with an authenticated account, match
 
 Use a build receipt and the schema-2 plan to bind the ordered JVM checks to the committed diff. Record `SEPARATE_CHECK` evidence with its own owner and resolve `NEEDS_REVIEW` paths. `--index` and `--evidence` reconcile the original Surefire results. [Plan and receipt commands](../../release-tools/README.md#advisory-evidence)
 
+- **Web.** Keep the runtime identity with the viewport, locale, observed labels and assertions.
+- **APK.** Store the downloaded hash, signer, source commit and resource inspection together. Keep the visual or installation check pending until it runs on those exact bytes.
+- **Elo.** Retain the source-bound cohort, anchor settings, unfinished games and confidence interval. A new performance claim requires a new qualified measurement or a verified replay of the exact source. [Calibration](../testing/engine/calibration/current-profile-calibration.md)
+
 CLI output and errors use UTF-8. Keep that encoding when saving the advisory output and retain the original native files. [Process contract](../../release-tools/README.md#build-and-commands)
 
 <details>
