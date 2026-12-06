@@ -6,7 +6,7 @@ This backlog keeps unmet criteria. Native Hard strength is the first development
 
 The [board guide](../board/README.md) owns product behavior. [Stockfish Lite](stockfish-web.md) owns calculated coaching and [platform parity](web-parity.md) owns rendered/lifecycle acceptance. Historical Native hint failures do not become Stockfish failures after changing the teacher. Use the [opening flow evidence](../board/openings.md#opening-flow-evidence) to diagnose lesson hints and replay at JVM level.
 
-The [Pages runner investigation](web-parity.md#web-transport-and-evidence) tracks the component deadline separately from the live deployment.
+Find outstanding browser captures and platform acceptance under [Web evidence](web-parity.md#web-transport-and-evidence).
 
 ## Product verification priorities
 

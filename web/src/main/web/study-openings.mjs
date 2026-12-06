@@ -24,7 +24,7 @@ const vocabulary = {
     balanced: 'Balanced', stalemate: 'Draw · Stalemate', line: 'View line',
     depth: count => 'Compared at depth ' + count,
     reference: (score, delta) => score + ' · Ref. Δ ' + delta,
-    estimate: side => 'Positional estimate for ' + side,
+    estimate: side => 'Native static estimate for ' + side,
     difference: (start, end, change) => start + ' → ' + end + ' · Change ' + change,
     netMaterial: (notation, kind, gain) => notation + ' captures the ' + kind + ' · Material gain ' + gain,
     mateBy: (notation, kind, against) => (against ? 'The other side mates' : 'Checkmate') + ' · ' + kind + ' · ' + notation,
@@ -52,7 +52,7 @@ const vocabulary = {
     balanced: 'Echilibru', stalemate: 'Remiză · Pat', line: 'Vezi linia',
     depth: count => 'Comparație la adâncimea ' + count,
     reference: (score, delta) => score + ' · Ref. Δ ' + delta,
-    estimate: side => 'Estimare pozițională pentru ' + side.toLowerCase(),
+    estimate: side => 'Estimare statică nativă pentru ' + side.toLowerCase(),
     difference: (start, end, change) => start + ' → ' + end + ' · Diferență ' + change,
     netMaterial: (notation, kind, gain) => notation + ' capturează ' + kind + ' · Câștig de material ' + gain,
     mateBy: (notation, kind, against) => (against ? 'Adversarul dă mat' : 'Șah mat') + ' · ' + kind + ' · ' + notation,
@@ -603,9 +603,11 @@ export function createOpeningStudy({ root, locale, call, home, board }) {
     row.setAttribute('data-chess-navigation', '');
     const choices = element('div', null, 'opening-dialog-actions');
     choices.setAttribute('data-chess-lines', '');
-    const depth = element('p');
+    const reference = analysis.reference;
+    const source = reference?.engine ?? stockfishLabel(analysis.evaluation?.engine);
+    const depth = element('p', null, 'opening-replay-source');
     const evidence = element('p');
-    const estimates = element('p');
+    const estimates = element('p', null, 'opening-replay-estimate');
     const jump = button(null, () => {
       const location = openingComparisonJump(alternatives, alternatives[branch].decisive);
       if (!location) return;
@@ -639,19 +641,21 @@ export function createOpeningStudy({ root, locale, call, home, board }) {
         text: ply + ' / ' + (current.frames.length - 1) + ' · ' + (last && proof.addedDefense ? text.checkedReply(played) : played) });
       earlier.disabled = ply === 0;
       later.disabled = last;
-      depth.hidden = current.depth === 0;
-      depth.textContent = text.depth(current.depth);
-      estimates.hidden = !proof.estimate;
-      if (proof.estimate) {
-        estimates.textContent = text.difference(pawnLabel(proof.estimate.initial), pawnLabel(proof.estimate.end), pawnLabel(proof.estimate.change));
-      }
+      const horizon = reference?.depth ?? current.depth;
+      depth.hidden = !source && !horizon;
+      depth.textContent = [source, horizon ? text.depth(horizon) : ''].filter(Boolean).join(' · ');
+      const estimate = reference ? proof.estimate : null;
+      const side = lesson.sideToMove === 'WHITE' ? text.white : text.black;
+      estimates.hidden = !estimate;
+      estimates.textContent = estimate ? text.estimate(side) + ' · '
+        + text.difference(pawnLabel(estimate.initial), pawnLabel(estimate.end), pawnLabel(estimate.change)) : '';
       evidence.textContent = proof.reason === 'CHECKMATE' || proof.reason === 'CHECKMATE_AGAINST'
         ? text.mateBy(notation(proof.move), text.pieces[proof.piece], proof.reason === 'CHECKMATE_AGAINST')
         : proof.reason === 'CAPTURE' ? text.netMaterial(notation(proof.move), text.pieces[proof.captured], proof.netMaterial)
-          : proof.reason === 'STALEMATE' ? text.stalemate : text.estimate(lesson.sideToMove === 'WHITE' ? text.white : text.black);
+          : proof.reason === 'STALEMATE' ? text.stalemate : '';
       const decisive = current.decisive;
       const location = openingComparisonJump(alternatives, decisive);
-      evidence.hidden = Boolean(location);
+      evidence.hidden = Boolean(location) || !evidence.textContent;
       jump.hidden = !location;
       if (location) {
         const label = text.compare(location.branch + 1, location.ply, notation(decisive.move), text.pieces[decisive.piece], decisive.reason === 'MATE');

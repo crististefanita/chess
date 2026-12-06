@@ -1,6 +1,5 @@
-import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import test from 'node:test';
+import { assert, test } from '../../support/atf-node.mjs';
 import { createOpeningFlow, createOpeningStudy, openingComparisonJump, openingControls, pickOpeningTap } from '../../../src/main/web/study-openings.mjs';
 
 const tick = () => new Promise(resolve => setImmediate(resolve));
@@ -415,6 +414,40 @@ for (const locale of ['en', 'ro']) {
     assert.match(assessment.textContent, /2\/2/);
     assert.match(assessment.textContent, locale === 'ro' ? /\+0,32/ : /\+0\.32/);
     assert.equal(calls.filter(row => row.action === 'ANALYZE').length, 1);
+  });
+}
+
+for (const locale of ['en', 'ro']) {
+  test(`${locale.toUpperCase()} replay separates the recorded White delta from a native Black estimate`, async () => {
+    const fen = '4k3/4p3/8/8/8/8/8/4K3';
+    const cached = { ...recommendation(32, ['e7e5']),
+      reference: { engine: 'Stockfish 19', depth: 16, deltaWhiteCentipawns: -5 } };
+    cached.variants[0].frames = [{ fen, sideToMove: 'BLACK' },
+      { fen: '4k3/8/8/4p3/8/8/8/4K3', sideToMove: 'WHITE', lastMove: 'e7e5' }];
+    cached.variants[0].proof = { reason: 'ESTIMATE', estimate: { initial: 12, end: 65, change: 53 } };
+    const position = { fen, learner: 'BLACK', sideToMove: 'BLACK', legal: ['e7e5'], nextStep: { move: 'e7e5' } };
+    const lesson = await mountLesson(locale, { ANALYZE: async () => cached }, position);
+    lesson.find('opening-actions').children[1].click(); await tick();
+    const assessment = lesson.find('opening-assessment');
+    assert.match(assessment.textContent, locale === 'ro' ? /Ref\. Δ −0,05/ : /Ref\. Δ −0\.05/);
+    assessment.click();
+    assert.match(lesson.find('opening-replay-source').textContent, /Stockfish 19.*16/);
+    const estimate = lesson.find('opening-replay-estimate');
+    assert.equal(estimate.hidden, false);
+    assert.equal(estimate.textContent, locale === 'ro'
+      ? 'Estimare statică nativă pentru negru · +0,12 → +0,65 · Diferență +0,53'
+      : 'Native static estimate for Black · +0.12 → +0.65 · Change +0.53');
+    assert.doesNotMatch(estimate.textContent, /Stockfish|Ref\. Δ/);
+    assert.equal(lesson.calls.filter(call => call.action === 'ANALYZE').length, 1);
+
+    const live = { ...cached, reference: null,
+      evaluation: { ...cached.evaluation, engine: { providerID: 'stockfish-19-lite' } } };
+    const observed = await mountLesson(locale, { ANALYZE: async () => live }, position);
+    observed.find('opening-actions').children[1].click(); await tick();
+    observed.find('opening-assessment').click();
+    assert.match(observed.find('opening-replay-source').textContent, /Stockfish 19 Lite/);
+    assert.equal(observed.find('opening-replay-estimate').hidden, true);
+    assert.equal(observed.find('opening-replay-estimate').textContent, '');
   });
 }
 

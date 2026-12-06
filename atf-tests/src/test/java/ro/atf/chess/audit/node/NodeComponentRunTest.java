@@ -58,6 +58,10 @@ class NodeComponentRunTest {
                 List.of(root.toFile(), log.toFile(), true),
                 List.of(builder.directory(), builder.redirectOutput().file(), builder.redirectErrorStream()));
         checks.same("The compiled engine keeps its original process budget", Duration.ofSeconds(210), invocation.budget());
+        String executable = output.resolve("Node installation").resolve("node.exe").toString();
+        var custom = new NodeComponentRun.Invocation(invocation.scripts(), invocation.environment(), invocation.budget(), executable);
+        checks.same("A configured Node executable path is one argument even with spaces", executable,
+                NodeComponentRun.builder(root, custom, log, "the current run").command().getFirst());
         checks.rejects("An empty selector cannot start Node test discovery in the checkout", IllegalArgumentException.class,
                 () -> new NodeComponentRun.Invocation(List.of(), Map.of(), BUDGET));
     }
