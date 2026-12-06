@@ -49,10 +49,12 @@ The Android background collector, live-match review and completed-game review us
 
 | Layer | Entry point | Evidence |
 |---|---|---|
-| Components | `StockfishReviewPersistenceComponentTest` | Interrupted prefix, process-independent restore, missing suffix, final aggregation, branch, provider/corruption rejection, write failure, stale worker and common horizon |
+| Components | Review persistence | Interrupted prefix, process-independent restore, missing suffix, final aggregation, branch, provider/corruption rejection, write failure, stale worker and common horizon |
 | Components | `ReviewControlsLayoutTest` and existing Game Review layout/session/timeline/graph tests | Narrow/wide windows, measured enlarged text, touch targets, cursor and model parity |
 | Governance | `AndroidStockfishCoachingTest`, `GameReviewGovernanceTest`, `AndroidReviewParityEvidenceTest` | External-only production routing, unchanged policy and fail-closed native assertion import |
 | Native sanity | `BoardSanity`, phases `stockfish-review-collect` then `stockfish-review-resume` | Packaged Lite, durable prefix, actual process restart, only missing searches, archive round trip and original rendered frame |
+
+The persistence checks run through `StockfishReviewPersistenceComponentTest`.
 
 The native phases use a fresh run ID and an isolated preference file in the `.sanity` app. Reserve the shared emulator first. Run collection, force-stop that app, then run resume with the same ID. Preserve original JSON, instrumentation logs, APK identity and screenshot. Restore font/settings and release the lease in `finally`; never clear or uninstall the main application to force success.
 

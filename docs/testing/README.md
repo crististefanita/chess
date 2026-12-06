@@ -71,9 +71,13 @@ Use the exact method and Extent assertion labels in the feature guide. [Game flo
 
 | Change | Smallest useful check | Platform evidence |
 |---|---|---|
-| A legal move leaves the opening line | `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply` checks the refusal and the authored move. | Use a real gesture when the adapter's input handling changes. |
-| A narrow window squeezes the replay board | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` checks the sizing rule. | Check one affected rendered profile when layout resources change. [Android replay](android/android-replay.md#compact-release-probe) |
-| The final review repeats a saved search | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreates the collector from stored data. | Use the signed probe when actual process restart or packaged provider behavior is at risk. [Android Game Review](android/apk-review.md#android-game-review-qualification) |
+| A legal move leaves the opening line | Check that the lesson refuses it and accepts the authored move. | Use a real gesture when the adapter's input handling changes. |
+| A narrow window squeezes the replay board | Check that long explanations leave the board square unchanged. | Check one affected rendered profile when layout resources change. [Android replay](android/android-replay.md#compact-release-probe) |
+| The final review repeats a saved search | Restore the collector from stored data and verify it requests only missing work. | Use the signed probe when actual process restart or packaged provider behavior is at risk. [Android Game Review](android/apk-review.md#android-game-review-qualification) |
+
+- Opening line — `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply`.
+- Replay layout — `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare`.
+- Review restore — `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch`.
 
 </details>
 

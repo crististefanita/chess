@@ -1,9 +1,11 @@
 package ro.atf.chess;
 
+import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.testkit.AtfComponentTest;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -18,13 +20,19 @@ import org.junit.jupiter.api.extension.ExtendWith;
 class HardDocumentationTest {
     @Test void puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable(Checks check) throws IOException {
         var path = ProjectRoot.locate().resolve("docs/testing/engine/puzzles/hard-puzzle-study.md");
-        var guide = Files.readString(path).replace("\r\n", "\n");
-        var section = Arrays.stream(guide.split("(?m)^## "))
-                .filter(part -> part.startsWith("Publish and interpret\n") || part.startsWith("Publicare și interpretare\n"))
-                .findFirst().orElseThrow();
-        var parsed = MarkdownSource.parse(section);
-        check.same("The publication section keeps one verdict table", 1, parsed.tables().size());
-        var rows = parsed.tables().getFirst().rows();
+        var parsed = MarkdownSource.parse(Files.readString(path));
+        int start = parsed.lines().stream()
+                .filter(line -> List.of("## Publish and interpret", "## Publicare și interpretare").contains(line.text()))
+                .mapToInt(MarkdownSource.Line::number).findFirst().orElseThrow();
+        int end = parsed.lines().stream()
+                .filter(line -> line.number() > start && line.text().startsWith("## "))
+                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(parsed.lines().size() + 1);
+        var tables = parsed.tables().stream().filter(table -> table.start() > start && table.end() < end).toList();
+        check.same("The publication section keeps one verdict table", 1, tables.size());
+        var table = tables.getFirst();
+        check.same("The verdict table fits the compact visible-run budget", List.of(),
+                MarkdownChecks.tableFit(table, 24));
+        var rows = table.rows();
         check.same("The verdict table has two columns in the header, separator and both data rows", List.of(2, 2, 2, 2),
                 rows.stream().map(List::size).toList());
         var labels = List.of(rows.getFirst().getFirst(), rows.get(2).getFirst(), rows.getLast().getFirst());
@@ -40,9 +48,29 @@ class HardDocumentationTest {
                         || methods.stream().anyMatch(cell::contains)));
         var selectors = methods.stream().map(method -> HardPuzzleStudyBenchmarkTest.class.getSimpleName() + "#" + method).toList();
         check.same("The separate command block contains both executable selectors", selectors,
-                parsed.blocks().stream().filter(block -> block.closed() && block.language().equals("text"))
+                parsed.blocks().stream().filter(block -> block.start() > start && block.end() < end
+                                && block.closed() && block.language().equals("text"))
                         .flatMap(block -> block.body().lines()).sorted().toList());
     }
+
+    @Test void verificationGuidesKeepSelectedReaderTablesCompact(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        assertCompactTable(check, root.resolve("docs/testing/README.md"), "Change", "Schimbare");
+        assertCompactTable(check, root.resolve("docs/testing/android/apk-review.md"), "Layer", "Strat");
+        assertCompactTable(check, root.resolve("web/verification.md"), "Adapter", "Adaptor");
+    }
+
+    private static void assertCompactTable(Checks check, Path guide, String english, String romanian)
+            throws IOException {
+        var parsed = MarkdownSource.parse(Files.readString(guide));
+        var selected = parsed.tables().stream()
+                .filter(table -> List.of(english, romanian).contains(table.rows().getFirst().getFirst()))
+                .toList();
+        check.same("One selected comparison table in " + guide.getFileName(), 1, selected.size());
+        check.same("Visible runs fit the reading budget in " + guide.getFileName(), List.of(),
+                MarkdownChecks.tableFit(selected.getFirst(), 36));
+    }
+
 
     @Test void currentFeedbackRoutesToTheOrderedProcessAndSeparateCoachingOwner(Checks check)throws Exception {
         var root=ProjectRoot.locate();String feedback=Files.readString(root.resolve("docs/feedback/hard.md"));

@@ -61,7 +61,7 @@ report auditing, and publication rules.
 | Question | Executable check | Review |
 |---|---|---|
 | Can readers scan the page? | [Prose check] and [diagram checks] | Read at desktop and narrow widths. Each diagram answers one question. |
-| Are the columns readable? | Markdown uses the available width. | Let content size each column. Use short headers and link labels, move long explanations below the table and review both widths. |
+| Are the columns readable? | Shared visible-run check on selected tables. | Use short headings and link labels. Put long selectors beside the commands and review the table at narrow and wide widths. |
 | Is the check at the right level? | [Game flow checks] | Choose the smallest fixture and identify the observation that needs Android or Web. |
 | Can someone audit the result? | Link, edition index and EN/RO parity checks | Use the original execution report and keep the generic strategy stable. |
 

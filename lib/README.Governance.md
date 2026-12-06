@@ -2,7 +2,7 @@
 
 ## Scope
 
-Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g6`.
+Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g15`.
 The library owns reusable mechanisms. Chess owns admitted inputs, module policy and evidence decisions.
 
 ```mermaid
@@ -34,7 +34,7 @@ flowchart LR
 | Mechanism | Shared API | Local responsibility |
 |---|---|---|
 | Java inventory and syntax | `SourceInventory`, `JavaSourceContext`, `JavaSourceFacts` | Required modules, forbidden imports and Android API 26 policy. |
-| Markdown and diagrams | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Supported types, LR relationships, localized summaries and strict bullet legends. |
+| Markdown and diagrams | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Supported types, LR relationships, localized summaries and strict bullet legends and opt-in visible-run budgets for selected tables. |
 | Links and Maven facts | `MarkdownLinkSyntax`, `MarkdownAnchorIndex`, `MavenProject` | Required routes, module graph and restricted source-declaration queries. |
 | XML documents and reports | `XmlDocuments`, `NativeXmlReports` | Chess receipt schema, source/run identity and Extent reconciliation. |
 | Binary admission | `PublishedLibrary`, `LibraryIdentity` | Exact coordinates, source seal and physical/loaded archive pins. |
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Build and evidence
 
-The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 137 executed producer tests. That result does not replace Chess consumer acceptance.
+The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 189 executed producer tests. That result does not replace Chess consumer acceptance.
 
 The [test POM](../atf-tests/pom.xml) selects Governance Kit and neutral Core c6 in test scope. The independent [release validator](../release-tools/pom.xml) uses them as runtime tooling dependencies. They do not enter Android or Web game code. Core c4 and the existing Console, Mock, Reporting and Test Kit generations retain their original descriptor and byte identities.
 

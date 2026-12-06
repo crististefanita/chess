@@ -133,8 +133,10 @@ result in the game and on the Analysis board.
 
 | Adapter | Compact profile, 1.3× text | Probe and evidence |
 |---|---|---|
-| Android | 720 × 1280, 320 dpi | `-AnalysisOnly -CompactMatchAnalysisOnly` checks the isolated APK during development. For a release, add `-Distribution -SourceCommit <sha>` to check the exact signed APK. Both probes run setup and an actual restart in RO and EN. `AndroidSanityPublication#publishCompactMatchAnalysisSanity` verifies receipts and captures. |
+| Android | 720 × 1280, 320 dpi | Verify the isolated or signed APK in RO and EN, including setup and an actual restart. The publisher checks receipts and captures. |
 | Web | 360 × 640 CSS px | The MCP browser measures the board and saves captures in history, replay, return, and resumption. `ChessWebMatchAnalysisPublication` ties both languages to the run, revision, and runtime. |
+
+For Android, use `-AnalysisOnly -CompactMatchAnalysisOnly`. Add `-Distribution -SourceCommit <sha>` for the exact signed APK. Import the original receipts and captures with `AndroidSanityPublication#publishCompactMatchAnalysisSanity`.
 
 The Web publisher receives the receipts directory through
 `-Dchess.web.match.browser`, the runtime directory through
