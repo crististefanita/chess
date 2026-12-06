@@ -17,6 +17,24 @@
 
 This is a mandatory compact baseline, not an exhaustive selection of every feature journey. The affected functional, accessibility and engine checks still follow the reviewed change. A tooling-only diff keeps the existing component and Game Review baseline; it does not need extra UI execution.
 
+### Android selectors and receipts
+
+Choose the probe from the affected feature. For distribution evidence add `-Distribution -SourceCommit <sha>` and pass the shared `-QualificationRunId` when collecting the promotion receipts.
+
+<details>
+<summary><strong>Select the affected Android journeys</strong></summary>
+
+- **Puzzle board and danger.** Use `-PuzzleDangerOnly` for the danger marker. For geometry run `-PuzzleMateReplayOnly` separately at 720 × 1280 and 320 dpi and at native 1080 × 1920, both with 1.3× font. Publish Extent from both receipts and compare the commit and APK. [Puzzle probes](../README.md#puzzle-progress)
+- **Puzzle header, scoring and controls.** Use `-PuzzleUxOnly` with `-PuzzleLanguage ro` for the compact profile and `-PuzzleLanguage en` for the physical profile, both at 1.3×. Publish `puzzle-ux.txt` through `AndroidSanityPublication#publishPuzzleUxSanity` and retain all six capture fingerprints per profile. [Six-chapter contract](../README.md#puzzle-progress)
+- **Openings.** Add `-IncludeOpenings` to signed sanity. The runner probes it after game resumption. Publish `openings/openings.txt` and match both reports to the same commit and APK. For Opening theory or **Why?** changes keep the RO and EN compact probes at 1.3×. [Openings](../README.md#openings)
+- **Compact AI game geometry.** Use `-AnalysisOnly -CompactMatchAnalysisOnly` with the signed APK. Publish from `analysis-compact-prepare-ro/analysis-compact-prepare-ro.txt`. Verify one run for the RO and EN preparation and resumption phases. Keep the report, aggregate receipt and six capture fingerprints in `additionalAndroidChecks.analysis-compact`. [Game and history](../README.md#game-and-history) · [Replay](android-replay.md#compact-release-probe)
+- **Game Review.** Use the [signed qualification procedure](apk-review.md#android-game-review-qualification) for its flags, phase receipts and Extent.
+- **Analysis board and Elo.** Use `-ManualAnalysisOnly` in development and `-IncludeManualAnalysis` for signed sanity. Publish `manual-analysis/manual-analysis.txt` and check the APK through `manual-analysis/execution.json`. Elo changes retain the three report and TSV replay pairs checked by `GameReviewGovernanceTest`. [Analysis board](../README.md#analysis-board) · [Anchor protocol](../../board/ai-quality.md#external-anchor-results)
+- **Hints across screens.** Use signed `-AnalysisOnly -IncludeManualAnalysis`. Keep the runner’s original directory layout and both Extent reports. All three phases share the run ID. The publishers compare source, APK and instrumentation fingerprints. [Game and history](../README.md#game-and-history)
+- **Saved and finished game lists.** Use signed `-MatchMenusOnly` for both menus. The runner retains the installation and resets test data between phases. Qualify each Extent report against the APK identity. `MatchStoreTest` covers persistence. For combined analysis, slots and archive verification, select `-AnalysisOnly -IncludeManualAnalysis -IncludeMatchSlots -IncludeMatchArchive`.
+
+</details>
+
 ## Receipt contract
 
 The Android runner accepts one explicit `-QualificationRunId` for signed Game Review and both compact groups. Pass the same ID as the component run; independently launched standalone probes still receive fresh identities. Invalid IDs fail before instrumentation. `AndroidNativeRunIdentityTest` executes the shared PowerShell helper.
@@ -55,6 +73,13 @@ ui:
 ```
 
 Use `ui: {}` when the diff requires no supplemental UI evidence. Do not synthesize passing driver observations to satisfy a release gate.
+
+<details>
+<summary><strong>Audit an archived hint receipt</strong></summary>
+
+The hint archive has two Extent files and `hint-analysis-execution.json`. When `qualification.json` declares `hintAnalysisExecutionSha256`, compare it with the original receipt digest. The archive reader reconciles the three phases, their run and APK identity, and the fingerprints of HTML and embedded PNGs. Audit each edition with its original receipt contract.
+
+</details>
 
 ## Commands
 
