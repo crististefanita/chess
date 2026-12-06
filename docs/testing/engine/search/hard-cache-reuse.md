@@ -28,11 +28,19 @@ flowchart LR
 
 </details>
 
-Copilul extern extinde comparația cu limite tipizate printr-un LRU comun de **22.000 de intrări**, între căutarea obișnuită și confirmările aceleiași decizii Hard. hard-search-reuse.yaml activează/dezactivează reutilizarea în același cod compilat; bugetul, evaluatorul și repertoriul sunt fixe. Basic/Advanced nu folosesc tabelul.
+Prototipul folosește un singur LRU comun de **22.000 de intrări** pentru căutarea obișnuită Hard și confirmările selectate din aceeași decizie. Compară același cod compilat cu `hard-search-reuse.yaml` activat și dezactivat, la aceeași politică.
 
-Proprietarul păstrează rădăcina, istoricul complet, ceasul, repetițiile și contextul de deschidere. Tabelul expiră după decizie; nu există reutilizare globală, între jocuri sau după mutarea următoare. Acestea cer contracte distincte pentru istoric și distanța la mat.
+| Contract | Dovadă păstrată |
+|---|---|
+| Durată | O singură decizie Hard |
+| Responsabil | Rădăcină, istoric, contorul fără progres, repetiții și contextul deschiderii |
+| Cheie | Poziție, drepturi și en passant, adâncime, distanță la mat, obiectiv, extensii și frontieră |
+| Intrare | `EXACT`, `LOWER` sau `UPPER` |
+| Consum | Orice hit vizitat intră în plafonul moștenit |
 
-Intrările sunt EXACT/LOWER/UPPER. O limită răspunde doar unei ferestre suficiente și nu devine scor exact sau PV afișat. Cheile păstrează poziția/drepturile/en passant, orizontul, distanța la mat, obiectivul, extensiile și frontiera statică/forțată. Cadrele incomplete nu publică rezultat; copiii terminați rămân utilizabili. Cache hit este taxat ca vizită; toate confirmările respectă plafonul moștenit.
+- **Comparație.** Păstrează bugetul, evaluarea și repertoriul. Basic și Advanced rămân independente de tabel.
+- **Fereastră.** Reutilizează o limită doar când răspunde ferestrei cerute. PV-ul afișat are nevoie de dovada lui.
+- **Căutare întreruptă.** Copiii terminați pot rămâne utilizabili. Admite doar cadre complete. Reutilizarea între poziții sau partide ar cere normalizarea separată a istoricului și a distanței la mat.
 
 Referințele sunt [contractul de transpoziție](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/tt.h) și [căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp). Ideile motivează experimentul; constantele și valorile altui orizont nu devin răspunsuri certificate Chess Lab.
 

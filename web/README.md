@@ -6,9 +6,13 @@ Chess Lab împarte regulile Java, catalogul și starea partidelor între Android
 
 Referințele memorate ale deschiderilor rămân separate de căutările Web Stockfish live. [Surse și convenții ale scorurilor](../docs/board/analysis-sources.md)
 
-- [Matricea APK–Web](parity.md) enumeră comportamentul comun și dovezile necesare pe fiecare platformă.
-- [Build și verificare](#build-și-verificare) compară pachetul Web generat cu JVM-ul.
-- [Feedback pentru fluxurile Web–Android](../docs/feedback/web-parity.md) urmărește problemele deschise.
+| Ce cauți | Punct de pornire |
+|---|---|
+| Build local | [Build și verificare](#build-și-verificare) |
+| Probă pentru regulă sau adaptor | [Verificare Web](verification.md) · [Pachete de teste](tests/README.md) |
+| Probă pentru un ecran | [Matricea APK–Web](parity.md) |
+| Publicarea pachetului calificat | [Livrarea prin Pages](parity.md#publicarea-linkului) |
+| Diferențe deschise | [Feedback pe platforme](../docs/feedback/web-parity.md) |
 
 <details>
 <summary><strong>Generarea resurselor și portabilitatea workerului</strong></summary>
@@ -22,9 +26,6 @@ Buildul Web compilează motorul Java 17 cu TeaVM 0.15.0 într-un modul ES. Worke
 - Nucleul portabil folosește `PortableSha256` pentru ID-urile dovezilor Hard și identitatea checkpointurilor Game Review. Produce octeți SHA-256 standard fără descoperirea dinamică a furnizorilor JCA și păstrează valorile hex și Base64 existente. `PortableSha256Test` verifică vectori cunoscuți, limitele paddingului și paritatea cu JDK-ul; `ChessWebParityPublication` compară ambele ID-uri din workerul compilat cu ieșirea JVM. `TeaVmPortabilityGovernanceTest` respinge căutarea furnizorilor sau a claselor prin class-loader în sursele nucleului de producție. Compilarea Java nu înseamnă că Web-ul a trecut: compilați bundle-ul TeaVM și rulați `ChessWebParityPublication` înainte de calificarea workerului.
 
 </details>
-
-- [Verificarea Web](verification.md) leagă workerul, selectorii Node și probele randate de dovezile lor.
-- [Pachetele de teste Web](tests/README.md) leagă fiecare funcționalitate de verificarea potrivită.
 
 ## Motor comun și adaptoare de platformă
 
@@ -69,15 +70,37 @@ flowchart LR
 
 ## Build și verificare
 
-- Rulați din rădăcina copiei Chess în TMP cu PowerShell 7, JDK 21, Maven și Node.js. Alegeți `$workRoot` într-un director extern copiei.
-- Buildul lasă aici datele generate, compilarea și pachetul `site`. Pentru cache local complet, adăugați `-Offline` la build și `-o` la Maven.
-- [Locația fișierelor de lucru](../docs/README.md#reguli-de-întreținere)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Buildul local Web și dovezile
+    accDescr: Pachetul alimentează verificările workerului și observațiile de randare. Fiecare traseu păstrează proba proprie.
+    Core["Java și YAML"] -->|construiește| Site["Site local"]
+    Site -->|rulează worker| Parity["JVM și worker"]
+    Site -->|deschide ecran| Browser["Probă de randare"]
+    Parity -->|raportează| Extent["Extent worker"]
+    Browser -->|capturează| Receipt["Dovezi browser"]
+```
 
-Folosiți browserul MCP pentru acceptanța vizuală. Exemplele Edge din linia de
-comandă de mai jos documentează adaptorul opțional existent; rulați-le numai
-când acel traseu de browser este permis. Consemnați metoda efectiv folosită și
-păstrați deschise verificările de randare nerulate. Rezultatele JVM și ale
-workerului califică propriile contracte.
+<details>
+<summary><strong>Legendă — alegerea dovezii</strong></summary>
+
+- Rulează din rădăcina copiei de lucru cu PowerShell 7, JDK 21, Maven și Node.js. Pune `$workRoot` în afara copiei.
+- Compararea workerului folosește `site` compilat, aceleași poziții și resurse și un raport Extent nou.
+- Folosește MCP pentru acceptarea vizuală și consemnează metoda efectivă. Adaptoarele Edge opționale cer un traseu de browser permis. Păstrează deschisă o verificare de randare care nu a rulat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — build și verificări</strong></summary>
+
+- [Build-ChessWeb.ps1](Build-ChessWeb.ps1)
+- [Paritatea workerului](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java)
+- [Verificare Web](verification.md)
+
+</details>
+
+Folosește `-Offline` la build și `-o` la Maven doar cu un cache complet. [Fișiere de lucru](../docs/README.md#reguli-de-întreținere)
 
 <details>
 <summary><strong>Construiește și verifică pachetul local</strong></summary>

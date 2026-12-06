@@ -16,6 +16,8 @@ Registrul urmărește diferențele rămase între APK și Web.
 
 Transportul bazat pe revizii și colectarea dovezilor din browser aparțin contractului Web Chess. Calificați schimbările în componentele responsabile cu revizia cererii și dovada originală din raport. Raportați la ATF J0 o lacună reutilizabilă cu proba eșuată și coordonata exactă a bibliotecii. [Testarea Chess](../testing/README.md)
 
+**P2 · Runnerul componentei Pages.** Cele șase cazuri directe Node pentru politica de deploy trec. Integrarea JUnit depășește limita de 30 de secunde în rulările Windows observate, inclusiv la reluarea izolată. Pe aceeași sursă, măsoară separat lansarea și execuția și importă în Extent toate aserțiunile TAP originale în limita existentă. Păstrează verdictul separat de livrarea live Pages. [Componenta JUnit](../../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Cazurile Node](../../web/tests/publication/pages-deployment.test.mjs)
+
 ## WEB-01 · Motor și contract de aplicație
 
 **P1 · Responsabil Chess.** `ChessActivity` încă deține meniurile, istoricul, salvarea și replicile întârziate; `WebChessGame` consumă deja `ChessGameSession`. Extrage deciziile comune de reluare, anulare și rezultat întârziat din `ChessActivity` și `AnalysisActivity` într-un responsabil testat JVM, păstrând navigarea și politica persistenței. [Motor și proiecție](../testing/README.md#motor-și-proiecție)
