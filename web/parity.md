@@ -85,6 +85,7 @@ flowchart LR
 - Pentru arborele static generat, folosește `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>` pe fiecare ramură permanentă și compară ID-ul arborelui sursă înainte și după. Integrează schimbările de cod prin fluxul normal de surse.
 - Pentru un upload lipsă sau ambiguu, verifică inventarul artefactelor. Reluarea aceluiași job poate crea duplicate. Pornește o rulare nouă pe `main`, cu același commit și aceeași amprentă, apoi verifică rezultatul unic al uploadului și octeții publicați.
 - Dacă eroarea persistă cu un singur artefact valid, verifică mai întâi compatibilitatea clienților. Păstrează eșecul deschis până trec deploy-ul și verificarea octeților.
+- După încărcare, politica permite până la 15 secunde de așteptare între reîncercările temporare pentru ID-ul exact al artifactului. Respinge recepțiile străine sau expirate înainte de a cere deploy-ul.
 - Politica raportează ID-ul validat al deploy-ului, ultima stare recunoscută, timpul în milisecunde și rezultatul anulării. [Testele politicii](tests/publication/pages-deployment.test.mjs) · [API-ul de deploy Pages](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153)
 
 </details>

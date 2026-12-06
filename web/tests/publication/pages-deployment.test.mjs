@@ -6,9 +6,12 @@ function fixture(overrides={}) {
     const artifact={id:123, name:'github-pages', expired:false, workflow_run:{id:456}, ...overrides.artifact};
     const created={id:'deployment-1',page_url:'https://example.github.io/chess/',...overrides.created};
     const states=[...(overrides.states??['deployment_in_progress','succeed'])];
+    const artifactFailures = [...(overrides.artifactFailures ?? [])];
     const github={rest:{actions:{getArtifact:async input=>{
         calls.push(['artifact',input]);
         if (overrides.artifactError) throw new Error(overrides.artifactError);
+        const status = artifactFailures.shift();
+        if (status) throw Object.assign(new Error('private artifact response'), { status });
         return {data:artifact};
     }}},
         request:async (route,input)=>{
@@ -40,6 +43,32 @@ test('Pages deploys the exact current upload with OIDC and waits for confirmed s
     assert.deepEqual(f.waits,[5000]);
     assert.deepEqual(f.outputs,[['page_url','https://example.github.io/chess/']]);
     assert.equal(f.calls.some(([route])=>/list|cancel/.test(route)),false);
+});
+
+test('Pages waits for the exact upload to appear in the REST index', async () => {
+    const f = fixture({ artifactFailures: [404, 503], states: ['succeed'] });
+    await f.execute();
+    const expected = ['artifact', { owner: 'example', repo: 'chess', artifact_id: 123 }];
+    assert.deepEqual(f.calls.slice(0, 3), [expected, expected, expected]);
+    assert.deepEqual(f.waits, [1000, 2000]);
+    assert.equal(f.calls[3][0], 'OIDC');
+    assert.deepEqual(f.outputs, [['page_url', 'https://example.github.io/chess/']]);
+});
+
+test('Artifact lookup retries are bounded and access failures stop immediately', async () => {
+    const initialDenied = fixture({ artifactFailures: [403] });
+    await assert.rejects(initialDenied.execute(), { message: 'Pages artifact lookup failed (HTTP 403)' });
+    assert.equal(initialDenied.calls.length, 1);
+    assert.deepEqual(initialDenied.waits, []);
+    const unavailable = fixture({ artifactFailures: [404, 404, 404, 404, 404] });
+    await assert.rejects(unavailable.execute(), { message: 'Pages artifact lookup failed (HTTP 404)' });
+    assert.deepEqual(unavailable.waits, [1000, 2000, 4000, 8000]);
+    assert.equal(unavailable.calls.length, 5);
+    assert.equal(unavailable.calls.every(([operation, input]) => operation === 'artifact' && input.artifact_id === 123), true);
+    assert.deepEqual(unavailable.outputs, []);
+    const foreign = fixture({ artifactFailures: [404], artifact: { workflow_run: { id: 789 } } });
+    await assert.rejects(foreign.execute(), { message: 'Foreign or expired Pages artifact' });
+    assert.equal(foreign.calls.some(([operation]) => operation === 'OIDC' || operation.startsWith('POST ')), false);
 });
 
 test('Terminal failure retains ID status elapsed time and cancellation', async () => {

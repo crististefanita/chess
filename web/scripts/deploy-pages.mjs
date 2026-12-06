@@ -3,6 +3,8 @@ import { performance } from 'node:perf_hooks';
 
 const DEPLOYMENTS = '/repos/{owner}/{repo}/pages/deployments';
 const DEPLOYMENT = DEPLOYMENTS + '/{deploymentId}';
+const ARTIFACT_LOOKUP_DELAYS = [1000, 2000, 4000, 8000, 0];
+const RETRYABLE_ARTIFACT_STATUSES = new Set([404, 500, 502, 503, 504]);
 const FINAL_FAILURES = new Set([
     'deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost', 'deployment_purged'
 ]);
@@ -15,8 +17,7 @@ export async function deployPages({ github, core, context, uploadId, pause = del
     const artifactId = Number(uploadId);
     if (!Number.isSafeInteger(artifactId) || artifactId < 1) throw new Error('Missing exact upload receipt');
     const scope = { owner: context.repo.owner, repo: context.repo.repo };
-    const artifact = await github.rest.actions.getArtifact({ ...scope, artifact_id: artifactId })
-        .then(reply => reply.data, () => { throw new Error('Pages artifact lookup failed'); });
+    const artifact = await exactArtifact(github, scope, artifactId, pause);
     if (artifact?.id !== artifactId || artifact.name !== 'github-pages' || artifact.expired
         || artifact.workflow_run?.id !== context.runId) throw new Error('Foreign or expired Pages artifact');
 
@@ -52,6 +53,21 @@ export async function deployPages({ github, core, context, uploadId, pause = del
         const elapsedMs = Math.round(now() - started);
         const cancellation = await cancel(github, deployment);
         throw new Error(`Pages deployment ${reason} (id=${id}, status=${status}, elapsedMs=${elapsedMs}, cancellation=${cancellation})`);
+    }
+}
+
+async function exactArtifact(github, scope, artifactId, pause) {
+    for (const wait of ARTIFACT_LOOKUP_DELAYS) {
+        try {
+            return (await github.rest.actions.getArtifact({ ...scope, artifact_id: artifactId })).data;
+        } catch (failure) {
+            const status = failure?.status;
+            if (!wait || !RETRYABLE_ARTIFACT_STATUSES.has(status)) {
+                const diagnostic = Number.isInteger(status) && status >= 100 && status <= 599 ? ` (HTTP ${status})` : '';
+                throw new Error('Pages artifact lookup failed' + diagnostic);
+            }
+        }
+        await pause(wait);
     }
 }
 
