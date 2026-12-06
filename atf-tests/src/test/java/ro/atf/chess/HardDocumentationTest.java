@@ -55,7 +55,7 @@ class HardDocumentationTest {
 
     @Test void verificationGuidesKeepSelectedReaderTablesCompact(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        assertCompactTable(check, root.resolve("docs/testing/README.md"), "Change", "Schimbare");
+        assertCompactTable(check, root.resolve("docs/testing/ATF_TestingStrategy.md"), "Change", "Schimbare");
         assertCompactTable(check, root.resolve("docs/testing/android/apk-review.md"), "Layer", "Strat");
         assertCompactTable(check, root.resolve("web/verification.md"), "Adapter", "Adaptor");
     }

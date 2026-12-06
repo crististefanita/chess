@@ -2,38 +2,12 @@
 
 ## Pe scurt
 
-Porniți de la cea mai mică verificare care poate observa schimbarea. Folosiți o probă pe platformă când contractul ține de împachetare, randare sau ciclul de viață.
+[Strategia de testare](ATF_TestingStrategy.md) stabilește nivelul, acceptanța și dovezile. Folosește indexul pentru fluxurile funcționale, selecțiile suitelor și probele pe platformă.
 
 ### De la schimbare la dovadă
 
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    accTitle: De la schimbare la dovadă
-    accDescr: Schimbarea determină un test JVM sau o probă pe platformă. Fiecare produce dovezi pentru Extent.
-    Change["Schimbare"] -->|selectează| JVM["Test JVM"]
-    Change -->|cere UI| Platform["Probă UI"]
-    JVM -->|raportează| Extent["Extent"]
-    Platform -->|transmite| Extent
-```
+[De la schimbare la dovadă](ATF_TestingStrategy.md#de-la-schimbare-la-dovadă)
 
-<details>
-<summary><strong>Legendă — ce observă fiecare traseu</strong></summary>
-
-- **Testul JVM** verifică o regulă, o tranziție sau un adaptor cu intrări controlate.
-- **Proba UI** observă comportamentul real pe Android sau Web. Extent importă recepția originală.
-- **Extent** arată comparațiile măsurate. Calificarea verifică sursa și domeniul lor.
-
-</details>
-
-<details>
-<summary><strong>Referințe — surse și verificări</strong></summary>
-
-- [test-matrix.md](../../atf-tests/test-matrix.md)
-- [docs/testing/android](android/README.md)
-- [web/tests](../../web/tests/README.md)
-
-</details>
 
 <details>
 <summary><strong>Unde continui</strong></summary>
@@ -55,31 +29,7 @@ flowchart LR
 
 ## Alegerea nivelului
 
-Folosiți o poziție fixă, o singură tranziție de stare sau o intrare controlată în adaptor. Păstrați partidele complete pentru măsurători care cer rezultatul final.
-
-| Nivel | Când îl folosim | Ce citim în dovadă |
-|---|---|---|
-| Unitar sau componentă JVM | Reguli, indicii, rejucare, recuperare și geometrie | Valoarea așteptată și cea observată pentru un contract. [Suite JVM](#suite-jvm) |
-| Guvernanță | Identitatea sursei și a rulării, paritate și recepții invalide | Regula verificată și contraexemplul respins. [Baza Git](#schimbarea-testelor-față-de-o-bază-git) |
-| Sanity Android sau Web | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](android/ui-promotion.md) |
-| Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
-
-Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
-
-<details>
-<summary><strong>Trei exemple de selecție după risc</strong></summary>
-
-| Schimbare | Verificarea minimă | Dovadă pe platformă |
-|---|---|---|
-| O mutare legală iese din varianta de deschidere | Verifică dacă lecția o refuză și acceptă mutarea prevăzută. | Folosiți un gest real când se schimbă interpretarea inputului în adaptor. |
-| O fereastră îngustă comprimă tabla de rejucare | Verifică dacă explicațiile lungi păstrează dimensiunea tablei pătrate. | Verificați un profil afectat când se schimbă resursele de afișare. [Redare Android](android/android-replay.md#proba-compactă-de-release) |
-| Analiza finală repetă o căutare salvată | Restaurează colectorul și verifică dacă solicită doar căutările lipsă. | Folosiți proba semnată când sunt vizate restartul real sau furnizorul împachetat. [Analiza partidei pe Android](android/apk-review.md#calificarea-android-a-analizei-partidei) |
-
-- Deschidere — `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply`.
-- Geometria rejucării — `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare`.
-- Reluarea analizei — `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch`.
-
-</details>
+[Alegerea nivelului](ATF_TestingStrategy.md#alegerea-nivelului)
 
 ## Acoperire pe flux funcțional
 
@@ -194,19 +144,7 @@ JaCoCo măsoară acoperirea codului compilat. Partidele complete servesc verific
 
 ## Schimbarea testelor față de o bază Git
 
-Folosiți [ghidul registrului schimbărilor](../governance/ATF_Test_Changes_Baseline.md#revizuirea-unei-schimbări) pentru a revizui diff-ul protejat, a alege proba minimă și a completa [controlul YAML](test-changes.yaml).
-
-<details>
-<summary><strong>Revizuiește schimbarea față de baza Git</strong></summary>
-
-```powershell
-mvn test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent"
-```
-
-</details>
-
-- Setați valoarea reviewBase la SHA-ul complet al strămoșului comun ales pentru revizuire și testChangeExtent la o cale HTML nouă în TMP. Testul arhivează decizia și scrie separat Extent pentru metodele executate.
-- Preflight-ul de distribuție acceptă recepția pentru un candidat Git curat și o bază distinctă. [Preflight](../release/README.md#calificare-și-publicare)
+[Schimbarea testelor față de o bază Git](ATF_TestingStrategy.md#schimbarea-testelor-față-de-o-bază-git)
 
 ## Raportare Extent
 
