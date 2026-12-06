@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-ANCHOR-RAG-NESTED-HEADING</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ANCHOR-RAG-NESTED-HEADING
+    base: "c1d38d417097ac02036e02f575f52e57962094f6"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
+    contract: "Păstrează ruta ancorei independente la titlul real de nivel 4, alături de analiza manuală și progres."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
     test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
     contract: "Păstrează inventarul complet al controllerului de Deschideri și importă aserțiunile EN/RO care disting delta pentru Alb de estimarea nativă pentru Negru."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-NODE-EXECUTABLE-REGRESSION</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-NODE-EXECUTABLE-REGRESSION
-    base: "c1d38d417097ac02036e02f575f52e57962094f6"
-    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
-    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
-    contract: "Verifică o cale de executabil cu spații, păstrând valorile implicite ale comenzii și mediului."
     allowDelete: false
 ```
 

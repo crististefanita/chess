@@ -742,7 +742,7 @@ class ReleaseGovernanceTest {
                 citations.stream().filter(item -> item.heading().equals("## Tablă de analiză")).map(ReleaseRag.Citation::check).toList());
         check.same("Anchor observations and protocol changes cite the same independent calibration",
                 List.of("AiAnchorBenchmarkTest și GameReviewGovernanceTest"),
-                citations.stream().filter(item -> item.heading().equals("### Rezultatele ancorei externe")).map(ReleaseRag.Citation::check).toList());
+                citations.stream().filter(item -> item.heading().equals("#### Rezultatele ancorei externe")).map(ReleaseRag.Citation::check).toList());
         check.same("Progress changes cite their component and native restart evidence",
                 List.of("QuestStoreTest, AndroidReceiptTest și BoardSanity după repornire"),
                 citations.stream().filter(item -> item.heading().equals("## Progresul problemelor")).map(ReleaseRag.Citation::check).toList());

@@ -156,7 +156,10 @@ final class RagEditionText {
                     "{}, {} și proba TalkBack");
             case OPENINGS -> new Wording(
                     "## Deschideri",
-                    "{}, {} și {}");
+                    "{} și {}");
+            case WEB_OPENINGS -> new Wording(
+                    "## Dovezi pentru fluxul deschiderilor",
+                    "{}");
             case TEST_CHANGE_REVIEW -> new Wording(
                     "## Schimbarea testelor față de o bază Git",
                     "{} cu baza Git explicită și {}");

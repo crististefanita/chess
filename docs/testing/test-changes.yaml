@@ -3737,3 +3737,11 @@ testChanges:
     test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
     contract: "O componentă Deschideri modificată citează titlul localizat de nivel 3 și păstrează responsabilitatea unică pe pachet."
     allowDelete: false
+
+  - id: CHESS-ANCHOR-RAG-NESTED-HEADING
+    base: "c1d38d417097ac02036e02f575f52e57962094f6"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
+    contract: "Păstrează ruta ancorei independente la titlul real de nivel 4, alături de analiza manuală și progres."
+    allowDelete: false
