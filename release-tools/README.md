@@ -2,70 +2,45 @@
 
 ## Pe scurt
 
-Modul JVM independent pentru planificarea, calificarea și livrarea edițiilor Chess. Produce `chess-release-tools`; Android și jocul Web nu consumă acest JAR. [Procesul de release](../docs/release/README.md)
-
-Promovarea impune domeniile UI compacte obligatorii din diff-ul Git revizuit, independent de RAG consultativ. Calificarea și publicarea cer solicitarea cu schema 1; verificarea doar a recepțiilor brute nu poate promova. [Contractul și comenzile de admitere UI](../docs/testing/android/ui-promotion.md)
+Modulul JVM autonom construiește `chess-release-tools`. Folosește RAG pentru selecția verificărilor, LangGraph pentru reluarea revizuirii consultative și `ReleaseGate` pentru calificarea sau livrarea ediției. [Procesul de release](../docs/release/README.md)
 
 ## Mecanisme comune și runtime autonom
 
-Validatorul folosește binarele calificate Governance Kit și nucleul neutru Core pentru XML securizat, fapte despre rapoartele native și parsare Markdown. Chess păstrează identitatea recepțiilor, reconcilierea Extent, contractele bilingve cu ordinale/exemple și autoritatea promovării. [Harta responsabilităților](../lib/README.Governance.md)
-
-Maven copiază dependențele runtime în `target/lib`; manifestul JAR și adaptorul PowerShell folosesc acel classpath independent. `Get-ChessReleaseClasspath` rezolvă rolurile ATF selectate din `lib/library-provenance.json` și verifică octeții înainte să pornească Java. Binarele lipsă, modificate sau învechite cer reconstruire. Nu este permisă folosirea alternativă a claselor testelor consumatorului. Artifactele jocului Android și Web nu primesc aceste dependențe.
-
-`ReleaseModuleLayoutTest` verifică tooling-ul relocat, respingerea binarelor lipsă/modificate, reparația și preflight-ul XML autonom original. Folosește intrări controlate fără credențiale, semnare, upload sau E2E de produs.
+- Governance Kit și ATF Core, în versiunile fixate, citesc Markdown și XML securizat. Chess gestionează identitatea ediției, reconcilierea Extent, verificarea bilingvă și admiterea. [Harta responsabilităților](../lib/README.Governance.md)
+- Maven așază bibliotecile necesare rulării în `target/lib`. Manifestul JAR și `Get-ChessReleaseClasspath` folosesc această structură. Adaptorul verifică dependențele față de `lib/library-provenance.json` înainte de lansare. Reconstruiește modulul dacă lipsește un fișier sau dacă este modificat ori învechit.
+- `atf-tests` consumă JAR-ul compilat prin Maven și publică Extent din suitele proprii. Android și Web rulează separat. `ReleaseModuleLayoutTest` acoperă relocarea, dependențele alterate și preflight-ul XML. [Testul de componentă](../atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java)
 
 ## Responsabilități
-
-| Zonă | Deține |
-|---|---|
-| `src/main/java` | RAG consultativ, revizuire Git imuabilă, porți de dovezi și sincronizarea release-ului local. |
-| `scripts` | Adaptoare pentru semnare, continuitatea certificatului, download autentificat și livrare locală. |
-| [`.atf-signing`](.atf-signing/README.md) | Identitatea protejată existentă, certificatul public și manifestul relativ. |
-| [Componentele ATF](../atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java) | Granițele modulului, căile mutate, cazurile negative de recuperare și execuția prin dependența compilată. |
-
-Modulul folosește versiunile fixate pentru Governance Kit și SnakeYAML. Kitul furnizează mecanismele comune pentru Markdown și XML și încarcă biblioteca neutră ATF Core. `atf-tests` consumă artefactul prin Maven; vechea includere directă a surselor este eliminată. Testele de integrare rămân în suitele ATF existente, cu un singur publicator Extent auditabil per execuție. Fișierele de semnare și scripturile de livrare sunt în afara resurselor JAR-ului.
-
-Cititoarele pipe-urilor Git și scriitorul intrării folosesc fire daemon independente. Componentele verifică intrare mare și loturi binare repetate cu un singur fir purtător pentru fire virtuale; termenul existent de 20 de secunde pentru proces rămâne neschimbat. Astfel citirea blocată nu poate împiedica pornirea scriitorului pe un JVM mic.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    RAG["RAG consultativ"] -->|scrie| Plan["Plan JVM"]
-    Scripts["Scripturi de livrare"] -->|apelează| Gate
-    Scripts -->|încarcă cheia| Signing["Identitate protejată"]
-    Tests["Suite ATF de componente"] -->|testează JAR| Gate
-    Gate -->|validează| Release["Ediție și copie"]
+    accTitle: Instrumentele de release și rezultatele lor
+    accDescr: RAG produce un plan consultativ. ReleaseGate verifică dovezile promovării. Scripturile execută pașii autorizați.
+    RAG["ReleaseRag"] -->|selectează| Plan["Plan consultativ"]
+    Proof["Cerere de promovare"] -->|trimite| Gate["ReleaseGate"]
+    Gate -->|validează| Delivery["Ediție sau copie locală"]
 ```
 
 <details>
-<summary><strong>Legendă — autoritate și responsabilități</strong></summary>
+<summary><strong>Legendă — autoritatea de publicare</strong></summary>
 
-- RAG citează ghiduri și scrie planul JVM consultativ. Poarta evaluează separat dovezile ediției.
-- Porțile admit dovezi verificate; scripturile execută pașii expliciți de livrare.
-- Identitatea de semnare este încărcată neschimbată.
-- Integrarea testelor oferă aserțiuni Extent originale fără ca JAR-ul de producție să depindă de joc sau de raportarea ATF.
+- Planul selectează verificările JVM și indică dovezile pe care le gestionează celelalte verificări.
+- Calificarea și publicarea cer solicitarea de promovare în schema 1. Poarta deduce domeniile UI compacte din diff-ul revizuit.
+- Scripturile PowerShell gestionează semnarea, descărcarea autentificată și sincronizarea locală.
 
 </details>
 
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [ReleaseRag.java](src/main/java/ro/atf/chess/release/ReleaseRag.java)
-- [ReleaseGate.java](src/main/java/ro/atf/chess/release/ReleaseGate.java)
+- [ReleaseRag.java](src/main/java/ro/atf/chess/release/ReleaseRag.java) · [ReleaseGate.java](src/main/java/ro/atf/chess/release/ReleaseGate.java) · [Admiterea UI](../docs/testing/android/ui-promotion.md)
 
 </details>
 
 ## Build și comenzi
 
-`ReleaseRag` scrie stdout și stderr ca octeți UTF-8, independent de paginile de cod ale ieșirii JVM. Erorile întorc un cod de ieșire diferit de zero și diagnosticul original UTF-8. Contractul CLI nu înlocuiește fluxurile globale și nu schimbă recuperarea programatică, amprentele citărilor sau recepțiile istorice. Consumatorii trebuie să decodeze UTF-8; redirecționarea nativă este verificată cu PowerShell 7.4 sau mai nou.
-
-[RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java) pornește JVM-uri reale cu stdout/stderr implicit Windows-1252 și intrare UTF-8. Verifică titluri și căi Unicode, octeții redirecționați exacți, amprentele citărilor, proiecte/ancore lipsă și documente UTF-8 invalide. Octeții originali ai ieșirii/erorilor și codurile proceselor sunt incluse în Extent. Setează `chess.pwsh` la executabilul PowerShell când nu este în PATH.
-
-Datele de test păstrează argumentele comenzii reprezentabile în pagina de cod nativă Windows și pun textul românesc și Unicode extins în documente UTF-8. Astfel, validarea ieșirii este separată de conversia anterioară a argumentelor în lansator; argumentele arbitrare din afara paginii de cod native nu intră în acest contract al ieșirii.
-
-Construiește într-un worktree extern sub `C:\work\sah`, cu propriul repository Maven. `package` produce JAR-ul și bibliotecile necesare la rulare în `target/lib`. Manifestul indică `ReleaseGate` și căile relative ale bibliotecilor.
-
-Folosește câte un depozit Maven nou și inscriptibil pentru fiecare checkout paralel. Maven 3.9+ poate citi un cache existent ca rezervă și scrie în depozitul privat. Folosește `-o` doar cu un cache deja populat. Omite `-CacheRepository` dacă pornești fără cache local. Bootstrapul din rădăcină instalează în continuare JAR-urile și POM-urile urmărite din `lib/` în depozitul privat. Un artefact urmărit lipsă blochează buildul chiar dacă depozitul de rezervă are o copie mai veche. Refolosește aceleași argumente pentru comenzile secvențiale din același checkout. [Teste de argumente](scripts/tests/MavenRepositoryArguments.Tests.ps1)
+Construiește din rădăcina unui worktree extern. Setează `$workRoot` la un director extern existent și folosește un depozit Maven inscriptibil per checkout. Maven 3.9+ poate citi un cache deja populat. Folosește `-o` doar cu acel cache sau omite `-CacheRepository` când nu ai cache. Bootstrapul instalează binarele și POM-urile fixate din `lib/`. [Teste pentru argumentele Maven](scripts/tests/MavenRepositoryArguments.Tests.ps1)
 
 <details>
 <summary><strong>Construiește și verifică utilitarul autonom</strong></summary>
@@ -74,33 +49,56 @@ Folosește câte un depozit Maven nou și inscriptibil pentru fiecare checkout p
 $cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
 $mavenRepo = @(./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot -CacheRepository $cache)
 mvn @mavenRepo -pl release-tools -am package
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $version = ([xml](Get-Content -Raw pom.xml)).project.version
 $releaseJar = "release-tools/target/chess-release-tools-$version.jar"
 java -jar $releaseJar links README.md
-java -cp $releaseJar ro.atf.chess.release.ReleaseRag release-tools pom.xml
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+java -cp $releaseJar ro.atf.chess.release.ReleaseRag . release-tools/pom.xml
 ```
 
 </details>
 
-Adaptoarele PowerShell rezolvă checkout-ul după markerii structurii, independent de directorul curent sau un număr fix de părinți. Pot folosi automat modulul compilat și `target/lib`; classpath-ul explicit rămâne acceptat. Rulează componentele ATF din rădăcină cu `-pl atf-tests -am`. [Selectarea suitei](../docs/testing/README.md#suite-jvm)
+`ReleaseRag` scrie stdout și stderr în UTF-8. La eroare întoarce un cod nenul și diagnosticul original. Contractul ieșirii se aplică după ce Windows transmite argumentele către Java. `RagCliEncodingTest` verifică octeții redirecționați cu PowerShell 7.4+ și include diagnosticul în Extent. Setează `chess.pwsh` când este necesar. [RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java)
 
 ## Identitate și migrare
 
-Identitatea s-a mutat din rădăcina repository-ului în acest modul fără schimbarea cheii criptate, a anvelopei DPAPI, a certificatului sau a manifestului relativ. Nu crea altă identitate pentru a repara o cale. Inițializatorul respinge înregistrările parțiale și un director vechi rămas în rădăcină înaintea încărcării credențialelor; cheia publicată lipsă cere în continuare recuperare explicită.
-
-Logurile semnării și certificatele generate folosesc un `-WorkRoot` extern; downloadul cere un director extern nou. APK-urile publicate și dovezile originale rămân în [zona de release](../release/README.md). Această refactorizare a structurii surselor nu reconstruiește și nu recalifică APK-ul jocului neschimbat.
+Identitatea protejată se află în modul. Inițializatorul respinge atât înregistrările incomplete, cât și identitatea veche rămasă în rădăcină. Recuperează cheia existentă dacă lipsește. Rapoartele de semnare și certificatele generate folosesc un `-WorkRoot` extern. Pentru descărcarea autentificată, folosește un director extern nou. [Identitatea de semnare](.atf-signing/README.md) · [Ediții publicate](../release/README.md)
 
 ## Planificarea Hard și feedback
 
-Fișierele Hard cunoscute citează [prioritatea activă](../docs/feedback/hard.md) și [protocolul componentelor, transferului și Elo pereche](../docs/testing/hard-ab-elo.md) înaintea gărzilor generice ale tablei. Intrările distincte afectate folosesc o singură citare pentru fiecare contract; proprietarii sau titlurile absente produc eroare în locul împrumutării altui paragraf.
-
-RAG este consultativ. Acoperirea înseamnă navigare, nu calificare încheiată sau Elo măsurat. [Ciclul documentației](../docs/testing/documentation-lifecycle.md) ține recepțiile încheiate în afara feedbackului activ; fișierele necunoscute necesită încă revizie. HardRagGovernanceTest și FeedbackLifecycleTest verifică aceste granițe offline.
+Rutele Hard citează prioritatea activă și protocolul Elo pereche înaintea ghidului general al tablei. O cale fără rută primește `NEEDS_REVIEW`. Dacă o rută cunoscută pierde ghidul sau titlul, verificarea eșuează. `HardRagGovernanceTest` și `FeedbackLifecycleTest` verifică regulile. [Feedback Hard](../docs/feedback/hard.md) · [Protocolul de comparație Hard](../docs/testing/hard-ab-elo.md) · [Ciclul documentației](../docs/testing/documentation-lifecycle.md)
 
 ## Dovezi consultative
 
-`ReleaseRag --plan` generează planul JVM în schema 2 din diferența Git comisă între strămoșul revizuit și checkout-ul curat identificat prin recepția de build existentă. Rezolvă clasele directe din catalog către sursele lor univoce din Git, în ordinea catalogului. Același candidat, același reper și același ID de rulare produc aceiași octeți ai planului. [Teste pentru plan și index](../atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java)
+Folosește recepția de build existentă, SHA-ul complet al stării de bază revizuite în `$base` și checkout-ul curat al candidatului în `$checkout`. Rulează exemplul din rădăcina acelui checkout, cu un `$workRoot` extern nou și un director extern `$receipts` gol.
 
-Rulează dintr-un checkout extern nou al candidatului, cu recepția de build disponibilă și commitul complet al strămoșului revizuit în `$base`. Pregătește directorul extern `$workRoot` și un director extern gol `$receipts`. Execută selectorul exact `JVM_SELECTOR` cu commitul, ID-ul și hash-ul planului. `SEPARATE_CHECK` indică suitele, benchmarkurile și comenzile care au propriile dovezi. `NEEDS_REVIEW` indică fișierele fără rută.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Planul JVM și dovezile lui
+    accDescr: Diff-ul revizuit și recepția de build identifică planul ordonat. Selectorul exact produce XML-urile Surefire care sunt indexate și reverificate.
+    Source["Diff și build"] -->|plan| Plan["Plan JVM ordonat"]
+    Plan -->|execută testele| XML["XML Surefire original"]
+    XML -->|index| Index["Amprentele XML"]
+    Index -->|evidence| Facts["Dovezi JVM verificate"]
+```
+
+<details>
+<summary><strong>Legendă — plan și recepții</strong></summary>
+
+- `--plan` identifică în Git clasele de test în ordinea catalogului. Același candidat, același reper și același ID de rulare produc aceiași octeți în planul schema 2.
+- `JVM_SELECTOR` enumeră clasele JVM directe. `SEPARATE_CHECK` indică suitele, benchmarkurile sau comenzile cu dovezi separate. `NEEDS_REVIEW` indică fișierele fără rută. Pentru un diff fără clase JVM directe rămân indicațiile pe căi, iar planul nu se generează.
+- `--index` cere toate XML-urile planificate și le respinge pe cele în plus. `--evidence` reverifică octeții originali folosind indexul. Pentru schema 2, ambele refac selectorii ordonați din Git.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/RagEvidenceReview.java) · [RagPlanPreparationTest](../atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java)
+
+</details>
 
 <details>
 <summary><strong>Generează planul și reconciliază rezultatele native</strong></summary>
@@ -113,9 +111,13 @@ $receiptIndex = Join-Path $receipts 'rag-index.yaml'
 $guidance = java -cp $releaseJar ro.atf.chess.release.ReleaseRag --plan $checkout $buildReceipt $base $run $plan
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $guidance
-$selector = ($guidance | Where-Object { $_.StartsWith('JVM_SELECTOR | ') }).Substring('JVM_SELECTOR | '.Length)
+$selectorLine = $guidance | Where-Object { $_.StartsWith('JVM_SELECTOR | ') } | Select-Object -First 1
+if ($null -eq $selectorLine) { throw 'Missing JVM_SELECTOR' }
+$selector = $selectorLine.Substring('JVM_SELECTOR | '.Length)
+if ([string]::IsNullOrWhiteSpace($selector)) { throw 'Empty JVM_SELECTOR' }
 $planSha = (Get-FileHash -LiteralPath $plan -Algorithm SHA256).Hash.ToLowerInvariant()
 $commit = (git -C $checkout rev-parse HEAD).Trim()
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $proofArgs = @(
     "-Dtest=$selector", '-Dsurefire.failIfNoSpecifiedTests=false',
     "-Dchess.preflight.commit=$commit", "-Dchess.preflight.runId=$run",
@@ -123,7 +125,10 @@ $proofArgs = @(
 )
 mvn @mavenRepo -pl atf-tests -am test @proofArgs
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-Copy-Item -Path 'atf-tests/target/surefire-reports/TEST-*.xml' -Destination $receipts
+foreach ($suite in $selector.Split(',')) {
+    $xml = Join-Path $checkout "atf-tests/target/surefire-reports/TEST-$suite.xml"
+    Copy-Item -LiteralPath $xml -Destination $receipts -ErrorAction Stop
+}
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --index $checkout $buildReceipt $plan $receiptIndex
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
@@ -132,49 +137,43 @@ java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $build
 </details>
 
 <!-- chess-pair: translated -->
-`--index` citește un plan în schema 2 și verifică XML-urile Surefire originale din directorul indexului. Cere inventarul complet și verifică pentru fiecare XML sursa, ID-ul rulării, hash-ul planului, selectorul integral și cazurile trecute înainte de a înregistra hash-ul fișierului brut. Folosește o cale nouă pentru fiecare ieșire. Păstrează planul original pentru reverificare cu `--evidence`.
+`RECEIPT_MATCHED` consemnează dovezile JVM verificate. `OTHER_GUIDANCE | NOT_OBSERVED` păstrează deschise celelalte recomandări. Alege o cale nouă pentru fiecare ieșire. Păstrează împreună planul, indexul și XML-urile originale. Comanda pe căi și revizuirea manuală în schema 1 rămân disponibile. ReleaseGate decide admiterea APK-ului și a dovezilor de platformă.
 
-- `RECEIPT_MATCHED` consemnează dovezile JVM care corespund planului. Planurile manuale în schema 1 și comanda bazată pe căi rămân disponibile. Pentru schema 2, `--index` și `--evidence` refac din Git lista completă și ordonată.
-- `ADVISORY_ONLY` se aplică întregului rezultat. `OTHER_GUIDANCE | NOT_OBSERVED` acoperă recomandările rămase. `ReleaseGate` deține calificarea și publicarea, inclusiv verificarea APK-ului și a dovezilor de platformă.
-
-Verificarea perechii protejează exemplul marcat octet cu octet după normalizarea terminatorilor de linie și respinge proza copiată din paragraful marcat, chiar dacă se schimbă codul inline sau împărțirea pe rânduri. Pune `<!-- chess-pair: example -->` imediat înainte de un bloc tipizat al cărui conținut trebuie să coincidă sau `<!-- chess-pair: translated -->` imediat înainte de paragraful de localizat. Verifică separat sensul traducerii. [Componentă dedicată](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)
+Exemplele marcate se compară după normalizarea terminatorilor de linie. Pentru proza marcată se verifică absența textului copiat. La revizia EN/RO, verifică și sensul. [PairedMarkdownContentTest](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)
 
 ## Pilotul LangGraph
 
-Pilotul opțional reia revizuirea unei ediții folosind diff-ul comis, planul JVM schema 2 și XML-urile Surefire originale. Scrie un checkpoint extern. Calificarea și publicarea păstrează autoritatea existentă.
+Pilotul opțional citește rezultatul Java din `--pilot`, parcurge cele trei noduri ale grafului și scrie un checkpoint consultativ extern.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Revizuire consultativă LangGraph
-    accDescr: Java reconstruiește planul și verifică recepțiile. LangGraph le compară și scrie un checkpoint consultativ.
-    Inputs["Diff și plan"] -->|revizuiește| Java["ReleaseRag"]
-    XML["XML Surefire"] -->|furnizează| Java
-    Java -->|trimite date| Graph["LangGraph"]
-    Previous["Checkpoint anterior"] -->|fixează reluarea| Graph
-    Graph -->|scrie| Result["Verdict consultativ"]
+    accTitle: Revizuirea și reluarea LangGraph
+    accDescr: Graful verifică identitatea reluării, compară selectorii în ordine și reconciliază recepțiile observate.
+    Facts["Revizuire Java"] -->|trimite date| Resume["verifyResume"]
+    Prior["Checkpoint anterior"] -->|fixează reluarea| Resume
+    Resume -->|continuă| Order["compareSelection"]
+    Order -->|compară planul| Receipts["reconcileReceipts"]
+    Receipts -->|scrie| Checkpoint["Checkpoint consultativ"]
 ```
 
 <details>
-<summary><strong>Legendă — plan, reluare și autoritate</strong></summary>
+<summary><strong>Legendă — reluare și recepții</strong></summary>
 
-- Java reface selecția JVM ordonată din Git și verifică XML-urile brute față de rularea și planul exacte.
-- LangGraph verifică identitatea anterioară, compară selecțiile și reconciliază recepțiile observate.
-- La reluare pot apărea XML-uri planificate care lipseau. XML-urile fixate, modificate sau dispărute, sunt invalide.
-- Rezultatul listează verificările separate și căile neacoperite. Probele native și admiterea ediției rămân la responsabilii lor.
+- `verifyResume` verifică sursa, baza de revizuire, ID-ul rulării și amprentele recepției de build și ale planului exact.
+- `compareSelection` compară cele două liste ordonate. `reconcileReceipts` consemnează `MISSING`, `OBSERVED`, `REVALIDATED` sau `INVALID`.
+- La reluare poți completa recepțiile lipsă. Un XML deja înregistrat devine invalid dacă se schimbă sau dispare. Pentru înlocuire, pornește cu un plan și o rulare noi.
 
 </details>
 
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [pilot.mjs](langgraph/pilot.mjs)
-- [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
-- [RagLangGraphPilotAudit.java](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+- [pilot.mjs](langgraph/pilot.mjs) · [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
 
 </details>
 
-Rulați pilotul opțional cu Node și JDK 21. Copiați [directorul pilotului](langgraph/) într-un director extern și instalați dependențele fixate cu `npm ci --ignore-scripts`. Folosiți recepția de build originală și planul schema 2 pregătit mai sus. Setați `$pilot` la calea externă către `pilot.mjs`.
+Folosește Node și JDK 21. Copiază [directorul pilotului](langgraph/) în afara checkout-ului, instalează dependențele fixate cu `npm ci --ignore-scripts` și setează `$pilot` la copia `pilot.mjs`. Folosește aceeași recepție de build și același plan schema 2 pentru ambele comenzi, cu un fișier nou pentru fiecare checkpoint.
 
 <details>
 <summary><strong>Pornește și reia checkpointul consultativ</strong></summary>
@@ -184,24 +183,23 @@ Rulați pilotul opțional cu Node și JDK 21. Copiați [directorul pilotului](la
 $initial = Join-Path $workRoot 'pilot-start.json'
 $resumed = Join-Path $workRoot 'pilot-resume.json'
 node $pilot start $releaseJar $checkout $buildReceipt $base $run $plan $receipts $initial
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipts $resumed $initial
 ```
 
 </details>
 
-| Observație | Rezultat | Cod de ieșire |
+| Condiție | Rezultat | Cod |
 |---|---|---|
-| Diff-ul și planul ordonat selectează clase diferite. | `DIFFERENT` | 2 |
-| O recepție este străină, eșuată, neașteptată ori diferă de amprenta admisă. | `RECEIPTS_INVALID` | 2 |
-| O cale cere revizuire, iar validarea recepțiilor nu a găsit rezultate invalide. | `NEEDS_REVIEW` | 2 |
-| Lipsește o recepție JVM planificată. | `PENDING` | 0 |
-| Toate recepțiile JVM planificate au trecut și corespund. | `RECEIPTS_MATCHED` | 0 |
+| Selecția diferă | `DIFFERENT` | 2 |
+| XML neașteptat sau invalid | `RECEIPTS_INVALID` | 2 |
+| Cale de revizuit | `NEEDS_REVIEW` | 2 |
+| Lipsește un XML planificat | `PENDING` | 0 |
+| XML-urile planificate sunt verificate | `RECEIPTS_MATCHED` | 0 |
 
-O intrare sau o reluare invalidă are codul 1. Folosește o cale nouă pentru fiecare checkpoint. Acesta fixează commitul, baza de revizuire, ID-ul rulării și amprentele pentru recepția de build, plan și XML-urile observate. Înlocuirea unui XML admis cere un plan și o rulare noi.
+Tabelul arată ordinea deciziilor. Un apel invalid sau o reluare respinsă are codul 1. Citește starea checkpointului chiar și la codul 0. Fiecare checkpoint este `ADVISORY_ONLY`.
 
-Intrarea `RagLangGraphPilotAudit` aparține dovezilor consultative și rulează separat de suita JVM implicită. Selectează clasa direct și indică directorul extern al pilotului, cu dependențele fixate, prin `chess.langgraph.dir`. JUnit omite auditul când proprietatea lipsește sau este goală.
-
-Folosește un raport Extent nou pentru a păstra aserțiunile Node originale și identitatea rulării. [Sursa auditului](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+Rulează auditul opțional cu directorul extern al pilotului în `chess.langgraph.dir`. Auditul compară fișierele pregătite pentru rulare cu cele ale candidatului și importă aserțiunile Node originale într-un raport Extent nou. Proprietatea activează auditul. [RagLangGraphPilotAudit.java](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
 
 <details>
 <summary><strong>Rulează auditul opțional LangGraph</strong></summary>
@@ -214,4 +212,4 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=RagLangGraphPilotAudit' '-Dsurefir
 
 </details>
 
-Pentru rularea directă cu Node din directorul extern, setează `CHESS_ASSERTIONS_MODULE` la [adaptorul de aserțiuni al proiectului](../web/tests/support/atf-node.mjs). `RagLangGraphPilotAudit` furnizează această cale când importă aserțiunile originale în Extent.
+Pentru testele Node directe, setează `CHESS_ASSERTIONS_MODULE` la [adaptorul de aserțiuni al proiectului](../web/tests/support/atf-node.mjs). Auditul JVM completează această cale.
