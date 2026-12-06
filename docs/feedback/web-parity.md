@@ -108,12 +108,12 @@ Verify the last option, keyboard dismissal, focus return and the preserved sourc
 
 ## Cached replay source labels
 
-**P2 · Rendered provenance.** The Web component verifies the Stockfish 19 producer and a separately labelled native replay estimate, including a Black-to-move source in EN and RO. Android calculated replay uses the external Stockfish Lite observation. Confirm the applicable captions in compact browser and signed-APK views, with the original source identity. [Score sources](../board/analysis-sources.md)
+**P2 · Native rendered provenance.** The signed distribution APK contains the EN/RO Stockfish summary and score resources. A native visual pass is parked until an emulator run is authorized. The compact Web pass observed the live Stockfish 19 Lite label and the unchanged board in both languages. The cached reference and local estimate remain covered by the [audited opening component](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Score sources](../board/analysis-sources.md)
 
-The earlier Browser MCP capture exposed the three cached hint selectors wrapping onto two rows at a compact viewport. The replay now scopes a single-row layout to those selectors: equal-width controls, one-line labels and the existing 48 px height. The component contract checks source widths 288, 344, 468 and 592 px, while the other line collections retain their wrapping behavior. Pixel confirmation through Browser MCP remains open; paired APK and enlarged-text RO/EN captions also remain open.
+**P2 · Compact replay controls.** At 360 × 740, the current Web dialog shows three options in one row and keeps the board fixed after branch selection and Next. The targets measure 44 CSS px against the 48 px contract. An empty action takes space below the board when the comparison has no meaningful jump. Verify the 48 px targets and remove the empty action while preserving the source width, accessible names and fixed board.
 
 ## Source-sized opening replay frame
 
 **P2 · Rendered confirmation.** The fixed information-dialog cap no longer governs recommendation replay: it captures the source board, adds bounded padding and retains that size across tabs and arrows. Twenty-five controller cases pass, including four controlled source widths per locale and isolation from explanation dialogs. [Layout contract](../board/openings.md#replay-window-sizing)
 
-The new frame still needs current pixel evidence at the default viewport and 360×740, including the source/replay rectangles, viewport clamp, caption visibility and a return to the unchanged lesson. The recorded Browser MCP attempt timed out before a usable capture. The preceding captures qualify the earlier three-tab frame, not this changed geometry.
+At 360 × 740 the source label remained visible and the replay stayed square and stable across a branch change and Next in EN and RO. The default viewport and the measured source-to-replay rectangle comparison remain open. Record the viewport clamp and the lesson position after closing.
