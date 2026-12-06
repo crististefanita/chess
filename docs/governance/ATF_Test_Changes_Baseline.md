@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-WEB-PACKAGES-RAG-HEADING
+    base: "3b95bace0946389f089e4db46007b01ca98d4bc4"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
+    contract: "A changed opening component must cite the exact localized level-three package heading as well as retain unique package ownership."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-OPENING-PROVENANCE</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
     test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
     contract: "Verify the configured executable path with spaces without changing the existing command and environment defaults."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-NODE-EXECUTABLE</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-NODE-EXECUTABLE
-    base: "3b95bace0946389f089e4db46007b01ca98d4bc4"
-    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRun.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
-    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
-    contract: "Keep the existing Node default and preserve an explicit executable path as one argument alongside ordered scripts and original TAP identity."
     allowDelete: false
 ```
 

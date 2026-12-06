@@ -71,7 +71,7 @@ final class RagEditionText {
                     "### Menu and hint parity",
                     "{}, {} and MCP compact RO/EN at 130%");
             case WEB_TEST_PACKAGES -> new Wording(
-                    "## Functional packages",
+                    "### Functional packages",
                     "{} checks ownership and executable Node paths");
             case WEB_STOCKFISH -> new Wording(
                     "## Verification",

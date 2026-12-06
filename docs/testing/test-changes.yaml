@@ -3834,3 +3834,11 @@ testChanges:
     test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
     contract: "Keep the complete opening controller case inventory and import actual EN/RO assertions distinguishing the recorded White delta and the native Black replay estimate."
     allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-RAG-HEADING
+    base: "3b95bace0946389f089e4db46007b01ca98d4bc4"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
+    contract: "A changed opening component must cite the exact localized level-three package heading as well as retain unique package ownership."
+    allowDelete: false
