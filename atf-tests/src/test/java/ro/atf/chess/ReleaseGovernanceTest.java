@@ -741,7 +741,7 @@ class ReleaseGovernanceTest {
                 citations.stream().filter(item -> item.heading().equals("## Analysis Board")).map(ReleaseRag.Citation::check).toList());
         check.same("Anchor observations and protocol changes cite the same independent calibration",
                 List.of("AiAnchorBenchmarkTest and GameReviewGovernanceTest"),
-                citations.stream().filter(item -> item.heading().equals("### External anchor results")).map(ReleaseRag.Citation::check).toList());
+                citations.stream().filter(item -> item.heading().equals("#### External anchor results")).map(ReleaseRag.Citation::check).toList());
         check.same("Progress changes cite their component and native restart evidence",
                 List.of("QuestStoreTest, AndroidReceiptTest and BoardSanity after restart"),
                 citations.stream().filter(item -> item.heading().equals("## Puzzle progress")).map(ReleaseRag.Citation::check).toList());

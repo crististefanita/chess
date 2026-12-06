@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-ANCHOR-RAG-NESTED-HEADING</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-ANCHOR-RAG-NESTED-HEADING
+    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
+    contract: "Keep the independent calibration route at its actual level-four heading, alongside manual analysis and progress."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
     test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
     contract: "Keep the complete opening controller case inventory and import actual EN/RO assertions distinguishing the recorded White delta and the native Black replay estimate."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-NODE-EXECUTABLE-REGRESSION</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-NODE-EXECUTABLE-REGRESSION
-    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
-    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
-    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
-    contract: "Verify the configured executable path with spaces without changing the existing command and environment defaults."
     allowDelete: false
 ```
 

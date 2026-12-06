@@ -43,8 +43,8 @@ class WebTestPackagesGovernanceTest {
         var source = "web/src/main/web/study-openings.mjs";
         var sourceRoute = ReleaseRag.inspect(ProjectRoot.locate(), List.of(source));
         check.same("A changed opening controller uses the opening component owner", List.of(source), sourceRoute.covered());
-        check.same("The opening controller citation selects the original audited assertions", true, sourceRoute.citations().stream()
-                .anyMatch(citation -> citation.check().contains("ChessWebOpeningStudyTest")));
+        check.same("The Web controller selects only its audited component", List.of("ChessWebOpeningStudyTest"),
+                sourceRoute.citations().stream().map(ReleaseRag.Citation::check).toList());
         for (String name : PACKAGES.stream().sorted().toList()) {
             check.same("The guide indexes " + name, true, guide.stream().anyMatch(line -> line.contains("](" + name + "/)")));
             check.same("The documented package exists " + name, true, Files.isDirectory(root.resolve(name)));
