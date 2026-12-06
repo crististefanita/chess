@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-PUZZLE-PUBLICATION-TABLE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-PUZZLE-PUBLICATION-TABLE
+    base: "8171fa747758b36d3b826207defe396e371939ed"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
+    contract: "Keep the puzzle publication verdict in two columns and retain both runnable selectors outside the table."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-RAG-PUZZLE-LEAGUE-HEADINGS</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
     test: ro.atf.chess.HardRagGovernanceTest#aiGuidanceCitesTheNestedVerificationSection
     contract: "Verify that AI implementation and policy changes cite the exact level-three verification heading in the active edition."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-ADVISORY-SUITE-INVENTORY</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-ADVISORY-SUITE-INVENTORY
-    base: "004cf063096e7279262e8f962d8d8a10dd60a7f6"
-    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
-    test: ro.atf.chess.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
-    contract: "Keep independent suite discovery complete and the advisory audit outside the primary and default selections."
     allowDelete: false
 ```
 

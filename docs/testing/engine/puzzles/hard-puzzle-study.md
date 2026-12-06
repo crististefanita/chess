@@ -48,10 +48,10 @@ Compare like budgets. The ordinary adaptive allowance is 100,000–200,000 addit
 
 ## Publish and interpret
 
-| Extent verdict | Executable check | Evidence |
-|---|---|---|
-| Integrity | `publishesEveryNativeCanonicalStageWithoutInventingCompleteSolutions` | Validates the digests, complete catalog, order, origin, effective budget, legal PV, clocks and recomputed acceptance. |
-| All solved | `nativeHardMustActuallyCompleteEveryCanonicalExerciseToClaimAllSolved` | Requires zero incomplete canonical exercises. For a multi-stage exercise, require every stage to pass on the uninterrupted canonical route. |
+| Extent verdict | What it confirms |
+|---|---|
+| Integrity | The receipts match the catalog, positions and replayed decisions. |
+| All solved | Every exercise completes along its canonical route without intervention. |
 
 Read **first moves**, **accepted stages** and **complete canonical exercises** separately. A canonical completion covers the authored defense. The declared-objective solver and the all-defenses benchmark provide their own results.
 
@@ -66,6 +66,15 @@ mvn -pl atf-tests -am test '-Dtest=HardPuzzleStudyBenchmarkTest' '-Dsurefire.fai
   "-Dchess.puzzleStudy.nativeSha256=$nativeHash" "-Dchess.puzzleStudy.identitySha256=$identityHash" `
   "-Dchess.puzzleStudy.catalogSha256=$catalogHash" "-Dchess.extent=$study/puzzles.html"
 ```
+
+Use the full class for both verdicts. For a single verdict, replace the `-Dtest` value with its selector below.
+
+```text
+HardPuzzleStudyBenchmarkTest#publishesEveryNativeCanonicalStageWithoutInventingCompleteSolutions
+HardPuzzleStudyBenchmarkTest#nativeHardMustActuallyCompleteEveryCanonicalExerciseToClaimAllSolved
+```
+
+Integrity rechecks digests, catalog coverage, order, origin, budget, legal PV, clocks and acceptance. The all-solved check requires zero incomplete canonical exercises.
 
 </details>
 

@@ -1,7 +1,10 @@
 package ro.atf.chess;
 
+import atf.governance.markdown.MarkdownSource;
 import atf.testkit.AtfComponentTest;
+import java.io.IOException;
 import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Tag;
@@ -13,6 +16,34 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class HardDocumentationTest {
+    @Test void puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable(Checks check) throws IOException {
+        var path = ProjectRoot.locate().resolve("docs/testing/engine/puzzles/hard-puzzle-study.md");
+        var guide = Files.readString(path).replace("\r\n", "\n");
+        var section = Arrays.stream(guide.split("(?m)^## "))
+                .filter(part -> part.startsWith("Publish and interpret\n") || part.startsWith("Publicare și interpretare\n"))
+                .findFirst().orElseThrow();
+        var parsed = MarkdownSource.parse(section);
+        check.same("The publication section keeps one verdict table", 1, parsed.tables().size());
+        var rows = parsed.tables().getFirst().rows();
+        check.same("The verdict table has two columns in the header, separator and both data rows", List.of(2, 2, 2, 2),
+                rows.stream().map(List::size).toList());
+        var labels = List.of(rows.getFirst().getFirst(), rows.get(2).getFirst(), rows.getLast().getFirst());
+        check.same("The compact column contains only the localized verdict labels", true,
+                List.of(List.of("Extent verdict", "Integrity", "All solved"),
+                        List.of("Verdict Extent", "Integritate", "Toate rezolvate")).contains(labels));
+
+        var methods = Arrays.stream(HardPuzzleStudyBenchmarkTest.class.getDeclaredMethods())
+                .filter(method -> method.isAnnotationPresent(Test.class))
+                .map(java.lang.reflect.Method::getName).sorted().toList();
+        check.same("Executable identifiers stay out of the comparison table", true,
+                rows.stream().flatMap(List::stream).noneMatch(cell -> cell.contains("`")
+                        || methods.stream().anyMatch(cell::contains)));
+        var selectors = methods.stream().map(method -> HardPuzzleStudyBenchmarkTest.class.getSimpleName() + "#" + method).toList();
+        check.same("The separate command block contains both executable selectors", selectors,
+                parsed.blocks().stream().filter(block -> block.closed() && block.language().equals("text"))
+                        .flatMap(block -> block.body().lines()).sorted().toList());
+    }
+
     @Test void currentFeedbackRoutesToTheOrderedProcessAndSeparateCoachingOwner(Checks check)throws Exception {
         var root=ProjectRoot.locate();String feedback=Files.readString(root.resolve("docs/feedback/hard.md"));
         String process=Files.readString(root.resolve("docs/testing/hard-progress.md"));

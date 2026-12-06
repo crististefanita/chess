@@ -3770,3 +3770,11 @@ testChanges:
     test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
     contract: "Verify that declared puzzles, the offline league and anchor inputs cite their exact localized headings at the documented nesting levels."
     allowDelete: false
+
+  - id: CHESS-PUZZLE-PUBLICATION-TABLE
+    base: "8171fa747758b36d3b826207defe396e371939ed"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
+    contract: "Keep the puzzle publication verdict in two columns and retain both runnable selectors outside the table."
+    allowDelete: false
