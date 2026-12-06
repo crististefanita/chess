@@ -211,6 +211,27 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+/* Pair the explanation and recommendation on wide lessons so the full square
+   and the permanent action row fit without moving the page. */
+@media (min-width: 760px) and (min-height: 600px) {
+  .opening-controls {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 44px var(--chess-control-size);
+    gap: 4px 8px;
+    padding-block: 0;
+    overflow: visible;
+  }
+  .opening-controls > .opening-message { grid-column: 1; grid-row: 1; }
+  .opening-controls > .opening-message:has(~ .opening-assessment[data-withheld]) { grid-column: 1 / -1; }
+  .opening-controls .opening-message-text { -webkit-line-clamp: 2; block-size: 2lh; }
+  .opening-controls > .opening-assessment { grid-column: 2; grid-row: 1; }
+  .opening-controls > .opening-actions { grid-column: 1 / -1; grid-row: 2; }
+  body.study-active main:has(.opening-study:not([hidden]) .opening-workspace:not([hidden])) {
+    padding-block-end: 4px;
+  }
+}
+
 .opening-study [data-withheld] { visibility: hidden; }
 .opening-assessment[data-withheld], .opening-actions > [data-withheld] { display: none; }
 .opening-dialog {

@@ -168,7 +168,7 @@ async function mountLesson(locale, responses = {}, position = {}) {
     toggleAttribute(name, flag) { if (flag) this.attributes.set(name, ''); else this.attributes.delete(name); }
     addEventListener(name, callback) { this.events.set(name, callback); }
     click() { this.events.get('click')(); }
-    focus() { document.activeElement = this; }
+    focus(options) { this.focusOptions = options; document.activeElement = this; }
     showModal() { this.open = true; this.children.at(-1).focus(); }
     close() { this.open = false; this.events.get('close')(); }
   }
@@ -227,6 +227,7 @@ for (const [locale, title, hint] of [
   test(`${locale.toUpperCase()} long caption opens in full and returns focus without duplicate announcements`, async () => {
     const { find, document, tap } = await mountLesson(locale);
     const caption = find('opening-message');
+    assert.deepEqual(find('opening-header').children[1].focusOptions, { preventScroll: true });
     const live = find('opening-message-announcement');
     assert.equal(caption.tag, 'button');
     assert.equal(caption.attributes.get('aria-label'), title);
@@ -245,6 +246,7 @@ for (const [locale, title, hint] of [
     assert.equal(dialog.children[0].children[0].attributes.get('aria-label'), locale === 'ro' ? 'Închide' : 'Close');
     dialog.children[0].children[0].click();
     assert.equal(document.activeElement, caption);
+    assert.deepEqual(caption.focusOptions, { preventScroll: true });
     assert.equal(live.textWrites, 1);
 
     tap('e2');
@@ -291,7 +293,7 @@ test('The board and leading evaluation meter share one row before and after enab
   assert.match(css, /\.opening-board-row \.square\[data-study-hint\]::before\s*\{[^}]*border-radius: 13%[^}]*#57e0b4[^}]*pointer-events: none/);
   assert.match(css, /inline-size: min\(100%, var\(--play-column\)\)/);
   const lessonCss = css.replace(/\.opening-dialog\[data-opening-replay\]\s*\{[^}]*\}/g, '');
-  assert.doesNotMatch(lessonCss, /2 \* var\(--play-room\)|max-inline-size: none|repeat\(2, minmax\(0, 1fr\)\);\s*grid-template-rows/);
+  assert.doesNotMatch(lessonCss, /2 \* var\(--play-room\)|max-inline-size: none/);
   assert.match(css, /--opening-board-side:\s*max\(0px, min\(var\(--play-board-limit\)/);
 });
 
@@ -569,6 +571,20 @@ for (const [locale, action] of [
   });
 }
 
+test('A wide lesson fits its two control rows inside the reference board height budget', () => {
+  const css = readFileSync(new URL('../../../src/main/web/study-openings.css', import.meta.url), 'utf8');
+  assert.match(css, /@media \(min-width: 760px\) and \(min-height: 600px\)\s*\{\s*\.opening-controls\s*\{([^}]+)\}/);
+  const chrome = css.match(/@media \(min-width: 760px\) and \(min-height: 600px\)\s*\{\s*\.opening-controls\s*\{([^}]+)\}/)[1];
+  assert.match(chrome, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(chrome, /grid-template-rows: 44px var\(--chess-control-size\)/);
+  assert.match(chrome, /gap: 4px 8px/);
+  assert.match(chrome, /padding-block: 0/);
+  assert.match(css, /\.opening-controls > \.opening-actions\s*\{[^}]*grid-column: 1 \/ -1;[^}]*grid-row: 2/);
+  assert.match(css, /\.opening-controls > \.opening-assessment\s*\{[^}]*grid-column: 2;[^}]*grid-row: 1/);
+  const budget = 720 - 20 - 2 * 48 - 2 * 21.6 - 460.8;
+  assert.ok(44 + 4 + 48 <= budget, 'all first- and second-row targets fit below the full reference board');
+});
+
 test('Three cached hint selectors stay in one row inside the source-sized replay window', async () => {
   const css = readFileSync(new URL('../../../src/main/web/study-openings.css', import.meta.url), 'utf8');
   const shared = readFileSync(new URL('../../../src/main/web/chess-controls.css', import.meta.url), 'utf8');
@@ -590,9 +606,11 @@ for (const locale of ['en', 'ro']) {
     for (const width of [288, 344, 468, 592]) {
       const response = recommendation();
       response.variants.forEach(variant => variant.frames.push({ fen: '8/8/8/8/4P3/8/8/8', sideToMove: 'BLACK', lastMove: variant.move }));
-      const { find, resizeSource, calls } = await mountLesson(locale, { ANALYZE: async () => response }, { sourceWidth: width });
+      const { find, resizeSource, calls, document } = await mountLesson(locale, { ANALYZE: async () => response }, { sourceWidth: width });
       find('opening-actions').children[1].click(); await tick();
-      find('opening-assessment').click();
+      const opener = find('opening-assessment');
+      opener.focus();
+      opener.click();
       const dialog = find('opening-dialog');
       assert.equal(dialog.attributes.has('data-opening-replay'), true);
       assert.equal(dialog.style.getPropertyValue('--replay-board-side'), width + 'px');
@@ -601,6 +619,8 @@ for (const locale of ['en', 'ro']) {
       find('opening-dialog-actions', dialog).children[1].click();
       assert.equal(dialog.style.getPropertyValue('--replay-board-side'), width + 'px');
       dialog.children[0].children[0].click();
+      assert.equal(document.activeElement, opener);
+      assert.deepEqual(opener.focusOptions, { preventScroll: true });
       find('opening-message').click();
       assert.equal(dialog.attributes.has('data-opening-replay'), false);
       assert.equal(dialog.style.getPropertyValue('--replay-board-side'), '');

@@ -93,6 +93,8 @@ The learner can replay Nf3 from the restored prefix
 
 ## Dimensiunea ferestrei de redare
 
+În lecțiile Web cu spațiu suficient, explicația și recomandarea împart un rând. Indiciul lecției, analiza AI și becul păstrează un rând de 48 px. La 1280 × 720, compară tabla și semimutarea înainte de redare, după revenirea cu tastatura și după reload. Comenzile încap fără derularea paginii. Focusul revine la recomandare când se închide dialogul. [Geometrie Web](../../web/verification.md#geometria-comună-a-tablei)
+
 Dialogul recomandării preia lățimea tablei sursă înainte de deschidere, prin adaptorul comun rememberBoardSize. Chenarul adaugă doar spațierea și bordurile acelui pătrat, limitat de fereastra curentă și de reperul comun al Tablei de analiză. Lățimea fixă a dialogurilor informative nu mai micșorează această redare. Taburile și Înapoi/Înainte reutilizează dimensiunea capturată; redeschiderea citește din nou sursa curentă.
 
 Când sunt disponibile două sau trei opțiuni de indiciu, butoanele împart lățimea redării pe un singur rând. Textul rămâne pe un singur rând și se poate trunchia doar dacă fereastra este mai îngustă decât eticheta; controlul păstrează înălțimea minimă de 48 px. Regula este limitată la redare și nu schimbă împachetarea celorlalte grupuri de linii. Acțiunea de comparație apare sub tablă doar pentru o mutare și o semimutare verificate într-o variantă disponibilă. Liniile live fără dovadă tactică păstrează navigarea și tabul selectat.

@@ -112,7 +112,3 @@ Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului ș
 ## Etichetele surselor în redarea memorată
 
 **P2 · Proveniență randată pe Android.** APK-ul de distribuție semnat conține resursele EN/RO pentru sumarul și scorul Stockfish. Verificarea vizuală nativă rămâne parcată până la o rulare autorizată pe emulator. Proba Web compactă a observat eticheta Stockfish 19 Lite live și tabla fixă în ambele limbi. Referința memorată și estimarea locală rămân acoperite de [componenta auditată Deschideri](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Sursele scorurilor](../board/analysis-sources.md)
-
-## Chenarul redării raportat la sursă
-
-**P2 · Păstrează comenzile lecției vizibile după redare și reload.** Pe Web-ul public, la fereastra implicită de 1280 × 720 CSS px, lecția revine la aceeași semimutare în EN și RO. În EN, rândul de comenzi începe la y = 728 după reload, în afara ferestrei. Revenirea din recomandare cu tastatura lasă pagina derulată cu 36,8 CSS px. Menține comenzile lecției vizibile și restaurează focusul fără să deplasezi pagina la această dimensiune. Păstrează tabla la dimensiunea sursei și cele trei taburi de 48 px din redare. Verifică layoutul și focusul în componentă, apoi confirmă în ambele limbi. [Contractul de layout](../board/openings.md#dimensiunea-ferestrei-de-redare)

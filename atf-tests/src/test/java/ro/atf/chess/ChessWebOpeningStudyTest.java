@@ -58,6 +58,7 @@ class ChessWebOpeningStudyTest {
                 "RO cached replay exposes 3 selectable lines and preserves branch cursors",
                 "EN replay mounts a named action only for a verified comparison jump",
                 "RO replay mounts a named action only for a verified comparison jump",
+                "A wide lesson fits its two control rows inside the reference board height budget",
                 "Three cached hint selectors stay in one row inside the source-sized replay window",
                 "EN replay captures the source width once and leaves ordinary dialogs at their original size",
                 "RO replay captures the source width once and leaves ordinary dialogs at their original size"), passed);

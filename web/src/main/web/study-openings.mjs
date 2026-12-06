@@ -294,7 +294,7 @@ export function createOpeningStudy({ root, locale, call, home, board }) {
   dialogTitle.id = 'study-opening-dialog-title';
   dialog.setAttribute('aria-labelledby', dialogTitle.id);
   dialog.addEventListener('close', () => {
-    if (active && releaseFocus?.isConnected) releaseFocus.focus();
+    if (active && releaseFocus?.isConnected) releaseFocus.focus({ preventScroll: true });
     releaseFocus = null;
   });
   root.classList.add('opening-study');
@@ -400,7 +400,7 @@ export function createOpeningStudy({ root, locale, call, home, board }) {
       clearAnalysis();
       menu(entries);
     }
-    if (pageChanged || document.activeElement === document.body) heading.focus();
+    if (pageChanged || document.activeElement === document.body) heading.focus({ preventScroll: true });
   }
 
   function status() {
