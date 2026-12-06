@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-OPENING-COMPACT-CONTROLS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-OPENING-COMPACT-CONTROLS
+    base: "7940817ced1fb2970eea7ea467e19defb941f4e0"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Keep the original opening assertions and verify the shared 48 px replay controls and named comparison action across valid and invalid EN/RO branches."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-MATCH-ARCHIVE-RAG-LINT</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
     test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
     contract: "Keep the independent calibration route at its actual level-four heading, alongside manual analysis and progress."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-WEB-PACKAGES-RAG-HEADING
-    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
-    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
-    contract: "A changed opening component must cite the exact localized level-three package heading as well as retain unique package ownership."
     allowDelete: false
 ```
 

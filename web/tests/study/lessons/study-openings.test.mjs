@@ -122,6 +122,7 @@ test('A decisive comparison reaches the exact verified branch and ply', () => {
   assert.equal(openingComparisonJump(variants, { ...proof, ply: 3 }), null);
   assert.equal(openingComparisonJump(variants, { ...proof, branch: 'g1f3' }), null);
   assert.equal(openingComparisonJump([variants[0], { ...variants[1], proof: { addedDefense: true } }], proof), null);
+  assert.equal(openingComparisonJump([variants[0], { ...variants[1], proof: null }], proof), null);
 });
 
 const longPlan = 'Develop the knight with tempo and retain control of the centre.\n'.repeat(7).trim();
@@ -145,8 +146,24 @@ async function mountLesson(locale, responses = {}, position = {}) {
     getBoundingClientRect() { return { width: sourceWidth }; }
     get textContent() { return this.#text; }
     set textContent(value) { this.#text = value; this.textWrites++; }
-    append(...children) { this.children.push(...children); }
-    replaceChildren(...children) { this.children = children; }
+    parentNode = null;
+    append(...children) {
+      for (const child of children) {
+        child.remove();
+        child.parentNode = this;
+        this.children.push(child);
+      }
+    }
+    replaceChildren(...children) {
+      for (const child of this.children) child.parentNode = null;
+      this.children = [];
+      this.append(...children);
+    }
+    remove() {
+      if (!this.parentNode) return;
+      this.parentNode.children = this.parentNode.children.filter(child => child !== this);
+      this.parentNode = null;
+    }
     setAttribute(name, value) { this.attributes.set(name, value); }
     toggleAttribute(name, flag) { if (flag) this.attributes.set(name, ''); else this.attributes.delete(name); }
     addEventListener(name, callback) { this.events.set(name, callback); }
@@ -441,6 +458,7 @@ for (const locale of ['en', 'ro']) {
     assert.equal(lesson.calls.filter(call => call.action === 'ANALYZE').length, 1);
 
     const live = { ...cached, reference: null,
+      variants: cached.variants.map(variant => ({ ...variant, proof: null })),
       evaluation: { ...cached.evaluation, engine: { providerID: 'stockfish-19-lite' } } };
     const observed = await mountLesson(locale, { ANALYZE: async () => live }, position);
     observed.find('opening-actions').children[1].click(); await tick();
@@ -448,6 +466,14 @@ for (const locale of ['en', 'ro']) {
     assert.match(observed.find('opening-replay-source').textContent, /Stockfish 19 Lite/);
     assert.equal(observed.find('opening-replay-estimate').hidden, true);
     assert.equal(observed.find('opening-replay-estimate').textContent, '');
+    const dialog = observed.find('opening-dialog');
+    const tabs = observed.find('opening-dialog-actions', dialog);
+    const [, status, next] = observed.find('opening-navigation', dialog).children;
+    assert.equal(tabs.children[0].attributes.get('aria-pressed'), 'true');
+    assert.equal(dialog.children.some(child => child.tag === 'button'), false);
+    next.click();
+    assert.match(status.textContent, /1 \/ 1/);
+    assert.equal(next.disabled, true);
   });
 }
 
@@ -505,11 +531,51 @@ for (const locale of ['en', 'ro']) for (const count of [1, 2, 3]) {
   });
 }
 
+for (const [locale, action] of [
+  ['en', 'Show this move on the board.'],
+  ['ro', 'Arată această mutare pe tablă.'],
+]) {
+  test(`${locale.toUpperCase()} replay mounts a named action only for a verified comparison jump`, async () => {
+    const fen = '4k3/8/8/8/8/3p4/4P3/4K3';
+    const response = recommendation(22, ['e2e4', 'e2d3']);
+    const [main, capture] = response.variants;
+    main.frames = [{ fen, sideToMove: 'WHITE' },
+      { fen: '4k3/8/8/8/4P3/3p4/8/4K3', sideToMove: 'BLACK', lastMove: 'e2e4' }];
+    capture.frames = [{ fen, sideToMove: 'WHITE' },
+      { fen: '4k3/8/8/8/8/3P4/8/4K3', sideToMove: 'BLACK', lastMove: 'e2d3' }];
+    main.decisive = { branch: 'e2d3', ply: 1, move: 'e2d3', piece: 'PAWN', reason: 'CAPTURE' };
+    capture.decisive = { ...main.decisive, ply: 2 };
+    const { find, document, frames } = await mountLesson(locale, { ANALYZE: async () => response },
+      { fen, legal: ['e2e4', 'e2d3'] });
+    find('opening-actions').children[1].click(); await tick();
+    find('opening-assessment').click();
+    const dialog = find('opening-dialog');
+    const tabs = find('opening-dialog-actions', dialog).children;
+    const [, status] = find('opening-navigation', dialog).children;
+    const actions = () => dialog.children.filter(child => child.tag === 'button');
+    assert.equal(actions().length, 1, 'a verified comparison exposes exactly one jump');
+    const [jump] = actions();
+    assert.ok(jump.textContent.trim(), 'the comparison has a visible label');
+    assert.equal(jump.attributes.get('aria-label'), jump.textContent + ' ' + action);
+    tabs[1].click();
+    assert.deepEqual(actions(), [], 'an invalid ply leaves no action in the dialog');
+    tabs[0].click();
+    assert.deepEqual(actions(), [jump], 'returning to the verified line restores one action');
+    jump.click();
+    assert.match(status.textContent, /1 \/ 1/);
+    assert.equal(document.activeElement, status);
+    assert.equal(frames.at(-1).lastMove, 'e2d3');
+    assert.deepEqual(actions(), [], 'jumping to a branch without a verified action removes the old control');
+  });
+}
+
 test('Three cached hint selectors stay in one row inside the source-sized replay window', async () => {
   const css = readFileSync(new URL('../../../src/main/web/study-openings.css', import.meta.url), 'utf8');
   const shared = readFileSync(new URL('../../../src/main/web/chess-controls.css', import.meta.url), 'utf8');
   assert.match(css, /\.opening-dialog\[data-opening-replay\] \.opening-dialog-actions\[data-chess-lines\]\s*\{[^}]*flex-flow:\s*row nowrap/);
   assert.match(css, /\.opening-dialog\[data-opening-replay\] \.opening-dialog-actions\[data-chess-lines\]\s*>\s*button\s*\{[^}]*flex:\s*1 1 0;[^}]*min-inline-size:\s*0;[^}]*text-overflow:\s*ellipsis;[^}]*white-space:\s*nowrap/);
+  assert.match(css, /\.opening-dialog\[data-opening-replay\] \.opening-dialog-actions\[data-chess-lines\]\s*>\s*button\s*\{[^}]*min-block-size:\s*var\(--chess-control-size\)/);
+  assert.match(shared, /--chess-control-size:\s*48px;/);
   assert.match(shared, /\[data-chess-lines\]\s*\{\s*flex-wrap:\s*wrap;\s*\}/,
     'unrelated line collections keep their existing wrapping policy');
   for (const width of [288, 344, 468, 592]) {

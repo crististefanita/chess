@@ -3866,3 +3866,11 @@ testChanges:
     test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
     contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
     allowDelete: false
+
+  - id: CHESS-OPENING-COMPACT-CONTROLS
+    base: "7940817ced1fb2970eea7ea467e19defb941f4e0"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Keep the original opening assertions and verify the shared 48 px replay controls and named comparison action across valid and invalid EN/RO branches."
+    allowDelete: false

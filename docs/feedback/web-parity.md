@@ -110,8 +110,6 @@ Verify the last option, keyboard dismissal, focus return and the preserved sourc
 
 **P2 · Native rendered provenance.** The signed distribution APK contains the EN/RO Stockfish summary and score resources. A native visual pass is parked until an emulator run is authorized. The compact Web pass observed the live Stockfish 19 Lite label and the unchanged board in both languages. The cached reference and local estimate remain covered by the [audited opening component](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Score sources](../board/analysis-sources.md)
 
-**P2 · Compact replay controls.** At 360 × 740, the current Web dialog shows three options in one row and keeps the board fixed after branch selection and Next. The targets measure 44 CSS px against the 48 px contract. An empty action takes space below the board when the comparison has no meaningful jump. Verify the 48 px targets and remove the empty action while preserving the source width, accessible names and fixed board.
-
 ## Source-sized opening replay frame
 
 **P2 · Rendered confirmation.** The fixed information-dialog cap no longer governs recommendation replay: it captures the source board, adds bounded padding and retains that size across tabs and arrows. Twenty-five controller cases pass, including four controlled source widths per locale and isolation from explanation dialogs. [Layout contract](../board/openings.md#replay-window-sizing)
