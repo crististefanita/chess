@@ -3673,3 +3673,11 @@ testChanges:
     test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
     contract: "Verifică versiunea fixată și domeniul utilizării în teste și în instrumentele de publicare. Respinge POM-ul și arhiva încărcată dacă au identități diferite."
     allowDelete: false
+
+  - id: CHESS-GOVERNANCE-KIT-G19
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: pom.xml
+    replacement: pom.xml
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
+    contract: "Verifică perechea Governance Kit selectată, sigiliul surselor și arhiva încărcată."
+    allowDelete: false

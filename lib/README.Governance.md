@@ -2,7 +2,7 @@
 
 ## Domeniu
 
-Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g15`.
+Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g19`.
 Biblioteca deține mecanismele reutilizabile. Chess deține intrările admise, politica modulelor și deciziile asupra dovezilor.
 
 ```mermaid
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Build și dovezi
 
-[POM-ul rădăcină](../pom.xml) centralizează versiunea selectată și instalează JAR-ul/POM-ul autonom livrat. [Manifestul](library-provenance.json) păstrează sigiliul surselor și 189 de teste executate de producător. Acest rezultat nu înlocuiește acceptanța consumatorului Chess.
+[POM-ul rădăcină](../pom.xml) centralizează versiunea selectată și instalează JAR-ul/POM-ul autonom livrat. [Manifestul](library-provenance.json) păstrează sigiliul surselor și 198 de teste executate de producător. Acest rezultat nu înlocuiește acceptanța consumatorului Chess.
 
 [POM-ul testelor](../atf-tests/pom.xml) selectează Governance Kit și nucleul neutru Core c6 cu scope test. [Validatorul independent de release](../release-tools/pom.xml) le folosește ca dependențe de tooling la execuție. Nu intră în codul jocului Android sau Web. Core c4 și generațiile existente Console, Mock, Reporting și Test Kit își păstrează descriptorii și identitatea originală a octeților.
 
