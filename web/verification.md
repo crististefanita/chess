@@ -6,23 +6,49 @@ Probele acoperă workerul împachetat, randarea reală și starea persistentă �
 
 ## Paritatea Web a motorului
 
+Rulează din rădăcina checkout-ului cu PowerShell 7, JDK 21, Maven și Node.js. Folosește un `$workRoot` extern, nou. Adaugă `-Offline` la build și `-o` la Maven când cache-ul conține toate dependențele.
+
+<details>
+<summary><strong>Construiește și verifică pachetul local</strong></summary>
+
+```powershell
+$site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
+$report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
+mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
+```
+
+</details>
+
+<details>
+<summary><strong>Generarea resurselor și portabilitatea workerului</strong></summary>
+
+Buildul Web compilează motorul Java 17 cu TeaVM 0.15.0 într-un modul ES. Workerul execută regulile, cataloagele, partida locală și comenzile pentru analiză.
+
+- Pe JVM și Android, încărcătorul citește YAML de pe classpath. Buildul Web trece aceleași resurse prin SnakeYAML 2.2 în etapa de generare, cu respingerea cheilor duplicate și a aliasurilor de colecții. Datele generate păstrează tipurile, ordinea și textul. Indexul ECO păstrează octeții originali. Compilatorul Web primește încărcătorul portabil și clasele motorului. SnakeYAML rămâne în etapa de generare. [Încărcătorul Web](src/main/java/ro/atf/chess/ChessResourceLoader.java) · [Generatorul](tools/GenerateChessResources.java)
+
+- În codul verificat, folosirea SnakeYAML în browser bloca inițializarea regulilor la `System.getLogger`. Generarea rezolvă dependența la build. Serializarea checkpointului păstrează formatul existent printr-un `StringBuilder`, care funcționează și în runtime-ul TeaVM. Aceleași cazuri verifică poziția inițială, rocada, en passant, promovarea, rezultatele partidei, restaurarea checkpointului, deschiderile și puzzle-urile.
+
+- Nucleul portabil folosește `PortableSha256` pentru ID-urile dovezilor Hard și identitatea checkpointurilor Game Review. Produce octeți SHA-256 standard fără descoperirea dinamică a furnizorilor JCA și păstrează valorile hex și Base64 existente. `PortableSha256Test` verifică vectori cunoscuți, limitele paddingului și paritatea cu JDK-ul; `ChessWebParityPublication` compară ambele ID-uri din workerul compilat cu ieșirea JVM. `TeaVmPortabilityGovernanceTest` respinge căutarea furnizorilor sau a claselor prin class-loader în sursele nucleului de producție. Compilarea Java nu înseamnă că Web-ul a trecut: compilați bundle-ul TeaVM și rulați `ChessWebParityPublication` înainte de calificarea workerului.
+
+</details>
+
 <details>
 <summary>Probe și limite — Paritatea Web a motorului</summary>
 
-`ChessWebRulesComponentTest` verifică motorul și cataloagele pe JVM. `ChessWebParityPublication` execută aceleași cazuri în workerul TeaVM pentru toate resursele folosite. Rulați proba explicit cu pachetul din TMP. [Build și probe Web](README.md)
+`ChessWebRulesComponentTest` verifică motorul și cataloagele pe JVM. `ChessWebParityPublication` execută aceleași cazuri în workerul TeaVM pentru toate resursele folosite. Rulați proba explicit cu pachetul din TMP. [Build și probe Web](#paritatea-web-a-motorului)
 
 `PortableSha256Test` verifică vectorii SHA-256 standard, limitele blocurilor de padding și păstrarea ID-urilor identice pentru istoricul dovezii și checkpointul Game Review, comparate cu JDK-ul. `ChessWebParityPublication` trimite ambele ID-uri prin workerul compilat și le compară cu ieșirea JVM. `TeaVmPortabilityGovernanceTest` respinge descoperirea furnizorilor și încărcarea dinamică de clase în sursele nucleului de producție, inclusiv printr-un fixture negativ. Procesul de release trebuie să compileze bundle-ul TeaVM real și să ruleze `ChessWebParityPublication`; trecerea JVM singură nu califică rularea Web.
 
 ### Intrarea în meniul Web
 
-`ChessWebShellTest` compară titlul și grupurile din Web cu resursele APK. Componentele de navigare simulează istoricul browserului, accesul direct la o secțiune și revenirea la meniu. Guvernanța verifică adresa publică din README, iar sanity-ul pornește din acel link într-un profil nou. [Contractul meniului](README.md#meniul-principal-și-piesele)
+`ChessWebShellTest` compară titlul și grupurile din Web cu resursele APK. Componentele de navigare simulează istoricul browserului, accesul direct la o secțiune și revenirea la meniu. Guvernanța verifică adresa publică din README, iar sanity-ul pornește din acel link într-un profil nou. [Contractul meniului](games.md#meniul-principal-și-piesele)
 
 - Pentru culoarea inițială, `MatchSetupTest` și `ChessWebParityPublication#packagedWorkerResolvesAndSavesTheSharedColorChoices` folosesc același fixture cu rezultate explicite pentru Alb, Negru și ambele rezultate aleatorii. Raportul verifică numărul de extrageri, orientarea, tura și păstrarea culorii după redeschidere.
 - Adaptorul de test verifică și respingerea unei replici AI cu revizie expirată. `ChessWebShellTest` compară ordinea și textele RO/EN ale opțiunilor cu resursele Android.
 
 `ChessWebStudyShellTest` verifică regula comună și structura comenzilor. `ChessWebBoardSizingTest` evaluează expresiile CSS reale pe zece cazuri independente de lățime, înălțime, bară și text, inclusiv intrări aritmetice respinse. `BoardSizingGovernanceTest` verifică proprietarul unic al dimensiunii și derularea consumatorilor. Componentele califică acest contract; ele nu înlocuiesc măsurarea în browser.
 
-În Browser MCP, folosiți Tabla de analiză ca reper la aceeași fereastră și mărime a textului. Comparați Probleme, AI, Partide salvate redeschise și Deschideri la 360 × 640, 740 × 420 și 1280 × 900 CSS px. Măsurați pătratul, bara și comenzile înainte și după navigare. Paginile standard AI și de probleme nu cer derularea documentului; explicațiile se derulează în propria zonă. Păstrați țintele de 48 px, toate cele opt rânduri și absența depășirii orizontale. [Regula de dimensionare](README.md#tabla-din-probleme-și-din-partidă)
+În Browser MCP, folosiți Tabla de analiză ca reper la aceeași fereastră și mărime a textului. Comparați Probleme, AI, Partide salvate redeschise și Deschideri la 360 × 640, 740 × 420 și 1280 × 900 CSS px. Măsurați pătratul, bara și comenzile înainte și după navigare. Paginile standard AI și de probleme nu cer derularea documentului; explicațiile se derulează în propria zonă. Păstrați țintele de 48 px, toate cele opt rânduri și absența depășirii orizontale. [Regula de dimensionare](study.md#tabla-din-probleme-și-din-partidă)
 
 ### Paritatea meniurilor și indiciilor
 
@@ -53,11 +79,11 @@ Panoul nativ, SVG-ul de studiu, Canvas-ul analizei și analiza AI inline au un s
 
 - Selectați `ChessWebParityPublication#packagedWorkerKeepsAiIdentityThroughManualControl` în comanda Maven pentru pachetul TeaVM. `MatchControlsTest` și workerul citesc același fixture pentru comutarea fără mutare manuală și pentru mutarea legală jucată de partea AI.
 - Proba workerului cere același ID, slot și checkpoint după redeschidere, respinge replica de la o revizie expirată și verifică efectul mutării manuale asupra estimării Elo. `MatchLedgerTest` verifică și clasificarea la încărcarea salvărilor vechi.
-- [Comanda Maven](README.md) · [Datele comune](../atf-tests/src/test/resources/match-automation-cases.json)
+- [Comanda Maven](#paritatea-web-a-motorului) · [Datele comune](../atf-tests/src/test/resources/match-automation-cases.json)
 
 - `MatchControlsTest` verifică disponibilitatea comutatorului la poziția curentă, în istoric și după încheiere. `ChessWebShellTest` verifică etichetele RO și EN cu resursele Android.
 - Un ceas și un calcul simulate verifică anularea prin `AbortSignal` și ignorarea unui rezultat livrat după anulare. În sanity-ul de interfață, treceți în modul manual în tura AI, efectuați o mutare legală și redeschideți același slot.
-- Reactivați automatizarea în tura AI și observați o singură replică. [Contractul partidei](README.md#controlul-replicilor-ai)
+- Reactivați automatizarea în tura AI și observați o singură replică. [Contractul partidei](games.md#controlul-replicilor-ai)
 
 ### Analiza în partida cu AI
 
@@ -124,7 +150,7 @@ analizei în partidă și pe Tabla de analiză.
 - În proba de interfață, deschideți meniul principal cu o analiză deja importată. Titlul rămâne singur în antet, iar analiza se poate deschide din zona de import.
 - Începeți o partidă cu bifa oprită și verificați absența panoului. Porniți una cu analiză și comparați dreptunghiurile barei și tablei de la poziția de start.
 - Declanșați becul din rândul istoricului și parcurgeți o semimutare în previzualizare, apoi verificați poziția și revenirea focusului. Comparați laturile tablei de origine și ale redării pentru **Linie calculată**, redarea puzzle-ului și Tabla de analiză la 360 × 640, 1280 × 900 și 740 × 420 CSS px. Verificați 64 de casete pătrate, comenzile vizibile, absența depășirii orizontale și o nouă măsurare a originii la redeschidere. Componentele acoperă capturarea înaintea ascunderii barei, geometria invalidă și parcurgerea fără recapturare. La redeschiderea partidei, verificați bifa salvată, orientarea și încadrarea la text mărit.
-- [Contractul Web](README.md#analiza-în-partida-cu-ai)
+- [Contractul Web](games.md#analiza-în-partida-cu-ai)
 
 - Pentru proba pereche RO/EN, porniți din aceeași partidă după **1.e4 e5**.
   Alegeți poziția 1/2 și verificați bara din stânga, evaluarea +0,05 pentru
@@ -166,7 +192,7 @@ substituite, coordonatele deformate și abaterea de la linia comună.
 versiune pentru toate stilurile și modulul de intrare, inclusiv după
 schimbarea unui singur fișier. Urmăriți importurile relative și workerul
 până la motorul TeaVM din directorul versiunii. Un pachet cu același manifest
-trebuie să aibă aceeași adresă de runtime. [Schema pachetului](README.md#identitatea-pachetului-web)
+trebuie să aibă aceeași adresă de runtime. [Schema livrării Pages](parity.md#publicarea-linkului)
 
 - Pentru sanity în browser MCP, păstrați un profil care a deschis ediția anterioară și are o partidă salvată. După publicare, reîncărcați normal din linkul README, cu memoria cache activă.
 - Verificați adresele efectiv cerute, reluarea slotului și funcționarea barei și a becului. În Extent, înregistrați revizia, directorul runtime, checkpointul și capturile.
@@ -180,11 +206,11 @@ cu cache activ a păstrat și poziția după 1.e4 Nc6 înainte de un indiciu nou
 
 - `MatchControlsTest` verifică disponibilitatea acțiunii în partidă și în istoric. `MatchStoreTest` și `ChessWebParityPublication#packagedWorkerPreservesTheMatchWhenFlipping` folosesc același fixture pentru păstrarea poziției, istoricului și orientării la redeschidere.
 - Workerul respinge o replică rămasă la revizia veche. `ChessWebShellTest` folosește un ceas simulat și verifică înlocuirea programării vechi cu o singură replică la revizia curentă.
-- [Comanda de verificare](README.md#motorul-chess-lab-în-browser)
+- [Comanda de verificare](#paritatea-web-a-motorului)
 
 - În proba de interfață, deschideți o partidă, reveniți la o semimutare din istoric și alegeți **Întoarce tabla**. Comparați colțurile, tura, semimutarea și dreptunghiul tablei.
 - Verificați revenirea focusului la butonul din antet și orientarea după redeschidere. Fixture-ul de arhivă verifică orientarea noului slot la continuare și perspectiva originală la redeschiderea arhivei.
-- [Comportamentul partidei](README.md#partida-cu-ai)
+- [Comportamentul partidei](games.md#partida-cu-ai)
 
 ### Partide salvate, arhivă și continuare
 
@@ -193,27 +219,27 @@ Folosiți componentele pentru starea sloturilor și a arhivei, continuare, selec
 <details>
 <summary>Verificări pentru stocare, navigare și focus</summary>
 
-`MatchStoreTest`, `MatchLedgerTest` și `MatchLedgerPreferencesTest` verifică migrarea, ordinea, retenția și selecția slotului. Cazurile acoperă rescrierea slotului activ, o continuare separată din arhivă și refuzul când toate sloturile sunt ocupate. `ChessWebLedgerPublication` verifică biblioteca după reîncărcare, checkpointurile și capturile din Edge. [Probe Web](README.md#partide-salvate-și-încheiate)
+`MatchStoreTest`, `MatchLedgerTest` și `MatchLedgerPreferencesTest` verifică migrarea, ordinea, retenția și selecția slotului. Cazurile acoperă rescrierea slotului activ, o continuare separată din arhivă și refuzul când toate sloturile sunt ocupate. `ChessWebLedgerPublication` verifică biblioteca după reîncărcare, checkpointurile și capturile din Edge. [Probe Web](games.md#partide-salvate-și-încheiate)
 
 `MatchListsProjectionTest` trece prin ambele limite de zece intrări într-un instantaneu durabil: a unsprezecea partidă activă înlocuiește cel mai vechi slot, o partidă încheiată părăsește Salvate, iar al unsprezecelea rezultat șterge numai cea mai veche arhivă. Redeschide stocarea și verifică intrările comune ale listelor fără emulator. Cu `chess.web.bundle`, un test al workerului împachetat repetă ambele limite de unsprezece intrări și verifică proiecțiile Web Salvate și Încheiate după reîncărcare.
 
-`ChessWebMatchListPresentationTest` verifică eticheta adversarului pentru fiecare nivel AI în ambele limbi, fără browser. `ChessWebMatchListPlaywrightE2e` păstrează un singur flux randat: deschide ambele liste, încheie o partidă locală, reîncarcă tabla arhivată și navighează prin istoricul tablei de analiză la dimensiune compactă. Înregistrează acțiunile, încadrarea măsurată, imaginile, aserțiunile punctuale, commitul sursă și amprenta pachetului într-un raport Extent. Folosiți contractele JAR/POM oficiale J0 Reporting și Test Kit. Debug UI inspectează numai un raport existent, fără să ruleze E2E. [Comanda de rulare](README.md#partide-salvate-și-încheiate)
+`ChessWebMatchListPresentationTest` verifică eticheta adversarului pentru fiecare nivel AI în ambele limbi, fără browser. `ChessWebMatchListPlaywrightE2e` păstrează un singur flux randat: deschide ambele liste, încheie o partidă locală, reîncarcă tabla arhivată și navighează prin istoricul tablei de analiză la dimensiune compactă. Înregistrează acțiunile, încadrarea măsurată, imaginile, aserțiunile punctuale, commitul sursă și amprenta pachetului într-un raport Extent. Folosiți contractele JAR/POM oficiale J0 Reporting și Test Kit. Debug UI inspectează numai un raport existent, fără să ruleze E2E. [Comanda de rulare](games.md#partide-salvate-și-încheiate)
 
-`MatchLedgerReviewTest` verifică persistența analizei și a poziției de reluare per arhivă, respingerea unui checkpoint sau cache din altă partidă, migrarea unui rezultat unic și evacuarea completă. `ChessWebArchiveReviewsPublication` validează două analize calculate de worker, pozițiile redeschise după reîncărcare și capturile din aceeași rulare. [Reluarea analizei arhivate](README.md#reluarea-analizei-unei-partide-arhivate)
+`MatchLedgerReviewTest` verifică persistența analizei și a poziției de reluare per arhivă, respingerea unui checkpoint sau cache din altă partidă, migrarea unui rezultat unic și evacuarea completă. `ChessWebArchiveReviewsPublication` validează două analize calculate de worker, pozițiile redeschise după reîncărcare și capturile din aceeași rulare. [Reluarea analizei arhivate](game-review.md#reluarea-analizei-unei-partide-arhivate)
 
 - `ArchivedReviewContinuationTest` verifică poziția exactă din istoric, slotul separat, biblioteca plină și o singură replică AI după reluare. `ChessWebArchiveContinuationPublication` compară dovada din browser cu checkpointul, analiza și poziția de reluare originale, inclusiv după o mutare în partida nouă.
-- Android păstrează proba nativă de continuare din arhivă în `-GameReviewOnly`. [Continuarea din Game Review](README.md#continuarea-din-analiza-partidei)
+- Android păstrează proba nativă de continuare din arhivă în `-GameReviewOnly`. [Continuarea din Game Review](game-review.md#continuarea-din-analiza-partidei)
 
 - `GameReviewGraphParityTest` folosește partida de 185 de semimutări din APK și poziții de control verificate separat. În JVM verifică punctul 184 la geometria nativă și la două lățimi Web, ambele capete, piesele Staunton originale și dimensiunile capturilor.
 - Sanity-ul Android păstrează atingerea și redarea nativă. `ChessWebReviewGraphPublication` cere coordonatele trimise de interfață către worker, poziția de pe tablă, rândul vizibil și marcajul din arhivă după reîncărcare.
-- [Graficul Game Review](README.md#graficul-analizei-partidei)
+- [Graficul Game Review](game-review.md#graficul-analizei-partidei)
 
 - `ChessWebReviewAccessibilityTest` verifică în Node destinațiile de focus, limitele istoricului și derularea necesară. `GameReviewSessionTest` verifică revenirea la poziția jucată după **De ce?**.
 - `MatchAnalysisCacheComponentTest` verifică reutilizarea exclusiv a analizei complete, identitatea exactă a sursei pentru indiciile jucabile, resetarea cursorului, invalidarea, respingerea lucrului incomplet și evacuarea LRU fără browser sau emulator. `ChessWebReviewPresentationTest` rulează în Node contractele pentru culorile clasificărilor și acțiunea finală, iar aserțiunile sunt raportate prin Extent. `NavigationGovernanceTest` verifică în adaptoarele Web și Android consultarea cache-ului înaintea unei noi analize, păstrarea poziției-sursă pentru indiciile jucabile și eliberarea ei la limita corectă.
 - Sanity-ul Edge păstrează proba Tab, săgeți și revenirea cu focus vizibil la font 1,3×. Reperul Android compact RO/EN verifică încadrarea și păstrarea poziției.
-- [Tastatura în Game Review](README.md#tastatura-în-analiza-partidei) · [Redarea compactă](../docs/testing/README.md#redare-comună-pe-ecran-compact)
+- [Tastatura în Game Review](game-review.md#tastatura-în-analiza-partidei) · [Redarea compactă](../docs/testing/README.md#redare-comună-pe-ecran-compact)
 
-Pentru cititoare de ecran, `ChessWebReviewAccessibilityTest` verifică textele RO/EN, limitele graficului și sursa fiecărui anunț. Sanity-ul urmărește valoarea graficului, rândul selectat și revenirea din **De ce?**. Extent indică sursa fiecărei observații, precum arborele Chromium, un eveniment Android sau o cerere către sintetizator. [Cititorul de ecran Web](README.md#cititorul-de-ecran-în-analiza-partidei) · [Proba TalkBack](../docs/testing/README.md#proba-talkback)
+Pentru cititoare de ecran, `ChessWebReviewAccessibilityTest` verifică textele RO/EN, limitele graficului și sursa fiecărui anunț. Sanity-ul urmărește valoarea graficului, rândul selectat și revenirea din **De ce?**. Extent indică sursa fiecărei observații, precum arborele Chromium, un eveniment Android sau o cerere către sintetizator. [Cititorul de ecran Web](game-review.md#cititorul-de-ecran-în-analiza-partidei) · [Proba TalkBack](../docs/testing/README.md#proba-talkback)
 
 Pe Android, `-MatchMenusOnly` verifică listele și deschiderea rândurilor salvate și încheiate. `-GameReviewOnly` verifică o mutare alternativă în continuare și păstrarea intrării arhivate. [Partidă și istoric](../docs/testing/README.md#partidă-și-istoric)
 
@@ -223,12 +249,12 @@ Pe Android, `-MatchMenusOnly` verifică listele și deschiderea rândurilor salv
 
 Testele de componentă simulează tabla, stocarea și temporizatorul. Ele verifică geometria săgeții în ambele orientări, etichetele RO/EN din resursele APK, accesul la explicațiile lungi, focusul, istoricul, reluarea unei apărări și răspunsurile întârziate după închiderea ecranului.
 
-`ChessWebStudyShellTest` rulează și workerul compilat când primește `-Dchess.study.bundle`. Raportul Extent consemnează deschiderea celor șase capitole, catalogul RO/EN de deschideri, poziția de analiză, izolarea Game Review și refuzul continuării când toate cele zece locuri sunt ocupate. [Comenzile Studiu](README.md#studiu)
+`ChessWebStudyShellTest` rulează și workerul compilat când primește `-Dchess.study.bundle`. Raportul Extent consemnează deschiderea celor șase capitole, catalogul RO/EN de deschideri, poziția de analiză, izolarea Game Review și refuzul continuării când toate cele zece locuri sunt ocupate. [Comenzile Studiu](study.md#studiu)
 
 ### Reluarea Game Review pe Android și Web
 
 - `GameReviewSessionTest` verifică selecția semimutării, cele două ramuri, bookmarkul și refuzul comenzilor expirate. `ChessGameSessionTest` verifică poziția restaurată și analiza unei linii neterminate.
 - Probele Edge folosesc pachetul compilat pentru import, analiză nouă și reîncărcare reală. Publicatorul Extent verifică mutările, cache-ul de analiză, identitatea pachetului și capturile.
-- [Comenzile de rulare](README.md#analiza-partidei)
+- [Comenzile de rulare](game-review.md#analiza-partidei)
 
 </details>
