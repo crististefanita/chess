@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-PAGES-ARTIFACT-READINESS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-PAGES-ARTIFACT-READINESS
+    base: "42c972ae9461ad5b14728ea4374b5d0cc9c6dea4"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
+    contract: "Keep the exact upload receipt and original failure checks. Exercise delayed visibility of the same ID, bounded retries, access denial and a foreign receipt after recovery."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-OPENING-COMPACT-CONTROLS</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
     test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
     contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-ANCHOR-RAG-NESTED-HEADING</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-ANCHOR-RAG-NESTED-HEADING
-    base: "8f0bacc70acbb311e895d03eb0b3bf03c54089ac"
-    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
-    test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
-    contract: "Keep the independent calibration route at its actual level-four heading, alongside manual analysis and progress."
     allowDelete: false
 ```
 

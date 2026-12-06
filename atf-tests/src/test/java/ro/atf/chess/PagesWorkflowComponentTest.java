@@ -64,6 +64,8 @@ class PagesWorkflowComponentTest {
                 "The real deployment policy completes its component cases", "The original Node process succeeds");
         var rows = NodeTapReceipt.read(tap, run, Set.of(
                 "Pages deploys the exact current upload with OIDC and waits for confirmed success",
+                "Pages waits for the exact upload to appear in the REST index",
+                "Artifact lookup retries are bounded and access failures stop immediately",
                 "Missing foreign or expired upload receipts cannot create a deployment",
                 "Failure timeout and malformed deployment receipts never publish a success URL",
                 "Terminal failure retains ID status elapsed time and cancellation",

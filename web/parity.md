@@ -85,6 +85,7 @@ flowchart LR
 - For the generated static tree, use `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>` on each permanent branch and compare the source tree ID before and after. Merge source changes through the ordinary source workflow.
 - On a missing or ambiguous upload, inspect the run's artifact inventory. A job rerun can leave duplicate artifacts. Dispatch a fresh run on `main` with the same static commit and digest, then verify the single upload and deployed bytes.
 - A repeated error with one valid artifact calls for a compatibility check before another dispatch. Keep the failure open until deployment and byte verification pass.
+- After upload, the policy allows up to 15 seconds of backoff on transient REST lookups for the exact artifact ID. It rejects a foreign or expired receipt before requesting deployment.
 - The policy reports the validated deployment ID, last recognized provider status, elapsed milliseconds and cancellation outcome. [Policy tests](tests/publication/pages-deployment.test.mjs) · [Pages deployment API](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153)
 
 </details>
