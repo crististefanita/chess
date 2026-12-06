@@ -2,101 +2,108 @@
 
 ## Overview
 
-This guide owns the writing, navigation and review rules. The [documentation index](../README.md) locates the domain; the [lifecycle contract](../testing/documentation-lifecycle.md) governs feedback, original evidence and advisory RAG authority.
+Use this guide to place, format and review Chess documentation. The lifecycle guide owns feedback, historical evidence and advisory RAG. [Documentation index](../README.md) · [Documentation lifecycle](../testing/documentation-lifecycle.md)
 
 ## Maintenance Rules
 
-- **Main README.** Purpose, APK and browser links under Game, an **At a glance**
-  orientation, a collapsed technology stack and owner/build map, separate edition
-  notes, and routes to testing, releases and feedback. Link technologies to their
-  actual POM, Gradle or compiler declarations; distinguish source areas from
-  reactor modules and runtime dependencies from verification tools.
-- **Module README.** Each declared Maven or Gradle module and each maintained source area has a local `README.md`. Describe ownership, build or source entry points and the checks that establish behavior. Put its direct link in the owner map.
-- **Area guide.** Ownership, inputs, outcomes, and boundaries. Put commands next to
-  their prerequisites and identify the evidence that confirms the result.
-- **Test strategy.** Keep level selection, acceptance boundaries and links in the [strategy](../testing/README.md). Place executable procedures beside the owning system and its evidence. Keep an existing section anchor as a route when moving a referenced procedure.
-- **Format.** One title, semantic Markdown, and language tags on fenced blocks.
-  Use tables for comparisons and numbered steps for procedures.
-  Use `flowchart LR`, `sequenceDiagram`, `stateDiagram-v2` or `classDiagram`, with executable content after the type. Label flow relationships with concise verbs.
-- **Documentation groups.** Each group under `docs/` has a `README.md` and at most eight immediate entries: its index, Markdown guides and child groups containing guides. Organize by responsibility and update links after a move. Build outputs and release dossiers live outside this tree.
-- **Visible prose.** In the strategy, governance and [AI quality](../board/ai-quality.md) guides, use at most three sentences per visible paragraph. Follow at most two consecutive paragraphs of two or more sentences with a list, table or diagram. Put secondary rationale and long examples in a closed disclosure.
-- **Identity.** Use `chess` for current repository and checkout routes, and Chess Lab for the app. Preserve opaque signing/protocol identifiers and immutable historical receipts. Pin historical evidence to the commit that actually contains it; a build tag may predate the later report.
-- **Language.** Review prose and visible labels in both branches against the
-  [bilingual documentation contract](../release/README.md#bilingual-documentation).
-- **Links.** Use relative paths and existing anchors. Verify the destination after
-  moving a document. Use parameters for local paths in examples.
-- **Feedback.** State the observation, priority, owner, evidence, and closure criteria.
-  Move each confirmed rule into its guide and remove the closed item.
-- **Evidence.** Build and measure in an owned external directory under `C:\work\sah`; TMP in older commands means disposable staging, not a required Windows directory. Promoted evidence stays in the identified release dossier.
-- **Legends and references.** Explain owners, relationships and evidence limits in short top-level bullets. Keep the legend, source links and commands in separate disclosures.
-- Keep the smallest useful recipe visible. Collapse longer command blocks with a task-specific label and leave prerequisites and expected evidence near the recipe.
-- Use a horizontal flowchart for ownership or evidence flow. Keep a state or sequence diagram where transitions or message order are the subject.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Where a documentation change belongs
+    accDescr: A change is documented by its owner. Both editions link to that guide.
+    Change["Source change"] -->|updates| Owner["Owner guide"]
+    Index["Area index"] -->|routes to| Owner
+    Owner -->|has editions| Pair["EN and RO"]
+```
 
-The automated checks below protect parts of this contract. Review the diagram's claims, source references and rendering in both editions.
+<details>
+<summary><strong>Legend — place the change</strong></summary>
 
-- **Flowchart labels.** Use at most 18 characters per node in the project README and 24 elsewhere. Use 2–16 characters for relationships. Quote explicit square or diamond labels and keep labels on one line.
-- **Source references.** Place a separate closed **References** disclosure immediately after each legend. Link to existing files inside the checkout, such as code, test sources, declarations or owner guides.
+- The owner guide states responsibility, inputs, outcome and limits.
+- The index provides a direct route. Keep an existing anchor as a route when moving a cited procedure.
+- Visible labels and prose follow the bilingual contract.
+
+</details>
+
+<details>
+<summary><strong>References — routing and editions</strong></summary>
+
+- [DocumentationRoutingTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java)
+- [Bilingual documentation](../release/README.md#bilingual-documentation)
+
+</details>
+
+- **Project README.** Keep purpose, the APK and browser links under `Game`, an `At a glance` overview, collapsed technology and owner/build maps, edition notes and routes to testing, releases and feedback. Link technology claims to actual declarations. Distinguish runtime from verification and reactor modules from source areas.
+- **Module README.** Give each Maven or Gradle module and each maintained source area a local, case-sensitive `README.md`. Describe ownership, the build or source entry point and the behavior checks. Link directly from the owner map.
+- **Testing and feedback.** Put level selection and acceptance boundaries in the strategy. Keep commands, prerequisites and expected evidence with their owner. Record each open finding with priority, owner, evidence and closure criteria, then move the confirmed rule to its guide and remove the closed item. [Testing strategy](../testing/README.md)
+- **Groups and links.** Each group in `docs/` has an index and at most eight immediate navigation entries. Count the Markdown files, including the index, and child groups that contain guides. Use relative targets, validate anchors after moves and use parameters for local paths.
+- **Identity and evidence.** Use `chess` for current routes and Chess Lab for the app. Preserve signing and protocol identifiers and original receipts. Stage builds and measurements in an external work directory under `C:\work\sah` and retain promoted evidence with its edition. Pin historical links to the commit that contains the evidence.
+
+**Format for scanning**
+
+- Use one title, semantic Markdown and typed fences. Use ordered steps for procedures and compact tables for comparisons. On selected tables, the shared check measures visible unbroken text runs. Check column widths in the rendered page.
+- Keep visible paragraphs in the strategy, governance and AI quality guides to three sentences. Follow at most two consecutive multi-sentence paragraphs with a list, table or diagram. Fold secondary rationale and long commands.
+- Use `flowchart LR` for flow, `sequenceDiagram` for message order, `stateDiagram-v2` for transitions and `classDiagram` for types. Include executable content. Flow labels occupy one line, with up to 18 characters per project README node and 24 elsewhere. Quote explicit node labels and use 2–16 characters per relationship.
+- Follow each diagram with a closed legend containing short bullets, then a separate closed **References** section linking to project sources. [AI quality](../board/ai-quality.md) · [Visual contract](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java)
 
 ## Documentation Checks
 
-Run from the TMP copy with JDK 21. If you use `-o`, the selected Maven repository
-must already contain the dependencies and plugins.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Evidence and review for a documentation change
+    accDescr: The check yields an Extent report. Human review checks meaning and rendering before the bilingual pair is ready.
+    Change["Reviewed diff"] -->|selects| Check["Focused tests"]
+    Check -->|records| Data["Extent"]
+    Change -->|needs| Review["Human review"]
+    Data -->|supports| Pair["EN/RO pair"]
+    Review -->|checks| Pair
+```
 
 <details>
-<summary><strong>Run the governance suite</strong></summary>
+<summary><strong>Legend — automated evidence and review</strong></summary>
+
+- Tests check rules they can observe, including format, links, diagrams, documented owners and selectors.
+- Reviewers compare claims with source and build declarations. They check meaning, translation, upstream links, rendering and command results.
+- Extent records the check. The committed EN/RO pair verifies both editions. Historical evidence retains its original identity.
+
+</details>
+
+<details>
+<summary><strong>References — checks and qualification</strong></summary>
+
+- [ChessGovernanceSuite](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessGovernanceSuite.java)
+- [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java)
+- [Qualification](../release/README.md#qualification-and-publication)
+
+</details>
+
+| Check area | Executable source |
+|---|---|
+| Prose, links and groups | [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) |
+| Diagram and legend | [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) · [Focused suite](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) |
+| Selected tables | [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java) |
+| README and build ownership | [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java) · [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) |
+| Documented game flows | [GameFlowDocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java) · [Executable matrix](../../atf-tests/test-matrix.md) |
+
+Use JDK 21 from the checkout root and set `$workRoot` to an existing external directory. The diagram suite is a focused subset. Use `ChessGovernanceSuite` for the full component governance checks.
+
+With `-o`, use a cache that already contains the required artifacts and plugins.
+
+<details>
+<summary><strong>Run diagram governance with Extent</strong></summary>
 
 ```powershell
-mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' '-Dchess.extent=target/doc-governance.html'
+$cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
+$mavenRepo = @(./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot -CacheRepository $cache)
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.extent=$workRoot/diagram-governance.html"
 ```
 
 </details>
 
-`ChessGovernanceSuite` includes `SourceBoundaryGovernanceTest` for production
-import boundaries, plus `DocumentationGovernanceTest`,
-`DocumentationPairGovernanceTest`, `MarkdownDiagramGovernanceTest`,
-`SuiteGovernanceTest`, `ExtentGovernanceTest`, and release governance. Together
-they check README routing, local navigation, bilingual structure, Markdown,
-report auditing, and publication rules.
-
-| Question | Executable check | Review |
-|---|---|---|
-| Can readers scan the page? | [Prose check] and [diagram checks] | Read at desktop and narrow widths. Each diagram answers one question. |
-| Are the columns readable? | Shared visible-run check on selected tables. | Use short headings and link labels. Put long selectors beside the commands and review the table at narrow and wide widths. |
-| Is the check at the right level? | [Game flow checks] | Choose the smallest fixture and identify the observation that needs Android or Web. |
-| Can someone audit the result? | Link, edition index and EN/RO parity checks | Use the original execution report and keep the generic strategy stable. |
-
-[Prose check]: ../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
-[diagram checks]: ../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
-[Game flow checks]: ../../atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
-
-During review, compare claims against sources and build declarations.
-Check information ownership, example fidelity, rendering, and command results.
-[Qualification](../release/README.md#qualification-and-publication)
-
-<details>
-<summary><strong>What the documentation guards prove</strong></summary>
-
-- `ProjectDocumentationIdentityTest` rejects former project labels in current prose, routes and anchors, and locally resolves pinned Chess evidence in the named Git objects. Keep the referenced tags/commits available; an exported tree alone cannot prove historical provenance.
-- `AiDocumentationBudgetTest` compares the hint overview and ordinary-budget table with the YAML ordinary and proof-reserve limits.
-- [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java) derives the Maven reactor and literal Gradle module paths, then adds the maintained Android, Chess Core and Web areas. It checks case-sensitive names, owner introductions and local links.
-- [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) compares the collapsed technology and owner maps with live Java/Android targets, reactor modules, test scopes and automation owners; negative cases reject stale declarations and invented module ownership.
-- Opaque signing/protocol identifiers and immutable release receipts retain their original names.
-- Prose meaning, translation fidelity and foreign external links still need review; these guards do not certify them.
-
-</details>
-
-[Documentation lifecycle](../testing/documentation-lifecycle.md) governs feedback cleanup, historical paths and the separate authority of source, tests, RAG and execution evidence.
-
-[DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) preserves localized bullet legends, source-line diagnostics, matching fences and read-only inspection. Negative cases cover empty, expanded, nested and unclosed legends, prose, tables and code. `DocumentationGovernanceTest` applies the same contract to authored guides; it does not inspect immutable historical release receipts.
-
-[Group organization control](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) checks all authored `docs/` groups. Its negative case rejects the ninth entry and a subgroup without an index.
-
-- [Executable matrix](../../atf-tests/test-matrix.md) maps modules to their real executors. TestMatrixGovernanceTest verifies the owner list, level, selector and direct owner link. It discovers opt-in tests without opening Android or a browser.
-
-[Local test change register](ATF_Test_Changes_Baseline.md).
+- Use [ProjectDocumentationIdentityTest](../../atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java) for current routes and historical Git targets, and [AiDocumentationBudgetTest](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java) for claim-to-YAML budget checks.
+- Review the [committed EN/RO pair](../release/README.md#bilingual-documentation) before publishing. Record protected test changes in the [local test change register](ATF_Test_Changes_Baseline.md).
 
 ## Self-contained project documentation
 
-Keep Chess behavior, commands, test selectors and evidence routes in Chess guides. Within the ATF workspace, use ATF J0 as the external reference for shared library contracts, coordinates and provenance. Cite upstream technical documentation when it owns a dependency or specification.
-
-The governance suite checks active Markdown references for links to other project repositories under the same owner. [Documentation autonomy test](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
+Keep Chess behavior, commands, selectors and evidence routes in Chess. Use ATF J0 for the contracts and provenance of shared ATF libraries, and upstream references for the dependencies or specifications they own. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
