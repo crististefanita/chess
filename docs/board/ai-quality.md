@@ -8,11 +8,11 @@ Fiecare rută are buget, rezultat și dovezi proprii. Legăturile duc la impleme
 |---|---|
 | Joc nativ și rezervă adaptivă | [Motor și căutare](#motor-și-căutare) |
 | Repertoriu și obiective demonstrate | [Deschideri și probleme](#deschideri-și-probleme) |
-| Coaching nativ, Stockfish MultiPV și Analiza partidei | [Indicii și analiză](#indicii-și-analiză) |
+| Analiză Stockfish și indicii Native offline | [Indicii și analiză](#indicii-și-analiză) |
 | Audit Stockfish, Elo, Extent și LangGraph | [Dovezi și calificare](#dovezi-și-calificare) |
 
-- **Politică activă.** Hard în prim-plan pornește cu 100.000 de noduri suplimentare și poate ajunge adaptiv la 200.000. [Configurația căutării](../../chess-core/src/main/resources/match-ai.yaml)
-- **Bugetele indiciului.** Bugetul ordinar este de 200.000 de noduri. Dovada forțată activată are o rezervă separată de până la 5.000.000 de noduri și păstrează starea proprie de finalizare. [Configurația dovezii](../../chess-core/src/main/resources/coaching-proof.yaml)
+- **Politică activă.** Hard în prim-plan pornește cu 100.000 de noduri suplimentare și poate ajunge adaptiv la 200.000. [Configurația căutării](../../chess-core/src/main/resources/hard-adaptive.yaml)
+- **Bugetele indiciului.** Bugetul ordinar al studiului nativ este de 200.000 de noduri. Dovada tactică activată are rezervă separată de până la 5.000.000 și stare proprie de finalizare. [coaching-proof.yaml](../../chess-core/src/main/resources/coaching-proof.yaml)
 - **Elo afișat.** Analiza partidei citește ancorele guvernate ale ediției. Un duel observațional înregistrează forța relativă și incertitudinea. [Ancorele Elo](../../chess-core/src/main/resources/game-review.yaml) · [Analiza partidei](game-review.md)
 
 ## Motor și căutare
@@ -31,7 +31,7 @@ Istoricul poziției determină repetiția legală și rămâne relevant la reuti
 
 - **Continuarea legală.** Fie `L(s)` mutările legale ale stării `s`. Pentru ținta `q`, folosiți `R(s,q) = { m ∈ L(s) | destinație(m) = q și există o piesă capturată }`.
 - **Valoarea frontierei.** În șah, căutați ieșirile legale. În afara șahului, păstrați maximul dintre scorul static și scorurile negate ale copiilor eligibili. Rezultatele terminale păstrează scorurile proprii.
-- **Rădăcini comparabile.** Folosiți același orizont, mod de extindere și buget. Păstrați distincte scorurile exacte și limitele și numărați numai lucrul încheiat.
+- **Rădăcini comparabile.** Folosiți același orizont, mod de extindere și buget. Separă scorul exact de limită. Numără o rădăcină doar când comparația se încheie, iar bugetul taxează și vizitele întrerupte.
 - **Linia raportată.** Scorul și varianta provin din aceeași căutare. Orizontul nominal exclude vizitele suplimentare de frontieră. [Componente de frontieră](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Diagnostic Native](../testing/native-diagnostics.md)
 
 ### Buget adaptiv în prim-plan
@@ -136,13 +136,37 @@ Derivați planurile de promovare din poziție și din replicile legale. Căutaț
 
 ### Verificarea mutărilor secundare native
 
-Hard nativ testează mutarea secundară cu fereastră nulă pentru a afla dacă îmbunătățește alfa. Dacă rezultatul rămâne în fereastra părinte, căutarea îl verifică la lățime completă înainte de a-l folosi ca valoare exactă. [Componente minimax independente](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+Cu PVS activ, o mutare secundară începe cu o probă în fereastră nulă. Căutarea la lățime completă urmează când proba crește alfa în interiorul ferestrei curente. [Componente minimax independente](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
 
-| Rezultat | Tratament |
-|---|---|
-| În interiorul ferestrei complete | Păstrați scorul exact și continuarea lui. |
-| În afara ferestrei | Păstrați limita și sensul ei. |
-| Lucru întrerupt | Reveniți la ultimul rezultat eligibil. |
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Verificarea unei mutări secundare
+    accDescr: Fereastra nulă testează dacă mutarea poate depăși alfa. O îmbunătățire strict în interior cere căutare la lățime completă.
+    Move["Mutare secundară"] -->|probează| Narrow["Fereastră nulă"]
+    Narrow -->|în fereastră| Full["Fereastră completă"]
+    Narrow -->|în afară| Bound["Limită tipizată"]
+    Full -->|încheie| Score["Scor și PV"]
+    Full -->|întrerupe| Last["Ultimul eligibil"]
+    Narrow -->|întrerupe| Last
+```
+
+<details>
+<summary><strong>Legendă — Verificarea unei mutări secundare</strong></summary>
+
+- O probă la sau sub α furnizează o limită superioară. O probă la sau peste β furnizează o limită inferioară.
+- O îmbunătățire strict între α și β se recaută la lățime completă. Păstrează împreună scorul, tipul limitei și varianta principală.
+- Când iterația epuizează bugetul, păstrează ultimul rezultat eligibil.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Implementarea căutării](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java)
+- [Verificări de minimax și limite](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+
+</details>
 
 [Martori portabili](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Verificările frontierei](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
 
@@ -180,31 +204,65 @@ Verificați generarea legală prin teste diferențiale și păstrați mutarea, a
 
 ### Rezolvarea quest-urilor cu obiectiv declarat
 
-`HardQuestSolver` verifică un obiectiv declarat de mat contra fiecărei apărări legale, la una, trei sau cinci semimutări. Obiectivele materiale cer o mutare-cheie unică și un câștig demonstrat în căutarea configurată. [Benchmarkul problemelor](../testing/engine/puzzles/hard-puzzle-study.md)
+| Obiectiv | Verificare |
+|---|---|
+| Mat în una, două sau trei mutări | `HardQuestSolver` verifică toate apărările legale la 1, 3 sau 5 semimutări. Epuizarea bugetului are rezultat separat. |
+| Material | Căutarea la trei semimutări cere o singură linie optimă, încheiată la orizont, cu un câștig material de cel puțin 200 cp. |
 
-Epuizarea bugetului are rezultat propriu. Nodurile solverului și nodurile suplimentare ale adversarului se contabilizează separat.
+Benchmarkul Hard obișnuit înregistrează mutarea înainte să consulte obiectivul sau cheia. Fiecare rută păstrează propriul contor de noduri și verdict. [Benchmarkul problemelor](../testing/engine/puzzles/hard-puzzle-study.md)
 
 ## Indicii și analiză
 
-Jocul Web și Tabla de analiză folosesc același rezultat Stockfish MultiPV 3, legat de sursă. Păstrați până la trei variante legale, cu alternative la cel mult 60 cp și 50 de puncte de scor așteptat, sau cu aceeași distanță până la mat. Schimbarea filei reutilizează rezultatul înregistrat. [Proiecția](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Contractul furnizorului](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
+Folosește FEN-ul complet și istoricul mutărilor în ambele rute. Păstrează furnizorul, opțiunile, adâncimea atinsă și linia verificată împreună cu rezultatul.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Analiza din joc și studiile Native
+    accDescr: Același context legal poate alimenta furnizori diferiți. Fiecare rută își păstrează rezultatul încheiat.
+    Context["FEN și istoric complet"] -->|analizează| Lite["Stockfish Lite"]
+    Lite -->|furnizează| UI["Indiciu, bară, analiză"]
+    Context -->|rejoacă| Native["Studiu de indiciu Native"]
+    Native -->|validează| Audit["Dovadă Native"]
+```
+
+<details>
+<summary><strong>Legendă — Analiza din joc și studiile Native</strong></summary>
+
+- Analiza calculată pe Web și Android folosește Stockfish Lite. Un rezultat eșuat sau incomplet rămâne indisponibil.
+- Ruta Native de mai jos descrie studiile offline și dovada tactică. Contoarele și modelul de scor țin de acea rută.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Analiza Stockfish](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [Verificări de componentă](../../atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java)
+- [Auditul indiciilor native](../testing/engine/hint-audit.md)
+
+</details>
+
+În joc, proiecția MultiPV oferă până la trei variante legale. Alternativele trebuie să fie la cel mult **60 cp** și **50 de puncte de scor WDL așteptat** sau să aibă aceeași distanță la mat. Schimbarea filei reutilizează rezultatul pentru acel context. [Proiecția](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Contractul furnizorului](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
 
 ### Verificarea schimburilor din indiciu
 
-Bugetul obișnuit al indiciului acoperă împreună căutarea inițială, schimburile tactice și comparația rădăcinilor. Citiți limitele din [politica partidei](../../chess-core/src/main/resources/match-ai.yaml). [Contractul îndrumării dinamice](#frontiera-dinamică-de-coaching) definește dovada taxată separat.
+Bugetul indiciului nativ acoperă căutarea inițială, schimburile tactice și comparația rădăcinilor. Dovada activată are propria rezervă. [Politica partidei](../../chess-core/src/main/resources/match-ai.yaml) · [Dovada dinamică](#frontiera-dinamică-de-coaching)
 
-Poziția inițială comună și varianta evaluată identifică indiciul. Previzualizarea le păstrează pe ambele. Estimarea statică la rejucare este independentă de clasament. [Contractele indiciului](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java) · [Rejucare fără mutații](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
+- **Rezultat evaluat.** Păstrează poziția sursă, adâncimea încheiată, scorul și PV-ul legal. [Contractele indiciului](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java)
+- **Previzualizare.** Rejoacă linia înregistrată. Estimarea statică de la rejucare este o valoare auxiliară. [Rejucare fără mutații](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
 
 ### Comparația selectivă a indiciului și auditul mutărilor
 
-Păstrați liderul inițial și cel puțin o alternativă observată la alt orizont încheiat. Comparați-i la același orizont cu intrări compatibile în cache. O valoare din interiorul ferestrei inițiale poate fi exactă chiar dacă ramurile eliminate au întors limite.
+Păstrează liderul inițial și cel puțin o alternativă din alt orizont încheiat. Compară-i la aceeași adâncime, cu intrări compatibile în cache.
 
-La o inversare a liderului la adâncimea `h`, folosiți cel mai recent orizont par anterior eligibil.
+| Dacă liderul se schimbă | Verificare |
+|---|---|
+| Adâncime pară `h` | `h − 2` |
+| Adâncime impară `h` | `h − 1` |
+| Confirmare neîncheiată în același mod | Publică rezultatul inițial la adâncimea efectivă. |
 
-- **`h` par.** Folosiți `h − 2`.
-- **`h` impar.** Folosiți `h − 1`.
-- **Confirmare neîncheiată în același mod.** Publicați rezultatul inițial la adâncimea efectivă.
-
-Evaluați o rădăcină cu faze libere și forțate proaspete, cu aceeași poziție, perspectivă, adâncime și opțiuni. Evaluați separat prima replică și capătul variantei. [Protocol de audit](../testing/engine/hint-audit.md) · [Contractele componentei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+Pentru arbitraj, păstrează aceeași poziție, perspectivă, adâncime și opțiuni. Evaluează separat rădăcina, prima replică și capătul variantei. [Protocol de audit](../testing/engine/hint-audit.md) · [Contractele componentei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
 
 ### Corecția creditului italian și calibrarea Hard nativ
 
@@ -239,9 +297,12 @@ Bugetul extensiei și valoarea zero vin din [politica partidei](../../chess-core
 
 ### Continuitatea variantei evaluate
 
-După o comparație selectivă, publicați liderul cu varianta și adâncimea acelei comparații. Prefixul comun este insuficient pentru a substitui o variantă dintr-un mod anterior. Identitatea poziției, adâncimea efectivă, scorul și costul complet rămân atașate rezultatului în bec, tabla manuală, alegerea destinației și previzualizare.
+După comparația selectivă, publică liderul împreună cu varianta și adâncimea acelei comparații. Păstrează aceleași date la bec, tabla manuală, alegerea destinației și previzualizare.
 
-Verificați continuările legale și modul exact al cache-ului înainte de schimbarea recomandării. Analiza partidei și jocul efectiv au rute de evaluare proprii. [Componente de continuitate](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Dovezi și domeniu](../testing/engine/hard-hint-study.md)
+- Poziția exactă și modul de cache.
+- PV-ul legal, scorul, adâncimea încheiată și lucrul taxat.
+
+Analiza partidei și jocul efectiv păstrează rutele proprii. [Componente de continuitate](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Dovezi și domeniu](../testing/engine/hard-hint-study.md)
 
 ### Preferința la egalitate exactă de scor
 
@@ -264,7 +325,7 @@ Toate rădăcinile alese consumă același buget și sunt clasate prin căutarea
 
 ### Frontiera dinamică de coaching
 
-Îndrumarea verifică linia propusă printr-o probă taxată separat. Rezultatul public folosește o continuare legală și dovezi încheiate la orizontul declarat. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
+Studiul de indicii native poate activa o dovadă tactică taxată separat. O dovadă incompletă își înregistrează starea și nu publică o continuare cu scor. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
 
 | Intrare sau rezultat | Responsabil |
 |---|---|
@@ -297,7 +358,7 @@ Dacă o piesă oferită fără captură este luată imediat în linia propusă, 
 
 ### Control la fiecare schimbare
 
-Înghețați revizia, bugetele efective, cache-ul, istoriile sursă și setările Stockfish înainte de evaluarea familiilor noi. Alegeți cea mai mică suită sau componentă care acoperă decizia schimbată.
+Fixează revizia, bugetele efective, cache-ul, istoriile sursă și setările Stockfish. Alege verificarea minimă care poate observa decizia afectată.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -335,33 +396,32 @@ flowchart LR
 | Forța de joc | [Protocolul pereche și partidele neterminate](../testing/hard-ab-elo.md#partide-pereche-și-elo) |
 | Revizuirea diff-ului și a recepțiilor | [Pilotul LangGraph](../release/README.md#pilotul-langgraph) |
 
-Rulați benchmarkul dintr-un build extern curat, cu executabilul Stockfish fixat în `$stockfish`.
+Folosește un build extern curat. Pentru benchmarkul pe poziții fixe, setează `$stockfish` la executabilul fixat și `$report` la o cale Extent nouă.
 
 <details>
-<summary><strong>Rulează suita de referință</strong></summary>
+<summary><strong>Rulează benchmarkul pe poziții fixe</strong></summary>
 
 ```powershell
-mvn @mavenRepo test '-Dtest=ChessBenchmarkSuite' "-Dchess.stockfish=$stockfish" '-Dchess.extent=target/match-ai-benchmark.html'
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=MatchAiBenchmarkTest' `
+  '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.stockfish=$stockfish" "-Dchess.extent=$report"
 ```
 
 </details>
 
-Scorul așteptat este `E = V + R/2` în miimi. Comparați rădăcinile forțate la fiecare adâncime comună încheiată. Păstrați scorul UCI și tipul de mat lângă WDL când scorul așteptat este saturat. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
+Scorul așteptat este `E = V + R/2` în miimi. Compară rădăcinile forțate la o adâncime comună încheiată. Păstrează scorul UCI brut și tipul de mat când WDL saturează. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
 
 ### Liga offline
 
-| Profil | Adâncime maximă | Noduri suplimentare ordinare |
-|---|---:|---:|
-| Basic | 3 | 0 |
-| Advanced | 4 | 10.000 |
-| Hard în prim-plan | 6, cu lider stabil | 100.000 bază, până la 200.000 adaptiv |
-| Indiciu | Până la 7 semimutări ordinare; dovadă forțată la activare | 200.000 ordinare; [rezervă separată de dovadă](#frontiera-dinamică-de-coaching) |
+| Profil | Orizont nativ | Noduri suplimentare |
+|---|---|---:|
+| Basic | H2 în poziții obișnuite, până la H3 în finaluri elementare | 0 |
+| Advanced | H4 | 10.000 |
+| Hard în prim-plan | Până la H6 cu lider stabil, plus extensia condiționată la turnuri | 100.000–200.000 adaptiv |
+| Indiciu | Reper Native offline, până la H7 ordinar | 200.000 ordinare și [rezervă separată de dovadă](#frontiera-dinamică-de-coaching) |
 
-- Guvernanța cere creșterea strictă a adâncimii și bugetului între profilurile adversarilor. Indiciul are cel puțin adâncimea Hard configurată și propria alocație plafonată. În finalurile cu turn sau damă și regi, toate nivelurile, indiciul și bara folosesc aceeași evaluare a distanței dintre regi și a spațiului regelui apărat. Testele verifică transformarea avantajului în mat cu ambele culori și conservarea perspectivei albului în afișaj.
+`AiLeagueBenchmarkTest` joacă Basic, Advanced și Hard din aceleași prefixe, cu culorile inversate. Raportează W/D/L/U și intervalul pe perechi. Partidele plafonate păstrează starea de neterminat. [Benchmarkul ligii](../../atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java)
 
-- Protocolul ligii folosește aceleași deschideri cu ambele culori și aceleași
-  bugete. O partidă neterminată contribuie cu un interval, iar Elo relativ se
-  raportează împreună cu incertitudinea.
+Testele de conversie nativă acoperă finalurile elementare de turn și damă în ambele culori. Bara din joc afișează scorul Stockfish din perspectiva albului.
 
 #### Diagnosticul deciziei
 
@@ -369,11 +429,11 @@ Comparați rădăcinile legale la același orizont, buget și cache. Calculați 
 
 #### Rezultatele ancorei externe
 
-Înghețați executabilul Stockfish, forța, nodurile cerute și plafonul de joc înainte de a porni perechi independente. Raportați rezultatele față de acea ancoră, cu intervalul de încredere și sensibilitatea la neterminate.
+Fixează executabilul Stockfish, forța, nodurile cerute și plafonul înainte de a juca perechile. Raportează estimarea relativă la ancoră, intervalul pe perechi și efectul partidelor neterminate.
 
-- **Reperul aplicației.** [Fixture-ul ancorei](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Modelul Elo din Analiza partidei](game-review.md)
+- **Ratingul afișat.** [Fixture-ul ancorei](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Modelul Elo din Analiza partidei](game-review.md)
 - **Forța candidatului.** [Protocolul de calibrare pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo)
-- **Selectorul de dovezi.** `AiAnchorBenchmarkTest` reia perechile fixate și păstrează rezultatul lângă Extent.
+- **Rulare nouă la ancoră.** `AiAnchorBenchmarkTest` joacă ambele culori contra Stockfish configurat. Verifică fiecare rezultat prin rejucarea checkpointului și scrie un TSV nou împreună cu Extent. [Benchmarkul ancorei](../../atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java)
 
 #### Calibrarea versiunii live
 
