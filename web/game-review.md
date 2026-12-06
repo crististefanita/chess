@@ -26,7 +26,7 @@ flowchart LR
 <summary><strong>Legendă — calcul pe semimutare</strong></summary>
 
 - Stockfish Lite caută liber. Dacă recomandarea este mutarea jucată, rezultatul se reutilizează. Altfel, o căutare limitată la mutarea jucată oferă a doua linie.
-- Se păstrează cea mai mare adâncime comună finalizată, cu scoruri exacte, variante legale și același furnizor, build și opțiuni.
+- [Contractul de dovezi Stockfish](stockfish.md#scoruri-indicii-și-review) califică perechea la adâncimea comună finalizată.
 - Jurnalul se scrie înainte de afișarea progresului. Analiza finală a unei partide cu AI așteaptă perechile lipsă și agregă observațiile valide în clasificări, precizie și variantele din **De ce?**.
 
 </details>
@@ -35,7 +35,7 @@ flowchart LR
 <summary><strong>Referințe — calcul și validare</strong></summary>
 
 - [Politica de căutare Web](src/main/web/stockfish-analysis.mjs) · [Jurnalul Web](src/main/web/stockfish-journal.mjs)
-- [Evaluarea unei semimutări](../docs/board/game-review.md#evaluarea-unei-semimutări) · [Contractul furnizorului](stockfish.md#scoruri-indicii-și-review)
+- [Evaluarea unei semimutări](../docs/board/game-review.md#evaluarea-unei-semimutări)
 
 </details>
 

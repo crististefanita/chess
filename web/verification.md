@@ -74,14 +74,9 @@ Păstrează pozițiile așteptate și măsurate în Extent. Folosește Browser M
 
 `BoardPanelLayoutTest`, `ChessWebBoardSizingTest` și `BoardSizingGovernanceTest` acoperă pătratul, bara de evaluare, spațiul pe verticală și dimensiunile invalide. `NavigationGovernanceTest` verifică titlul comun, Înapoi și proiecția liniei. [Dimensionarea și navigarea](study.md#tabla-din-probleme-și-din-partidă)
 
-| Profil Web | Dovadă de randare țintită |
-| --- | --- |
-| 360 × 640 · text 130% | Încadrare compactă prin MCP, cu comenzile vizibile. |
-| 740 × 420 · text 130% | `ChessWebOpeningLandscapePlaywrightE2e` pentru panourile alăturate ale lecției și derulare zero a paginii. |
-| 1280 × 720 · implicit | MCP Deschideri, redare, taburi de 48 px, revenire și reload în EN/RO. |
-| 1280 × 900 · text 100% | Reper MCP pentru tabla lată din ecranul Studiu sau partidă afectat. |
+Folosește [profilurile și comenzile din Studiu](study.md#verificarea-studiului) pentru compact, desktop și landscape. Acolo este inclus și selectorul `ChessWebOpeningLandscapePlaywrightE2e`.
 
-Pentru o redare modificată, consemnează cele 64 de casete pătrate, laturile tablei sursă și ale redării, dreptunghiurile comenzilor, derularea dialogului și geometria la Înainte, Înapoi și schimbarea variantei. Leagă observațiile Web de runtime-ul servit, iar pe cele Android de APK. [Contractul de redare](../docs/board/README.md#redare-la-dimensiunea-sursei) · [Probele Studiu](study.md#verificarea-studiului)
+Pentru o redare modificată, consemnează cele 64 de casete pătrate, laturile tablei sursă și ale redării, dreptunghiurile comenzilor, derularea dialogului și geometria la Înainte, Înapoi și schimbarea variantei. Leagă observațiile Web de runtime-ul servit, iar pe cele Android de APK. [Contractul de redare](../docs/board/README.md#redare-la-dimensiunea-sursei)
 
 ### Controlul replicilor AI
 

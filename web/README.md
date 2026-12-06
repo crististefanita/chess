@@ -2,20 +2,20 @@
 
 ## Pe scurt
 
-Browserul rulează motorul Java comun într-un worker TeaVM. Adaptorul Web gestionează interacțiunile, layoutul și stocarea locală. [Analiză Stockfish](stockfish.md) · [Contracte APK–Web](parity.md#contracte-și-probe) · [Feedback deschis](../docs/feedback/web-parity.md)
+Folosește indexul pentru a ajunge la ghidul Web potrivit. [Verificarea Web](verification.md) descrie selecția testelor și recepțiile. [Paritatea APK–Web](parity.md#contracte-și-probe) descrie contractele comune. [Analiza Stockfish](stockfish.md) descrie furnizorul și căutarea. [Feedback deschis](../docs/feedback/web-parity.md)
 
 ## Build și verificare
 
-Alege profilul cel mai restrâns care poate observa schimbarea. Păstrează aceeași poziție, limbă și același pachet când compari randarea.
+Fiecare rând trimite la o probă sau la ghidul care conține procedura. [Selecția testelor și a dovezilor](verification.md#pe-scurt)
 
 | Profil | Selector executabil sau traseu în browser | Dovada păstrată |
 | --- | --- | --- |
 | JVM și interfață Web simulată | [ChessWebShellTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [ChessWebOpeningStudyTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Aserțiunile de meniu, lecție și focus în Extent. |
 | Worker TeaVM din pachet | [ChessWebParityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java), cu `chess.web.bundle` | Rezultatele JVM și worker pentru aceleași resurse și poziții. |
-| Browser MCP · 1280 × 720, EN/RO | Deschideri → lecția italiană → redă o recomandare → închide și reîncarcă. [Proba de studiu](study.md#verificarea-studiului) | Identitatea pachetului, geometria sursei și a redării, taburile de 48 px, derularea și semimutarea reluată. |
-| Chromium · 740 × 420, text 130%, EN/RO | [ChessWebOpeningLandscapePlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Panourile alăturate ale lecției, tabla fixă, încadrarea și capturile în Extent dedicat. |
+| Browser MCP · rejucarea deschiderii | [Profiluri și pași pentru Studiu](study.md#verificarea-studiului) | Pachetul servit, geometria sursei și redării, focusul și semimutarea reluată. |
+| Chromium · landscape compact | [ChessWebOpeningLandscapePlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Panourile alăturate ale lecției, tabla fixă, încadrarea și capturile în Extent dedicat. |
 | Browser cu pachet local · partide salvate și încheiate | [ChessWebMatchListPlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Aserțiuni, acțiuni și capturi pentru liste, reload și navigarea în studiu. |
-| Browser MCP · Studiu, 360 × 640 și 1280 × 900 | [ChessWebStudyPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) importă recepțiile capturilor. | Profilul, revizia și amprentele capturilor originale. Capturile APK arhivate servesc ca repere. |
+| Browser MCP · capturi Studiu | [ChessWebStudyPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) importă recepțiile capturilor. | Profilul, revizia și amprentele capturilor originale. Capturile APK arhivate servesc ca repere. |
 | Pages · pachet publicat | [PagesWorkflowComponentTest](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) și [verificarea livrării Pages](parity.md#publicarea-linkului) | Verdictul componentei, apoi execuția Actions și comparația HTTPS pentru arborele static selectat. |
 
 [Rețeta de build](verification.md#paritatea-web-a-motorului) · [Pachete de teste](tests/README.md) · [Dovezile edițiilor publicate](../release/README.md)
@@ -73,6 +73,10 @@ flowchart LR
 
 [Replici automate și manuale](games.md#controlul-replicilor-ai)
 
+### Opțiunile partidei cu AI
+
+[Meniul partidei și focusul](games.md#opțiunile-partidei-cu-ai)
+
 ### Analiza în partida cu AI
 
 [Evaluare, indicii și redare](games.md#analiza-în-partida-cu-ai)
@@ -88,6 +92,10 @@ flowchart LR
 ## Partide salvate și încheiate
 
 [Partide salvate și istoric](games.md#partide-salvate-și-încheiate)
+
+## Analiza partidei
+
+[Importul și verificarea analizei](game-review.md#analiza-partidei)
 
 ### Reluarea analizei unei partide arhivate
 
@@ -115,20 +123,12 @@ flowchart LR
 
 ## Studiu
 
-[Probleme, Deschideri și Tabla de analiză](study.md#studiu)
+[Prezentarea studiului](study.md#studiu) · [Probleme](study.md#probleme) · [Deschideri](study.md#deschideri) · [Tabla de analiză](study.md#tabla-de-analiză)
 
 ### Explicațiile și progresul la actualizare
 
 [Explicații, progres și actualizare](study.md#explicațiile-și-progresul-la-actualizare)
 
-### Opțiunile partidei cu AI
-
-[Meniul partidei și focusul](games.md#opțiunile-partidei-cu-ai)
-
 ## Partida locală și o analiză nouă
 
 [Partidă locală și analiză nouă](games.md#partida-locală-și-o-analiză-nouă)
-
-## Analiza partidei
-
-[Importul și verificarea analizei](game-review.md#analiza-partidei)
