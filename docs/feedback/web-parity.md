@@ -113,8 +113,6 @@ Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului ș
 
 **P2 · Proveniență randată pe Android.** APK-ul de distribuție semnat conține resursele EN/RO pentru sumarul și scorul Stockfish. Verificarea vizuală nativă rămâne parcată până la o rulare autorizată pe emulator. Proba Web compactă a observat eticheta Stockfish 19 Lite live și tabla fixă în ambele limbi. Referința memorată și estimarea locală rămân acoperite de [componenta auditată Deschideri](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Sursele scorurilor](../board/analysis-sources.md)
 
-**P2 · Controalele redării compacte.** La 360 × 740, dialogul Web curent afișează trei opțiuni pe un rând și păstrează tabla fixă după schimbarea variantei și pasul următor. Zonele de apăsare măsoară 44 CSS px față de contractul de 48 px. O acțiune goală ocupă spațiu sub tablă când comparația nu are un salt util. Verifică țintele de 48 px și elimină acțiunea goală, păstrând lățimea sursei, numele accesibile și tabla fixă.
-
 ## Chenarul redării raportat la sursă
 
 **P2 · Confirmare randată.** Limita fixă a dialogurilor informative nu mai guvernează redarea recomandării: aceasta preia tabla sursă, adaugă spațiere limitată și păstrează dimensiunea între taburi și săgeți. Cele 25 de cazuri ale controlerului trec, inclusiv patru lățimi sursă controlate pe limbă și izolarea de dialogurile explicative. [Contractul de layout](../board/openings.md#dimensiunea-ferestrei-de-redare)

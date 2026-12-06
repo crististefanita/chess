@@ -240,6 +240,7 @@
   min-inline-size: 0;
 }
 .opening-dialog[data-opening-replay] .opening-dialog-actions[data-chess-lines] > button {
+  min-block-size: var(--chess-control-size);
   flex: 1 1 0;
   min-inline-size: 0;
   max-inline-size: 100%;

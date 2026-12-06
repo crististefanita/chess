@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-OPENING-COMPACT-CONTROLS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-OPENING-COMPACT-CONTROLS
+    base: "f8206ea2f4186f8958c15871e73ea475dc5d0ed7"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Keep the original opening assertions and verify the shared 48 px replay controls and named comparison action across valid and invalid EN/RO branches."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-MATCH-ARCHIVE-RAG-LINT</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
     test: ro.atf.chess.ReleaseGovernanceTest#manualAnalysisAndAnchorChangesHaveDistinctVerification
     contract: "Păstrează ruta ancorei independente la titlul real de nivel 4, alături de analiza manuală și progres."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-WEB-PACKAGES-RAG-HEADING
-    base: "c1d38d417097ac02036e02f575f52e57962094f6"
-    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
-    contract: "O componentă Deschideri modificată citează titlul localizat de nivel 3 și păstrează responsabilitatea unică pe pachet."
     allowDelete: false
 ```
 

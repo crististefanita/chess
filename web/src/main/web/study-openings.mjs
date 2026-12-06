@@ -194,7 +194,7 @@ export function openingComparisonJump(alternatives, decisive) {
   if (!decisive || !Number.isInteger(decisive.ply) || decisive.ply < 1) return null;
   const branch = alternatives.findIndex(line => line.move === decisive.branch);
   const target = alternatives[branch];
-  if (!target || target.proof.addedDefense || target.frames[decisive.ply]?.lastMove !== decisive.move) return null;
+  if (!target?.proof || target.proof.addedDefense || target.frames[decisive.ply]?.lastMove !== decisive.move) return null;
   return { branch, ply: decisive.ply };
 }
 
@@ -633,38 +633,41 @@ export function createOpeningStudy({ root, locale, call, home, board }) {
       const ply = cursors[branch] += delta;
       const frame = current.frames[ply];
       const proof = current.proof;
+      const reason = proof?.reason;
       preview.render({ board: boardPlacement(frame.fen), sideToMove: frame.sideToMove, blackBelow: lesson.learner === 'BLACK',
         locked: true, targets: [], marks: ply === 0 ? [current.move.slice(0, 2), current.move.slice(2, 4)] : [], lastMove: frame.lastMove });
       const last = ply === current.frames.length - 1;
       const played = frame.lastMove ? notation(frame.lastMove) : text.start;
       renderLinePosition(status, { ply, total: current.frames.length - 1,
-        text: ply + ' / ' + (current.frames.length - 1) + ' · ' + (last && proof.addedDefense ? text.checkedReply(played) : played) });
+        text: ply + ' / ' + (current.frames.length - 1) + ' · ' + (last && proof?.addedDefense ? text.checkedReply(played) : played) });
       earlier.disabled = ply === 0;
       later.disabled = last;
       const horizon = reference?.depth ?? current.depth;
       depth.hidden = !source && !horizon;
       depth.textContent = [source, horizon ? text.depth(horizon) : ''].filter(Boolean).join(' · ');
-      const estimate = reference ? proof.estimate : null;
+      const estimate = reference ? proof?.estimate : null;
       const side = lesson.sideToMove === 'WHITE' ? text.white : text.black;
       estimates.hidden = !estimate;
       estimates.textContent = estimate ? text.estimate(side) + ' · '
         + text.difference(pawnLabel(estimate.initial), pawnLabel(estimate.end), pawnLabel(estimate.change)) : '';
-      evidence.textContent = proof.reason === 'CHECKMATE' || proof.reason === 'CHECKMATE_AGAINST'
-        ? text.mateBy(notation(proof.move), text.pieces[proof.piece], proof.reason === 'CHECKMATE_AGAINST')
-        : proof.reason === 'CAPTURE' ? text.netMaterial(notation(proof.move), text.pieces[proof.captured], proof.netMaterial)
-          : proof.reason === 'STALEMATE' ? text.stalemate : '';
+      evidence.textContent = reason === 'CHECKMATE' || reason === 'CHECKMATE_AGAINST'
+        ? text.mateBy(notation(proof.move), text.pieces[proof.piece], reason === 'CHECKMATE_AGAINST')
+        : reason === 'CAPTURE' ? text.netMaterial(notation(proof.move), text.pieces[proof.captured], proof.netMaterial)
+          : reason === 'STALEMATE' ? text.stalemate : '';
       const decisive = current.decisive;
       const location = openingComparisonJump(alternatives, decisive);
       evidence.hidden = Boolean(location) || !evidence.textContent;
-      jump.hidden = !location;
       if (location) {
         const label = text.compare(location.branch + 1, location.ply, notation(decisive.move), text.pieces[decisive.piece], decisive.reason === 'MATE');
         jump.textContent = label;
         jump.setAttribute('aria-label', label + ' ' + text.jump);
+        if (!jump.parentNode) dialog.append(jump);
+      } else {
+        jump.remove();
       }
       [...choices.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === branch)));
     }
-    openDialog(text.preview, [depth, choices, row, host, estimates, evidence, jump], { replay: true });
+    openDialog(text.preview, [depth, choices, row, host, estimates, evidence], { replay: true });
     advance(0);
   }
 
