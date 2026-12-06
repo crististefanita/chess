@@ -134,8 +134,10 @@ analizei în partidă și pe Tabla de analiză.
 
 | Adaptor | Profil compact, text 1,3× | Proba și dovada |
 |---|---|---|
-| Android | 720 × 1280, 320 dpi | `-AnalysisOnly -CompactMatchAnalysisOnly` verifică APK-ul izolat în dezvoltare. Pentru ediție, adăugați `-Distribution -SourceCommit <sha>` ca să verificați exact APK-ul semnat. Ambele probe fac pregătire și restart real în RO și EN. `AndroidSanityPublication#publishCompactMatchAnalysisSanity` verifică recepțiile și capturile. |
+| Android | 720 × 1280, 320 dpi | Verifică APK-ul izolat sau semnat în RO și EN, cu pregătire și restart real. Publicatorul verifică recepțiile și capturile. |
 | Web | 360 × 640 CSS px | Browser MCP măsoară tabla și salvează capturi la istoric, redare, întoarcere și reluare. `ChessWebMatchAnalysisPublication` leagă cele două limbi de rulare, revizie și runtime. |
+
+Pentru Android, folosiți `-AnalysisOnly -CompactMatchAnalysisOnly`. Adăugați `-Distribution -SourceCommit <sha>` pentru APK-ul semnat exact. Importați recepțiile și capturile originale cu `AndroidSanityPublication#publishCompactMatchAnalysisSanity`.
 
 Publicatorul Web primește directorul recepțiilor prin
 `-Dchess.web.match.browser`, directorul runtime prin

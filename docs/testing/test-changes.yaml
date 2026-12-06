@@ -3659,9 +3659,17 @@ testChanges:
     allowDelete: false
 
   - id: CHESS-PUZZLE-PUBLICATION-TABLE
-    base: "1b933db999b424ef5b61b294f0dd31da18ff5f82"
+    base: "7fcab660e5551f66e18c7ab7a06a89facc9e7bdb"
     from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
     test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
-    contract: "Păstrează tabelul de verdicte pe două coloane și ambii selectori executabili în afara tabelului."
+    contract: "Verifică lungimea vizibilă prin regula comună, păstrează cele două coloane și ambii selectori executabili în afara tabelului."
+    allowDelete: false
+
+  - id: CHESS-GOVKIT-TABLE-FIT-PIN
+    base: "7fcab660e5551f66e18c7ab7a06a89facc9e7bdb"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
+    contract: "Verifică versiunea fixată și domeniul utilizării în teste și în instrumentele de publicare. Respinge POM-ul și arhiva încărcată dacă au identități diferite."
     allowDelete: false

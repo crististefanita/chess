@@ -2,7 +2,7 @@
 
 ## Domeniu
 
-Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g6`.
+Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g15`.
 Biblioteca deține mecanismele reutilizabile. Chess deține intrările admise, politica modulelor și deciziile asupra dovezilor.
 
 ```mermaid
@@ -34,7 +34,7 @@ flowchart LR
 | Mecanism | API comun | Responsabilitate locală |
 |---|---|---|
 | Inventar și sintaxă Java | `SourceInventory`, `JavaSourceContext`, `JavaSourceFacts` | Module obligatorii, importuri interzise și politica Android API 26. |
-| Markdown și diagrame | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Tipuri acceptate, relații LR, rezumate localizate și legende strict cu bullets. |
+| Markdown și diagrame | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Tipuri acceptate, relații LR, rezumate localizate și legende stricte cu marcatori și limite opționale de lizibilitate pentru tabele. |
 | Linkuri și fapte Maven | `MarkdownLinkSyntax`, `MarkdownAnchorIndex`, `MavenProject` | Rute obligatorii, graful modulelor și interogări restrânse ale declarațiilor de surse. |
 | Documente și rapoarte XML | `XmlDocuments`, `NativeXmlReports` | Schema recepțiilor Chess, identitatea sursei/rulării și reconcilierea Extent. |
 | Admiterea binarelor | `PublishedLibrary`, `LibraryIdentity` | Coordonate exacte, sigiliul surselor și amprentele arhivelor fizice/încărcate. |
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Build și dovezi
 
-[POM-ul rădăcină](../pom.xml) centralizează versiunea selectată și instalează JAR-ul/POM-ul autonom livrat. [Manifestul](library-provenance.json) păstrează sigiliul surselor și 137 de teste executate de producător. Acest rezultat nu înlocuiește acceptanța consumatorului Chess.
+[POM-ul rădăcină](../pom.xml) centralizează versiunea selectată și instalează JAR-ul/POM-ul autonom livrat. [Manifestul](library-provenance.json) păstrează sigiliul surselor și 189 de teste executate de producător. Acest rezultat nu înlocuiește acceptanța consumatorului Chess.
 
 [POM-ul testelor](../atf-tests/pom.xml) selectează Governance Kit și nucleul neutru Core c6 cu scope test. [Validatorul independent de release](../release-tools/pom.xml) le folosește ca dependențe de tooling la execuție. Nu intră în codul jocului Android sau Web. Core c4 și generațiile existente Console, Mock, Reporting și Test Kit își păstrează descriptorii și identitatea originală a octeților.
 

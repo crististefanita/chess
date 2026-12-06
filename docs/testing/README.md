@@ -71,9 +71,13 @@ Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalit
 
 | Schimbare | Verificarea minimă | Dovadă pe platformă |
 |---|---|---|
-| O mutare legală iese din varianta de deschidere | `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply` verifică refuzul și mutarea din lecție. | Folosiți un gest real când se schimbă interpretarea inputului în adaptor. |
-| O fereastră îngustă comprimă tabla de rejucare | `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` verifică regula de dimensionare. | Verificați un profil afectat când se schimbă resursele de afișare. [Redare Android](android/android-replay.md#proba-compactă-de-release) |
-| Analiza finală repetă o căutare salvată | `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch` recreează colectorul din date salvate. | Folosiți proba semnată când sunt vizate restartul real sau furnizorul împachetat. [Analiza partidei pe Android](android/apk-review.md#calificarea-android-a-analizei-partidei) |
+| O mutare legală iese din varianta de deschidere | Verifică dacă lecția o refuză și acceptă mutarea prevăzută. | Folosiți un gest real când se schimbă interpretarea inputului în adaptor. |
+| O fereastră îngustă comprimă tabla de rejucare | Verifică dacă explicațiile lungi păstrează dimensiunea tablei pătrate. | Verificați un profil afectat când se schimbă resursele de afișare. [Redare Android](android/android-replay.md#proba-compactă-de-release) |
+| Analiza finală repetă o căutare salvată | Restaurează colectorul și verifică dacă solicită doar căutările lipsă. | Folosiți proba semnată când sunt vizate restartul real sau furnizorul împachetat. [Analiza partidei pe Android](android/apk-review.md#calificarea-android-a-analizei-partidei) |
+
+- Deschidere — `OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply`.
+- Geometria rejucării — `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare`.
+- Reluarea analizei — `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch`.
 
 </details>
 

@@ -49,10 +49,12 @@ Colectorul Android din fundal, analiza partidei în curs și cea finală foloses
 
 | Strat | Punct de intrare | Dovezi |
 |---|---|---|
-| Componente | `StockfishReviewPersistenceComponentTest` | Prefix întrerupt, restaurare independentă de proces, sufix lipsă, agregare, ramură, furnizor/corupere, scriere refuzată, worker depășit și adâncime comună |
+| Componente | Persistența analizei | Prefix întrerupt, restaurare independentă de proces, sufix lipsă, agregare, ramură, furnizor/corupere, scriere refuzată, worker depășit și adâncime comună |
 | Componente | `ReviewControlsLayoutTest` și testele existente de geometrie/sesiune/istoric/grafic | Ferestre înguste/late, text mărit măsurat, ținte, cursor și model comun |
 | Guvernanță | `AndroidStockfishCoachingTest`, `GameReviewGovernanceTest`, `AndroidReviewParityEvidenceTest` | Rutare exclusiv externă, politică păstrată și import care refuză aserțiuni native lipsă/eșuate |
 | Sanity nativ | `BoardSanity`, fazele `stockfish-review-collect` și `stockfish-review-resume` | Lite împachetat, prefix durabil, restart real, numai căutările lipsă, arhivă și cadrul randat original |
+
+Verificările de persistență rulează prin `StockfishReviewPersistenceComponentTest`.
 
 Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity`. Rezervați emulatorul comun. Rulați colectarea, opriți forțat acea aplicație și rulați reluarea cu același ID. Păstrați JSON-urile originale, logurile instrumentării, identitatea APK și captura. Restaurați fontul/setările și eliberați rezervarea în `finally`; nu goliți și nu dezinstalați aplicația principală pentru a forța succesul.
 

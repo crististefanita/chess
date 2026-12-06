@@ -61,7 +61,7 @@ Markdown-ul, auditarea rapoartelor și regulile de publicare.
 | Întrebare | Verificare executabilă | Revizuire |
 |---|---|---|
 | Se parcurge ușor pagina? | [Regula de proză] și [testele diagramelor] | Citiți la lățime normală și îngustă. Fiecare diagramă răspunde unei întrebări. |
-| Se citesc bine coloanele? | Tabelul Markdown folosește lățimea disponibilă. | Lăsați conținutul să decidă lățimea. Folosiți anteturi și linkuri scurte, mutați explicațiile lungi sub tabel și verificați ambele lățimi. |
+| Se citesc bine coloanele? | Regula comună verifică secvențele vizibile din tabelele selectate. | Folosiți anteturi și etichete scurte. Puneți selectorii lungi lângă comenzi și verificați tabelul într-o fereastră îngustă și una lată. |
 | E verificarea la nivelul potrivit? | [Testele fluxurilor de joc] | Alegeți cele mai mici date de test și precizați observația care cere Android sau Web. |
 | Se poate audita rezultatul? | Teste de linkuri, indexuri și paritate EN/RO | Folosiți raportul original al rulării și păstrați strategia generică. |
 

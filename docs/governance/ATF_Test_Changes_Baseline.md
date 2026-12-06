@@ -75,16 +75,32 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-GOVKIT-TABLE-FIT-PIN</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-GOVKIT-TABLE-FIT-PIN
+    base: "7fcab660e5551f66e18c7ab7a06a89facc9e7bdb"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
+    contract: "Verifică versiunea fixată și domeniul utilizării în teste și în instrumentele de publicare. Respinge POM-ul și arhiva încărcată dacă au identități diferite."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-PUZZLE-PUBLICATION-TABLE</strong></summary>
 
 ```yaml
 testChanges:
   - id: CHESS-PUZZLE-PUBLICATION-TABLE
-    base: "1b933db999b424ef5b61b294f0dd31da18ff5f82"
+    base: "7fcab660e5551f66e18c7ab7a06a89facc9e7bdb"
     from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
     replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
     test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
-    contract: "Păstrează tabelul de verdicte pe două coloane și ambii selectori executabili în afara tabelului."
+    contract: "Verifică lungimea vizibilă prin regula comună, păstrează cele două coloane și ambii selectori executabili în afara tabelului."
     allowDelete: false
 ```
 
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
     test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
     contract: "Verifică dacă intrările pentru probleme, ligă și ancoră citează titlurile localizate exacte, la nivelurile stabilite în ghid."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-RAG-AI-HEADING</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-RAG-AI-HEADING
-    base: "7057a530eafdb4d9bfff9983428f4a8f94e70d19"
-    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
-    test: ro.atf.chess.HardRagGovernanceTest#aiGuidanceCitesTheNestedVerificationSection
-    contract: "Verifică dacă schimbările implementării și politicii AI citează titlul exact de nivel 3 din ediția activă."
     allowDelete: false
 ```
 
