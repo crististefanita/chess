@@ -88,6 +88,8 @@ randată rămâne deschisă.
 
 ## WEB-04 · Calificare și publicare
 
+**P1 · Recuperarea arhivei Android pe API 26–33.** Lintul offline semnalează trei apeluri `Stream.toList()` în `MatchStore.archiveOrder()` la minSdk 26. Folosește o operație compatibilă și păstrează ordinea arhivei și comportamentul la reîncercare. Cere componentele MatchStore și `lintRelease` înainte de a califica următorul APK semnat. [Testele recuperării arhivei](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+
 **P2 · Continuitatea upgrade-ului Web.** Commitul publicat, cataloagele și octeții APK/Web au deja recepții de livrare identificate. Păstrează doar fluxul de upgrade încă neverificat de mai jos: biblioteca partidelor, analiza arhivată și semimutarea reluată după reload și într-un tab deja deschis. [Criteriul de actualizare](../testing/README.md#actualizarea-pachetului-web)
 
 **Criteriu de închidere.** Porniți proba din **Joacă în browser**, sub
