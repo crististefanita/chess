@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-WEB-PACKAGES-RAG-HEADING</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-WEB-PACKAGES-RAG-HEADING
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
+    contract: "O componentă Deschideri modificată citează titlul localizat de nivel 3 și păstrează responsabilitatea unică pe pachet."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-OPENING-PROVENANCE</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
     test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
     contract: "Verifică o cale de executabil cu spații, păstrând valorile implicite ale comenzii și mediului."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-NODE-EXECUTABLE</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-NODE-EXECUTABLE
-    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
-    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRun.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
-    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
-    contract: "Păstrează executabilul Node implicit și transmite calea explicită ca un singur argument, împreună cu scripturile ordonate și identitatea TAP originală."
     allowDelete: false
 ```
 

@@ -3721,3 +3721,11 @@ testChanges:
     test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
     contract: "Păstrează inventarul complet al controllerului de Deschideri și importă aserțiunile EN/RO care disting delta pentru Alb de estimarea nativă pentru Negru."
     allowDelete: false
+
+  - id: CHESS-WEB-PACKAGES-RAG-HEADING
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#packagesKeepOneOwnerAndIndexedDocumentation
+    contract: "O componentă Deschideri modificată citează titlul localizat de nivel 3 și păstrează responsabilitatea unică pe pachet."
+    allowDelete: false

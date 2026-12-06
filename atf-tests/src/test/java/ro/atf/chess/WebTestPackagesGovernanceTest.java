@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import ro.atf.chess.governance.documentation.MarkdownVisualContract;
+import ro.atf.chess.release.ReleaseRag;
 
 @AtfComponentTest
 @Tag("governance")
@@ -32,6 +33,13 @@ class WebTestPackagesGovernanceTest {
         var guide = Files.readAllLines(root.resolve("README.md"));
         check.same("Every test belongs to a unique, bounded functional package", List.of(), layoutIssues(root));
         check.same("The Web test guide explains its diagrams", List.of(), MarkdownVisualContract.inspect(guide));
+
+        var reference = guide.contains("### Functional packages") ? "### Functional packages" : "### Pachete funcționale";
+        var route = ReleaseRag.inspect(ProjectRoot.locate(), List.of("web/tests/study/lessons/study-openings.test.mjs"));
+        var headings = route.citations().stream().filter(citation -> citation.path().equals("web/tests/README.md"))
+                .map(ReleaseRag.Citation::heading).toList();
+        check.same("A changed opening component cites the exact localized level-three package heading",
+                List.of(reference), headings);
         for (String name : PACKAGES.stream().sorted().toList()) {
             check.same("The guide indexes " + name, true, guide.stream().anyMatch(line -> line.contains("](" + name + "/)")));
             check.same("The documented package exists " + name, true, Files.isDirectory(root.resolve(name)));
