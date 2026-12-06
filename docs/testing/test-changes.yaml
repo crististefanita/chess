@@ -3786,3 +3786,11 @@ testChanges:
     test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
     contract: "Verify the pinned Governance Kit coordinate and its test and release-tool scopes. Reject mismatched POM and loaded archive identities."
     allowDelete: false
+
+  - id: CHESS-GOVERNANCE-KIT-G19
+    base: "3b95bace0946389f089e4db46007b01ca98d4bc4"
+    from: pom.xml
+    replacement: pom.xml
+    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
+    contract: "Check the selected Governance Kit pair, source seal and loaded archive."
+    allowDelete: false

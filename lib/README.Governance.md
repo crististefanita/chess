@@ -2,7 +2,7 @@
 
 ## Scope
 
-Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g15`.
+Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g19`.
 The library owns reusable mechanisms. Chess owns admitted inputs, module policy and evidence decisions.
 
 ```mermaid
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Build and evidence
 
-The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 189 executed producer tests. That result does not replace Chess consumer acceptance.
+The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 198 executed producer tests. That result does not replace Chess consumer acceptance.
 
 The [test POM](../atf-tests/pom.xml) selects Governance Kit and neutral Core c6 in test scope. The independent [release validator](../release-tools/pom.xml) uses them as runtime tooling dependencies. They do not enter Android or Web game code. Core c4 and the existing Console, Mock, Reporting and Test Kit generations retain their original descriptor and byte identities.
 
