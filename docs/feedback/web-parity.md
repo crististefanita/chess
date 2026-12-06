@@ -112,6 +112,4 @@ Verify the last option, keyboard dismissal, focus return and the preserved sourc
 
 ## Source-sized opening replay frame
 
-**P2 · Rendered confirmation.** The fixed information-dialog cap no longer governs recommendation replay: it captures the source board, adds bounded padding and retains that size across tabs and arrows. Twenty-five controller cases pass, including four controlled source widths per locale and isolation from explanation dialogs. [Layout contract](../board/openings.md#replay-window-sizing)
-
-At 360 × 740 the source label remained visible and the replay stayed square and stable across a branch change and Next in EN and RO. The default viewport and the measured source-to-replay rectangle comparison remain open. Record the viewport clamp and the lesson position after closing.
+**P2 · Default viewport confirmation.** The README link serves the qualified Pages bundle. At 360 × 740 in EN and RO, the replay board matches the source square, all three choices measure 48 CSS px, and the original lesson ply survives closing the dialog. The RO lesson also resumes at the same ply after reload. Repeat the size and cursor check at the default viewport. [Layout contract](../board/openings.md#replay-window-sizing)
