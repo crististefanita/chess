@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-[Harta surselor analizei](analysis-sources.md) separă referințele Stockfish ale deschiderilor, indiciile native live și dovezile persistate ale analizei partidei.
+[Harta surselor de analiză](analysis-sources.md) indică referințele de deschidere memorate, analiza calculată prin Stockfish Lite pe Android și Web și dovezile salvate pentru analiza partidei.
 
 - **Domeniu.** Motorul comun decide legalitatea mutărilor. Android și Web redau poziția prin adaptoarele lor. [Adaptorul Web și contractul comun](../../web/README.md)
 - **Probe.** `BoardPanelLayoutTest` verifică geometria, `QuestHintTest` verifică indiciile, iar `MatchActionsTest` verifică comenzile partidei. `ChessWebQuestStudyTest` verifică comenzile de studiu fără Android.
@@ -242,13 +242,44 @@ The script covers session recovery, localized feedback and Analysis board contro
 
 ### Partide salvate și încheiate
 
-- **Partide încheiate** păstrează ultimele zece rezultate, în ordinea încheierii, de la cel mai recent. Poți redeschide tabla și istoricul fiecărei partide. Dacă ai lăsat analiza să se termine, lista o marchează ca salvată, iar **📊 Analiza partidei** o deschide direct. Continuarea pornită din arhivă folosește un loc liber și păstrează rezultatul original. La al unsprezecelea rezultat, cel mai vechi rezultat și analiza lui ies din arhivă. Dacă indexul arhivei lipsește sau este corupt, redeschiderea reconstruiește lista din checkpointurile lizibile ale partidelor încheiate. Lista folosește datele de final existente și ID-ul partidei ca reper stabil pentru date egale sau necunoscute. Următoarea finalizare salvată cu succes scrie indexul refăcut împreună cu rezultatul. [Verificările de recuperare](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: De la partide salvate sau încheiate la joc
+    accDescr: O partidă salvată revine în locul ei. Din arhivă poți deschide analiza sau o continuare separată.
+    Saved["Partide salvate"] -->|reia| Active["Loc activ"]
+    Finished["Partide încheiate"] -->|deschide| Review["Analiza partidei"]
+    Review -->|continuă| Copy["Partidă separată"]
+```
 
-- **Partide salvate** arată doar partidele în desfășurare, până la zece, de la cea mai recent începută. La încheiere, partida trece în **Partide încheiate** în aceeași salvare. **Partidă nouă** folosește primul loc gol, apoi poate reutiliza locul unei partide arhivate. Când toate locurile sunt ocupate de partide active, configurarea anunță înlocuirea celei mai vechi salvări. Reluarea unei partide îi păstrează locul în ordine. Pentru salvările din edițiile anterioare, ordinea inițială urmează numărul locului. Dacă ordinea de creare a unei partide este ilizibilă, lista folosește numărul locului și păstrează partida disponibilă. [Contractul de recuperare](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+<details>
+<summary><strong>Legendă — liste și continuare</strong></summary>
 
-- Rândul începe cu numărul partidei și numele adversarului în **Partide salvate** și cu numele adversarului în **Partide încheiate**. Sub titlu apar numărul de mutări înregistrate și starea sau rezultatul. Fiecare mutare a albului sau a negrului se numără o dată.
+- O partidă încheiată trece din salvate în încheiate în aceeași salvare.
+- Fiecare listă păstrează cel mult zece intrări. Partidele active se ordonează după început, iar rezultatele după final, cu cele mai recente primele.
+- Continuarea din arhivă folosește un loc disponibil și păstrează rezultatul original.
 
-- Eticheta discretă de la baza rândului arată ziua și ora locală. În **Partide salvate** apare momentul începerii, iar în **Partide încheiate** momentul terminării. Pentru partidele vechi a căror dată lipsește, rândul afișează titlul și mutările.
+</details>
+
+<details>
+<summary><strong>Referințe — stocare și navigare</strong></summary>
+
+- [Stocarea partidelor](../../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Contractul de recuperare](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+- [Intrarea și analiza partidei](game-review.md)
+
+</details>
+
+| Ecran | Ce vezi | Ce deschizi |
+|---|---|---|
+| Partide salvate | Număr de partidă, adversar, mutări, stare și ora locală de start | Partida activă |
+| Partide încheiate | Adversar, mutări, rezultat și ora locală de final | Tabla și istoricul sau **📊 Analiza partidei** dacă este salvată |
+
+Rândul numără fiecare mutare a oricărei culori. Intrările vechi fără dată păstrează titlul și numărul mutărilor.
+
+- **Partidă nouă.** Se folosește primul loc gol, apoi un loc arhivat. Dacă toate locurile sunt active, configurarea anunță înlocuirea celei mai vechi partide salvate. Reluarea îi păstrează poziția în listă.
+- **Limita arhivei.** Al unsprezecelea rezultat elimină cel mai vechi rezultat și analiza lui.
+- **Recuperare.** Dacă ordinea activă nu se poate citi, folosește ordinea locurilor. Un index de arhivă lipsă sau deteriorat se reconstruiește din checkpointurile lizibile, cu datele de final și ID-ul partidei pentru date egale sau necunoscute. Următoarea finalizare salvată scrie indexul refăcut împreună cu rezultatul.
 
 ### Dovezi pentru fluxul partidei
 

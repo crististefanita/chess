@@ -68,7 +68,7 @@ Recalibrarea istorică 0.18.0 rămâne în `SAH_STUDY_ROOT/.studii/capture-profi
 
 ### Rularea sursei curente 0.18.1
 
-Lotul din ediția 0.18.1 este un reper fixat. Folosește selectorii de mai sus pentru o măsurare nouă.
+Cohorta 0.18.1 este un reper fixat prin commitul sursă de mai jos. Rejocarea recepțiilor originale reproduce valorile observate. Când se schimbă sursele de joc, înghețați un lot nou înainte de a folosi aceste valori ca performanță curentă.
 
 <details>
 <summary><strong>Lotul fixat și verificările ulterioare</strong></summary>

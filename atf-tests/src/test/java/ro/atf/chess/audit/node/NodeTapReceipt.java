@@ -20,12 +20,27 @@ public final class NodeTapReceipt {
         var rows = new ArrayList<JsonNode>();
         var counts = new HashMap<String, Integer>();
         var passed = new HashSet<String>();
+        boolean complete = false;
         for (String line : tap.split("\\R")) {
-            if (line.matches("^ok [0-9]+ - .+$")) passed.add(line.replaceFirst("^ok [0-9]+ - ", ""));
-            int start = line.indexOf(ASSERTION);
-            if (start < 0) continue;
+            if (line.startsWith("not ok ") || line.startsWith("Bail out!")) {
+                throw new IllegalArgumentException("The native TAP run reported failure or a bailout");
+            }
+            if (line.startsWith("ok ")) {
+                String prefix = "ok " + (passed.size() + 1) + " - ";
+                if (complete || !line.startsWith(prefix) || !passed.add(line.substring(prefix.length()))) {
+                    throw new IllegalArgumentException("Unexpected or duplicate native TAP case verdict");
+                }
+            }
+            if (line.startsWith("1..")) {
+                if (complete || !line.equals("1.." + expectedCases.size()) || !passed.equals(expectedCases)) {
+                    throw new IllegalArgumentException("Native TAP plan does not match the completed case inventory");
+                }
+                complete = true;
+            }
+            if (!line.startsWith(ASSERTION)) continue;
+            if (complete) throw new IllegalArgumentException("Native assertion evidence follows the final TAP plan");
 
-            var row = JSON.readTree(line.substring(start + ASSERTION.length()).replaceAll("\\\\([\\\\#])", "$1"));
+            var row = JSON.readTree(line.substring(ASSERTION.length()).replaceAll("\\\\([\\\\#])", "$1"));
             String name = row.path("case").asText();
             int next = counts.getOrDefault(name, 0) + 1;
             if (row.path("schema").asInt() != 1 || !run.equals(row.path("runId").asText()) || !expectedCases.contains(name)
@@ -37,7 +52,7 @@ public final class NodeTapReceipt {
             rows.add(row);
             counts.put(name, next);
         }
-        if (!counts.keySet().equals(expectedCases) || !passed.equals(expectedCases)) {
+        if (!complete || !counts.keySet().equals(expectedCases)) {
             throw new IllegalArgumentException("A required native case has no assertion evidence or did not pass");
         }
         return List.copyOf(rows);

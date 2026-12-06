@@ -220,7 +220,11 @@ Pentru acces privat, citiți README-ul EN cu un cont autentificat, comparați `b
 
 `ReleaseRag` marchează fiecare cale afectată `COVERED` sau `NEEDS_REVIEW`. O citare include calea, ancora, linia, verificarea și SHA-256 pentru textul UTF-8 cu separatori LF. Citarea secțiunii de calificare afișează și pașii numerotați. Citările istorice păstrează amprentele publicate.
 
-Folosiți recepția de build și planul schema 2 pentru a lega verificările JVM ordonate de diff-ul comis. Păstrați dovada proprie pentru `SEPARATE_CHECK` și rezolvați căile `NEEDS_REVIEW`. `--index` și `--evidence` reconciliază rezultatele Surefire originale. [Comenzile planului și recepțiilor](../../release-tools/README.md#dovezi-consultative)
+Folosiți recepția de build și planul schema 2 pentru a lega verificările JVM ordonate de diff-ul comis. Consemnați dovezile `SEPARATE_CHECK` la responsabilul lor și rezolvați căile `NEEDS_REVIEW`. `--index` și `--evidence` reconciliază rezultatele Surefire originale. [Comenzile planului și recepțiilor](../../release-tools/README.md#dovezi-consultative)
+
+- **Web.** Păstrați identitatea pachetului cu dimensiunea ferestrei, limba, etichetele observate și aserțiunile.
+- **APK.** Păstrați împreună hash-ul descărcării, semnatarul, commitul sursă și inspecția resurselor. Verificarea vizuală sau instalarea rămân în așteptare până la execuția pe aceiași octeți.
+- **Elo.** Păstrați cohorta legată de sursă, configurația ancorei, partidele neterminate și intervalul de încredere. O afirmație nouă despre forța de joc cere o măsurare calificată sau rejucarea verificată a sursei exacte. [Calibrare](../testing/engine/calibration/current-profile-calibration.md)
 
 CLI-ul emite ieșirea și erorile în UTF-8. Păstrați codificarea când salvați ieșirea consultativă și arhivați fișierele native originale. [Contractul de proces](../../release-tools/README.md#build-și-comenzi)
 

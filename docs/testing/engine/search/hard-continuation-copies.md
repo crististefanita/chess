@@ -28,9 +28,11 @@ flowchart LR
 
 </details>
 
-Șase copii, inclusiv reperul, pornesc din main `cda04af9388707b3533d5cb487e5f2ccbfa8e5f5`. Lotul de descoperire conține **26 de exerciții materiale consumate** unde reperul acceptă prima cheie, dar ulterior părăsește traseul scris. Nu este lot independent nou. Fiecare copie joacă și toate cele 1.238 de trasee scrise, fără soluție înaintea deciziei efective.
+- **Sursă și buget.** Reperul main `cda04af9388707b3533d5cb487e5f2ccbfa8e5f5` fixează cele șase copii. Bugetul suplimentar al fiecărei variante este declarat mai jos.
+- **Descoperire și controale.** Folosește 26 de exerciții materiale deja inspectate, unde prima cheie rămâne corectă și continuarea diferă. Rejoacă toate cele 1.238 de trasee fără să furnizezi soluțiile. Folosește comparațiile independente cu Stockfish de mai jos pentru clasificarea pierderilor.
+- **Verdict și dovezi.** Cele cinci variante experimentale inițiale au picat poarta de promovare. [Studiul corecției selective](hard-selective-repair.md) păstrează măsurarea succesorului. Registrul sursă, fazele Stockfish și rapoartele originale sunt indexate la finalul ghidului.
 
-Niciun oponent experimental nu este promovat. Acordul primei mutări, traseul complet, WDL estimat independent, conversia până la rezultat și Delta Elo în perechi sunt rezultate diferite. Păstrarea unui șir sursă nu dovedește șah bun; nici repararea a zece șiruri alese nu dovedește forță generală.
+Citește separat prima cheie, traseul complet, estimarea WDL, conversia și ΔElo în perechi.
 
 ## Intervenții separate
 

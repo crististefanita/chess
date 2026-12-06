@@ -71,7 +71,7 @@ final class RagEditionText {
                     "### Paritatea meniurilor și indiciilor",
                     "{}, {} și verificare în MCP pe profil compact RO/EN la 130%");
             case WEB_TEST_PACKAGES -> new Wording(
-                    "## Pachete funcționale",
+                    "### Pachete funcționale",
                     "{} verifică responsabilitățile și căile Node executabile");
             case WEB_STOCKFISH -> new Wording(
                     "## Verificare",
@@ -156,7 +156,7 @@ final class RagEditionText {
                     "{}, {} și proba TalkBack");
             case OPENINGS -> new Wording(
                     "## Deschideri",
-                    "{} și {}");
+                    "{}, {} și {}");
             case TEST_CHANGE_REVIEW -> new Wording(
                     "## Schimbarea testelor față de o bază Git",
                     "{} cu baza Git explicită și {}");

@@ -24,7 +24,11 @@ public final class NodeComponentRun {
 
     private NodeComponentRun() { }
 
-    public record Invocation(List<String> scripts, Map<String, String> environment, Duration budget) {
+    public record Invocation(List<String> scripts, Map<String, String> environment, Duration budget, String executable) {
+        public Invocation(List<String> scripts, Map<String, String> environment, Duration budget) {
+            this(scripts, environment, budget, "node");
+        }
+
         public Invocation {
             scripts = List.copyOf(scripts);
             environment = Map.copyOf(environment);
@@ -45,7 +49,7 @@ public final class NodeComponentRun {
     }
 
     static ProcessBuilder builder(Path root, Invocation invocation, Path log, String run) {
-        var command = new ArrayList<>(List.of("node", "--test", "--test-reporter=tap"));
+        var command = new ArrayList<>(List.of(invocation.executable(), "--test", "--test-reporter=tap"));
         invocation.scripts().forEach(script -> command.add(root.resolve(script).toString()));
         var builder = new ProcessBuilder(command).directory(root.toFile())
                 .redirectErrorStream(true).redirectOutput(log.toFile());

@@ -42,11 +42,9 @@ Trei mecanisme au fost testate separat, fiecare pornind din același main. Nu su
 | A2 | Identificarea pieselor țintuite la rege prin măști de biți | −2,01% | −1,98% | Criteriul nu trece | Necalificată pentru viteză. |
 | A3 | Împachetarea cheii exacte din biții pătratelor ocupate | **−15,51%** | **−15,81%** | **4/4** | Calificare inițială pe lotul măsurat. |
 
-La A3 timpul cumulat scade cu 16,46%, în toate cele patru forkuri. Alocările rămân practic identice, +0,014%; optimizarea nu este prezentată ca reducere de memorie. Fiecare probă are patru JVM-uri seriale noi, 64 de observații de încălzire și 64 măsurate, cu ordine alternată. Propriile build-uri și arbitrul Stockfish nu rulează concomitent cu măsurătorile. Sunt rezultate JVM pe un host și patru contexte de temporizare; nu reprezintă calificarea performanței Android sau un câștig Elo.
-
-Profilul părintelui a indicat cheia de căutare în 93 dintre 501 eșantioane CPU drept primul cadru Native. A3 elimină împachetarea celor zero până la 62 de pătrate goale: parcurge `occupied`, cu `Long.numberOfTrailingZeros` și `bits &= bits - 1`. Cele patru cuvinte ale cheii rămân exacte, fără hashing probabilistic sau stări omise. Tura, rocada și en passant se păstrează. Aceasta este o refactorizare; nu adaugă o politică de joc.
-
-`SearchKeyPackingTest` compară independent cu vechea împachetare pe toate cele 64 de pătrate, pe peste 1.800 de stări, promovări, capturi și drepturi speciale. Suitele țintite păstrează oracolul independent de legalitate, perft, cache/PVS și frontiera Stockfish. Paritatea Native compară mutarea aleasă, toate PV-urile ordonate, adâncimea, starea completă și contorul original; un număr egal de noduri singur nu este suficient.
+- **Cost măsurat.** Timpul A3 scade cu **16,46%** în toate cele patru forkuri. Alocările se schimbă cu **+0,014%**. Proba folosește patru JVM-uri seriale noi, 64 de încălziri și 64 de observații măsurate, în ordine alternată. Buildul și Stockfish rulează separat de temporizare. Rezultatul privește acest host și cele patru contexte JVM.
+- **Mecanism.** Profilul părintelui găsește construcția cheii în 93 din 501 eșantioane CPU. A3 elimină împachetarea a zero până la 62 de pătrate goale, iterând `occupied` prin `Long.numberOfTrailingZeros` și `bits &= bits - 1`. Cele patru cuvinte exacte păstrează tura, rocada și en passant.
+- **Paritate.** `SearchKeyPackingTest` compară împachetarea anterioară pe toate cele 64 de pătrate, în peste 1.800 de stări cu promovări, capturi și drepturi speciale. Paritatea Native include mutarea, PV-urile ordonate, adâncimea, starea completă și contorul original. Suitele țintite acoperă oracolul de legalitate, perft, cache/PVS și frontiera Stockfish.
 
 ## Confirmarea A3
 

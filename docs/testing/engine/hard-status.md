@@ -26,12 +26,16 @@ flowchart LR
 
 </details>
 
-Pentru reperul curent al celor trei profiluri și lotul original de 300 de partide, folosește [calibrarea curentă](calibration/current-profile-calibration.md). Tabelul Elo de mai jos rămâne eșantionul anterior identificat separat; nu se combină cu lotul curent și nu este Delta Elo a unui candidat.
+| Întrebare | Dovada potrivită |
+|---|---|
+| Reperul Elo curent | [Trei profiluri, 300 de partide](calibration/current-profile-calibration.md) |
+| Estimarea Elo anterioară | [Instantaneul cu 72 de partide](#instantaneul-elo-relativ) |
+| Corecția pe catalogul înghețat | [Rezultatele problemelor](#rezultatele-problemelor) |
+| Promovarea unui candidat | [Porțile de transfer și partide pereche](../../feedback/hard.md) |
 
-Instantaneul reperului aparține sursei **`85b1c478575d3c31065161c55aa02cffcd0e7eee`**. Rejucarea curentă fără obiectiv declarat include corecțiile limitate pentru replica damei și cursa pionului exterior descrise mai jos; catalogul, alocația obișnuită 100k→200k și ratingurile afișate rămân neschimbate. Tabelul Elo aparține în continuare reperului, nu adversarului corectat. Calibrarea reperului este independentă de porțile promovării unui candidat: catalogul incomplet nu împiedică măsurarea adversarului existent, iar estimarea ratingului nu califică un candidat.
+Sursa reperului este `85b1c478575d3c31065161c55aa02cffcd0e7eee`. Rejucarea catalogului include corecțiile pentru replica damei și pionul exterior, pe curriculumul dinaintea curării. Păstrează alocația obișnuită de 100k→200k și ratingurile afișate în aplicație.
 
-
-Numerele etapelor/traseelor de mai jos descriu **catalogul înghețat anterior curării**. [Cursa pionilor](puzzles/pawn-race.md) păstrează ID/cheie, dar înlocuiește finalul invalid cu o linie verificată mai lungă. Numărătorii vechi nu sunt măsurare nouă și nu implică o schimbare de forță.
+Eșantionul Elo măsoară jucătorul de referință după protocolul propriu. Curarea cursei pionilor păstrează ID-ul și cheia și înlocuiește finalul invalid cu o linie mai lungă. Păstrează numitorii inițiali ai traseelor și etapelor împreună cu acel curriculum. [Contractul revizuit al cursei pionilor](puzzles/pawn-race.md)
 
 ## Rezultatele problemelor
 
@@ -44,13 +48,20 @@ Numerele etapelor/traseelor de mai jos descriu **catalogul înghețat anterior c
 | training | 95/114 | 79/114 | 275/330 |
 | intermezzo | 24/24 | 22/24 | 49/52 |
 
-Totalurile sunt **1.214/1.238** prime mutări, **1.188/1.238** exerciții canonice complete și **2.227/2.303** etape, cu trei reușite față de instantaneul inițial și una față de adversarul calificat cu replica damei, fără etape pierdute. **50 de exerciții rămân incomplete**; obiectivul existent «toate rezolvate» rămâne FAIL. Căutarea nativă primește numai poziția și profilul de joc; cheia se citește după recepție. Intervențiile pe traseul de referință sunt explicite și nu devin soluții autonome.
+- **Catalog complet.** **1.214/1.238** prime mutări, **1.188/1.238** exerciții canonice complete și **2.227/2.303** etape acceptate. Sunt trei etape în plus față de instantaneul inițial și una față de jucătorul calificat cu replica damei, fără etape pierdute. Verdictul „toate rezolvate” rămâne **FAIL**, cu **50** de exerciții incomplete.
+- **Mat.** Toate cele **1.000** de exerciții trec împotriva fiecărei apărări legale, cu **2.236** decizii Native, **1.236** ramuri defensive și **1.500** ramuri terminale cu mat. Solverul cu obiectiv declarat a fost exclus.
+- **Material.** **188/238** trasee complete (**79,0%**) și **527/603** etape acceptate. Citește separat de scorul global de **96,0%**.
+- **Autonomie.** Native primește poziția și profilul de joc. Citește cheia după recepție și consemnează separat intervențiile de referință.
 
-Toate cele **1.000 de probleme de mat** trec și împotriva fiecărei apărări legale: **2.236 de decizii native**, **1.236 de ramuri defensive** și **1.500 de ramuri terminale cu mat**, în limita originală. Solverul cu obiectiv declarat nu a fost folosit. Exercițiile materiale sunt mai slabe: **188/238 complete, 79,0%**, cu **527/603** etape acceptate. Majoritatea de mate scurte nu poate ascunde această lacună în procentul global de 96,0%.
+<details>
+<summary><strong>Comparația cu oracolul și controalele măsurării</strong></summary>
 
-Înaintea corecției pentru replica damei, față de catalogul identic păstrat la `ecf5291a71e49e02b846365b529dc070b4e3057a`, o alegere diferă, cu **zero etape câștigate sau pierdute**. Nu există progres nou în acuratețea catalogului. Stockfish rece H17/H19 verifică fiecare dintre cele 79 de etape neacceptate: **56 de pierderi mari stabile**, **23 de alternative apropiate de oracol** și nicio pierdere mare stabilă pentru cheile pedagogice. **42** sunt prime pierderi native mari accesibile fără intervenție de referință. Dintre ele, 28 rețin H5, nouă H6, una H4 și patru H7; numai cinci consumă plafonul efectiv maxim. Izolează scorul, orizontul, confirmarea liderului și acoperirea rădăcinilor înainte să atribui fiecare ratare plafonului de noduri.
+- În comparația cu același catalog păstrat la `ecf5291a71e49e02b846365b529dc070b4e3057a`, o alegere diferă înaintea corecției pentru replica damei, cu **zero etape câștigate sau pierdute**.
+- Stockfish rece H17/H19 clasifică toate cele 79 de etape neacceptate: **56 de pierderi mari stabile**, **23 de alternative apropiate de oracol** și zero pierderi mari stabile pentru cheile catalogului.
+- **42** de cazuri sunt prime pierderi Native mari accesibile fără intervenție de referință. Dintre ele, 28 rețin H5, nouă H6, una H4 și patru H7. Cinci consumă plafonul efectiv maxim. Verifică evaluarea, orizontul, confirmarea liderului și acoperirea rădăcinilor.
+- Interogările principale folosesc contorul nativ inițial fără progres, zero. Păstrează tabla, drepturile, en passant, istoricul complet și numărul mutării. Controlul cu FEN original schimbă 11 pierderi WDL numerice și zero clasificări. Contorul pentru FEN compus rămâne o limitare deschisă.
 
-Fazele primare ale profesorului potrivesc contorul nativ inițial fără progres, zero, păstrând tabla, drepturile, en passant, istoricul complet și numărul complet al mutării. Controlul separat, intact, cu FEN-ul original schimbă 11 pierderi WDL numerice și zero clasificări. Această aliniere a măsurării nu repară limitarea existentă a contorului pentru FEN compus.
+</details>
 
 ## Instantaneul Elo relativ
 

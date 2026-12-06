@@ -13,4 +13,8 @@ Ghidurile păstrează deciziile privind ordonarea, cache-ul, orizontul și reper
 | Izolează o tehnică din Stockfish | [Lecții din Stockfish](hard-stockfish-lessons.md) |
 | Verifică mutările forțate la orizont | [Frontiera forțată verificată](native-forcing-frontier.md) |
 
+- Pentru reperul măsurat al motorului, folosește [Statusul Hard](../hard-status.md).
+- Pentru o schimbare nouă de căutare, alege experimentul potrivit și păstrează sursa și bugetul original, apoi aplică [protocolul de transfer și partide pereche](../../hard-ab-elo.md).
+- Păstrează constatările cu sursa fixată lângă experiment. Notează criteriile încă deschise în [Feedback Hard](../../../feedback/hard.md).
+
 [Verificările motorului](../README.md)
