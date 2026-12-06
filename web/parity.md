@@ -37,55 +37,59 @@ Ghidurile jocului dețin regulile de produs și comportamentul platformelor. [Pa
 
 ## Publicarea linkului
 
-Analiza Web și adversarul Web opțional folosesc motorul Stockfish Lite fixat. Analiza Android și adversarul opțional folosesc procesul Lite fixat în APK-ul semnat 0.18.0. Basic, Advanced și Hard Native rămân opțiuni independente. Legalitatea, catalogul și stocarea rămân comune; scorurile și PV sunt specifice furnizorului. Arhivele Native rămân lizibile și se recalculează numai la cerere. [Sursă, jurnale și calificare](stockfish.md)
+Alege furnizorul după scop. Web și Android folosesc Stockfish Lite fixat pentru analiza calculată și îl oferă ca adversar. Native Basic, Advanced și Hard rămân opțiuni independente. [Furnizor și jurnale](stockfish.md) · [APK publicat](../release/README.md)
 
-1. Construiți și calificați pachetul în TMP. Păstrați arborele static exact la un commit sau tag imuabil; folosiți un worktree separat pentru fișierele pregătite.
-2. Păstrați octet cu octet directoarele `runtime/<SHA-256>/` deja publicate și adresele vechi din rădăcină folosite de filele deschise. Includeți noul director runtime, `index.html`, `.nojekyll` și `.gitattributes` generat în același commit. Regula `* -text` împiedică Git să modifice octeții calificați; comparați bloburile din index cu bundle-ul măsurat înainte de publicare.
-3. Puneți commitul static calificat și amprenta arborelui brut în [cererea de publicare](publication.request), apoi împingeți fișierul pe `main`. Numai schimbarea lui declanșează [fluxul Pages](../.github/workflows/chess-pages.yml); acesta validează cele două identități înainte de a descărca arborele static. Declanșarea manuală cu aceleași valori rămâne disponibilă. Ramura `main_RO` nu publică.
-    Calculați `manifest_sha256` din commitul static exact. Într-un shell POSIX rulați:
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Publicarea arborelui Web calificat
+    accDescr: Cererea fixează arborele static. Pages validează artefactul și servește octeții calificați.
+    Tree["Arbore static"] -->|fixează| Request["Cerere pe main"]
+    Request -->|declanșează| Upload["Upload Pages"]
+    Upload -->|transmite ID| Deploy["Deploy Pages"]
+    Deploy -->|servește| Proof["Octeți verificați"]
+```
+
+<details>
+<summary><strong>Legendă — sursă, artefact și livrare</strong></summary>
+
+- Cererea identifică commitul static și amprenta arborelui brut. Push-ul cererii pe `main` și lansarea explicită selectează aceeași politică.
+- Uploadul trece ID-ul exact al artefactului către deploy. Politica verifică numele, expirarea și rularea înainte de a folosi OIDC Pages.
+- Compară octeții serviți și verifică reluarea în browser. Păstrează revizia sursă, commitul static, amprenta runtime și recepțiile Extent.
+
+</details>
+
+<details>
+<summary><strong>Referințe — verificări de publicare</strong></summary>
+
+- [Fluxul Pages](../.github/workflows/chess-pages.yml)
+- [Politica de publicare](scripts/deploy-pages.mjs)
+- [Componenta de workflow](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+
+</details>
+
+1. **Califică pachetul.** Construiește într-un worktree extern separat. Păstrează arborele static exact accesibil prin commit sau tag.
+2. **Păstrează adresele runtime.** Conservă octet cu octet directoarele `runtime/<SHA-256>/` existente și adresele vechi din rădăcină. Comite împreună noul runtime, `index.html`, `.nojekyll` și `.gitattributes` generat. Compară bloburile pregătite cu pachetul calificat. Regula `* -text` păstrează octeții.
+3. **Cere publicarea.** Pune commitul static calificat și `manifest_sha256` în [publication.request](publication.request), apoi publică cererea pe `main`. Calculează amprenta într-un shell POSIX:
 
     ```bash
     git ls-tree -r --full-tree "$SITE_COMMIT" | sha256sum
     ```
 
-   Înaintea ștergerii ramurilor sau tagurilor statice temporare, păstrați commitul
-   static calificat în istoricul ambelor ramuri `main` și `main_RO`. Numai pentru
-   acest arbore generat, folosiți
-   `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>`
-   și cereți același ID al arborelui sursă înainte și după merge. Schimbările de
-   cod cer în continuare merge normal. Cererea de publicare păstrează SHA-ul static
-   și amprenta; nu mai este necesară o ramură sau un tag separat de publicare după
-   ce ambele ramuri principale de pe origin păstrează acea ascendență.
+4. **Verifică livrarea.** Urmează **Joacă în browser**, compară fișierele versionate independent de cache, apoi verifică reîncărcarea cu cache, reluarea checkpointului și jocul offline după prima încărcare.
+5. **Înregistrează și păstrează.** Reține cele patru identități din legendă. Înainte de curățarea ramurilor sau tagurilor temporare, păstrează commitul static accesibil din ambele ramuri permanente.
 
-4. Deschideți **Joacă în browser**. Verificați fișierele versionate declarate și reîncărcați cu memoria cache intactă. Verificați reluarea checkpointului și jocul fără rețea după prima încărcare; o filă deschisă poate păstra runtime-ul anterior până la reîncărcare.
-5. Înregistrați revizia sursă, commitul static publicat, amprenta runtime și recepțiile Extent. Verificați octeții serviți independent de memoria cache a browserului.
+<details>
+<summary><strong>Păstrează commitul static și repară o livrare eșuată</strong></summary>
 
-Dacă uploadul reușește, dar deploy-ul nu găsește `github-pages`, verificați inventarul artefactelor rulării. Acest flux combină uploadul și deploy-ul într-un job: reluarea lui poate produce încă un artefact cu același nume. [Selectorul oficial](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L72-L82) respinge atât lipsa, cât și ambiguitatea listei.
+- Pentru arborele static generat, folosește `git merge --strategy=ours --no-ff --allow-unrelated-histories <SITE_COMMIT>` pe fiecare ramură permanentă și compară ID-ul arborelui sursă înainte și după. Integrează schimbările de cod prin fluxul normal de surse.
+- Pentru un upload lipsă sau ambiguu, verifică inventarul artefactelor. Reluarea aceluiași job poate crea duplicate. Pornește o rulare nouă pe `main`, cu același commit și aceeași amprentă, apoi verifică rezultatul unic al uploadului și octeții publicați.
+- Dacă eroarea persistă cu un singur artefact valid, verifică mai întâi compatibilitatea clienților. Păstrează eșecul deschis până trec deploy-ul și verificarea octeților.
+- Politica raportează ID-ul validat al deploy-ului, ultima stare recunoscută, timpul în milisecunde și rezultatul anulării. [Testele politicii](tests/publication/pages-deployment.test.mjs) · [API-ul de deploy Pages](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153)
 
-Păstrați commitul static și digestul validate și porniți o declanșare manuală nouă pe `main` cu aceleași intrări. Obțineți o rulare izolată, fără modificarea sau reconstruirea produsului calificat. Confirmați un singur artefact și deploy reușit, apoi octeții serviți și comportamentul browserului. O nouă eroare sau diferență de octeți rămâne eșec de publicare.
+</details>
 
-Dacă rularea nouă repetă eroarea, deși inventarul conține exact un upload
-încheiat, verificați compatibilitatea clienților de upload și deploy înaintea
-altei încercări. Fluxul curent păstrează ID-ul exact al artefactului încărcat,
-verifică prin REST numele, expirarea și rularea curentă, apoi folosește OIDC cu
-[API-ul oficial Pages](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js#L115-L153).
-Nu redescoperă recepția prin lista de artefacte limitată la contextul runtime.
-Upload-pages-artifact 5.0.0 fixat păstrează .nojekyll calificat. Github-script
-8 fixat apelează aceeași [politică de publicare](scripts/deploy-pages.mjs) la push
-și la lansarea manuală. [Componenta de workflow](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
-verifică legarea uploadului și preia aserțiunile Node. Politica are
-[teste unitare directe](tests/publication/pages-deployment.test.mjs) pentru succes, eșec și
-timeout. După creare, diagnosticul de eșec include ID-ul validat, ultima stare
-recunoscută, timpul în milisecunde și rezultatul anulării. Datele brute ale
-furnizorului și OIDC rămân în afara diagnosticului.
-Reparația păstrează commitul static
-și amprenta arborelui. Actualizarea versiunilor clienților singură nu a rezolvat
-eroarea listei runtime în studiul 2026-11-26; numai deploy-ul confirmat și octeții
-serviți pot închide publicarea.
-
-[Schema pachetului](README.md#identitatea-pachetului-web) ·
-[Strategia de testare](../docs/testing/README.md#actualizarea-pachetului-web) ·
-[Procesul de release](../docs/release/README.md)
+[Schema pachetului](README.md#identitatea-pachetului-web) · [Strategia de testare](../docs/testing/README.md#actualizarea-pachetului-web) · [Procesul de release](../docs/release/README.md)
 
 ## Limite compacte și capturi
 

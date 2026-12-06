@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-[Harta surselor analizei](analysis-sources.md) separă referințele Stockfish ale deschiderilor, indiciile native live și dovezile persistate ale analizei partidei.
+[Harta surselor de analiză](analysis-sources.md) indică referințele de deschidere memorate, analiza calculată prin Stockfish Lite pe Android și Web și dovezile salvate pentru analiza partidei.
 
 - **Domeniu.** Motorul comun decide legalitatea mutărilor. Android și Web redau poziția prin adaptoarele lor. [Adaptorul Web și contractul comun](../../web/README.md)
 - **Probe.** `BoardPanelLayoutTest` verifică geometria, `QuestHintTest` verifică indiciile, iar `MatchActionsTest` verifică comenzile partidei. `ChessWebQuestStudyTest` verifică comenzile de studiu fără Android.

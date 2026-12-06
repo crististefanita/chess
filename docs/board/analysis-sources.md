@@ -2,9 +2,9 @@
 
 ## Contractul analizei cerute
 
-Destinația cerută este **Stockfish Lite** pentru fiecare indiciu calculat, bară, comparație și analiză intermediară/finală pe Android, Web găzduit și localhost. Se aplică partidelor AI, tablei de analiză și deschiderilor. Nivelul adversarului nu poate slăbi sau înlocui furnizorul analizei. Lipsa unui rezultat nu poate selecta implicit Native. [Matrice, lucru incomplet și responsabilul livrării](../feedback/stockfish-web.md)
+Folosește **Stockfish Lite** pentru indicii calculate, bara de evaluare, comparații și analiza partidei, intermediară sau finală. Contractul se aplică pe Android și Web, inclusiv localhost. Nivelul adversarului este independent de furnizorul analizei. Dacă lipsește rezultatul, afișează indisponibilitatea și păstrează furnizorul. [Implementare și acceptare](../feedback/stockfish-web.md)
 
-Tabelul descrie candidatul Lite și rutele distincte ale referințelor memorate. Soluțiile catalogului și verificarea deterministă păstrează proveniența; orice explicație calculată aparține Stockfish. O PV mai lungă nu este adâncime încheiată, dovadă exhaustivă sau câștig Elo. [Protocolul de măsurare](../testing/hard-ab-elo.md)
+Păstrează explicită proveniența măsurătorilor de deschidere, a soluțiilor din catalog și a analizei calculate. [Protocol de măsurare](../testing/hard-ab-elo.md)
 
 ## Domeniu
 
@@ -62,9 +62,34 @@ flowchart LR
 
 ## Linii selectabile
 
-Interfața agreată oferă **cel mult trei linii selectabile**. Două sau trei alternative arată selectoarele; una singură nu cere rând de selectoare. Web acceptă doar lot MultiPV exact complet la aceeași adâncime; întreruperea unei căutări mai adânci păstrează ultimul lot complet. Nu combină ranguri de la adâncimi diferite. Filtrarea apropierii se face după alegerea lotului, astfel încât apar trei când trei respectă pragurile și mai puține când celelalte sunt mult mai slabe. Selectoarele împart un rând și lățimea disponibilă; etichetele lungi sunt scurtate vizual, păstrând numele accesibil complet și țintele de 48 CSS px Web sau 48 dp native. Tabul schimbă numai ramura. Fiecare ramură păstrează cursorul în dialog; închiderea revine la sursa neschimbată. HintPreviewDialog are trei ID-uri stabile de ramură; încărcarea referinței respinge a patra linie înainte de proiecție.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: De la căutarea încheiată la ramura selectată
+    accDescr: Un lot MultiPV complet furnizează alternativele apropiate. Fiecare ramură își păstrează cursorul.
+    Batch["MultiPV complet"] -->|filtrează| Close["Scoruri apropiate"]
+    Close -->|oferă| Tabs["Maxim trei linii"]
+    Tabs -->|deschide| Replay["Cursorul ramurii"]
+```
 
-[HintSelectableLinesComponentTest](../../atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java) verifică pozițiile catalogului, redarea cu una/două/trei linii și negativul celei de-a patra. Componentele DOM Web verifică fiecare selector în RO/EN, cursoare, Înapoi/Înainte și o cerere de analiză încheiată. Nu certifică randarea pixelilor.
+<details>
+<summary><strong>Legendă — lot, selectori și revenire</strong></summary>
+
+- Web folosește ultimul lot exact și complet, la o singură adâncime încheiată. La întrerupere, păstrează acel lot și apoi filtrează alternativele apropiate.
+- Arată un singur rând de selectori pentru două sau trei linii. Trunchiază vizual etichetele lungi, păstrează numele accesibile complete și țintele de 48 px CSS pe Web sau 48 dp pe Android.
+- Schimbarea ramurii păstrează semimutările independente. Închiderea restabilește poziția sursă. Dialogul Android are trei ID-uri stabile, iar încărcarea referinței respinge o a patra linie.
+
+</details>
+
+<details>
+<summary><strong>Referințe — verificări ale selecției și redării</strong></summary>
+
+- [Broker Stockfish](../../web/src/main/web/stockfish-broker.mjs)
+- [HintSelectableLinesComponentTest](../../atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java)
+
+</details>
+
+Componentele DOM Web verifică fiecare selector RO/EN, cursoarele păstrate, Înapoi/Înainte și o singură cerere de analiză încheiată. Randarea are dovezi separate.
 
 ## Dovezi și actualizări
 

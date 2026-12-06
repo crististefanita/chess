@@ -4,6 +4,34 @@
 
 Instrumentarea Android verifică dimensiunea tablei sursă, accesul la comenzi și mutarea selectată în timpul redării. Alegeți proba în funcție de schimbare. Pentru modificări ale modelului porniți de la componentele de geometrie și cursor. [Contractul tablei](../../board/README.md#redare-la-dimensiunea-sursei) · [Strategia de testare](../README.md#alegerea-nivelului)
 
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Verificarea redării de la sursă la raport
+    accDescr: Fixture-ul verifică geometria sursei și cursorul. Proba de platformă păstrează rezultatul observat pentru Extent.
+    Source["Tablă măsurată"] -->|deschide| Replay["Redare și cursor"]
+    Replay -->|intră în| Probe["Probă pe dispozitiv"]
+    Probe -->|înregistrează| Receipt["Recepție și capturi"]
+    Receipt -->|leagă de rulare| Extent["Extent"]
+```
+
+<details>
+<summary><strong>Legendă — alegerea dovezii</strong></summary>
+
+- Componentele verifică geometria și cursorul cu intrări fixe.
+- Probele compactă, mărită și de rotație observă contracte diferite pe dispozitiv.
+- Publicatorul verifică recepția originală și leagă capturile de rularea exactă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — model și publicator</strong></summary>
+
+- [ReplayBoardLayout.java](../../../chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java)
+- [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+
+</details>
+
 | Verificare | Observație | Domeniu |
 |---|---|---|
 | Componente JVM | Geometrie, alegerea unei ramuri legale și restaurarea cursorului pe poziții fixe | `ReplayBoardLayoutTest` și `ReplayCheckpointTest` |
@@ -47,29 +75,18 @@ Extent leagă 12 aserțiuni originale și patru capturi de APK, commit, profilul
 
 ## Dimensiunea sursei și textul mărit
 
-Folosiți `run-android-sanity.ps1 -ReplayViewportOnly` din copia externă de build,
-cu registrul comun de rezervare și serverul/serialul ADB explicite. Construiți
-atât `:app:assembleSanity`, cât și `:app:assembleSanityAndroidTest`; compilarea
-aplicației singure nu verifică apelurile dialogurilor din instrumentare.
+Rulează `run-android-sanity.ps1 -ReplayViewportOnly` din copia externă de build. Folosește rezervarea comună a emulatorului și serverul și serialul ADB explicite. Construiește `:app:assembleSanity` și `:app:assembleSanityAndroidTest`.
 
-Faza focalizată deschide Linie calculată, indiciile din Tabla de analiză și
-Linia de mat în EN/RO, pe profiluri logice de 360 × 640, 740 × 420 și
-1280 × 900 dp: 720 × 1280 și 1480 × 840 pixeli nativi la 320 dpi, respectiv
-1920 × 1350 la 240 dpi, font 1.0. Profilul mare rămâne sub limita de lățime
-a emulatorului API 28; dimensiunile limitate tacit sunt respinse la preflight.
-Barele Android reduc fereastra utilă; aceste dimensiuni nu afirmă identitatea
-cu viewporturile CSS din Web. Folosiți profiluri Android calibrate prin densitate,
-fără a trata pixelii CSS din Web drept pixeli fizici ai dispozitivului.
-Runnerul restaurează dimensiunea, densitatea și fontul în `finally` și
-eliberează propria rezervare. Pachetul izolat păstrează aplicația obișnuită.
+| Dimensiune logică | Pixeli de afișare | Densitate |
+|---|---|---|
+| 360 × 640 dp | 720 × 1280 px | 320 dpi |
+| 740 × 420 dp | 1480 × 840 px | 320 dpi |
+| 1280 × 900 dp | 1920 × 1350 px | 240 dpi |
 
-Fiecare execuție cere douăzeci de verificări ordonate: latura sursei, toate
-liniile tablei, comenzile fixe de 48 dp, Înainte/Înapoi, o variantă calculată
-și una teoretică reale și revenirea. `ReplayViewportFixture` este comun cu
-testul JVM care verifică două alternative calculate legale. Proba așteaptă
-indiciul activ și evaluarea finalizată, independent de afișarea istoricului
-ca mutare unică sau listă. Nu injectați o variantă suplimentară în interfață
-pentru a face proba de navigare să treacă.
+- **Profil.** Rulează Linie calculată, indiciile din Tabla de analiză și Linia de mat în EN și RO, cu font 1.0. Profilul lat încape în limita API 28. Limitarea tacită a dimensiunilor respinge proba.
+- **Geometrie.** Barele Android reduc fereastra utilă. Compară cu viewport-urile CSS folosind dp măsurați și densitatea afișajului.
+- **Douăzeci de verificări ordonate.** Verifică latura sursei, toate rândurile tablei, comenzile fixe de 48 dp, Înainte/Înapoi, o ramură calculată și una teoretică reală, apoi revenirea. `ReplayViewportFixture` împarte cu componenta JVM cele două alternative calculate legale. Așteaptă indiciul activ și scorul finalizat cu setul natural de variante.
+- **Restaurare.** Runnerul restabilește dimensiunea, densitatea și fontul în `finally` și eliberează rezervarea. Pachetul izolat păstrează aplicația obișnuită.
 
 Publicați din checkoutul extern complet, cu `<run>` egal cu directorul
 afișat de runner:
