@@ -2,47 +2,58 @@
 
 ## Pe scurt
 
-Folosește acest ghid pentru meniul principal, configurarea AI, comenzile, partidele salvate și analiza locală. [Indexul verificării Web](README.md) · [Comportamentul partidei](../docs/board/README.md#partidă-cu-calculatorul)
+De la meniul principal la partida cu AI sau locală, acest ghid urmărește comenzile, checkpointul și redeschiderea jocului. [Indexul verificării Web](README.md) · [Comportamentul partidei](../docs/board/README.md#partidă-cu-calculatorul)
 
 ## Meniul principal și piesele
 
-- **Joacă în browser** din README deschide meniul principal **Chess Lab**, inclusiv când există partide sau o analiză salvată. Grupurile urmează ordinea din APK.
-- **Partide salvate** apare când există partide active, iar **Partidă nouă cu calculatorul** deschide configurarea. Adresele explicite, cum sunt `#ai`, `#openings` și `#review`, deschid ecranul cerut.
-- **Profil** validează numele prin `PlayerProfile`, iar **Setări** păstrează limba în browser. [Matricea funcțiilor](parity.md#contracte-și-probe)
-
-- Ecranul principal se încheie cu Nume și Setări.
-- Importul și reluarea analizelor importate se află pe ecranul de analiză
-  `#review`. Analiza unei partide se redeschide din partida sau arhiva ei.
-
-- Partida locală, partida cu AI și Analiza partidei folosesc siluetele și detaliile comune din `ChessPieceArtwork`. Web primește contururile din worker și le desenează în coordonatele 48 × 48 din APK.
-- `ChessWebShellTest` verifică ordinea și textele RO/EN față de resursele Android, persistența simulată și reutilizarea SVG. Sanity-ul MCP deschide meniul și verifică toate cele șase tipuri de piese înaintea primei mutări.
-- [Strategia de testare](../docs/testing/README.md#partidă-și-istoric)
+- **Joacă în browser** deschide meniul Chess Lab în ordinea din APK chiar când există jocuri salvate. **Partide salvate** apare dacă există jocuri active. Adresele `#ai`, `#openings` și `#review` deschid direct ecranul cerut. [Importul și reluarea analizei](game-review.md#analiza-partidei)
+- **Nume** și **Setări** încheie meniul. `PlayerProfile` validează numele. Engleza este implicită, iar numele gol apare ca **You** sau **Tu**. Profilul și limba sunt separate de checkpointul partidei, care rămâne intact după editare și redeschidere.
+- `ChessPieceArtwork` livrează contururile comune prin worker, iar Web le desenează în grila 48 × 48 a APK-ului. `ChessWebShellTest` verifică ordinea, textele RO/EN față de Android, stocarea, istoricul, URL-ul și reutilizarea SVG. Sanity-ul MCP verifică toate cele șase tipuri de piese înainte de prima mutare. [Matricea funcțiilor](parity.md#contracte-și-probe) · [Strategia de testare](../docs/testing/README.md#partidă-și-istoric)
 
 ## Partida cu AI
 
-Culoarea, dificultatea și automatizarea aparțin slotului salvat. Schimbarea numelui, a limbii sau a orientării tablei păstrează poziția curentă.
+**Partidă nouă cu calculatorul** oferă Alb, Negru sau Aleatoriu și adversarii Native Basic, Advanced, Hard sau **Stockfish Lite**. Culoarea aleatorie se stabilește o dată. Stocarea folosește checkpointul v7 când trebuie păstrată alegerea Lite. Checkpointurile mai vechi se deschid cu Native.
 
-MatchCaptures furnizează rândurile de capturi de sus și de jos pentru semimutarea selectată și orientarea tablei. Ambele adaptoare folosesc aceleași siluete `ChessPieceArtwork` pe grila de 48 de unități. Web respectă desenarea capturilor din APK: numai silueta, aceeași umplere deschisă/închisă și același contur, iar pictograma are 82% din dimensiunea textului explicativ. Piesele repetate sunt grupate, avantajul material apare ca +N, iar rândurile goale rămân montate pentru ca replica AI sau navigarea în istoric să nu deplaseze tabla. Tabla folosește separat desenul detaliat al pieselor.
+`MatchOpponentName` alege un nume din lista comună, distinct de adversarii celorlalte partide AI active și independent de nivel. Checkpointul păstrează numele în liste, după reload și la continuare. Jocurile vechi își păstrează numele bazat pe nivel.
 
-`MatchOpponentName` furnizează ambelor adaptoare Alex, Mira sau Atlas pentru nivelurile Basic, Advanced și Hard. APK-ul și Web arată numele adversarului cu **AI + nivel** lângă piesele capturate de acesta și numele din profil lângă capturile omului. În ferestre compacte, ambele încap în rândul rezervat; în ferestre largi, numele stă deasupra capturilor. Când bara de evaluare este vizibilă, conținutul locului urmează aceeași deplasare a coloanei tablei. Rândurile rămân montate la întoarcerea tablei, navigarea în istoric și reîncărcare, astfel încât conținutul lor nu schimbă poziția tablei pătrate. Numele lungi sunt prescurtate doar vizual și rămân complete în eticheta accesibilă și în titlu.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Joacă și salvează tura AI
+    accDescr: După salvarea mutării, browserul poate programa replica. Verificarea reviziei și salvarea preced afișarea replicii.
+    Move["Mutare legală"] -->|salvează| State["Checkpoint"]
+    State -->|programează| Wait["Pauză 650 ms"]
+    Wait -->|cere replica| Search["Motor adversar"]
+    Search -->|propune| Validate["Verificare tură"]
+    Validate -->|salvează| Reply["Replică afișată"]
+```
 
 <details>
-<summary><strong>Configurare, preferințe locale și probă de reîncărcare</strong></summary>
+<summary><strong>Legendă — programare și commit</strong></summary>
 
-- **Partidă nouă cu calculatorul** deschide aceleași opțiuni ca pe Android, Alb, Negru sau Aleatoriu, și nivelurile Basic, Advanced și Hard. Workerul alege culoarea aleatorie o singură dată la crearea jocului și păstrează culoarea rezultată și nivelul în checkpoint.
-- Browserul salvează tura curentă înainte de a afișa mutarea și programează căutarea după pauza de 650 ms când replicile automate sunt active. După reîncărcare, poziția și automatizarea salvată decid dacă urmează o replică AI.
-- Workerul respinge reviziile expirate, iar o replică deja salvată lasă jucătorul la mutare.
+- Numai o tură curentă cu răspuns automat poate programa replica. Workerul verifică legalitatea și revizia, iar browserul salvează noul checkpoint înainte de afișare.
+- Reîncărcarea în tura AI reia o singură cerere când automatizarea este activă. O replică deja salvată lasă omul la mutare. O eroare permite reîncercarea turei.
 
-- Din **Opțiunile partidei**, **Întoarce tabla** (**Flip board**) schimbă perspectiva la aceeași poziție, inclusiv în istoric. O partidă în desfășurare păstrează orientarea în slotul ei și o restabilește la redeschidere.
-- În previzualizarea unei partide arhivate, **Continuă de aici** transmite orientarea afișată noului slot. Arhiva își păstrează orientarea salvată.
-- [Verificarea orientării](../docs/testing/README.md#orientarea-tablei-în-partidă)
+</details>
 
-- Din meniul principal, schimbați limba în **Setări** și numele afișat în **Nume**. După salvarea limbii se redeschide același meniu, inclusiv când browserul păstrează o analiză.
-- Reveniți în meniul principal pentru a modifica **Nume** sau **Setări**, apoi redeschideți partida salvată. Browserul păstrează profilul separat, astfel încât checkpointul partidei este conservat.
-- Limba implicită este engleza, iar un nume gol afișează **You** sau **Tu**, în funcție de limbă. `ChessWebShellTest` verifică reîncărcarea cu stocare, istoric și adresă simulate.
-- [Strategia de testare](../docs/testing/README.md)
+<details>
+<summary><strong>Referințe — tură și probe</strong></summary>
 
-Cu `$site`, `$edge` și un dosar `$evidence` nou în TMP:
+- [Coordonatorul Web](src/main/web/game-review.mjs) · [Workerul Web](src/main/web/engine-worker.mjs)
+- [Politica adversarului](stockfish.md#mutarea-adversarului) · [Verificarea orientării](../docs/testing/README.md#orientarea-tablei-în-partidă)
+
+</details>
+
+- **Capturi.** `MatchCaptures` urmează semimutarea și orientarea, grupează piesele și arată avansul de material ca **+N**. Pictograma folosește silueta comună, umplerea și conturul APK, la 82% din textul explicației. Tabla folosește piesele detaliate.
+- **Locuri.** Numele din profil și adversarul cu **AI + nivel** apar lângă capturi pe compact și deasupra lor în ferestre largi. Rândurile rămân montate chiar și goale, aliniate cu tabla când se afișează bara. Numele lung rămâne complet în eticheta accesibilă și în titlu.
+- **Orientare.** **Întoarce tabla** afișează aceeași poziție din partea opusă, inclusiv în istoric. Slotul activ o reține la redeschidere.
+
+Probele de browser folosesc buildul `$site`, executabilul `$edge` și câte un director `$evidence` nou în afara site-ului. Pentru probele publice care au flag dedicat, adaugă URL-ul din README ca ultim argument Node. [Strategia de testare](../docs/testing/README.md)
+
+Driverul verifică fișierele servite sub `/chess/`, reîncarcă în tura AI și confirmă mutarea prin JVM. După schimbarea numelui și limbii, checkpointul rămâne identic. Extent include capturile. Pentru destinația publică, folosește `-Dchess.web.bot.public=true`. [Proba Android](../docs/testing/README.md#partidă-și-istoric)
+
+<details>
+<summary><strong>Probă de reîncărcare și Extent</strong></summary>
 
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --ai $evidence $edge
@@ -50,79 +61,88 @@ $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bundle=$site" "-Dchess.web.bot.receipt=$receipt"
 ```
 
-- Proba pornește browserul sub `/chess/`, reîncarcă în tura calculatorului și verifică mutarea cu JVM. Schimbă apoi numele și limba, reîncarcă și confirmă că partida are același checkpoint.
-- Raportul încorporează capturile. Pentru verificarea destinației publice, treceți URL-ul din README ca ultim argument al comenzii Node și adăugați `-Dchess.web.bot.public=true` la publicarea Extent.
-- Driverul verifică fișierele servite înaintea probei Edge. [Proba Android](../docs/testing/README.md#partidă-și-istoric)
-
 </details>
 
 ## Controlul replicilor AI
 
-- La poziția curentă a unei partide cu AI, debifează **Lasă AI-ul să mute** ca să poți juca și pentru culoarea calculatorului. Bifa este inactivă la navigarea în istoric.
-- Alegerea se salvează în același slot și se aplică la redeschidere. Browserul calculează replica separat de salvarea ei.
-- Dezactivarea anulează replica programată sau calculul aflat în curs. Reactivarea la tura AI cere o singură replică, salvată numai la revizia curentă.
-
-- Tipul partidei, automatizarea curentă și marcajul pentru mutări jucate manual de partea AI sunt câmpuri distincte. O mutare legală jucată pentru calculator marchează partida ca neeligibilă pentru estimarea Elo.
-- Comutarea și reluarea automatizării păstrează identitatea și eligibilitatea. Analiza partidei poate analiza partida și permite o continuare cu replici automate din arhiva unei partide cu AI, păstrând marcajul folosit pentru estimarea Elo.
-- Bibliotecile vechi păstrează clasificarea folosită de versiunea care le-a salvat. [Probele comune JVM și TeaVM](../docs/testing/README.md#controlul-replicilor-ai)
+- Debifează **Lasă AI-ul să mute** la poziția curentă pentru a juca ambele culori. În istoric bifa este inactivă. Dezactivarea oprește programarea sau calculul curent. Reactivarea în tura AI cere o singură replică, legată de revizia curentă.
+- Tipul partidei, automatizarea și intervenția manuală de partea AI sunt câmpuri separate. O mutare legală jucată pentru AI face partida neeligibilă pentru Elo. Comutarea opțiunii și continuarea păstrează marcajul și identitatea. Bibliotecile vechi își păstrează clasificarea. [Probele comune JVM și TeaVM](../docs/testing/README.md#controlul-replicilor-ai)
 
 ## Analiza în partida cu AI
 
-- În configurarea unei partide noi, bifează opțiunea de analiză pentru a afișa bara de evaluare și indiciile în joc. Inițial bifa este oprită.
-- Alegerea aparține slotului și se păstrează la redeschidere. În orice partidă poți studia poziția separat și muta ambele culori în **Tablă de analiză** din opțiunile partidei.
+- Opțiunea de analiză pornește debifată și se păstrează în slot. Bara ocupă înălțimea tablei din stânga, scorul albului apare deasupra istoricului, iar becul stă lângă săgeți. Culorile barei urmăresc orientarea tablei.
+- Workerul calculează separat. Cache-ul de 64 de poziții păstrează rezultate complete pentru checkpointul neschimbat. Revenirea la o poziție memorată resetează cursorul indiciului. O poziție schimbată invalidează rezultatul în curs. Reload pornește cu memoria de analiză goală.
 
-- Bara ocupă toată înălțimea laturii stângi a tablei. Scorul apare deasupra istoricului, iar becul stă lângă săgeți, inclusiv la poziția de start.
-- Culoarea din bară urmează orientarea tablei și scorul folosește perspectiva albului. Istoricul reutilizează evaluarea completă pentru o semimutare deja analizată; o poziție nouă se calculează o singură dată.
-- Se păstrează în memorie doar analizele complete, cu dovadă, într-un cache limitat la 64 de poziții pentru partida neschimbată. Schimbarea identificatorului partidei îl golește, iar revenirea la o poziție memorată resetează cursorul becului. Reîncărcarea aplicației pornește cu un cache gol.
-- La poziția finală, rezultatul oferă aceeași acțiune **📊 Analiza partidei** ca APK-ul. Acțiunea apare doar la final; navigarea la o semimutare anterioară arată starea poziției fără această acțiune.
-
-- Becul eliberează selecția curentă și arată mutarea recomandată. Butonul sugestiei deschide linia pe tabla de previzualizare, unde săgețile parcurg mutările fără să modifice partida.
-- **Linie calculată**, **Linia de mat** și previzualizările din Tabla de analiză preiau latura tablei vizibile înainte de deschidere. Pașii și schimbările de variantă păstrează pătratul; redeschiderea măsoară sursa din nou. Rânduri fixe pentru antet și navigare încadrează tabla. Explicația se derulează în spațiul rămas, fără suprapuneri sau derularea întregului dialog.
-- Închiderea revine la semimutarea din istoric, iar redeschiderea slotului revine la capătul partidei cu indiciul ascuns. Tabla de analiză oferă și teoria deschiderilor.
-- La poziția curentă, atingerea destinației marcate joacă indiciul legal când selecția tablei este liberă. Browserul calculează analiza într-un worker separat.
-- Schimbarea poziției sau ieșirea din partidă invalidează rezultatul anterior. [Probele de componentă și interfață](../docs/testing/README.md#analiza-în-partida-cu-ai)
+- Becul eliberează selecția și arată mutarea recomandată. La poziția curentă, atingerea destinației joacă indiciul legal dacă nu există o piesă selectată. **Linie calculată** și **Linia de mat** păstrează latura tablei sursă, cu antet și navigare fixe și explicația derulabilă separat. Închiderea revine la poziția din istoric. Redeschiderea slotului revine la ultima mutare cu indiciul ascuns. [Probele de componentă și interfață](../docs/testing/README.md#analiza-în-partida-cu-ai)
+- **📊 Analiza partidei** apare lângă rezultatul final la ultima poziție. Din meniu este disponibilă și în timpul jocului când analiza este activă și există mutări. [Calculul pe mutare și reluarea raportului](game-review.md#reluarea-analizei-unei-partide-arhivate)
 
 ## Opțiunile partidei cu AI
 
-Meniul partidei cu AI folosește aceeași proiecție a comenzilor ca Android. Verificați rezultatele comune înainte de a proba navigarea platformei.
-
-- Numele și configurarea unei partide noi se accesează din meniul principal.
-  Zona de sub tabla unei partide AI active conține comenzile și analiza partidei.
-- Meniurile cu trei linii se deschid lângă buton. Poziționarea comună folosește
-  fereastra vizibilă, deschide deasupra când este nevoie și derulează intern listele lungi.
-  Escape și apăsarea în exterior închid panoul, cu revenirea focusului la cerere.
-
-<details>
-<summary><strong>Comenzi cu mock, trasee de browser și Extent</strong></summary>
-
-- Meniul urmează `MatchControls` din APK. **Tablă de analiză** pornește la poziția afișată, iar **Analiza partidei** este disponibilă la încheiere și în timpul jocului dacă opțiunea **Analiză AI pentru o partidă nouă** a fost bifată și există mutări. În istoric rămân acțiunile de navigare. Remiza acceptată și renunțarea confirmată păstrează același ID în arhivă. Dacă AI-ul refuză oferta, partida continuă din aceeași poziție.
-
-- Comanda **Tablă de analiză** dintr-o partidă activă sau încheiată folosește `AnalysisEntry`. Studiul pornește de la semimutarea afișată și păstrează orientarea.
-- **Înapoi** revine la aceeași partidă, cu selecția și focusul restaurate. Studiul contextual are marcaj propriu pe durata vizitei, iar reîncărcarea adresei deschide studiul independent.
-- [Cazurile comune JVM și Web](../docs/testing/README.md#tabla-de-analiză-dintr-o-partidă)
-
-</details>
+- Meniul folosește `MatchControls` din APK. Se deschide lângă buton, poate urca și derulează intern. Escape sau apăsarea în exterior închid panoul, cu restaurarea focusului conform comenzii. În istoric rămân acțiunile de navigare.
+- O remiză acceptată sau o renunțare confirmată trimite același ID în arhivă. Dacă AI refuză remiza, jocul rămâne la poziția curentă.
+- **Tablă de analiză** folosește `AnalysisEntry` la poziția afișată și păstrează orientarea. Poți analiza ambele culori și consulta teoria deschiderilor. **Înapoi** restaurează selecția și focusul. Vizita contextuală are marcaj propriu, iar reîncărcarea URL-ului deschide studiul independent. [Cazuri comune JVM și Web](../docs/testing/README.md#tabla-de-analiză-dintr-o-partidă)
 
 ## Partide salvate și încheiate
 
-Listele separă sloturile active de rezultatele arhivate. Semimutarea afișată și continuarea depind de lista din care s-a deschis partida.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Salvează mutarea și reia checkpointul
+    accDescr: Biblioteca locală separă jocul activ de rezultat. La redeschidere, workerul reface poziția din checkpoint.
+    Engine["Stare validată"] -->|scrie| Store["Bibliotecă locală"]
+    Store -->|ține active| Active["Partide salvate"]
+    Store -->|ține rezultate| Archive["Partide încheiate"]
+    Active -->|încarcă| Restore["Checkpoint"]
+    Archive -->|deschide| History["Istoric arhivat"]
+```
 
 <details>
-<summary><strong>Stocare, istoric și dovezi în browser</strong></summary>
+<summary><strong>Legendă — biblioteca și redeschiderea</strong></summary>
 
-- **Partide salvate** arată numai partidele în desfășurare. **Partide încheiate** arată numai rezultatele arhivate.
-- Ambele liste folosesc `MatchStore` și păstrează cel mult zece intrări fiecare, ordonate de la cea mai nouă. Interfața afișează data, numărul de semimutări și profilul.
-- La o partidă cu AI, rezultatul este din perspectiva jucătorului.
+- Browserul scrie o singură înregistrare locală versionată. La prima rulare, migrează împreună partidele locale și AI din vechiul format.
+- Listele folosesc `MatchStore` și păstrează până la zece intrări fiecare, cu cele mai noi primele. Rândul arată data, semimutările, profilul și, pentru AI, adversarul cu nivelul său. Rezultatul este din perspectiva jucătorului.
+- La redeschiderea unui slot activ, checkpointul reface mutările legale, tura, orientarea și opțiunile salvate. Schimbarea partidei sau a poziției invalidează comenzile din revizia precedentă.
 
-- Săgețile tablei schimbă poziția afișată. **Continuă de aici** cere confirmarea și păstrează mutările până la poziția selectată.
-- Pentru o partidă activă rescrie slotul curent. Din arhivă pornește o partidă separată într-un slot liber sau reutilizabil, cu sursa păstrată.
-- Dacă toate sloturile sunt active, utilizatorul rămâne la poziția selectată. Într-o partidă cu AI, confirmarea poate lăsa replica automată activă sau poate trece la control manual.
+</details>
 
-- Browserul păstrează biblioteca într-o singură înregistrare locală versionată. La prima deschidere, salvează împreună partidele locale și AI din versiunea Web anterioară.
-- La deschiderile ulterioare citește biblioteca salvată. Schimbarea partidei sau a poziției din istoric invalidează comenzile din revizia precedentă.
-- [Matricea APK–Web](parity.md#contracte-și-probe)
+<details>
+<summary><strong>Referințe — stocare și afișare</strong></summary>
 
-Cu `$site`, `$edge` și un dosar `$evidence` nou în TMP:
+- [Stocarea comună](../chess-core/src/main/java/ro/atf/chess/MatchStore.java) · [Matricea APK–Web](parity.md#contracte-și-probe)
+- [Probe de componentă și publicare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
+
+</details>
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Continuă jocul de la o semimutare aleasă
+    accDescr: Confirmarea păstrează prefixul de mutări și îl scrie în slotul curent sau într-un slot separat când sursa este arhivă.
+    Board["Istoric pe tablă"] -->|selectează| Ply["Semimutare"]
+    Ply -->|confirmă| Route["Originea partidei"]
+    Route -->|activă| Same["Slot curent"]
+    Route -->|arhivată| New["Slot separat"]
+```
+
+<details>
+<summary><strong>Legendă — continuarea jocului</strong></summary>
+
+- **Continuă de aici** păstrează prefixul prin poziția aleasă. Într-un joc activ rescrie slotul lui. Din tabla arhivei cere un slot liber sau reutilizabil și păstrează sursa. Dacă toate sloturile sunt active, tabla rămâne la poziția aleasă.
+- La AI, confirmarea permite răspuns automat sau manual. Continuarea din arhivă preia orientarea afișată în noul slot și păstrează orientarea salvată a arhivei.
+
+</details>
+
+<details>
+<summary><strong>Referințe — regăsire și continuare</strong></summary>
+
+- [Proiecția sloturilor](../atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java) · [Continuarea dintr-un raport salvat](game-review.md#continuarea-din-analiza-partidei)
+
+</details>
+
+`ChessWebLedgerPublication` publică recepția celor două liste. Pentru destinația publică, folosește `-Dchess.web.ledger.public=true`.
+
+<details>
+<summary><strong>Probă pentru biblioteca locală</strong></summary>
 
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --ledger $evidence $edge
@@ -130,9 +150,12 @@ $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebLedgerPublication' "-Dchess.web.bundle=$site" "-Dchess.web.ledger.receipt=$receipt"
 ```
 
-Pentru destinația publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.ledger.public=true` la publicarea Extent.
+</details>
 
-Proba scurtă `ChessWebMatchListPlaywrightE2e` rulează site-ul împachetat într-un browser Chromium real. Migrează o partidă locală și una cu AI, verifică ambele liste, încheie partida locală, reîncarcă tabla arhivată și verifică geometria și istoricul tablei de analiză. Raportul Extent include imaginile, acțiunile de clic, aserțiunile punctuale, commitul sursă, versiunea browserului și amprenta pachetului. `ChessWebMatchListPresentationTest` verifică toate nivelurile AI în RO și EN fără browser; `MatchListsProjectionTest` acoperă ambele limite de zece intrări. Transmiteți probei Playwright o cale nouă pentru raport, site-ul împachetat, executabilul Chromium și commitul sursă complet. [Strategia de testare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
+`ChessWebMatchListPresentationTest` verifică nivelurile AI în RO și EN. Proba `ChessWebMatchListPlaywrightE2e` migrează câte o partidă locală și AI, validează listele, încheie partida locală și verifică arhiva, reîncărcarea și geometria tablei de analiză. Extent include imagini, clicuri, aserțiuni, commit, versiunea Chromium și amprenta buildului. Setează `$sourceCommit` la SHA-ul complet și `$extent` la o cale nouă.
+
+<details>
+<summary><strong>Probă Playwright pentru liste</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.web.bundle=$site" "-Dchess.web.playwright.browser=$edge" "-Dchess.web.playwright.source=$sourceCommit" "-Dchess.web.playwright.extent=$extent"
@@ -142,18 +165,14 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 
 ## Partida locală și o analiză nouă
 
-- **Partidă locală** permite mutările ambelor culori și oferă alegerea piesei la promovare. Workerul validează fiecare mutare.
-- Pagina salvează checkpointul canonic înainte de a afișa poziția rezultată. Reîncărcarea pornește un worker nou și reface istoricul, culoarea la mutare și mutările legale din checkpoint.
-- [Matricea funcțiilor](parity.md#contracte-și-probe)
+**Partidă locală** permite mutările ambelor culori și selectarea piesei la promovare. Workerul validează mutările, iar pagina salvează checkpointul înainte să afișeze mutarea. Reload reface istoricul și tura din checkpoint. [Matricea funcțiilor](parity.md#contracte-și-probe)
 
-- **Analizează partida** capturează checkpointul confirmat și calculează raportul cu `GameReview.analyzeLine`, la bugetul din `game-review.yaml`. Un worker dedicat emite progresul pe semimutare.
-- **Anulează** oprește workerul de calcul, iar partida se poate continua din același checkpoint. Pagina acceptă analiza completă când partida corespunde încă instantaneului analizat.
-- Raportul pentru jocul local rămâne fără estimare Elo. [Politica analizei](../docs/board/game-review.md#evaluarea-unei-semimutări)
+**Analizează partida** capturează checkpointul confirmat și afișează progresul pe semimutare de la Stockfish Lite. **Anulează** oprește workerul de calcul, iar jocul poate continua. Pagina acceptă rezultatul pentru același checkpoint. Raportul local este pozițional, fără estimare Elo. [Politica analizei](../docs/board/game-review.md#evaluarea-unei-semimutări)
 
-Cu `$site` din build, `$edge` la executabilul Edge și un dosar `$evidence` nou în TMP, rulați partida prin interfață și publicați recepția. Extent verifică reluarea, analiza nouă și capturile legate de pachetul testat. [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+Proba `--active` verifică reluarea, analiza nouă și capturile legate de build în Extent. [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 
 <details>
-<summary><strong>Rulează analiza proaspătă în partida activă</strong></summary>
+<summary><strong>Probă pentru analiza din partida activă</strong></summary>
 
 ```powershell
 node ./web/tests/publication/browser-game-review.mjs $site --active $evidence $edge
