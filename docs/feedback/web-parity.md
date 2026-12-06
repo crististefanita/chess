@@ -109,7 +109,3 @@ Verify the last option, keyboard dismissal, focus return and the preserved sourc
 ## Cached replay source labels
 
 **P2 · Native rendered provenance.** The signed distribution APK contains the EN/RO Stockfish summary and score resources. A native visual pass is parked until an emulator run is authorized. The compact Web pass observed the live Stockfish 19 Lite label and the unchanged board in both languages. The cached reference and local estimate remain covered by the [audited opening component](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Score sources](../board/analysis-sources.md)
-
-## Source-sized opening replay frame
-
-**P2 · Keep lesson controls in view after replay and reload.** On the published Web app at the default 1280 × 720 CSS viewport, the lesson resumes at the same ply in EN and RO. In EN the control row starts at y = 728 after reload, outside the viewport. Returning from the recommendation via keyboard leaves 36.8 CSS px of page scroll. Keep the lesson controls visible and restore focus without moving the page at this size. Preserve the source-sized board and the three 48 px replay tabs. Check component layout and focus handling, then confirm in both languages. [Layout contract](../board/openings.md#replay-window-sizing)

@@ -92,6 +92,8 @@ The learner can replay Nf3 from the restored prefix
 
 ## Replay window sizing
 
+Wide Web lessons share a row for the explanation and recommendation. Lesson hint, AI and best-move controls keep their own 48 px row. At 1280 × 720, compare the square and lesson ply before replay, after returning by keyboard and after reload. The controls fit without page scrolling. Focus returns to the recommendation when the dialog closes. [Web geometry](../../web/verification.md#shared-board-geometry)
+
 The recommendation dialog captures the source board width before opening, through the shared rememberBoardSize adapter. Its frame adds only padding and borders to that square, bounded by the current viewport and the common Analysis-board limit. The fixed information-dialog width no longer shrinks this replay. Tab changes and Next/Previous reuse the captured size; reopening captures the current source again.
 
 When two or three hint choices are available, their buttons share one row and divide the replay width evenly. The text stays on one line and may truncate only when the viewport is narrower than the label; the control remains at least 48 px high. This replay-only rule does not change wrapping in other line collections. A comparison action appears below the board only for a verified move and ply in an available branch. Live lines without tactical evidence still keep their navigation and selected tab.
