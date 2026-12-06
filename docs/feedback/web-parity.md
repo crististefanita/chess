@@ -16,8 +16,6 @@ Registrul urmărește diferențele rămase între APK și Web.
 
 Transportul bazat pe revizii și colectarea dovezilor din browser aparțin contractului Web Chess. Calificați schimbările în componentele responsabile cu revizia cererii și dovada originală din raport. Raportați la ATF J0 o lacună reutilizabilă cu proba eșuată și coordonata exactă a bibliotecii. [Testarea Chess](../testing/README.md)
 
-**P2 · Runnerul componentei Pages.** Cele șase cazuri directe Node pentru politica de deploy trec. Integrarea JUnit depășește limita de 30 de secunde în rulările Windows observate, inclusiv la reluarea izolată. Pe aceeași sursă, măsoară separat lansarea și execuția și importă în Extent toate aserțiunile TAP originale în limita existentă. Păstrează verdictul separat de livrarea live Pages. [Componenta JUnit](../../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Cazurile Node](../../web/tests/publication/pages-deployment.test.mjs)
-
 ## WEB-01 · Motor și contract de aplicație
 
 **P1 · Responsabil Chess.** `ChessActivity` încă deține meniurile, istoricul, salvarea și replicile întârziate; `WebChessGame` consumă deja `ChessGameSession`. Extrage deciziile comune de reluare, anulare și rezultat întârziat din `ChessActivity` și `AnalysisActivity` într-un responsabil testat JVM, păstrând navigarea și politica persistenței. [Motor și proiecție](../testing/README.md#motor-și-proiecție)
@@ -113,7 +111,7 @@ Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului ș
 
 ## Etichetele surselor în redarea memorată
 
-**P2 · Proveniența explicită a estimării.** Scorul și PV-urile deschiderii memorate sunt măsurători Stockfish 19. HintPreview afișează și o estimare statică nativă între prima și ultima tablă; această valoare nu este delta prefixului consemnată de Stockfish. [Harta surselor](../board/analysis-sources.md) deține acum distincția. Etichetele redării trebuie să identifice estimarea statică nativă și producătorul referinței, fără confundarea perspectivelor. Închideți cu negative de componentă pentru surse inversate și etichete observate pereche.
+**P2 · Proveniență randată.** Componenta Web verifică producătorul Stockfish 19 și eticheta separată a estimării native, inclusiv cu Negrul la mutare în EN și RO. Redarea calculată pe Android folosește observația externă Stockfish Lite. Confirmă etichetele aplicabile în browser compact și pe APK semnat, cu identitatea sursei originale. [Sursele scorurilor](../board/analysis-sources.md)
 
 Captura anterioară Browser MCP a arătat cele trei selectoare de indiciu pe două rânduri în fereastra compactă. Redarea limitează acum la un singur rând doar aceste selectoare: controale egale, etichete pe o linie și înălțimea existentă de 48 px. Contractul de componentă verifică lățimile sursă 288, 344, 468 și 592 px; celelalte colecții de linii își păstrează împachetarea. Confirmarea în pixeli prin Browser MCP rămâne deschisă; la fel recepția APK pereche și etichetele RO/EN la text mărit.
 

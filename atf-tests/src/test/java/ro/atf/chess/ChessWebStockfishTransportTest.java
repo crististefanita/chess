@@ -58,9 +58,9 @@ class ChessWebStockfishTransportTest {
 
     @Test void refusesForeignEmptyAndReplacedReceipts(Checks c) throws Exception {
         String row = "# ATF_ASSERT {\"schema\":1,\"runId\":\"run\",\"case\":\"fixture\",\"index\":1,\"name\":\"comparison\",\"location\":\"fixture.test.mjs:4\",\"expected\":\"a\\#b\",\"actual\":\"a\\#b\",\"passed\":true}";
-        String good = "ok 1 - fixture\n" + row;
+        String good = "ok 1 - fixture\n" + row + "\n1..1\n";
         c.same("TAP hash escaping is decoded once", "a#b", NodeTapReceipt.read(good, "run", Set.of("fixture")).get(0).get("actual").asText());
-        for (String bad : List.of("ok 1 - fixture", good.replace("\"run\"", "\"other\""), good + "\n" + row,
+        for (String bad : List.of("ok 1 - fixture", good.replace("\"run\"", "\"other\""), good.replace("\n1..1\n", "\n" + row + "\n1..1\n"),
                 good.replace("\"index\":1", "\"index\":2"), good.replace("\"passed\":true", "\"passed\":\"true\"")))
             c.rejects("No zero-assertion or substituted green receipt", IllegalArgumentException.class, () -> NodeTapReceipt.read(bad, "run", Set.of("fixture")));
         var falseRow = NodeTapReceipt.read(good.replace("\"passed\":true", "\"passed\":false"), "run", Set.of("fixture")).get(0);

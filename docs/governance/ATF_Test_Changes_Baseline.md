@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-GOVKIT-TABLE-FIT-PIN</strong></summary>
+<summary><strong>CHESS-OPENING-PROVENANCE</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-GOVKIT-TABLE-FIT-PIN
-    base: "7fcab660e5551f66e18c7ab7a06a89facc9e7bdb"
-    from: pom.xml
-    replacement: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
-    test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
-    contract: "Verifică versiunea fixată și domeniul utilizării în teste și în instrumentele de publicare. Respinge POM-ul și arhiva încărcată dacă au identități diferite."
+  - id: CHESS-OPENING-PROVENANCE
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Păstrează inventarul complet al controllerului de Deschideri și importă aserțiunile EN/RO care disting delta pentru Alb de estimarea nativă pentru Negru."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-PUZZLE-PUBLICATION-TABLE</strong></summary>
+<summary><strong>CHESS-NODE-EXECUTABLE-REGRESSION</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-PUZZLE-PUBLICATION-TABLE
-    base: "7fcab660e5551f66e18c7ab7a06a89facc9e7bdb"
-    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
-    test: ro.atf.chess.HardDocumentationTest#puzzlePublicationKeepsVerdictsCompactAndSelectorsOutsideTheTable
-    contract: "Verifică lungimea vizibilă prin regula comună, păstrează cele două coloane și ambii selectori executabili în afara tabelului."
+  - id: CHESS-NODE-EXECUTABLE-REGRESSION
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Verifică o cale de executabil cu spații, păstrând valorile implicite ale comenzii și mediului."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-RAG-PUZZLE-LEAGUE-HEADINGS</strong></summary>
+<summary><strong>CHESS-NODE-EXECUTABLE</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-RAG-PUZZLE-LEAGUE-HEADINGS
-    base: "9c0888e3d0f93429ccb22e9169e4fc1549d1e9ec"
-    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
-    test: ro.atf.chess.HardRagGovernanceTest#puzzleAndLeagueChangesCiteNestedAiHeadings
-    contract: "Verifică dacă intrările pentru probleme, ligă și ancoră citează titlurile localizate exacte, la nivelurile stabilite în ghid."
+  - id: CHESS-NODE-EXECUTABLE
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRun.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Păstrează executabilul Node implicit și transmite calea explicită ca un singur argument, împreună cu scripturile ordonate și identitatea TAP originală."
     allowDelete: false
 ```
 

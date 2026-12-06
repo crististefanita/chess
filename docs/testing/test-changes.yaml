@@ -3673,3 +3673,51 @@ testChanges:
     test: ro.atf.chess.PlatformLibraryProvenanceTest#governanceKitIsTestScopedAndRejectsMismatchedPublication
     contract: "Verifică versiunea fixată și domeniul utilizării în teste și în instrumentele de publicare. Respinge POM-ul și arhiva încărcată dacă au identități diferite."
     allowDelete: false
+
+  - id: CHESS-TAP-COMPLETE
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java
+    test: ro.atf.chess.audit.node.NodeTapReceiptTest#rejectsIncompleteOrContradictoryTapVerdicts
+    contract: "Acceptă doar un plan TAP nativ complet, cu un singur verdict reușit pentru fiecare caz declarat și aserțiunile originale."
+    allowDelete: false
+
+  - id: CHESS-TAP-COMPLETE-REGRESSION
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceiptTest.java
+    test: ro.atf.chess.audit.node.NodeTapReceiptTest#rejectsIncompleteOrContradictoryTapVerdicts
+    contract: "Respinge verdicte trunchiate, contradictorii sau repetate, inclusiv abandonul după ultimul caz reușit."
+    allowDelete: false
+
+  - id: CHESS-TAP-STOCKFISH-PROOF
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#refusesForeignEmptyAndReplacedReceipts
+    contract: "Păstrează controalele Stockfish pentru recepții străine, goale sau duplicate în cadrul unui plan TAP complet."
+    allowDelete: false
+
+  - id: CHESS-NODE-EXECUTABLE
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRun.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Păstrează executabilul Node implicit și transmite calea explicită ca un singur argument, împreună cu scripturile ordonate și identitatea TAP originală."
+    allowDelete: false
+
+  - id: CHESS-NODE-EXECUTABLE-REGRESSION
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/audit/node/NodeComponentRunTest.java
+    test: ro.atf.chess.audit.node.NodeComponentRunTest#preparesOrderedScriptsAndPreservesTheOptionalBundleArgument
+    contract: "Verifică o cale de executabil cu spații, păstrând valorile implicite ale comenzii și mediului."
+    allowDelete: false
+
+  - id: CHESS-OPENING-PROVENANCE
+    base: "1a796570a8a897ae41b4c356815c8a7234a4c875"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
+    contract: "Păstrează inventarul complet al controllerului de Deschideri și importă aserțiunile EN/RO care disting delta pentru Alb de estimarea nativă pentru Negru."
+    allowDelete: false
