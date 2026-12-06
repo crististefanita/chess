@@ -115,6 +115,4 @@ Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului ș
 
 ## Chenarul redării raportat la sursă
 
-**P2 · Confirmare randată.** Limita fixă a dialogurilor informative nu mai guvernează redarea recomandării: aceasta preia tabla sursă, adaugă spațiere limitată și păstrează dimensiunea între taburi și săgeți. Cele 25 de cazuri ale controlerului trec, inclusiv patru lățimi sursă controlate pe limbă și izolarea de dialogurile explicative. [Contractul de layout](../board/openings.md#dimensiunea-ferestrei-de-redare)
-
-La 360 × 740 eticheta sursei a rămas vizibilă, iar tabla a rămas pătrată și fixă după schimbarea variantei și pasul următor, în EN și RO. Fereastra implicită și comparația dreptunghiurilor între sursă și redare rămân deschise. Înregistrează limitarea la fereastră și poziția lecției după închidere.
+**P2 · Confirmare la dimensiunea implicită.** Linkul din README servește pachetul Pages calificat. La 360 × 740 în EN și RO, tabla redării are aceeași dimensiune ca tabla sursă, cele trei opțiuni măsoară 48 CSS px, iar închiderea păstrează semimutarea lecției. În RO, lecția revine la aceeași semimutare și după reîncărcare. Repetați verificarea dimensiunii și a cursorului la fereastra implicită. [Contractul de layout](../board/openings.md#dimensiunea-ferestrei-de-redare)
