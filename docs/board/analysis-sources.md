@@ -2,9 +2,9 @@
 
 ## Required coaching contract
 
-The requested destination is **Stockfish Lite** for every calculated hint, evaluation bar, comparison and interim/final review, on Android, hosted Web and localhost. This applies in AI games, the manual board and openings. Opponent difficulty cannot weaken or replace the coaching provider. No missing result may silently select Native analysis. [Route matrix, incomplete work and delivery owner](../feedback/stockfish-web.md)
+Use **Stockfish Lite** for on-demand hints, the evaluation bar, comparisons and intermediate or final Game Review across Android and Web, including localhost. The selected opponent level and coaching provider are independent. If the result is missing, display the unavailable state and preserve the provider. [Implementation and acceptance](../feedback/stockfish-web.md)
 
-The following table describes the Lite candidate and the separate stored-reference paths. Catalog solutions and deterministic rule checking retain their provenance; any calculated explanatory coaching line still belongs to Stockfish. A longer PV is not a completed depth, an exhaustive proof or an Elo gain. [Measurement protocol](../testing/hard-ab-elo.md)
+Keep the provenance of stored opening measurements, catalog solutions and calculated coaching explicit. [Measurement protocol](../testing/hard-ab-elo.md)
 
 ## Scope
 
@@ -62,9 +62,34 @@ flowchart LR
 
 ## Selectable lines
 
-The agreed interface offers **at most three selectable lines**. Two or three alternatives show their selectors; one line needs no selector row. Web accepts only a complete exact MultiPV batch at one finished depth; if a deeper search is interrupted partway through, it retains the latest complete batch. It never combines ranks across depths. Close alternatives are filtered after that batch is selected, so the interface shows three when three meet the thresholds and fewer when the others are materially worse. When shown, all selectors stay in one row and share the available width; long labels truncate visually while retaining their full accessible name and a 48 CSS px Web or 48 dp native target height. A tab changes only the replay branch. Each branch keeps its own ply while the dialog is open, and closing returns to the unchanged source position. Native HintPreviewDialog has three stable branch IDs; reference loading rejects a fourth line before projection.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From a completed search to a replay branch
+    accDescr: One complete MultiPV batch supplies the close alternatives. The selected branch keeps its own cursor.
+    Batch["Complete MultiPV"] -->|filters| Close["Close scores"]
+    Close -->|offers| Tabs["Up to three lines"]
+    Tabs -->|opens| Replay["Branch cursor"]
+```
 
-[HintSelectableLinesComponentTest](../../atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java) checks real catalog frames, one/two/three-line fixtures and the fourth-line negative. The Web DOM component cases exercise every selector in RO/EN, preserved cursors, Back/Next and one completed analysis request. These components do not certify pixel rendering.
+<details>
+<summary><strong>Legend — batch, selectors and return</strong></summary>
+
+- Web uses the latest complete exact batch at one finished depth. On interruption it keeps that batch and then filters close alternatives.
+- Show a selector row for two or three lines. Keep one row with visual truncation, full accessible names and targets 48 CSS px on Web or 48 dp on Android.
+- Switching branches preserves independent plies. Closing restores the source position. The Android dialog has three stable branch IDs and the reference loader rejects a fourth line.
+
+</details>
+
+<details>
+<summary><strong>References — selection and replay checks</strong></summary>
+
+- [Stockfish broker](../../web/src/main/web/stockfish-broker.mjs)
+- [HintSelectableLinesComponentTest](../../atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java)
+
+</details>
+
+Web DOM components exercise each RO/EN selector, retained cursors, Back/Next and one completed analysis request. Rendering requires separate evidence.
 
 ## Evidence and updates
 

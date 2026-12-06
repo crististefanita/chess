@@ -4,6 +4,34 @@
 
 The Android instrumentation verifies that replay keeps the measured source board, usable controls and the selected move. Select the probe for the change. Start with the shared geometry and cursor tests for changes inside the model. [Board contract](../../board/README.md#source-sized-replay) · [Test strategy](../README.md#choosing-the-test-level)
 
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Replay verification from source to report
+    accDescr: The fixture checks the source geometry and the cursor. A platform probe records the actual result for Extent.
+    Source["Measured board"] -->|opens| Replay["Replay and cursor"]
+    Replay -->|exercises| Probe["Platform probe"]
+    Probe -->|records| Receipt["Receipt and captures"]
+    Receipt -->|binds| Extent["Extent"]
+```
+
+<details>
+<summary><strong>Legend — choose the evidence</strong></summary>
+
+- Components cover geometry and cursor behavior on fixed inputs.
+- The compact, enlarged and rotation probes each observe a different device contract.
+- The publisher checks the original receipt and binds captures to the exact run.
+
+</details>
+
+<details>
+<summary><strong>References — model and publisher</strong></summary>
+
+- [ReplayBoardLayout.java](../../../chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java)
+- [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+
+</details>
+
 | Check | Observation | Scope |
 |---|---|---|
 | JVM components | Geometry, legal branch selection and cursor restoration with fixed positions | `ReplayBoardLayoutTest` and `ReplayCheckpointTest` |
@@ -47,28 +75,18 @@ Extent binds 12 original assertions and four captures to the APK, commit, displa
 
 ## Source-sized replay and enlarged text
 
-Use `run-android-sanity.ps1 -ReplayViewportOnly` from an external build copy,
-with the shared emulator lease and explicit ADB server/serial. Build both
-`:app:assembleSanity` and `:app:assembleSanityAndroidTest`; compiling only the
-application does not verify the instrumentation's dialog entry points.
+Run `run-android-sanity.ps1 -ReplayViewportOnly` from the external build copy. Use the shared emulator lease and explicit ADB server and serial. Build `:app:assembleSanity` and `:app:assembleSanityAndroidTest`.
 
-The focused phase runs Calculated line, Analysis hints and Mating line in
-EN/RO at 360 × 640, 740 × 420 and 1280 × 900 logical dp profiles, using
-720 × 1280 and 1480 × 840 native pixels at 320 dpi, and 1920 × 1350 at 240 dpi,
-font 1.0. The largest profile stays below the API 28 emulator's width cap;
-silently clamped dimensions fail admission.
-Android system bars reduce the usable content window; these display sizes
-are not a claim of identical Web CSS viewports. Use density-calibrated Android
-profiles instead of treating Web CSS pixels as physical device pixels.
-The runner restores the previous size, density and font in `finally` and
-releases its own lease. The isolated package leaves the normal app untouched.
+| Logical dp | Display px | Density |
+|---|---|---|
+| 360 × 640 | 720 × 1280 | 320 dpi |
+| 740 × 420 | 1480 × 840 | 320 dpi |
+| 1280 × 900 | 1920 × 1350 | 240 dpi |
 
-Each run requires twenty ordered checks: source side, all ranks, fixed
-48 dp controls, Next/Previous, a real calculated/theory branch and return.
-`ReplayViewportFixture` is shared with the JVM component that verifies two
-legal calculated alternatives. Readiness follows the enabled hint and its
-completed score, independently of whether history shows one move or a list.
-Never inject an extra candidate into the UI to make a navigation probe pass.
+- **Profile.** Run Calculated line, Analysis hints and Mating line in EN and RO, with font 1.0. The wide profile stays below the API 28 width cap. Silent clamping fails admission.
+- **Geometry.** Android system bars reduce the usable content window. Use measured dp and display density when comparing it with Web CSS viewports.
+- **Twenty ordered checks.** Verify the measured source side, every rank, fixed 48 dp controls, Next/Previous, a real calculated and theory branch, and return. `ReplayViewportFixture` shares the two legal calculated alternatives with the JVM component. Wait for the enabled hint and completed score with its natural candidate set.
+- **Cleanup.** The runner restores size, density and font in `finally` and releases the lease. The isolated package preserves the normal app.
 
 Publish from the external full checkout, with `<run>` set to the runner's
 printed directory:
