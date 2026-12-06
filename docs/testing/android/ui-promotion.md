@@ -17,6 +17,24 @@
 
 Aceasta este o bază compactă obligatorie, nu selecția exhaustivă a fiecărui parcurs funcțional. Verificările funcționale, de accesibilitate și de motor afectate urmează în continuare schimbarea revizuită. Un diff doar de unelte păstrează baza existentă de componente și Game Review; nu necesită execuții UI suplimentare.
 
+### Selectori și recepții Android
+
+Alegeți proba pentru funcționalitatea afectată. Pentru dovada distribuției adăugați `-Distribution -SourceCommit <sha>` și folosiți `-QualificationRunId` comun când colectați recepțiile de promovare.
+
+<details>
+<summary><strong>Selectați parcursurile Android afectate</strong></summary>
+
+- **Tabla și marcajul de pericol.** Folosiți `-PuzzleDangerOnly` pentru marcaj. Pentru geometrie rulați separat `-PuzzleMateReplayOnly` la 720 × 1280 și 320 dpi și la 1080 × 1920 nativ, ambele la font 1,3×. Publicați Extent din ambele recepții și comparați commitul și APK-ul. [Probe pentru Probleme](../README.md#progresul-problemelor)
+- **Antet, punctaj și comenzi.** Folosiți `-PuzzleUxOnly` cu `-PuzzleLanguage ro` pe profilul compact și `-PuzzleLanguage en` pe profilul fizic, ambele la 1,3×. Publicați `puzzle-ux.txt` prin `AndroidSanityPublication#publishPuzzleUxSanity` și păstrați amprentele celor șase capturi pe profil. [Contractul celor șase capitole](../README.md#progresul-problemelor)
+- **Deschideri.** Adăugați `-IncludeOpenings` la proba semnată. Runnerul o execută după reluarea partidei. Publicați `openings/openings.txt` și asociați ambele rapoarte aceluiași commit și APK. Pentru Teoria deschiderilor sau **De ce?** păstrați probele compacte RO și EN la 1,3×. [Deschideri](../README.md#deschideri)
+- **Geometria compactă a partidei cu AI.** Folosiți `-AnalysisOnly -CompactMatchAnalysisOnly` cu APK-ul semnat. Publicați din `analysis-compact-prepare-ro/analysis-compact-prepare-ro.txt`. Verificați același ID pentru pregătirea și reluarea în RO și EN. Păstrați raportul, recepția agregată și amprentele celor șase capturi în `additionalAndroidChecks.analysis-compact`. [Partidă și istoric](../README.md#partidă-și-istoric) · [Reluare](android-replay.md#proba-compactă-de-release)
+- **Analiza partidei.** Folosiți [procedura de calificare semnată](apk-review.md#calificarea-android-a-analizei-partidei) pentru opțiuni, recepții de fază și Extent.
+- **Tabla de analiză și Elo.** Folosiți `-ManualAnalysisOnly` în dezvoltare și `-IncludeManualAnalysis` pentru proba semnată. Publicați `manual-analysis/manual-analysis.txt` și verificați APK-ul prin `manual-analysis/execution.json`. Pentru schimbări Elo păstrați cele trei perechi raport și TSV de replay verificate de `GameReviewGovernanceTest`. [Tabla de analiză](../README.md#tablă-de-analiză) · [Protocolul ancorei](../../board/ai-quality.md#rezultatele-ancorei-externe)
+- **Indicii pe mai multe ecrane.** Folosiți `-AnalysisOnly -IncludeManualAnalysis` cu APK-ul semnat. Păstrați structura originală a directoarelor și ambele rapoarte Extent. Cele trei faze folosesc același ID, iar publicatoarele compară sursa, APK-ul și amprentele instrumentării. [Partidă și istoric](../README.md#partidă-și-istoric)
+- **Listele partidelor salvate și încheiate.** Folosiți `-MatchMenusOnly` cu APK-ul semnat pentru ambele meniuri. Runnerul păstrează instalarea și resetează datele de test între faze. Calificați fiecare Extent prin identitatea APK-ului. `MatchStoreTest` acoperă persistența. Pentru verificarea combinată a analizei, sloturilor și arhivei, folosiți `-AnalysisOnly -IncludeManualAnalysis -IncludeMatchSlots -IncludeMatchArchive`.
+
+</details>
+
 ## Contractul recepțiilor
 
 Runnerul Android acceptă un `-QualificationRunId` explicit pentru analiza semnată și ambele grupuri compacte. Folosiți același ID ca la componente; probele independente primesc în continuare identități noi. ID-urile invalide eșuează înaintea instrumentării. `AndroidNativeRunIdentityTest` execută helperul PowerShell comun.
@@ -55,6 +73,13 @@ ui:
 ```
 
 Folosiți `ui: {}` când diff-ul nu cere dovezi UI suplimentare. Nu sintetizați observații trecute ale driverului pentru a satisface poarta unui release.
+
+<details>
+<summary><strong>Auditați o recepție arhivată pentru indicii</strong></summary>
+
+Arhiva de indicii include două fișiere Extent și `hint-analysis-execution.json`. Când `qualification.json` declară `hintAnalysisExecutionSha256`, comparați valoarea cu amprenta recepției originale. Cititorul arhivei reconciliază cele trei faze, identitatea rulării și a APK-ului și amprentele HTML-ului și PNG-urilor încorporate. Auditați fiecare ediție prin contractul ei original de recepție.
+
+</details>
 
 ## Comenzi
 
