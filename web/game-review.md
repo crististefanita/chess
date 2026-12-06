@@ -2,28 +2,69 @@
 
 ## Pe scurt
 
-Folosește acest ghid pentru import, redare, continuare, grafic, tastatură și accesibilitate. [Indexul verificării Web](README.md) · [Regulile analizei partidei](../docs/board/game-review.md)
+Ghidul urmărește calculul pe mutare, salvarea și revenirea la analiză. Pentru selecția testelor și criteriile platformelor, consultă [Indexul verificării Web](README.md) și [regulile analizei partidei](../docs/board/game-review.md).
 
 ## Analiza partidei
 
-- Serviți directorul `site` prin HTTPS sau pe `localhost`, unde Web Crypto poate calcula SHA-256. Deschideți Analiza partidei și încărcați o arhivă JSON cu `id`, `checkpoint`, `review` și, opțional, `bookmark`.
-- `review` este cache-ul produs de `GameReviewCodec` pentru aceeași partidă încheiată. Testele generează o arhivă reproductibilă cu `GameReviewArchiveFixture`.
+Deschide Analiza partidei prin HTTPS sau pe `localhost` pentru Web Crypto și SHA-256. Arhiva JSON conține `id`, `checkpoint`, `review` și opțional `bookmark`. `review` este cache-ul produs de `GameReviewCodec` pentru acel checkpoint al partidei.
 
-- `GameReviewSession` folosește `GameReviewTimeline` pe Android și în worker. Comenzile selectează semimutarea, deschid **De ce?**, schimbă ramura și derulează linia. O comandă cu revizie expirată păstrează starea curentă. Închiderea explicației revine la mutarea selectată. Fiecare platformă păstrează progresul local. Browserul păstrează analizele importate și analizele partidelor active în spațiul Analiza partidei, iar analizele partidelor încheiate în intrările bibliotecii. [Contractul de navigare](../docs/board/game-review.md#navigarea-în-review-și-variantele-recomandate)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Compară mutarea jucată cu recomandarea
+    accDescr: Aceeași poziție și același istoric leagă ambele rezultate. Perechea validată intră în jurnal înainte să fie publicat progresul.
+    History["Istoric exact"] -->|deschide| Free["Căutare liberă"]
+    Free -->|fixează mutarea| Played["Mutare jucată"]
+    Free -->|oferă scor| Depth["Adâncime comună"]
+    Played -->|oferă scor| Depth
+    Depth -->|validează| Pair["Pereche exactă"]
+    Pair -->|salvează| Work["Jurnal Lite"]
+    Work -->|alimentează| Report["Raport"]
+```
 
-Rulați întâi testele de componentă, apoi proba din Edge pe buildul real și publicatorul Extent. Pe Android, `-GameReviewOnly` păstrează gesturile și restartul de proces. [Strategia și dovezile Analiza partidei](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+<details>
+<summary><strong>Legendă — calcul pe semimutare</strong></summary>
 
-După rularea testelor de mai sus, alegeți `$fixture` și un `$evidence` nou în TMP. Setați `$edge` la executabilul Edge.
+- Stockfish Lite caută liber. Dacă recomandarea este mutarea jucată, rezultatul se reutilizează. Altfel, o căutare limitată la mutarea jucată oferă a doua linie.
+- Se păstrează cea mai mare adâncime comună finalizată, cu scoruri exacte, variante legale și același furnizor, build și opțiuni.
+- Jurnalul se scrie înainte de afișarea progresului. Analiza finală a unei partide cu AI așteaptă perechile lipsă și agregă observațiile valide în clasificări, precizie și variantele din **De ce?**.
+
+</details>
+
+<details>
+<summary><strong>Referințe — calcul și validare</strong></summary>
+
+- [Politica de căutare Web](src/main/web/stockfish-analysis.mjs) · [Jurnalul Web](src/main/web/stockfish-journal.mjs)
+- [Evaluarea unei semimutări](../docs/board/game-review.md#evaluarea-unei-semimutări) · [Contractul furnizorului](stockfish.md#scoruri-indicii-și-review)
+
+</details>
+
+UI-ul și workerul păstrează aceeași revizie a sesiunii. `GameReviewSession` și `GameReviewTimeline` gestionează mutarea, ramura și pasul. O comandă cu revizie expirată păstrează starea curentă. [Contractul de navigare](../docs/board/game-review.md#navigarea-în-review-și-variantele-recomandate)
+
+Rulează întâi componentele. Pentru rețetele de browser și Extent, pregătește directorul extern `$workRoot`, directorul buildului `$site`, executabilul `$edge` și un director `$evidence` nou în afara site-ului pentru fiecare probă. Rețetele care indică un flag `public` acceptă URL-ul din README ca ultim argument Node. `-GameReviewOnly` păstrează pe Android acoperirea gesturilor și a restartului de proces. [Strategia și dovezile analizei](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+
+<details>
+<summary><strong>Pregătește classpath-ul JVM</strong></summary>
+
+Pregătește o singură dată classpath-ul JVM înainte de a genera fixture-urile.
+
+```powershell
+$cpFile = Join-Path $workRoot 'game-review-classpath.txt'
+mvn -B -ntp -pl atf-tests test-compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$cpFile"
+$dependencies = (Get-Content -LiteralPath $cpFile -Raw).Trim()
+$cp = @('atf-tests/target/classes', 'atf-tests/target/test-classes', $dependencies) -join [IO.Path]::PathSeparator
+```
+
+</details>
+
+Proba de import folosește un fixture reproductibil și verifică poziția, ambele variante din **De ce?** și revenirea la mutarea salvată după reload.
 
 <details>
 <summary><strong>Rulează selecția JVM pentru Analiza partidei</strong></summary>
 
 ```powershell
-$cpFile = Join-Path $workRoot 'game-review-classpath.txt'
-mvn -B -ntp -pl atf-tests dependency:build-classpath "-Dmdep.outputFile=$cpFile"
-$classes = (Resolve-Path atf-tests/target/classes, atf-tests/target/test-classes).Path
-$runtimeClasspath = ($classes + (Get-Content -LiteralPath $cpFile -Raw).Trim()) -join [IO.Path]::PathSeparator
-java -cp $runtimeClasspath ro.atf.chess.GameReviewArchiveFixture $fixture
+$fixture = Join-Path $workRoot 'game-review.json'
+java -cp $cp ro.atf.chess.GameReviewArchiveFixture $fixture
 node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewPublication' "-Dchess.web.bundle=$site" "-Dchess.web.review.fixture=$fixture" "-Dchess.web.review.receipt=$receipt"
@@ -33,18 +74,42 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewPublication' "-Dchess.web.b
 
 ## Culorile mutărilor din analiza partidei
 
-Lista mutărilor păstrează denumirea localizată a clasificării și folosește culorile din APK: Strălucită, Excelentă tactic și Cea mai bună folosesc accentul analizei; Greșeală, Ocazie ratată și Greșeală gravă folosesc culoarea de avertizare. Celelalte clasificări păstrează textul principal. Clasificarea rămâne în eticheta accesibilă, deci culoarea nu este singurul indiciu.
+Lista și APK-ul folosesc aceleași culori. **Strălucită**, **Excelentă tactic** și **Cea mai bună** folosesc accentul analizei. **Greșeală**, **Ocazie ratată** și **Greșeală gravă** folosesc avertizarea. Celelalte folosesc culoarea textului principal. Eticheta accesibilă include clasificarea.
 
-`review-presentation.mjs` deține gruparea culorilor și eligibilitatea acțiunii finale. Testele de componentă verifică toate clasificările, condițiile de vizibilitate și blocarea acțiunii în timpul analizei; testul de prezentare controlează și legătura cu acțiunea comună din meniu. Aceasta nu înlocuiește recepția randată APK/Web.
+`ChessWebReviewPresentationTest` verifică toate clasificările, vizibilitatea acțiunii după final, blocarea ei în timpul calculului și ruta comună din meniu. Dovada randării APK/Web are propria recepție. [Regulile prezentării](src/main/web/review-presentation.mjs)
 
 ## Reluarea analizei unei partide arhivate
 
-- Din **Partide încheiate**, deschideți partida și alegeți **Analizează partida**. Prima deschidere salvează analiza sub ID-ul partidei și checkpointul ei.
-- **Deschide analiza** păstrează mutarea, ramura, pasul și starea **De ce?**, inclusiv după reîncărcarea paginii. Ștergerea intrării la limita de zece partide elimină și analiza asociată.
-- O analiză din formatul anterior se atașează automat o singură dată, când checkpointul identifică exact o intrare. Analizele independente rămân disponibile din Analiza partidei.
-- [Probe de componentă](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Salvează raportul și reia exact poziția
+    accDescr: Jurnalul alimentează primul raport. Redeschiderea verifică identitatea raportului și restaurează marcajul din arhivă.
+    Work["Jurnal Lite"] -->|completează| Save["Raport complet"]
+    Save -->|atașează| Archive["Intrare arhivă"]
+    Bookmark["Marcaj"] -->|actualizează| Archive
+    Open["Redeschidere"] -->|verifică| Archive
+    Archive -->|restaurează| View["Poziție și linie"]
+```
 
-Proba Edge calculează două analize distincte cu workerul real și verifică ambele poziții după reîncărcare. Folosiți un director nou pentru dovezi, inclusiv când validați destinația publică.
+<details>
+<summary><strong>Legendă — jurnal, raport și marcaj</strong></summary>
+
+- Jurnalul validează istoricul exact și identitatea motorului la reluare. O ramificare păstrează prefixul comun și cere calcul pentru pozițiile schimbate.
+- **Partide încheiate → Analizează partida** atașează raportul la ID-ul partidei și checkpointul validat. Analizele importate sau ale partidelor active au spațiu local separat. Migrarea veche atașează analiza o singură dată când checkpointul are o singură potrivire.
+- **Deschide analiza** reface mutarea, ramura, pasul și starea **De ce?**, inclusiv după reload. Eliminarea intrării la limita de zece partide elimină și raportul cu marcajul său.
+
+</details>
+
+<details>
+<summary><strong>Referințe — stocare și recuperare</strong></summary>
+
+- [Colectarea și stocarea locală](src/main/web/review-progress.mjs) · [Datele intrării arhivate](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Salvare și verificare](../docs/board/game-review.md#salvare-și-verificare) · [Probe de componentă](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+
+</details>
+
+Proba de arhivă calculează două analize cu workerul real și verifică ambele poziții după reload. Pentru destinația publică, publică în Extent cu `-Dchess.web.archive.reviews.public=true`.
 
 <details>
 <summary><strong>Verifică analiza unei partide arhivate</strong></summary>
@@ -57,15 +122,35 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dche
 
 </details>
 
-Pentru destinația publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.archive.reviews.public=true` la publicarea Extent.
-
 ## Continuarea din analiza partidei
 
-- În analiza unei partide încheiate, selectați o poziție din istoricul jucat și confirmați **Continuă de aici**. Partida pornește exact după semimutarea selectată, într-un slot liber sau reutilizabil, cu analiza și poziția de reluare originale păstrate.
-- Când **De ce?** sau o variantă este deschisă, reveniți în istoric. Poziția finală nu oferă continuarea.
-- Pentru partidele cu AI, confirmarea permite păstrarea răspunsurilor automate. Dacă toate cele zece sloturi sunt active, analiza rămâne deschisă.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Continuă din istoricul arhivat într-o partidă nouă
+    accDescr: Motorul verifică semimutarea și slotul de joc. Intrarea arhivată păstrează raportul și marcajul.
+    History["Istoric jucat"] -->|selectează| Ply["Semimutare"]
+    Ply -->|cere confirmare| Slot["Verificare slot"]
+    Slot -->|creează| Match["Partidă nouă"]
+    History -->|păstrează| Archive["Arhivă originală"]
+```
 
-Proba verifică în Edge fluxul, salvarea partidei noi și arhiva originală după reîncărcare. Folosiți un director nou pentru dovezi.
+<details>
+<summary><strong>Legendă — redeschidere și continuare</strong></summary>
+
+- **Continuă de aici** pornește o partidă exact după semimutarea selectată. Alege o poziție anterioară celei finale din istoricul jucat. Din **De ce?** sau dintr-o variantă, revino întâi în istoric.
+- Confirmarea poate păstra răspunsurile automate într-o partidă cu AI. Dacă toate cele zece sloturi sunt active, analiza rămâne deschisă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — verificarea continuării</strong></summary>
+
+- [Contractul de componentă](../atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java) · [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
+
+</details>
+
+Proba de continuare verifică partida nouă, salvarea ei și arhiva originală după reload. Pentru destinația publică, publică în Extent cu `-Dchess.web.archive.continuation.public=true`.
 
 <details>
 <summary><strong>Verifică reluarea din Analiza partidei</strong></summary>
@@ -78,26 +163,16 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "
 
 </details>
 
-Pentru destinația publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.archive.continuation.public=true` la publicarea Extent. [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
-
 ## Graficul analizei partidei
 
-Atingerea unui punct din grafic selectează aceeași semimutare pe tablă și în listă. Fixture-ul de 185 de semimutări verifică accesul la mutările târzii.
+Graficul afișează scorul albului, axa neutră și poziția selectată. Atingerea folosește același calcul ca APK-ul și selectează aceeași semimutare pe tablă, în listă și în marcaj. Tabla și comenzile rămân fixe, iar raportul se derulează separat. Piesele folosesc aceleași contururi Staunton. Partidele eligibile cu AI afișează estimarea Elo.
+
+Fixture-ul de 185 de semimutări verifică atingerea la două lățimi, inclusiv la punctul 184, și păstrarea poziției după reload. Pentru destinația publică, publică în Extent cu `-Dchess.web.graph.public=true`. [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
 <details>
 <summary><strong>Fixture de partidă lungă și probă de browser</strong></summary>
 
-- Tabla și comenzile rămân fixe, iar raportul se derulează separat, ca în APK. Graficul folosește scorul albului, o axă neutră, un marcaj pentru poziția selectată și același calcul pentru atingere ca Android.
-- O atingere selectează aceeași semimutare pe tablă, în lista mutărilor și în marcajul arhivei. Web și Android desenează piesele din aceleași contururi Staunton.
-- Analizele noi ale partidelor eligibile cu AI folosesc și estimarea Elo din APK.
-
-Generați în TMP fixture-ul de 185 de semimutări. Driverul verifică atingerea la două lățimi, inclusiv punctul 184, apoi reîncarcă pagina și verifică poziția și analiza păstrate.
-
 ```powershell
-$cpFile = Join-Path $workRoot 'graph-classpath.txt'
-mvn -B -ntp -pl atf-tests test-compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$cpFile"
-$dependencies = (Get-Content -LiteralPath $cpFile -Raw).Trim()
-$cp = @('atf-tests/target/classes', 'atf-tests/target/test-classes', $dependencies) -join [IO.Path]::PathSeparator
 $fixture = Join-Path $workRoot 'review-graph.json'
 java -cp $cp ro.atf.chess.GameReviewGraphFixture $fixture
 node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
@@ -105,17 +180,13 @@ $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.web.bundle=$site" "-Dchess.web.graph.fixture=$fixture" "-Dchess.web.graph.receipt=$receipt"
 ```
 
-Pentru destinația publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.graph.public=true` la publicarea Extent. [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
-
 </details>
 
 ## Tastatura în analiza partidei
 
-- Tab trece prin tablă, comenzile disponibile, grafic și rândul selectat. Săgețile graficului păstrează focusul pe grafic și sincronizează tabla și istoricul.
-- În listă, săgețile sus/jos, Home și End schimbă poziția și duc focusul la rândul rezultat. **De ce?** deschide redarea cu focus pe **Înapoi**.
-- La închidere, focusul revine la **De ce?**, cu semimutarea și poziția din raport păstrate.
+Tab parcurge tabla, comenzile, graficul și rândul selectat. Săgețile graficului păstrează focusul pe grafic și actualizează tabla și lista. În listă, **Sus**, **Jos**, **Home** și **End** mută focusul la rândul ales. **De ce?** deschide redarea cu focus pe **Înapoi**, care readuce focusul pe declanșator și păstrează poziția raportului.
 
-Rulați componentele de focus cu Node prin Maven. Extent consemnează fiecare contract așteptat. Proba Edge folosește tastatura la font 1,3× pe aceeași poziție de mat în patru semimutări folosită la calificarea APK. [Strategia de testare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
+Componentele Node publică în Extent contractele de focus. Proba Edge folosește fontul 1,3× și aceeași poziție de mat în patru semimutări ca la calificarea APK. Pentru destinația publică, folosește `-Dchess.web.focus.public=true`. [Strategia de testare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
 <details>
 <summary><strong>Înregistrează dovezile de focus și tastatură</strong></summary>
@@ -132,15 +203,11 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.
 
 </details>
 
-Folosiți classpath-ul din proba graficului și un director nou pentru dovezi. Pentru difuzarea publică, transmiteți URL-ul din README ca ultim argument Node și adăugați `-Dchess.web.focus.public=true`.
-
 ## Cititorul de ecran în analiza partidei
 
-- Graficul expune poziția, mutarea înregistrată și scorul albului. Rândul curent anunță mutarea și poziția.
-- **Înapoi** din **De ce?** readuce focusul pe declanșator și păstrează semimutarea. Proiecția în RO și EN și alegerea canalului de anunț se verifică în `ChessWebReviewAccessibilityTest`.
-- Folosiți o singură sursă pentru mesajul fiecărei acțiuni, prin valoarea controlului, focus sau zona de stare.
+Graficul expune poziția, mutarea și scorul albului. Rândul curent anunță mutarea și poziția. `ChessWebReviewAccessibilityTest` verifică proiecția EN/RO și o singură sursă de anunț pentru fiecare acțiune, prin valoarea controlului, focus sau zona de stare.
 
-Proba Edge păstrează valorile și schimbările de focus din arborele de accesibilitate al browserului. Folosiți fixture-ul de la proba tastaturii și câte un director nou pentru fiecare limbă.
+Proba Edge reia fixture-ul de tastatură și păstrează valorile și focusul din arborele de accesibilitate. Pentru destinația publică, folosește `-Dchess.web.accessibility.public=true`. Pentru validarea vorbirii, consemnează separat cititorul, limba și mesajele trimise efectiv sintetizatorului. [Strategia de testare](../docs/testing/README.md#proba-talkback)
 
 <details>
 <summary><strong>Rulează proba cu cititorul de ecran</strong></summary>
@@ -152,5 +219,3 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewAccessibilityPublication' "
 ```
 
 </details>
-
-Pentru proba publică, transmiteți URL-ul din README ca ultim argument și adăugați `-Dchess.web.accessibility.public=true`. Într-o probă de vorbire înregistrați cititorul, limba și mesajele efectiv trimise sintetizatorului. [Strategia de testare](../docs/testing/README.md#proba-talkback)
