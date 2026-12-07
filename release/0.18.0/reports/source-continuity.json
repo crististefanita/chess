@@ -1,6 +1,0 @@
-{
-  "apkProducer": "c2be15f62c0132ff4b946b44a8b16a6c428db1fd",
-  "testProducer": "b3b5da87dcc23d02586bcee5591864e2a872406e",
-  "change": "Only test/audit compatibility and numeric ARIA expectations; product and native instrumentation identical",
-  "productDiff": []
-}

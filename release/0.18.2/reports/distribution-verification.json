@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "observedUtc": "2026-12-07T10:45:49.6459315Z",
+  "channel": "GitHub API authenticated before README activation",
+  "repository": "crististefanita/chess",
+  "tag": "v0.18.2",
+  "targetCommit": "09f136b2c8442d85b32912d4761aca5546e3a736",
+  "releaseUrl": "https://github.com/crististefanita/chess/releases/tag/v0.18.2",
+  "assetUrl": "https://github.com/crististefanita/chess/releases/download/v0.18.2/ChessLab-0.18.2.apk",
+  "assetId": 845094986,
+  "httpStatus": 200,
+  "bytes": 4074166,
+  "sha256": "ec5b14bfd402c27405c289c771110517fd708f1d3441d94ffa65a1d8f8b72dfc",
+  "zipCrc": "PASS"
+}

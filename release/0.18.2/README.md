@@ -2,13 +2,13 @@
 
 ## Overview
 
-Candidate patch with the current Web and release documentation. The version code advances to 44. The published edition is recorded in the [release catalog](../README.md).
+- [Signed APK](https://github.com/crististefanita/chess/releases/download/v0.18.2/ChessLab-0.18.2.apk)
+- [GitHub Release](https://github.com/crististefanita/chess/releases/tag/v0.18.2)
 
 ## Changes
 
-- Group auxiliary 0.18.1 evidence by owner without changing report bytes.
-- Verify every artifact listed in the published evidence index, including nested paths.
+- Release evidence is grouped by area and supports offline verification.
+- The RAG plan and original receipts identify the exact revision and signed APK.
+- The generated Web header preserves the existing compact spacing.
 
-## Evidence
-
-[Candidate evidence guide](reports/README.md)
+[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.1](../0.18.1/README.md)

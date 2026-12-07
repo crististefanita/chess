@@ -1,0 +1,17 @@
+{
+  "version": "0.18.2",
+  "versionCode": 44,
+  "sourceCommit": "09f136b2c8442d85b32912d4761aca5546e3a736",
+  "apkBytes": 4074166,
+  "apkSha256": "ec5b14bfd402c27405c289c771110517fd708f1d3441d94ffa65a1d8f8b72dfc",
+  "signingCertificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "alignment": "PASS",
+  "build": "PASS",
+  "lint": "PASS",
+  "lintWarnings": 76,
+  "zipCrc": "PASS",
+  "androidVisual": "NOT_EXECUTED",
+  "use": "UNPUBLISHED_OFFLINE_RAG"
+}

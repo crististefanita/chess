@@ -2,14 +2,14 @@
 
 Chess Lab is a chess app for Android and the browser. Play an AI opponent, solve puzzles, or study openings with shared Java rules and learning state.
 
-Native Basic, Advanced and Hard use the built-in search. Stockfish Lite provides calculated coaching and a separate opponent option on Web and Android 0.18.1. The Lite opponent uses the shared Hard repertoire before searching.
+Native Basic, Advanced and Hard use the built-in search. Stockfish Lite provides calculated coaching and a separate opponent option on Web and Android. The Lite opponent uses the shared Hard repertoire before searching.
 
 <a id="play"></a>
 <a id="jocul"></a>
 
 ## Game
 
-- [Download Chess Lab 0.18.1 APK](https://github.com/crististefanita/chess/releases/download/v0.18.1/ChessLab-0.18.1.apk)
+- [Download Chess Lab 0.18.2 APK](https://github.com/crististefanita/chess/releases/download/v0.18.2/ChessLab-0.18.2.apk)
 - [Play in browser](https://crististefanita.github.io/chess/)
 
 ## At a glance
@@ -66,7 +66,7 @@ Reporting publishes supplied evidence. Components protect their declared boundar
 
 Android and Web submit commands to the same state contract. Legal moves, catalog decisions and saved-game transitions stay in Java; each adapter owns screen interaction, local storage integration and rendering. The Lite analysis broker connects Stockfish to Java's validated analysis projection.
 
-The published Web game and signed Android edition 0.18.1 include the playable Stockfish Lite opponent. Android qualification exercises the packaged engine and both formerly stopped positions on the exact signed APK.
+The Web game and signed Android app include the playable Stockfish Lite opponent. The 0.18.1 qualification exercised the packaged engine and both formerly stopped positions on the exact signed APK.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -210,7 +210,7 @@ flowchart LR
 
 ## Published Release
 
-- [Chess Lab 0.18.1 · release notes](https://github.com/crististefanita/chess/releases/tag/v0.18.1)
+- [Chess Lab 0.18.2 · release notes](https://github.com/crististefanita/chess/releases/tag/v0.18.2)
 
 ## Entry Points
 

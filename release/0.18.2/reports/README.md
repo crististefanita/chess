@@ -1,5 +1,23 @@
-# Chess Lab 0.18.2 · Candidate evidence
+# Chess Lab 0.18.2 · Evidence
 
 ## Overview
 
-Record the build, exact JVM evidence, signed Android verification and delivery receipts for this candidate using the [release process](../../../docs/release/README.md). The published APK and its evidence remain linked from the [release catalog](../../README.md).
+The checks below bind the signed APK to its source and original receipts. Download the Extent HTML to inspect expected values, observations and verdicts.
+
+| Evidence | What it verifies |
+| --- | --- |
+| [Components](components.html) | 887 JVM cases, with original suite receipts and the Web bundle built from the same source. |
+| [Android](android-game-review.html) | 30 assertions on API 28 and the exact signed APK, including a process restart. |
+| [Compact Web EN and RO](web/compact.html) · [Receipts](web/compact-receipts.zip) | Menu, board, opening navigation and review at 360 × 640 and 130% text. |
+| [Qualification](qualification.json) · [Verdict](qualification-gate.txt) · [Build](build-artifact.json) | Commit, signed APK, run identity and results. |
+| [Publication](github-release.json) · [Public HTTP](public-download.json) · [Authenticated API](distribution-verification.json) | Asset identity, download route and integrity of the complete binary. |
+| [RAG](rag.txt) · [Plan](governance/rag-plan.yaml) · [Evidence](governance/rag-evidence.txt) · [LangGraph](governance/langgraph-resume.json) | Selected checks, exact execution and reconciled original suite receipts. |
+| [Git review](governance/test-changes.html) · [Version test](governance/test-changes-proof.html) · [Preflight](governance/preflight.txt) | The four version files and required checks. |
+| [Lint](android/lint.html) · [Signing continuity](android/signing-continuity.json) · [Android execution](game-review-execution.json) | API compatibility, certificate and original execution evidence. |
+| [GitHub Actions execution](https://github.com/crististefanita/chess/actions/runs/47799475399) · [Receipt](governance/component-execution.json) | The complete suite ran on GitHub Actions against the signed APK producer commit. |
+
+## Offline replay
+
+Use the [inventory](receipt-archives.json) and original receipt archives. Download the APK from the [edition page](../README.md). The [release procedure](../../../docs/release/README.md) describes the verification order.
+
+- [Components](component-receipts.zip) · [Android](native-receipts.zip) · [Preflight](governance/preflight-receipts.zip) · [RAG](governance/rag-receipts.zip)

@@ -1,0 +1,25 @@
+{
+  "purpose": "Original receipts for independent offline replay. The distribution APK is available from the release asset.",
+  "files": {
+    "component-receipts.zip": {
+      "bytes": 711927,
+      "sha256": "baac9e09564ad5e996da80d4e8f46629a2ae0866595c5ddbd0ed6df30276a332"
+    },
+    "web/compact-receipts.zip": {
+      "bytes": 1601071,
+      "sha256": "4caa5c6c2e65e37aab996617b4bf875ccd5741fec82127c6db3899147c106ba2"
+    },
+    "native-receipts.zip": {
+      "bytes": 1937431,
+      "sha256": "59110278935abea47c1fa2901cb812a148129e85548088fe88818161ce18b967"
+    },
+    "governance/preflight-receipts.zip": {
+      "bytes": 16194,
+      "sha256": "ad65dfcf6f86d2fe1ee410e237bf3253cd5223a09208709698dafb67e32b1d80"
+    },
+    "governance/rag-receipts.zip": {
+      "bytes": 27941,
+      "sha256": "de41390e8500c8845ddbd17f4c426df7b848d9496c1deeb147ba655aac1d4643"
+    }
+  }
+}

@@ -2,8 +2,8 @@
 
 ## Overview
 
-- [Download APK](https://github.com/crististefanita/chess/releases/download/v0.18.1/ChessLab-0.18.1.apk)
-- [GitHub Release](https://github.com/crististefanita/chess/releases/tag/v0.18.1)
+
+Comparison edition. [Download the current edition from the catalog](../README.md).
 
 ## Changes
 

@@ -1,4 +1,36 @@
 testChanges:
+  - id: CHESS-RELEASE-0182-PUBLICATION-RO-GRADLE
+    base: "d2fb99d1215bfa8f03f9ae99af2764caf4320e2a"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Check version 0.18.2 and code 44 against the Maven reactor and the preceding published Android package."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-0182-PUBLICATION-RO-REACTOR
+    base: "d2fb99d1215bfa8f03f9ae99af2764caf4320e2a"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Check version 0.18.2 and code 44 against the Maven reactor and the preceding published Android package."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-0182-PUBLICATION-RO-TOOLS
+    base: "d2fb99d1215bfa8f03f9ae99af2764caf4320e2a"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Check version 0.18.2 and code 44 against the Maven reactor and the preceding published Android package."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-0182-PUBLICATION-RO-TESTS
+    base: "d2fb99d1215bfa8f03f9ae99af2764caf4320e2a"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Check version 0.18.2 and code 44 against the Maven reactor and the preceding published Android package."
+    allowDelete: false
+
   - id: CHESS-RELEASE-0182-PREFLIGHT-GRADLE
     base: "c83becefe66fb81f0841cd1edf3f96f44ed67959"
     from: android/app/build.gradle

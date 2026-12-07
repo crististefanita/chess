@@ -201,7 +201,8 @@ $runId = [guid]::NewGuid().ToString('N')
 $commit = git rev-parse HEAD
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot (Join-Path $workRoot "chess-web-qualification-$runId")
 mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
-  "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" `
+  "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" "-Dchess.stockfish.bundle=$site" `
+  "-Dchess.stockfish.executable=$hostStockfish" "-Dchess.stockfish.receipts=$hostReceipts" `
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Move the suite's Surefire receipts to $componentReceipts before Android publication.
   # Run signed sanity with -SourceCommit $commit -QualificationRunId $runId.
@@ -209,7 +210,7 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
 
 </details>
 
-Build the Web bundle from the same commit and supply it through both `chess.study.bundle` and `chess.web.bundle`. Archive the component Surefire directory before the Android publisher writes additional XML. [Web build](../../web/README.md#build-and-verification)
+Build the Web bundle from the same commit and supply it through both `chess.study.bundle` and `chess.web.bundle`. Archive the component Surefire directory before the Android publisher writes additional XML. The Stockfish Web probe uses the same bundle. Set $hostStockfish to the Stockfish 19 executable and $hostReceipts to the external directory for UCI receipts. [Web build](../../web/README.md#build-and-verification)
 
 Prepare one schema-1 promotion request and reuse it for qualification and publication. Use the exact APK, original receipts, Extent and affected captures. [Receipt contract](../testing/android/ui-promotion.md#receipt-contract) · [Android selectors and receipts](../testing/android/ui-promotion.md#android-selectors-and-receipts) · [Edition evidence](../../release/README.md#published-release)
 

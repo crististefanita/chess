@@ -1,0 +1,51 @@
+ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.
+DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documentație bilingvă).
+  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.
+COVERED | android/app/build.gradle
+COVERED | atf-tests/pom.xml
+COVERED | docs/testing/test-changes.yaml
+COVERED | pom.xml
+COVERED | release-tools/pom.xml
+COVERED | release/0.18.2/README.md
+COVERED | release/0.18.2/reports/README.md
+COVERED | release/index.json
+COVERED | web/tools/GenerateUiChrome.java
+docs/testing/README.md:239 ## Shared screen chrome
+  SHA-256 1445a1cd2ae21b7c4b624055dddaa611f6206f25b4bc7bc36cca577339adbff1
+  Verify UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly
+docs/testing/README.md:199 ## Android Sanity
+  SHA-256 1445a1cd2ae21b7c4b624055dddaa611f6206f25b4bc7bc36cca577339adbff1
+  Verify BoardSanity
+docs/testing/README.md:145 ## Test changes against a Git baseline
+  SHA-256 1445a1cd2ae21b7c4b624055dddaa611f6206f25b4bc7bc36cca577339adbff1
+  Verify TestChangeReview with the explicit Git baseline and ReleaseGate preflight
+docs/testing/README.md:137 ## JVM suites
+  SHA-256 1445a1cd2ae21b7c4b624055dddaa611f6206f25b4bc7bc36cca577339adbff1
+  Verify ChessJvmSuite and ChessGovernanceSuite
+docs/release/README.md:101 ## Local published release
+  SHA-256 d6b91e7371631ee49420f942c723e8fca32b14fc2e3f0250c989b303ebaa499a
+  Verify PublishedReleaseArchiveTest and PublishedReleaseArchive verify
+release-tools/README.md:13 ## Responsibilities
+  SHA-256 ad40e70db6d7c1b55d2586ce9286860d49e202df4f535e716635358fa4c3a596
+  Verify ReleaseModuleLayoutTest and module JAR packaging
+docs/release/README.md:46 ## Qualification and Publication
+  SHA-256 d6b91e7371631ee49420f942c723e8fca32b14fc2e3f0250c989b303ebaa499a
+  Verify DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest
+1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
+3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
+4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
+5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
+7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
+8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
+9. Deliver the current edition into the development checkout and run `ReleaseGate local-delivery`. [Local published release](#local-published-release)
+RAG_EVIDENCE | source=09f136b2c8442d85b32912d4761aca5546e3a736 base=c83becefe66fb81f0841cd1edf3f96f44ed67959 candidateReceiptSha256=e5ada3a1121eacec05fa49ae4d39a7d4deba5df663ce34b9eb05949c228f340b apkSha256=ec5b14bfd402c27405c289c771110517fd708f1d3441d94ffa65a1d8f8b72dfc planSha256=f106ab2288f0a4a6320a760b69b1250ba3b503bd65dac6482800e7f3026f0954 runId=2c7d10e19dd446be85940e4d43458bf1
+RECEIPT_MATCHED | ro.atf.chess.UiChromeParityTest sha256=d6086064eb8885243714cd25b09a459ea8bb5702ddcebbefa323708bcd1f13e7 cases=2
+RECEIPT_MATCHED | ro.atf.chess.NavigationGovernanceTest sha256=be5510c4b969d7da3c3157cbe04862f9fbc7474fc3c17ae7b76fafeb10d1fec7 cases=6
+RECEIPT_MATCHED | ro.atf.chess.PublishedReleaseArchiveTest sha256=d9ee3d56bf4a762f77906a5ea785e57bd48e2163ecd3c9b1c65bbcad2fac8306 cases=7
+RECEIPT_MATCHED | ro.atf.chess.ReleaseModuleLayoutTest sha256=c568a57c0a5967931bf302ea9e046c64d1f25829577fe38e9806fcedf3da4d70 cases=7
+RECEIPT_MATCHED | ro.atf.chess.DocumentationGovernanceTest sha256=2b1e60fc2f625ae40905d0a945120e0473fbb5dd855f62d97b8754387ba254a6 cases=23
+RECEIPT_MATCHED | ro.atf.chess.ReleaseGovernanceTest sha256=0214343718bbad4c866164b56d598fbc556bd1b0992e0de84bce5a203514792d cases=32
+RECEIPT_MATCHED | ro.atf.chess.ExtentGovernanceTest sha256=b133cafb76189eade3d69a87357fceec10764aadd8871f5d79371c73c57cdadb cases=8
+OTHER_GUIDANCE | NOT_OBSERVED
