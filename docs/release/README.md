@@ -90,9 +90,25 @@ flowchart LR
 
 ## Organizarea rapoartelor
 
-Catalogul trimite la `reports/README.md` al ediției. Păstrează la căile declarate fișierele citite de `PublishedReleaseArchive`, de recepția de calificare și de inventarul recepțiilor. Grupează dovezile auxiliare după responsabilitate în `android/`, `web/`, `governance/` sau `publication/` și leagă-le direct din indexul rapoartelor.
+Catalogul trimite la `reports/README.md` al fiecărei ediții. Păstrează câte un link direct pentru fiecare dovadă și menține căile folosite de calificare și livrare. Grupează dovezile auxiliare în `android/`, `web/`, `governance/` sau `publication/`.
 
-La reorganizarea unei ediții, compară inventarele înainte și după prin SHA-256, rulează guvernanța documentației și poarta perechii EN/RO, apoi verifică `local-delivery` cu APK-ul arhivat exact. Păstrează octeții originali ai rapoartelor și identitatea commiturilor. Un APK nou primește index și recepții proprii.
+1. Compară octeții dovezilor înainte și după reorganizarea indexului. Păstrează rapoartele Extent, arhivele și commiturile sursă originale.
+2. Rulează verificarea offline a dosarului pe ambele ramuri. Verifică acoperirea indexului, linkurile și fișierele HTML duplicate, amprentele arhivelor și CRC-urile. Compară amprentele Extent cu cele din calificare și reconciliază fiecare caz JVM cu XML-ul Surefire original. [Verificări executabile](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
+3. Verifică paritatea commiturilor EN/RO. Pentru reluarea livrării folosește `local-delivery` cu APK-ul arhivat exact. Verificarea dosarului citește cele două ediții calificate din catalog și folosește checkout-ul Git și classpath-ul release-tools.
+
+```powershell
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier release
+```
+
+RAG selectează `ReleaseDossierTest` pentru schimbări în `reports/` al unei ediții. Auditul dosarului este independent de promovarea APK-ului.
+
+Pentru reluarea dovezilor native, obține APK-ul exact, extrage arhivele originale de componente și Android și indică directoarele suitei și analizei partidei, alături de rapoartele Extent originale. Citește versiunea și commitul producător din recepția de calificare a ediției. [Catalogul edițiilor](../../release/README.md)
+
+```powershell
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate verify-evidence $version $producer $apk $componentXml $componentExtent $gameReviewReceipts $gameReviewExtent
+```
+
+`VERIFIED_EVIDENCE_ONLY` confirmă reconcilierea offline a observațiilor originale.
 
 ## Modulul de release
 

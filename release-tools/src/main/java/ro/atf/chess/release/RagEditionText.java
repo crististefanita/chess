@@ -237,6 +237,9 @@ final class RagEditionText {
             case RELEASE_ARCHIVE -> new Wording(
                     "## Ediția publicată în checkout-ul local",
                     "{} și {}");
+            case RELEASE_DOSSIER -> new Wording(
+                    "## Organizarea rapoartelor",
+                    "offline indexurile edițiilor păstrate, arhivele de recepții și Extent cu {} și {}");
             case RELEASE_JAR -> new Wording(
                     "## Responsabilități",
                     "{} și împachetarea JAR-ului de modul");

@@ -10,11 +10,11 @@ Verificările de mai jos leagă APK-ul semnat de sursă și de recepțiile origi
 | [Android](android-game-review.html) | 30 aserțiuni pe API 28, pe APK-ul exact, inclusiv repornirea procesului. |
 | [Web compact EN și RO](web/compact.html) · [Recepții](web/compact-receipts.zip) | Meniu, tablă, navigarea în Deschideri și Analiză, la 360 × 640 și font 130%. |
 | [Calificare](qualification.json) · [Verdict](qualification-gate.txt) · [Build](build-artifact.json) | Commit, APK semnat, execuție și rezultate. |
-| [Publicare](github-release.json) · [HTTP public](public-download.json) · [API autentificat](distribution-verification.json) | Identitatea asset-ului, ruta de descărcare și integritatea binarului complet. |
+| [Publicare](github-release.json) · [HTTP public](public-download.json) | Identitatea asset-ului și verificarea descărcării publice complete. |
 | [RAG](rag.txt) · [Plan](governance/rag-plan.yaml) · [Reconciliere](governance/rag-evidence.txt) · [LangGraph](governance/langgraph-resume.json) | Selectorii, execuția exactă și recepțiile originale reconciliate. |
 | [Revizuirea Git](governance/test-changes.html) · [Testul de versiune](governance/test-changes-proof.html) · [Preflight](governance/preflight.txt) | Cele patru fișiere de versiune și verificările obligatorii. |
 | [Lint](android/lint.html) · [Continuitatea semnării](android/signing-continuity.json) · [Execuția Android](game-review-execution.json) | Compatibilitate API, certificat și execuții originale. |
-| [Execuție GitHub Actions](https://github.com/crististefanita/chess/actions/runs/47799475399) · [Receipt](governance/component-execution.json) | Suita completă a rulat pe GitHub Actions, pe commitul care a produs APK-ul semnat. |
+| [Execuție GitHub Actions](https://github.com/crististefanita/chess/actions/runs/47799475399) · [Recepție](governance/component-execution.json) | Suita completă a rulat pe GitHub Actions, pe commitul care a produs APK-ul semnat. |
 
 ## Verificarea publicării
 

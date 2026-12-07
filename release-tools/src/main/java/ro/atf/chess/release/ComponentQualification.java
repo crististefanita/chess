@@ -1,6 +1,7 @@
 package ro.atf.chess.release;
 
 import atf.governance.reports.NativeXmlReports;
+import atf.governance.xml.XmlDocuments;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,6 +18,7 @@ import org.w3c.dom.Element;
 final class ComponentQualification {
     private static final String PROFILE = "ChessComponentSuite";
     private static final String SUITE = "ro.atf.chess.suites." + PROFILE;
+    static final String SUITE_RECEIPT = "TEST-" + SUITE + ".xml";
     private static final Pattern GROUP = Pattern.compile("<li\\s+class=\"test-item\"\\s+status=\"([^\"]+)\"[^>]*>");
     private static final Pattern OWNER = Pattern.compile("<p class=\"name\">([^<]+)</p>");
     private static final Pattern NODE = Pattern.compile("<a class=\"node [^\"]*\" id=\"[^\"]+\"><span>([^<]*)</span></a>");
@@ -50,7 +52,8 @@ final class ComponentQualification {
         try (var files = Files.list(directory)) {
             for (Path path : files.filter(file -> file.getFileName().toString().matches("TEST-.+\\.xml")).sorted().toList()) {
                 require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS), "Invalid Surefire receipt: " + path.getFileName());
-                Element result = NativeXmlReports.root(path, "testsuite");
+                Element result = XmlDocuments.parse(Files.readAllBytes(path), XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
+                NativeXmlReports.require("testsuite".equals(result.getLocalName()), "REPORT-XML", "Expected a Surefire testsuite");
                 String owner = result.getAttribute("name");
                 require(result.getTagName().equals("testsuite") && owner.matches("ro\\.atf\\.chess\\.[A-Za-z0-9_.$]+")
                         && path.getFileName().toString().equals("TEST-" + owner + ".xml"), "Unexpected Surefire suite: " + path.getFileName());
