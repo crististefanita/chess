@@ -4,8 +4,11 @@ import java.util.Arrays;
 import java.util.stream.Collectors;
 import ro.atf.chess.UiChrome;
 
-/** Emits the same chrome policy consumed directly by the Android adapter. */
+/** Emits the Web adapter contract from the shared chrome policy. */
 public final class GenerateUiChrome {
+    // The Web header keeps the compact gutter used by chess-controls.css.
+    private static final int WEB_HEADER_INSET = 8;
+
     public static void main(String[] args) throws Exception {
         if (args.length != 1) throw new IllegalArgumentException("Supply the generated module path");
         String backs = Arrays.stream(UiChrome.Page.values())
@@ -14,7 +17,7 @@ public final class GenerateUiChrome {
                 .map(page -> "    " + page.name() + ": '" + UiChrome.back(page, true).name() + "'").collect(Collectors.joining(",\n"));
         String module = "// Generated from ro.atf.chess.UiChrome by web/tools/GenerateUiChrome.java.\n"
                 + "export const chrome = Object.freeze({ target: " + UiChrome.TARGET + ", title: " + UiChrome.TITLE
-                + ", gap: " + UiChrome.GAP + ", inset: " + UiChrome.INSET + ", navigationMax: " + UiChrome.NAVIGATION_MAX
+                + ", gap: " + UiChrome.GAP + ", inset: " + WEB_HEADER_INSET + ", navigationMax: " + UiChrome.NAVIGATION_MAX
                 + ", compactWidth: " + UiChrome.COMPACT_WIDTH + " });\n"
                 + "export const backTargets = Object.freeze({\n" + backs + "\n});\n"
                 + "export const reviewBackTargets = Object.freeze({\n" + reviewBacks + "\n});\n";

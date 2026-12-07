@@ -201,7 +201,8 @@ $runId = [guid]::NewGuid().ToString('N')
 $commit = git rev-parse HEAD
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot (Join-Path $workRoot "chess-web-qualification-$runId")
 mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
-  "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" `
+  "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" "-Dchess.stockfish.bundle=$site" `
+  "-Dchess.stockfish.executable=$hostStockfish" "-Dchess.stockfish.receipts=$hostReceipts" `
   "-Dchess.extent=$componentExtent" "-Dchess.qualification.commit=$commit" "-Dchess.qualification.runId=$runId"
   # Mutați recepțiile Surefire ale suitei în $componentReceipts înainte de publicarea Android.
   # Rulați sanity-ul semnat cu -SourceCommit $commit -QualificationRunId $runId.
@@ -209,7 +210,7 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
 
 </details>
 
-Construiți pachetul Web din același commit și furnizați-l prin `chess.study.bundle` și `chess.web.bundle`. Arhivați directorul Surefire al componentelor înainte de XML-urile publicate ulterior din Android. [Build Web](../../web/README.md#build-și-verificare)
+Construiți pachetul Web din același commit și furnizați-l prin `chess.study.bundle` și `chess.web.bundle`. Arhivați directorul Surefire al componentelor înainte de XML-urile publicate ulterior din Android. Proba Web Stockfish folosește același pachet. Alegeți executabilul Stockfish 19 în $hostStockfish și directorul extern al recepțiilor UCI în $hostReceipts. [Build Web](../../web/README.md#build-și-verificare)
 
 Pregătiți o cerere de promovare cu schema 1 și folosiți-o la calificare și la publicare. Furnizați APK-ul exact, recepțiile originale, Extent și capturile afectate. [Contractul recepțiilor](../testing/android/ui-promotion.md#contractul-recepțiilor) · [Selectori și recepții Android](../testing/android/ui-promotion.md#selectori-și-recepții-android) · [Dovezile ediției](../../release/README.md#ediția-publicată)
 

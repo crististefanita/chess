@@ -19,3 +19,7 @@ android/app/src/main/assets/stockfish/source/*.patch -whitespace
 # The build guard compares this recipe byte-for-byte with its packaged copy.
 android/tools/Build-Stockfish.ps1 -text
 release/** -linguist-detectable
+
+# Preserve original generated verification receipts, including their line endings.
+release/*/reports/** -text -whitespace
+release/*/reports/README.md text whitespace=trailing-space,space-before-tab

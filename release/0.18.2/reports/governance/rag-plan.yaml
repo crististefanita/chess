@@ -1,0 +1,12 @@
+schema: 2
+candidateReceiptSha256: "e5ada3a1121eacec05fa49ae4d39a7d4deba5df663ce34b9eb05949c228f340b"
+reviewBase: "c83becefe66fb81f0841cd1edf3f96f44ed67959"
+runId: "2c7d10e19dd446be85940e4d43458bf1"
+checks:
+  - ro.atf.chess.UiChromeParityTest
+  - ro.atf.chess.NavigationGovernanceTest
+  - ro.atf.chess.PublishedReleaseArchiveTest
+  - ro.atf.chess.ReleaseModuleLayoutTest
+  - ro.atf.chess.DocumentationGovernanceTest
+  - ro.atf.chess.ReleaseGovernanceTest
+  - ro.atf.chess.ExtentGovernanceTest

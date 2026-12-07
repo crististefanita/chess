@@ -1,0 +1,7 @@
+{
+  "previousVersion": "0.18.1",
+  "version": "0.18.2",
+  "mode": "UPGRADE",
+  "certificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "result": "PASS"
+}

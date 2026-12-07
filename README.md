@@ -2,14 +2,14 @@
 
 Chess Lab este o aplicație de șah pentru Android și browser. Poți juca împotriva unui adversar AI, rezolva probleme și studia deschideri. Regulile și progresul sunt partajate prin codul Java comun.
 
-Native Basic, Advanced și Hard folosesc căutarea proprie. Stockfish Lite oferă analiză calculată și o opțiune separată de adversar pe Web și în ediția Android 0.18.1. Adversarul Lite folosește repertoriul Hard comun înainte să caute.
+Native Basic, Advanced și Hard folosesc căutarea proprie. Stockfish Lite oferă analiză calculată și o opțiune separată de adversar pe Web și Android. Adversarul Lite folosește repertoriul Hard comun înainte să caute.
 
 <a id="play"></a>
 <a id="jocul"></a>
 
 ## Jocul
 
-- [Descarcă APK Chess Lab 0.18.1](https://github.com/crististefanita/chess/releases/download/v0.18.1/ChessLab-0.18.1.apk)
+- [Descarcă APK Chess Lab 0.18.2](https://github.com/crististefanita/chess/releases/download/v0.18.2/ChessLab-0.18.2.apk)
 - [Joacă în browser](https://crististefanita.github.io/chess/)
 
 ## Pe scurt
@@ -66,7 +66,7 @@ Reporting publică dovezile primite. Componentele protejează granița declarat�
 
 Android și Web transmit comenzi aceluiași contract de motor. Mutările legale, deciziile catalogului și tranzițiile partidelor salvate rămân în Java; fiecare adaptor deține interacțiunea cu ecranul, integrarea stocării locale și randarea.
 
-Jocul Web publicat și ediția Android semnată 0.18.1 includ adversarul jucabil Stockfish Lite. Calificarea Android verifică motorul inclus și ambele poziții anterior blocate pe APK-ul semnat exact.
+Jocul Web și aplicația Android semnată includ adversarul Stockfish Lite. Calificarea ediției 0.18.1 a verificat motorul inclus și ambele poziții anterior blocate pe APK-ul semnat exact.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -210,7 +210,7 @@ flowchart LR
 
 ## Ediția publicată
 
-- [Chess Lab 0.18.1 · note de versiune](https://github.com/crististefanita/chess/releases/tag/v0.18.1)
+- [Chess Lab 0.18.2 · note de versiune](https://github.com/crististefanita/chess/releases/tag/v0.18.2)
 
 ## Puncte de intrare
 
