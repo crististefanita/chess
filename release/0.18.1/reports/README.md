@@ -4,6 +4,8 @@
 
 The signed patch preserves completed Stockfish comparisons across a real process restart and aggregates the final review without extra searches. Compact Home, review and Opening navigation keep their controls visible at enlarged text.
 
+Browse the evidence by purpose. [Acceptance](#acceptance) links the executed checks, [Provenance and offline audit](#provenance-and-offline-audit) leads to the original receipts, and [Publication](#publication) identifies the APK delivery.
+
 ## Acceptance
 
 Download the relevant Extent HTML from GitHub and open it locally. In **TEST BODY → Assertions**, read the expected value, observed value and verdict. Open the linked execution or original receipt archive when reconciling identity or replaying the observation offline.
@@ -16,12 +18,12 @@ Download the relevant Extent HTML from GitHub and open it locally. In **TEST BOD
 | [Signed review recovery](signed-review.html) | 23 assertions on the exact distribution APK: two committed comparisons before interruption, recovered prefix, suffix-only searches and final aggregation without new searches. |
 | [Compact Stockfish analysis](android-analysis-compact.html) | 32 assertions, RO/EN at font 1.3, historical hints, maximal square, navigation and distinct-process restoration. |
 | [Compact replay](android-replay-compact.html) | 12 assertions, RO/EN at font 1.3. The retained YAML renderer is explicitly seeded for compatibility; current Stockfish user entry is covered separately above. |
-| [Served Web](served-web.html) · [HTTP manifest](served-web.json) | 47/47 current public files match the qualified production bundle, including worker, engine, WASM and licenses. |
+| [Served Web](web/served-web.html) · [HTTP manifest](web/served-web.json) | 47/47 current public files match the qualified production bundle, including worker, engine, WASM and licenses. |
 | [Browser compact](web-compact.html) | 12 observations at 360 × 640 and text 130% in RO/EN; actual MCP captures, fixed navigation and no document overflow. |
-| [Instrumentation negatives](instrumentation-components.html) | Missing or altered original native assertions cannot become PASS; current displayed hint is matched to its original validated UCI batch. |
+| [Instrumentation negatives](android/instrumentation-components.html) | Missing or altered original native assertions cannot become PASS; current displayed hint is matched to its original validated UCI batch. |
 | [Publication governance EN](publication-governance-en.html) · [RO](publication-governance-ro.html) | 34/34 passed per branch, including the real parser, current download evidence, previous comparison, exact Git review and Extent contracts. |
-| [Promotion regression](promotion-regression.html) · [new negatives](promotion-updates.html) | 18 regression cases and 3 focused checks passed. Native row order and JSON preview formatting remain strict; changed values and reordered steps fail. |
-| [Web request governance](web-request-governance.html) | 2 tests execute the production parser against the actual request and LF/CRLF, extra-row, duplicate and malformed-input controls. |
+| [Promotion regression](governance/promotion-regression.html) · [new negatives](governance/promotion-updates.html) | 18 regression cases and 3 focused checks passed. Native row order and JSON preview formatting remain strict; changed values and reordered steps fail. |
+| [Web request governance](web/web-request-governance.html) | 2 tests execute the production parser against the actual request and LF/CRLF, extra-row, duplicate and malformed-input controls. |
 
 ### Execution identities and replacement proofs
 
@@ -29,8 +31,8 @@ Download the relevant Extent HTML from GitHub and open it locally. In **TEST BOD
 |---|---|
 | [Preflight execution](governance-execution.json) · [replacement proof](governance.html.proof.html) | The reviewed Git baseline, changed-test decisions and the specific replacement methods that ran. |
 | [Game Review execution](game-review-execution.json) · [signed recovery execution](signed-review-execution.json) | Native phase and process identity, including the separately observed signed APK. |
-| [Analysis execution](analysis-compact-execution.json) · [tool source](analysis-tool-source.json) · [replay execution](replay-compact-execution.json) | Compact Android collection identities and the source of the audit tooling. |
-| [Web profile](web-profile.json) · [source equivalence](web-source-equivalence.json) | Browser viewport and text profile plus the relationship to the served production bundle. |
+| [Analysis execution](analysis-compact-execution.json) · [tool source](android/analysis-tool-source.json) · [replay execution](replay-compact-execution.json) | Compact Android collection identities and the source of the audit tooling. |
+| [Web profile](web/web-profile.json) · [source equivalence](web/web-source-equivalence.json) | Browser viewport and text profile plus the relationship to the served production bundle. |
 | [Publication execution](publication-governance-execution.json) · [EN proof](publication-governance-en.html.proof.html) · [RO proof](publication-governance-ro.html.proof.html) | The checked publication revisions and the comparison rows behind the Git review in each edition. |
 
 ## Provenance and offline audit
@@ -46,10 +48,10 @@ The exact signed package keeps the previous certificate, version code 43, min AP
 
 ## Publication
 
-The live README route passed [public HTTP](public-download.json), [authenticated GitHub API](distribution-verification.json) and the [actual MCP browser download and report inspection](browser-audit.html). Each complete file matches the qualified APK and passes ZIP CRC validation. [Browser receipt](browser-download.json) distinguishes the observed anonymous browser from the authenticated API.
+The live README route passed [public HTTP](public-download.json), [authenticated GitHub API](distribution-verification.json) and the [actual MCP browser download and report inspection](publication/browser-audit.html). Each complete file matches the qualified APK and passes ZIP CRC validation. [Browser receipt](publication/browser-download.json) distinguishes the observed anonymous browser from the authenticated API.
 
 [RAG guidance](rag.txt) records affected owners. The first Pages attempt rejected an extra blank request row before deployment; the request was corrected and the real parser now has an executable governance test. The qualified static tree is unchanged. The catalog retains 0.18.0 only as an offline comparison.
 
-[Publication execution identities](publication-governance-execution.json) retain the separate document/tool sources and replacement-proof fingerprints. [Retention](retention.json) confirms one current GitHub release/tag; the previous asset and metadata remain recoverable outside the repository.
+[Publication execution identities](publication-governance-execution.json) retain the separate document/tool sources and replacement-proof fingerprints. [Retention](publication/retention.json) confirms one current GitHub release/tag; the previous asset and metadata remain recoverable outside the repository.
 
 [Successful Pages run](https://github.com/crististefanita/chess/actions/runs/46317502470) deployed the same qualified static tree after the earlier provider failure and timeout. A fresh run used the final main identity; this success does not establish the cause of those earlier failures.

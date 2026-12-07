@@ -88,6 +88,12 @@ flowchart LR
 - The publication gate checks the channel, actual HTTP status, complete bytes, SHA-256 and ZIP CRC. Keep report and receipt paths inside the edition and preserve generated Extent bytes in Git.
 - Send the release notes as UTF-8. Read back the body by tag, verify the evidence link and apply retention after complete download verification.
 
+## Report layout
+
+The catalog links the edition's `reports/README.md`. Keep the paths read by `PublishedReleaseArchive`, the edition's qualification receipt and receipt inventory at their declared locations. Group auxiliary evidence by owner under `android/`, `web/`, `governance/` or `publication/`, with direct links from the report index.
+
+When reorganizing an edition, compare the before and after inventories by SHA-256, rerun documentation governance and the committed EN/RO pair, and replay `local-delivery` on the exact archived APK. Retain the original report bytes and commit identities. A newer APK gets its own report index and receipts.
+
 ## Release module
 
 [Release tools](../../release-tools/README.md) owns the Java gates, delivery scripts and protected signing record. Build its JAR before running the CLI. `atf-tests` uses that JAR through Maven.

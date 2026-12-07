@@ -1,4 +1,20 @@
 testChanges:
+  - id: CHESS-RELEASE-NESTED-EVIDENCE-EN
+    base: "9facd2710315f17b053a567c79bc494fb338211b"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#publishedEditionIndexesEveryRetainedEvidenceFile
+    contract: "Keep every root and nested release artifact indexed by its relative path."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-NESTED-EVIDENCE-RO
+    base: "21411cf08f4ade2248db9aea4de6bb9957f253c0"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    test: ro.atf.chess.DocumentationGovernanceTest#publishedEditionIndexesEveryRetainedEvidenceFile
+    contract: "Keep every root and nested release artifact indexed by its relative path."
+    allowDelete: false
+
   - id: CHESS-DOCUMENTATION-GROUP-SIZE
     base: "2243d53ebb8198f59a26674f871a23228cac4d2e"
     from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
