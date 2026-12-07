@@ -173,12 +173,17 @@ Use the externally staged candidate, its own Maven repository and fresh report p
 <details>
 <summary><strong>Capture the preflight identity</strong></summary>
 
+Place the JVM scratch directory beside the external Extent report. Delivery probes must distinguish an existing directory from a forbidden Windows Temp location.
+
 ```powershell
+$probeTemp = Join-Path (Split-Path -Parent $governanceExtent) 'jvm-probes'
+New-Item -ItemType Directory -Force -Path $probeTemp | Out-Null
+$forkTemp = '-DargLine=-Djava.io.tmpdir="{0}"' -f $probeTemp
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
-mvn @mavenRepo test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
-mvn @mavenRepo test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+mvn @mavenRepo test $forkTemp "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
+mvn @mavenRepo test $forkTemp "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
