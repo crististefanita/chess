@@ -16,6 +16,12 @@ Verificările de mai jos leagă APK-ul semnat de sursă și de recepțiile origi
 | [Lint](android/lint.html) · [Continuitatea semnării](android/signing-continuity.json) · [Execuția Android](game-review-execution.json) | Compatibilitate API, certificat și execuții originale. |
 | [Execuție GitHub Actions](https://github.com/crististefanita/chess/actions/runs/47799475399) · [Receipt](governance/component-execution.json) | Suita completă a rulat pe GitHub Actions, pe commitul care a produs APK-ul semnat. |
 
+## Verificarea publicării
+
+- [Rutele README din main și main_RO](publication/readme-routes.json), [descărcarea API autentificată](distribution-verification.json) și [descărcarea din Browser MCP](publication/browser-download.json) confirmă același APK complet.
+- [Paritate EN/RO](governance/documentation-pair.txt) · [Guvernanță EN](governance/documentation-en.html) · [Guvernanță RO](governance/documentation-ro.html).
+- [Retenție](publication/retention.json) confirmă ediția disponibilă pe GitHub și arhivarea ediției precedente.
+
 ## Reluare offline
 
 Folosește [inventarul](receipt-archives.json) și arhivele originale. APK-ul este disponibil în [pagina ediției](../README.md). [Procedura de release](../../../docs/release/README.md) descrie ordinea verificărilor.
