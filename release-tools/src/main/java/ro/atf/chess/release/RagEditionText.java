@@ -237,6 +237,9 @@ final class RagEditionText {
             case RELEASE_ARCHIVE -> new Wording(
                     "## Local published release",
                     "{} and {}");
+            case RELEASE_DOSSIER -> new Wording(
+                    "## Report layout",
+                    "the retained report indexes, receipt ZIPs and Extent with {} and {}");
             case RELEASE_JAR -> new Wording(
                     "## Responsibilities",
                     "{} and module JAR packaging");

@@ -144,6 +144,7 @@ final class RagRouteCatalog {
         LIBRARY_PROVENANCE("lib/README.md", "ReleaseGovernanceTest"),
         LIBRARY_BINARY("lib/README.md", "PlatformLibraryProvenanceTest"),
         RELEASE_ARCHIVE(RELEASE_GUIDE, "PublishedReleaseArchiveTest", "PublishedReleaseArchive verify"),
+        RELEASE_DOSSIER(RELEASE_GUIDE, "ReleaseDossierTest", "ReleaseGate report-dossier"),
         RELEASE_JAR("release-tools/README.md", "ReleaseModuleLayoutTest"),
         RELEASE_SCRIPTS("release-tools/README.md",
                 "ReleaseModuleLayoutTest",
@@ -185,6 +186,9 @@ final class RagRouteCatalog {
     record Route(String selector, Topic topic) {
         boolean matches(String path) {
             if (topic == Topic.ENGINE && hardFamily(path)) return false;
+            if (topic == Topic.RELEASE_DOSSIER && selector.equals("release/")) {
+                return path.matches("release/0\\.\\d+\\.\\d+/reports/.+");
+            }
             return selector.endsWith("/") ? path.startsWith(selector) : path.equals(selector);
         }
     }
@@ -489,6 +493,11 @@ final class RagRouteCatalog {
                             "release/",
                             "release-tools/scripts/sync-published-release.ps1",
                             "release-tools/src/main/java/ro/atf/chess/release/PublishedReleaseArchive.java"),
+                    bind(Topic.RELEASE_DOSSIER,
+                            "release/",
+                            "release-tools/src/main/java/ro/atf/chess/release/ReleaseDossier.java",
+                            "release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java",
+                            "atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java"),
                     bind(Topic.RELEASE_JAR,
                             "release-tools/pom.xml"),
                     bind(Topic.RELEASE_SCRIPTS,

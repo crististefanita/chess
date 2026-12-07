@@ -10,7 +10,7 @@ The checks below bind the signed APK to its source and original receipts. Downlo
 | [Android](android-game-review.html) | 30 assertions on API 28 and the exact signed APK, including a process restart. |
 | [Compact Web EN and RO](web/compact.html) · [Receipts](web/compact-receipts.zip) | Menu, board, opening navigation and review at 360 × 640 and 130% text. |
 | [Qualification](qualification.json) · [Verdict](qualification-gate.txt) · [Build](build-artifact.json) | Commit, signed APK, run identity and results. |
-| [Publication](github-release.json) · [Public HTTP](public-download.json) · [Authenticated API](distribution-verification.json) | Asset identity, download route and integrity of the complete binary. |
+| [Publication](github-release.json) · [Public HTTP](public-download.json) | Asset identity and verification of the full public download. |
 | [RAG](rag.txt) · [Plan](governance/rag-plan.yaml) · [Evidence](governance/rag-evidence.txt) · [LangGraph](governance/langgraph-resume.json) | Selected checks, exact execution and reconciled original suite receipts. |
 | [Git review](governance/test-changes.html) · [Version test](governance/test-changes-proof.html) · [Preflight](governance/preflight.txt) | The four version files and required checks. |
 | [Lint](android/lint.html) · [Signing continuity](android/signing-continuity.json) · [Android execution](game-review-execution.json) | API compatibility, certificate and original execution evidence. |

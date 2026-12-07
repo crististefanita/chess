@@ -12,6 +12,14 @@ public final class ReleaseGate {
     private ReleaseGate() { }
 
     public static void main(String[] args) throws IOException {
+        if (args.length > 0 && "report-dossier".equals(args[0])) {
+            if (args.length != 2) throw new IllegalArgumentException("Expected report-dossier <release catalog directory>");
+            for (var edition : ReleaseDossier.verify(Path.of(args[1]))) {
+                System.out.printf("PASS report-dossier version=%s files=%d archives=%d componentCases=%d%n",
+                        edition.version(), edition.files(), edition.archives(), edition.componentCases());
+            }
+            return;
+        }
         if (args.length > 0 && "local-delivery".equals(args[0])) {
             if (args.length != 5) throw new IllegalArgumentException("Expected local-delivery <Git source> <publication SHA> <destination release> <verified APK>");
             var result = PublishedReleaseArchive.verify(Path.of(args[1]), args[2], Path.of(args[3]), Path.of(args[4]));

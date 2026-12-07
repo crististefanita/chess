@@ -90,9 +90,25 @@ flowchart LR
 
 ## Report layout
 
-The catalog links the edition's `reports/README.md`. Keep the paths read by `PublishedReleaseArchive`, the edition's qualification receipt and receipt inventory at their declared locations. Group auxiliary evidence by owner under `android/`, `web/`, `governance/` or `publication/`, with direct links from the report index.
+The catalog links each edition's `reports/README.md`. Keep one direct link per evidence file. Keep paths referenced by qualification and delivery stable. Group auxiliary evidence under `android/`, `web/`, `governance/` or `publication/`.
 
-When reorganizing an edition, compare the before and after inventories by SHA-256, rerun documentation governance and the committed EN/RO pair, and replay `local-delivery` on the exact archived APK. Retain the original report bytes and commit identities. A newer APK gets its own report index and receipts.
+1. Compare evidence bytes before and after reorganizing the index. Keep the original Extent, receipt archives and source commits.
+2. Run the offline dossier check on both branches. It verifies index coverage, duplicate links and HTML, ZIP fingerprints and CRCs. It checks qualification-bound Extent hashes and reconciles each JVM case against the original Surefire XML. [Executable checks](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
+3. Check committed EN/RO parity. Use `local-delivery` with the exact archived APK for delivery replay. The dossier check reads the two qualified editions in the catalog and needs only the Git checkout and the release-tools classpath.
+
+```powershell
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier release
+```
+
+RAG selects `ReleaseDossierTest` for changes under a versioned `reports/`. The report audit remains independent of APK promotion.
+
+For native replay, obtain the exact APK, unpack the original component and native archives, and pass their suite and Game Review directories with the original Extent files. Find the version and producer commit in the edition's qualification receipt. [Release catalog](../../release/README.md)
+
+```powershell
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate verify-evidence $version $producer $apk $componentXml $componentExtent $gameReviewReceipts $gameReviewExtent
+```
+
+`VERIFIED_EVIDENCE_ONLY` means the original observations were reconciled offline.
 
 ## Release module
 
