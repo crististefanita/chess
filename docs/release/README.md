@@ -88,6 +88,12 @@ flowchart LR
 - Poarta de publicare verifică canalul, statusul HTTP observat, octeții compleți, SHA-256 și CRC-ul ZIP. Păstrați căile rapoartelor și recepțiilor în dosarul ediției și octeții Extent generați identic în Git.
 - Trimiteți notele în UTF-8. Recitiți corpul publicat după tag, verificați linkul către dovezi și aplicați retenția după verificarea descărcării complete.
 
+## Organizarea rapoartelor
+
+Catalogul trimite la `reports/README.md` al ediției. Păstrează la căile declarate fișierele citite de `PublishedReleaseArchive`, de recepția de calificare și de inventarul recepțiilor. Grupează dovezile auxiliare după responsabilitate în `android/`, `web/`, `governance/` sau `publication/` și leagă-le direct din indexul rapoartelor.
+
+La reorganizarea unei ediții, compară inventarele înainte și după prin SHA-256, rulează guvernanța documentației și poarta perechii EN/RO, apoi verifică `local-delivery` cu APK-ul arhivat exact. Păstrează octeții originali ai rapoartelor și identitatea commiturilor. Un APK nou primește index și recepții proprii.
+
 ## Modulul de release
 
 [Modulul release-tools](../../release-tools/README.md) deține porțile Java, scripturile de livrare și identitatea de semnare protejată. Construiți JAR-ul înaintea comenzilor CLI. `atf-tests` îl consumă prin Maven.

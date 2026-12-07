@@ -446,8 +446,10 @@ class DocumentationGovernanceTest {
                 linksTo(prose(edition.resolve("README.md")), "reports/README.md"));
 
         var evidenceLinks = prose(reports.resolve("README.md"));
-        try (var files = Files.list(reports)) {
-            var artifacts = files.filter(Files::isRegularFile).map(path -> path.getFileName().toString())
+        try (var files = Files.walk(reports)) {
+            var artifacts = files.filter(Files::isRegularFile)
+                    .map(reports::relativize)
+                    .map(path -> path.toString().replace('\\', '/'))
                     .filter(name -> !name.equals("README.md")).sorted().toList();
             check.same("The current evidence directory contains original Extent reports", true,
                     artifacts.stream().anyMatch(name -> name.endsWith(".html")));
