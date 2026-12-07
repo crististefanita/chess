@@ -4,7 +4,7 @@
 
 ## Overview
 
-Choose the smallest check that can observe the behavior at risk. Add a platform probe when packaging, rendering or lifecycle is part of the contract. [Testing index and executable selections](README.md).
+Choose the smallest check that can observe the behavior at risk. Add a platform probe when packaging, rendering or lifecycle is part of the contract. [Testing guide](../../atf-tests/ATF_TestingGuide.md) · [Testing index and executable selections](README.md).
 
 ## From change to evidence
 
