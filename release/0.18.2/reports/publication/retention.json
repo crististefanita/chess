@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "currentTag": "v0.18.2",
+  "currentReleaseId": 472149918,
+  "retiredTag": "v0.18.1",
+  "archivedAssetSha256": "sha256:be4b41abc4a6684bac39eb248d4a62d91716064474227d9f9644d793d330b0e2",
+  "archivedQualification": "release/0.18.1/reports/qualification.json"
+}

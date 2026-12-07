@@ -1,8 +1,9 @@
 {
   "status": "PASS",
-  "observedUtc": "2026-12-07T10:45:42.5287486Z",
-  "channel": "GitHub public asset HTTP before README activation",
-  "repository": "crististefanita/chess",
+  "observedUtc": "2026-12-07T11:10:12.5587872Z",
+  "channel": "GitHub public HTTP from repository README",
+  "readmeCommit": "595d809cebe445ce11817175dcef48b459f203c9",
+  "readmeBlob": "8c401782f10cbd16f1890b9caa5f8949221eaf09",
   "tag": "v0.18.2",
   "targetCommit": "09f136b2c8442d85b32912d4761aca5546e3a736",
   "releaseUrl": "https://github.com/crististefanita/chess/releases/tag/v0.18.2",

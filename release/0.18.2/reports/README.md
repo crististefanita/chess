@@ -16,6 +16,12 @@ The checks below bind the signed APK to its source and original receipts. Downlo
 | [Lint](android/lint.html) · [Signing continuity](android/signing-continuity.json) · [Android execution](game-review-execution.json) | API compatibility, certificate and original execution evidence. |
 | [GitHub Actions execution](https://github.com/crististefanita/chess/actions/runs/47799475399) · [Receipt](governance/component-execution.json) | The complete suite ran on GitHub Actions against the signed APK producer commit. |
 
+## Publication verification
+
+- [README routes on main and main_RO](publication/readme-routes.json), the [authenticated API download](distribution-verification.json), and the [Browser MCP download](publication/browser-download.json) confirm the same complete APK.
+- [EN/RO parity](governance/documentation-pair.txt) · [EN governance](governance/documentation-en.html) · [RO governance](governance/documentation-ro.html).
+- [Retention](publication/retention.json) records the current GitHub release and the archived preceding APK.
+
 ## Offline replay
 
 Use the [inventory](receipt-archives.json) and original receipt archives. Download the APK from the [edition page](../README.md). The [release procedure](../../../docs/release/README.md) describes the verification order.
