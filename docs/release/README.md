@@ -173,12 +173,17 @@ Folosiți candidatul extern, propriul depozit Maven și căi noi pentru rapoarte
 <details>
 <summary><strong>Capturează identitatea pentru preflight</strong></summary>
 
+Creați folderul temporar JVM lângă raportul Extent extern. Probele de livrare trebuie să distingă un director existent de unul interzis în Windows Temp.
+
 ```powershell
+$probeTemp = Join-Path (Split-Path -Parent $governanceExtent) 'jvm-probes'
+New-Item -ItemType Directory -Force -Path $probeTemp | Out-Null
+$forkTemp = '-DargLine=-Djava.io.tmpdir="{0}"' -f $probeTemp
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
-mvn @mavenRepo test "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
-mvn @mavenRepo test "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+mvn @mavenRepo test $forkTemp "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
+mvn @mavenRepo test $forkTemp "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun

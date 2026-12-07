@@ -118,7 +118,11 @@ if ([string]::IsNullOrWhiteSpace($selector)) { throw 'Empty JVM_SELECTOR' }
 $planSha = (Get-FileHash -LiteralPath $plan -Algorithm SHA256).Hash.ToLowerInvariant()
 $commit = (git -C $checkout rev-parse HEAD).Trim()
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$probeTemp = Join-Path $workRoot 'jvm-probes'
+New-Item -ItemType Directory -Force -Path $probeTemp | Out-Null
+$forkTemp = '-DargLine=-Djava.io.tmpdir="{0}"' -f $probeTemp
 $proofArgs = @(
+    $forkTemp,
     "-Dtest=$selector", '-Dsurefire.failIfNoSpecifiedTests=false',
     "-Dchess.preflight.commit=$commit", "-Dchess.preflight.runId=$run",
     "-Dchess.rag.planSha256=$planSha", "-Dchess.extent=$workRoot/rag-components.html"
