@@ -4,7 +4,7 @@
 
 ## Pe scurt
 
-Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o probă pe platformă când contractul depinde de împachetare, randare sau ciclul de viață. [Indexul testării și selecțiile executabile](README.md).
+Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o probă pe platformă când contractul depinde de împachetare, randare sau ciclul de viață. [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · [Indexul testării și selecțiile executabile](README.md).
 
 ## De la schimbare la dovadă
 
