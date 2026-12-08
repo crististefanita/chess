@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-LOOPBACK-WASM-PROOF</strong></summary>
+<summary><strong>CHESS-RAG-NATIVE-STOCKFISH-BURST</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-LOOPBACK-WASM-PROOF
-    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
-    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
-    contract: "Citește fișierul WASM prin HTTP și verifică statutul, tipul MIME exact și octeții nemodificați."
+  - id: CHESS-RAG-NATIVE-STOCKFISH-BURST
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
+    contract: "Selectează proba rafalei UCI native și a persistenței analizei la schimbarea transportului Stockfish. Păstrează proba Android semnată ca dovadă separată."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-MATCH-ANALYSIS-NAMED-FIXTURES</strong></summary>
+<summary><strong>CHESS-STOCKFISH-0183-REACTOR-3</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-MATCH-ANALYSIS-NAMED-FIXTURES
-    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
-    from: atf-tests/src/test/resources/match-analysis-cases.json
-    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
-    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
-    contract: "Păstrează cele șase checkpointuri vechi și definește corespondentele lor nominale v6 pentru analiza dezactivată, istoricul și partidele active și încheiate."
+  - id: CHESS-STOCKFISH-0183-REACTOR-3
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verifică dacă versiunea candidatului rezolvă în continuare artefactul independent release-tools în reactorul Maven."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP</strong></summary>
+<summary><strong>CHESS-STOCKFISH-0183-REACTOR-2</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP
-    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
-    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
-    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
-    contract: "Păstrează aserțiunile despre checkpointul salvat inițial și cere ca checkpointul nominal v6 să păstreze configurația, identitatea, alegerea deschiderii, rezultatul și tabla."
+  - id: CHESS-STOCKFISH-0183-REACTOR-2
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verifică dacă versiunea candidatului rezolvă în continuare artefactul independent release-tools în reactorul Maven."
     allowDelete: false
 ```
 

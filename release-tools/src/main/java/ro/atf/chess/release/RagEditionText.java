@@ -76,6 +76,9 @@ final class RagEditionText {
             case WEB_STOCKFISH -> new Wording(
                     "## Verificare",
                     "{}, {} cu WASM-ul fixat și verificare separată a randării în Browser MCP");
+            case NATIVE_STOCKFISH -> new Wording(
+                    "### Rafale UCI native lângă mat",
+                    "{}, {}, {} și analiza nativă semnată prin {}");
             case HINT_PRESENTATION -> new Wording(
                     "### Paritatea meniurilor și indiciilor",
                     "{}, {}, {} și verificare Android pe profil compact RO/EN la 130%");

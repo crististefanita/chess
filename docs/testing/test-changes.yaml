@@ -3897,3 +3897,35 @@ testChanges:
     test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
     contract: "Citește fișierul WASM prin HTTP și verifică statutul, tipul MIME exact și octeții nemodificați."
     allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-REACTOR-1
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verifică dacă versiunea candidatului rezolvă în continuare artefactul independent release-tools în reactorul Maven."
+    allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-REACTOR-2
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verifică dacă versiunea candidatului rezolvă în continuare artefactul independent release-tools în reactorul Maven."
+    allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-REACTOR-3
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verifică dacă versiunea candidatului rezolvă în continuare artefactul independent release-tools în reactorul Maven."
+    allowDelete: false
+
+  - id: CHESS-RAG-NATIVE-STOCKFISH-BURST
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
+    contract: "Selectează proba rafalei UCI native și a persistenței analizei la schimbarea transportului Stockfish. Păstrează proba Android semnată ca dovadă separată."
+    allowDelete: false

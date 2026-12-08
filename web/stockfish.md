@@ -147,6 +147,10 @@ TeaVM țintește Java 17, iar testele rulează pe Java 21. Guvernanța portabili
 
 [Strategia de testare](../docs/testing/README.md) · [Profiluri Web](verification.md) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare) · [Dovezi de platformă rămase](../docs/feedback/stockfish-web.md)
 
+### Rafale UCI native lângă mat
+
+Un consumator UCI întârziat poate primi sute de linii exacte când mai multe continuări de mat ating aceeași adâncime. Cititorul procesului nativ așteaptă când coada ajunge la 512 linii. Păstrează ordinea până la `bestmove` și se deblochează la închiderea sesiunii. Proba de componentă umple coada cu trei continuări de mat într-o mutare și verifică indiciul, ultima pereche liberă și jucată din analiză și anularea. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+
 ### Proba Stockfish randată
 
 Pentru [buildul Web extern](verification.md#paritatea-web-a-motorului), setați `$site` la directorul site-ului și `$chromium` la executabilul browserului. Folosiți argumentele Maven private și o cale nouă de raport. JUnit servește pachetul la o adresă loopback și lansează browserul în mod headless.

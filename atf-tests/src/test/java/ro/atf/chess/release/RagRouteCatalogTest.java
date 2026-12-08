@@ -53,6 +53,13 @@ class RagRouteCatalogTest {
         check.same("The Stockfish verification keeps the pinned invocation",
                 "ChessWebStockfishTransportTest|node --test web/tests/stockfish/stockfish*.test.mjs",
                 RagRouteCatalog.Topic.WEB_STOCKFISH.render("{}|{}"));
+        var nativeStockfish = RagRouteCatalog.Topic.NATIVE_STOCKFISH;
+        var transport = "chess-core/src/main/java/ro/atf/chess/StockfishTransport.java";
+        check.same("A native transport change selects the mate burst proof", true, RagRouteCatalog.ROUTES.stream()
+                .anyMatch(route -> route.topic() == nativeStockfish && route.matches(transport)));
+        check.same("Native transport keeps the executable regression and the separate device check",
+                List.of("StockfishProcessBurstTest", "StockfishCoachingComponentTest", "StockfishReviewPersistenceComponentTest",
+                        "BoardSanity -Distribution -GameReviewOnly"), nativeStockfish.checks());
         check.same("The promotion hint keeps the complete qualification command",
                 "UiPromotionGateTest|ReleaseGate qualification",
                 RagRouteCatalog.Topic.PROMOTION_QUALIFICATION.render("{}|{}"));
