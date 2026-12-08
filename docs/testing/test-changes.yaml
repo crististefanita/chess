@@ -4042,3 +4042,11 @@ testChanges:
     test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
     contract: "Select the native process burst and review persistence components for Stockfish transport changes. Preserve the signed Android check as separate evidence."
     allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-ANDROID-VERSION
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Verify the Gradle version 0.18.3 and code 45 against the Maven reactor, active candidate catalog and preceding published Android package."
+    allowDelete: false

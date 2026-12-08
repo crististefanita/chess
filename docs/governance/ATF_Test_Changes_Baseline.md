@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-STOCKFISH-0183-ANDROID-VERSION</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-STOCKFISH-0183-ANDROID-VERSION
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Verify the Gradle version 0.18.3 and code 45 against the Maven reactor, active candidate catalog and preceding published Android package."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-RAG-NATIVE-STOCKFISH-BURST</strong></summary>
 
 ```yaml
@@ -98,22 +114,6 @@ testChanges:
   - id: CHESS-STOCKFISH-0183-REACTOR-3
     base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
     from: release-tools/pom.xml
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
-    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-STOCKFISH-0183-REACTOR-2</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-STOCKFISH-0183-REACTOR-2
-    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
-    from: atf-tests/pom.xml
     replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
     contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
