@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.Set;
 import ro.atf.chess.ChessPosition.Move;
 import ro.atf.chess.MatchSetup.Level;
@@ -67,9 +66,48 @@ final class OpeningRepertoire {
 
     private static ArrayList<Move> permutation(ChessPosition position, List<Move> moves, long cycle) {
         var shuffled = new ArrayList<>(moves);
-        long seed = ((long) position.searchKey().hashCode() << 32) ^ cycle ^ 0x9E3779B97F4A7C15L;
-        Collections.shuffle(shuffled, new Random(seed));
+        long seed = ((long) openingHash(position.searchKey()) << 32) ^ cycle ^ 0x9E3779B97F4A7C15L;
+        var random = new OpeningRandom(seed);
+        for (int size = shuffled.size(); size > 1; size--) {
+            Collections.swap(shuffled, size - 1, random.nextInt(size));
+        }
         return shuffled;
+    }
+
+    /** Retains the original JVM record hash in the persisted opening sequence. */
+    private static int openingHash(ChessPosition.SearchKey key) {
+        int hash = Long.hashCode(key.first());
+        hash = 31 * hash + Long.hashCode(key.second());
+        hash = 31 * hash + Long.hashCode(key.third());
+        hash = 31 * hash + Long.hashCode(key.fourth());
+        hash = 31 * hash + key.turn();
+        hash = 31 * hash + key.castleRights();
+        return 31 * hash + key.enPassant();
+    }
+
+    /** Keeps the original JVM shuffle order for saved choices on every runtime. */
+    private static final class OpeningRandom {
+        private static final long MULTIPLIER = 0x5DEECE66DL;
+        private static final long MASK = (1L << 48) - 1;
+        private long seed;
+
+        private OpeningRandom(long seed) { this.seed = (seed ^ MULTIPLIER) & MASK; }
+
+        private int next31() {
+            seed = (seed * MULTIPLIER + 11) & MASK;
+            return (int) (seed >>> 17);
+        }
+
+        private int nextInt(int bound) {
+            int bits = next31();
+            if ((bound & (bound - 1)) == 0) return (int) ((bound * (long) bits) >>> 31);
+            int index = bits % bound;
+            while (bits - index + (bound - 1) < 0) {
+                bits = next31();
+                index = bits % bound;
+            }
+            return index;
+        }
     }
 
     Move reviewReply(ChessPosition position) {

@@ -4074,3 +4074,35 @@ testChanges:
     test: ro.atf.chess.WebStockfishReviewReferenceTest#preservesTheExactBatchesAndRatingMode
     contract: "Keep the two archive IDs and bookmarks. Compare exact Stockfish batches and the expected rating mode on the JVM."
     allowDelete: false
+
+  - id: CHESS-WEB-MATCH-STOCKFISH-COMPACT
+    base: "00e4b16c734d3da91aead2de4d2df9487274f126"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    test: ro.atf.chess.ChessWebMatchAnalysisEvidenceTest#projectsTheExactStockfishBatchesForBothPositions
+    contract: "Project the history and live Stockfish batches independently. Verify the localized score, original PV and fixed compact board."
+    allowDelete: false
+
+  - id: CHESS-WEB-MATCH-STOCKFISH-ASSERTIONS
+    base: "00e4b16c734d3da91aead2de4d2df9487274f126"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    test: ro.atf.chess.ChessWebMatchAnalysisEvidenceTest#rejectsTheWrongPositionAndMovementThatWouldStretchTheReplay
+    contract: "Reject a substituted score, reply, provider label or compact capture geometry."
+    allowDelete: false
+
+  - id: CHESS-WEB-NATIVE-HARD-RELOAD
+    base: "00e4b16c734d3da91aead2de4d2df9487274f126"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBotPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    test: ro.atf.chess.ChessWebBotEvidenceTest#jvmReferenceKeepsTheExactNativeCheckpoint
+    contract: "Recalculate the Native Hard reply from the exact canonical checkpoint, including current named openings and legacy saves."
+    allowDelete: false
+
+  - id: CHESS-WEB-NATIVE-OPENING-PARITY
+    base: "00e4b16c734d3da91aead2de4d2df9487274f126"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    test: ro.atf.chess.ChessWebBotEvidenceTest#seededOpeningsKeepThePublishedJvmSequence
+    contract: "Compare seeded Native opening choices across JVM and TeaVM. Preserve the existing JVM order, including cycle boundaries and a large saved choice."
+    allowDelete: false

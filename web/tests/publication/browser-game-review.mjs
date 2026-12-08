@@ -17,7 +17,7 @@ if (accessibilityScenario) args.shift();
 assert.ok(args.length === 4 || args.length === 5, 'Usage: node browser-game-review.mjs [--accessibility] <site> <archive fixture|scenario> <new-evidence-directory> <edge-exe> [public-home-url]');
 const [site, , evidence, browserPath] = args.map(path => resolve(path));
 const activeScenario = args[1] === '--active';
-const reviewCalculationTimeout = 150_000;
+const engineCalculationTimeout = 150_000;
 const aiScenario = args[1] === '--ai';
 const ledgerScenario = args[1] === '--ledger';
 const archivesScenario = args[1] === '--archives';
@@ -278,16 +278,19 @@ try {
             readOnly: match.dataset.readOnly === 'true', id: match.dataset.matchId, slot: Number(match.dataset.slot),
             orientation: board.dataset.orientation, upperLeft: board.firstElementChild.dataset.square,
             lowerRight: board.lastElementChild.dataset.square,
-            profile: [...document.querySelectorAll('.match-player')].find(seat => seat.dataset.side === match.dataset.humanSide).textContent
-                + ' · ' + [...document.querySelectorAll('.match-player')].find(seat => seat.dataset.side !== match.dataset.humanSide).textContent,
-            announcing: document.querySelector('#match-turn').textContent, urlPath: location.pathname,
+            profile: [...document.querySelectorAll('.match-player')].find(seat => seat.dataset.side === match.dataset.humanSide).title
+                + ' · ' + [...document.querySelectorAll('.match-player')].find(seat => seat.dataset.side !== match.dataset.humanSide).title,
+            announcing: document.querySelector('#match-result').textContent, urlPath: location.pathname,
             analyzing: !document.querySelector('#analysis-progress').hidden, analyzeDisabled: document.querySelector('#analyze').disabled,
             checkpoint: match.dataset.checkpoint, route: location.hash, automatic: automation.checked, automaticVisible: !automation.parentElement.hidden };
     })()`);
-    const waitActive = (label, predicate) => until(async () => {
+    const waitActive = (label, predicate, timeout) => until(async () => {
         const state = await activeState();
         return state && predicate(state) ? state : null;
-    }, label);
+    }, label, timeout).catch(async failure => {
+        const state = await activeState().catch(() => null);
+        throw new Error(`${failure.message}. Active game: ${JSON.stringify(state)}`, { cause: failure });
+    });
     const square = key => `#match-board button[data-square="${key}"]`;
 
     async function move(from, to, ply) {
@@ -338,12 +341,16 @@ try {
         await touch('#open-ai');
         await until(() => evaluate(visible('#ai-setup')), 'native AI setup');
         const choices = await evaluate(`[...document.querySelector('#ai-level').options].map(option => option.value).join(',')`);
-        assert.equal(choices, 'BASIC,ADVANCED,HARD');
+        assert.equal(choices, 'BASIC,ADVANCED,HARD,STOCKFISH_LITE');
         await chooseOption('#ai-side', 'BLACK');
         await chooseOption('#ai-level', 'HARD');
         await touch('#start-ai');
         const pending = await waitActive('black player before first AI reply', value => value.ply === 0 && value.awaitingBot);
-        const pendingMatchCheckpoint = '3|BLACK|HARD|0|';
+        assert.ok(pending.checkpoint.startsWith('ai|'));
+        const pendingMatchCheckpoint = pending.checkpoint.slice(3);
+        const engine = await import(pathToFileURL(join(await runtimeDirectory(site), 'chess-engine.mjs')).href);
+        assert.equal(engine.canonicalCheckpoint(pendingMatchCheckpoint), pendingMatchCheckpoint);
+        assert.equal(JSON.parse(engine.prepareExternalOpponentMove(pendingMatchCheckpoint)).engine, 'NATIVE');
         check('ai-setup', true, pending.mode === 'AI' && pending.humanSide === 'BLACK' && pending.level === 'HARD' &&
             pending.profile.includes('Hard') && pending.urlPath === hostPath);
         check('ai-black-orientation', true, pending.orientation === 'BLACK' && pending.upperLeft === 'h1' && pending.lowerRight === 'a8');
@@ -357,9 +364,10 @@ try {
         check('bot-reloaded', true, resumed.checkpoint === pending.checkpoint && resumed.fen === pending.fen &&
             resumed.orientation === pending.orientation && resumed.profile === pending.profile && resumed.urlPath === hostPath);
         await capture('ai-resumed.png');
-        const replied = await waitActive('settled AI reply', value => value.ply === 1 && !value.awaitingBot);
-        check('bot-reply', 'e2e4', replied.last);
-        const completedMatchCheckpoint = pendingMatchCheckpoint + replied.last;
+        const replied = await waitActive('settled AI reply', value => value.ply === 1 && !value.awaitingBot, engineCalculationTimeout);
+        const expectedReply = engine.computeBotMove(pendingMatchCheckpoint);
+        check('bot-reply', expectedReply, replied.last);
+        const completedMatchCheckpoint = engine.canonicalCheckpoint(pendingMatchCheckpoint + expectedReply);
         assert.equal(replied.checkpoint, `ai|${completedMatchCheckpoint}`);
         assert.equal(replied.turn, 'BLACK');
         await capture('ai-replied.png');
@@ -390,6 +398,7 @@ try {
         await evaluate(`document.querySelector('#profile-language').value = '${language}'; void 0`);
         await touch('#save-profile');
         await until(() => evaluate(`document.documentElement.lang === '${language}' && !location.search`), 'saved profile language');
+        await until(() => displayed('#open-saved'), 'saved games available after the locale reload');
         await touch('#open-saved');
         await touch('.match-row[data-mode="AI"]');
         const personalized = await waitActive('game with personalized profile', value => value.profile.startsWith('Ștefan · '));
@@ -431,7 +440,7 @@ try {
         await capture('active-reloaded.png');
 
         await openMatchReview();
-        const partial = await wait('fresh review of unfinished line', value => value.ply === 3 && value.branch === 'HISTORY', reviewCalculationTimeout);
+        const partial = await wait('fresh review of unfinished line', value => value.ply === 3 && value.branch === 'HISTORY', engineCalculationTimeout);
         const partialArchive = await evaluate(savedReview);
         check('unfinished-analysis', true, partial.fen === recorded.fen && typeof partialArchive.review === 'string' && await evaluate(savedMatch) === recorded.checkpoint);
         if (await displayed('#review-close')) await touch('#review-close');
@@ -444,7 +453,7 @@ try {
         assert.equal(complete.checkpoint, '1|f2f3 e7e5 g2g4 d8h4');
 
         await openMatchReview();
-        const fresh = await wait('fresh review of checkmate', value => value.ply === 4 && value.branch === 'HISTORY', reviewCalculationTimeout);
+        const fresh = await wait('fresh review of checkmate', value => value.ply === 4 && value.branch === 'HISTORY', engineCalculationTimeout);
         const generated = await evaluate(`window.chessWebAudit.reviews.find(record => record.checkpoint === ${JSON.stringify(complete.checkpoint)})`);
         check('analysis-archive', true, generated.checkpoint === complete.checkpoint && generated.review.length > 0 &&
             generated.review !== partialArchive.review && Boolean(fresh.archiveId) && Boolean(await evaluate(`localStorage.getItem('${ledgerKey}')`)));
@@ -599,7 +608,7 @@ try {
         check('two-archives', true, Boolean(archiveAId) && Boolean(archiveBId) && archiveAId !== archiveBId &&
             initial.every(row => row.result === 'BLACK_WINS' && row.reviewed === 'false'));
 
-        const firstA = await openArchived(archiveAId, archiveACheckpoint, reviewCalculationTimeout);
+        const firstA = await openArchived(archiveAId, archiveACheckpoint, engineCalculationTimeout);
         check('analysis-a', true, firstA.ply === 4 && firstA.fen === mateFen && firstA.orientation === 'WHITE' &&
             JSON.stringify(await requests()) === JSON.stringify([archiveACheckpoint]));
         await touch('button[data-ply="3"]');
@@ -620,7 +629,7 @@ try {
         const withA = await backToResults(archiveAId);
         assert.equal(withA.find(row => row.id === archiveAId).reviewed, 'true');
         assert.equal(withA.find(row => row.id === archiveBId).reviewed, 'false');
-        const firstB = await openArchived(archiveBId, 'ai|' + archiveBCheckpoint, reviewCalculationTimeout);
+        const firstB = await openArchived(archiveBId, 'ai|' + archiveBCheckpoint, engineCalculationTimeout);
         check('analysis-b', true, firstB.ply === 4 && firstB.last === 'd8h4' && firstB.fen !== firstA.fen && firstB.orientation === 'BLACK' &&
             JSON.stringify(await requests()) === JSON.stringify([archiveACheckpoint, archiveBCheckpoint]));
         await touch('button[data-ply="1"]');

@@ -70,7 +70,7 @@ sequenceDiagram
 
 Browser probes use the compiled `$site`, the `$edge` executable and a fresh `$evidence` directory outside the site for each run. For public probes with a dedicated flag, append the README URL as the last Node argument. [Test strategy](../docs/testing/README.md)
 
-The driver verifies served files under `/chess/`, reloads on the AI turn and checks the move with the JVM. After changing name and language, the match checkpoint is identical. Extent embeds captures. For the public destination, use `-Dchess.web.bot.public=true`. [Android check](../docs/testing/README.md#game-and-history)
+The driver verifies served files under `/chess/` and reloads on the Native Hard turn. TeaVM and JVM calculate the reply from the same saved checkpoint, including the opponent name and opening choice. After changing name and language, the match checkpoint is identical. Extent embeds captures. For the public destination, use `-Dchess.web.bot.public=true`. [Android check](../docs/testing/README.md#game-and-history)
 
 <details>
 <summary><strong>Reload probe and Extent</strong></summary>

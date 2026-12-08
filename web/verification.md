@@ -126,18 +126,30 @@ Use the [AI analysis guide](games.md#analysis-in-an-ai-match) for the UI journey
 | Adapter | Compact profile | Evidence |
 | --- | --- | --- |
 | Android | 720 × 1280 · 320 dpi · 1.3× | EN/RO setup, replay and process restart. |
-| Web | 360 × 640 · 130% | EN/RO MCP captures at history, replay, return and resume. |
+| Web | 360 × 640 · 130% | EN/RO browser captures at history, replay, return and resume. |
 
-- **Component.** `ReplayBoardLayoutTest` and `ChessWebStudyShellTest#replayChromeKeepsFixedSlots` check the fixed frames and invalid geometry.
+- **Component.** `ReplayBoardLayoutTest` and `ChessWebStudyShellTest#replayChromeKeepsFixedSlots` check the fixed frames and invalid geometry. `ChessWebMatchAnalysisEvidenceTest` checks that a batch from the live position cannot qualify the history score or variation.
 - **Android.** Run `-AnalysisOnly -CompactMatchAnalysisOnly`, with `-Distribution -SourceCommit <sha>` for the exact signed APK. Import the original receipts with `AndroidSanityPublication#publishCompactMatchAnalysisSanity`. [Device setup and receipt](../docs/testing/android/android-replay.md#source-sized-replay-and-enlarged-text)
-- **Web.** `ChessWebMatchAnalysisPublication` verifies `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` and `chess.web.match.source`. Use a fresh `chess.web.match.extent`. Retain the original captures and measured rectangles.
+- **Web.** `ChessWebMatchAnalysisPublication` verifies `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` and `chess.web.match.source`. Use a fresh `chess.web.match.extent`. The publisher runs Node against that immutable runtime and saves the reference batches beside the original captures. [Stockfish reference](tests/match/analysis/stockfish-match-reference.mjs) · [JVM publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java)
+
+| Checkpoint | Assertion |
+| --- | --- |
+| History after 1.e4 | The meter, localized Stockfish label and indicated move match the exact batch for ply 1. The forward and backward arrows preserve the game board rectangle. |
+| Line and return | Steps 0 → 1 → 2 → 1 show the first move, reply and rewind from the same PV. The replay stays square and fixed. Closing restores ply 1 and its hint. |
+| Reopen at 2/2 | The initial hint is hidden. Revealing it again uses the separate exact batch for ply 2. |
+| Usable width | At 130%, the 8 px rail, 5 px gap and square fill the padded content width. Each bulb target remains fully visible at 48 px or larger. |
 
 <details>
-<summary><strong>Read the paired replay fixture</strong></summary>
+<summary><strong>Publish both compact browser receipts</strong></summary>
 
-- After 1.e4 e5, select 1/2. Expect +0.05 for White and …Nc6. Step 0 → 1 → 2 → 1 in the replay and return to 1/2.
-- Reopen the same slot at 2/2. Expect +0.19 for White and, on Web, Nf3.
-- Compare the square and rail against each platform's usable space. The recorded Android bounds were 694 × 665 px after reserving the rail, with a square side of 665 px (332.5 dp). The Web reference uses an 8 px rail, a 5 px gap and 48 px touch targets.
+Use the same run ID, source revision and immutable runtime for the EN and RO captures. Give Node on PATH access to that runtime, or set `-Dchess.web.node=<path>`.
+
+```powershell
+mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchAnalysisPublication' `
+    "-Dchess.web.match.browser=$browserReceipts" "-Dchess.web.match.runtime=$runtime" `
+    "-Dchess.web.match.runId=$runId" "-Dchess.web.match.source=$sourceCommit" `
+    "-Dchess.web.match.extent=$extent"
+```
 
 </details>
 
@@ -174,6 +186,18 @@ For the affected surface, select `ChessWebQuestStudyTest`, `ChessWebOpeningStudy
 | `ChessWebReviewPresentationTest` · `ChessWebReviewAccessibilityTest` | Grades, focus, bounds, and the source of each announcement. [Keyboard probe](game-review.md#keyboard-navigation-in-game-review) · [Screen reader probe](game-review.md#screen-readers-in-game-review) |
 
 The [review commands](game-review.md#game-review) own import and a real reload. [TalkBack probe](../docs/testing/android/sanity.md#talkback-probe)
+
+### Choose the reference by engine
+
+| Probe | Reference | What must agree |
+| --- | --- | --- |
+| Native Hard reply after reload | JVM Native calculation from the exact saved setup and opening choice | One UCI reply, the new checkpoint and Black to move. [AI match probe](games.md#ai-match) |
+| Native analysis compatibility | Native numeric fixtures on JVM and the explicit TeaVM compatibility adapter | Same Native evaluation and variation for the same checkpoint and ply. [AI analysis checks](#analysis-in-the-ai-game) |
+| Import, graph, keyboard and screen reader | The same imported JVM report and its digest | Selected move, graph point, line, focus and speech after restore. [Game Review probes](game-review.md#game-review) |
+| Fresh active and archived reports | Independent run of the packaged Stockfish WASM in calculation order | Exact projected review and both batches per ply. [Stockfish comparison](#stockfish-review-comparison-in-extent) |
+| Compact analysis in an AI match | Exact packaged Stockfish batches for the history and live positions | Localized score, meter, hint and replay from the displayed ply. [Compact receipt](#native-source-sized-replay-sanity) |
+
+Both runtimes derive the shuffle seed from the same board fields and use the original JVM bounded-index rule. Saved choices keep their historical JVM order. The parity snapshot checks sequences from the initial position and after 1.e4, including cycle boundaries and a large saved choice. [Portable opening selection](../chess-core/src/main/java/ro/atf/chess/OpeningRepertoire.java) · [Seeded reply regression](../atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java)
 
 ### Stockfish review comparison in Extent
 
