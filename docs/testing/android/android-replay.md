@@ -159,25 +159,43 @@ califică un APK semnat. [Identitatea de semnare](../../release/README.md#califi
 
 ## Rotația în timpul redării
 
-Folosiți build-ul semnat cu `-Distribution -ReplayRotationOnly -SourceCommit <sha>`.
-Proba compactă EN/RO rotește fiecare suprafață deja deschisă 0° → 90° → 0°,
-cerând o altă Activity reluată la fiecare rotire. Verifică indiciul AI
-dezvăluit, varianta calculată/de teorie, cursorul fiecărei variante,
-semimutarea matului, tabla istorică sursă și partida salvată nemodificată.
-Back revine în fereastra sursă recreată. Geometria se măsoară din nou din
-sursa noii orientări; dimensiunea portret în pixeli nu se reutilizează.
+Folosiți buildul semnat cu `-Distribution -ReplayRotationOnly -SourceCommit <sha>`. Proba compactă EN/RO rotește fiecare suprafață deja deschisă 0° → 90° → 0° și observă o altă Activity reluată la fiecare rotire.
 
-Publicați separat cu `AndroidSanityPublication#publishOpenReplayRotationSanity`,
-`-Dchess.android.receipt=<run>` și un `-Dchess.extent=<report>` nou.
-Admiterea cere 32 de verificări native per limbă, opt marcaje ordonate de
-recreare per proces, fontul/profilul 1.3 măsurat, octeții APK semnați identici
-și șaisprezece capturi distincte încorporate în EN/RO. Negativele de componentă resping
-pași lipsă, aserțiuni înlocuite, rotații duplicate și alt profil.
-Proba nu certifică moartea procesului sau focusul/vorbirea TalkBack.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Restaurarea redării după recrearea Activity
+    accDescr: Starea UI se salvează înainte de suspendare. Noua Activity reconstruiește sursa și restaurează numai redarea compatibilă.
+    Open["Redare deschisă"] -->|salvează starea| Saved["ReplayCheckpoint"]
+    Saved -->|recreează| Source["Reface sursa"]
+    Source -->|verifică sursa| Same{"Redare compatibilă?"}
+    Same -->|da| Replay["Restaurează selecția"]
+    Same -->|nu| Ignore["Renunță la redare"]
+    Replay -->|Înapoi| Return["Sursă recreată"]
+```
 
-`ReplayCheckpoint` păstrează într-un format mic versionat identitatea sursei,
-liniile UCI ordonate, indiciul/varianta și cursorii independenți. Activity îl
-salvează înainte ca pauza să anuleze workerul și recalculează analiza sursei
-după recreare. Restaurarea cere aceeași sursă și toate semnăturile liniilor;
-o poziție, continuare sau mod diferit respinge starea veche. Nu se reține
-Activity, Dialog sau worker, iar restaurarea nu joacă în partida salvată.
+<details>
+<summary><strong>Legendă — identitate salvată și ecrane recreate</strong></summary>
+
+- Checkpointul păstrează identitatea sursei, modul, liniile UCI ordonate, oferta dezvăluită, ramura selectată și cursorul independent al fiecărei linii. Suspendarea salvează starea înainte să anuleze analiza. Noua Activity recreează ecranele și lucrul din datele salvate.
+- Pentru redarea calculată sau de teorie, sursa se analizează din nou, iar mutarea și oferta dezvăluită trebuie să coincidă. Dialogul verifică și tipul redării și semnăturile tuturor liniilor, în ordine. Redarea de mat reconstruiește soluția din catalog și verifică sursa, tipul și linia.
+- Starea acceptată restaurează selecția și cursorii. Redarea măsoară tabla sursă în noua orientare. **Înapoi** revine în fereastra sursă recreată. Rotația păstrează poziția istorică și partida stocată.
+
+</details>
+
+<details>
+<summary><strong>Referințe — stare salvată, dialoguri și verificare</strong></summary>
+
+- [ReplayCheckpoint](../../../chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java) · [MatchAnalysisView](../../../android/app/src/main/java/ro/atf/chess/android/MatchAnalysisView.java)
+- [HintPreviewDialog](../../../android/app/src/main/java/ro/atf/chess/android/HintPreviewDialog.java) · [QuestPayoffDialog](../../../android/app/src/main/java/ro/atf/chess/android/QuestPayoffDialog.java)
+- [ReplayCheckpointTest](../../../atf-tests/src/test/java/ro/atf/chess/ReplayCheckpointTest.java) · [OpenReplayRotationReceiptTest](../../../atf-tests/src/test/java/ro/atf/chess/OpenReplayRotationReceiptTest.java)
+
+</details>
+
+| Dovadă | Ce stabilește |
+|---|---|
+| Observație | Indiciul AI dezvăluit, ramura calculată sau de teorie, fiecare cursor, semimutarea matului, tabla istorică sursă și partida stocată nemodificată. |
+| Admitere | 32 de verificări pe limbă, opt marcaje ordonate de recreare per proces, fontul 1,3 și profilul măsurate, octeții APK semnați identici și 16 capturi distincte încorporate în EN/RO. |
+| Domeniu | Recrearea Activity cu dialogul deschis. Moartea procesului și focusul sau vorbirea TalkBack au probe separate. |
+
+Publicați cu `AndroidSanityPublication#publishOpenReplayRotationSanity`, `-Dchess.android.receipt=<run>` și un `-Dchess.extent=<report>` nou. Testele recepțiilor resping pași lipsă, aserțiuni înlocuite, rotații duplicate și un profil diferit.

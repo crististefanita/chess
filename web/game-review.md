@@ -183,7 +183,46 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.
 
 ## Tastatura în analiza partidei
 
-Tab parcurge tabla, comenzile, graficul și rândul selectat. Săgețile graficului păstrează focusul pe grafic și actualizează tabla și lista. În listă, **Sus**, **Jos**, **Home** și **End** mută focusul la rândul ales. **De ce?** deschide redarea cu focus pe **Înapoi**, care readuce focusul pe declanșator și păstrează poziția raportului.
+Tab parcurge tabla, comenzile, graficul și rândul selectat din istoric. Focusul și anunțul urmează intenția acțiunii după răspunsul workerului.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Aplicarea comenzii înainte de focus și anunț
+    accDescr: Workerul verifică revizia așteptată. UI-ul aplică starea acceptată și dirijează anunțul numai dacă focusul utilizatorului a rămas același.
+    Input["Comandă din analiză"] -->|revizie cerută| Version{"Verdict worker"}
+    Version -->|depășită| Recover["Recuperare"]
+    Version -->|aplicată| State["Aplică și afișează"]
+    State -->|același focus| Focus["Alege focusul"]
+    Focus -->|după acțiune| Output["Un canal de anunț"]
+    State -->|focus mutat| Preserve["Păstrează focusul"]
+```
+
+<details>
+<summary><strong>Legendă — revizie, focus și sursa anunțului</strong></summary>
+
+- O comandă depășită are propriul traseu de recuperare. Analizele arhivate și importate își restaurează starea salvată. Analiza din Studiu semnalează eșecul și păstrează vizita curentă.
+- Coordonatorul sare peste controalele ascunse sau dezactivate. Dacă utilizatorul și-a mutat focusul între timp, acesta rămâne pe noul control. Anunțul se decide după o acțiune aplicată și cu documentul în focus.
+- Raportul derulează doar cât să arate controlul relevant. Graficul selectează aceeași semimutare pe tablă și în istoric. Deschiderea și închiderea **De ce?** păstrează poziția raportului.
+
+</details>
+
+<details>
+<summary><strong>Referințe — politica de focus, anunțurile și probele</strong></summary>
+
+- [Coordonatorul analizei](src/main/web/game-review.mjs) · [Candidații pentru focus](src/main/web/review-focus.mjs) · [Rutarea anunțurilor](src/main/web/review-announcement.mjs)
+- [Testele tastaturii și focusului](tests/review/accessibility/review-focus.test.mjs) · [ChessWebReviewAccessibilityTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java)
+
+</details>
+
+| Acțiune | Focus preferat | Sursa anunțului |
+|---|---|---|
+| Săgeți, Home, End, Page Up sau Page Down în grafic | Cursorul graficului | Valoarea controlului, cu poziția, mutarea și scorul Albului când e disponibil. |
+| Sus, Jos, Home sau End în istoric | Rândul selectat | Focusul rândului, cu mutarea și poziția. |
+| Deschide **De ce?** sau folosește **Înapoi** | **Înapoi** la deschidere, **De ce?** la revenire | Focusul controlului așteptat. |
+| Acțiuni din bara de comenzi | Declanșatorul sau un control vecin disponibil | Mesaj de stare. |
+
+Graficul, istoricul și explicația folosesc mesajul de stare dacă ținta preferată a anunțului nu este disponibilă.
 
 Componentele Node publică în Extent contractele de focus. Proba Edge folosește fontul 1,3× și aceeași poziție de mat în patru semimutări ca la calificarea APK. Pentru destinația publică, folosește `-Dchess.web.focus.public=true`. [Strategia de testare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
@@ -204,7 +243,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.
 
 ## Cititorul de ecran în analiza partidei
 
-Graficul expune poziția, mutarea și scorul albului. Rândul curent anunță mutarea și poziția. `ChessWebReviewAccessibilityTest` verifică proiecția EN/RO și o singură sursă de anunț pentru fiecare acțiune, prin valoarea controlului, focus sau zona de stare.
+`ChessWebReviewAccessibilityTest` verifică textele EN/RO și traseele anunțurilor din [secțiunea despre tastatură](#tastatura-în-analiza-partidei).
 
 Proba Edge reia fixture-ul de tastatură și păstrează valorile și focusul din arborele de accesibilitate. Pentru destinația publică, folosește `-Dchess.web.accessibility.public=true`. Pentru validarea vorbirii, consemnează separat cititorul, limba și mesajele trimise efectiv sintetizatorului. [Strategia de testare](../docs/testing/README.md#proba-talkback)
 

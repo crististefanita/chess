@@ -11,18 +11,22 @@ Folosiți emulatorul pentru observațiile care cer Android. Porniți dintr-un ch
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Cum ajunge dovada board sanity în Extent
-    accDescr: Instrumentarea produce recepțiile fazelor. Publicatorul verifică identitatea rulării și raportează verdictul.
-    Device["Sanity"] -->|scrie| Receipt["Recepție"]
-    Receipt -->|import| Report["Extent"]
+    accTitle: Cele cinci faze native ale verificării tablei
+    accDescr: Restaurează progresul problemelor după oprire, resetează pachetul de test și observă replica AI în așteptare și apoi confirmată, în procese separate.
+    Prepare["prepare"] -->|oprire forțată| Restore["restore"]
+    Restore -->|reset date test| Match["match-prepare"]
+    Match -->|oprire forțată| Resume["match-restore"]
+    Resume -->|oprire forțată| Settled["match-settled"]
+    Settled -->|citește 5 faze| Report["Verdict Extent"]
 ```
 
 <details>
-<summary><strong>Legendă — aplicația instalată și dovada</strong></summary>
+<summary><strong>Legendă — două scenarii, cinci procese și un raport</strong></summary>
 
-- APK-ul sanity folosește ID-ul `ro.atf.chess.android.sanity`. Distribuția semnată folosește `ro.atf.chess.android` și cere SHA-ul exact al surselor.
-- Runnerul tablei consemnează `prepare`, `restore`, `match-prepare`, `match-restore` și `match-settled`. Publicatorul verifică un singur ID al rulării, PID-uri distincte și capturile așteptate.
-- Testați adaptorul Android cu `AndroidStockfishCoachingTest` în Maven/JUnit. Instrumentarea furnizează dovada de pe dispozitiv și din ciclul de viață real al procesului.
+- **Probleme.** `prepare` salvează progresul cu o apărare în așteptare. `restore` redeschide după oprirea forțată, reia apărarea și verifică progresul capitolelor. După o restaurare reușită, scriptul oprește și șterge datele pachetului de test pentru scenariul de partidă.
+- **Partidă.** `match-prepare` salvează mutarea omului înaintea replicii AI. `match-restore` verifică exact o replică și inspectează istoricul. `match-settled` deschide după încă o oprire forțată și confirmă că replica deja salvată nu se joacă din nou.
+- **Admitere.** Scriptul avansează după trecerea fiecărei faze. Publicatorul citește aserțiunile și capturile originale, verifică ID-ul rulării, cere cinci PID-uri distincte și consemnează eșecul pentru dovezi incomplete.
+- **Build.** Dezvoltarea folosește `ro.atf.chess.android.sanity`. Rularea semnată folosește `ro.atf.chess.android` cu SHA-ul sursei revizuite. `AndroidStockfishCoachingTest` verifică rutarea adaptorului fără instrumentare Android.
 
 </details>
 
@@ -30,7 +34,7 @@ flowchart LR
 <summary><strong>Referințe — build, executor și publicator</strong></summary>
 
 - [Buildul aplicației](../../../android/app/build.gradle)
-- [Scriptul sanity](../../../scripts/run-android-sanity.ps1)
+- [Scriptul sanity](../../../scripts/run-android-sanity.ps1) · [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
 - [Publicatorul recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
 - [Testele offline ale recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java)
 

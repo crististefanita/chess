@@ -60,34 +60,39 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Publicarea arborelui Web calificat
-    accDescr: Cererea fixează arborele static. Pages validează artefactul și servește octeții calificați.
-    Request["Cerere"] -->|fixează| Deploy["Pages"]
-    Deploy -->|servește| Proof["Octeți HTTPS"]
+    accTitle: Urmărirea publicării Pages de la arbore la octeții serviți
+    accDescr: Verifică arborele static cerut, încarcă fișierele extrase, leagă artefactul de rularea curentă și verifică octeții serviți după deploy.
+    Request["Commit + digest"] -->|verifică arbore| Site["Arhivă verificată"]
+    Site -->|încarcă| Artifact["ID exact artefact"]
+    Artifact -->|leagă de rulare| Deploy["Deploy Pages"]
+    Deploy -->|succeed| Url["Adresă publicată"]
+    Deploy -->|eșec sau timeout| Cancel["Încearcă anularea"]
+    Url -->|compară HTTPS| Verify["Dovada livrării"]
 ```
 
 <details>
-<summary><strong>Legendă — identitatea artefactului și a livrării</strong></summary>
+<summary><strong>Legendă — ce dovedește fiecare identitate</strong></summary>
 
-- Cererea leagă commitul static și amprenta arborelui. Publicarea cererii pe `main` și lansarea explicită folosesc aceeași politică.
-- Deploy-ul verifică ID-ul exact, numele, expirarea și rularea artefactului înainte de a folosi OIDC Pages.
-- Păstrează revizia sursă, commitul static, amprenta runtime și recepțiile Extent. Dovada APK urmează propria poartă de release.
+- **Cerere.** Schimbarea în `web/publication.request` pe `main` și lansarea manuală pe `main` folosesc aceeași verificare. Jobul verifică commitul static și amprenta arborelui, admite fișiere obișnuite și cere `index.html` și directorul `runtime` înainte să încarce arhiva extrasă.
+- **Upload și deploy.** Folosește ID-ul emis la upload. Deploy-ul verifică ID-ul exact, numele, expirarea și rularea din care provine artefactul înainte să ceară OIDC Pages. Commitul static identifică datele. SHA-ul workflow-ului identifică sursa deploy-ului.
+- **Livrare.** Jobul emite adresa la `succeed`. Dacă există un ID de deploy, o eroare la citirea stării, un eșec terminal, o adresă lipsă sau expirarea așteptării declanșează o încercare de anulare. Compară independent octeții HTTPS și păstrează revizia sursei, commitul static, amprenta runtime și recepțiile Extent. APK-ul are dovezi proprii de release.
 
 </details>
 
 <details>
 <summary><strong>Referințe — politica Pages și ediția</strong></summary>
 
-- [Fluxul Pages](../.github/workflows/chess-pages.yml) · [Politica de deploy](scripts/deploy-pages.mjs) · [Componenta](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+- [Fluxul Pages](../.github/workflows/chess-pages.yml) · [Validarea cererii](scripts/validate-publication-request.mjs) · [Politica de deploy](scripts/deploy-pages.mjs)
+- [Componenta workflow](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Testele de deploy](tests/publication/pages-deployment.test.mjs)
 - [Verificarea upgrade-ului Web](verification.md#actualizarea-pachetului-web) · [Procesul de release](../docs/release/README.md) · [APK publicat](../release/README.md)
 
 </details>
 
-| Etapă | Verificare |
+| Când | Dovezi de păstrat |
 | --- | --- |
-| Pachet calificat | Construiește într-un checkout extern. Păstrează octet cu octet vechile directoare `runtime/<SHA-256>/` și URL-urile din rădăcină. Comite runtime-ul nou, `index.html`, `.nojekyll` și `.gitattributes` generat împreună. Verifică bloburile pregătite. Regula `* -text` le păstrează octeții. |
-| Cerere Pages | Fixează commitul static și `manifest_sha256` în [publication.request](publication.request). Folosește identitățile exacte ale uploadului și deploy-ului. |
-| Pachet servit | Compară octeții HTTPS independent de cache. Pornește din linkul de joc din README și verifică reload-ul normal cu cache, reluarea checkpointului și jocul offline după prima încărcare. |
+| Înainte de upload | Construiește într-un checkout extern. Păstrează octet cu octet vechile directoare `runtime/<SHA-256>/` și URL-urile din rădăcină. Comite runtime-ul nou, `index.html`, `.nojekyll` și `.gitattributes` generat împreună. Verifică bloburile pregătite. Regula `* -text` le păstrează octeții. |
+| În workflow | Fixează commitul static și `manifest_sha256` în [publication.request](publication.request). Păstrează identitățile exacte ale uploadului și deploy-ului. |
+| După deploy | Compară octeții HTTPS independent de cache. Pornește din linkul de joc din README și verifică reload-ul normal cu cache, reluarea checkpointului și jocul offline după prima încărcare. |
 
 <details>
 <summary><strong>Amprenta arborelui, retenție și recuperare</strong></summary>

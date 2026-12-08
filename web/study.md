@@ -12,27 +12,45 @@ Săgețile tastaturii parcurg celulele în ordinea afișată. SVG-ul din Studiu 
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    accTitle: Rezolvă problema și păstrează progresul
-    accDescr: Mutarea este verificată pe linia problemei. Salvarea păstrează etapa și permite reluarea înainte de final.
-    Position["Problemă"] -->|mutare| Progress["Progres"]
-    Progress -->|reluare| Position
-    Progress -->|rezolvată| Next["Următoarea"]
+sequenceDiagram
+    accTitle: Salvarea mutării și reluarea apărării rămase
+    accDescr: Coordonatorul afișează numai un răspuns actual și salvat. Apărarea folosește ID-ul și semimutarea exacte și poate continua la redeschidere.
+    participant Page as Coordonatorul problemelor
+    participant Engine as Worker Java
+    participant Store as Progres local
+    Page->>Store: Citește progresul salvat
+    Page->>Engine: Trimite acțiunea și progresul salvat
+    Engine-->>Page: Întoarce poziția și progresul actualizat
+    alt Ecranul s-a închis sau generația s-a schimbat
+        Note over Page: Ignoră răspunsul întârziat
+    else Ecranul și progresul de la plecare sunt actuale
+        Page->>Store: Scrie progresul schimbat înainte de afișare
+        alt Salvare acceptată
+            Page->>Page: Afișează tabla și progresul acceptate
+            opt Există o apărare în așteptare
+                Page->>Engine: După 650 ms trimite apărarea cu ID și semimutare
+                Engine-->>Page: Avansează doar dacă ID-ul și semimutarea așteaptă apărarea
+            end
+        else Scrierea eșuează sau alt ecran a schimbat progresul
+            Note over Page,Store: Păstrează afișarea veche și raportează eșecul
+        end
+    end
 ```
 
 <details>
-<summary><strong>Legendă — indiciu, apărare și deblocare</strong></summary>
+<summary><strong>Legendă — când avansează tabla, punctajul și problema</strong></summary>
 
-- Catalogul comun include Mat în 1, 2 și 3. Indiciul arată întâi piesa, apoi destinația cu săgeată, în ambele orientări.
-- `QuestStore` și `QuestRewards` păstrează problema curentă pe capitol, etapa, rezolvările și punctele. Browserul scrie progresul înainte să afișeze noua stare. Reluarea poate continua apărarea rămasă, iar **Următoarea** se activează după rezolvare.
-- Pe compact, punctele și seria stau pe un rând, cu text complet la accesibilitate. Becul de 20 px păstrează ținta de 48 px, iar explicația se derulează separat.
+- O mutare intermediară corectă salvează apărarea în așteptare. Workerul admite apărarea programată doar pentru același ID de problemă și aceeași semimutare. Închiderea anulează temporizatorul și invalidează răspunsurile târzii. Redeschiderea problemei poate reprograma apărarea salvată. Fiecare apărare trece prin aceeași salvare înainte de afișare.
+- La rezolvare se salvează împreună mutarea finală și punctajul. **Următoarea** cere ca problema curentă să fie rezolvată și să existe o destinație eligibilă. La capăt de capitol poate reveni la prima problemă anterioară nerezolvată.
+- Indiciile din Mat în 1, 2 și 3 arată întâi piesa, apoi destinația cu săgeată. Ecranul compact păstrează etichetele accesibile complete, derularea separată a explicației și ținta de 48 px pentru becul de 20 px.
 
 </details>
 
 <details>
-<summary><strong>Referințe — progres și dovezi</strong></summary>
+<summary><strong>Referințe — coordonator, progres și observații</strong></summary>
 
-- [Coordonatorul problemelor](src/main/web/study-quests.mjs) · [Dovezile fluxului](../docs/board/README.md#dovezi-pentru-fluxul-problemelor)
+- [Coordonatorul problemelor](src/main/web/study-quests.mjs) · [Regulile workerului](src/main/java/ro/atf/chess/WebQuestStudy.java) · [Modelul progresului](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [Testele coordonatorului](tests/study/lessons/study-quests.test.mjs) · [Dovezile fluxului](../docs/board/README.md#dovezi-pentru-fluxul-problemelor)
 
 </details>
 
