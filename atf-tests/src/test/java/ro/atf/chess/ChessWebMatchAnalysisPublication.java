@@ -21,9 +21,9 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import ro.atf.chess.ChessWebStudyPublication.Profile;
@@ -40,42 +40,81 @@ class ChessWebMatchAnalysisPublication {
 
     record Identity(String runId, String revision, String runtimeDigest) { }
 
-    record Position(int meter, MatchEvaluation evaluation, String recommendation) {
-        static Position at(ChessMatch match, int ply) {
-            var hint = match.hintAt(ply);
-            var evaluation = hint.evaluation(match.positionAt(ply));
-            hint.revealNext();
-            return new Position((int) Math.round(evaluation.whiteShare() * 100), evaluation, hint.revealedMove().uci());
+    record Position(double meter, MatchEvaluation evaluation, String recommendation) {
+        static Position from(ChessPosition board, MatchHint hint) {
+            var evaluation = hint.evaluation(board);
+            return new Position(evaluation.whiteShare() * 100, evaluation, hint.revealedMove().uci());
         }
 
         String score(String language) {
             int cp = evaluation.whiteCentipawns();
             String lead = "ro".equals(language) ? cp == 0 ? "Echilibru" : cp > 0 ? "Alb" : "Negru"
                     : cp == 0 ? "Balanced" : cp > 0 ? "White" : "Black";
-            return evaluation.pawnLabel(Locale.forLanguageTag(language)) + " · " + lead;
+            return "Stockfish 19 Lite · " + evaluation.pawnLabel(Locale.forLanguageTag(language)) + " · " + lead;
         }
     }
+
+    record Reference(Position history, Position live, List<String> replay, ExternalEngineAnalysis.Provider provider) { }
 
     @Test void publishCompactMatchAnalysisFromBrowserMcp() throws IOException {
         Path evidence = configuredPath("chess.web.match.browser");
         Path output = configuredPath("chess.web.match.extent");
+        Path runtime = configuredPath("chess.web.match.runtime");
         if (Files.exists(output)) throw new IllegalArgumentException("Choose a fresh match analysis Extent report");
-        var identity = new Identity(token("chess.web.match.runId", 32), token("chess.web.match.source", 40), runtimeDigest());
-        var match = ChessMatch.restore(FIXTURE);
-        var historical = Position.at(match, 1);
-        var live = Position.at(match, 2);
-        var fixture = Arrays.stream(MatchAnalysisParityTest.fixture())
-                .filter(example -> example.checkpoint().equals(FIXTURE) && example.historyReplay() != null)
-                .findFirst().orElseThrow(() -> new IllegalStateException("Shared history replay fixture is missing"));
-        var replay = List.of(fixture.recommendation(), fixture.historyReplay().reply(), fixture.recommendation());
+        var identity = new Identity(token("chess.web.match.runId", 32), token("chess.web.match.source", 40), runtimeDigest(runtime));
+        var reference = recalculate(runtime, evidence);
         boolean passed = true;
         try (var session = new ExtentReportSession(output, AtfReportConfigurationLoader.load().reportingSettings())) {
             for (String language : List.of("ro", "en")) {
-                passed &= publishLocale(session, evidence, identity, language, historical, live, replay);
+                passed &= publishLocale(session, evidence, identity, language, reference);
             }
         }
-        System.out.println("J7 AI match Browser MCP Extent: " + output);
+        System.out.println("J7 AI match browser Extent: " + output);
         assertTrue(passed, "Missing or inconsistent browser match evidence: " + output);
+    }
+
+    private static Reference recalculate(Path runtime, Path evidence) throws IOException {
+        Path script = ProjectRoot.locate().resolve("web/tests/match/analysis/stockfish-match-reference.mjs");
+        Path proof = Files.createTempDirectory(evidence, "match-stockfish-reference-");
+        Path batches = proof.resolve("batches.json");
+        Path log = proof.resolve("node.log");
+        var process = new ProcessBuilder(System.getProperty("chess.web.node", "node"), script.toString(), runtime.toString(), FIXTURE)
+                .redirectOutput(batches.toFile()).redirectError(log.toFile()).start();
+        try {
+            if (!process.waitFor(180, TimeUnit.SECONDS)) throw new IOException("Stockfish match reference timed out. See " + log);
+            if (process.exitValue() != 0) throw new IOException("Stockfish match reference exited " + process.exitValue() + ". See " + log);
+            return projectReference(JSON.readTree(batches.toFile()));
+        } catch (IllegalArgumentException invalid) {
+            throw new IOException("Invalid Stockfish match reference. See " + batches, invalid);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while recalculating the Stockfish match reference", interrupted);
+        } finally {
+            if (process.isAlive()) {
+                process.descendants().forEach(ProcessHandle::destroyForcibly);
+                process.destroyForcibly();
+            }
+        }
+    }
+
+    static Reference projectReference(JsonNode result) {
+        if (result == null || !result.isArray() || result.size() != 2
+                || !result.get(0).path("ply").equals(JSON.valueToTree(2)) || !result.get(1).path("ply").equals(JSON.valueToTree(1))) {
+            throw new IllegalArgumentException("Expected the live and historical Stockfish batches in order");
+        }
+        var match = ChessMatch.restore(FIXTURE);
+        var live = ExternalEngineAnalysis.batch(match, 2, result.get(0).path("batch").toString());
+        var historical = ExternalEngineAnalysis.batch(match, 1, result.get(1).path("batch").toString());
+        if (!live.provider().equals(historical.provider())) throw new IllegalArgumentException("Stockfish reference sources differ");
+        var liveHint = MatchHint.external(match.positionAt(2), live);
+        var historyHint = MatchHint.external(match.positionAt(1), historical);
+        liveHint.revealNext();
+        historyHint.revealNext();
+        var line = historyHint.revealed().line();
+        if (line.size() < 2) throw new IllegalArgumentException("The compact replay requires a move and a reply");
+        var move = line.get(0).uci();
+        return new Reference(Position.from(match.positionAt(1), historyHint), Position.from(match.positionAt(2), liveHint),
+                List.of(move, line.get(1).uci(), move), live.provider());
     }
 
     private static String token(String property, int length) {
@@ -84,8 +123,7 @@ class ChessWebMatchAnalysisPublication {
         return value;
     }
 
-    private static String runtimeDigest() throws IOException {
-        Path runtime = configuredPath("chess.web.match.runtime");
+    private static String runtimeDigest(Path runtime) throws IOException {
         String hash = WebEvidencePublication.bundleSha256(runtime);
         if (!hash.equals(runtime.getFileName().toString()) || !Files.isRegularFile(runtime.resolve("game-review.mjs"))
                 || !Files.isRegularFile(runtime.resolve("engine-worker.mjs")) || !Files.isRegularFile(runtime.resolve("chess-engine.mjs"))) {
@@ -95,17 +133,19 @@ class ChessWebMatchAnalysisPublication {
     }
 
     private static boolean publishLocale(ExtentReportSession session, Path evidence, Identity identity, String language,
-                                         Position historical, Position live, List<String> replay) {
+                                         Reference reference) {
         String prefix = "compact-ai-" + language;
-        try (var scenario = session.startScenario("AI match Browser MCP", "History, suggested line and reopen · " + language.toUpperCase(Locale.ROOT),
-                List.of("e2e", "web", "browser-mcp", "compact", language)); var phase = scenario.startPhase("TEST BODY")) {
+        try (var scenario = session.startScenario("AI match browser evidence", "History, suggested line and reopen · " + language.toUpperCase(Locale.ROOT),
+                List.of("e2e", "web", "browser", "compact", language)); var phase = scenario.startPhase("TEST BODY")) {
             boolean passed;
             try {
-                var receipt = readObject(Files.readAllBytes(evidence.resolve(prefix + ".json")), "Match MCP receipt " + prefix);
+                var receipt = readObject(Files.readAllBytes(evidence.resolve(prefix + ".json")), "Match browser receipt " + prefix);
                 report(phase, "Browser evidence identity", List.of(new ReportField("Run ID", receipt.path("runId").asText()),
                         new ReportField("Source revision", receipt.path("sourceRevision").asText()),
                         new ReportField("Runtime SHA-256", receipt.path("runtimeDigest").asText()),
-                        new ReportField("URL", receipt.path("url").asText()), new ReportField("Measured viewport", receipt.path("viewport").toString())));
+                        new ReportField("URL", receipt.path("url").asText()), new ReportField("Measured viewport", receipt.path("viewport").toString()),
+                        new ReportField("Stockfish reference", reference.provider().providerID()),
+                        new ReportField("Stockfish WASM SHA-256", reference.provider().buildSha256())));
                 passed = assertions(phase, "Verify execution, measured profile and checkpoint inventory", validateIdentity(receipt, identity, language));
                 if (passed) {
                     var first = receipt.path("checkpoints").get(0);
@@ -113,12 +153,13 @@ class ChessWebMatchAnalysisPublication {
                     var matchBoard = first.path("board");
                     double dpr = receipt.path("viewport").path("deviceScaleFactor").asDouble();
                     for (var checkpoint : receipt.path("checkpoints")) {
-                        passed &= publishCheckpoint(phase, evidence, prefix, checkpoint, slot, matchBoard, language, historical, live, replay, dpr);
+                        passed &= publishCheckpoint(phase, evidence, prefix, checkpoint, slot, matchBoard, language,
+                                reference.history(), reference.live(), reference.replay(), dpr);
                     }
                 }
             } catch (IOException | IllegalArgumentException failure) {
                 passed = assertions(phase, "Read bound browser observations",
-                        List.of(same("Valid Browser MCP receipt", "Readable and verified evidence", failure.getMessage())));
+                        List.of(same("Valid browser receipt", "Readable and verified evidence", failure.getMessage())));
             }
             phase.complete(status(passed));
             scenario.complete(status(passed));
@@ -175,7 +216,7 @@ class ChessWebMatchAnalysisPublication {
         try {
             var capture = ChessWebStudyPublication.capture(evidence, prefix + "-" + id, checkpoint.path("captureSha256").asText(),
                     PROFILE.width(), PROFILE.height(), dpr);
-            attach(phase, "Browser MCP · " + id, capture);
+            attach(phase, "Browser · " + id, capture);
         } catch (IOException invalid) {
             passed &= assertions(phase, "Validate " + id + " capture", List.of(
                     same("Original compact capture associated with this checkpoint", "Readable, exact SHA-256", invalid.getMessage())));
@@ -215,11 +256,11 @@ class ChessWebMatchAnalysisPublication {
                         List.of("live", "forward", "backward").stream().allMatch(step -> sameRect(matchBoard, arrows.path(step)))));
             }
             assertions.add(same("The evaluation belongs to the visible position",
-                    List.of(expected.meter(), expected.score(language)),
-                    List.of(checkpoint.path("meterValue").asInt(-1), checkpoint.path("score").asText())));
+                    List.of(meterUnits(expected.meter()), expected.score(language)),
+                    List.of(meterUnits(checkpoint.path("meterValue").asDouble(Double.NaN)), checkpoint.path("score").asText())));
             assertions.add(same("The evaluation bar is visible along the full left edge of the board",
                     true, leftBar(checkpoint.path("board"), checkpoint.path("meter"))));
-            assertions.add(same("The compact board and its 8px meter with a 2px gap fill the viewport width",
+            assertions.add(same("The compact board and its 8px meter with a 5px gap fill the usable width",
                     true, fillsCompactWidth(checkpoint.path("board"), checkpoint.path("meter"))));
             assertions.add(same("The bulb's 48px touch target stays fully visible",
                     true, bulbFits(checkpoint.path("bulb"))));
@@ -235,6 +276,8 @@ class ChessWebMatchAnalysisPublication {
         return assertions;
     }
 
+    private static double meterUnits(double value) { return Math.rint(value * 1_000_000) / 1_000_000; }
+
     private static boolean leftBar(JsonNode board, JsonNode meter) {
         double x = meter.path("x").asDouble(Double.NaN);
         double width = meter.path("width").asDouble(Double.NaN);
@@ -244,12 +287,14 @@ class ChessWebMatchAnalysisPublication {
     }
 
     private static boolean fillsCompactWidth(JsonNode board, JsonNode meter) {
+        // At this profile .5 rem wins the page-padding clamp over 2vw.
+        double padding = 8 * PROFILE.scale();
         double boardLeft = board.path("x").asDouble(Double.NaN);
         double boardRight = boardLeft + board.path("width").asDouble(Double.NaN);
-        return Math.abs(meter.path("x").asDouble(Double.NaN)) <= 0.5
+        return Math.abs(meter.path("x").asDouble(Double.NaN) - padding) <= 0.5
                 && Math.abs(meter.path("width").asDouble(Double.NaN) - 8) <= 0.5
-                && Math.abs(boardLeft - 10) <= 0.5
-                && Math.abs(boardRight - PROFILE.width()) <= 0.5;
+                && Math.abs(boardLeft - padding - 13) <= 0.5
+                && Math.abs(boardRight - (PROFILE.width() - padding)) <= 0.5;
     }
 
     private static boolean bulbFits(JsonNode bulb) {

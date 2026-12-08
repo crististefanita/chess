@@ -70,7 +70,7 @@ sequenceDiagram
 
 Probele de browser folosesc buildul `$site`, executabilul `$edge` și câte un director `$evidence` nou în afara site-ului. Pentru probele publice care au flag dedicat, adaugă URL-ul din README ca ultim argument Node. [Strategia de testare](../docs/testing/README.md)
 
-Driverul verifică fișierele servite sub `/chess/`, reîncarcă în tura AI și confirmă mutarea prin JVM. După schimbarea numelui și limbii, checkpointul rămâne identic. Extent include capturile. Pentru destinația publică, folosește `-Dchess.web.bot.public=true`. [Proba Android](../docs/testing/README.md#partidă-și-istoric)
+Driverul verifică fișierele servite sub `/chess/` și reîncarcă în tura Native Hard. TeaVM și JVM calculează replica din același checkpoint salvat, inclusiv numele adversarului și alegerea de deschidere. După schimbarea numelui și limbii, checkpointul rămâne identic. Extent include capturile. Pentru destinația publică, folosește `-Dchess.web.bot.public=true`. [Proba Android](../docs/testing/README.md#partidă-și-istoric)
 
 <details>
 <summary><strong>Probă de reîncărcare și Extent</strong></summary>

@@ -97,6 +97,8 @@ public final class ChessWebParity {
             append(references, ',', theory.eco() + "/" + theory.move().uci());
         }
         row(rows, "italian-eco-continuations", references);
+        seededOpeningCases(rows, "first-reply", "6|BLACK|HARD|0|Mira|");
+        seededOpeningCases(rows, "reply-to-e4", "6|WHITE|HARD|0|Mira|e2e4");
         var book = new StringBuilder();
         for (var line : OpeningIndex.CURRENT.lines()) {
             encode(book, line.opening().eco());
@@ -104,6 +106,14 @@ public final class ChessWebParity {
             encode(book, line.moves());
         }
         row(rows, "book:ordered-eco-index", book);
+    }
+
+    private static void seededOpeningCases(StringBuilder rows, String label, String game) {
+        var sequence = new StringBuilder();
+        for (long choice : new long[]{1, 2, 3, 4, 5, 6, 7, 8, Long.MAX_VALUE}) {
+            append(sequence, ',', ChessMatch.restore("5|" + choice + "|" + game).chooseBotMove().uci());
+        }
+        row(rows, "native-opening:" + label, sequence);
     }
 
     private static void quests(StringBuilder rows, String chapter, List<QuestCatalog.Quest> quests, String anchor) {

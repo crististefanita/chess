@@ -3961,3 +3961,35 @@ testChanges:
     test: ro.atf.chess.WebStockfishReviewReferenceTest#preservesTheExactBatchesAndRatingMode
     contract: "Păstrează cele două ID-uri de arhivă și marcajele. Compară pe JVM loturile Stockfish exacte și modul de rating așteptat."
     allowDelete: false
+
+  - id: CHESS-WEB-MATCH-STOCKFISH-COMPACT
+    base: "457daaa7ce3d6e538e448df1beeec40de1b33fcc"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    test: ro.atf.chess.ChessWebMatchAnalysisEvidenceTest#projectsTheExactStockfishBatchesForBothPositions
+    contract: "Proiectează independent loturile Stockfish din istoric și din poziția curentă. Verifică scorul localizat, varianta originală și tabla compactă fixă."
+    allowDelete: false
+
+  - id: CHESS-WEB-MATCH-STOCKFISH-ASSERTIONS
+    base: "457daaa7ce3d6e538e448df1beeec40de1b33fcc"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    test: ro.atf.chess.ChessWebMatchAnalysisEvidenceTest#rejectsTheWrongPositionAndMovementThatWouldStretchTheReplay
+    contract: "Respinge schimbarea scorului, a replicii, a etichetei furnizorului sau a geometriei capturii compacte."
+    allowDelete: false
+
+  - id: CHESS-WEB-NATIVE-HARD-RELOAD
+    base: "457daaa7ce3d6e538e448df1beeec40de1b33fcc"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBotPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    test: ro.atf.chess.ChessWebBotEvidenceTest#jvmReferenceKeepsTheExactNativeCheckpoint
+    contract: "Recalculează replica Native Hard din checkpointul canonic exact, inclusiv deschiderile curente cu nume și salvările vechi."
+    allowDelete: false
+
+  - id: CHESS-WEB-NATIVE-OPENING-PARITY
+    base: "457daaa7ce3d6e538e448df1beeec40de1b33fcc"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    test: ro.atf.chess.ChessWebBotEvidenceTest#seededOpeningsKeepThePublishedJvmSequence
+    contract: "Compară alegerile Native de deschidere pe JVM și TeaVM. Păstrează ordinea JVM existentă, inclusiv granițele ciclurilor și o alegere salvată mare."
+    allowDelete: false

@@ -126,18 +126,30 @@ Urmează [ghidul analizei AI](games.md#analiza-în-partida-cu-ai) pentru traseul
 | Adaptor | Profil compact | Dovadă |
 | --- | --- | --- |
 | Android | 720 × 1280 · 320 dpi · 1,3× | Configurare EN/RO, redare și restart de proces. |
-| Web | 360 × 640 · 130% | Capturi MCP EN/RO în istoric, redare, revenire și reluare. |
+| Web | 360 × 640 · 130% | Capturi EN/RO în browser la istoric, redare, revenire și reluare. |
 
-- **Componentă.** `ReplayBoardLayoutTest` și `ChessWebStudyShellTest#replayChromeKeepsFixedSlots` verifică pozițiile fixe și geometria invalidă.
+- **Componentă.** `ReplayBoardLayoutTest` și `ChessWebStudyShellTest#replayChromeKeepsFixedSlots` verifică pozițiile fixe și geometria invalidă. `ChessWebMatchAnalysisEvidenceTest` verifică faptul că un lot pentru poziția curentă nu poate valida scorul sau varianta din istoric.
 - **Android.** Rulează `-AnalysisOnly -CompactMatchAnalysisOnly`, cu `-Distribution -SourceCommit <sha>` pentru APK-ul semnat exact. Importă recepțiile originale cu `AndroidSanityPublication#publishCompactMatchAnalysisSanity`. [Dispozitiv și recepție](../docs/testing/android/android-replay.md#dimensiunea-sursei-și-textul-mărit)
-- **Web.** `ChessWebMatchAnalysisPublication` verifică `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` și `chess.web.match.source`. Folosește o cale nouă pentru `chess.web.match.extent`. Păstrează capturile originale și dreptunghiurile măsurate.
+- **Web.** `ChessWebMatchAnalysisPublication` verifică `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` și `chess.web.match.source`. Folosește o cale nouă pentru `chess.web.match.extent`. Publicatorul rulează Node pe acel runtime imuabil și salvează loturile de referință lângă capturile originale. [Referința Stockfish](tests/match/analysis/stockfish-match-reference.mjs) · [Publicatorul JVM](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java)
+
+| Checkpoint | Aserțiune |
+| --- | --- |
+| Istoric după 1.e4 | Bara, eticheta Stockfish localizată și mutarea indicată corespund lotului exact pentru semimutarea 1. Săgețile înainte și înapoi păstrează dreptunghiul tablei de joc. |
+| Linie și revenire | Pașii 0 → 1 → 2 → 1 afișează prima mutare, replica și revenirea din aceeași variantă principală. Tabla de redare rămâne pătrată și fixă. Închiderea reface semimutarea 1 și indiciul ei. |
+| Redeschidere la 2/2 | Indiciul este inițial ascuns. Dezvăluirea folosește lotul exact separat pentru semimutarea 2. |
+| Lățime utilă | La 130%, bara de 8 px, spațiul de 5 px și tabla pătrată umplu lățimea dintre marginile interioare. Ținta bulbului rămâne complet vizibilă și are cel puțin 48 px. |
 
 <details>
-<summary><strong>Citește fixture-ul pereche de redare</strong></summary>
+<summary><strong>Publică ambele recepții compacte din browser</strong></summary>
 
-- După 1.e4 e5, selectează 1/2. Așteaptă +0,05 pentru Alb și …Nc6. Parcurge 0 → 1 → 2 → 1 în redare și revino la 1/2.
-- Redeschide același slot la 2/2. Așteaptă +0,19 pentru Alb și, pe Web, Nf3.
-- Compară pătratul și bara cu spațiul util al platformei. Dreptunghiul Android măsurat avea 694 × 665 px după rezervarea barei, cu latura tablei de 665 px (332,5 dp). Reperul Web folosește o bară de 8 px, un spațiu de 5 px și ținte de 48 px.
+Folosiți același ID de rulare, aceeași revizie sursă și același runtime imuabil pentru capturile EN și RO. Node din PATH trebuie să poată citi acel runtime. Puteți indica executabilul cu `-Dchess.web.node=<cale>`.
+
+```powershell
+mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchAnalysisPublication' `
+    "-Dchess.web.match.browser=$browserReceipts" "-Dchess.web.match.runtime=$runtime" `
+    "-Dchess.web.match.runId=$runId" "-Dchess.web.match.source=$sourceCommit" `
+    "-Dchess.web.match.extent=$extent"
+```
 
 </details>
 
@@ -174,6 +186,18 @@ Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile pr
 | `ChessWebReviewPresentationTest` · `ChessWebReviewAccessibilityTest` | Calificative, focus, încadrare și sursa fiecărui anunț. [Proba tastaturii](game-review.md#tastatura-în-analiza-partidei) · [Cititor de ecran](game-review.md#cititorul-de-ecran-în-analiza-partidei) |
 
 [Comenzile pentru analiza partidei](game-review.md#analiza-partidei) acoperă importul și reload-ul real. [Proba TalkBack](../docs/testing/android/sanity.md#proba-talkback)
+
+### Alegerea referinței după motor
+
+| Probă | Referință | Ce trebuie să coincidă |
+| --- | --- | --- |
+| Replica Native Hard după reîncărcare | Calculul Native pe JVM din configurarea și alegerea de deschidere salvate exact | O singură replică UCI, noul checkpoint și Negrul la mutare. [Proba partidei cu AI](games.md#partida-cu-ai) |
+| Compatibilitatea analizei Native | Fixture-uri numerice Native pe JVM și adaptorul explicit de compatibilitate TeaVM | Aceeași evaluare și variantă Native pentru același checkpoint și aceeași semimutare. [Probele analizei AI](#analiza-în-partida-cu-ai) |
+| Import, grafic, tastatură și cititor de ecran | Același raport JVM importat și amprenta lui | Mutarea selectată, punctul din grafic, linia, focusul și vorbirea după restaurare. [Probele analizei partidei](game-review.md#analiza-partidei) |
+| Rapoarte noi pentru partida activă și arhive | Rulare independentă a WASM-ului Stockfish din pachet în ordinea calculelor | Analiza proiectată exact și ambele loturi pe semimutare. [Comparația Stockfish](#compararea-analizelor-stockfish-în-extent) |
+| Analiză compactă într-o partidă cu AI | Loturi Stockfish exacte din pachet pentru pozițiile din istoric și cea curentă | Scorul localizat, bara, indiciul și redarea din semimutarea afișată. [Recepția compactă](#sanity-nativ-la-dimensiunea-sursei) |
+
+Ambele runtime-uri calculează sămânța de amestecare din aceleași câmpuri ale tablei și folosesc regula JVM originală pentru indicii din interval. Alegerile salvate păstrează ordinea istorică JVM. Proba de paritate verifică secvențele din poziția inițială și după 1.e4, inclusiv granițele ciclurilor și o alegere salvată mare. [Alegerea portabilă a deschiderii](../chess-core/src/main/java/ro/atf/chess/OpeningRepertoire.java) · [Regresia replicii determinate de alegerea salvată](../atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java)
 
 ### Compararea analizelor Stockfish în Extent
 
