@@ -149,23 +149,26 @@ The [review commands](game-review.md#game-review) own import and a real reload. 
 
 ## Review the evidence with LangGraph
 
-LangGraph reviews the exact JVM plan and its original Surefire XML. Collect browser or Android observations through the platform publisher. ReleaseGate uses the required evidence when qualifying the candidate.
+The pilot consumes the verified Java review input for the exact JVM plan and its original Surefire XML. Browser and Android receipts enter qualification through their platform publishers. ReleaseGate applies admission.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: The three stages of the LangGraph pilot
-    accDescr: The pilot checks checkpoint identity, compares the ordered selection and reconciles the original Surefire receipts.
-    Resume["Resume"] -->|scope| Select["Plan"]
-    Select -->|order| Receipts["XML"]
+    accTitle: Follow the LangGraph review from Java input to checkpoint
+    accDescr: Java reads the plan, diff and XML. LangGraph verifies resume identity, compares the plan in order and resolves the receipt status.
+    Input["Java review input"] -->|review evidence| Resume["Verify resume"]
+    Resume -->|identity valid| Select["Compare selection"]
+    Resume -->|identity changed| Abort["Abort review"]
+    Select -->|ordered verdict| Receipts["Reconcile receipts"]
+    Receipts -->|write result| Output["New checkpoint"]
 ```
 
 <details>
-<summary><strong>Legend — from exact plan to advisory checkpoint</strong></summary>
+<summary><strong>Legend — identity, order and receipt pins</strong></summary>
 
-- `verifyResume` checks the commit, review base, run ID and plan and build digests against any existing checkpoint.
-- `compareSelection` compares the Git diff selection with the exact ordered JVM plan. A different selection yields `DIFFERENT`.
-- `reconcileReceipts` returns `PENDING` for missing XML once other reviews are clear. A changed or removed pinned XML yields `RECEIPTS_INVALID`. Complete matching originals yield `RECEIPTS_MATCHED` in an `ADVISORY_ONLY` checkpoint.
+- `verifyResume` accepts a new observation or verifies a prior matching checkpoint against commit, review base, run ID and plan and build digests. A resume failure aborts before writing a new checkpoint.
+- `compareSelection` compares the lists in order. `reconcileReceipts` runs for either comparison result and applies the first matching row below. A pinned XML must retain its admitted hash. A received original is pinned, and an unchanged pin is revalidated.
+- Each result is written to a new file outside the checkout with mode `ADVISORY_ONLY`. Existing checkpoint bytes are preserved. The CLI reports a distinct exit code for a negative review result and for an execution error.
 
 </details>
 
@@ -175,3 +178,11 @@ flowchart LR
 - [Pilot commands](../release-tools/README.md#langgraph-pilot) · [LangGraph implementation](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Release qualification](../docs/release/README.md#qualification-and-publication)
 
 </details>
+
+| First matching condition | Checkpoint status |
+|---|---|
+| The diff selection and exact plan differ, including their order. | `DIFFERENT` |
+| An unexpected or invalid receipt exists, or an admitted XML changed or disappeared. | `RECEIPTS_INVALID` |
+| A reviewed path still requires manual review. | `NEEDS_REVIEW` |
+| A planned receipt has yet to arrive. | `PENDING` |
+| Every planned receipt matches and the preceding conditions are absent. | `RECEIPTS_MATCHED` |

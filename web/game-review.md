@@ -11,26 +11,33 @@ Open Game Review over HTTPS or on `localhost` for Web Crypto and SHA-256. The JS
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Compare the recorded move with the recommendation
-    accDescr: The same position and history bind both results. The validated pair enters the journal before progress is published.
-    Free["Free search"] -->|same depth| Pair["Pair"]
-    Played["Played root"] -->|same depth| Pair
-    Pair -->|commits| Work["Journal"]
+    accTitle: Choose and validate the Web comparison for one ply
+    accDescr: Reuse the free leader if it matches the played move. Otherwise search the recorded root and reconcile the highest common completed depth.
+    Free["Free search"] -->|exact cohort| Same{"Leader played?"}
+    Same -->|yes| Reuse["Reuse leader"]
+    Same -->|no| Force["Search played root"]
+    Force -->|match depths| Common{"Common depth?"}
+    Reuse -->|same cohort| Java["Java validation"]
+    Common -->|highest| Java
+    Common -->|none| Stop["Reject pair"]
+    Java -->|valid| Journal["Commit pair"]
+    Java -->|invalid| Stop
+    Journal -->|write complete| Progress["Advance progress"]
 ```
 
 <details>
-<summary><strong>Legend — calculation per ply</strong></summary>
+<summary><strong>Legend — same move, forced root and journal</strong></summary>
 
-- Stockfish Lite searches freely. When it recommends the recorded move, reuse that result. Otherwise a search restricted to the played move supplies the second line.
-- The [Stockfish evidence contract](stockfish.md#scores-hints-and-review) qualifies the pair at a common completed depth.
-- The journal is written before progress advances. Final review of an AI match waits for missing pairs and aggregates valid observations into grades, accuracy and the **Why?** lines.
+- **Same move.** If the leader at the deepest complete free depth is the recorded move, reuse that observation as the played root. Otherwise run one PV restricted to that move, targeting the free depth, and select the highest depth both searches completed.
+- **Validation.** The forced PV must start with the recorded move. Both observations must agree on provider, build and options. Java validates the full legal history and lines for the same ply. The [Stockfish evidence contract](stockfish.md#scores-hints-and-review) owns the exact-score rules.
+- **Prepare, then aggregate.** In preparation, the journal awaits each write before reporting progress. Final aggregation with a prepared journal requires every exact position and rejects missing or changed pairs without searching. It uses validated observations for grades, accuracy and **Why?**.
 
 </details>
 
 <details>
-<summary><strong>References — calculation and validation</strong></summary>
+<summary><strong>References — search, journal and regression cases</strong></summary>
 
-- [Web search policy](src/main/web/stockfish-analysis.mjs) · [Web journal](src/main/web/stockfish-journal.mjs)
+- [Web search policy](src/main/web/stockfish-analysis.mjs) · [Web journal](src/main/web/stockfish-journal.mjs) · [Journal tests](tests/stockfish/stockfish-journal.test.mjs)
 - [Evaluating a ply](../docs/board/game-review.md#evaluating-a-ply)
 
 </details>

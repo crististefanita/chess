@@ -4,38 +4,40 @@ Android and Web derive grades, accuracy, player comparison, graph points and rep
 
 ## Incremental work
 
+The Android background collector and the live and completed match flows share the durable preparation path. A completed archive opens directly. Study-board reviews use on-demand analysis without a durable game ID.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Resume an exact Stockfish review
-    accDescr: The collector resumes at the first missing pair, commits each complete pair and builds the archive from restored observations.
-    Save["Game"] -->|resume| Pair{"Missing?"}
-    Pair -->|commit| Journal["Pair"]
-    Journal -->|next ply| Pair
-    Pair -->|done| Archive["Archive"]
+    accTitle: Restore and commit the exact Stockfish review
+    accDescr: Restore the compatible prefix, prepare each missing pair at a common depth, and publish progress only after its write.
+    Input["Match + provider"] -->|restore| Prefix["Verified prefix"]
+    Prefix -->|from first gap| Missing{"Missing ply?"}
+    Missing -->|yes| Search["Free + played"]
+    Search -->|common depth| Commit["Write pair"]
+    Commit -->|durable| Progress["Publish progress"]
+    Progress -->|next ply| Missing
+    Missing -->|no| Report["Build review"]
+    Search -->|no common depth| Stop["Stop preparation"]
+    Commit -->|write refused| Stop
 ```
 
 <details>
-<summary><strong>Legend — evidence before progress and grades</strong></summary>
+<summary><strong>Legend — recovery, durability and completion</strong></summary>
 
-- Identity includes the game, exact history and installed engine provenance.
-- Only complete common-depth pairs cross the persistence boundary.
-- A failed write stops the path before progress or completion.
-- Aggregation uses restored observations; it does not initiate another search.
+- The work slot binds the stable game ID and expected checkpoint. The journal separately verifies its checksum, initial position, recorded moves and engine provenance. Missing work starts at zero. Corrupt or foreign work is rejected. A valid branch keeps its exact common prefix.
+- Each pair keeps CP or mate, WDL, full legal PVs and observed work at the highest common completed depth. After opening the installed engine, a complete journal goes straight to aggregation without a UCI search.
+- The collector reports the restored count first. The store must accept each pair before progress advances. It keeps a longer compatible prefix and rejects a replaced game or a snapshot outside its current history. The work journal and the final archive have separate storage.
 
 </details>
 
 <details>
-<summary><strong>References — source and checks</strong></summary>
+<summary><strong>References — journal, store and observed behavior</strong></summary>
 
-- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
-- [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
+- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java) · [StockfishCoaching.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [MatchStore.java](../../../chess-core/src/main/java/ro/atf/chess/MatchStore.java) · [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
 
 </details>
-
-`StockfishReviewJournal` preserves CP/mate, WDL, complete legal PVs and actual reported work. Its checksum detects corruption; engine build/source/options and exact initial position/history determine reuse. Branching retains only the common prefix. Rejected data is recollected, not classified. A failed transaction stops progress and completion. Stable IDs reject obsolete workers; an older collector cannot overwrite a longer compatible prefix. Native work and completed archives have separate namespaces/codecs.
-
-The Android background collector, live-match review and completed-game review use the same durable preparation path. A restored complete journal still verifies the installed engine identity but issues no UCI searches. A completed archive opens directly. Study-board reviews remain on demand and do not acquire a game ID.
 
 ## Display contract
 

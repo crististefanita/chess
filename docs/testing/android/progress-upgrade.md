@@ -12,10 +12,42 @@ Puzzle progress follows chapter and puzzle IDs when a catalog changes. Start wit
 
 ## Signed upgrade probe
 
-1. Reserve a clean emulator. Use the published APK and the candidate with the same application ID and signing certificate. Record both versions and identify both binaries.
-2. Install the published APK and create a small saved profile. Record the current and solved IDs, YAML catalog positions, points, streak, an assisted attempt and a pending defense. Include a completed chapter when the catalog changes.
-3. Stop the process. Install the candidate over the existing package with `adb install -r` and open it in a new process. Verify the candidate version code, original first-install time and distinct process IDs. Read the stored puzzle ID in the new catalog and compare rewards, cursor, pending defense and **Next** behavior.
-4. Save the original observations, APK and process identities, and the compared values together. The current [feedback criterion](../../feedback/README.md#product-verification-priorities) closes on a signed upgrade with observed state restoration. A fresh install or a restart on the same APK supplies its own evidence.
+Reserve a clean emulator and prepare the published APK and candidate. Use one application ID and signing certificate for the install-over. Keep the two binary identities with the measurements.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+sequenceDiagram
+    accTitle: Compare saved progress across a signed upgrade
+    accDescr: Save a fixture in the published APK, install the candidate over the same package and compare restored state by puzzle ID.
+    participant A as Published APK
+    participant D as Android data
+    participant B as Candidate APK
+    A->>D: Save the profile and record baseline
+    Note over A,D: Record the first install time, version and PID
+    Note over A,D: Stop the old process before upgrading
+    Note over D,B: Install the candidate with adb install -r
+    B->>D: Read the same package data in a new process
+    D-->>B: Restore progress and cursor by puzzle ID
+    Note over D,B: Compare the new version and PID with the old installation
+```
+
+<details>
+<summary><strong>Legend — identity, catalog and exact observations</strong></summary>
+
+- **Install identity.** Verify the candidate version code, original first-install time and distinct PIDs. A restart on the same APK only measures process recovery. A fresh install measures initialization.
+- **Before and after.** Compare current and solved IDs, YAML positions, points, streak, the assisted attempt, cursor and pending defense. Include a completed chapter when the catalog changes. Compare **Next** after restoration.
+- **When the catalog changes.** An existing ID retains its cursor even when its rank changes. For a removed ID, the store prefers its chapter when still present and picks the first unsolved puzzle in the selected order, or the first entry if all are solved. With no saved ID it starts at the first entry.
+- **Evidence.** Save the original observations with APK and process identities. A signed install-over with observed restoration satisfies the [feedback criterion](../../feedback/README.md#product-verification-priorities).
+
+</details>
+
+<details>
+<summary><strong>References — restored state and regression fixtures</strong></summary>
+
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+
+</details>
 
 ## Historical upgrade notes
 

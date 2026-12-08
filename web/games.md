@@ -18,25 +18,48 @@ Follow the Web flow from the home menu to an AI or local game, its controls, che
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    accTitle: Play and save an AI turn
-    accDescr: After saving a move, the browser can schedule a reply. Revision validation and persistence preced rendering.
-    Move["Move"] -->|save| State["Checkpoint"]
-    State -->|650 ms| Reply["AI reply"]
+sequenceDiagram
+    accTitle: From a saved AI turn to a committed reply
+    accDescr: The page schedules one calculation for the current snapshot, applies only the expected revision and publishes the reply after saving.
+    participant Page as Match page
+    participant Calc as Reply worker
+    participant Game as Java match worker
+    participant Slot as Local ledger
+    Note over Page,Slot: The last played move is already saved
+    Page->>Page: Schedule one reply after 650 ms
+    Page->>Calc: Compute from the waiting checkpoint
+    alt Turn cancelled or snapshot changed
+        Note over Page,Calc: Abort obsolete work and leave the current board intact
+    else Snapshot still current
+        Calc-->>Page: Return the candidate move
+        Page->>Game: Apply with the expected revision
+        alt Move applied
+            Game-->>Page: Return the updated checkpoint
+            Page->>Slot: Commit the new ledger
+            alt Ledger write succeeds
+                Slot-->>Page: Confirm before adopting the reply
+            else Write fails or another tab changed the ledger
+                Note over Page,Slot: Keep the durable state and report the failure or conflict
+            end
+        else Revision or move rejected
+            Page->>Slot: Restore the last durable state
+        end
+    end
 ```
 
 <details>
-<summary><strong>Legend — scheduling and commit</strong></summary>
+<summary><strong>Legend — scheduling, cancellation and commit</strong></summary>
 
-- An automatic reply can be scheduled at the current AI turn. The worker checks legality and revision, and the browser saves the new checkpoint before rendering.
-- Reloading an AI turn schedules one request when automation is enabled. A saved reply leaves the human to move. A failure exposes retry for the current turn.
+- The timer deduplicates by match snapshot. Only the current AI turn with automation enabled can schedule work. History, a blocked screen and another tab's changed data prevent scheduling.
+- Clearing **Let AI play its moves** cancels a pending timer or running worker. Re-enabling it on the current AI turn schedules one reply. The match worker checks the revision and legality again before applying a move.
+- Reloads restore the durable checkpoint. If it is the AI's turn, one fresh reply can be scheduled. After a saved reply, the human is next unless the game ended. A computation or commit failure on the current turn exposes retry.
 
 </details>
 
 <details>
-<summary><strong>References — turn and evidence</strong></summary>
+<summary><strong>References — timer, worker and verification</strong></summary>
 
-- [Web controller](src/main/web/game-review.mjs) · [Web worker](src/main/web/engine-worker.mjs)
+- [Web controller](src/main/web/game-review.mjs) · [Reply timer](src/main/web/match-bot-timer.mjs) · [Web worker](src/main/web/engine-worker.mjs)
 - [Opponent policy](stockfish.md#opponent-turn) · [Orientation verification](../docs/testing/README.md#board-orientation-in-a-game)
 
 </details>
@@ -62,8 +85,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bund
 
 ## AI reply control
 
-- Clear **Let AI play its moves** at the current position to play both colors. The checkbox is inactive in history. Disabling it cancels scheduled or in-flight work. Enabling it on the AI turn requests one reply for the current revision.
-- Match type, automation and manual AI-side intervention are separate fields. A legal move played for the AI makes the match ineligible for Elo. Toggling and resuming preserve the marker and identity. Older libraries retain their saved classification. [Shared JVM and TeaVM checks](../docs/testing/README.md#controlling-ai-replies)
+The checkbox is inactive in history. At the current position, clearing it lets the player move both colors. Match type, automation and manual AI-side intervention are separate fields. A legal move played for the AI makes the match ineligible for Elo. Toggling and resuming preserve that marker and the match identity. Older libraries retain their saved classification. [Shared JVM and TeaVM checks](../docs/testing/README.md#controlling-ai-replies)
 
 ## Analysis in an AI match
 

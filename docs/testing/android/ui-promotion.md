@@ -6,16 +6,44 @@
 
 ## Scope policy
 
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Derive and verify the supplemental UI evidence
+    accDescr: Review the clean candidate, derive required scopes from the actual diff, validate the baseline and each declared scope, then recheck source and APK.
+    Candidate["Candidate + ancestor"] -->|verify preflight| Diff["Reviewed Git diff"]
+    Diff -->|union of scopes| Check{"UI keys valid?"}
+    Check -->|invalid keys| Reject["Reject promotion"]
+    Check -->|all required| Baseline["APK + base evidence"]
+    Baseline -->|bind run ID| UI["Declared UI receipts"]
+    UI -->|recheck source| Result["Qualified result"]
+```
+
+<details>
+<summary><strong>Legend — scope selection and admission</strong></summary>
+
+- **Inputs.** The checkout must be clean at the candidate commit with a distinct reviewed ancestor. Preflight belongs to that review. The diff considers both the old and new paths of a rename.
+- **Scope union.** A request must declare all required scopes. An unknown scope or missing mandatory entry fails. Optional scopes that are declared go through the same receipt checks.
+- **Evidence.** The gate verifies the APK, native Game Review and component results. Every declared UI receipt binds to the same qualification run. Before acceptance the gate rechecks the reviewed source, changed paths and APK. RAG provides advisory citations.
+
+</details>
+
+<details>
+<summary><strong>References — selector, receipts and refusal cases</strong></summary>
+
+- [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java) · [UiPromotionEvidence](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java)
+- [UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+
+</details>
+
 | Changed owner | Mandatory supplemental scopes |
 |---|---|
-| Android production UI Java or resources | `analysis-compact`, `replay-compact` |
-| Web production Java or static UI | `web-compact` |
-| Shared layout, viewport, chrome, artwork, hint presentation, match controls or opening lesson/theory | All three scopes |
-| Documentation, tooling, tests or engine-only code | No additional scope from this compact policy |
+| Android production UI Java or resources. `AndroidStockfish.java` and `ChessProgressStore.java` are excluded from this owner rule. | `analysis-compact`, `replay-compact` |
+| Web production Java, static Web sources or `web/tools/` | `web-compact` |
+| Shared layout, viewport, chrome, artwork, hint presentation, match controls or opening lesson, theory or catalog | All three scopes |
+| Documentation, general tooling, tests or engine-only code outside these selectors | No supplemental UI scope. The component and Game Review baseline still applies. |
 
-`AndroidStockfish.java` and `ChessProgressStore.java` are excluded from the Android UI owner rule. Shared paths are selected by the explicit suffixes in [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java). A rename evaluates both deleted and added paths. Optional declared scopes are validated too. Unknown scope names fail; no caller-supplied path list or RAG result substitutes for the Git diff.
-
-This is a mandatory compact baseline, not an exhaustive selection of every feature journey. The affected functional, accessibility and engine checks still follow the reviewed change. A tooling-only diff keeps the existing component and Game Review baseline; it does not need extra UI execution.
+Use the affected feature's functional, accessibility and engine checks to supplement the compact baseline.
 
 ### Android selectors and receipts
 

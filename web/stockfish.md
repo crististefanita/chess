@@ -139,7 +139,44 @@ TeaVM targets Java 17 and the tests run on Java 21. Portability governance rejec
 
 ### Native UCI bursts near mate
 
-When a search is producing exact mate lines faster than the consumer reads them, the native transport waits at 512 pending rows. It delivers the rows in order through `bestmove`. Closing the owner unblocks the reader and cancels the outstanding search.
+The process reader and the search consumer run independently. A burst near mate can fill the queue before the consumer reaches the final `bestmove`.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+sequenceDiagram
+    accTitle: Drain or cancel a burst of native UCI output
+    accDescr: The reader preserves each row under queue pressure. The search accepts a complete exact cohort or stops when its owner closes.
+    participant Engine as Native engine
+    participant Pipe as Reader and FIFO
+    participant Search as Search consumer
+    Engine->>Pipe: Emit exact info rows and bestmove
+    Note over Pipe: At 512 pending rows the reader waits
+    alt Search continues
+        loop While the search reads the queue
+            Pipe-->>Search: Deliver rows in arrival order
+        end
+        Search->>Search: Validate bestmove and the complete cohort
+    else Owner closes
+        Search->>Pipe: Close and interrupt the reader
+        Pipe-->>Search: Refuse more results on the closed channel
+    end
+```
+
+<details>
+<summary><strong>Legend — backpressure and exact completion</strong></summary>
+
+- The queue blocks the reader instead of evicting earlier UCI lines. When the search drains a row, the reader can resume and deliver the remaining rows through `bestmove`.
+- Only a complete exact cohort at one depth with distinct roots is eligible for a hint. Bounds or missing ranks cannot complete it. `bestmove` must also have an exact PV before the search returns.
+- Close interrupts the blocked reader and schedules `stop` and `quit`. A canceled search cannot publish a hint. The burst fixture drives the actual Java process transport with deterministic rows.
+
+</details>
+
+<details>
+<summary><strong>References — process lifecycle and regression</strong></summary>
+
+- [StockfishTransport.java](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [StockfishProcessBurstTest.java](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+
+</details>
 
 | Fixture | What the component check observes |
 |---|---|
