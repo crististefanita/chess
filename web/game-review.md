@@ -113,7 +113,7 @@ flowchart LR
 
 </details>
 
-Proba de arhivă calculează două analize cu workerul real și verifică ambele poziții după reload. Pentru destinația publică, publică în Extent cu `-Dchess.web.archive.reviews.public=true`.
+Proba de arhivă calculează două analize cu workerul real și verifică ambele poziții după reload. Extent compară ambele rapoarte cu o referință Stockfish recalculată. [Comparația exactă](verification.md#compararea-analizelor-stockfish-în-extent). Pentru destinația publică, publică în Extent cu `-Dchess.web.archive.reviews.public=true`.
 
 <details>
 <summary><strong>Verifică analiza unei partide arhivate</strong></summary>

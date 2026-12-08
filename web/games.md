@@ -244,7 +244,7 @@ flowchart LR
 
 </details>
 
-Proba `--active` verifică reluarea, analiza nouă și capturile legate de build în Extent. [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+Proba `--active` verifică reluarea, analiza nouă și capturile legate de build. Extent compară și fiecare semimutare analizată cu o referință Stockfish recalculată. [Comparația exactă](verification.md#compararea-analizelor-stockfish-în-extent). [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 
 <details>
 <summary><strong>Probă pentru analiza din partida activă</strong></summary>

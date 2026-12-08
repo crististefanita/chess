@@ -175,6 +175,40 @@ Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile pr
 
 [Comenzile pentru analiza partidei](game-review.md#analiza-partidei) acoperă importul și reload-ul real. [Proba TalkBack](../docs/testing/android/sanity.md#proba-talkback)
 
+### Compararea analizelor Stockfish în Extent
+
+Publicatoarele pentru partida activă și arhive compară rapoarte din același build Stockfish, cu aceeași politică de căutare. JVM decodează ambele rapoarte pentru checkpointul exact, verifică liniile legale și reconstruiește analiza cu calificative. Probele separate de paritate Native compară în continuare motorul intern pe JVM și TeaVM.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Compararea pe JVM a analizei Stockfish din browser cu referința
+    accDescr: Edge înregistrează analiza din pachetul servit. Un proces Node nou rulează același Stockfish fixat, pornind de la checkpoint. JVM decodează ambele rezultate și verifică fiecare semimutare.
+    Edge["Analiză în Edge"] -->|recepție| Jvm["Verificare JVM"]
+    Checkpoint["Checkpoint exact"] -->|rulare nouă| Node["WASM fixat în Node"]
+    Node -->|referință| Jvm
+    Jvm -->|pe semimutare| Extent["Extent"]
+```
+
+<details>
+<summary><strong>Legendă — intrări reproductibile și verificări exacte</strong></summary>
+
+- Edge furnizează checkpointul, raportul sau registrul, observațiile și capturile. Proba partidei active acoperă anularea, o linie în curs și analiza nouă după `d8h4`. Proba de arhivă verifică două rapoarte independente, modurile lor de rating și marcajele după reîncărcare.
+- Referința pornește câte un proces Node nou pentru fiecare probă și trimite aceeași succesiune de checkpointuri și moduri de rating prin brokerul din pachet. Astfel păstrează reutilizarea căutărilor exacte anterioare din probă. Verifică amprentele scriptului și WASM-ului Stockfish și salvează analizele de referință și diagnosticul lângă recepția browserului.
+- Extent verifică egalitatea rapoartelor, calificativele, scorurile, adâncimea și ambele linii pe semimutare. Verifică și fiecare lot complet de căutare liberă și forțată, inclusiv centipionii sau distanța până la mat, WDL, variantele principale, nodurile și adâncimea selectivă. Timpul rămâne în dovada originală ca telemetrie a gazdei și este exclus din comparație.
+
+</details>
+
+<details>
+<summary><strong>Referințe — rularea de referință și validarea recepțiilor</strong></summary>
+
+- [Referința Stockfish în Node](tests/publication/stockfish-review-reference.mjs) · [Comparația JVM](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java) · [Testul de regresie al comparației](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java)
+- [Publicatorul partidei active](../atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java) · [Publicatorul arhivelor](../atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java)
+
+</details>
+
+Rulați [proba partidei active](games.md#partida-locală-și-o-analiză-nouă) și [proba de arhivă](game-review.md#reluarea-analizei-unei-partide-arhivate) pe rând, cu site-ul construit și câte un director nou de dovezi. Publicatoarele folosesc `node` din PATH, configurabil prin `-Dchess.web.node=<cale>`.
+
 ## Revizuirea dovezilor cu LangGraph
 
 Pilotul preia intrarea verificată de Java pentru planul JVM exact și XML-urile Surefire originale. Recepțiile din browser și Android ajung la calificare prin publicatorii platformelor. ReleaseGate decide admiterea.

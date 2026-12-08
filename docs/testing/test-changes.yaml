@@ -3945,3 +3945,19 @@ testChanges:
     test: ro.atf.chess.TestMatrixGovernanceTest#documentedLevelsSelectTheirRealOwnerAndExecutor
     contract: "Verifică dacă fiecare secțiune pliabilă păstrează selectorii executabili, nivelurile și legăturile directe către ghid."
     allowDelete: false
+
+  - id: CHESS-WEB-STOCKFISH-ACTIVE-REVIEW
+    base: "b7f31c3224c431ee0054172d24899c1ad02b0667"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+    test: ro.atf.chess.WebStockfishReviewReferenceTest#preservesTheExactBatchesAndRatingMode
+    contract: "Păstrează aserțiunile analizei active și ale matului. Un lot Stockfish schimbat eșuează chiar dacă rândurile proiectate coincid."
+    allowDelete: false
+
+  - id: CHESS-WEB-STOCKFISH-ARCHIVE-REVIEWS
+    base: "b7f31c3224c431ee0054172d24899c1ad02b0667"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+    test: ro.atf.chess.WebStockfishReviewReferenceTest#preservesTheExactBatchesAndRatingMode
+    contract: "Păstrează cele două ID-uri de arhivă și marcajele. Compară pe JVM loturile Stockfish exacte și modul de rating așteptat."
+    allowDelete: false
