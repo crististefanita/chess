@@ -3929,3 +3929,11 @@ testChanges:
     test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
     contract: "Selectează proba rafalei UCI native și a persistenței analizei la schimbarea transportului Stockfish. Păstrează proba Android semnată ca dovadă separată."
     allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-ANDROID-VERSION
+    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Verifică versiunea Gradle 0.18.3 și codul 45 față de reactorul Maven, catalogul candidatului activ și pachetul Android publicat anterior."
+    allowDelete: false
