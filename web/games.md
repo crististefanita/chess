@@ -244,7 +244,7 @@ flowchart LR
 
 </details>
 
-The `--active` probe checks resume, fresh review and captures bound to the build in Extent. [Shared and native checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
+The `--active` probe checks resume, fresh review and captures bound to the build. Extent also compares each analyzed ply with a fresh Stockfish reference. [Exact comparison](verification.md#stockfish-review-comparison-in-extent). [Shared and native checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
 
 <details>
 <summary><strong>Active match analysis probe</strong></summary>

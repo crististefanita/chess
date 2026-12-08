@@ -17,6 +17,7 @@ if (accessibilityScenario) args.shift();
 assert.ok(args.length === 4 || args.length === 5, 'Usage: node browser-game-review.mjs [--accessibility] <site> <archive fixture|scenario> <new-evidence-directory> <edge-exe> [public-home-url]');
 const [site, , evidence, browserPath] = args.map(path => resolve(path));
 const activeScenario = args[1] === '--active';
+const reviewCalculationTimeout = 150_000;
 const aiScenario = args[1] === '--ai';
 const ledgerScenario = args[1] === '--ledger';
 const archivesScenario = args[1] === '--archives';
@@ -208,10 +209,10 @@ try {
             status: document.querySelector('#status').textContent, lang: document.documentElement.lang,
         };
     })()`);
-    const wait = (label, condition) => until(async () => {
+    const wait = (label, condition, timeout) => until(async () => {
         const result = await state();
         return result && condition(result) ? result : null;
-    }, label).catch(async failure => {
+    }, label, timeout).catch(async failure => {
         const diagnostic = await evaluate(`({ hash: location.hash, status: document.querySelector('#status').textContent,
             reviewHidden: document.querySelector('#review').hidden, analyzing: !document.querySelector('#analysis-progress').hidden,
             requests: window.chessWebAudit?.requests, replies: window.chessWebAudit?.reviews.length,
@@ -430,7 +431,7 @@ try {
         await capture('active-reloaded.png');
 
         await openMatchReview();
-        const partial = await wait('fresh review of unfinished line', value => value.ply === 3 && value.branch === 'HISTORY');
+        const partial = await wait('fresh review of unfinished line', value => value.ply === 3 && value.branch === 'HISTORY', reviewCalculationTimeout);
         const partialArchive = await evaluate(savedReview);
         check('unfinished-analysis', true, partial.fen === recorded.fen && typeof partialArchive.review === 'string' && await evaluate(savedMatch) === recorded.checkpoint);
         if (await displayed('#review-close')) await touch('#review-close');
@@ -443,7 +444,7 @@ try {
         assert.equal(complete.checkpoint, '1|f2f3 e7e5 g2g4 d8h4');
 
         await openMatchReview();
-        const fresh = await wait('fresh review of checkmate', value => value.ply === 4 && value.branch === 'HISTORY');
+        const fresh = await wait('fresh review of checkmate', value => value.ply === 4 && value.branch === 'HISTORY', reviewCalculationTimeout);
         const generated = await evaluate(`window.chessWebAudit.reviews.find(record => record.checkpoint === ${JSON.stringify(complete.checkpoint)})`);
         check('analysis-archive', true, generated.checkpoint === complete.checkpoint && generated.review.length > 0 &&
             generated.review !== partialArchive.review && Boolean(fresh.archiveId) && Boolean(await evaluate(`localStorage.getItem('${ledgerKey}')`)));
@@ -573,12 +574,12 @@ try {
             return rows?.length === 2 ? rows : null;
         }, 'two finished archive entries');
 
-        async function openArchived(id, checkpoint) {
+        async function openArchived(id, checkpoint, timeout) {
             await touch(`.match-row[data-id="${id}"]`);
             const stored = await waitActive('exact archived game', game => game.id === id && game.readOnly);
             assert.equal(stored.checkpoint, checkpoint);
             await openMatchReview();
-            return wait('archive review with stable ID', review => review.archiveId === id);
+            return wait('archive review with stable ID', review => review.archiveId === id, timeout);
         }
 
         async function backToResults(id) {
@@ -598,7 +599,7 @@ try {
         check('two-archives', true, Boolean(archiveAId) && Boolean(archiveBId) && archiveAId !== archiveBId &&
             initial.every(row => row.result === 'BLACK_WINS' && row.reviewed === 'false'));
 
-        const firstA = await openArchived(archiveAId, archiveACheckpoint);
+        const firstA = await openArchived(archiveAId, archiveACheckpoint, reviewCalculationTimeout);
         check('analysis-a', true, firstA.ply === 4 && firstA.fen === mateFen && firstA.orientation === 'WHITE' &&
             JSON.stringify(await requests()) === JSON.stringify([archiveACheckpoint]));
         await touch('button[data-ply="3"]');
@@ -619,7 +620,7 @@ try {
         const withA = await backToResults(archiveAId);
         assert.equal(withA.find(row => row.id === archiveAId).reviewed, 'true');
         assert.equal(withA.find(row => row.id === archiveBId).reviewed, 'false');
-        const firstB = await openArchived(archiveBId, 'ai|' + archiveBCheckpoint);
+        const firstB = await openArchived(archiveBId, 'ai|' + archiveBCheckpoint, reviewCalculationTimeout);
         check('analysis-b', true, firstB.ply === 4 && firstB.last === 'd8h4' && firstB.fen !== firstA.fen && firstB.orientation === 'BLACK' &&
             JSON.stringify(await requests()) === JSON.stringify([archiveACheckpoint, archiveBCheckpoint]));
         await touch('button[data-ply="1"]');

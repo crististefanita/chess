@@ -4058,3 +4058,19 @@ testChanges:
     test: ro.atf.chess.TestMatrixGovernanceTest#documentedLevelsSelectTheirRealOwnerAndExecutor
     contract: "Verify each collapsed module section still owns the same executable selectors, test levels and direct guide links."
     allowDelete: false
+
+  - id: CHESS-WEB-STOCKFISH-ACTIVE-REVIEW
+    base: "5ac34257ec15d6211389b06e2dd9240fea22c5f4"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+    test: ro.atf.chess.WebStockfishReviewReferenceTest#preservesTheExactBatchesAndRatingMode
+    contract: "Keep the active review and checkmate assertions. A changed Stockfish batch fails even when the projected rows still agree."
+    allowDelete: false
+
+  - id: CHESS-WEB-STOCKFISH-ARCHIVE-REVIEWS
+    base: "5ac34257ec15d6211389b06e2dd9240fea22c5f4"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+    test: ro.atf.chess.WebStockfishReviewReferenceTest#preservesTheExactBatchesAndRatingMode
+    contract: "Keep the two archive IDs and bookmarks. Compare exact Stockfish batches and the expected rating mode on the JVM."
+    allowDelete: false

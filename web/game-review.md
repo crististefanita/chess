@@ -113,7 +113,7 @@ flowchart LR
 
 </details>
 
-The archive probe calculates two reviews with the real worker and checks both positions after reload. For the public destination, publish to Extent with `-Dchess.web.archive.reviews.public=true`.
+The archive probe calculates two reviews with the real worker and checks both positions after reload. Extent compares both reports with a fresh Stockfish reference. [Exact comparison](verification.md#stockfish-review-comparison-in-extent). For the public destination, publish to Extent with `-Dchess.web.archive.reviews.public=true`.
 
 <details>
 <summary><strong>Inspect an archived review</strong></summary>

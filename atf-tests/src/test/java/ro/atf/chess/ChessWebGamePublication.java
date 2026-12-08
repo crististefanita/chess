@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import ro.atf.chess.WebEvidencePublication.Contract;
 import ro.atf.chess.WebEvidencePublication.Frame;
 import ro.atf.chess.WebEvidencePublication.Scenario;
+import ro.atf.chess.WebStockfishReviewReference.Request;
 
 @Tag("web-evidence")
 class ChessWebGamePublication {
@@ -35,8 +36,12 @@ class ChessWebGamePublication {
             "analysis-canceled", "unfinished-analysis");
 
     @Test void publishBrowserActiveGame() throws Exception {
-        WebEvidencePublication.publish(configuredPath("chess.web.game.receipt"), configuredPath("chess.web.bundle"), GAME,
+        var receiptFile = configuredPath("chess.web.game.receipt");
+        var bundle = configuredPath("chess.web.bundle");
+        WebEvidencePublication.publish(receiptFile, bundle, GAME,
                 receipt -> {
+                    var reference = WebStockfishReviewReference.recalculate(bundle, receiptFile.getParent(),
+                            new Request(ACTIVE, false), new Request(COMPLETED, false));
                     var initial = receipt.path("initialCheckpoint").asText();
                     var resumed = receipt.path("resumedCheckpoint").asText();
                     var completed = receipt.path("recordedCheckpoint").asText();
@@ -49,14 +54,14 @@ class ChessWebGamePublication {
                             same("A new game begins with an empty move checkpoint", INITIAL, initial),
                             same("Reload restores the recorded active moves in order", ACTIVE, resumed),
                             same("Generated analysis uses the exact completed game", COMPLETED, completed)));
-                    verifyUnfinished(receipt.path("unfinishedReview").asText(), inputs);
-                    verifyCompleted(receipt.path("generatedReview").asText(), inputs);
+                    verifyUnfinished(receipt.path("unfinishedReview").asText(), reference, inputs);
+                    verifyCompleted(receipt.path("generatedReview").asText(), reference, inputs);
                     return new Contract(List.of(new ReportField("Initial checkpoint", initial),
                             new ReportField("Resumed checkpoint", resumed), new ReportField("Analyzed checkpoint", completed)), inputs, checks);
                 });
     }
 
-    private static void verifyUnfinished(String encoded, List<AtfAssertion> checks) {
+    private static void verifyUnfinished(String encoded, WebStockfishReviewReference reference, List<AtfAssertion> checks) {
         String title = "The browser-generated unfinished analysis decodes against three plies and has no rating";
         var expected = List.of(3, true, true);
         var match = ChessMatch.restore(ACTIVE);
@@ -64,13 +69,13 @@ class ChessWebGamePublication {
             var review = GameReviewCodec.decodeLine(match, encoded, GameReviewCodec.checkpointDigest(match));
             checks.add(same(title, expected, List.of(review.turns().size(), review.white().rating().isEmpty(),
                     review.black().rating().isEmpty())));
-            compareWithJvm("Unfinished game", match, review, checks);
+            reference.verify("Unfinished game", match, false, review, checks);
         } catch (IllegalArgumentException invalid) {
             checks.add(same(title, expected, invalid.getMessage()));
         }
     }
 
-    private static void verifyCompleted(String encoded, List<AtfAssertion> checks) {
+    private static void verifyCompleted(String encoded, WebStockfishReviewReference reference, List<AtfAssertion> checks) {
         String title = "The browser-generated archive decodes against all four plies and proves the mating reply";
         var expected = List.of(4, GameReviewExplanation.Reason.ALLOWS_MATE, "d8h4");
         var match = ChessMatch.restore(COMPLETED);
@@ -81,25 +86,10 @@ class ChessWebGamePublication {
             var observed = timeline.explanation().orElseThrow();
             String mate = observed.evidence().map(evidence -> evidence.move().uci()).orElse("missing");
             checks.add(same(title, expected, List.of(review.turns().size(), observed.reason(), mate)));
-            compareWithJvm("Completed game", match, review, checks);
+            reference.verify("Completed game", match, false, review, checks);
         } catch (IllegalArgumentException invalid) {
             checks.add(same(title, expected, invalid.getMessage()));
         }
     }
 
-    private static void compareWithJvm(String label, ChessMatch match, GameReview browser, List<AtfAssertion> checks) {
-        var jvm = GameReview.analyzeLine(match, ignored -> { });
-        checks.add(same(label + " has equal analysis on JVM and TeaVM", true, jvm.equals(browser)));
-        for (int index = 0; index < jvm.turns().size(); index++) {
-            checks.add(same(label + " ply " + (index + 1) + " grade, scores, depth and lines",
-                    turn(jvm.turns().get(index)), turn(browser.turns().get(index))));
-        }
-    }
-
-    private static String turn(GameReview.Turn turn) {
-        var played = turn.playedLine().stream().map(ChessPosition.Move::uci).toList();
-        var best = turn.bestLine().stream().map(ChessPosition.Move::uci).toList();
-        return turn.played().uci() + " " + turn.grade() + " · played " + turn.playedPoints() + " · best " + turn.bestPoints()
-                + " · depth " + turn.depth() + " · played " + played + " · best " + best;
-    }
 }

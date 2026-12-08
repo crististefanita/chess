@@ -19,6 +19,7 @@ import ro.atf.chess.GameReviewTimeline.Snapshot;
 import ro.atf.chess.WebEvidencePublication.Contract;
 import ro.atf.chess.WebEvidencePublication.Frame;
 import ro.atf.chess.WebEvidencePublication.Scenario;
+import ro.atf.chess.WebStockfishReviewReference.Request;
 
 @Tag("web-evidence")
 class ChessWebArchiveReviewsPublication {
@@ -37,11 +38,16 @@ class ChessWebArchiveReviewsPublication {
 
     @Test void publishSeparateArchivedReviews() throws Exception {
         boolean publicRun = Boolean.getBoolean("chess.web.archive.reviews.public");
-        WebEvidencePublication.publish(configuredPath("chess.web.archive.reviews.receipt"), configuredPath("chess.web.bundle"),
-                REVIEWS, receipt -> inspect(receipt, publicRun));
+        var receiptFile = configuredPath("chess.web.archive.reviews.receipt");
+        var bundle = configuredPath("chess.web.bundle");
+        WebEvidencePublication.publish(receiptFile, bundle, REVIEWS, receipt -> {
+            var reference = WebStockfishReviewReference.recalculate(bundle, receiptFile.getParent(),
+                    new Request(LOCAL, false), new Request(AI, true));
+            return inspect(receipt, publicRun, reference);
+        });
     }
 
-    private static Contract inspect(JsonNode receipt, boolean publicRun) {
+    private static Contract inspect(JsonNode receipt, boolean publicRun, WebStockfishReviewReference reference) {
         String first = receipt.path("archiveAId").asText();
         String second = receipt.path("archiveBId").asText();
         String firstCheckpoint = receipt.path("archiveACheckpoint").asText();
@@ -53,7 +59,7 @@ class ChessWebArchiveReviewsPublication {
                 same("The archived games have two separate identities", true, !first.isBlank() && !second.isBlank() && !first.equals(second)),
                 same("The local archive has the exact first checkpoint", LOCAL, firstCheckpoint),
                 same("The AI archive has its own exact checkpoint", AI, secondCheckpoint)));
-        verifySavedLedger(encoded, first, second, checks);
+        verifySavedLedger(encoded, first, second, reference, checks);
         var fields = List.of(new ReportField("Local archive ID", first), new ReportField("AI archive ID", second),
                 new ReportField("Local checkpoint", firstCheckpoint), new ReportField("AI checkpoint", secondCheckpoint),
                 new ReportField("Browser origin", publicUrl.isEmpty() ? "Loopback" : publicUrl),
@@ -63,20 +69,22 @@ class ChessWebArchiveReviewsPublication {
         return new Contract(fields, checks, observations, publicRun ? "en-US" : "ro-RO");
     }
 
-    private static void verifySavedLedger(String encoded, String first, String second, List<AtfAssertion> checks) {
+    private static void verifySavedLedger(String encoded, String first, String second, WebStockfishReviewReference reference,
+                                          List<AtfAssertion> checks) {
         try {
             var store = new MatchStore(new MatchLedgerPreferences(encoded), Clock.systemUTC());
             checks.add(same("The durable ledger has exactly both finished games", List.of(second, first),
                     store.archivedMatches().stream().map(MatchStore.ArchivedMatch::id).toList()));
             checks.add(same("The two completed games are absent from Saved", List.of(), store.savedMatchSlots()));
-            verifyArchive(store, new ExpectedArchive(first, LOCAL, new Snapshot(3, Branch.PLAYED, 2, true), "d8h4"), checks);
-            verifyArchive(store, new ExpectedArchive(second, AI, new Snapshot(1, Branch.HISTORY, 0, false), "f2f4"), checks);
+            verifyArchive(store, new ExpectedArchive(first, LOCAL, false, new Snapshot(3, Branch.PLAYED, 2, true), "d8h4"), reference, checks);
+            verifyArchive(store, new ExpectedArchive(second, AI, true, new Snapshot(1, Branch.HISTORY, 0, false), "f2f4"), reference, checks);
         } catch (IllegalArgumentException invalid) {
             checks.add(same("The browser persisted a valid versioned match ledger", true, invalid.getMessage()));
         }
     }
 
-    private static void verifyArchive(MatchStore store, ExpectedArchive expected, List<AtfAssertion> checks) {
+    private static void verifyArchive(MatchStore store, ExpectedArchive expected, WebStockfishReviewReference reference,
+                                      List<AtfAssertion> checks) {
         String label = expected.checkpoint().equals(LOCAL) ? "Local" : "AI";
         var archived = store.readArchivedMatch(expected.id());
         checks.add(same(label + " archive persists the agreed checkpoint and a generated review", List.of(expected.checkpoint(), true),
@@ -84,10 +92,9 @@ class ChessWebArchiveReviewsPublication {
         if (archived == null || !expected.checkpoint().equals(archived.match().checkpoint())) return;
         var match = archived.match();
         var review = store.readReview(expected.id(), match);
-        var expectedReview = archived.manualUsed() ? GameReview.analyzeLine(match, ignored -> { })
-                : GameReview.analyze(match, ignored -> { });
-        checks.add(same(label + " persisted analysis matches all turns from the same JVM checkpoint", true,
-                expectedReview.equals(review)));
+        boolean rated = store.archiveOrigin(archived) == MatchStore.GameOrigin.AI && !archived.manualUsed();
+        checks.add(same(label + " archive retains the expected rating mode", expected.rated(), rated));
+        reference.verify(label + " persisted analysis", match, expected.rated(), review, checks);
         var bookmark = store.readReviewBookmark(expected.id(), match);
         checks.add(same(label + " bookmark belongs to the exact archived game and review branch", expected.bookmark(), bookmark));
         if (review == null || bookmark == null) return;
@@ -96,5 +103,5 @@ class ChessWebArchiveReviewsPublication {
                 List.of(resumed.lastMove() == null ? "missing" : resumed.lastMove().uci(), resumed.snapshot())));
     }
 
-    private record ExpectedArchive(String id, String checkpoint, Snapshot bookmark, String visibleMove) { }
+    private record ExpectedArchive(String id, String checkpoint, boolean rated, Snapshot bookmark, String visibleMove) { }
 }

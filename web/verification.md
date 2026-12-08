@@ -175,6 +175,40 @@ For the affected surface, select `ChessWebQuestStudyTest`, `ChessWebOpeningStudy
 
 The [review commands](game-review.md#game-review) own import and a real reload. [TalkBack probe](../docs/testing/android/sanity.md#talkback-probe)
 
+### Stockfish review comparison in Extent
+
+The active-game and archive publishers compare reports from the same Stockfish build and search policy. The JVM decodes both reports against the exact checkpoint, verifies the legal lines and reconstructs the graded review. The separate Native parity checks still compare the internal engine on JVM and TeaVM.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Compare browser and reference Stockfish reviews on the JVM
+    accDescr: Edge records the review from the served bundle. A fresh Node process runs the same pinned Stockfish from the checkpoint. The JVM decodes both results and checks every ply.
+    Edge["Edge review"] -->|receipt| Jvm["JVM review check"]
+    Checkpoint["Exact checkpoint"] -->|fresh run| Node["Pinned WASM in Node"]
+    Node -->|reference| Jvm
+    Jvm -->|per-ply rows| Extent["Extent"]
+```
+
+<details>
+<summary><strong>Legend — reproducible inputs and exact checks</strong></summary>
+
+- Edge supplies the checkpoint, report or ledger, observations and captures. The active probe covers cancellation, an unfinished line and fresh analysis after `d8h4`. The archive probe checks two independent reports, their rating modes and their bookmarks after reload.
+- The reference starts a fresh Node process per probe and feeds the same checkpoint and rating sequence through the packaged broker. This preserves reuse of earlier exact searches within the probe. It verifies the Stockfish script and WASM digests and writes the reference reviews and diagnostics beside the browser receipt.
+- Extent checks report equality, grades, scores, depth and both lines per ply. It also checks each complete free and played batch, including centipawns or mate distance, WDL, PVs, node counts and selective depth. Elapsed time stays in the original evidence as host telemetry and is excluded from equality.
+
+</details>
+
+<details>
+<summary><strong>References — reference run and receipt validation</strong></summary>
+
+- [Node Stockfish reference](tests/publication/stockfish-review-reference.mjs) · [JVM comparison](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java) · [Comparator regression test](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java)
+- [Active-game publication](../atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java) · [Archive publication](../atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java)
+
+</details>
+
+Run the [active-game probe](games.md#local-match-and-fresh-analysis) and the [archive probe](game-review.md#resuming-an-archived-match-review) one at a time with the built site and a fresh evidence folder per probe. The publishers use `node` on PATH, configurable with `-Dchess.web.node=<path>`.
+
 ## Review the evidence with LangGraph
 
 The pilot consumes the verified Java review input for the exact JVM plan and its original Surefire XML. Browser and Android receipts enter qualification through their platform publishers. ReleaseGate applies admission.
