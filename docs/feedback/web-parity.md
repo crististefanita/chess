@@ -16,6 +16,8 @@ The register tracks the remaining differences between APK and Web.
 
 Keep revision-based transport and browser evidence collection within the Chess Web contract. Qualify changes on the owning components with the request revision and original report evidence. Report a reusable library gap to ATF J0 with the failing contract and exact library coordinate. [Chess testing](../testing/README.md)
 
+**P2 · Match-list browser evidence.** The Playwright journey reaches reload, but its loopback server returns the Stockfish WASM with a MIME type Chromium rejects. Align the response with `application/wasm`, then rerun the original journey through the no-page-error assertion. [Match-list probe](../../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) · [Web verification](../../web/verification.md#saved-games-archive-and-continuation)
+
 ## WEB-01 · Engine and Application Contract
 
 **P1 · Chess owner.** `ChessActivity` still owns menus, history, saving and delayed replies; `WebChessGame` already consumes `ChessGameSession`. Extract the shared resumption, cancellation and delayed-result decisions from `ChessActivity` and `AnalysisActivity` into a JVM-tested owner, preserving navigation and persistence policy. [Engine and projection](../testing/README.md#engine-and-projection)
