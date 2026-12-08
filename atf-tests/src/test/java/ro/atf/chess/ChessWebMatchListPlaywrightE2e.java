@@ -226,7 +226,7 @@ class ChessWebMatchListPlaywrightE2e {
                 """));
     }
 
-    private record SiteServer(HttpServer server) implements AutoCloseable {
+    record SiteServer(HttpServer server) implements AutoCloseable {
         static SiteServer start(Path site) throws IOException {
             var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
             server.createContext("/chess/", exchange -> {
@@ -238,9 +238,11 @@ class ChessWebMatchListPlaywrightE2e {
                     exchange.close();
                     return;
                 }
-                String type = resource.endsWith(".mjs") || resource.endsWith(".js") ? "text/javascript"
-                        : resource.endsWith(".css") ? "text/css" : resource.endsWith(".html") ? "text/html" : "application/octet-stream";
-                exchange.getResponseHeaders().set("Content-Type", type + "; charset=utf-8");
+                String type = resource.endsWith(".wasm") ? "application/wasm"
+                        : resource.endsWith(".mjs") || resource.endsWith(".js") ? "text/javascript; charset=utf-8"
+                        : resource.endsWith(".css") ? "text/css; charset=utf-8"
+                        : resource.endsWith(".html") ? "text/html; charset=utf-8" : "application/octet-stream";
+                exchange.getResponseHeaders().set("Content-Type", type);
                 byte[] bytes = Files.readAllBytes(path);
                 exchange.sendResponseHeaders(200, bytes.length);
                 try (var body = exchange.getResponseBody()) { body.write(bytes); }

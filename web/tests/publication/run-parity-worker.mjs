@@ -10,7 +10,9 @@ if (isMainThread) {
   const worker = new Worker(new URL(import.meta.url), { workerData: pathToFileURL(entry).href });
   try {
     const response = await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("No snapshot from Web Worker")), 50_000);
+      // Leave time for cleanup before the publication probe’s 180-second process deadline.
+      const timeoutMs = 150_000;
+      const timer = setTimeout(() => reject(new Error("No snapshot from Web Worker after " + timeoutMs + " ms")), timeoutMs);
       worker.once("message", (message) => {
         clearTimeout(timer);
         resolve(message);

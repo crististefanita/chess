@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-PAGES-ARTIFACT-READINESS</strong></summary>
+<summary><strong>CHESS-WEB-LOOPBACK-WASM-PROOF</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-PAGES-ARTIFACT-READINESS
-    base: "477570ae0211cf86c4d8a4b77ba3f620a38e4852"
-    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
-    test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
-    contract: "Keep the exact upload receipt and original failure checks. Exercise delayed visibility of the same ID, bounded retries, access denial and a foreign receipt after recovery."
+  - id: CHESS-WEB-LOOPBACK-WASM-PROOF
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
+    contract: "Citește fișierul WASM prin HTTP și verifică statutul, tipul MIME exact și octeții nemodificați."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-OPENING-COMPACT-CONTROLS</strong></summary>
+<summary><strong>CHESS-MATCH-ANALYSIS-NAMED-FIXTURES</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-OPENING-COMPACT-CONTROLS
-    base: "f8206ea2f4186f8958c15871e73ea475dc5d0ed7"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
-    test: ro.atf.chess.ChessWebOpeningStudyTest#openingControllerPreservesLessonAndReplySemanticsWithoutABrowser
-    contract: "Keep the original opening assertions and verify the shared 48 px replay controls and named comparison action across valid and invalid EN/RO branches."
+  - id: CHESS-MATCH-ANALYSIS-NAMED-FIXTURES
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/resources/match-analysis-cases.json
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Păstrează cele șase checkpointuri vechi și definește corespondentele lor nominale v6 pentru analiza dezactivată, istoricul și partidele active și încheiate."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-MATCH-ARCHIVE-RAG-LINT</strong></summary>
+<summary><strong>CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-MATCH-ARCHIVE-RAG-LINT
-    base: "fd415b1127de3ae9d274bda1333c3c71a771902f"
-    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
-    test: ro.atf.chess.release.RagRouteCatalogTest#matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks
-    contract: "Route archive changes to the existing recovery component, Android release lint and the separately reported device check."
+  - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Păstrează aserțiunile despre checkpointul salvat inițial și cere ca checkpointul nominal v6 să păstreze configurația, identitatea, alegerea deschiderii, rezultatul și tabla."
     allowDelete: false
 ```
 

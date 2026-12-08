@@ -206,8 +206,8 @@ class ChessWebParityPublication {
         for (var example : cases) {
             String id = example.id();
             check.same(id + " preserves the opt-in and checkpoint in the same AI match",
-                    "AI/" + example.enabled() + "/" + example.checkpoint() + "/" + example.result(), rows.get(id + ":saved"));
-            var match = ChessMatch.restore(example.checkpoint());
+                    "AI/" + example.enabled() + "/" + example.namedCheckpoint() + "/" + example.result(), rows.get(id + ":saved"));
+            var match = ChessMatch.restore(example.namedCheckpoint());
             var nativeFrame = MatchAnalysisParityTest.frame(match, example.displayedPly());
             check.same(id + " matches the native evaluation, hint and replay of the displayed position",
                     nativeFrame.audit(), rows.get(id + ":frame"));
@@ -222,7 +222,7 @@ class ChessWebParityPublication {
                         rows.get(id + ":replay"));
                 var liveFrame = MatchAnalysisParityTest.frame(match, match.ply());
                 check.same("Reopening the same slot restores the latest move without rewriting its checkpoint",
-                        match.ply() + "/" + example.checkpoint(), rows.get(id + ":resume"));
+                        match.ply() + "/" + example.namedCheckpoint(), rows.get(id + ":resume"));
                 check.same("The reopened meter and hint use the live position and reject an old replay command",
                         "STALE/" + liveFrame.centipawns() + "/" + liveFrame.whiteShare() + "/" + liveFrame.recommendation(),
                         rows.get(id + ":resume-frame"));

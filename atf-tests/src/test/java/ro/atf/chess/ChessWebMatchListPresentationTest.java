@@ -1,6 +1,10 @@
 package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
@@ -12,6 +16,19 @@ import org.junit.jupiter.api.io.TempDir;
 @ExtendWith(ExtentAudit.class)
 class ChessWebMatchListPresentationTest {
     @TempDir Path output;
+
+    @Test void loopbackSiteServesWasmAsBinary(Checks check) throws Exception {
+        byte[] wasm = {0, 97, 115, 109, 1, 0, 0, 0};
+        Files.write(output.resolve("engine.wasm"), wasm);
+        try (var site = ChessWebMatchListPlaywrightE2e.SiteServer.start(output); var client = HttpClient.newHttpClient()) {
+            var asset = URI.create(site.url()).resolve("engine.wasm");
+            var response = client.send(HttpRequest.newBuilder(asset).GET().build(), HttpResponse.BodyHandlers.ofByteArray());
+            check.same("The loopback host serves the WASM asset", 200, response.statusCode());
+            check.same("WebAssembly streaming receives the exact MIME type", "application/wasm",
+                    response.headers().firstValue("Content-Type").orElse(""));
+            check.same("The loopback host preserves the WASM bytes", true, java.util.Arrays.equals(wasm, response.body()));
+        }
+    }
 
     @Test void opponentLabelsAreCompleteBeforeEitherMenuRenders(Checks check) throws Exception {
         var root = ProjectRoot.locate();

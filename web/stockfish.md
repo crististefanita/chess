@@ -164,6 +164,6 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebStockfishPlaywrightE2e#rea
 
 </details>
 
-În Extent, consultați amprenta SHA-256 a pachetului, revizia sursei și versiunea browserului. Scenariul măsoară 390 × 844 cu text implicit, 360 × 640 la 130% și 740 × 420 la 130%. Verifică și varianta jucabilă, analiza completă cu Stockfish și mutarea exactă selectată după reîncărcare. [Sursa testului Playwright](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
+În Extent, consultați amprenta SHA-256 a pachetului, revizia sursei și versiunea browserului. Scenariul măsoară 390 × 844 cu text implicit, 360 × 640 la 130% și 740 × 420 la 130%. Verifică eticheta Stockfish 19 Lite și adâncimea în varianta jucabilă, furnizorul exact în analiza completă și mutarea selectată după reîncărcare. [Sursa testului Playwright](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
 
 Proba Node separată exercită WASM-ul fixat din pachet. [Verificări de pachete Node.js](tests/README.md#execuție-locală) · [Acceptanța Android semnată](../docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei)

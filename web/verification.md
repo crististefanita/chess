@@ -90,7 +90,7 @@ Pentru o redare modificată, consemnează cele 64 de casete pătrate, laturile t
 
 | Selecție | Dovadă |
 | --- | --- |
-| `MatchAnalysisParityTest` · `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | Aceeași deschidere, același checkpoint și aceeași semimutare, inclusiv pentru evaluare, mat și starea terminală. [Cazuri comune](../atf-tests/src/test/resources/match-analysis-cases.json) |
+| `MatchAnalysisParityTest` · `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | Aceeași deschidere, același checkpoint v6 cu numele adversarului și aceeași semimutare, inclusiv pentru evaluare, mat și starea terminală. JVM verifică și checkpointurile vechi. [Cazuri comune](../atf-tests/src/test/resources/match-analysis-cases.json) |
 | `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Valori Extent pentru semimutările 13–16, inversarea tablei și reload. [Cadre cu piese capturate](../atf-tests/src/test/resources/match-capture-rows.json) · [Randare simulată](tests/match/presentation/match-captures.test.mjs) |
 | `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Locuri stabile, nume distincte, etichete de început și capăt și aceeași semimutare afișată. |
 
@@ -133,7 +133,7 @@ Urmează [ghidul analizei AI](games.md#analiza-în-partida-cu-ai) pentru traseul
 | Selecție | Dovadă |
 | --- | --- |
 | `MatchStoreTest` · `MatchLedgerTest` · `MatchLedgerPreferencesTest` · `MatchListsProjectionTest` | Migrare, ambele limite de zece, înlocuire și redeschidere. |
-| `ChessWebMatchListPresentationTest` · `ChessWebMatchListPlaywrightE2e` · `ChessWebLedgerPublication` | Paritatea etichetelor, listele inițiale, reload, checkpointuri și capturi. [Comenzi pentru partidele salvate](games.md#partide-salvate-și-încheiate) |
+| `ChessWebMatchListPresentationTest` · `ChessWebMatchListPlaywrightE2e` · `ChessWebLedgerPublication` | Paritatea etichetelor, listele inițiale, reîncărcarea, checkpointurile și capturile. Serverul loopback trebuie să livreze WASM cu `application/wasm`, iar browserul trebuie să reîncarce pagina fără erori. [Comenzi pentru partidele salvate](games.md#partide-salvate-și-încheiate) |
 | `MatchLedgerReviewTest` · `ArchivedReviewContinuationTest` · `ChessWebArchiveReviewsPublication` · `ChessWebArchiveContinuationPublication` | Identități separate în arhivă, analiză salvată, punctul exact de continuare și refuzul când sloturile sunt pline. [Reluarea analizei arhivate](game-review.md#reluarea-analizei-unei-partide-arhivate) · [Continuare](game-review.md#continuarea-din-analiza-partidei) |
 
 Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile proprii. [Sanity nativ](../docs/testing/android/sanity.md#sanity-android)

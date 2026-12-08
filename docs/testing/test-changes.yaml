@@ -3849,3 +3849,51 @@ testChanges:
     test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
     contract: "Keep the exact upload receipt and original failure checks. Exercise delayed visibility of the same ID, bounded retries, access denial and a foreign receipt after recovery."
     allowDelete: false
+
+  - id: CHESS-WEB-STOCKFISH-LITE-REPLAY
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#nativeNodeAssertionsAreAuditableInExtent
+    contract: "Cere eticheta Stockfish Lite și adâncimea în redarea indiciului, furnizorul exact în analiza completă și verificările existente pentru reîncărcare, integritate și erori de pagină."
+    allowDelete: false
+
+  - id: CHESS-WEB-MATCH-LIST-WASM-MIME
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
+    contract: "Servește WASM-ul livrat din gazda loopback Playwright cu application/wasm și păstrează separarea partidelor, continuarea după reîncărcare și aserțiunea privind absența erorilor de pagină."
+    allowDelete: false
+
+  - id: CHESS-WEB-NAMED-CHECKPOINT-PARITY
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Compară checkpointul nominal exact și cadrele proiectate cu JVM prin registrul salvat și păstrează aserțiunile inițiale despre inventar, rânduri și limita de timp a snapshotului complet."
+    allowDelete: false
+
+  - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Păstrează aserțiunile despre checkpointul salvat inițial și cere ca checkpointul nominal v6 să păstreze configurația, identitatea, alegerea deschiderii, rezultatul și tabla."
+    allowDelete: false
+
+  - id: CHESS-MATCH-ANALYSIS-NAMED-FIXTURES
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/resources/match-analysis-cases.json
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Păstrează cele șase checkpointuri vechi și definește corespondentele lor nominale v6 pentru analiza dezactivată, istoricul și partidele active și încheiate."
+    allowDelete: false
+
+  - id: CHESS-WEB-LOOPBACK-WASM-PROOF
+    base: "8cad371f01e4dfd15c7a46e1c850133fe8ea8558"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
+    contract: "Citește fișierul WASM prin HTTP și verifică statutul, tipul MIME exact și octeții nemodificați."
+    allowDelete: false
