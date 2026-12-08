@@ -90,7 +90,7 @@ flowchart LR
 
 | Când | Dovezi de păstrat |
 | --- | --- |
-| Înainte de upload | Construiește într-un checkout extern. Păstrează octet cu octet vechile directoare `runtime/<SHA-256>/` și URL-urile din rădăcină. Comite runtime-ul nou, `index.html`, `.nojekyll` și `.gitattributes` generat împreună. Verifică bloburile pregătite. Regula `* -text` le păstrează octeții. |
+| Înainte de upload | Construiește într-un checkout extern. Păstrează octet cu octet vechile directoare `runtime/<SHA-256>/` și adresele istorice din rădăcină prezente în arborele static anterior. Comite runtime-ul nou, `index.html`, `.nojekyll` și `.gitattributes` generat împreună. Verifică bloburile pregătite. Regula `* -text` le păstrează octeții. |
 | În workflow | Fixează commitul static și `manifest_sha256` în [publication.request](publication.request). Păstrează identitățile exacte ale uploadului și deploy-ului. |
 | După deploy | Compară octeții HTTPS independent de cache. Pornește din linkul de joc din README și verifică reload-ul normal cu cache, reluarea checkpointului și jocul offline după prima încărcare. |
 

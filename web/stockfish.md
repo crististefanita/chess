@@ -20,28 +20,37 @@ Soluțiile redactate și referințele măsurate ale deschiderilor își păstrea
 
 ## Cerere și validare
 
+FEN-ul inițial și prefixul complet al mutărilor păstrează partea la mutare, drepturile, contoarele și istoricul repetițiilor. Java verifică furnizorul, buildul, opțiunile, adâncimea, sursa și fiecare mutare din PV. Brokerul Web gestionează durata cererii și reutilizarea exactă înainte ca Java să aplice rezultatul.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Leagă căutarea calculată de poziția sursă
-    accDescr: Java furnizează contextul exact și validează liniile legale înaintea afișării rezultatului.
-    Source["Poziție"] -->|istoric| Search["Lite"]
-    Search -->|lot| View["Validare"]
+    accTitle: Rutarea unei cereri Web Stockfish prin broker
+    accDescr: Validează cererea privată, reutilizează rezultatul exact din cache când există și ignoră răspunsurile lucrărilor anulate sau înlocuite.
+    Worker["Cerere worker Java"] -->|normalizează| Lookup{"Rezultat în cache?"}
+    Lookup -->|da| Return["Răspunde workerului"]
+    Lookup -->|nu| Search["Caută cu Lite"]
+    Search -->|s-a încheiat| Owner{"Aceeași cerere?"}
+    Owner -->|nu| Drop["Ignoră rezultatul"]
+    Owner -->|da| Cache["Verifică admiterea"]
+    Cache -->|trimite| Return
+    Return -->|verifică sursa| Apply["Java aplică răspunsul"]
 ```
 
 <details>
-<summary><strong>Legendă — identitatea poziției și anulare</strong></summary>
+<summary><strong>Legendă — proprietarul cererii, cache și validare finală</strong></summary>
 
-- FEN-ul inițial și prefixul complet păstrează culoarea, drepturile, contoarele și repetițiile. Java verifică furnizorul, buildul, opțiunile, adâncimea, sursa și fiecare mutare PV.
-- Analiza și mutarea adversarului au cereri proprii. Schimbarea poziției anulează cererea ei de analiză, iar rezultatele expirate lasă afișajul curent intact. Pornirea eșuată sau lipsa unei dovezi exacte face analiza Lite indisponibilă.
+- ID-ul cererii aparține unui worker. Brokerul consumă mesajele Stockfish private înaintea interfeței. Anularea sau oprirea workerului elimină lucrarea acestuia și oprește căutarea. Un răspuns întârziat al unei lucrări eliminate nu ajunge în Java.
+- Fiecare client păstrează până la 64 de rezultate în cache. Cheia leagă furnizorul și buildul, istoricul și rădăcina exacte, bugetul, MultiPV, mutarea forțată sau adâncimea și scopul cererii. Cache-ul cere un rezultat încheiat, complet și exact pentru acea sursă. Un rezultat nou poate ajunge în Java chiar dacă nu este reutilizabil. Java decide dacă îl poate folosi.
+- Căutările de coaching și cele ale adversarului au scopuri distincte. Pornirea eșuată sau analiza exactă incompletă este raportată ca indisponibilă. Android furnizează același contract Java de analiză prin adaptorul de proces UCI nativ.
 
 </details>
 
 <details>
-<summary><strong>Referințe — transport și validare</strong></summary>
+<summary><strong>Referințe — rutarea cererilor și validarea</strong></summary>
 
-- Web folosește WASM-ul fixat prin [broker](src/main/web/stockfish-broker.mjs) și [politica de analiză](src/main/web/stockfish-analysis.mjs). [Aserțiunile de transport](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
-- Android folosește [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java), [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) și [adaptorul motorului împachetat](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java).
+- [Brokerul Web](src/main/web/stockfish-broker.mjs) · [Politica de analiză](src/main/web/stockfish-analysis.mjs) · [Testele brokerului](tests/stockfish/stockfish-broker.test.mjs) · [Aserțiunile transportului](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) · [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Adaptorul motorului împachetat](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
 
 </details>
 

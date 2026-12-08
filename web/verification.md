@@ -35,15 +35,41 @@ flowchart LR
 | Selecție | Observație |
 | --- | --- |
 | `ChessWebRulesComponentTest` | Reguli, rezultate și cataloage pe JVM. |
-| `ChessWebParityPublication` cu `chess.web.bundle` | Aceleași cazuri în workerul compilat, inclusiv ID-urile de dovadă și de analiză. |
+| `ChessWebParityPublication` cu `chess.web.bundle` | Rezultate JVM/worker pe aceleași cazuri și structura livrării. Cele două adrese istorice din rădăcină trebuie fie să existe amândouă, fie să lipsească amândouă. |
 | `PortableSha256Test` · `TeaVmPortabilityGovernanceTest` | Vectori de hash JDK și portabilitate, inclusiv refuzul încărcării dinamice a furnizorilor sau claselor. |
 
-Buildul generează datele YAML portabile și păstrează octeții indexului ECO. TeaVM compilează motorul Java 17. [Generatorul de resurse](tools/GenerateChessResources.java) · [Dependențele compilatorului](tools/teavm-dependencies.xml)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Construirea motorului portabil și verificarea workerului împachetat
+    accDescr: Resursele se generează pe JVM-ul de build, motorul Java și adaptorul se traduc, apoi workerul din pachet se compară cu rezultatele JVM.
+    Data["YAML și index ECO"] -->|generează| Portable["Loader portabil"]
+    Portable -->|compilează Java| Engine["Modul TeaVM"]
+    Engine -->|împachetează| Bundle["Runtime imuabil"]
+    Bundle -->|aceleași cazuri| Parity["Dovadă JVM-worker"]
+```
+
+<details>
+<summary><strong>Legendă — generare, împachetare și paritate</strong></summary>
+
+- Generatorul folosește SnakeYAML pe JVM-ul de build și păstrează octeții indexului ECO. Compilarea folosește loaderul generat în locul celui obișnuit, sursele Java comune și adaptorul Web. SnakeYAML rămâne în afara classpath-ului tradus de TeaVM.
+- Împachetarea verifică resursele Stockfish înainte de a crea runtime-ul. Amprenta manifestului ordonat dă numele `runtime/<SHA-256>/`. Apoi `index.html` indică acel runtime. Un fișier imuabil existent este acceptat doar dacă octeții coincid.
+- `ChessWebParityPublication#workerAndJvmShareTheRulesAndData` rulează aceleași cazuri prin `run-parity-worker.mjs` și verifică structura livrării. Admite ambele adrese istorice din rădăcină sau absența ambelor. Dacă există doar workerul sau doar motorul în rădăcină, verificarea eșuează. [Procedura Pages](parity.md#publicarea-linkului) leagă separat arborele static calificat, artefactul și octeții serviți.
+
+</details>
+
+<details>
+<summary><strong>Referințe — build, împachetare și verificarea parității</strong></summary>
+
+- [Intrarea de build](Build-ChessWeb.ps1) · [Generatorul de resurse](tools/GenerateChessResources.java) · [Dependențele compilatorului](tools/teavm-dependencies.xml)
+- [Împachetarea Web](tools/package-web.mjs) · [Testele împachetării](tests/publication/package-web.test.mjs) · [Publicatorul parității](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java)
+
+</details>
 
 Rulați din rădăcina checkout-ului cu PowerShell 7, JDK 21, Maven și Node.js. Alegeți un `$workRoot` extern nou și pregătiți argumentele depozitului Maven privat. Compilatorul Web își rezolvă separat dependențele. Folosiți `-Offline` pentru buildul Web și `-o` pentru selecția Maven când cache-urile lor sunt complete. [Configurarea depozitului privat](../release-tools/README.md#build-și-comenzi)
 
 <details>
-<summary><strong>Construiește și verifică pachetul local</strong></summary>
+<summary><strong>Construiește runtime-ul și compară workerul din pachet cu JVM</strong></summary>
 
 <!-- chess-pair: example -->
 ```powershell
@@ -53,6 +79,8 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWe
 ```
 
 </details>
+
+Buildul curat și arborele static fixat prin [publication.request](publication.request) folosesc adrese de runtime versionate. Din ambele lipsesc workerul și motorul istorice din rădăcină. Dacă un arbore păstrează acele adrese, păstrați perechea și octeții originali.
 
 Folosiți același `$site` la verificarea workerului și la [proba Stockfish randată](stockfish.md#proba-stockfish-randată). [Verificările Node.js directe pe pachet](tests/README.md#execuție-locală) au propriul diagnostic.
 

@@ -103,6 +103,36 @@ Folosiți [proba Android compactă](android-replay.md#proba-compactă-de-release
 
 ## Proba TalkBack
 
+Alegeți dovada după ceea ce observă proba.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Alegerea dovezii TalkBack pentru gesturi sau vorbire
+    accDescr: Proba gesturilor folosește evenimente Android de focus accesibil. Proba vorbirii folosește sinteza observată în intervalul acțiunii marcate.
+    Input["Acțiune TalkBack"] -->|glisare| Gesture["Evenimente de focus"]
+    Input -->|vorbire review| Speech["Recepție de sinteză"]
+    Gesture -->|marcaje ordonate| Trace["Raport gesturi"]
+    Speech -->|intervale| Review["Raport vorbire"]
+```
+
+<details>
+<summary><strong>Legendă — focus, sinteză și domeniul dovezii</strong></summary>
+
+- Proba gesturilor verifică ordinea culoare la mutare → piesă sugerată → destinație, în ambele orientări. Focusul accesibil Android și cadrele aferente dovedesc secvența tactilă. Raportul consemnează dacă ancora a fost pusă programatic sau atinsă prin explorare.
+- Proba vorbirii în Game Review leagă aceeași partidă arhivată, recepțiile pe limbă și capturile de o singură rulare. Observatorul furnizează textul TalkBack și PCM-ul acceptat în intervalele acțiunilor marcate. Raportul verifică acele intervale.
+- Verificările JVM probează proiecția indiciului, selecția din grafic și formatarea. Cele două rapoarte native păstrează dovezile originale și răspund unor întrebări diferite.
+
+</details>
+
+<details>
+<summary><strong>Referințe — verificarea gesturilor și recepțiile de vorbire</strong></summary>
+
+- [Publicatorul TalkBack](../../../atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java) · [Cititorul dovezilor de vorbire](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java)
+- [Testul proiecției indiciului](../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) · [Testul graficului](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java)
+
+</details>
+
 <details>
 <summary><strong>Probe și limite — Proba TalkBack</strong></summary>
 

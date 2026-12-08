@@ -89,11 +89,40 @@ Bifa este inactivă în istoric. La poziția curentă, debifarea permite jocul a
 
 ## Analiza în partida cu AI
 
-- Opțiunea de analiză pornește debifată și se păstrează în slot. Bara ocupă înălțimea tablei din stânga, scorul albului apare deasupra istoricului, iar becul stă lângă săgeți. Culorile barei urmăresc orientarea tablei.
-- Workerul calculează separat. Cache-ul de 64 de poziții păstrează rezultate complete pentru checkpointul neschimbat. Revenirea la o poziție memorată resetează cursorul indiciului. O poziție schimbată invalidează rezultatul în curs. Reload pornește cu memoria de analiză goală.
+Analiza pornește debifată, iar opțiunea rămâne în slot. Bara urmează orientarea tablei, scorul Albului apare deasupra istoricului, iar becul stă lângă săgeți.
 
-- Becul eliberează selecția și arată mutarea recomandată. La poziția curentă, atingerea destinației joacă indiciul legal dacă nu există o piesă selectată. **Linie calculată** și **Linia de mat** păstrează latura tablei sursă, cu antet și navigare fixe și explicația derulabilă separat. Închiderea revine la poziția din istoric. Redeschiderea slotului revine la ultima mutare cu indiciul ascuns. [Probele de componentă și interfață](../docs/testing/README.md#analiza-în-partida-cu-ai)
-- **📊 Analiza partidei** apare lângă rezultatul final la ultima poziție. Din meniu este disponibilă și în timpul jocului când analiza este activă și există mutări. [Calculul pe mutare și reluarea raportului](game-review.md#reluarea-analizei-unei-partide-arhivate)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Legarea analizei de poziția afișată în partidă
+    accDescr: La întoarcerea tablei se păstrează sesiunea curentă. Altă partidă, alt checkpoint sau altă semimutare cer un worker nou și un răspuns corelat.
+    View["Partidă afișată"] -->|analiză oprită| Stop["Închide analiza"]
+    View -->|aceeași poziție| Keep["Păstrează sesiunea"]
+    View -->|poziție nouă| Start["Înlocuiește workerul"]
+    Start -->|cerere nouă| Reply{"Răspuns curent?"}
+    Reply -->|depășit| Drop["Ignoră răspunsul"]
+    Reply -->|corespunde| Show["Scor și indiciu"]
+    Reply -->|invalid| Unavailable["Analiză indisponibilă"]
+```
+
+<details>
+<summary><strong>Legendă — identitatea sesiunii, anulare și redare</strong></summary>
+
+- **Păstrează sau înlocuiește.** Sesiunea aparține ID-ului partidei, checkpointului de analiză și semimutării afișate. Întoarcerea aceleiași poziții actualizează afișarea și păstrează sesiunea. Altă sursă sau dezactivarea analizei oprește workerul vechi. Reîncărcarea pornește o pagină nouă cu cache-ul brokerului gol.
+- **Acceptă răspunsul curent.** Răspunsurile unui worker înlocuit sau ale altei cereri sunt ignorate. O revizie sau semimutare greșită în răspunsul așteptat face analiza indisponibilă. [Brokerul Stockfish](stockfish.md#cerere-și-validare) poate reutiliza un rezultat exact chiar când se deschide o altă sesiune UI.
+- **Redare.** Becul golește selecția și arată recomandarea. La poziția curentă, poți juca la destinația legală dacă nu ai selectat o piesă. Redarea păstrează dimensiunea tablei sursă și comenzile fixe, cu derulare separată a explicației. Închiderea revine la poziția din istoric. Redeschiderea slotului revine la ultima mutare, cu indiciul ascuns.
+
+</details>
+
+<details>
+<summary><strong>Referințe — sesiune, worker și verificare</strong></summary>
+
+- [Coordonatorul analizei din partidă](src/main/web/match-inline-analysis.mjs) · [Workerul motorului](src/main/web/engine-worker.mjs) · [Testele sesiunii](tests/navigation/home-menu.test.mjs)
+- [Probe de componentă și UI](../docs/testing/README.md#analiza-în-partida-cu-ai)
+
+</details>
+
+**📊 Analiza partidei** apare odată cu rezultatul la poziția finală. Meniul permite analiza și în timpul jocului când analiza AI este activă și există mutări. [Calcul pe mutare și redeschidere](game-review.md#reluarea-analizei-unei-partide-arhivate)
 
 ## Opțiunile partidei cu AI
 

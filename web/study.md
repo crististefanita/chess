@@ -59,26 +59,30 @@ sequenceDiagram
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Exersează lecția și explorează o recomandare
-    accDescr: Lecția își salvează cursorul. Analiza poziției afișate furnizează evaluarea și liniile care pot fi redate separat.
-    Lesson["Lecție"] -->|salvează| Cursor["Cursor"]
-    Cursor -->|analiză| Replay["Redare"]
-    Replay -->|revine| Cursor
+    accTitle: Păstrarea lecției și a redării AI la poziția aleasă
+    accDescr: Lecția oferă indiciul predat. Analiza calculată se publică doar pentru aceeași lecție, semimutare și același FEN.
+    Cursor["Poziție din lecție"] -->|indiciu lecție| Taught["Mutare predată"]
+    Cursor -->|AI activ| Calc["Caută recomandări"]
+    Calc -->|aceeași poziție| Ready["Scor și linii"]
+    Calc -->|altă poziție| Drop["Ignoră răspunsul"]
+    Ready -->|deschide linia| Preview["Redare independentă"]
+    Preview -->|revine| Cursor
 ```
 
 <details>
-<summary><strong>Legendă — lecție și redare</strong></summary>
+<summary><strong>Legendă — linia predată, calcul și navigare</strong></summary>
 
-- `OpeningLesson` deține prefixul, replica din catalog și istoricul. **Rejoacă de aici** folosește poziția revăzută. Explicația lecției se poate deschide integral.
-- Indiciul lecției urmează linia predată. Cu analiza AI activă, Web cere Stockfish Lite pentru poziția afișată. Bara și recomandările provin din același rezultat. Schimbarea variantei păstrează cursorul lecției.
-- Comparația sare la mutarea decisivă numai când dovada și pasul există în varianta verificată. La închidere se revine la lecție, cu pătratul și poziția păstrate.
+- `OpeningLesson` deține prefixul, replica din repertoriu și istoricul. Indiciul predat urmează lecția. **Joacă de aici** folosește poziția analizată. Deschide explicația lecției pentru textul complet.
+- Cererea AI aparține ID-ului lecției, semimutării și FEN-ului. Coordonatorul verifică poziția și numărul cererii la revenirea Stockfish. Java verifică și revizia pregătită și cheia contextului. Același rezultat acceptat alimentează bara și recomandările.
+- Redarea păstrează un cursor separat pentru fiecare variantă. Comparația sare la mutarea decisivă numai dacă dovada și semimutarea există în linia verificată. Închiderea păstrează cursorul lecției și tabla sursă.
 
 </details>
 
 <details>
-<summary><strong>Referințe — lecție și analiză</strong></summary>
+<summary><strong>Referințe — lecție, validare și redare</strong></summary>
 
-- [Coordonatorul lecției](src/main/web/study-openings.mjs) · [Dovezile lecției](../docs/board/openings.md#dovezi-pentru-fluxul-deschiderilor) · [Contractul Stockfish](stockfish.md#scoruri-indicii-și-review)
+- [Coordonatorul lecției](src/main/web/study-openings.mjs) · [Adaptorul Java](src/main/java/ro/atf/chess/WebOpeningStudy.java) · [Testele lecției](tests/study/lessons/study-openings.test.mjs)
+- [Dovezile lecției](../docs/board/openings.md#dovezi-pentru-fluxul-deschiderilor) · [Contractul Stockfish](stockfish.md#scoruri-indicii-și-review)
 
 </details>
 
