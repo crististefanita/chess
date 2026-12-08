@@ -3962,3 +3962,51 @@ testChanges:
     test: ro.atf.chess.PagesWorkflowComponentTest#actualDeploymentScriptBindsTheUploadAndFailsClosedWithoutPublishingFalseSuccess
     contract: "Keep the exact upload receipt and original failure checks. Exercise delayed visibility of the same ID, bounded retries, access denial and a foreign receipt after recovery."
     allowDelete: false
+
+  - id: CHESS-WEB-STOCKFISH-LITE-REPLAY
+    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    test: ro.atf.chess.ChessWebStockfishTransportTest#nativeNodeAssertionsAreAuditableInExtent
+    contract: "Require the shipped Stockfish Lite label and depth in the hint replay, the exact provider in full review and the existing reload, integrity and page-error checks."
+    allowDelete: false
+
+  - id: CHESS-WEB-MATCH-LIST-WASM-MIME
+    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
+    contract: "Serve the shipped WASM from the Playwright loopback host as application/wasm and preserve separation, continuation after reload and the no-page-error assertion."
+    allowDelete: false
+
+  - id: CHESS-WEB-NAMED-CHECKPOINT-PARITY
+    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Compare the exact named checkpoint and projected frames with the JVM through the saved ledger and retain the original inventory, row and bounded completion assertions for the full snapshot."
+    allowDelete: false
+
+  - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP
+    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Keep the original saved checkpoint assertions and require the v6 named checkpoint to preserve setup, identity, opening choice, game result and board."
+    allowDelete: false
+
+  - id: CHESS-MATCH-ANALYSIS-NAMED-FIXTURES
+    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
+    from: atf-tests/src/test/resources/match-analysis-cases.json
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
+    contract: "Retain the six legacy checkpoints and author their exact named v6 counterparts for disabled analysis, history, active and completed matches."
+    allowDelete: false
+
+  - id: CHESS-WEB-LOOPBACK-WASM-PROOF
+    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
+    contract: "Read the WASM asset over HTTP and verify status, exact MIME type and unchanged bytes."
+    allowDelete: false

@@ -14,7 +14,8 @@ import ro.atf.chess.MatchSetup.Level;
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class MatchAnalysisParityTest {
-    record Case(String id, Side humanSide, Level level, Boolean analysis, long openingChoice, String moves, String checkpoint, int displayedPly,
+    record Case(String id, Side humanSide, Level level, Boolean analysis, long openingChoice, String moves,
+                String checkpoint, String namedCheckpoint, int displayedPly,
                 Side sideToMove, Result result, String ending, String recommendation, boolean compareManualBoard, HistoryReplay historyReplay) {
         boolean enabled() { return Boolean.TRUE.equals(analysis); }
     }
@@ -51,6 +52,13 @@ class MatchAnalysisParityTest {
                     List.of(setup, example.openingChoice(), example.checkpoint(), example.result(), example.sideToMove()),
                     List.of(restored.setup(), restored.openingChoice(), restored.checkpoint(), restored.result(),
                             restored.positionAt(example.displayedPly()).turn()));
+
+            var named = ChessMatch.restore(example.namedCheckpoint());
+            check.same(example.id() + " shares the saved game with a named opponent",
+                    List.of(example.namedCheckpoint(), setup.humanSide(), setup.level(), setup.analysisEnabled(), "Mateo",
+                            restored.openingChoice(), restored.result(), restored.positionAt(example.displayedPly()).searchKey(), restored.ply()),
+                    List.of(named.checkpoint(), named.setup().humanSide(), named.setup().level(), named.analysisEnabled(),
+                            named.setup().opponentName(), named.openingChoice(), named.result(), named.positionAt(example.displayedPly()).searchKey(), named.ply()));
 
             var frame = frame(restored, example.displayedPly());
             check.same(example.id() + " exposes the expected evaluation ending", example.ending(), frame.ending());

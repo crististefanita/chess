@@ -164,6 +164,6 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebStockfishPlaywrightE2e#rea
 
 </details>
 
-Read the bundle SHA-256, source revision and browser version in Extent. The scenario measures 390 × 844 at default text, 360 × 640 at 130% and 740 × 420 at 130%. It also checks the playable variation, Stockfish full review and the exact selected move after reload. [Playwright test source](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
+Read the bundle SHA-256, source revision and browser version in Extent. The scenario measures 390 × 844 at default text, 360 × 640 at 130% and 740 × 420 at 130%. It checks the Stockfish 19 Lite label and depth in the playable variation, the exact provider in full review and the selected move after reload. [Playwright test source](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
 
 The separate Node fixture exercises the pinned WASM in the bundle. [Node.js package checks](tests/README.md#local-execution) · [Signed Android acceptance](../docs/testing/android/apk-review.md#android-game-review-qualification)

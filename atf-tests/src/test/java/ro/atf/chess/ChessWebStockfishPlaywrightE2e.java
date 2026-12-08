@@ -103,11 +103,12 @@ class ChessWebStockfishPlaywrightE2e {
                     replay.click(); action.complete(AtfReportStatus.PASS);
                 }
                 click(phase, page, "Next move");
-                verify(phase, "The replay uses the engine source and depth", true, page.locator("#study-analysis").innerText().contains("Stockfish 19 · Depth"));
+                verify(phase, "The replay uses the engine source and depth", true, page.locator("#study-analysis").innerText().contains("Stockfish 19 Lite · Depth"));
                 capture(phase, page, "Playable engine line with source and depth");
                 click(phase, page, "Return to the position"); click(phase, page, "Analysis board options"); click(phase, page, "Review all moves");
-                page.locator("#review-provider").getByText("Stockfish 19", new Locator.GetByTextOptions().setExact(true)).waitFor();
-                verify(phase, "The new review identifies Stockfish", "Stockfish 19", page.locator("#review-provider").innerText());
+                var reviewProvider = page.locator("#review-provider");
+                reviewProvider.filter(new Locator.FilterOptions().setHasText(java.util.regex.Pattern.compile("^Stockfish 19 Lite$"))).waitFor();
+                verify(phase, "The new review identifies Stockfish Lite", "Stockfish 19 Lite", reviewProvider.innerText());
                 verify(phase, "No invalid score leaks into the review", false, page.locator("#review").innerText().contains("NaN"));
                 capture(phase, page, "Full review from the shipped engine");
                 click(phase, page, "Close"); page.reload();

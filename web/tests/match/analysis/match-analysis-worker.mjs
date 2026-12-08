@@ -72,7 +72,7 @@ async function verifyActiveHistoryResume(example, displayed, ledger) {
 
 async function verifyRestoredFrame(example, resumed) {
     assert.equal(resumed.match.viewPly, resumed.match.ply, example.id);
-    const restored = await openFrame(example.checkpoint, resumed.match.viewPly, resumed.match.revision);
+    const restored = await openFrame(example.namedCheckpoint, resumed.match.viewPly, resumed.match.revision);
     assert.deepEqual([restored.analysis.hint.move, restored.analysis.preview], [null, null], example.id + ' reopens without a stale suggestion');
     const obsolete = await action(resumed.match.revision - 1, 'preview-seek', 2);
     assert.equal(obsolete.outcome, 'STALE', example.id);
@@ -88,11 +88,20 @@ assert.equal(beforeAnyFrame.outcome, 'UNAVAILABLE');
 assert.equal(beforeAnyFrame.analysis, null);
 
 for (const example of selected) {
-    const { id } = example;
+    const { id, namedCheckpoint } = example;
     await request('ledger-open', { ledger: null });
     const setup = { mode: 'AI', humanSide: example.humanSide, level: example.level };
     if (example.analysis !== null) setup.analysis = example.analysis;
-    let state = await request('match-open', { setup });
+    // Draw the same non-default opponent name for every fresh ledger.
+    const originalRandom = Math.random;
+    let state;
+    try {
+        Math.random = () => 10 / 16; // Mateo
+        state = await request('match-open', { setup });
+    } finally {
+        Math.random = originalRandom;
+    }
+    assert.equal(state.match.opponentName, 'Mateo', id);
     assert.equal(state.match.analysisEnabled, example.analysis === true, id);
     const gameId = state.saved[0].id;
     state = await request('match-automation', { expectedRevision: state.match.revision, automatic: false });
@@ -110,7 +119,7 @@ for (const example of selected) {
     const resumedId = ended ? resumed.match.archiveId : resumed.saved.find(game => game.slot === resumed.match.slot).id;
     assert.equal(resumedId, gameId, id + ' preserves the same game identity');
     assert.deepEqual([resumed.match.mode, resumed.match.analysisEnabled, resumed.match.reviewCheckpoint, resumed.match.result],
-        ['AI', example.analysis === true, example.checkpoint, example.result], id);
+        ['AI', example.analysis === true, namedCheckpoint, example.result], id);
     if (scope === 'restored') {
         assert.ok(example.historyReplay, id + ' has no authored resume checks');
         await verifyRestoredFrame(example, resumed);
@@ -123,7 +132,7 @@ for (const example of selected) {
     assert.equal(displayed.match.viewPly, example.displayedPly, id);
     assert.equal(displayed.match.sideToMove, example.sideToMove, id);
     const expectedRevision = displayed.match.revision;
-    const opened = await openFrame(example.checkpoint, example.displayedPly, expectedRevision);
+    const opened = await openFrame(namedCheckpoint, example.displayedPly, expectedRevision);
     assert.equal(opened.outcome, 'APPLIED', id);
     assert.deepEqual([opened.analysis.revision, opened.analysis.ply, opened.analysis.preview], [expectedRevision, example.displayedPly, null], id);
     const { evaluation, hint } = opened.analysis;
@@ -180,8 +189,8 @@ for (const example of selected) {
         assert.equal(close.outcome, 'APPLIED', id);
         assert.deepEqual([close.analysis.ply, close.analysis.preview], [example.displayedPly, null], id);
         const stale = await action(expectedRevision - 1, 'hint');
-        const mismatched = await openFrame(example.checkpoint, 0, expectedRevision);
-        const reopened = await openFrame(example.checkpoint, example.displayedPly, expectedRevision);
+        const mismatched = await openFrame(namedCheckpoint, 0, expectedRevision);
+        const reopened = await openFrame(namedCheckpoint, example.displayedPly, expectedRevision);
         assert.deepEqual([stale.outcome, mismatched.outcome, reopened.outcome], ['STALE', 'STALE', 'APPLIED'], id);
         assert.deepEqual(reopened.analysis, close.analysis, id + ' rejects obsolete commands without resetting the visible suggestion');
         report(id + ':revision', stale.outcome, mismatched.outcome, reopened.outcome);
@@ -214,7 +223,7 @@ for (const example of selected) {
     if (ended && example.displayedPly < resumed.match.ply) {
         const latest = await request('match-history', { expectedRevision, ply: resumed.match.ply });
         assert.equal(latest.outcome, 'APPLIED', id);
-        const finalFrame = await openFrame(example.checkpoint, latest.match.viewPly, latest.match.revision);
+        const finalFrame = await openFrame(namedCheckpoint, latest.match.viewPly, latest.match.revision);
         const obsolete = await action(expectedRevision, 'preview');
         assert.equal(finalFrame.outcome, 'APPLIED', id);
         assert.deepEqual([finalFrame.analysis.revision, finalFrame.analysis.ply, finalFrame.analysis.evaluation.ending,
@@ -227,7 +236,7 @@ for (const example of selected) {
     if (example.historyReplay) await verifyActiveHistoryResume(example, displayed, ledger);
     const unmodified = await request('match-open', select);
     assert.deepEqual([unmodified.ledger, unmodified.match.reviewCheckpoint, unmodified.match.result],
-        [ledger, example.checkpoint, example.result], id + ' analysis never saves the branch or rewrites the ledger');
+        [ledger, namedCheckpoint, example.result], id + ' analysis never saves the branch or rewrites the ledger');
     report(id + ':read-only', unmodified.ledger === ledger);
 }
 

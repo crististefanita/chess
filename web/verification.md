@@ -90,7 +90,7 @@ For a changed replay, record all 64 square cells, source and replay sides, contr
 
 | Selection | Evidence |
 | --- | --- |
-| `MatchAnalysisParityTest` · `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | The same opening choice, checkpoint and ply, including evaluation, mate and terminal state. [Shared cases](../atf-tests/src/test/resources/match-analysis-cases.json) |
+| `MatchAnalysisParityTest` · `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | The same opening choice, named v6 checkpoint and ply, including evaluation, mate and terminal state. The JVM also checks the legacy checkpoints. [Shared cases](../atf-tests/src/test/resources/match-analysis-cases.json) |
 | `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Per-ply Extent values for 13–16, flip and reload. [Capture frames](../atf-tests/src/test/resources/match-capture-rows.json) · [Mocked renderer](tests/match/presentation/match-captures.test.mjs) |
 | `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Stable seats, distinct opponent names, start and boundary labels, and the same displayed ply. |
 
@@ -133,7 +133,7 @@ Use the [AI analysis guide](games.md#analysis-in-an-ai-match) for the UI journey
 | Selection | Evidence |
 | --- | --- |
 | `MatchStoreTest` · `MatchLedgerTest` · `MatchLedgerPreferencesTest` · `MatchListsProjectionTest` | Migration, both ten-entry limits, replacement and reopening. |
-| `ChessWebMatchListPresentationTest` · `ChessWebMatchListPlaywrightE2e` · `ChessWebLedgerPublication` | Label parity, initial lists, reload, checkpoints and captures. [Saved-game commands](games.md#saved-and-finished-matches) |
+| `ChessWebMatchListPresentationTest` · `ChessWebMatchListPlaywrightE2e` · `ChessWebLedgerPublication` | Label parity, initial lists, reload, checkpoints and captures. The loopback server must deliver WASM as `application/wasm` and the browser must reload without page errors. [Saved-game commands](games.md#saved-and-finished-matches) |
 | `MatchLedgerReviewTest` · `ArchivedReviewContinuationTest` · `ChessWebArchiveReviewsPublication` · `ChessWebArchiveContinuationPublication` | Independent archive identities, saved review, exact branch point and refusal with full slots. [Archive recovery](game-review.md#resuming-an-archived-match-review) · [Continuation](game-review.md#continuing-from-game-review) |
 
 Android uses `-MatchMenusOnly` and `-GameReviewOnly` for its own receipts. [Native sanity](../docs/testing/android/sanity.md#android-sanity)
