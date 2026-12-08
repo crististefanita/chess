@@ -90,7 +90,7 @@ Marcajele arată ce graniță poate fi selectată. Pentru rezultatul rulării, c
 | Unelte de release / PowerShell | Folosiți PowerShell 7 și un director `$workRoot` alocat rulării. | Validarea argumentelor pentru depozitul Maven la nivel de script și diagnosticul acesteia. |
 | Android / recepție board sanity | Indicați recepția originală `prepare` la `chess.android.receipt`, cu celelalte fișiere ale fazelor și capturile aceleiași rulări. | Verdictul original al verificării board sanity și proveniența lui în Extent. |
 | Android / aplicație instalată | Pregătiți `-Adb`, `-Serial` și `-LeaseFile`, apoi folosiți `-AnalysisOnly` pentru intrarea din matrice. [Executor Android](../docs/testing/android/sanity.md) | Parcursul de analiză instrumentat pe dispozitivul selectat. |
-| Web / worker împachetat | Construiți pachetul Web cu workerul TeaVM și indicați locația lui prin `chess.web.bundle`. [Build Web](../web/README.md) | Integrarea workerului împachetat cu analiza integrată a partidei. |
+| Web / worker împachetat | Furnizați `chess.web.bundle`. Pentru selectorul numeric din matrice, activați și `chess.web.nativeCompatibility=true`. [Build Web](../web/README.md) | Paritatea workerului și, la activare explicită, compatibilitatea cu fostul furnizor Native. |
 | Web / Playwright | Furnizați `chess.web.bundle`, `chess.web.playwright.browser` și un `chess.stockfish.browser.extent` nou. [Stockfish Web](../web/stockfish.md#verificare) | Parcursul real în browser de la indiciul Stockfish la recapitulare și reîncărcare. |
 
 ### Publicarea unei recepții Android

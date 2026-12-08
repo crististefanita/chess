@@ -94,6 +94,8 @@ Pentru o redare modificată, consemnează cele 64 de casete pătrate, laturile t
 | `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Valori Extent pentru semimutările 13–16, inversarea tablei și reload. [Cadre cu piese capturate](../atf-tests/src/test/resources/match-capture-rows.json) · [Randare simulată](tests/match/presentation/match-captures.test.mjs) |
 | `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Locuri stabile, nume distincte, etichete de început și capăt și aceeași semimutare afișată. |
 
+`MatchAnalysisParityTest` verifică obligatoriu cazurile numerice Native pe JVM. Metoda cu workerul împachetat cere `-Dchess.web.nativeCompatibility=true` pentru fostul furnizor Native. Pentru comportamentul Stockfish curent, folosiți [verificările providerului](stockfish.md#verificare).
+
 Urmează [ghidul analizei AI](games.md#analiza-în-partida-cu-ai) pentru traseul din interfață. Asociază capturile pe compact și lat când verifici încadrarea vizuală.
 
 ### Sanity nativ la dimensiunea sursei
