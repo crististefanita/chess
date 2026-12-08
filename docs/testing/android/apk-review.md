@@ -4,38 +4,40 @@ Android și Web derivă categoriile mutărilor, precizia, comparația jucător�
 
 ## Lucru incremental
 
+Colectorul Android din fundal și analiza partidei în curs sau încheiate folosesc aceeași pregătire durabilă. O arhivă finalizată se deschide direct. Analiza tablei de studiu se face la cerere, fără ID de partidă pentru persistență.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Reluarea analizei exacte Stockfish
-    accDescr: Colectorul reia de la prima pereche lipsă, salvează fiecare pereche completă și construiește arhiva din observațiile restaurate.
-    Save["Partidă"] -->|reluare| Pair{"Lipsesc?"}
-    Pair -->|scrie| Journal["Pereche"]
-    Journal -->|pas nou| Pair
-    Pair -->|gata| Archive["Arhivă"]
+    accTitle: Restaurarea și salvarea analizei exacte Stockfish
+    accDescr: Colectorul restaurează prefixul compatibil, pregătește perechile lipsă la adâncime comună și publică progresul după salvarea fiecărei perechi.
+    Input["Partidă + furnizor"] -->|restaurează| Prefix["Prefix verificat"]
+    Prefix -->|de la primul gol| Missing{"Lipsește un pas?"}
+    Missing -->|da| Search["Liber + jucat"]
+    Search -->|adâncime comună| Commit["Scrie perechea"]
+    Commit -->|durabil| Progress["Publică progresul"]
+    Progress -->|pasul următor| Missing
+    Missing -->|nu| Report["Compune raportul"]
+    Search -->|fără adâncime| Stop["Oprește pregătirea"]
+    Commit -->|scriere refuzată| Stop
 ```
 
 <details>
-<summary><strong>Legendă — dovezi înainte de progres și categorii</strong></summary>
+<summary><strong>Legendă — restaurare, persistență și finalizare</strong></summary>
 
-- Identitatea include partida, istoricul exact și proveniența motorului instalat.
-- Numai perechile complete la adâncime comună trec granița persistenței.
-- Scrierea eșuată oprește progresul și finalizarea.
-- Agregarea folosește observațiile restaurate; nu inițiază altă căutare.
+- Spațiul de lucru leagă ID-ul stabil al partidei și checkpointul așteptat. Jurnalul verifică separat checksum-ul, poziția inițială, mutările și proveniența motorului. Fără date salvate, pornește de la zero. Datele corupte sau străine sunt respinse. O ramură validă păstrează prefixul comun exact.
+- Fiecare pereche păstrează CP sau mat, WDL, PV-urile legale complete și costul observat la cea mai mare adâncime comună finalizată. După deschiderea motorului instalat, un jurnal complet trece direct la agregare, fără căutare UCI.
+- Colectorul afișează întâi numărul restaurat. Stocarea trebuie să accepte perechea înainte de a avansa progresul. Păstrează un prefix compatibil mai lung și respinge o partidă înlocuită sau o stare care nu mai este prefixul istoricului curent. Jurnalul de lucru și arhiva finală au stocare separată.
 
 </details>
 
 <details>
-<summary><strong>Referințe — surse și verificări</strong></summary>
+<summary><strong>Referințe — jurnal, stocare și comportament observat</strong></summary>
 
-- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
-- [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
+- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java) · [StockfishCoaching.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [MatchStore.java](../../../chess-core/src/main/java/ro/atf/chess/MatchStore.java) · [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
 
 </details>
-
-`StockfishReviewJournal` păstrează CP/mat, WDL, PV-urile legale complete și costul raportat efectiv. Checksum-ul detectează coruperea; buildul/sursa/opțiunile motorului și poziția inițială/istoricul exact determină reutilizarea. Ramificarea păstrează doar prefixul comun. Datele respinse sunt recalculate, nu clasificate. Tranzacția eșuată oprește progresul și finalizarea. ID-urile stabile resping workerii depășiți; colectorul vechi nu poate suprascrie un prefix compatibil mai lung. Lucrul Native și arhivele finale au spații și codec-uri separate.
-
-Colectorul Android din fundal, analiza partidei în curs și cea finală folosesc aceeași pregătire durabilă. Jurnalul complet restaurat verifică identitatea motorului instalat, dar nu trimite căutări UCI. Arhiva finală se deschide direct. Analiza tablei de studiu rămâne la cerere, fără ID de partidă.
 
 ## Contract de afișare
 

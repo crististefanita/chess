@@ -149,23 +149,26 @@ Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile pr
 
 ## Revizuirea dovezilor cu LangGraph
 
-LangGraph verifică planul JVM exact și XML-urile Surefire originale. Colectează observațiile din browser sau de pe Android prin publicatorul platformei. ReleaseGate folosește dovezile obligatorii pentru calificarea candidatului.
+Pilotul preia intrarea verificată de Java pentru planul JVM exact și XML-urile Surefire originale. Recepțiile din browser și Android ajung la calificare prin publicatorii platformelor. ReleaseGate decide admiterea.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Cele trei etape ale pilotului LangGraph
-    accDescr: Pilotul verifică identitatea checkpointului, compară selecția ordonată și reconciliază recepțiile Surefire originale.
-    Resume["Reluare"] -->|domeniu| Select["Plan"]
-    Select -->|ordine| Receipts["XML"]
+    accTitle: Revizuirea LangGraph de la intrarea Java la checkpoint
+    accDescr: Java citește planul, diff-ul și XML-urile. LangGraph verifică identitatea la reluare, compară planul ordonat și stabilește verdictul recepțiilor.
+    Input["Intrare Java"] -->|dovezi revizuite| Resume["Verifică reluarea"]
+    Resume -->|validă| Select["Compară selecția"]
+    Resume -->|schimbată| Abort["Oprește revizuirea"]
+    Select -->|verdict ordonat| Receipts["Conciliază XML"]
+    Receipts -->|scrie rezultatul| Output["Checkpoint nou"]
 ```
 
 <details>
-<summary><strong>Legendă — de la planul exact la checkpointul consultativ</strong></summary>
+<summary><strong>Legendă — identitate, ordine și amprente fixate</strong></summary>
 
-- `verifyResume` verifică în checkpoint commitul, baza de revizuire, ID-ul rulării și amprentele planului și buildului.
-- `compareSelection` compară selecția din diff-ul Git cu planul JVM ordonat. O selecție diferită dă `DIFFERENT`.
-- `reconcileReceipts` întoarce `PENDING` pentru XML lipsă după rezolvarea celorlalte revizuiri. Un XML fixat și apoi schimbat sau eliminat duce la `RECEIPTS_INVALID`. Originalele complete și conforme dau `RECEIPTS_MATCHED` într-un checkpoint `ADVISORY_ONLY`.
+- `verifyResume` acceptă o observație nouă sau confruntă checkpointul anterior cu commitul, baza revizuită, ID-ul rulării și amprentele planului și buildului. O reluare invalidă se oprește înainte de a scrie un checkpoint nou.
+- `compareSelection` compară listele în ordine. `reconcileReceipts` rulează pentru ambele rezultate ale comparației și aplică prima regulă potrivită din tabel. XML-ul fixat trebuie să păstreze amprenta admisă. Un original primit primește o amprentă fixată, iar o amprentă neschimbată este revalidată.
+- Fiecare rezultat se scrie într-un fișier nou din afara checkoutului, cu modul `ADVISORY_ONLY`. Octeții checkpointului existent se păstrează. CLI-ul semnalează distinct un verdict negativ și o eroare de execuție.
 
 </details>
 
@@ -175,3 +178,11 @@ flowchart LR
 - [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph) · [Implementarea LangGraph](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare)
 
 </details>
+
+| Prima condiție îndeplinită | Starea checkpointului |
+|---|---|
+| Selecția din diff și planul exact diferă, inclusiv ca ordine. | `DIFFERENT` |
+| Există o recepție neașteptată sau invalidă ori un XML admis a fost schimbat sau a dispărut. | `RECEIPTS_INVALID` |
+| O cale revizuită cere încă verificare manuală. | `NEEDS_REVIEW` |
+| O recepție din plan încă lipsește. | `PENDING` |
+| Toate recepțiile din plan corespund, iar condițiile precedente lipsesc. | `RECEIPTS_MATCHED` |

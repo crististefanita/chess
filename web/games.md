@@ -18,25 +18,48 @@ De la meniul principal la partida cu AI sau locală, acest ghid urmărește come
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    accTitle: Joacă și salvează tura AI
-    accDescr: După salvarea mutării, browserul poate programa replica. Verificarea reviziei și salvarea preced afișarea replicii.
-    Move["Mutare"] -->|salvare| State["Checkpoint"]
-    State -->|650 ms| Reply["Replică AI"]
+sequenceDiagram
+    accTitle: De la tura AI salvată la replica confirmată
+    accDescr: Pagina programează un calcul pentru starea curentă, aplică mutarea la revizia așteptată și publică replica doar după salvare.
+    participant Page as Pagina partidei
+    participant Calc as Worker replică
+    participant Game as Worker Java
+    participant Slot as Registru local
+    Note over Page,Slot: Ultima mutare jucată este deja salvată
+    Page->>Page: Programează o replică după 650 ms
+    Page->>Calc: Calculează din checkpointul aflat în așteptare
+    alt Tură anulată sau stare schimbată
+        Note over Page,Calc: Oprește calculul depășit și păstrează tabla curentă
+    else Starea este încă actuală
+        Calc-->>Page: Întoarce mutarea propusă
+        Page->>Game: Aplică la revizia așteptată
+        alt Mutare aplicată
+            Game-->>Page: Întoarce checkpointul actualizat
+            Page->>Slot: Salvează registrul nou
+            alt Scrierea reușește
+                Slot-->>Page: Confirmă înainte de preluarea replicii
+            else Scrierea eșuează sau alt tab schimbă registrul
+                Note over Page,Slot: Păstrează starea salvată și raportează eșecul sau conflictul
+            end
+        else Revizie sau mutare refuzată
+            Page->>Slot: Restaurează ultima stare salvată
+        end
+    end
 ```
 
 <details>
-<summary><strong>Legendă — programare și commit</strong></summary>
+<summary><strong>Legendă — programare, anulare și salvare</strong></summary>
 
-- Numai o tură curentă cu răspuns automat poate programa replica. Workerul verifică legalitatea și revizia, iar browserul salvează noul checkpoint înainte de afișare.
-- Reîncărcarea în tura AI reia o singură cerere când automatizarea este activă. O replică deja salvată lasă omul la mutare. O eroare permite reîncercarea turei.
+- Temporizatorul păstrează o singură cerere pentru starea curentă a partidei. Doar tura curentă a AI-ului cu automatizarea activă poate programa o replică. Istoricul, un ecran blocat sau datele schimbate într-un alt tab împiedică programarea.
+- Debifarea **Lasă AI-ul să mute** anulează temporizatorul sau workerul activ. Reactivarea în tura curentă a AI-ului programează o singură replică. Workerul partidei verifică din nou revizia și legalitatea înainte să aplice mutarea.
+- Reîncărcarea restaurează checkpointul de pe disc. În tura AI se poate programa o replică nouă. După o replică salvată urmează omul la mutare, dacă partida continuă. Un eșec de calcul sau salvare la tura curentă permite reîncercarea.
 
 </details>
 
 <details>
-<summary><strong>Referințe — tură și probe</strong></summary>
+<summary><strong>Referințe — temporizator, worker și verificare</strong></summary>
 
-- [Coordonatorul Web](src/main/web/game-review.mjs) · [Workerul Web](src/main/web/engine-worker.mjs)
+- [Coordonatorul Web](src/main/web/game-review.mjs) · [Temporizatorul replicii](src/main/web/match-bot-timer.mjs) · [Workerul Web](src/main/web/engine-worker.mjs)
 - [Politica adversarului](stockfish.md#mutarea-adversarului) · [Verificarea orientării](../docs/testing/README.md#orientarea-tablei-în-partidă)
 
 </details>
@@ -62,8 +85,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bund
 
 ## Controlul replicilor AI
 
-- Debifează **Lasă AI-ul să mute** la poziția curentă pentru a juca ambele culori. În istoric bifa este inactivă. Dezactivarea oprește programarea sau calculul curent. Reactivarea în tura AI cere o singură replică, legată de revizia curentă.
-- Tipul partidei, automatizarea și intervenția manuală de partea AI sunt câmpuri separate. O mutare legală jucată pentru AI face partida neeligibilă pentru Elo. Comutarea opțiunii și continuarea păstrează marcajul și identitatea. Bibliotecile vechi își păstrează clasificarea. [Probele comune JVM și TeaVM](../docs/testing/README.md#controlul-replicilor-ai)
+Bifa este inactivă în istoric. La poziția curentă, debifarea permite jocul ambelor culori. Tipul partidei, automatizarea și intervenția manuală de partea AI sunt câmpuri separate. O mutare legală jucată pentru AI face partida neeligibilă pentru Elo. Comutarea și reluarea păstrează marcajul și identitatea partidei. Bibliotecile vechi își păstrează clasificarea. [Probele comune JVM și TeaVM](../docs/testing/README.md#controlul-replicilor-ai)
 
 ## Analiza în partida cu AI
 

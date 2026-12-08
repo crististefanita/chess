@@ -139,7 +139,44 @@ TeaVM țintește Java 17, iar testele rulează pe Java 21. Guvernanța portabili
 
 ### Rafale UCI native lângă mat
 
-Când o căutare produce linii exacte de mat mai repede decât le citește consumatorul, transportul nativ așteaptă la 512 linii în coadă. Liniile ajung în ordine până la `bestmove`. Închiderea sesiunii deblochează cititorul și anulează căutarea în curs.
+Cititorul procesului și consumatorul căutării rulează independent. O rafală aproape de mat poate umple coada înainte ca ultimul `bestmove` să ajungă la consumator.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+sequenceDiagram
+    accTitle: Citirea sau anularea unei rafale UCI native
+    accDescr: Cititorul păstrează fiecare linie când coada se umple. Căutarea acceptă un lot exact complet sau se oprește la închiderea sesiunii.
+    participant Engine as Motor nativ
+    participant Pipe as Cititor și coadă FIFO
+    participant Search as Consumatorul căutării
+    Engine->>Pipe: Emite linii info exacte și bestmove
+    Note over Pipe: Cititorul așteaptă la 512 linii în coadă
+    alt Căutarea continuă
+        loop Cât timp căutarea golește coada
+            Pipe-->>Search: Livrează liniile în ordinea sosirii
+        end
+        Search->>Search: Validează bestmove și lotul complet
+    else Sesiunea se închide
+        Search->>Pipe: Închide și întrerupe cititorul
+        Pipe-->>Search: Refuză alte rezultate pe canalul închis
+    end
+```
+
+<details>
+<summary><strong>Legendă — coadă plină și finalizare exactă</strong></summary>
+
+- Coada blochează cititorul și păstrează liniile UCI mai vechi. Când căutarea consumă o linie, cititorul poate continua până la livrarea lui `bestmove`.
+- Un indiciu poate folosi un lot exact complet, la o singură adâncime și cu rădăcini distincte. Scorurile cu limită sau rangurile lipsă nu completează lotul. Și `bestmove` trebuie să aibă o PV exactă înainte de terminarea căutării.
+- Închiderea întrerupe cititorul blocat și programează `stop` și `quit`. O căutare anulată nu poate publica un indiciu. Proba trimite linii deterministe prin transportul real al procesului Java.
+
+</details>
+
+<details>
+<summary><strong>Referințe — ciclul de viață al procesului și regresia</strong></summary>
+
+- [StockfishTransport.java](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [StockfishProcessBurstTest.java](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+
+</details>
 
 | Caz | Ce observă testul de componentă |
 |---|---|

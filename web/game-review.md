@@ -11,26 +11,33 @@ Deschide Analiza partidei prin HTTPS sau pe `localhost` pentru Web Crypto și SH
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Compară mutarea jucată cu recomandarea
-    accDescr: Aceeași poziție și același istoric leagă ambele rezultate. Perechea validată intră în jurnal înainte să fie publicat progresul.
-    Free["Căutare liberă"] -->|adâncime comună| Pair["Pereche"]
-    Played["Mutare jucată"] -->|adâncime comună| Pair
-    Pair -->|scrie| Work["Jurnal"]
+    accTitle: Alegerea și validarea comparației Web pe semimutare
+    accDescr: Când prima recomandare coincide cu mutarea jucată, rezultatul liber este suficient. Altfel, codul caută rădăcina jucată și alege cea mai mare adâncime comună finalizată.
+    Free["Căutare liberă"] -->|lot exact| Same{"Liderul e jucat?"}
+    Same -->|da| Reuse["Reutilizează liderul"]
+    Same -->|nu| Force["Caută mutarea jucată"]
+    Force -->|compară adâncimi| Common{"Adâncime comună?"}
+    Reuse -->|același lot| Java["Validare Java"]
+    Common -->|cea mai mare| Java
+    Common -->|lipsește| Stop["Respinge perechea"]
+    Java -->|valid| Journal["Salvează perechea"]
+    Java -->|invalid| Stop
+    Journal -->|după scriere| Progress["Avansează progresul"]
 ```
 
 <details>
-<summary><strong>Legendă — calcul pe semimutare</strong></summary>
+<summary><strong>Legendă — mutare identică, rădăcină forțată și jurnal</strong></summary>
 
-- Stockfish Lite caută liber. Dacă recomandarea este mutarea jucată, rezultatul se reutilizează. Altfel, o căutare limitată la mutarea jucată oferă a doua linie.
-- [Contractul de dovezi Stockfish](stockfish.md#scoruri-indicii-și-review) califică perechea la adâncimea comună finalizată.
-- Jurnalul se scrie înainte de afișarea progresului. Analiza finală a unei partide cu AI așteaptă perechile lipsă și agregă observațiile valide în clasificări, precizie și variantele din **De ce?**.
+- **Aceeași mutare.** Dacă prima recomandare la cea mai mare adâncime liberă completă este chiar mutarea jucată, reutilizează observația. Altfel, calculează o singură PV restrânsă la mutarea jucată, țintind adâncimea liberă, și alege cea mai mare adâncime finalizată în ambele căutări.
+- **Validare.** PV-ul forțat trebuie să înceapă cu mutarea jucată. Furnizorul, buildul și opțiunile trebuie să coincidă. Java validează istoricul legal complet și liniile aceleiași semimutări. [Contractul de dovezi Stockfish](stockfish.md#scoruri-indicii-și-review) descrie regulile pentru scorul exact.
+- **Pregătire și agregare.** În pregătire, jurnalul așteaptă fiecare scriere înainte de afișarea progresului. Agregarea finală cu jurnal pregătit cere fiecare poziție exactă și respinge perechile lipsă sau schimbate fără să caute. Observațiile validate dau clasificările, precizia și variantele din **De ce?**.
 
 </details>
 
 <details>
-<summary><strong>Referințe — calcul și validare</strong></summary>
+<summary><strong>Referințe — căutare, jurnal și regresii</strong></summary>
 
-- [Politica de căutare Web](src/main/web/stockfish-analysis.mjs) · [Jurnalul Web](src/main/web/stockfish-journal.mjs)
+- [Politica de căutare Web](src/main/web/stockfish-analysis.mjs) · [Jurnalul Web](src/main/web/stockfish-journal.mjs) · [Testele jurnalului](tests/stockfish/stockfish-journal.test.mjs)
 - [Evaluarea unei semimutări](../docs/board/game-review.md#evaluarea-unei-semimutări)
 
 </details>

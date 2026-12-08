@@ -12,10 +12,42 @@ Progresul urmează ID-urile capitolelor și problemelor când se schimbă catalo
 
 ## Proba de upgrade semnat
 
-1. Rezervați un emulator curat. Folosiți APK-ul publicat și candidatul cu același ID de aplicație și același certificat de semnare. Notați ambele versiuni și identitatea binarelor.
-2. Instalați APK-ul publicat și creați un profil de test scurt. Notați ID-urile curente și rezolvate, pozițiile în catalogul YAML, punctele, seria, o încercare asistată și o apărare în așteptare. Includeți un capitol completat dacă s-a schimbat catalogul.
-3. Opriți procesul. Instalați candidatul peste pachetul existent cu `adb install -r` și deschideți-l într-un proces nou. Verificați codul versiunii candidate, timpul inițial de instalare și PID-urile distincte. Căutați ID-ul memorat în catalogul nou și comparați punctele, cursorul, apărarea restantă și comanda **Următoarea**.
-4. Păstrați observațiile originale, identitățile APK-ului și procesului, și valorile comparate. [Criteriul din feedback](../../feedback/README.md#priorități-de-verificare-a-produsului) se închide când un upgrade semnat păstrează starea observată. Instalarea curată și restartul aceluiași APK au dovezi proprii.
+Rezervați un emulator curat și pregătiți APK-ul publicat și candidatul. Instalarea peste versiunea anterioară folosește același ID de aplicație și același certificat de semnare. Păstrați identitatea ambelor binare cu măsurătorile.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+sequenceDiagram
+    accTitle: Compararea progresului la upgrade-ul semnat
+    accDescr: APK-ul publicat salvează profilul, candidatul se instalează peste același pachet și restaurează starea după ID-ul problemei.
+    participant A as APK publicat
+    participant D as Date Android
+    participant B as APK candidat
+    A->>D: Salvați profilul și notați starea inițială
+    Note over A,D: Notați timpul instalării inițiale, versiunea și PID-ul
+    Note over A,D: Opriți procesul vechi înainte de upgrade
+    Note over D,B: Instalați candidatul cu adb install -r
+    B->>D: Citiți datele aceluiași pachet dintr-un proces nou
+    D-->>B: Restaurați progresul și cursorul după ID
+    Note over D,B: Comparați versiunea și PID-ul cu instalarea inițială
+```
+
+<details>
+<summary><strong>Legendă — identitate, catalog și observații exacte</strong></summary>
+
+- **Instalare.** Verificați codul versiunii candidate, timpul inițial de instalare și PID-urile distincte. Repornirea aceluiași APK măsoară recuperarea procesului. Instalarea curată măsoară inițializarea.
+- **Înainte și după.** Comparați ID-urile curente și rezolvate, pozițiile în YAML, punctele, seria, încercarea asistată, cursorul și apărarea în așteptare. Includeți un capitol complet dacă se schimbă catalogul. Verificați **Următoarea** după restaurare.
+- **Catalog schimbat.** Un ID existent își păstrează cursorul chiar dacă se schimbă rangul. Dacă ID-ul a dispărut, stocarea preferă capitolul lui când acesta mai există și alege prima problemă nerezolvată din ordinea selectată sau prima intrare dacă toate sunt rezolvate. Fără ID salvat, pornește de la prima intrare.
+- **Dovezi.** Păstrați observațiile originale cu identitățile APK-ului și ale proceselor. Instalarea peste versiunea semnată, cu restaurare observată, îndeplinește [criteriul din feedback](../../feedback/README.md#priorități-de-verificare-a-produsului).
+
+</details>
+
+<details>
+<summary><strong>Referințe — starea restaurată și cazurile de regresie</strong></summary>
+
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+
+</details>
 
 ## Note istorice de upgrade
 

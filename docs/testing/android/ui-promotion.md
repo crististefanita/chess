@@ -6,16 +6,44 @@
 
 ## Politica domeniilor
 
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Selectarea și validarea dovezilor UI suplimentare
+    accDescr: Poarta verifică sursa curată și preflightul, derivă domeniile din diff, validează baza și dovezile UI, apoi reverifică sursa și APK-ul.
+    Candidate["Candidat + strămoș"] -->|preflight| Diff["Diff Git revizuit"]
+    Diff -->|reunește domenii| Check{"Chei UI valide?"}
+    Check -->|chei greșite| Reject["Respinge promovarea"]
+    Check -->|toate cerute| Baseline["APK + dovezi de bază"]
+    Baseline -->|leagă ID rulare| UI["Recepții UI declarate"]
+    UI -->|verifică sursa| Result["Rezultat calificat"]
+```
+
+<details>
+<summary><strong>Legendă — selecție și admitere</strong></summary>
+
+- **Intrări.** Checkoutul trebuie să fie curat la commitul candidat, cu un strămoș revizuit distinct. Preflightul aparține acelei revizuiri. La redenumire, diff-ul ia în calcul calea veche și calea nouă.
+- **Reuniunea domeniilor.** Cererea trebuie să declare toate domeniile obligatorii. O cheie necunoscută sau obligatorie lipsă oprește promovarea. Domeniile opționale declarate trec prin aceleași verificări.
+- **Dovezi.** Poarta verifică APK-ul, analiza nativă Game Review și rezultatele componentelor. Fiecare recepție UI declarată aparține aceleiași rulări de calificare. Înainte de acceptare, poarta reverifică sursa, căile modificate și APK-ul. RAG oferă citări consultative.
+
+</details>
+
+<details>
+<summary><strong>Referințe — selector, recepții și cazuri de refuz</strong></summary>
+
+- [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java) · [UiPromotionEvidence](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java)
+- [UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+
+</details>
+
 | Proprietar modificat | Domenii suplimentare obligatorii |
 |---|---|
-| Java sau resurse UI Android de producție | `analysis-compact`, `replay-compact` |
-| Java sau UI static Web de producție | `web-compact` |
-| Layout, viewport, chrome, grafică, prezentare indicii, controlul partidei sau lecție/teorie comună de deschidere | Toate cele trei domenii |
-| Documentație, unelte, teste sau cod exclusiv de motor | Niciun domeniu suplimentar din această politică compactă |
+| Java sau resurse UI Android de producție. `AndroidStockfish.java` și `ChessProgressStore.java` sunt exceptate din această regulă. | `analysis-compact`, `replay-compact` |
+| Java Web de producție, surse Web statice sau `web/tools/` | `web-compact` |
+| Layout, viewport, chrome, grafică, prezentarea indiciilor, controlul partidei sau lecția, teoria ori catalogul comun de deschideri | Toate cele trei domenii |
+| Documentație, unelte generale, teste sau logică de motor în afara acestor selectori | Niciun domeniu UI suplimentar. Baza de componente și Game Review se aplică în continuare. |
 
-`AndroidStockfish.java` și `ChessProgressStore.java` sunt exceptate de la regula proprietarului UI Android. Căile comune sunt selectate prin sufixele explicite din [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java). Redenumirea evaluează atât calea eliminată, cât și cea adăugată. Domeniile opționale declarate sunt și ele validate. Numele de domeniu necunoscute eșuează; nicio listă de căi furnizată de apelant sau ieșire RAG nu înlocuiește diff-ul Git.
-
-Aceasta este o bază compactă obligatorie, nu selecția exhaustivă a fiecărui parcurs funcțional. Verificările funcționale, de accesibilitate și de motor afectate urmează în continuare schimbarea revizuită. Un diff doar de unelte păstrează baza existentă de componente și Game Review; nu necesită execuții UI suplimentare.
+Verificările funcționale, de accesibilitate și de motor pentru funcționalitatea afectată completează baza compactă.
 
 ### Selectori și recepții Android
 
