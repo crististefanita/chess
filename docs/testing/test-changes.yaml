@@ -4010,3 +4010,35 @@ testChanges:
     test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
     contract: "Read the WASM asset over HTTP and verify status, exact MIME type and unchanged bytes."
     allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-REACTOR-1
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
+    allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-REACTOR-2
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
+    allowDelete: false
+
+  - id: CHESS-STOCKFISH-0183-REACTOR-3
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
+    allowDelete: false
+
+  - id: CHESS-RAG-NATIVE-STOCKFISH-BURST
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
+    contract: "Select the native process burst and review persistence components for Stockfish transport changes. Preserve the signed Android check as separate evidence."
+    allowDelete: false

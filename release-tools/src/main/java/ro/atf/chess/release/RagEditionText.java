@@ -76,6 +76,9 @@ final class RagEditionText {
             case WEB_STOCKFISH -> new Wording(
                     "## Verification",
                     "{}, {} with the pinned WASM, and a separate Browser MCP rendered check");
+            case NATIVE_STOCKFISH -> new Wording(
+                    "### Native UCI bursts near mate",
+                    "{}, {}, {} and signed native review via {}");
             case HINT_PRESENTATION -> new Wording(
                     "### Menu and hint parity",
                     "{}, {}, {} and Android compact RO/EN at 130%");

@@ -147,6 +147,10 @@ TeaVM targets Java 17 and the tests run on Java 21. Portability governance rejec
 
 [Test strategy](../docs/testing/README.md) · [Web profiles](verification.md) · [Release qualification](../docs/release/README.md#qualification-and-publication) · [Open platform evidence](../docs/feedback/stockfish-web.md)
 
+### Native UCI bursts near mate
+
+A delayed UCI consumer can encounter hundreds of exact lines when several mating continuations reach the same depth. The native process reader applies backpressure at 512 pending lines. It retains their order through the final `bestmove` and releases the reader when its owner closes. The component probe fills the queue with three mate-in-one alternatives, then checks the hint, the last free/played review pair and cancellation. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+
 ### Rendered Stockfish probe
 
 With the [external Web build](verification.md#web-engine-parity), set `$site` to its site directory and `$chromium` to the browser executable. Use the private Maven arguments and a fresh report path. JUnit serves the bundle at a loopback address and launches the browser in headless mode.

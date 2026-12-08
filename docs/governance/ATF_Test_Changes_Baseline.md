@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-LOOPBACK-WASM-PROOF</strong></summary>
+<summary><strong>CHESS-RAG-NATIVE-STOCKFISH-BURST</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-LOOPBACK-WASM-PROOF
-    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
-    test: ro.atf.chess.ChessWebMatchListPresentationTest#loopbackSiteServesWasmAsBinary
-    contract: "Read the WASM asset over HTTP and verify status, exact MIME type and unchanged bytes."
+  - id: CHESS-RAG-NATIVE-STOCKFISH-BURST
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
+    contract: "Select the native process burst and review persistence components for Stockfish transport changes. Preserve the signed Android check as separate evidence."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-MATCH-ANALYSIS-NAMED-FIXTURES</strong></summary>
+<summary><strong>CHESS-STOCKFISH-0183-REACTOR-3</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-MATCH-ANALYSIS-NAMED-FIXTURES
-    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
-    from: atf-tests/src/test/resources/match-analysis-cases.json
-    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
-    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
-    contract: "Retain the six legacy checkpoints and author their exact named v6 counterparts for disabled analysis, history, active and completed matches."
+  - id: CHESS-STOCKFISH-0183-REACTOR-3
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP</strong></summary>
+<summary><strong>CHESS-STOCKFISH-0183-REACTOR-2</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP
-    base: "69d12745fe78ff841ed08b9114c12e2347d36b64"
-    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
-    test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
-    contract: "Keep the original saved checkpoint assertions and require the v6 named checkpoint to preserve setup, identity, opening choice, game result and board."
+  - id: CHESS-STOCKFISH-0183-REACTOR-2
+    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
     allowDelete: false
 ```
 

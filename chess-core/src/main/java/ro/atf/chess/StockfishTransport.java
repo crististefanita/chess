@@ -253,17 +253,21 @@ public final class StockfishTransport implements AutoCloseable {
         private final OutputStreamWriter input;
         private final ArrayBlockingQueue<String> rows = new ArrayBlockingQueue<>(512);
         private volatile boolean ended;
-        private boolean stopping;
+        private final Thread reader;
+        private volatile boolean stopping;
         private volatile IOException error;
         ProcessChannel(Process process) {
             this.process = process; input = new OutputStreamWriter(process.getOutputStream(), StandardCharsets.UTF_8);
-            Thread reader = new Thread(() -> {
+            reader = new Thread(() -> {
                 try (var output = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
                     String row;
                     while ((row = output.readLine()) != null) {
-                        if (row.length() > 65536 || !rows.offer(row)) throw new IOException("Stockfish output overflow");
+                        if (row.length() > 65536) throw new IOException("Stockfish output line exceeds its bound");
+                        // Hold back the pipe when the consumer is behind and retain every UCI line in order.
+                        rows.put(row);
                     }
-                } catch (IOException failure) { error = failure; }
+                } catch (InterruptedException stopped) { Thread.currentThread().interrupt(); }
+                catch (IOException failure) { error = failure; }
                 finally { ended = true; }
             }, "stockfish-uci-output");
             reader.setDaemon(true); reader.start();
@@ -271,6 +275,7 @@ public final class StockfishTransport implements AutoCloseable {
         @Override public void send(String command) throws IOException { input.write(command + "\n"); input.flush(); }
         @Override public String receive(long timeout) throws IOException, InterruptedException {
             String row = rows.poll(timeout, TimeUnit.MILLISECONDS);
+            if (stopping) throw new IOException("Stockfish process channel is closed");
             if (row != null) return row;
             if (error != null) throw error;
             if (ended) throw new IOException("Stockfish closed its output");
@@ -279,6 +284,7 @@ public final class StockfishTransport implements AutoCloseable {
         @Override public synchronized void close() {
             if (stopping) return;
             stopping = true;
+            reader.interrupt();
             Thread quitter = new Thread(() -> {
                 try { input.write("stop\nquit\n"); input.flush(); } catch (IOException ignored) { }
             }, "stockfish-uci-quit");
