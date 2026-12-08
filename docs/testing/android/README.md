@@ -7,6 +7,8 @@ Porniți de la comportamentul modificat. Folosiți componentele JVM pentru regul
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Alegerea dovezii JVM sau Android
+    accDescr: Componentele JVM verifică regulile portabile. APK-ul instalat produce recepțiile originale de pe dispozitiv.
     Change["Schimbare"] -->|logică| JVM["JVM"]
     Change -->|aparat| APK["APK"]
     JVM -->|testează| JUnit["JUnit"]

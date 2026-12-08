@@ -35,6 +35,8 @@ fiecărei platforme.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Motorul Java comun în APK și în browser
+    accDescr: Gradle împachetează motorul Java și YAML în APK. TeaVM compilează workerul folosit de interfața Web.
     Core["Java + YAML"] -->|Gradle| Native["APK"]
     Core -->|TeaVM| Browser["Worker"]
     Browser -->|deservește| UI["Web UI"]
