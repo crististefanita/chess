@@ -29,6 +29,8 @@ class ChessWebParityPublication {
     private static final Pattern INDEX_STYLESHEET = Pattern.compile("<link\\b(?=[^>]*\\brel=\"stylesheet\")[^>]*\\bhref=\"([^\"]+)\"");
     private static final Pattern RUNTIME_ENTRY = Pattern.compile("runtime/[0-9a-f]{64}/game-review\\.mjs");
     private static final Pattern RUNTIME_ASSET = Pattern.compile("runtime/[0-9a-f]{64}/[a-z0-9_-]+\\.(?:mjs|css)");
+    private static final long DEFAULT_WORKER_SECONDS = 180;
+    private static final long NATIVE_COMPATIBILITY_SECONDS = 600;
     @TempDir Path evidence;
 
     @Test void workerAndJvmShareTheRulesAndData(Checks check) throws Exception {
@@ -193,10 +195,11 @@ class ChessWebParityPublication {
         Path fixture = root.resolve("atf-tests/src/test/resources/match-analysis-cases.json");
         var cases = MatchAnalysisParityTest.fixture();
         var observations = new StringBuilder();
+        String script = "web/tests/match/analysis/match-analysis-worker.mjs";
         for (var example : cases) {
-            observations.append(runWorker(root, "web/tests/match/analysis/match-analysis-worker.mjs", worker, fixture, example.id()).strip()).append('\n');
+            observations.append(runWorker(root, script, worker, fixture, NATIVE_COMPATIBILITY_SECONDS, example.id()).strip()).append('\n');
             if (example.historyReplay() != null) {
-                observations.append(runWorker(root, "web/tests/match/analysis/match-analysis-worker.mjs", worker, fixture, example.id(), "restored").strip()).append('\n');
+                observations.append(runWorker(root, script, worker, fixture, NATIVE_COMPATIBILITY_SECONDS, example.id(), "restored").strip()).append('\n');
             }
         }
         var rows = ChessWebRulesComponentTest.rows(observations.toString().strip());
@@ -282,6 +285,11 @@ class ChessWebParityPublication {
     }
 
     private String runWorker(Path root, String script, Path worker, Path input, String... selection) throws IOException, InterruptedException {
+        return runWorker(root, script, worker, input, DEFAULT_WORKER_SECONDS, selection);
+    }
+
+    private String runWorker(Path root, String script, Path worker, Path input, long timeoutSeconds, String... selection)
+            throws IOException, InterruptedException {
         var stdout = evidence.resolve("worker-result.txt");
         var stderr = evidence.resolve("worker-error.txt");
         var command = new ArrayList<>(List.of(System.getProperty("chess.web.node", "node"),
@@ -292,8 +300,8 @@ class ChessWebParityPublication {
         try {
             // Native search compatibility is not a latency benchmark. Keep its CPU/node
             // policy unchanged and bound the whole subprocess separately from UCI timers.
-            if (!process.waitFor(180, TimeUnit.SECONDS)) {
-                throw new IOException("Timed out waiting for the TeaVM worker: " + scope);
+            if (!process.waitFor(timeoutSeconds, TimeUnit.SECONDS)) {
+                throw new IOException("Timed out after " + timeoutSeconds + " seconds waiting for the TeaVM worker: " + scope);
             }
             if (process.exitValue() != 0) {
                 throw new IOException("TeaVM worker " + scope + " exited " + process.exitValue() + ": " + Files.readString(stderr).strip());

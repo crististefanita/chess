@@ -3984,7 +3984,7 @@ testChanges:
     from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
     test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
-    contract: "Compare the exact named checkpoint and projected frames with the JVM through the saved ledger and retain the original inventory, row and bounded completion assertions for the full snapshot."
+    contract: "Compare the exact named checkpoint and projected frames with the JVM through the saved ledger and retain the original inventory, row and bounded completion assertions for the full snapshot. Bound the slower Native compatibility subprocess separately."
     allowDelete: false
 
   - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP

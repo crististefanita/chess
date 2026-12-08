@@ -14,7 +14,6 @@ Native Hard is a separate opponent. [Hard priorities](hard.md) own its playing-s
 | P1 | Lite quality calibration | Compare independent contexts and sacrifices/recaptures against a separately identified stronger teacher. Preserve CP/mate/WDL disagreements, configuration and uncertainty; package size is not Full-equivalent strength or Native Elo. |
 | P2 | Lifecycle and rendering matrix | Complete RO/EN enlarged-text rotation, open replay restoration and cancellation/restart observations on the identified signed APK and served Web bundle. Components retain their own scope. |
 | P2 | Qualification · replay entry | Move the retained YAML renderer fixture into Android component compatibility. Keep release acceptance on current user entries and Why, with the same provenance negatives; the fixture does not establish a current coaching route. |
-| P2 | Web replay evidence | The rendered replay shows the Lite provider and depth, while the browser probe matches the former provider label. Reconcile the expected label in the [Playwright check](../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java) with the [provider contract](../../web/stockfish.md#rendered-stockfish-probe), then retain a complete hint, review and reload run. |
 
 ## Closure and evidence
 
