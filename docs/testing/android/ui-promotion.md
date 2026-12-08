@@ -65,15 +65,54 @@ Choose the probe from the affected feature. Use `-Distribution -SourceCommit <sh
 
 ## Receipt contract
 
-The Android runner accepts one explicit `-QualificationRunId` for signed Game Review and both compact groups. Pass the same ID as the component run; independently launched standalone probes still receive fresh identities. Invalid IDs fail before instrumentation. `AndroidNativeRunIdentityTest` executes the shared PowerShell helper.
+The Android runner accepts one explicit `-QualificationRunId` for signed Game Review and both compact groups. Pass the same ID as the component run. Standalone probes receive fresh identities, and invalid IDs fail before instrumentation.
 
-- Native compact scopes use the existing instrumentation and Extent publishers at 720×1280, 320 dpi and font 1.3, in RO and EN. Analysis includes preparation and process restart with geometry format 2. All phases bind source, release APK, qualification run, original rows, receipt hashes and unique captured PNGs. Missing phases, wrong profiles, failed rows and substituted rendered or raw captures block admission.
-- Browser compact evidence uses `ro.json` and `en.json`, a 360×640 viewport and font scale `"1.3"`. Each original driver receipt records `scope`, `sourceCommit`, `runId`, `bundleSha256`, `browser`, distinct `process`, `viewport`, `observations` and `captures`. Observations must cover the ordered IDs `menu-fit`, `game-board-square`, `opening-navigation-stable`, `review-navigation-stable`, `controls-visible`, `no-document-overflow`, with passing expected/actual comparisons. The driver captures `menu.png`, `game.png`, `opening.png`, `review.png`; store files as `ro-menu.png`, etc. Capture maps contain filename-to-SHA-256 values. The bundle fingerprint covers every sorted relative file and its digest. The browser receipt binds the served bundle, not an Android installation.
-- [CompactUiProofPublisher](../../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java) validates original browser observations and embeds their comparisons, identities and PNGs in Extent. It renders evidence; it does not execute the browser. Its seven arguments are `version commit APK run raw-root bundle extent`, using the ATF test runtime classpath.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Bind original UI evidence to the release candidate
+    accDescr: Android supplies APK-bound phases and the browser supplies bundle-bound receipts. Each selected scope must reconcile its raw observations and captures with Extent.
+    Android["Native phases"] -->|APK and run| Native["Native receipts"]
+    Browser["Browser runs"] -->|bundle and run| Web["Driver receipts"]
+    Native -->|rows and PNGs| Extent["Match Extent"]
+    Web -->|rows and PNGs| Extent
+    Extent -->|all scopes match| Pass["Admit UI evidence"]
+    Extent -->|any mismatch| Fail["Reject candidate"]
+```
 
-Native receipts additionally record `replayPhysicalWidth`, `replayPhysicalHeight` and `replayCaptureMode`, measured by instrumentation and bound by the receipt hash. On API 28 with a display override, `screencap-full` requires the complete physical raster with the logical aspect ratio: for example 1080×1920 for logical 720×1280. Cropped 720×1280 evidence is rejected in that case. Without this workaround, `ui-automation` retains the logical raster. A different API cannot claim the workaround. Physical geometry and capture mode must agree across a scope's locale/restart phases and appear unchanged in Extent.
+<details>
+<summary><strong>Legend — source, execution and report</strong></summary>
 
-Qualification never resizes an image. Missing/duplicate dimensions, a foreign logical profile or aspect ratio, mode/API mismatch, substituted PNGs and changed rendered identity fail closed. The [component controls](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) compare promotion with the native capture policy and regenerate coherent hashes/publishers for invalid rasters. New promotion requires these fields; historical publishers/readers retain their original contracts. Offline synthetic proof does not claim a fresh emulator execution.
+- The native lane binds the source, release APK, run, original rows, receipt hashes and unique original PNGs. Analysis requires both preparation and process restart at geometry format 2.
+- The Web lane binds the source, run and exact served bundle in each locale. Its fingerprint covers every sorted relative path and file digest. Each locale has its own browser process.
+- Extent must reproduce the selected scopes' identities, observations and captured images. Missing phases, failed rows, wrong profiles and substitutions fail admission. Offline component fixtures verify the rejection rules. An emulator run supplies native observations.
+
+</details>
+
+<details>
+<summary><strong>References — receipt schemas, publisher and gate tests</strong></summary>
+
+- [Qualification reader](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [Browser receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java)
+- [Promotion component controls](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) · [Native run identity test](../../../atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java)
+
+</details>
+
+| Scope | Measured profile | Original evidence |
+|---|---|---|
+| `analysis-compact` | 720×1280, 320 dpi, font 1.3 | Preparation and restart in RO and EN |
+| `replay-compact` | 720×1280, 320 dpi, font 1.3 | Opening and Game Review replay in RO and EN |
+| `web-compact` | 360×640 viewport, font scale `"1.3"` | `ro.json` and `en.json` with four PNGs each |
+
+<details>
+<summary><strong>Fields checked during qualification</strong></summary>
+
+- **Native raster.** Instrumentation records `replayPhysicalWidth`, `replayPhysicalHeight` and `replayCaptureMode`. The receipt hash binds these measurements. Values must agree across the locale and restart phases of a scope and match Extent. API 28 display overrides use `screencap-full`, for example 1080×1920 for a logical 720×1280 display. The complete raster must preserve the logical aspect ratio. The standard `ui-automation` mode retains the logical raster.
+- **Native rejection cases.** Missing or duplicate dimensions, a foreign profile, a cropped raster, a mode/API mismatch or a changed image or rendered identity fail qualification. The component controls regenerate coherent hashes and reports for invalid rasters to verify geometry itself. Qualification uses the original PNG bytes. These fields are required for new promotion. Historical readers and publishers use their original contracts.
+- **Browser identity.** Each driver receipt records `scope`, `sourceCommit`, `runId`, `bundleSha256`, `browser`, `process`, `viewport`, `observations` and `captures`.
+- **Browser observations.** The expected/actual comparisons must pass in order for `menu-fit`, `game-board-square`, `opening-navigation-stable`, `review-navigation-stable`, `controls-visible` and `no-document-overflow`. The capture map binds each filename to its SHA-256. Captures are `menu.png`, `game.png`, `opening.png` and `review.png`, stored with the locale prefix, for example `ro-menu.png`.
+- **Publisher.** `CompactUiProofPublisher` reads the driver receipts and embeds their evidence in Extent. Run it on the ATF test runtime classpath with seven arguments in this order `version commit APK run raw-root bundle extent`.
+
+</details>
 
 The qualification request is YAML schema 1; JSON is also accepted. Paths resolve relative to the request. Preflight and qualification use separately declared run IDs. The preflight directory contains the three governance suite receipts and the actual `TestChangeReview` receipt for the clean candidate and declared ancestor. Historical release readers keep their original contracts.
 

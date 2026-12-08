@@ -86,27 +86,30 @@ The list and APK share the same colors. **Brilliant**, **Great** and **Best** us
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Save the report and resume the exact position
-    accDescr: The journal feeds the first report. Reopening verifies the report identity and restores the archive bookmark.
-    Work["Journal"] -->|report| Archive["Archive"]
-    Bookmark["Bookmark"] -->|saves| Archive
-    Archive -->|reload| View["Position"]
+    accTitle: Reopen the archived report at its saved position
+    accDescr: Find the game by ID and validate the saved report. Recompute from the archived checkpoint when needed and attach only after the archive still accepts it.
+    Entry["Archived game ID"] -->|load checkpoint| Report{"Valid report?"}
+    Report -->|yes| Bookmark["Restore bookmark"]
+    Report -->|needs analysis| Worker["Analyze history"]
+    Worker -->|same checkpoint| Save["Attach by game ID"]
+    Save -->|commit| Bookmark
+    Bookmark -->|restore| View["Review position"]
 ```
 
 <details>
-<summary><strong>Legend — journal, report and bookmark</strong></summary>
+<summary><strong>Legend — archive, report and bookmark</strong></summary>
 
-- On resume, the journal validates the exact history and engine identity. A branch keeps the common prefix and recalculates changed positions.
-- **Finished games → Analyze game** attaches the report to the game ID and validated checkpoint. Imported and active-match reviews have separate local storage. Legacy migration attaches a review once when the checkpoint has a single match.
-- **Open analysis** restores the move, branch, step and **Why?** state after reload. Eviction at the ten-match limit removes the report and its bookmark with the entry.
+- **Finished games → Analyze game** resolves the archive by its stable ID. A stored report must decode against that match and analysis identity. If it is missing or invalid, a new report starts from the archived checkpoint.
+- An AI review can use a journal keyed by game ID. The journal validates the exact move sequence and engine identity. A changed history can reuse its common validated prefix. A new review attaches only if the archive still accepts the same checkpoint and the ledger commit succeeds.
+- **Open analysis** restores the saved ply, branch, line step and **Why?** state. Imported and active-match reviews use separate local storage. Legacy migration attaches a report only to a single matching archived checkpoint. Eviction at the ten-match limit removes the archive's report and bookmark with the entry.
 
 </details>
 
 <details>
-<summary><strong>References — storage and recovery</strong></summary>
+<summary><strong>References — validation, storage and recovery</strong></summary>
 
-- [Collection and local storage](src/main/web/review-progress.mjs) · [Archived entry storage](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
-- [Saving and verification](../docs/board/game-review.md#saving-and-verification) · [Component checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
+- [Browser archive controller](src/main/web/game-review.mjs) · [Report and bookmark validation](src/main/java/ro/atf/chess/WebGameReview.java) · [Archived entry storage](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Exact journal](src/main/web/stockfish-journal.mjs) · [Journal recovery tests](tests/review/review-progress.test.mjs) · [Component checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
 
 </details>
 
@@ -128,23 +131,28 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dche
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Continue from archived history in a new match
-    accDescr: The engine checks the ply and the game slot. The archived entry keeps its report and bookmark.
-    History["Archive"] -->|select ply| Slot["Slot check"]
-    Slot -->|creates| Match["New game"]
+    accTitle: Continue from a legal archive position in a new game
+    accDescr: The game ID and revision must match. Only a played position before the last move can allocate a new slot. If no slot is free the review stays open.
+    Review["Archived review"] -->|check cursor| History{"Earlier played ply?"}
+    History -->|yes| Slot{"Free slot?"}
+    History -->|change selection| Review
+    Slot -->|save prefix| Match["New active game"]
+    Slot -->|full| Keep["Review stays open"]
 ```
 
 <details>
-<summary><strong>Legend — reopening and continuation</strong></summary>
+<summary><strong>Legend — legal cursor, slot and archive</strong></summary>
 
-- **Continue from here** starts a match immediately after the selected ply. Choose an earlier position from the played history. From **Why?** or a replay line, return to history first.
-- Confirmation can retain automatic replies in AI games. With all ten slots active, the review stays open.
+- **Continue from here** requires the open archive ID and current review revision. Choose a ply before the final move in the played history. From **Why?** or a replay line, return to history before continuing.
+- A free slot receives a new game with the played prefix, orientation and original game mode. For an AI origin, confirmation chooses automatic replies. The original archive keeps its report and bookmark.
+- If all ten slots are active or the save fails, the review stays open. The browser enters the new game after its ledger is committed.
 
 </details>
 
 <details>
 <summary><strong>References — continuation checks</strong></summary>
 
+- [Worker revision check](src/main/java/ro/atf/chess/WebGameReview.java) · [Shared continuation rules](../chess-core/src/main/java/ro/atf/chess/MatchLedger.java)
 - [Component contract](../atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java) · [Component and sanity checks](../docs/testing/README.md#saved-games-archive-and-continuation)
 
 </details>

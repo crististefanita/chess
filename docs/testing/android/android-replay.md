@@ -116,19 +116,42 @@ report path. Do not combine it with component tests under the same
 `chess.extent`: both own their report session, and existing-output admission
 must reject overwriting one report with the other.
 
-On API 28, the full framebuffer may letterbox a different logical aspect
-ratio. `FramebufferProjection` accepts a mapping only when Android's primary
-input viewport matches the current display and its complete centered content
-rectangle. Pixel checks use that verified rectangle and preserve the original
-PNG. A crop, missing/foreign viewport or unsupported rotation fails closed;
-the older `ScreenCaptureGeometry` aspect-ratio checks remain unchanged.
+The signed enlarged run checks the display that the resumed Activity actually uses. On API 28, that check joins Activity readiness, the primary input viewport and the full capture.
 
-API 28 reports `deviceSize` and `physicalFrame` in the post-orientation
-coordinate space. Do not rotate them a second time. After launching the target,
-wait for the current resumed activity, its display rotation and InputReader's
-viewport to agree before calibrating touch or screenshots. A portrait launcher
-can recreate the target; a stale activity must not supply views or labels.
-[Android display projection](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Calibrate replay against the active display
+    accDescr: Wait for the focused Activity and requested rotation. On API 28 match the primary viewport and verify the full raster before checking content.
+    Start["Target Activity"] -->|wait for focus| Ready["Stable layout"]
+    Ready -->|observe rotation| Api{"API 28?"}
+    Api -->|yes| Input["Primary viewport"]
+    Api -->|other API| Usual["Capture geometry"]
+    Input -->|match display| Full["Full framebuffer"]
+    Full -->|map content| Check["Source checks"]
+    Usual -->|map content| Check
+    Input -->|does not match| Retry["Wait or fail"]
+    Full -->|wrong raster| Fail["Reject capture"]
+```
+
+<details>
+<summary><strong>Legend — Activity, viewport and original capture</strong></summary>
+
+- The enlarged and open-replay rotation phases wait for the current focused Activity, its observed rotation and laid-out content. A portrait launcher can trigger recreation. The check retries if the viewport still reflects the previous orientation.
+- API 28 requires a unique matching projection for display `0`. The logical frame covers the display and the physical frame is the complete centered content rectangle. `deviceSize` and `physicalFrame` already use post-orientation coordinates. The supported rotations are 0° and 90°.
+- Pixel checks use the validated rectangle within the original PNG, including when the framebuffer has letterboxing. A cropped raster fails the check. Persistent missing, foreign, ambiguous or unsupported viewport data fails calibration. The standard path uses `ScreenCaptureGeometry` with its aspect-ratio checks.
+
+</details>
+
+<details>
+<summary><strong>References — calibration and rejection cases</strong></summary>
+
+- [Instrumentation and Activity readiness](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [Framebuffer projection](../../../atf-tests/src/test/java/ro/atf/chess/capture/FramebufferProjection.java)
+- [Projection component tests](../../../atf-tests/src/test/java/ro/atf/chess/FramebufferProjectionTest.java) · [Standard capture geometry](../../../atf-tests/src/test/java/ro/atf/chess/capture/ScreenCaptureGeometry.java)
+
+</details>
+
+API 28 projection coordinates follow the active orientation. [Android display projection](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
 
 For enlarged text and physical rotation, build the signed app **and** its
 instrumentation with `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.

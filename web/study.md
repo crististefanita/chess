@@ -91,28 +91,33 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Branch a study and return to the selected position
-    accDescr: The cursor drives position analysis, opens a review with return to study, or reserves a slot for a new game.
-    Cursor["Ply"] -->|branches| Line["Line"]
-    Cursor -->|analysis| Score["Hints"]
-    Cursor -->|opens| Review["Review"]
-    Review -->|returns| Cursor
-    Cursor -->|continues| Save["New game"]
+    accTitle: Show the study position before evaluating it
+    accDescr: Standalone and contextual visits restore different state. The board renders before evaluation. Review returns to the selected ply and saving checks for a free slot.
+    Menu["Standalone study"] -->|local bookmark| Board["Selected ply"]
+    Game["Match context"] -->|history and ply| Board
+    Board -->|request score| Eval["Evaluate revision"]
+    Eval -->|current result| Board
+    Board -->|review history| Review["Game Review"]
+    Review -->|restore visit| Board
+    Board -->|continue| Slot["Check free slot"]
 ```
 
 <details>
-<summary><strong>Legend — cursor, review and save</strong></summary>
+<summary><strong>Legend — visit, evaluation and save</strong></summary>
 
-- `AnalysisLine` validates moves, branching and the cursor. Standalone study has a local bookmark. Study opened from a match retains its visit context. **Review all moves** returns to the selected position when review closes.
-- The left rail and history row follow the selected ply. Capture seats stay fixed and reuse AI-game projection, artwork and accessible descriptions. Separate hint replay clears the capture rows.
-- **Continue as a saved game** reserves an available slot and keeps orientation and the automatic-reply choice.
+- `AnalysisLine` validates moves, branching and the cursor. Standalone study reads and writes its local bookmark. Opening from a match takes its checkpoint, selected ply and orientation. The visit keeps its bookmark in memory.
+- The worker returns the playable board first. When needed, it initializes Stockfish for the separate `evaluate` request. A seek or a route change supersedes pending evaluation. Only a reply for the current visit and latest request can update the board.
+- **Review all moves** opens at the selected ply. Closing the review restores the study visit and focus to its opener. Back from contextual study returns to the originating active or archived game.
+- The left rail and move strip follow the selected ply. Capture seats stay fixed and reuse AI-game artwork and accessible descriptions. Separate hint replay clears the capture rows.
+- **Continue as a saved game** needs a free slot and saves the orientation and automatic-reply choice. The study closes after the save succeeds.
 
 </details>
 
 <details>
-<summary><strong>References — ownership and return</strong></summary>
+<summary><strong>References — state ownership and return</strong></summary>
 
-- [Board controller](src/main/web/study-analysis.mjs) · [Analysis board evidence](../docs/board/README.md#analysis-board-evidence)
+- [Analysis session](src/main/web/study-analysis.mjs) · [Stockfish request routing](src/main/web/stockfish-analysis.mjs) · [Study navigation](src/main/web/game-review.mjs)
+- [Session and late-reply tests](tests/study/analysis/analysis-study.test.mjs) · [Analysis board evidence](../docs/board/README.md#analysis-board-evidence)
 - [Per-ply review](game-review.md#game-review) · [Saving a game](games.md#saved-and-finished-matches)
 
 </details>

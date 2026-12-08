@@ -211,9 +211,38 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 
 ## Local match and fresh analysis
 
-**Local game** accepts moves from both sides and offers a promotion choice. The worker checks each move and the page saves the checkpoint before displaying it. Reload restores history and the turn from the checkpoint. [Feature matrix](parity.md#contracts-and-checks)
+**Local game** accepts moves from both sides and offers a promotion choice. The worker checks each move and the page saves the checkpoint before displaying it. Reload restores history and the turn from that checkpoint.
 
-**Analyze game** captures the confirmed checkpoint and shows per-ply progress from Stockfish Lite. **Cancel analysis** stops the calculation worker so play can continue. The page accepts the result for that same checkpoint. The local report is positional, without an Elo estimate. [Analysis policy](../docs/board/game-review.md#evaluating-a-ply)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Run fresh analysis for the confirmed local match
+    accDescr: An independent worker analyzes the confirmed checkpoint and reports progress per ply. Cancel stops the worker. A result is accepted only for the current match and checkpoint.
+    Match["Confirmed checkpoint"] -->|analyze game| Job["Analysis worker"]
+    Job -->|each ply| Progress["Progress"]
+    Job -->|completed| Current{"Same checkpoint?"}
+    Job -->|cancel| Stop["Terminate worker"]
+    Stop -->|resume play| Match
+    Current -->|yes| Report["Positional report"]
+    Current -->|stale| Drop["Discard result"]
+```
+
+<details>
+<summary><strong>Legend — match, worker and result</strong></summary>
+
+- **Analyze game** sends the confirmed checkpoint to a separate Stockfish Lite worker. Progress counts analyzed plies in that checkpoint.
+- **Cancel analysis** terminates the worker and leaves the saved match ready to play. The page accepts messages only from the current job. On completion it checks the current match and route, then confirms that the returned checkpoint matches the request.
+- The local report is positional, without an Elo estimate. The browser probe cancels a first calculation, reloads at ply three, computes an unfinished report, then plays `d8h4` and requests a fresh report for the checkmate.
+
+</details>
+
+<details>
+<summary><strong>References — analysis lifecycle and browser test</strong></summary>
+
+- [Game controller and worker lifecycle](src/main/web/game-review.mjs) · [Active-match browser test](tests/publication/browser-game-review.mjs)
+- [Feature matrix](parity.md#contracts-and-checks) · [Analysis policy](../docs/board/game-review.md#evaluating-a-ply)
+
+</details>
 
 The `--active` probe checks resume, fresh review and captures bound to the build in Extent. [Shared and native checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
 
