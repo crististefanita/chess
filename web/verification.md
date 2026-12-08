@@ -94,6 +94,8 @@ For a changed replay, record all 64 square cells, source and replay sides, contr
 | `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Per-ply Extent values for 13–16, flip and reload. [Capture frames](../atf-tests/src/test/resources/match-capture-rows.json) · [Mocked renderer](tests/match/presentation/match-captures.test.mjs) |
 | `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Stable seats, distinct opponent names, start and boundary labels, and the same displayed ply. |
 
+`MatchAnalysisParityTest` owns the required Native numeric cases on the JVM. The packaged-worker method requires `-Dchess.web.nativeCompatibility=true` for the former Native provider. For current Stockfish behavior, use the [provider checks](stockfish.md#verification).
+
 Use the [AI analysis guide](games.md#analysis-in-an-ai-match) for the UI journey. Pair compact and wide captures when claiming visual fit.
 
 ### Native source-sized replay sanity

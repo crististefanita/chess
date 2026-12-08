@@ -90,7 +90,7 @@ The marks show which boundary this map can select. For execution results, check 
 | Release tools / PowerShell | Use PowerShell 7 and an allocated `$workRoot`. | Script-level validation of Maven repository arguments and its diagnostics. |
 | Android / board sanity receipt | Provide the original board sanity `prepare` receipt at `chess.android.receipt` with the other phase files and captures from that run. | The original board sanity verdict and its provenance in Extent. |
 | Android / installed app | Prepare `-Adb`, `-Serial` and `-LeaseFile`, then use `-AnalysisOnly` for the matrix entry. [Android runner](../docs/testing/android/sanity.md) | The instrumented analysis path on the selected device. |
-| Web / packaged worker | Build the Web bundle with its TeaVM worker and pass its location as `chess.web.bundle`. [Web build](../web/README.md) | The integration of the packaged worker with inline match analysis. |
+| Web / packaged worker | Provide `chess.web.bundle`. For the numeric selector in the matrix, also enable `chess.web.nativeCompatibility=true`. [Web build](../web/README.md) | Worker parity and, when explicitly enabled, compatibility with the former Native provider. |
 | Web / Playwright | Provide `chess.web.bundle`, `chess.web.playwright.browser` and a fresh `chess.stockfish.browser.extent`. [Stockfish Web](../web/stockfish.md#verification) | The real browser journey through a Stockfish hint, review and reload. |
 
 ### Publishing an Android receipt
