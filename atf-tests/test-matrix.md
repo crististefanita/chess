@@ -42,6 +42,10 @@ flowchart LR
 | Review how LangGraph checks JVM evidence | [LangGraph review](#langgraph-review) |
 | Review a change to this page | [Matrix governance](#matrix-governance) |
 
+<a id="module--test-level"></a>
+
+## Detailed module × test level matrix
+
 ✅ marks an offline JVM check for the owner. Named cells identify checks selected explicitly. A dash means the matrix has no representative selector at that level.
 
 <!-- chess-coverage-summary -->
@@ -76,29 +80,6 @@ The marks show which boundary this map can select. For execution results, check 
 <!-- /chess-test-matrix -->
 
 </details>
-
-## Detailed module × test level matrix
-
-`—` marks a level with no representative selector. Select classes or methods through Maven/JUnit. Run `node`, `pwsh` and `.ps1` commands in the named executor.
-
-- **Unit.** Isolated behavior with controlled inputs.
-- **Component.** A coherent behavior inside one subsystem.
-- **Integration.** A real interface between two parts or execution environments.
-- **E2E.** A journey through the installed Android app or a real browser.
-
-
-<!-- chess-test-matrix -->
-| Module | Unit | Component | Integration | E2E | Sources and evidence |
-|---|---|---|---|---|---|
-| `android` | — | — | — | — | [Sources and evidence](../android/README.md) |
-| `android/app` | — | `AndroidStockfishCoachingTest` | — | `./scripts/run-android-sanity.ps1 -AnalysisOnly` | [Sources and evidence](../android/app/README.md) |
-| `atf-tests` | — | `ChessComponentSuite` | `AndroidSanityPublication#publishBoardSanity` | — | [Sources and evidence](README.md) |
-| `chess-core` | — | `ChessMatchTest#historyPreservesCastlingAndEnPassant` | — | — | [Sources and evidence](../chess-core/README.md) |
-| `release-tools` | — | `RagPlanPreparationTest` | `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot` | — | [Sources and evidence](../release-tools/README.md) |
-| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Sources and evidence](../web/README.md) |
-<!-- /chess-test-matrix -->
-
-The `android` Gradle root delegates to `android/app`. The Maven reactor compiles `chess-core` as production sources of `atf-tests`.
 
 ## Executors and evidence
 

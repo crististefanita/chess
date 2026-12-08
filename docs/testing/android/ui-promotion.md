@@ -19,7 +19,7 @@ This is a mandatory compact baseline, not an exhaustive selection of every featu
 
 ### Android selectors and receipts
 
-Choose the probe from the affected feature. For distribution evidence add `-Distribution -SourceCommit <sha>` and pass the shared `-QualificationRunId` when collecting the promotion receipts.
+Choose the probe from the affected feature. Use `-Distribution -SourceCommit <sha>` for signed evidence. Pass the shared `-QualificationRunId` with signed Game Review or the compact analysis and replay probes. Other phase selections use their own run identity.
 
 <details>
 <summary><strong>Select the affected Android journeys</strong></summary>

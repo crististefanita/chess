@@ -8,15 +8,17 @@ Use this index to find the appropriate Web guide. [Verification](verification.md
 
 Each row links to a check or the guide that owns its procedure. [Select checks and evidence](verification.md#overview)
 
-| Profile | Runnable selector or browser route | Evidence to retain |
-| --- | --- | --- |
-| JVM and mocked Web UI | [ChessWebShellTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [ChessWebOpeningStudyTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Menu, lesson and focus assertions in Extent. |
-| Packaged TeaVM worker | [ChessWebParityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java), with `chess.web.bundle` | JVM and worker outcomes for the same resources and positions. |
-| Browser MCP · opening replay | [Study profiles and procedure](study.md#study-verification) | Served bundle, source and replay bounds, focus and restored ply. |
-| Chromium · compact landscape | [ChessWebOpeningLandscapePlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Adjacent lesson panels, fixed board, fit and captures in its own Extent. |
-| Packaged browser · saved and finished games | [ChessWebMatchListPlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Native assertions, actions and captures for lists, reload and study navigation. |
-| Browser MCP · Study captures | [ChessWebStudyPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) imports the capture receipts. | Profile, revision and original capture digests. Archived APK captures serve as references. |
-| Pages · published bundle | [PagesWorkflowComponentTest](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) and the [Pages delivery check](parity.md#publishing-the-link) | Component verdict, then Actions deployment and HTTPS byte comparison for the selected static tree. |
+| Profile | Where to run it | Evidence to retain |
+|---|---|---|
+| Node.js · navigation | [Local execution](tests/README.md#local-execution) | Test output for the selected cursor and navigation cases. |
+| JVM · mocked Web UI | [Web shell](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [Opening study](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Extent comparisons for menus, lessons and focus. |
+| Packaged TeaVM worker | [Worker parity](verification.md#web-engine-parity) | JVM and worker results for the same resources and positions. |
+| Browser MCP · opening replay | [Study profiles](study.md#study-verification) | Bundle identity, replay bounds, focus and restored ply. |
+| Chromium · compact landscape | [Landscape test](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Panel fit, fixed board and captures in its own Extent report. |
+| Chromium · saved and finished games | [Match list test](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Original assertions and captures for lists, reload and study. |
+| Chromium · Stockfish | [Rendered Stockfish probe](stockfish.md#rendered-stockfish-probe) | Hint, review and reload for the exact bundle and browser. |
+| Browser MCP · Study captures | [Study publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) | Original capture digests, profile and revision. |
+| Published Pages bundle | [Workflow test](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Pages delivery](parity.md#publishing-the-link) | Component verdict, Actions run and HTTPS byte comparison. |
 
 [Build recipe](verification.md#web-engine-parity) · [Test packages](tests/README.md) · [Published release evidence](../release/README.md)
 

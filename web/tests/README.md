@@ -55,19 +55,26 @@ flowchart LR
 
 ## Local execution
 
+From the checkout root, run an unbundled navigation test directly. Read the Node test output for this run.
+
+<!-- chess-pair: example -->
 ```powershell
 node --test web/tests/navigation/line-navigation.test.mjs
 ```
 
-Use the external bundle for both the pinned WASM and packaged study workers. [Build](../README.md#build-and-verification)
+Use the same [external Web build](../verification.md#web-engine-parity) for the real WASM and packaged study workers. The WASM test requires `J7_STOCKFISH_BUNDLE`. Study worker tests that use `J7_STUDY_WEB_SITE` skip when it is absent. Treat a skip as missing execution evidence.
 
 <details>
-<summary><strong>Run the components against the external bundle</strong></summary>
+<summary><strong>Run exact selections against the bundle</strong></summary>
 
+<!-- chess-pair: example -->
 ```powershell
 $env:J7_STOCKFISH_BUNDLE = $site
 $env:J7_STUDY_WEB_SITE = $site
-node --test 'web/tests/**/*.test.mjs'
+node --test web/tests/stockfish/stockfish-integration.test.mjs web/tests/study/lessons/study-quests-worker.test.mjs
 ```
 
 </details>
+
+- **JVM audit.** `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` reads `chess.stockfish.bundle` and passes it to Node as `J7_STOCKFISH_BUNDLE`. Extent retains the original assertion values and a bounded diagnostic on failure. [Stockfish JVM wrapper](../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- **Rendered behavior.** Use the [Playwright procedure](../stockfish.md#rendered-stockfish-probe) for the served app, browser interaction and reload.

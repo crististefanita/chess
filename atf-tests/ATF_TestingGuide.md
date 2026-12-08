@@ -35,13 +35,18 @@ flowchart LR
 
 ## Test matrix
 
-| What changed | Start with | When to extend the check |
-|---|---|---|
-| Chess rules, puzzles, openings or review | `ChessComponentSuite` or the [exact JVM selector](test-matrix.md#exact-selectors). | Use a platform probe when the change affects a packaged resource, real restart or UI gesture. |
-| Web navigation or packaged match analysis | Use the Node.js line-navigation selector for navigation. Use `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` with `chess.web.bundle` for the worker. [Web tests](../web/tests/README.md) | Use Playwright when the claim depends on rendering, browser input or reload. |
-| Android coaching or analysis | Run `AndroidStockfishCoachingTest` in Maven/JUnit for the adapter. Use [Android sanity](../docs/testing/android/sanity.md) for analysis in the installed app. | Compare the original native receipt and the matching capture when device behavior matters. |
-| Full Stockfish Web journey | Build the bundle and select `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable`. The test serves the bundle on loopback. [Stockfish Web verification](../web/stockfish.md#verification) | Retain the report for the hint, review and reload, with the bundle hash and browser profile. |
-| Documentation, policies or evidence intake | Run `ChessGovernanceSuite`. [Git baseline review](../docs/testing/ATF_TestingStrategy.md#test-changes-against-a-git-baseline) | For bilingual changes, run the pair gate on the two candidate commits in one repository. [Documentation governance](../docs/governance/README.md) |
+Pick the affected boundary. Open the linked procedure for the exact selection, prerequisites and expected evidence.
+
+| Change | First check |
+|---|---|
+| Rules, puzzles or games | [JVM components](test-matrix.md#jvm-suites) |
+| Web navigation or shell | [Node.js or JVM](../web/tests/README.md#local-execution) |
+| Packaged Web worker | [Worker parity](../web/verification.md#web-engine-parity) |
+| Android coaching or analysis | [Android verification](../docs/testing/android/README.md) |
+| Stockfish in the browser | [Rendered Web probe](../web/stockfish.md#rendered-stockfish-probe) |
+| Documentation or evidence policy | [Governance checks](../docs/governance/README.md#documentation-checks) |
+
+For a class or a single test method, open the [exact selectors](test-matrix.md#exact-selectors). Use the matching platform procedure when a packaged asset, real input or reload is part of the change.
 
 ## Run the offline suite
 

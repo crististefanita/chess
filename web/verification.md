@@ -43,18 +43,21 @@ flowchart LR
 
 The build generates portable YAML data and preserves the ECO index bytes. TeaVM compiles the Java 17 engine. [Resource generator](tools/GenerateChessResources.java) · [Compiler dependencies](tools/teavm-dependencies.xml)
 
-Run from the checkout root with PowerShell 7, JDK 21, Maven and Node.js. Use a fresh external `$workRoot`. With a complete cache, add `-Offline` to the build and `-o` to Maven.
+Run from the checkout root with PowerShell 7, JDK 21, Maven and Node.js. Choose a fresh external `$workRoot` and prepare its private Maven arguments. The Web compiler has its own dependency resolution. Use `-Offline` for the Web build and `-o` for the Maven selection only when their caches are complete. [Private repository setup](../release-tools/README.md#build-and-commands)
 
 <details>
 <summary><strong>Build and verify the local bundle</strong></summary>
 
+<!-- chess-pair: example -->
 ```powershell
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
 $report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
-mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
 ```
 
 </details>
+
+Use the same `$site` for the worker checks and any later [rendered Stockfish probe](stockfish.md#rendered-stockfish-probe). [Direct Node.js checks against the bundle](tests/README.md#local-execution) use their own diagnostics.
 
 ### Opening the Web menu
 

@@ -146,3 +146,24 @@ Stockfish.js 19.0.1 is pinned to `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`.
 TeaVM targets Java 17 and the tests run on Java 21. Portability governance rejects Java 21-only collection calls in the shared runtime.
 
 [Test strategy](../docs/testing/README.md) · [Web profiles](verification.md) · [Release qualification](../docs/release/README.md#qualification-and-publication) · [Open platform evidence](../docs/feedback/stockfish-web.md)
+
+### Rendered Stockfish probe
+
+With the [external Web build](verification.md#web-engine-parity), set `$site` to its site directory and `$chromium` to the browser executable. Use the private Maven arguments and a fresh report path. JUnit serves the bundle at a loopback address and launches the browser in headless mode.
+
+<details>
+<summary><strong>Run the rendered hint, review and reload</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+$sourceCommit = (git rev-parse HEAD).Trim()
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable' '-Dsurefire.failIfNoSpecifiedTests=false' `
+    "-Dchess.web.bundle=$site" "-Dchess.web.playwright.browser=$chromium" `
+    "-Dchess.web.playwright.source=$sourceCommit" "-Dchess.stockfish.browser.extent=$workRoot/stockfish-browser.html"
+```
+
+</details>
+
+Read the bundle SHA-256, source revision and browser version in Extent. The scenario measures 390 × 844 at default text, 360 × 640 at 130% and 740 × 420 at 130%. It also checks the playable variation, Stockfish full review and the exact selected move after reload. [Playwright test source](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
+
+The separate Node fixture exercises the pinned WASM in the bundle. [Node.js package checks](tests/README.md#local-execution) · [Signed Android acceptance](../docs/testing/android/apk-review.md#android-game-review-qualification)

@@ -6,42 +6,86 @@ Select the smallest native phase that answers the change. The instrumentation ow
 
 ## Android Sanity
 
-Reserve an emulator for contracts that require Android. For release qualification, match the native receipts to the candidate APK and device.
+Use an emulator for observations that require Android. Start from a dedicated checkout below `TEMP`. The launcher requires PowerShell 7, ADB, a serial and the shared lease file. Install SDK Platform 36 and prepare the matching APK and instrumentation APK before selecting a phase.
 
-<details>
-<summary><strong>Setup, phase receipts, and negative checks</strong></summary>
-
-- Chess Lab supports API 26 and later. The game and lessons use system navigation on API 26–32 and the platform callback from API 33.
-- After a Hard move, the analysis probe sends the Android Back command and checks that the menu reopens with the game preserved. Lint checks APK APIs and resources.
-
-- Verify compatibility of the sources packaged in the app separately.
-  Run `gradlew.bat :app:lintDebug` from `android` in TMP. Maven verifies the
-  engine on JDK 21. The Gradle build and lint answer different questions about
-  compilation and the minimum API. The native probe confirms the behavior.
-
-For qualification, use a reserved, clean emulator. In the TMP copy, set
-`ANDROID_HOME` to SDK 36, load the signing identity, and build the distribution
-APK and its instrumentation.
-[Signing and qualification](../../release/README.md#qualification-and-publication)
-
-```powershell
-Push-Location android
-.\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
-Pop-Location
-./scripts/run-android-sanity.ps1 -Adb adb -Serial <serial> -LeaseFile <registru-rezervare> -Distribution -SourceCommit <sha>
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: How board sanity evidence reaches Extent
+    accDescr: The instrumentation produces phase receipts. The publisher checks their run identity and reports the verdict.
+    APK["Candidate APK"] -->|runs on| Device["Reserved device"]
+    Device -->|records| Receipt["Phase receipts"]
+    Receipt -->|feeds| Report["Extent report"]
 ```
 
-The runner rejects an existing installation of the distribution package.
-Use the shared reservation register on shared devices. The variant with a
-different application ID remains a development probe and cannot qualify the APK.
+<details>
+<summary><strong>Legend — installed app and evidence</strong></summary>
 
-1. The first instrumentation phase checks the menu, color, both hint tiers, and layout in Romanian at a 1.3× font scale. It solves two Tactics positions and advances to the second unsolved Tactical training position. In Mate in 2 it observes the move before the defense and the pause of at least 650 ms. In Mate in 3 it closes the board with the second defense pending.
-2. The runner stops the process. The second instrumentation phase checks the pending reply, the five-solve milestone, the restored position and points in Tactics, and resumption of the second unsolved Tactical training puzzle.
-3. Extent requires a common run ID and distinct PIDs for the five phases. It verifies the 58 ID–label pairs in `prepare`, the 26 comparisons in `restore`, and the game receipts. The diagnostic appears next to the native comparison.
+- The sanity APK has application ID `ro.atf.chess.android.sanity`. The signed distribution uses `ro.atf.chess.android` and requires the exact source SHA.
+- The board runner records `prepare`, `restore`, `match-prepare`, `match-restore` and `match-settled`. The publisher checks one run ID, distinct PIDs and the expected captures.
+- Test the Android adapter itself with `AndroidStockfishCoachingTest` in Maven/JUnit. Instrumentation provides the evidence for the real device and process lifecycle.
 
-When changing instrumentation, synchronize the `prepare` inventory and per-phase assertion counts with `AndroidSanityPublication`. To regenerate the report, copy the native evidence into a fresh directory and run `-Dtest=AndroidSanityPublication#publishBoardSanity` with `-Dchess.android.receipt=<run-directory>/prepare.txt` and `-Dchess.android.runId=<runId>`. Read `runId` from `execution.json`.
+</details>
 
-`AndroidReceiptTest` verifies offline that all 58 assertions render and that a missing assertion, duplicate ID, substituted label, and phase from a different run are rejected. The resume probe also checks rejection of a foreign Tactical training label while keeping the total unchanged.
+<details>
+<summary><strong>References — build, runner and publisher</strong></summary>
+
+- [App build](../../../android/app/build.gradle)
+- [Sanity launcher](../../../scripts/run-android-sanity.ps1)
+- [Receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [Offline receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java)
+
+</details>
+
+### Select a native phase
+
+| Need to observe | Start here |
+|---|---|
+| Installed match analysis through a real restart | `-AnalysisOnly` |
+| Compact analysis in both locales | `-AnalysisOnly -CompactMatchAnalysisOnly` |
+| Full board sanity and its own Extent report | Run without a phase selector. |
+| Compact replay or Game Review for promotion | [UI evidence scopes](ui-promotion.md#android-selectors-and-receipts) |
+
+<details>
+<summary><strong>Build the APKs and run on the reserved device</strong></summary>
+
+Run the development example or the signed example from the TMP checkout. Supply `$adb`, `$serial` and `$leaseFile` for the reserved device. Load the signing configuration before building the signed variant. [Signing and qualification](../../release/README.md#qualification-and-publication)
+
+<!-- chess-pair: example -->
+```powershell
+Push-Location android
+try {
+    .\gradlew.bat :app:assembleSanity :app:assembleSanityAndroidTest
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+} finally { Pop-Location }
+./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -AnalysisOnly
+```
+
+<!-- chess-pair: example -->
+```powershell
+$sourceCommit = (git rev-parse HEAD).Trim()
+Push-Location android
+try {
+    .\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+} finally { Pop-Location }
+./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -Distribution -SourceCommit $sourceCommit
+```
+
+The launcher refuses a pre-existing distribution installation. For source compatibility, run `gradlew.bat :app:lintDebug` from `android` separately. The app supports API 26 and later. The game and lessons use system navigation on API 26–32 and the platform callback from API 33.
+
+</details>
+
+<details>
+<summary><strong>Inspect or republish board sanity evidence</strong></summary>
+
+1. `prepare` checks the menu, color, both hint tiers, and fit in Romanian at 1.3×. It records two Tactics positions, the pending Tactical training position, the Mate in 2 pause of at least 650 ms, and the pending second defense in Mate in 3.
+2. After force-stop, `restore` observes the pending reply, five-solve milestone, restored Tactics position and points, and the second unsolved Tactical training puzzle. The three match phases exercise preparation, restoration and settlement in separate processes.
+3. Match all five receipts and captures to `execution.json`. Extent checks the 58 ID–label pairs in `prepare`, the 26 comparisons in `restore` and the match receipts. An `-AnalysisOnly` run has its own receipts and returns before this board publisher.
+
+To republish, copy the original receipt group into a fresh directory without an existing `android-board-sanity.html`. Use `-Dtest=AndroidSanityPublication#publishBoardSanity`, point `chess.android.receipt` to `prepare.txt` and use the `chess.android.runId` from `execution.json`.
+
+`AndroidReceiptTest` checks the offline report and rejects missing assertions, duplicate IDs, substituted labels and foreign phases. Its resume case rejects a foreign Tactical training label even when the total matches.
 
 </details>
 

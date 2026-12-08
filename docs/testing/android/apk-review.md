@@ -51,7 +51,8 @@ The Android background collector, live-match review and completed-game review us
 |---|---|---|
 | Components | Review persistence | Interrupted prefix, process-independent restore, missing suffix, final aggregation, branch, provider/corruption rejection, write failure, stale worker and common horizon |
 | Components | `ReviewControlsLayoutTest` and existing Game Review layout/session/timeline/graph tests | Narrow/wide windows, measured enlarged text, touch targets, cursor and model parity |
-| Governance | `AndroidStockfishCoachingTest`, `GameReviewGovernanceTest`, `AndroidReviewParityEvidenceTest` | External-only production routing, unchanged policy and fail-closed native assertion import |
+| Components | `AndroidStockfishCoachingTest` · `AndroidReviewParityEvidenceTest` | External-engine routing and rejection of missing or failing native evidence. |
+| Governance | `GameReviewGovernanceTest` | Review policy and production source boundaries. |
 | Native sanity | `BoardSanity`, phases `stockfish-review-collect` then `stockfish-review-resume` | Packaged Lite, durable prefix, actual process restart, only missing searches, archive round trip and original rendered frame |
 
 The persistence checks run through `StockfishReviewPersistenceComponentTest`.
@@ -68,7 +69,7 @@ The native phases use a fresh run ID and an isolated preference file in the `.sa
 
 Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../../release/README.md#published-release).
 
-## Current observation
+## Historical sanity observation
 
 The 2026-11-29 study is retained under `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Its API 28 sanity run passed 23 original assertions with font 1.3. It stopped after two committed comparisons, resumed in a new process at ply 2, searched only plies 3–4, and assembled the complete review without extra searches. Previous/next navigation retained the board rectangle. The captured APK source is `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 
