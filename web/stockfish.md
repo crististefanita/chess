@@ -25,11 +25,8 @@ Soluțiile redactate și referințele măsurate ale deschiderilor își păstrea
 flowchart LR
     accTitle: Leagă căutarea calculată de poziția sursă
     accDescr: Java furnizează contextul exact și validează liniile legale înaintea afișării rezultatului.
-    Source["Poziție selectată"] -->|leagă istoricul| Context["Context Java"]
-    Context -->|solicită| Search["Căutare Lite"]
-    Search -->|întoarce| Batch["Lot exact"]
-    Batch -->|verifică sursa| Validate["Validare Java"]
-    Validate -->|publică| View["Rezultat analiză"]
+    Source["Poziție"] -->|istoric| Search["Lite"]
+    Search -->|lot| View["Validare"]
 ```
 
 <details>
@@ -55,13 +52,9 @@ flowchart LR
 flowchart LR
     accTitle: Alege o mutare legală pentru tura curentă a AI-ului
     accDescr: Native urmează propria politică. Lite verifică întâi repertoriul Hard și caută o mutare fără scor când repertoriul nu are replică.
-    Turn["Tura AI"] -->|selectează| Choice["Adversar salvat"]
-    Choice -->|Native| Native["Politica Native"]
-    Choice -->|Lite| Book["Repertoriu Hard"]
-    Book -->|fără replică| Lite["Bestmove Lite"]
-    Native -->|trimite| Apply["Tura curentă"]
-    Book -->|are replică| Apply
-    Lite -->|validează| Apply
+    Choice["Adversar"] -->|Native| Native["Native"]
+    Choice -->|Lite| Book["Carte Hard"]
+    Book -->|fără mutare| Lite["bestmove"]
 ```
 
 <details>
@@ -89,11 +82,10 @@ Ambele adaptoare cer un fir, Hash 32 MiB și 200.000 de noduri, cu limitarea for
 flowchart LR
     accTitle: Proiectează observațiile exacte în indicii și Analiza partidei
     accDescr: Un lot complet furnizează scorul sau liniile apropiate. Review compară rădăcinile libere și jucate la aceeași adâncime finalizată.
-    Batch["Lot exact"] -->|normalizează| Score["Scorul Albului"]
-    Batch -->|filtrează| Hints["Linii de indiciu"]
-    Batch -->|oferă linia| Pair["Adâncime comună"]
-    Played["Rădăcină jucată"] -->|se compară cu| Pair
-    Pair -->|susține| Review["Analiza partidei"]
+    Batch["Lot"] -->|scor| Score["Alb"]
+    Batch -->|filtrează| Hints["Indicii"]
+    Batch -->|răd. liberă| Pair["Pereche"]
+    Played["Răd. jucată"] -->|la fel de adânc| Pair
 ```
 
 <details>
@@ -134,14 +126,12 @@ Stockfish.js 19.0.1 este fixat la `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`.
 
 ## Verificare
 
-| Domeniu | Selector exact și dovadă |
-| --- | --- |
-| Transport Web | `ChessWebStockfishTransportTest` importă în Extent valorile originale Node așteptat/observat/verdict. Cele cinci scripturi au 60 de secunde. |
-| WASM Web real | `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` are 210 secunde. Calea `chess.stockfish.bundle` ajunge neschimbată în `J7_STOCKFISH_BUNDLE`. Dacă lipsește pachetul, proba este omisă. O cale invalidă păstrează ieșirea Node originală și TAP-ul limitat. |
-| Componente JVM și Android | `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` acoperă istoricul exact, adâncimea încheiată, liniile parțiale și cu limite, anularea, jocul independent al adversarului, WDL, PV legale și arhive invalide. |
-| Proces host | `StockfishNativeTransportTest` se activează separat. Recepțiile sale dovedesc execuția pe host. |
-| Recuperare nativă | `StockfishReviewPersistenceComponentTest` verifică adaptoarele reale de jurnal și preferințe cu disc și UCI simulate. Sanity-ul în două procese verifică Lite împachetat, recuperarea sufixului și analiza randată la text 1,3× pe APK-ul de sanity. |
-| APK semnat și Web randat | Păstrează pornirea motorului împachetat, UCI brut, aserțiunile originale și o captură a APK-ului semnat în Extent. Păstrează separat geometria Browser MCP, inclusiv textul, rotația și redarea la dimensiunea sursei când sunt afectate. |
+- **Transport Web.** `ChessWebStockfishTransportTest` importă în Extent valorile originale Node pentru așteptări, observații și verdicte. Fiecare dintre cele cinci scripturi are 60 de secunde.
+- **WASM Web real.** Rulează `compiledPortsRunTheRealShippedEngine` din aceeași clasă. Are 210 secunde și transmite `chess.stockfish.bundle` neschimbat în `J7_STOCKFISH_BUNDLE`. Lipsa pachetului omite execuția. O intrare invalidă păstrează ieșirea Node originală și TAP-ul limitat.
+- **JVM și Android.** `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` acoperă istoricul exact, adâncimea încheiată, liniile parțiale și cu limite, anularea, jocul independent al adversarului, WDL, PV legale și arhive invalide.
+- **Proces host.** Activează separat `StockfishNativeTransportTest` și păstrează recepțiile de pe host.
+- **Recuperare nativă.** `StockfishReviewPersistenceComponentTest` verifică adaptoarele reale de jurnal și preferințe cu disc și UCI simulate. Sanity-ul în două procese observă Lite împachetat, recuperarea sufixului și analiza randată la 1,3× pe APK-ul de sanity.
+- **APK semnat și Web randat.** Păstrează pornirea motorului împachetat, UCI brut, aserțiunile originale și o captură a APK-ului semnat în Extent. Păstrează separat geometria Browser MCP pentru text, rotație și redarea la dimensiunea sursei când sunt afectate.
 
 TeaVM țintește Java 17, iar testele rulează pe Java 21. Guvernanța portabilității respinge apelurile colecțiilor disponibile doar din Java 21 în runtime-ul comun.
 
@@ -149,7 +139,15 @@ TeaVM țintește Java 17, iar testele rulează pe Java 21. Guvernanța portabili
 
 ### Rafale UCI native lângă mat
 
-Un consumator UCI întârziat poate primi sute de linii exacte când mai multe continuări de mat ating aceeași adâncime. Cititorul procesului nativ așteaptă când coada ajunge la 512 linii. Păstrează ordinea până la `bestmove` și se deblochează la închiderea sesiunii. Proba de componentă umple coada cu trei continuări de mat într-o mutare și verifică indiciul, ultima pereche liberă și jucată din analiză și anularea. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+Când o căutare produce linii exacte de mat mai repede decât le citește consumatorul, transportul nativ așteaptă la 512 linii în coadă. Liniile ajung în ordine până la `bestmove`. Închiderea sesiunii deblochează cititorul și anulează căutarea în curs.
+
+| Caz | Ce observă testul de componentă |
+|---|---|
+| Mat într-o mutare | Trei rădăcini distincte ale indiciului la ultima adâncime completă și perechea exactă finală liber/jucat la adâncime comună. |
+| Mat în două și trei mutări | Coada plină, toate cele trei rădăcini MultiPV, adâncimea și distanța cu semn până la mat, plus varianta principală legală completă pentru fiecare poziție. |
+| Închidere cu coada plină | Cititorul se oprește, iar căutarea anulată nu publică niciun indiciu. |
+
+Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Dovezile 0.18.3](../release/0.18.3/reports/README.md)
 
 ### Proba Stockfish randată
 

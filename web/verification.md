@@ -8,13 +8,10 @@
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Alegerea verificărilor pentru o schimbare Web
-    accDescr: Componentele verifică un contract. Workerul împachetat și proba de randare răspund unor întrebări diferite.
-    Change["Contract schimbat"] -->|selectează| Test["JVM sau Node"]
-    Test -->|verifică| Contract["Rezultat așteptat"]
-    Change -->|cere pachet| Worker["Worker TeaVM"]
-    Change -->|cere ecran| Screen["Probă de randare"]
-    Worker -->|compară| Output["Reper JVM"]
-    Screen -->|măsoară| Fit["Comenzi și focus"]
+    accDescr: Alege componenta, workerul împachetat sau proba randată după comportamentul verificat.
+    Change["Schimbare Web"] -->|logică| Test["JVM sau Node"]
+    Change -->|paritate| Worker["Worker TeaVM"]
+    Change -->|interacțiune| Screen["Probă în browser"]
 ```
 
 <details>
@@ -88,11 +85,9 @@ Pentru o redare modificată, consemnează cele 64 de casete pătrate, laturile t
 
 ### Analiza în partida cu AI
 
-| Selecție | Dovadă |
-| --- | --- |
-| `MatchAnalysisParityTest` · `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | Aceeași deschidere, același checkpoint v6 cu numele adversarului și aceeași semimutare, inclusiv pentru evaluare, mat și starea terminală. JVM verifică și checkpointurile vechi. [Cazuri comune](../atf-tests/src/test/resources/match-analysis-cases.json) |
-| `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Valori Extent pentru semimutările 13–16, inversarea tablei și reload. [Cadre cu piese capturate](../atf-tests/src/test/resources/match-capture-rows.json) · [Randare simulată](tests/match/presentation/match-captures.test.mjs) |
-| `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Locuri stabile, nume distincte, etichete de început și capăt și aceeași semimutare afișată. |
+- **Partida comună.** `MatchAnalysisParityTest` verifică aceeași deschidere, același checkpoint v6 cu numele adversarului și aceeași semimutare, inclusiv pentru evaluare, mat și starea terminală. JVM verifică și checkpointurile vechi. Pe workerul împachetat selectează `packagedWorkerProjectsInlineMatchAnalysis` din `ChessWebParityPublication`. [Cazuri comune](../atf-tests/src/test/resources/match-analysis-cases.json)
+- **Capturile originale.** `MatchCapturesTest`, `AnalysisCaptureParityTest` și `packagedWorkerProjectsRecordedApkCaptureFrames` din același publicator verifică valorile Extent pentru semimutările 13–16, inversarea tablei și reload. [Cadre cu piese capturate](../atf-tests/src/test/resources/match-capture-rows.json) · [Randare simulată](tests/match/presentation/match-captures.test.mjs)
+- **Locuri și istoric.** `MatchSeatParityTest`, `MatchSetupTest` și `MatchHistorySelectionTest` verifică locurile stabile, numele distincte, etichetele de început și capăt și aceeași semimutare afișată.
 
 `MatchAnalysisParityTest` verifică obligatoriu cazurile numerice Native pe JVM. Metoda cu workerul împachetat cere `-Dchess.web.nativeCompatibility=true` pentru fostul furnizor Native. Fiecare caz de compatibilitate are o limită de 600 de secunde pentru procesul care execută căutarea Native compilată cu TeaVM. Probele implicite ale workerului păstrează limita de 180 de secunde. Pentru comportamentul Stockfish curent, folosiți [verificările providerului](stockfish.md#verificare).
 
@@ -154,29 +149,29 @@ Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile pr
 
 ## Revizuirea dovezilor cu LangGraph
 
+LangGraph verifică planul JVM exact și XML-urile Surefire originale. Colectează observațiile din browser sau de pe Android prin publicatorul platformei. ReleaseGate folosește dovezile obligatorii pentru calificarea candidatului.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Dovezile folosite de fiecare rută de verificare Web
-    accDescr: LangGraph leagă recepțiile JVM originale de planul exact. Probele de randare păstrează dovezile în publicatorii proprii.
-    Plan["Plan JVM exact"] -->|fixează ordinea| Review["LangGraph"]
-    XML["XML Surefire"] -->|aduce rularea| Review
-    Review -->|scrie| Result["Checkpoint consultativ"]
-    Probe["Browser sau dispozitiv"] -->|înregistrează| Capture["Recepție platformă"]
-    Capture -->|alimentează| Report["Extent platformă"]
+    accTitle: Cele trei etape ale pilotului LangGraph
+    accDescr: Pilotul verifică identitatea checkpointului, compară selecția ordonată și reconciliază recepțiile Surefire originale.
+    Resume["Reluare"] -->|domeniu| Select["Plan"]
+    Select -->|ordine| Receipts["XML"]
 ```
 
 <details>
-<summary><strong>Legendă — domeniul recepțiilor</strong></summary>
+<summary><strong>Legendă — de la planul exact la checkpointul consultativ</strong></summary>
 
-- Reluarea leagă același commit, bază de revizuire, ID de rulare și amprentele planului și buildului. XML-ul încă nesosit rămâne `PENDING`. XML-ul fixat și apoi schimbat sau eliminat este invalid.
-- `RECEIPTS_MATCHED` susține revizuirea consultativă. Acceptarea Web sau Android folosește recepția proprie de platformă, iar ReleaseGate gestionează calificarea.
+- `verifyResume` verifică în checkpoint commitul, baza de revizuire, ID-ul rulării și amprentele planului și buildului.
+- `compareSelection` compară selecția din diff-ul Git cu planul JVM ordonat. O selecție diferită dă `DIFFERENT`.
+- `reconcileReceipts` întoarce `PENDING` pentru XML lipsă după rezolvarea celorlalte revizuiri. Un XML fixat și apoi schimbat sau eliminat duce la `RECEIPTS_INVALID`. Originalele complete și conforme dau `RECEIPTS_MATCHED` într-un checkpoint `ADVISORY_ONLY`.
 
 </details>
 
 <details>
 <summary><strong>Referințe — revizuire și acceptare</strong></summary>
 
-- [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare)
+- [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph) · [Implementarea LangGraph](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare)
 
 </details>

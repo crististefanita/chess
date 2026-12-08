@@ -13,11 +13,10 @@ Compară aceeași poziție, aceleași acțiuni și același rezultat așteptat �
 flowchart LR
     accTitle: Compară APK și Web pe același caz
     accDescr: Cazul comun fixează starea așteptată. Android și Web furnizează observații randate distincte.
-    Case["Caz comun"] -->|fixează| State["Stare așteptată"]
-    State -->|ghidează| APK["Observație APK"]
-    State -->|ghidează| Web["Observație Web"]
-    APK -->|furnizează| Pair["Dovezi pereche"]
-    Web -->|furnizează| Pair
+    Case["Caz comun"] -->|intrare| APK["APK"]
+    Case -->|intrare| Web["Web"]
+    APK -->|observat| Pair["Dovezi"]
+    Web -->|observat| Pair
 ```
 
 <details>
@@ -63,10 +62,8 @@ flowchart LR
 flowchart LR
     accTitle: Publicarea arborelui Web calificat
     accDescr: Cererea fixează arborele static. Pages validează artefactul și servește octeții calificați.
-    Tree["Arbore static"] -->|fixează| Request["Cerere pe main"]
-    Request -->|declanșează| Upload["Upload Pages"]
-    Upload -->|transmite ID| Deploy["Deploy Pages"]
-    Deploy -->|servește| Proof["Octeți verificați"]
+    Request["Cerere"] -->|fixează| Deploy["Pages"]
+    Deploy -->|servește| Proof["Octeți HTTPS"]
 ```
 
 <details>

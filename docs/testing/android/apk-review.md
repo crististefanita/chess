@@ -7,12 +7,12 @@ Android și Web derivă categoriile mutărilor, precizia, comparația jucător�
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Save["Partidă salvată"] -->|validează| Pair{"Lipsesc perechi?"}
-    Pair -->|da| Search["Compară rădăcini"]
-    Search -->|salvează| Journal["Pereche exactă"]
-    Journal -->|afișează| Progress["Progres"]
-    Progress -->|următorul pas| Pair
-    Pair -->|nu| Archive["Analiză arhivată"]
+    accTitle: Reluarea analizei exacte Stockfish
+    accDescr: Colectorul reia de la prima pereche lipsă, salvează fiecare pereche completă și construiește arhiva din observațiile restaurate.
+    Save["Partidă"] -->|reluare| Pair{"Lipsesc?"}
+    Pair -->|scrie| Journal["Pereche"]
+    Journal -->|pas nou| Pair
+    Pair -->|gata| Archive["Arhivă"]
 ```
 
 <details>
@@ -47,27 +47,49 @@ Colectorul Android din fundal, analiza partidei în curs și cea finală foloses
 
 ## Verificări țintite
 
-| Strat | Punct de intrare | Dovezi |
-|---|---|---|
-| Componente | Persistența analizei | Prefix întrerupt, restaurare independentă de proces, sufix lipsă, agregare, ramură, furnizor/corupere, scriere refuzată, worker depășit și adâncime comună |
-| Componente | `ReviewControlsLayoutTest` și testele existente de geometrie/sesiune/istoric/grafic | Ferestre înguste/late, text mărit măsurat, ținte, cursor și model comun |
-| Componente | `AndroidStockfishCoachingTest` · `AndroidReviewParityEvidenceTest` | Rutare către motorul extern și refuzul dovezilor native lipsă sau eșuate. |
-| Guvernanță | `GameReviewGovernanceTest` | Limitele politicii și ale surselor de analiză. |
-| Sanity nativ | `BoardSanity`, fazele `stockfish-review-collect` și `stockfish-review-resume` | Lite împachetat, prefix durabil, restart real, numai căutările lipsă, arhivă și cadrul randat original |
+- **Persistență.** `StockfishReviewPersistenceComponentTest` verifică întreruperea, sufixul lipsă, agregarea finală, ramificarea, refuzul furnizorului sau datelor corupte, eșecul scrierii, workerii depășiți și adâncimea comună.
+- **Geometrie și navigare.** `ReviewControlsLayoutTest` și testele de sesiune, istoric și grafic acoperă dimensiunea ferestrei, textul mărit, țintele de apăsare, cursorul și modelul comun.
+- **Furnizor și recepții.** `AndroidStockfishCoachingTest` verifică rutarea către motorul extern. `AndroidReviewParityEvidenceTest` respinge dovezile native lipsă sau eșuate. `GameReviewGovernanceTest` verifică politica și limitele codului de producție.
+- **Persistență pe APK-ul instalat.** `BoardSanity` colectează `stockfish-review-collect` și `stockfish-review-resume`. Păstrați prefixul durabil, repornirea reală, doar căutările lipsă, redeschiderea din arhivă și cadrul randat original.
 
-Verificările de persistență rulează prin `StockfishReviewPersistenceComponentTest`.
-
-Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity`. Rezervați emulatorul comun. Rulați colectarea, opriți forțat acea aplicație și rulați reluarea cu același ID. Păstrați JSON-urile originale, logurile instrumentării, identitatea APK și captura. Restaurați fontul/setările și eliberați rezervarea în `finally`; nu goliți și nu dezinstalați aplicația principală pentru a forța succesul.
+Fazele `stockfish-review-*` folosesc un ID nou și preferințe izolate în aplicația `.sanity`. Rezervați emulatorul comun, rulați colectarea, opriți forțat acea aplicație și rulați reluarea cu același ID. Păstrați JSON-urile originale, logurile instrumentării, identitatea APK-ului și captura. Restaurați fontul și setările și eliberați rezervarea în `finally`. Tratați această probă de persistență separat de calificarea semnată de mai jos.
 
 `AndroidReviewParityPublication` importă intrările originale în ATF Extent. Respinge aserțiuni native lipsă/eșuate, fișiere substituite, același proces, istoric schimbat și scoruri fără liniile UCI originale. Raportul include aserțiunile, manifestul, recepțiile/UCI integral și captura; originalele rămân externe pentru replay și controlul integrității.
 
 ## Calificarea Android a analizei partidei
 
-1. Pentru o probă de dezvoltare, construiți varianta `sanity` și rulați `scripts/run-android-sanity.ps1 -GameReviewOnly`. Pentru pachetul semnat folosiți `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. Dacă diff-ul afectează și fluxurile de bază, folosiți `-IncludeGameReview` și preluați recepția din subdirectorul `game-review`.
-2. Folosiți partida arhivată din datele de test și selectați doar mutările necesare. Verificați afișarea pe tot ecranul, tabla fixă, evaluările și adâncimea din **De ce?**, revenirea la mutarea și porțiunea vizibilă din istoric la **Înapoi**, anularea, restartul de proces și o continuare separată cu arhiva intactă.
-3. Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați fazele native și capturile împreună. Extent verifică ID-ul comun, PID-urile distincte la reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
+Pentru dezvoltare, construiți varianta `sanity` și rulați `scripts/run-android-sanity.ps1 -GameReviewOnly`. Pe un dispozitiv curat și rezervat, calificați pachetul semnat cu `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. Dacă diff-ul afectează și fluxurile de bază, folosiți `-IncludeGameReview` și luați recepția din `game-review/`.
 
-Folosiți același candidat și același ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cele trei faze ale analizei partidei pe Android
+    accDescr: Scriptul resetează datele de test după analiza de bază, oprește forțat procesul din faza De ce și reia în alt proces.
+    Base["Analiză · 23"] -->|reset| Why["De ce? · 5"]
+    Why -->|oprire| Restore["Reluare · 2"]
+```
+
+<details>
+<summary><strong>Legendă — ce se păstrează la repornirea procesului</strong></summary>
+
+- `game-review` verifică spațiul de analiză, comenzile și redeschiderea din arhivă.
+- `game-review-why` verifică ambele scoruri și adâncimea când e cazul, restabilește porțiunea vizibilă din istoric la Înapoi, parcurge ambele ramuri și salvează varianta jucată deschisă.
+- `game-review-why-restore` redeschide acea variantă cu alt PID. Confirmarea creează o partidă separată și păstrează arhiva.
+
+</details>
+
+<details>
+<summary><strong>Referințe — script, instrumentare și calificare</strong></summary>
+
+- [Scriptul sanity](../../../scripts/run-android-sanity.ps1)
+- [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
+- [NativeQualification](../../../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
+
+</details>
+
+Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați împreună cele trei recepții originale, metadatele execuției și capturile. Publicatorul verifică ID-ul rulării, schimbarea PID-ului între De ce și reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
+
+Folosiți același candidat și ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). [Rapoartele 0.18.3](../../../release/0.18.3/reports/README.md) consemnează toate cele 30 de aserțiuni pe API 28. Dovezile publicate ulterior se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
 
 ## Observația istorică din sanity
 

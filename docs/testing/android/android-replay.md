@@ -9,10 +9,8 @@ Instrumentarea Android verifică dimensiunea tablei sursă, accesul la comenzi �
 flowchart LR
     accTitle: Verificarea redării de la sursă la raport
     accDescr: Fixture-ul verifică geometria sursei și cursorul. Proba de platformă păstrează rezultatul observat pentru Extent.
-    Source["Tablă măsurată"] -->|deschide| Replay["Redare și cursor"]
-    Replay -->|intră în| Probe["Probă pe dispozitiv"]
-    Probe -->|înregistrează| Receipt["Recepție și capturi"]
-    Receipt -->|leagă de rulare| Extent["Extent"]
+    Source["Tablă"] -->|redare| Probe["Captură"]
+    Probe -->|import| Extent["Extent"]
 ```
 
 <details>
@@ -32,12 +30,14 @@ flowchart LR
 
 </details>
 
-| Verificare | Observație | Domeniu |
-|---|---|---|
-| Componente JVM | Geometrie, alegerea unei ramuri legale și restaurarea cursorului pe poziții fixe | `ReplayBoardLayoutTest` și `ReplayCheckpointTest` |
-| APK semnat compact | Teoria deschiderilor și ambele variante **De ce?** în portret, în RO și EN | [Proba compactă de release](#proba-compactă-de-release) |
-| Dimensiunea sursei și text mărit | Tabla sursă pe trei profiluri. Proba semnată observă fiecare orientare aleasă. | [Dimensiunea sursei și textul mărit](#dimensiunea-sursei-și-textul-mărit) |
-| Rotație cu dialogul deschis | Recrearea activității cu varianta și cursorul vizibile | [Rotația în timpul redării](#rotația-în-timpul-redării) |
+| Verificare | Ce observați |
+|---|---|
+| Componente JVM | Geometria, alegerea ramurii legale și restaurarea cursorului pe poziții fixe. |
+| [APK semnat compact](#proba-compactă-de-release) | Teoria deschiderilor și ambele variante **De ce?** în portret, RO și EN. |
+| [Dimensiunea sursei și text mărit](#dimensiunea-sursei-și-textul-mărit) | Tabla sursă pe trei profiluri. Proba semnată observă fiecare orientare aleasă. |
+| [Rotație cu redarea deschisă](#rotația-în-timpul-redării) | Recrearea activității cu varianta selectată și cursorul vizibile. |
+
+Folosiți `ReplayBoardLayoutTest` și `ReplayCheckpointTest` pentru verificările JVM.
 
 La publicare, [politica domeniilor UI](ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../../release/README.md#ediția-publicată) indică raportul arhivat.
 

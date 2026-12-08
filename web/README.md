@@ -35,11 +35,9 @@ fiecărei platforme.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Core["Java și YAML"] -->|împachetează| Native["Android APK"]
-    Core -->|compilează| Bundle["Pachet TeaVM"]
-    Bundle -->|încarcă workerul| Browser["Web UI"]
-    Native -->|persistă| Prefs["SharedPreferences"]
-    Browser -->|persistă| Local["localStorage"]
+    Core["Java + YAML"] -->|Gradle| Native["APK"]
+    Core -->|TeaVM| Browser["Worker"]
+    Browser -->|deservește| UI["Web UI"]
 ```
 
 <details>

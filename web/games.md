@@ -21,11 +21,8 @@ De la meniul principal la partida cu AI sau locală, acest ghid urmărește come
 flowchart LR
     accTitle: Joacă și salvează tura AI
     accDescr: După salvarea mutării, browserul poate programa replica. Verificarea reviziei și salvarea preced afișarea replicii.
-    Move["Mutare legală"] -->|salvează| State["Checkpoint"]
-    State -->|programează| Wait["Pauză 650 ms"]
-    Wait -->|cere replica| Search["Motor adversar"]
-    Search -->|propune| Validate["Verificare tură"]
-    Validate -->|salvează| Reply["Replică afișată"]
+    Move["Mutare"] -->|salvare| State["Checkpoint"]
+    State -->|650 ms| Reply["Replică AI"]
 ```
 
 <details>
@@ -89,11 +86,10 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bund
 flowchart LR
     accTitle: Salvează mutarea și reia checkpointul
     accDescr: Biblioteca locală separă jocul activ de rezultat. La redeschidere, workerul reface poziția din checkpoint.
-    Engine["Stare validată"] -->|scrie| Store["Bibliotecă locală"]
-    Store -->|ține active| Active["Partide salvate"]
-    Store -->|ține rezultate| Archive["Partide încheiate"]
+    Store["Registru"] -->|active| Active["Salvate"]
+    Store -->|încheiate| Archive["Rezultate"]
     Active -->|încarcă| Restore["Checkpoint"]
-    Archive -->|deschide| History["Istoric arhivat"]
+    Archive -->|deschide| History["Istoric"]
 ```
 
 <details>
@@ -118,10 +114,9 @@ flowchart LR
 flowchart LR
     accTitle: Continuă jocul de la o semimutare aleasă
     accDescr: Confirmarea păstrează prefixul de mutări și îl scrie în slotul curent sau într-un slot separat când sursa este arhivă.
-    Board["Istoric pe tablă"] -->|selectează| Ply["Semimutare"]
-    Ply -->|confirmă| Route["Originea partidei"]
-    Route -->|activă| Same["Slot curent"]
-    Route -->|arhivată| New["Slot separat"]
+    Ply["Semimutare"] -->|confirmă| Route["Sursă"]
+    Route -->|activă| Same["Același slot"]
+    Route -->|arhivată| New["Slot nou"]
 ```
 
 <details>

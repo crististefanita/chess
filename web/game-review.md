@@ -13,13 +13,9 @@ Deschide Analiza partidei prin HTTPS sau pe `localhost` pentru Web Crypto și SH
 flowchart LR
     accTitle: Compară mutarea jucată cu recomandarea
     accDescr: Aceeași poziție și același istoric leagă ambele rezultate. Perechea validată intră în jurnal înainte să fie publicat progresul.
-    History["Istoric exact"] -->|deschide| Free["Căutare liberă"]
-    Free -->|fixează mutarea| Played["Mutare jucată"]
-    Free -->|oferă scor| Depth["Adâncime comună"]
-    Played -->|oferă scor| Depth
-    Depth -->|validează| Pair["Pereche exactă"]
-    Pair -->|salvează| Work["Jurnal Lite"]
-    Work -->|alimentează| Report["Raport"]
+    Free["Căutare liberă"] -->|adâncime comună| Pair["Pereche"]
+    Played["Mutare jucată"] -->|adâncime comună| Pair
+    Pair -->|scrie| Work["Jurnal"]
 ```
 
 <details>
@@ -85,11 +81,9 @@ Lista și APK-ul folosesc aceleași culori. **Strălucită**, **Excelentă tacti
 flowchart LR
     accTitle: Salvează raportul și reia exact poziția
     accDescr: Jurnalul alimentează primul raport. Redeschiderea verifică identitatea raportului și restaurează marcajul din arhivă.
-    Work["Jurnal Lite"] -->|completează| Save["Raport complet"]
-    Save -->|atașează| Archive["Intrare arhivă"]
-    Bookmark["Marcaj"] -->|actualizează| Archive
-    Open["Redeschidere"] -->|verifică| Archive
-    Archive -->|restaurează| View["Poziție și linie"]
+    Work["Jurnal"] -->|raport| Archive["Arhivă"]
+    Bookmark["Marcaj"] -->|salvează| Archive
+    Archive -->|reluare| View["Poziție"]
 ```
 
 <details>
@@ -129,10 +123,8 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dche
 flowchart LR
     accTitle: Continuă din istoricul arhivat într-o partidă nouă
     accDescr: Motorul verifică semimutarea și slotul de joc. Intrarea arhivată păstrează raportul și marcajul.
-    History["Istoric jucat"] -->|selectează| Ply["Semimutare"]
-    Ply -->|cere confirmare| Slot["Verificare slot"]
+    History["Arhivă"] -->|alege pas| Slot["Verifică slot"]
     Slot -->|creează| Match["Partidă nouă"]
-    History -->|păstrează| Archive["Arhivă originală"]
 ```
 
 <details>

@@ -13,9 +13,8 @@ Folosiți emulatorul pentru observațiile care cer Android. Porniți dintr-un ch
 flowchart LR
     accTitle: Cum ajunge dovada board sanity în Extent
     accDescr: Instrumentarea produce recepțiile fazelor. Publicatorul verifică identitatea rulării și raportează verdictul.
-    APK["APK candidat"] -->|rulează pe| Device["Dispozitiv rezervat"]
-    Device -->|consemnează| Receipt["Recepții pe faze"]
-    Receipt -->|alimentează| Report["Raport Extent"]
+    Device["Sanity"] -->|scrie| Receipt["Recepție"]
+    Receipt -->|import| Report["Extent"]
 ```
 
 <details>
@@ -44,7 +43,8 @@ flowchart LR
 | Analiza partidei instalate, cu repornire reală | `-AnalysisOnly` |
 | Analiza compactă în ambele limbi | `-AnalysisOnly -CompactMatchAnalysisOnly` |
 | Sanity complet al tablei, cu raport Extent propriu | Rulați fără selector de fază. |
-| Redare compactă sau analiza partidei la promovare | [Domeniile dovezilor UI](ui-promotion.md#selectori-și-recepții-android) |
+| Analiza partidei cu repornire reală | [`-GameReviewOnly` și cele trei recepții](apk-review.md#calificarea-android-a-analizei-partidei) |
+| Redare compactă și dovezi UI suplimentare | [Domeniile dovezilor UI](ui-promotion.md#selectori-și-recepții-android) |
 
 <details>
 <summary><strong>Construiți APK-urile și rulați pe dispozitivul rezervat</strong></summary>

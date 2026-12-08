@@ -24,19 +24,15 @@ Păstrează un responsabil funcțional pentru fiecare fișier. Ține fixture-uri
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Selecția testelor Web și dovezile
-    accDescr: Verificările JVM selectate pot importa aserțiuni Node în Extent. LangGraph revizuiește separat recepțiile JVM originale.
-    D["Diff Git"] -->|selectează| R["Plan RAG"]
-    R -->|indică| T["Selector JVM"]
-    N["TAP Node"] -->|intră în wrapper| T
-    T -->|înregistrează| E["Extent"]
-    T -->|produce| X["XML Surefire"]
-    R -->|leagă| L["LangGraph"]
-    X -->|furnizează| L
+    accTitle: Importul aserțiunilor Node în dovezile testelor JVM
+    accDescr: Wrapperul testului selectat citește TAP din Node. Extent păstrează valorile aserțiunilor, iar Surefire păstrează recepția JVM.
+    Node["TAP"] -->|intră în| JVM["Wrapper"]
+    JVM -->|scrie| Extent["Extent"]
+    JVM -->|produce| XML["XML"]
 ```
 
 <details>
-<summary><strong>Legendă · Execuția testelor și revizuirea recepțiilor</strong></summary>
+<summary><strong>Legendă — importul aserțiunilor și revizuirea recepțiilor</strong></summary>
 
 - RAG indică `WebTestPackagesGovernanceTest` pentru căile de teste Web. Stockfish și Pages au și propriile verificări de componentă.
 - Wrapperul JVM importă în Extent valorile originale ale aserțiunilor Node. Testele workerului folosesc buildul TeaVM. Randarea are o probă proprie.

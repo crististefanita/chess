@@ -15,12 +15,9 @@ Săgețile tastaturii parcurg celulele în ordinea afișată. SVG-ul din Studiu 
 flowchart LR
     accTitle: Rezolvă problema și păstrează progresul
     accDescr: Mutarea este verificată pe linia problemei. Salvarea păstrează etapa și permite reluarea înainte de final.
-    Catalog["Capitol ales"] -->|deschide| Position["Poziție"]
-    Position -->|oferă| Hint["Piesă sau destinație"]
-    Position -->|verifică| Move["Mutare jucată"]
-    Move -->|salvează etapa| Progress["Progres local"]
+    Position["Problemă"] -->|mutare| Progress["Progres"]
     Progress -->|reluare| Position
-    Progress -->|după rezolvare| Next["Următoarea"]
+    Progress -->|rezolvată| Next["Următoarea"]
 ```
 
 <details>
@@ -46,10 +43,8 @@ flowchart LR
 flowchart LR
     accTitle: Exersează lecția și explorează o recomandare
     accDescr: Lecția își salvează cursorul. Analiza poziției afișate furnizează evaluarea și liniile care pot fi redate separat.
-    Lesson["Lecție"] -->|joacă| Move["Mutare și răspuns"]
-    Move -->|salvează| Cursor["Cursorul lecției"]
-    Cursor -->|cere analiză| Result["Evaluare și linii"]
-    Result -->|deschide| Replay["Redare separată"]
+    Lesson["Lecție"] -->|salvează| Cursor["Cursor"]
+    Cursor -->|analiză| Replay["Redare"]
     Replay -->|revine| Cursor
 ```
 
@@ -76,13 +71,11 @@ flowchart LR
 flowchart LR
     accTitle: Ramifică studiul și revino la poziția aleasă
     accDescr: Cursorul pornește analiza poziției, deschide raportul cu revenire în studiu sau rezervă un slot pentru o partidă.
-    Start["Studiu sau partidă"] -->|deschide| Line["Linie de studiu"]
-    Line -->|selectează| Cursor["Semimutare"]
-    Cursor -->|ramifică| Line
-    Cursor -->|cere evaluare| Score["Bară și indicii"]
-    Cursor -->|deschide| Review["Analiza partidei"]
+    Cursor["Semimutare"] -->|ramifică| Line["Linie"]
+    Cursor -->|evaluare| Score["Indicii"]
+    Cursor -->|deschide| Review["Analiză"]
     Review -->|revine| Cursor
-    Cursor -->|continuă| Save["Partidă salvată"]
+    Cursor -->|continuă| Save["Partidă nouă"]
 ```
 
 <details>
