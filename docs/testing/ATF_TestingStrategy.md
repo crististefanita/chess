@@ -12,19 +12,19 @@ Choose the smallest check that can observe the behavior at risk. Add a platform 
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: From change to evidence
-    accDescr: A change selects a JVM component or a platform probe. Each produces evidence for Extent.
+    accDescr: A change leads to a JVM check or a platform probe. Each produces evidence specific to its runner.
     Change["Change"] -->|selects| JVM["JVM check"]
     Change -->|needs UI| Platform["Platform probe"]
-    JVM -->|records| Extent["Extent"]
-    Platform -->|supplies| Extent
+    JVM -->|records| Evidence["Original evidence"]
+    Platform -->|produces| Evidence
 ```
 
 <details>
 <summary><strong>Legend — what each route observes</strong></summary>
 
 - **JVM check** exercises a rule, state transition or adapter with controlled inputs.
-- **Platform probe** observes real Android or Web behavior. Extent imports the original receipt.
-- **Extent** shows the measured comparisons. Qualification reviews their source and scope.
+- **Platform probe** observes real Android or Web behavior. Android can produce a receipt for later import. Playwright writes its own browser report.
+- **Original evidence** connects the observation to the run, inputs and boundary. Qualification checks its provenance and scope.
 
 </details>
 
@@ -49,6 +49,8 @@ Use a fixed position, one state transition or a controlled adapter input. Reserv
 | Governance | Source/run identity, document parity and invalid receipts | The reviewed rule and the rejected counterexample. [Git baseline](#test-changes-against-a-git-baseline) |
 | E2E or platform sanity | Packaging, real restart, rendering and accessibility | An original receipt and the matching capture. [UI qualification](android/ui-promotion.md) |
 | Benchmark | Transfer, paired Elo and timing | Fixed budget, independent reference and measured scope. [A/B and Elo](hard-ab-elo.md) |
+
+The Android coaching component runs through Maven/JUnit, while the installed-app analysis runs through instrumentation. The Web Stockfish E2E serves the prepared bundle on loopback. Compare the [runner and evidence guide](../../atf-tests/ATF_TestingGuide.md#test-matrix) before choosing a platform probe.
 
 For native E2E, identify the installed APK and device profile. For Web, record the browser and the served build. Keep the original receipts and only the captures needed for the claim. [Published evidence](../../release/README.md#published-release)
 

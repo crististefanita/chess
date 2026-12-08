@@ -42,7 +42,40 @@ flowchart LR
 | Review how LangGraph checks JVM evidence | [LangGraph review](#langgraph-review) |
 | Review a change to this page | [Matrix governance](#matrix-governance) |
 
-<a id="module--test-level"></a>
+✅ marks an offline JVM check for the owner. Named cells identify checks selected explicitly. A dash means the matrix has no representative selector at that level.
+
+<!-- chess-coverage-summary -->
+| Owner | Unit | Component | Integration | E2E | Boundary exercised |
+|---|:---:|:---:|:---:|:---:|---|
+| [`android`](../android/README.md) | — | — | — | — | Gradle root delegates to the application. |
+| [`android/app`](../android/app/README.md) | — | ✅ | — | [Device](#executors-and-evidence) | JVM coaching presentation and native analysis in the installed app. |
+| [`atf-tests`](README.md) | — | ✅ | [Receipt](#executors-and-evidence) | — | Offline product contracts and import of original Android board sanity evidence. |
+| [`chess-core`](../chess-core/README.md) | — | ✅ | — | — | Match history retains castling and en passant when replayed. |
+| [`release-tools`](../release-tools/README.md) | — | ✅ | [PowerShell](#executors-and-evidence) | — | RAG plan preparation and Maven workspace arguments. |
+| [`web`](../web/README.md) | [Node.js](#executors-and-evidence) | ✅ | [Worker](#executors-and-evidence) | [Playwright](#executors-and-evidence) | Line navigation, Web shell, packaged worker, and the Stockfish hint, review and reload journey. |
+<!-- /chess-coverage-summary -->
+
+The marks show which boundary this map can select. For execution results, check the selected test’s original report or receipt. Read the [ATF-J8 matrix](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md) for the presentation convention.
+
+### Exact selectors
+
+`chess-core` runs through Maven’s `atf-tests` module. Select a JUnit class or method with `-Dtest`. Run the listed Node.js and PowerShell commands from the project root.
+
+<details>
+<summary><strong>Show the full executable matrix</strong></summary>
+
+<!-- chess-test-matrix -->
+| Module | Unit | Component | Integration | E2E | Sources and evidence |
+|---|---|---|---|---|---|
+| `android` | — | — | — | — | [Sources and evidence](../android/README.md) |
+| `android/app` | — | `AndroidStockfishCoachingTest` | — | `./scripts/run-android-sanity.ps1 -AnalysisOnly` | [Sources and evidence](../android/app/README.md) |
+| `atf-tests` | — | `ChessComponentSuite` | `AndroidSanityPublication#publishBoardSanity` | — | [Sources and evidence](README.md) |
+| `chess-core` | — | `ChessMatchTest#historyPreservesCastlingAndEnPassant` | — | — | [Sources and evidence](../chess-core/README.md) |
+| `release-tools` | — | `RagPlanPreparationTest` | `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot` | — | [Sources and evidence](../release-tools/README.md) |
+| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Sources and evidence](../web/README.md) |
+<!-- /chess-test-matrix -->
+
+</details>
 
 ## Detailed module × test level matrix
 

@@ -23,7 +23,7 @@ The [Testing strategy](ATF_TestingStrategy.md) owns level selection, acceptance 
 ### Guide groups
 
 - [Testing guide](../../atf-tests/ATF_TestingGuide.md) · choose a runner and locate its evidence.
-- [Executable selectors by module](../../atf-tests/test-matrix.md) · choose the exact command and evidence source.
+- [Executable selectors by module](../../atf-tests/test-matrix.md) · scan the ✅ coverage map, then open the exact selectors.
 - [Android verification](android/README.md) owns native replay, final review and upgrade procedures.
 - [Engine verification and studies](engine/README.md) links current Hard evidence, calibration, search experiments and puzzle curation.
 - [UI qualification](android/ui-promotion.md) and [documentation lifecycle](documentation-lifecycle.md) own admission and evidence retention.
