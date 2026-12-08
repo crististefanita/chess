@@ -183,7 +183,46 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.
 
 ## Keyboard navigation in Game Review
 
-Tab reaches the board, controls, graph and selected row. Graph arrows keep focus on the graph and update the board and list. In the list, **Up**, **Down**, **Home** and **End** focus the resulting row. **Why?** opens replay with focus on **Back**, which restores focus to the trigger and retains the report position.
+Tab reaches the board, controls, graph and selected history row. Focus and announcements follow the intent of the action after the worker responds.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Apply a review command before routing focus and feedback
+    accDescr: The worker checks the expected revision. The UI applies the accepted state and routes feedback only when the user's focus remains current.
+    Input["Review command"] -->|expected rev| Version{"Worker outcome"}
+    Version -->|stale| Recover["Recovery path"]
+    Version -->|applied| State["Apply and render"]
+    State -->|focus unchanged| Focus["Choose focus"]
+    Focus -->|by action| Output["One feedback path"]
+    State -->|focus moved| Preserve["Keep user focus"]
+```
+
+<details>
+<summary><strong>Legend — revision, focus and speech source</strong></summary>
+
+- A stale command has a separate recovery path. Archived and imported reviews restore their durable state. A study review reports the failure and keeps its current visit.
+- The controller skips hidden or disabled focus candidates. If the user moved focus during the command, it leaves the new focus alone. It routes announcements only after an applied action and while the document has focus.
+- The report scrolls only far enough to reveal the relevant control. The graph updates the same selected ply on the board and in history. Opening and closing **Why?** retain the report position.
+
+</details>
+
+<details>
+<summary><strong>References — focus policy, announcements and checks</strong></summary>
+
+- [Review controller](src/main/web/game-review.mjs) · [Focus candidates](src/main/web/review-focus.mjs) · [Announcement routing](src/main/web/review-announcement.mjs)
+- [Keyboard and focus tests](tests/review/accessibility/review-focus.test.mjs) · [ChessWebReviewAccessibilityTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java)
+
+</details>
+
+| Action | Preferred focus | Announcement source |
+|---|---|---|
+| Graph slider arrows, Home, End or Page Up and Down | Graph slider | Updated control value with selected position, move and White's score when available. |
+| History arrows Up or Down, Home or End | Selected history row | Row focus with move and position. |
+| Open **Why?** or use **Back** | **Back** on open, **Why?** on return | Focus on the expected control. |
+| Toolbar actions | Trigger or an available neighboring control | Status message. |
+
+Graph, history and explanation actions fall back to status when the preferred announcement target is unavailable.
 
 Node components publish the focus contracts to Extent. The Edge probe uses 1.3× text and the same four-ply mate position as APK qualification. For the public destination, use `-Dchess.web.focus.public=true`. [Test strategy](../docs/testing/README.md#saved-games-archive-and-continuation)
 
@@ -204,7 +243,7 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.
 
 ## Screen readers in Game Review
 
-The graph exposes the position, recorded move and White's score. The current row announces the move and position. `ChessWebReviewAccessibilityTest` checks the EN/RO projection and a single announcement source per action through control value, focus or the status region.
+`ChessWebReviewAccessibilityTest` checks EN/RO text and the announcement routes in the [keyboard section](#keyboard-navigation-in-game-review).
 
 The Edge probe reuses the keyboard fixture and retains values and focus from the accessibility tree. For the public destination, use `-Dchess.web.accessibility.public=true`. For a speech check, separately record the reader, language and messages sent to the synthesizer. [Test strategy](../docs/testing/README.md#talkback-probe)
 

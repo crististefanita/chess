@@ -11,18 +11,22 @@ Use an emulator for observations that require Android. Start from a dedicated ch
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: How board sanity evidence reaches Extent
-    accDescr: The instrumentation produces phase receipts. The publisher checks their run identity and reports the verdict.
-    Device["Sanity"] -->|records| Receipt["Receipt"]
-    Receipt -->|import| Report["Extent"]
+    accTitle: Follow the five native board sanity phases
+    accDescr: Restore puzzle progress after a force-stop, reset the test package for the match and observe the pending and settled AI reply in separate processes.
+    Prepare["prepare"] -->|force-stop| Restore["restore"]
+    Restore -->|reset test data| Match["match-prepare"]
+    Match -->|force-stop| Resume["match-restore"]
+    Resume -->|force-stop| Settled["match-settled"]
+    Settled -->|check 5 receipts| Report["Extent verdict"]
 ```
 
 <details>
-<summary><strong>Legend — installed app and evidence</strong></summary>
+<summary><strong>Legend — two fixtures, five processes and one report</strong></summary>
 
-- The sanity APK has application ID `ro.atf.chess.android.sanity`. The signed distribution uses `ro.atf.chess.android` and requires the exact source SHA.
-- The board runner records `prepare`, `restore`, `match-prepare`, `match-restore` and `match-settled`. The publisher checks one run ID, distinct PIDs and the expected captures.
-- Test the Android adapter itself with `AndroidStockfishCoachingTest` in Maven/JUnit. Instrumentation provides the evidence for the real device and process lifecycle.
+- **Puzzle fixture.** `prepare` saves progress with a defense pending. `restore` reopens after force-stop, resumes pending work and checks the saved chapter progress. After a successful restore, the launcher force-stops and clears the test package for the match fixture.
+- **Match fixture.** `match-prepare` commits the human move before the AI reply. `match-restore` verifies exactly one reply and inspects history. `match-settled` opens after another force-stop and checks that the saved reply is not played a second time.
+- **Admission.** Each phase must pass before the runner advances. The publisher reads the original rows and captures, checks the expected run ID, requires five distinct PIDs and records a failing verdict for incomplete evidence.
+- **Build.** Development uses `ro.atf.chess.android.sanity`. A signed run uses `ro.atf.chess.android` with the reviewed source SHA. `AndroidStockfishCoachingTest` covers adapter routing without Android instrumentation.
 
 </details>
 
@@ -30,7 +34,7 @@ flowchart LR
 <summary><strong>References — build, runner and publisher</strong></summary>
 
 - [App build](../../../android/app/build.gradle)
-- [Sanity launcher](../../../scripts/run-android-sanity.ps1)
+- [Sanity launcher](../../../scripts/run-android-sanity.ps1) · [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
 - [Receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
 - [Offline receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java)
 

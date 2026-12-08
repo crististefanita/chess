@@ -60,34 +60,39 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Publish a qualified Web tree
-    accDescr: The request pins the static tree. Pages validates the upload and serves the qualified bytes.
-    Request["Request"] -->|pins tree| Deploy["Pages"]
-    Deploy -->|serves| Proof["HTTPS bytes"]
+    accTitle: Trace a Pages publication from Git tree to verified bytes
+    accDescr: Verify the requested static tree, upload its extracted files, bind the upload to the current run and check served bytes after deployment.
+    Request["Commit + tree digest"] -->|verify tree| Site["Verified archive"]
+    Site -->|upload| Artifact["Exact artifact ID"]
+    Artifact -->|bind to run| Deploy["Pages deployment"]
+    Deploy -->|succeed| Url["Published URL"]
+    Deploy -->|fail or timeout| Cancel["Attempt cancellation"]
+    Url -->|compare HTTPS| Verify["Delivery evidence"]
 ```
 
 <details>
-<summary><strong>Legend — artifact and delivery identity</strong></summary>
+<summary><strong>Legend — what each identity proves</strong></summary>
 
-- The request pins the static commit and tree digest. A push to `main` and manual dispatch use the same policy.
-- Deploy checks the exact artifact ID, name, expiry and workflow run before using Pages OIDC.
-- Retain the source revision, static commit, runtime hash and Extent receipts. APK evidence follows its own release gate.
+- **Request.** A change to `web/publication.request` on `main` and manual dispatch on `main` feed the same verification. The job checks the exact static commit and tree digest, admits ordinary file modes, and checks for `index.html` and the `runtime` directory before uploading the extracted archive.
+- **Upload and deploy.** Use the artifact ID emitted by the upload. The deploy step checks that exact ID, name, expiry and workflow run before requesting Pages OIDC. The static commit identifies content. The workflow SHA identifies the deployment source.
+- **Delivery.** The job emits the URL on `succeed`. Once a deployment ID exists, a failed status read, terminal failure, missing URL or timeout triggers a cancellation attempt. Independently compare HTTPS bytes and preserve the source revision, static commit, runtime hash and Extent receipts. The APK has its own release evidence.
 
 </details>
 
 <details>
 <summary><strong>References — deployment policy and release</strong></summary>
 
-- [Pages workflow](../.github/workflows/chess-pages.yml) · [Deploy policy](scripts/deploy-pages.mjs) · [Workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java)
+- [Pages workflow](../.github/workflows/chess-pages.yml) · [Request validator](scripts/validate-publication-request.mjs) · [Deploy policy](scripts/deploy-pages.mjs)
+- [Workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Deployment policy tests](tests/publication/pages-deployment.test.mjs)
 - [Web upgrade checks](verification.md#updating-the-web-bundle) · [Release process](../docs/release/README.md) · [Published APK](../release/README.md)
 
 </details>
 
-| Gate | Check |
+| When | Evidence to keep |
 | --- | --- |
-| Qualified bundle | Build in an external worktree. Retain older `runtime/<SHA-256>/` directories and legacy root URLs byte for byte. Commit the new runtime, `index.html`, `.nojekyll` and generated `.gitattributes` together. Check staged blobs. The `* -text` rule preserves their bytes. |
-| Pages request | Record the static commit and `manifest_sha256` in [publication.request](publication.request). Use the exact upload and deployment identities. |
-| Served bundle | Compare HTTPS bytes independently of cache. From the README game link, verify normal reload with cache, checkpoint resumption and offline play after first load. |
+| Before upload | Build in an external worktree. Retain older `runtime/<SHA-256>/` directories and legacy root URLs byte for byte. Commit the new runtime, `index.html`, `.nojekyll` and generated `.gitattributes` together. Check staged blobs. The `* -text` rule preserves their bytes. |
+| During workflow | Record the static commit and `manifest_sha256` in [publication.request](publication.request). Keep the exact upload and deployment identities. |
+| After deployment | Compare HTTPS bytes independently of cache. From the README game link, verify normal reload with cache, checkpoint resumption and offline play after first load. |
 
 <details>
 <summary><strong>Tree digest, retention and recovery</strong></summary>

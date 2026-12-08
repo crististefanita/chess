@@ -156,25 +156,43 @@ qualify a signed APK. [Signing identity](../../release/README.md#qualification-a
 
 ## Rotation while replay is open
 
-Use the signed build with `-Distribution -ReplayRotationOnly -SourceCommit <sha>`.
-The compact EN/RO probe rotates each already open surface 0° → 90° → 0°,
-requiring a different resumed Activity at each turn. It checks the revealed
-AI suggestion, the selected calculated/theory branch, every branch cursor,
-the mating ply, the historical source board and unchanged stored game.
-Back returns to the recreated source window. Geometry is measured again from
-that source in the new orientation; its old portrait pixel size is not reused.
+Use the signed build with `-Distribution -ReplayRotationOnly -SourceCommit <sha>`. The compact EN/RO probe rotates each already open surface 0° → 90° → 0° and observes a different resumed Activity at each turn.
 
-Publish separately with `AndroidSanityPublication#publishOpenReplayRotationSanity`,
-`-Dchess.android.receipt=<run>` and a fresh `-Dchess.extent=<report>`.
-Admission requires 32 native checks per locale, eight ordered recreation
-markers per process, the measured 1.3 font/profile, matching signed APK bytes
-and sixteen distinct embedded captures across EN/RO. Component negatives reject
-missing steps, substituted assertions, duplicate rotations and another profile.
-This probe does not certify process death or TalkBack focus/speech.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Restore an open replay after Activity recreation
+    accDescr: Capture UI state before suspending. Rebuild the source in the new Activity, then restore only matching replay state.
+    Open["Open replay"] -->|save UI state| Saved["ReplayCheckpoint"]
+    Saved -->|recreate| Source["Rebuild source"]
+    Source -->|check identity| Same{"Replay matches?"}
+    Same -->|yes| Replay["Restore selection"]
+    Same -->|no| Ignore["Skip old replay"]
+    Replay -->|Back| Return["Recreated source"]
+```
 
-The small versioned `ReplayCheckpoint` contains source identity, ordered UCI
-lines, selected suggestion/branch and independent cursors. The Activity saves
-it before pause cancels the worker, and recomputes the source analysis after
-recreation. Restoration requires the exact source and all line signatures;
-a changed position, continuation or mode rejects stale state. No Activity,
-Dialog or worker is retained, and restoring never plays on the saved game.
+<details>
+<summary><strong>Legend — saved identity and fresh views</strong></summary>
+
+- The checkpoint carries source identity, mode, ordered UCI lines, revealed offer, selected branch and an independent cursor per line. Suspension snapshots the state before cancelling analysis. The new Activity recreates views and work from saved data.
+- For a calculated or theory replay, the source is analyzed again and the revealed move and offer must match. The dialog also checks replay kind and all ordered line signatures. A mating replay rebuilds the authored payoff and checks its source, kind and line.
+- The accepted snapshot restores selection and cursors. The reopened replay measures the source board in the new orientation. **Back** returns to the recreated source window. Rotation preserves the historical position and leaves the stored game unchanged.
+
+</details>
+
+<details>
+<summary><strong>References — saved state, dialogs and verification</strong></summary>
+
+- [ReplayCheckpoint](../../../chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java) · [MatchAnalysisView](../../../android/app/src/main/java/ro/atf/chess/android/MatchAnalysisView.java)
+- [HintPreviewDialog](../../../android/app/src/main/java/ro/atf/chess/android/HintPreviewDialog.java) · [QuestPayoffDialog](../../../android/app/src/main/java/ro/atf/chess/android/QuestPayoffDialog.java)
+- [ReplayCheckpointTest](../../../atf-tests/src/test/java/ro/atf/chess/ReplayCheckpointTest.java) · [OpenReplayRotationReceiptTest](../../../atf-tests/src/test/java/ro/atf/chess/OpenReplayRotationReceiptTest.java)
+
+</details>
+
+| Evidence | What it establishes |
+|---|---|
+| Observation | Revealed AI suggestion, selected calculated or theory branch, every branch cursor, the mating ply, historical source board and unchanged stored game. |
+| Admission | 32 checks per locale, eight ordered recreation markers per process, measured 1.3 font and profile, matching signed APK bytes and 16 distinct embedded captures across EN/RO. |
+| Scope | Activity recreation with a dialog open. Process death and TalkBack focus or speech have separate probes. |
+
+Publish with `AndroidSanityPublication#publishOpenReplayRotationSanity`, `-Dchess.android.receipt=<run>` and a fresh `-Dchess.extent=<report>`. The receipt tests reject missing steps, substituted assertions, duplicate rotations and a different profile.

@@ -12,27 +12,45 @@ Keyboard arrows follow the displayed square order. Study SVG and Game Review Can
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    accTitle: Solve the puzzle and retain progress
-    accDescr: The move is checked against the puzzle line. The save retains the current stage for resuming before completion.
-    Position["Puzzle"] -->|check move| Progress["Progress"]
-    Progress -->|resume| Position
-    Progress -->|solved| Next["Next"]
+sequenceDiagram
+    accTitle: Save a puzzle move and resume its pending defense
+    accDescr: The controller publishes only a current saved response. The pending defense carries its exact puzzle and ply across reopening.
+    participant Page as Puzzle controller
+    participant Engine as Java puzzle worker
+    participant Store as Local progress
+    Page->>Store: Read saved progress
+    Page->>Engine: Submit action with saved progress
+    Engine-->>Page: Return position and updated progress
+    alt View closed or generation changed
+        Note over Page: Discard the late response
+    else Current view and unchanged saved input
+        Page->>Store: Write changed progress before rendering
+        alt Save accepted
+            Page->>Page: Show accepted board and progress
+            opt A defense is pending
+                Page->>Engine: After 650 ms submit defense with puzzle ID and ply
+                Engine-->>Page: Advance only if ID and ply are still pending
+            end
+        else Write fails or another view changed progress
+            Note over Page,Store: Keep the old display and report the failure
+        end
+    end
 ```
 
 <details>
-<summary><strong>Legend — hint, defense and unlock</strong></summary>
+<summary><strong>Legend — when the board, rewards and next puzzle advance</strong></summary>
 
-- The shared catalog includes Mate in 1, 2 and 3. The hint reveals the piece first, then the destination arrow, in either orientation.
-- `QuestStore` and `QuestRewards` retain the current puzzle per chapter, stage, solves and points. The browser writes progress before showing the new state. Reopening can continue a pending defense, and **Next** unlocks after solving.
-- On compact screens, points and streak share a row with complete accessible text. The 20 px lamp retains a 48 px target, and the explanation scrolls separately.
+- A correct intermediate move saves a pending defense. The worker accepts the scheduled defense only for the same puzzle ID and ply. Closing cancels the timer and invalidates late work. Reopening the saved puzzle can schedule the pending defense again. Each defense passes through the same save-before-render path.
+- A solved position saves the final move and rewards together. **Next** requires a solved current puzzle and an eligible destination. At the end of the chapter it can return to the first earlier unsolved puzzle.
+- The Mate in 1, 2 and 3 hints expose the piece first and then the destination arrow. The compact screen keeps full accessible labels, a separate explanation scroll area and a 48 px target for the 20 px bulb.
 
 </details>
 
 <details>
-<summary><strong>References — progress and evidence</strong></summary>
+<summary><strong>References — puzzle controller, state and observations</strong></summary>
 
-- [Puzzle controller](src/main/web/study-quests.mjs) · [Flow evidence](../docs/board/README.md#puzzle-flow-evidence)
+- [Puzzle controller](src/main/web/study-quests.mjs) · [Worker rules](src/main/java/ro/atf/chess/WebQuestStudy.java) · [Progress model](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [Controller tests](tests/study/lessons/study-quests.test.mjs) · [Flow evidence](../docs/board/README.md#puzzle-flow-evidence)
 
 </details>
 
