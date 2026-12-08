@@ -9,10 +9,8 @@ The Android instrumentation verifies that replay keeps the measured source board
 flowchart LR
     accTitle: Replay verification from source to report
     accDescr: The fixture checks the source geometry and the cursor. A platform probe records the actual result for Extent.
-    Source["Measured board"] -->|opens| Replay["Replay and cursor"]
-    Replay -->|exercises| Probe["Platform probe"]
-    Probe -->|records| Receipt["Receipt and captures"]
-    Receipt -->|binds| Extent["Extent"]
+    Source["Board"] -->|replay| Probe["Capture"]
+    Probe -->|import| Extent["Extent"]
 ```
 
 <details>
@@ -32,12 +30,14 @@ flowchart LR
 
 </details>
 
-| Check | Observation | Scope |
-|---|---|---|
-| JVM components | Geometry, legal branch selection and cursor restoration with fixed positions | `ReplayBoardLayoutTest` and `ReplayCheckpointTest` |
-| Compact signed APK | Opening theory and both **Why?** variations on a portrait screen in RO and EN | [Compact release probe](#compact-release-probe) |
-| Source viewport and enlarged text | Source board size at three profiles. Signed enlarged run observes each chosen orientation. | [Source-sized replay and enlarged text](#source-sized-replay-and-enlarged-text) |
-| Rotation with the dialog open | Activity recreation while the variant and cursor are visible | [Rotation while replay is open](#rotation-while-replay-is-open) |
+| Check | What to observe |
+|---|---|
+| JVM components | Geometry, legal branch selection and cursor restoration with fixed positions. |
+| [Compact signed APK](#compact-release-probe) | Opening theory and both **Why?** variations in portrait, RO and EN. |
+| [Source size and enlarged text](#source-sized-replay-and-enlarged-text) | The source board at three profiles. The signed enlarged run observes each chosen orientation. |
+| [Rotation with replay open](#rotation-while-replay-is-open) | Activity recreation with the selected line and cursor visible. |
+
+Use `ReplayBoardLayoutTest` and `ReplayCheckpointTest` for the JVM checks.
 
 For a release, the [UI scope policy](ui-promotion.md) decides which receipts are required. The [edition catalog](../../../release/README.md#published-release) identifies the actual archived report.
 

@@ -13,9 +13,8 @@ Use an emulator for observations that require Android. Start from a dedicated ch
 flowchart LR
     accTitle: How board sanity evidence reaches Extent
     accDescr: The instrumentation produces phase receipts. The publisher checks their run identity and reports the verdict.
-    APK["Candidate APK"] -->|runs on| Device["Reserved device"]
-    Device -->|records| Receipt["Phase receipts"]
-    Receipt -->|feeds| Report["Extent report"]
+    Device["Sanity"] -->|records| Receipt["Receipt"]
+    Receipt -->|import| Report["Extent"]
 ```
 
 <details>
@@ -44,7 +43,8 @@ flowchart LR
 | Installed match analysis through a real restart | `-AnalysisOnly` |
 | Compact analysis in both locales | `-AnalysisOnly -CompactMatchAnalysisOnly` |
 | Full board sanity and its own Extent report | Run without a phase selector. |
-| Compact replay or Game Review for promotion | [UI evidence scopes](ui-promotion.md#android-selectors-and-receipts) |
+| Game Review through a real restart | [`-GameReviewOnly` and its three receipts](apk-review.md#android-game-review-qualification) |
+| Compact replay and supplemental UI evidence | [UI evidence scopes](ui-promotion.md#android-selectors-and-receipts) |
 
 <details>
 <summary><strong>Build the APKs and run on the reserved device</strong></summary>

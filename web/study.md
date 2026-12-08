@@ -15,12 +15,9 @@ Keyboard arrows follow the displayed square order. Study SVG and Game Review Can
 flowchart LR
     accTitle: Solve the puzzle and retain progress
     accDescr: The move is checked against the puzzle line. The save retains the current stage for resuming before completion.
-    Catalog["Chosen chapter"] -->|opens| Position["Position"]
-    Position -->|offers| Hint["Piece or target"]
-    Position -->|checks| Move["Played move"]
-    Move -->|saves stage| Progress["Local progress"]
-    Progress -->|resumes| Position
-    Progress -->|after solving| Next["Next puzzle"]
+    Position["Puzzle"] -->|check move| Progress["Progress"]
+    Progress -->|resume| Position
+    Progress -->|solved| Next["Next"]
 ```
 
 <details>
@@ -46,10 +43,8 @@ flowchart LR
 flowchart LR
     accTitle: Practice the lesson and explore a recommendation
     accDescr: The lesson saves its cursor. Analysis of the displayed position supplies the evaluation and lines for separate replay.
-    Lesson["Lesson"] -->|plays| Move["Move and reply"]
-    Move -->|saves| Cursor["Lesson cursor"]
-    Cursor -->|asks analysis| Result["Score and lines"]
-    Result -->|opens| Replay["Separate replay"]
+    Lesson["Lesson"] -->|saves| Cursor["Cursor"]
+    Cursor -->|analysis| Replay["Replay"]
     Replay -->|returns| Cursor
 ```
 
@@ -76,13 +71,11 @@ flowchart LR
 flowchart LR
     accTitle: Branch a study and return to the selected position
     accDescr: The cursor drives position analysis, opens a review with return to study, or reserves a slot for a new game.
-    Start["Study or match"] -->|opens| Line["Study line"]
-    Line -->|selects| Cursor["Selected ply"]
-    Cursor -->|branches| Line
-    Cursor -->|asks evaluation| Score["Bar and hints"]
-    Cursor -->|opens| Review["Game Review"]
+    Cursor["Ply"] -->|branches| Line["Line"]
+    Cursor -->|analysis| Score["Hints"]
+    Cursor -->|opens| Review["Review"]
     Review -->|returns| Cursor
-    Cursor -->|continues| Save["Saved game"]
+    Cursor -->|continues| Save["New game"]
 ```
 
 <details>

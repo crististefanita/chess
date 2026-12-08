@@ -24,19 +24,15 @@ Keep one functional owner per entry point. Keep fixtures beside the package that
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Web test selection and evidence
-    accDescr: Selected JVM checks can import Node assertions into Extent. LangGraph reviews original JVM receipts separately.
-    D["Git diff"] -->|selects| R["RAG plan"]
-    R -->|names| T["JVM selector"]
-    N["Node TAP"] -->|feeds wrapper| T
-    T -->|records| E["Extent"]
-    T -->|produces| X["Surefire XML"]
-    R -->|binds| L["LangGraph"]
-    X -->|supplies| L
+    accTitle: Import Node assertions into JVM test evidence
+    accDescr: The selected test wrapper reads Node TAP. Extent retains assertion values and Surefire retains the JVM receipt.
+    Node["TAP"] -->|feeds| JVM["Wrapper"]
+    JVM -->|records| Extent["Extent"]
+    JVM -->|produces| XML["XML"]
 ```
 
 <details>
-<summary><strong>Legend · Test execution and receipt review</strong></summary>
+<summary><strong>Legend — assertion import and receipt review</strong></summary>
 
 - For a Web test path, RAG cites `WebTestPackagesGovernanceTest`. The Stockfish and Pages entries also cite their own component checks.
 - The JVM wrapper imports the original Node assertion values into Extent. Packaged-worker checks use the built TeaVM bundle. Rendered behavior has its own probe.

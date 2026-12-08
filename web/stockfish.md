@@ -25,11 +25,8 @@ Authored solutions and measured opening references keep their original provenanc
 flowchart LR
     accTitle: Bind a calculated search to its source position
     accDescr: Java supplies the exact source context and validates the legal lines before displaying the result.
-    Source["Selected position"] -->|binds history| Context["Java context"]
-    Context -->|requests| Search["Lite search"]
-    Search -->|returns| Batch["Exact cohort"]
-    Batch -->|checks source| Validate["Java validation"]
-    Validate -->|publishes| View["Analysis result"]
+    Source["Position"] -->|history| Search["Lite"]
+    Search -->|cohort| View["Java check"]
 ```
 
 <details>
@@ -55,13 +52,9 @@ flowchart LR
 flowchart LR
     accTitle: Select a legal move for the current AI turn
     accDescr: Native follows its own policy. Lite tries the shared Hard repertoire first and uses an unscored engine decision when the book has no reply.
-    Turn["AI turn"] -->|selects| Choice["Saved opponent"]
-    Choice -->|Native| Native["Native policy"]
-    Choice -->|Lite| Book["Hard repertoire"]
-    Book -->|no reply| Lite["Lite bestmove"]
-    Native -->|submits| Apply["Current turn"]
-    Book -->|has reply| Apply
-    Lite -->|validates| Apply
+    Choice["Opponent"] -->|Native| Native["Native"]
+    Choice -->|Lite| Book["Hard book"]
+    Book -->|no reply| Lite["bestmove"]
 ```
 
 <details>
@@ -89,11 +82,10 @@ Both adapters request one thread, 32 MiB hash and 200,000 nodes with strength li
 flowchart LR
     accTitle: Project exact observations into hints and Game Review
     accDescr: A completed cohort can display the score or offer close lines. Review pairs the free and played roots at the same completed depth.
-    Batch["Exact cohort"] -->|normalizes| Score["White score"]
-    Batch -->|filters| Hints["Hint lines"]
-    Batch -->|supplies free| Pair["Common depth"]
-    Played["Played root"] -->|pairs with| Pair
-    Pair -->|supports| Review["Game Review"]
+    Batch["Cohort"] -->|score| Score["White"]
+    Batch -->|filters| Hints["Hints"]
+    Batch -->|free root| Pair["Review pair"]
+    Played["Played root"] -->|same depth| Pair
 ```
 
 <details>
@@ -134,14 +126,12 @@ Stockfish.js 19.0.1 is pinned to `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`.
 
 ## Verification
 
-| Scope | Exact selector and proof |
-| --- | --- |
-| Web transport | `ChessWebStockfishTransportTest` imports native Node expected/actual/verdict rows into Extent. Five scripts get 60 seconds. |
-| Real Web WASM | `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` gets 210 seconds. `chess.stockfish.bundle` passes unchanged as `J7_STOCKFISH_BUNDLE`. An absent bundle is skipped. Invalid input retains the original Node exit and bounded TAP. |
-| JVM and Android components | `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest` cover exact history, completed depth, partial and bounded lines, cancellation, independent opponent work, WDL, legal PVs and invalid archives. |
-| Host process | `StockfishNativeTransportTest` is opt-in. Its receipts establish host execution. |
-| Native recovery | `StockfishReviewPersistenceComponentTest` exercises real journal and preference adapters with mocked disk and UCI. Two-process sanity exercises packaged Lite, suffix recovery and the actual review at text 1.3× on the sanity APK. |
-| Signed APK and rendered Web | Retain packaged-engine startup, raw UCI, original assertions and a signed-APK capture in Extent. Keep separate Browser MCP geometry, including font, rotation and source-sized replay when affected. |
+- **Web transport.** `ChessWebStockfishTransportTest` imports the original expected values, observations and verdicts from Node into Extent. Five scripts get 60 seconds each.
+- **Real Web WASM.** Run `compiledPortsRunTheRealShippedEngine` in the same class. It gets 210 seconds and passes `chess.stockfish.bundle` unchanged as `J7_STOCKFISH_BUNDLE`. An absent bundle skips execution. Invalid input retains the original Node exit and bounded TAP.
+- **JVM and Android.** `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest` cover exact history, completed depth, partial and bounded lines, cancellation, independent opponent work, WDL, legal PVs and invalid archives.
+- **Host process.** Enable `StockfishNativeTransportTest` separately and keep the host receipts.
+- **Native recovery.** `StockfishReviewPersistenceComponentTest` exercises real journal and preference adapters with mocked disk and UCI. Two-process sanity observes packaged Lite, suffix recovery and the rendered review at 1.3× on the sanity APK.
+- **Signed APK and rendered Web.** Retain packaged-engine startup, raw UCI, original assertions and a signed-APK capture in Extent. Keep separate Browser MCP geometry for font, rotation and source-sized replay when affected.
 
 TeaVM targets Java 17 and the tests run on Java 21. Portability governance rejects Java 21-only collection calls in the shared runtime.
 
@@ -149,7 +139,15 @@ TeaVM targets Java 17 and the tests run on Java 21. Portability governance rejec
 
 ### Native UCI bursts near mate
 
-A delayed UCI consumer can encounter hundreds of exact lines when several mating continuations reach the same depth. The native process reader applies backpressure at 512 pending lines. It retains their order through the final `bestmove` and releases the reader when its owner closes. The component probe fills the queue with three mate-in-one alternatives, then checks the hint, the last free/played review pair and cancellation. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+When a search is producing exact mate lines faster than the consumer reads them, the native transport waits at 512 pending rows. It delivers the rows in order through `bestmove`. Closing the owner unblocks the reader and cancels the outstanding search.
+
+| Fixture | What the component check observes |
+|---|---|
+| Mate in one | Three distinct hint roots at the last complete depth and the final exact free/played review pair at a common depth. |
+| Mate in two and three | A saturated queue, all three MultiPV roots, the depth and signed mate distance, and the complete legal principal variation for each position. |
+| Close while full | The reader exits and the canceled search publishes no hint. |
+
+The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Evidence for 0.18.3](../release/0.18.3/reports/README.md)
 
 ### Rendered Stockfish probe
 

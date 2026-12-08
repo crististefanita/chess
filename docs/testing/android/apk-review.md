@@ -7,12 +7,12 @@ Android and Web derive grades, accuracy, player comparison, graph points and rep
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Save["Saved game"] -->|validates| Pair{"Missing pairs?"}
-    Pair -->|yes| Search["Compare roots"]
-    Search -->|commits| Journal["Exact pair"]
-    Journal -->|reports| Progress["Progress"]
-    Progress -->|next move| Pair
-    Pair -->|no| Archive["Archive review"]
+    accTitle: Resume an exact Stockfish review
+    accDescr: The collector resumes at the first missing pair, commits each complete pair and builds the archive from restored observations.
+    Save["Game"] -->|resume| Pair{"Missing?"}
+    Pair -->|commit| Journal["Pair"]
+    Journal -->|next ply| Pair
+    Pair -->|done| Archive["Archive"]
 ```
 
 <details>
@@ -47,27 +47,49 @@ The Android background collector, live-match review and completed-game review us
 
 ## Focused checks
 
-| Layer | Entry point | Evidence |
-|---|---|---|
-| Components | Review persistence | Interrupted prefix, process-independent restore, missing suffix, final aggregation, branch, provider/corruption rejection, write failure, stale worker and common horizon |
-| Components | `ReviewControlsLayoutTest` and existing Game Review layout/session/timeline/graph tests | Narrow/wide windows, measured enlarged text, touch targets, cursor and model parity |
-| Components | `AndroidStockfishCoachingTest` · `AndroidReviewParityEvidenceTest` | External-engine routing and rejection of missing or failing native evidence. |
-| Governance | `GameReviewGovernanceTest` | Review policy and production source boundaries. |
-| Native sanity | `BoardSanity`, phases `stockfish-review-collect` then `stockfish-review-resume` | Packaged Lite, durable prefix, actual process restart, only missing searches, archive round trip and original rendered frame |
+- **Persistence.** `StockfishReviewPersistenceComponentTest` checks interrupted work, missing suffix, final aggregation, branch, provider and corruption rejection, write failure, stale workers and the common horizon.
+- **Layout and navigation.** `ReviewControlsLayoutTest` and the Game Review session, timeline and graph tests cover window size, enlarged text, touch targets, cursor and model parity.
+- **Provider and receipts.** `AndroidStockfishCoachingTest` checks external-engine routing. `AndroidReviewParityEvidenceTest` rejects missing or failing native evidence. `GameReviewGovernanceTest` checks the policy and production boundaries.
+- **Installed persistence probe.** `BoardSanity` collects `stockfish-review-collect` and `stockfish-review-resume`. Keep the durable prefix, real process restart, missing-only searches, archive round trip and original rendered frame.
 
-The persistence checks run through `StockfishReviewPersistenceComponentTest`.
-
-The native phases use a fresh run ID and an isolated preference file in the `.sanity` app. Reserve the shared emulator first. Run collection, force-stop that app, then run resume with the same ID. Preserve original JSON, instrumentation logs, APK identity and screenshot. Restore font/settings and release the lease in `finally`; never clear or uninstall the main application to force success.
+The `stockfish-review-*` phases use a fresh run ID and an isolated preference file in the `.sanity` app. Reserve the shared emulator, run collection, force-stop that app and run resume with the same ID. Preserve the original JSON, instrumentation logs, APK identity and screenshot. Restore font and settings and release the lease in `finally`. Keep this persistence probe separate from the signed qualification below.
 
 `AndroidReviewParityPublication` imports those original inputs into ATF Extent. It rejects missing/failed native assertions, substituted files, a reused process, changed history and review scores without their original UCI lines. The report embeds the native assertions, manifest, full receipts/UCI and screenshot; the original files remain external for replay and integrity checks.
 
 ## Android Game Review qualification
 
-1. For a development probe, build the `sanity` variant and run `scripts/run-android-sanity.ps1 -GameReviewOnly`. For the signed distribution package, use `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. If the diff also affects the base flows, use `-IncludeGameReview` and take the review receipt from the `game-review` subdirectory.
-2. Use the existing archived-game fixture and sample only the required moves. Check the full-screen layout, fixed board, both evaluations and depth in **Why?**, restoration of the move and visible history on Back, cancellation, process restart, and a separate continuation with the archive intact.
-3. Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep the native phases and captures together. Extent checks the common run ID, distinct PIDs at restart, APK and device identity, and capture fingerprints.
+For development, build the `sanity` variant and run `scripts/run-android-sanity.ps1 -GameReviewOnly`. On a reserved clean device, qualify the signed package with `-Distribution -GameReviewOnly -SourceCommit <sha> -QualificationRunId <id>`. If the diff also affects base flows, use `-IncludeGameReview` and take the review receipt from `game-review/`.
 
-Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). Find the published counts and receipt identities in the [edition catalog](../../../release/README.md#published-release).
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Three phases of Android Game Review
+    accDescr: The runner resets its test fixture after the base review, then force-stops the Why phase and restores it in a different process.
+    Base["Review · 23"] -->|reset| Why["Why? · 5"]
+    Why -->|stop app| Restore["Restore · 2"]
+```
+
+<details>
+<summary><strong>Legend — what survives the process restart</strong></summary>
+
+- `game-review` checks the review workspace, controls and archive round trip.
+- `game-review-why` checks both scores and depth when needed, restores the history viewport on Back, exercises both replay branches and saves the open played line.
+- `game-review-why-restore` reopens that line in a new PID. Confirming creates a separate continuation and preserves the archive.
+
+</details>
+
+<details>
+<summary><strong>References — runner, instrumentation and release gate</strong></summary>
+
+- [Sanity launcher](../../../scripts/run-android-sanity.ps1)
+- [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
+- [NativeQualification](../../../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
+
+</details>
+
+Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep all three raw receipts, execution metadata and captures together. The publisher checks their run ID, the PID change between Why and restore, APK and device identity, and capture fingerprints.
+
+Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). The [0.18.3 reports](../../../release/0.18.3/reports/README.md) record all 30 assertions on API 28. Find newer published evidence in the [edition catalog](../../../release/README.md#published-release).
 
 ## Historical sanity observation
 

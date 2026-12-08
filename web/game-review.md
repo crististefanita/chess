@@ -13,13 +13,9 @@ Open Game Review over HTTPS or on `localhost` for Web Crypto and SHA-256. The JS
 flowchart LR
     accTitle: Compare the recorded move with the recommendation
     accDescr: The same position and history bind both results. The validated pair enters the journal before progress is published.
-    History["Exact history"] -->|starts| Free["Free search"]
-    Free -->|constrains| Played["Played move"]
-    Free -->|supplies score| Depth["Common depth"]
-    Played -->|supplies score| Depth
-    Depth -->|validates| Pair["Exact pair"]
-    Pair -->|stores| Work["Lite journal"]
-    Work -->|feeds| Report["Review"]
+    Free["Free search"] -->|same depth| Pair["Pair"]
+    Played["Played root"] -->|same depth| Pair
+    Pair -->|commits| Work["Journal"]
 ```
 
 <details>
@@ -85,11 +81,9 @@ The list and APK share the same colors. **Brilliant**, **Great** and **Best** us
 flowchart LR
     accTitle: Save the report and resume the exact position
     accDescr: The journal feeds the first report. Reopening verifies the report identity and restores the archive bookmark.
-    Work["Lite journal"] -->|completes| Save["Complete review"]
-    Save -->|attaches| Archive["Archive entry"]
-    Bookmark["Bookmark"] -->|updates| Archive
-    Open["Reopen or reload"] -->|verifies| Archive
-    Archive -->|restores| View["Position and line"]
+    Work["Journal"] -->|report| Archive["Archive"]
+    Bookmark["Bookmark"] -->|saves| Archive
+    Archive -->|reload| View["Position"]
 ```
 
 <details>
@@ -129,10 +123,8 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dche
 flowchart LR
     accTitle: Continue from archived history in a new match
     accDescr: The engine checks the ply and the game slot. The archived entry keeps its report and bookmark.
-    History["Played history"] -->|selects| Ply["Selected ply"]
-    Ply -->|confirms| Slot["Slot check"]
-    Slot -->|creates| Match["New match"]
-    History -->|preserves| Archive["Original archive"]
+    History["Archive"] -->|select ply| Slot["Slot check"]
+    Slot -->|creates| Match["New game"]
 ```
 
 <details>

@@ -8,13 +8,10 @@ Start with the smallest check that can observe the change. Use the same position
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Select the checks for a Web change
-    accDescr: Component checks verify the contract. Packaged-worker checks and rendered observations answer different questions.
-    Change["Changed contract"] -->|selects| Test["JVM or Node"]
-    Test -->|checks| Contract["Expected outcome"]
-    Change -->|needs bundle| Worker["TeaVM worker"]
-    Change -->|needs UI| Screen["Rendered probe"]
-    Worker -->|compares| Output["JVM reference"]
-    Screen -->|measures| Fit["Controls and focus"]
+    accDescr: Choose a component, bundled worker or rendered probe according to the behavior under review.
+    Change["Web change"] -->|logic| Test["JVM or Node"]
+    Change -->|parity| Worker["TeaVM worker"]
+    Change -->|interaction| Screen["Browser probe"]
 ```
 
 <details>
@@ -88,11 +85,9 @@ For a changed replay, record all 64 square cells, source and replay sides, contr
 
 ### Analysis in the AI game
 
-| Selection | Evidence |
-| --- | --- |
-| `MatchAnalysisParityTest` · `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | The same opening choice, named v6 checkpoint and ply, including evaluation, mate and terminal state. The JVM also checks the legacy checkpoints. [Shared cases](../atf-tests/src/test/resources/match-analysis-cases.json) |
-| `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Per-ply Extent values for 13–16, flip and reload. [Capture frames](../atf-tests/src/test/resources/match-capture-rows.json) · [Mocked renderer](tests/match/presentation/match-captures.test.mjs) |
-| `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Stable seats, distinct opponent names, start and boundary labels, and the same displayed ply. |
+- **Shared match.** `MatchAnalysisParityTest` checks the same opening, named v6 checkpoint and ply, including evaluation, mate and terminal state. The JVM also checks legacy checkpoints. On the packaged worker, select `packagedWorkerProjectsInlineMatchAnalysis` in `ChessWebParityPublication`. [Shared cases](../atf-tests/src/test/resources/match-analysis-cases.json)
+- **Recorded captures.** `MatchCapturesTest`, `AnalysisCaptureParityTest` and `packagedWorkerProjectsRecordedApkCaptureFrames` in the same publication check Extent values at plies 13–16, flip and reload. [Capture frames](../atf-tests/src/test/resources/match-capture-rows.json) · [Mocked renderer](tests/match/presentation/match-captures.test.mjs)
+- **Seats and history.** `MatchSeatParityTest`, `MatchSetupTest` and `MatchHistorySelectionTest` check stable seats, distinct opponent names, start and boundary labels, and the same displayed ply.
 
 `MatchAnalysisParityTest` owns the required Native numeric cases on the JVM. The packaged-worker method requires `-Dchess.web.nativeCompatibility=true` for the former Native provider. Each compatibility case has a 600-second subprocess limit for the Native search compiled with TeaVM. The default worker checks retain their 180-second limit. For current Stockfish behavior, use the [provider checks](stockfish.md#verification).
 
@@ -154,29 +149,29 @@ The [review commands](game-review.md#game-review) own import and a real reload. 
 
 ## Review the evidence with LangGraph
 
+LangGraph reviews the exact JVM plan and its original Surefire XML. Collect browser or Android observations through the platform publisher. ReleaseGate uses the required evidence when qualifying the candidate.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Which evidence the Web review consumes
-    accDescr: LangGraph binds original JVM receipts to the exact plan. Rendered probes retain evidence through their own publishers.
-    Plan["Exact JVM plan"] -->|pins order| Review["LangGraph"]
-    XML["Surefire XML"] -->|supplies run| Review
-    Review -->|writes| Result["Advisory checkpoint"]
-    Probe["Browser or device"] -->|records| Capture["Platform receipt"]
-    Capture -->|feeds| Report["Platform Extent"]
+    accTitle: The three stages of the LangGraph pilot
+    accDescr: The pilot checks checkpoint identity, compares the ordered selection and reconciles the original Surefire receipts.
+    Resume["Resume"] -->|scope| Select["Plan"]
+    Select -->|order| Receipts["XML"]
 ```
 
 <details>
-<summary><strong>Legend — receipt scope</strong></summary>
+<summary><strong>Legend — from exact plan to advisory checkpoint</strong></summary>
 
-- Resume binds the same commit, review base, run ID and plan and build digests. Missing planned XML remains `PENDING`. Changed or removed pinned XML is invalid.
-- `RECEIPTS_MATCHED` supports advisory review. Web or Android acceptance uses its actual platform receipt, and ReleaseGate owns qualification.
+- `verifyResume` checks the commit, review base, run ID and plan and build digests against any existing checkpoint.
+- `compareSelection` compares the Git diff selection with the exact ordered JVM plan. A different selection yields `DIFFERENT`.
+- `reconcileReceipts` returns `PENDING` for missing XML once other reviews are clear. A changed or removed pinned XML yields `RECEIPTS_INVALID`. Complete matching originals yield `RECEIPTS_MATCHED` in an `ADVISORY_ONLY` checkpoint.
 
 </details>
 
 <details>
 <summary><strong>References — review and acceptance</strong></summary>
 
-- [Pilot commands](../release-tools/README.md#langgraph-pilot) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Release qualification](../docs/release/README.md#qualification-and-publication)
+- [Pilot commands](../release-tools/README.md#langgraph-pilot) · [LangGraph implementation](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Release qualification](../docs/release/README.md#qualification-and-publication)
 
 </details>

@@ -13,11 +13,10 @@ Compare the same position, actions and expected outcome before pairing rendered 
 flowchart LR
     accTitle: Compare APK and Web with one case
     accDescr: The shared case fixes the expected state. Android and Web supply their own rendered observations.
-    Case["Shared case"] -->|fixes| State["Expected state"]
-    State -->|guides| APK["APK observation"]
-    State -->|guides| Web["Web observation"]
-    APK -->|supplies| Pair["Paired evidence"]
-    Web -->|supplies| Pair
+    Case["Fixture"] -->|input| APK["APK"]
+    Case -->|input| Web["Web"]
+    APK -->|observed| Pair["Evidence"]
+    Web -->|observed| Pair
 ```
 
 <details>
@@ -63,10 +62,8 @@ flowchart LR
 flowchart LR
     accTitle: Publish a qualified Web tree
     accDescr: The request pins the static tree. Pages validates the upload and serves the qualified bytes.
-    Tree["Static tree"] -->|pins| Request["Request on main"]
-    Request -->|triggers| Upload["Pages upload"]
-    Upload -->|passes ID| Deploy["Pages deploy"]
-    Deploy -->|serves| Proof["Verified bytes"]
+    Request["Request"] -->|pins tree| Deploy["Pages"]
+    Deploy -->|serves| Proof["HTTPS bytes"]
 ```
 
 <details>

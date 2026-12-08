@@ -35,11 +35,9 @@ navigation.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Core["Java and YAML"] -->|packages| Native["Android APK"]
-    Core -->|compiles| Bundle["TeaVM bundle"]
-    Bundle -->|loads worker| Browser["Web UI"]
-    Native -->|persists| Prefs["SharedPreferences"]
-    Browser -->|persists| Local["localStorage"]
+    Core["Java + YAML"] -->|Gradle| Native["APK"]
+    Core -->|TeaVM| Browser["Worker"]
+    Browser -->|serves| UI["Web UI"]
 ```
 
 <details>

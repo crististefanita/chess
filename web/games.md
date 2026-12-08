@@ -21,11 +21,8 @@ Follow the Web flow from the home menu to an AI or local game, its controls, che
 flowchart LR
     accTitle: Play and save an AI turn
     accDescr: After saving a move, the browser can schedule a reply. Revision validation and persistence preced rendering.
-    Move["Legal move"] -->|saves| State["Checkpoint"]
-    State -->|schedules| Wait["650 ms delay"]
-    Wait -->|requests| Search["Opponent engine"]
-    Search -->|proposes| Validate["Turn validation"]
-    Validate -->|saves| Reply["Visible reply"]
+    Move["Move"] -->|save| State["Checkpoint"]
+    State -->|650 ms| Reply["AI reply"]
 ```
 
 <details>
@@ -89,11 +86,10 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebBotPublication' "-Dchess.web.bund
 flowchart LR
     accTitle: Save the move and restore the checkpoint
     accDescr: The local ledger holds separate active and finished entries. On reopen, the worker restores the position from the checkpoint.
-    Engine["Validated state"] -->|writes| Store["Local ledger"]
-    Store -->|lists active| Active["Saved games"]
-    Store -->|lists results| Archive["Finished games"]
+    Store["Ledger"] -->|active| Active["Saved games"]
+    Store -->|finished| Archive["Results"]
     Active -->|loads| Restore["Checkpoint"]
-    Archive -->|opens| History["Archived history"]
+    Archive -->|opens| History["History"]
 ```
 
 <details>
@@ -118,10 +114,9 @@ flowchart LR
 flowchart LR
     accTitle: Continue play from a selected ply
     accDescr: Confirmation keeps the move prefix and writes the current slot or a separate slot when the source is archived.
-    Board["Board history"] -->|selects| Ply["Selected ply"]
-    Ply -->|confirms| Route["Match source"]
-    Route -->|active| Same["Current slot"]
-    Route -->|archived| New["Separate slot"]
+    Ply["Ply"] -->|confirm| Route["Source"]
+    Route -->|active| Same["Same slot"]
+    Route -->|archived| New["New slot"]
 ```
 
 <details>
