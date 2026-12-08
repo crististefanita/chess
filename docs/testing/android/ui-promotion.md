@@ -19,7 +19,7 @@ Aceasta este o bază compactă obligatorie, nu selecția exhaustivă a fiecărui
 
 ### Selectori și recepții Android
 
-Alegeți proba pentru funcționalitatea afectată. Pentru dovada distribuției adăugați `-Distribution -SourceCommit <sha>` și folosiți `-QualificationRunId` comun când colectați recepțiile de promovare.
+Alegeți proba pentru funcționalitatea afectată. Folosiți `-Distribution -SourceCommit <sha>` pentru dovezi semnate. Furnizați același `-QualificationRunId` la analiza partidei în APK semnat sau la probele compacte de analiză și redare. Alte faze au propria identitate de rulare.
 
 <details>
 <summary><strong>Selectați parcursurile Android afectate</strong></summary>

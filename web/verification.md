@@ -43,18 +43,21 @@ flowchart LR
 
 Buildul generează datele YAML portabile și păstrează octeții indexului ECO. TeaVM compilează motorul Java 17. [Generatorul de resurse](tools/GenerateChessResources.java) · [Dependențele compilatorului](tools/teavm-dependencies.xml)
 
-Rulează din rădăcina checkout-ului cu PowerShell 7, JDK 21, Maven și Node.js. Folosește un `$workRoot` extern, nou. Cu un cache complet, adaugă `-Offline` la build și `-o` la Maven.
+Rulați din rădăcina checkout-ului cu PowerShell 7, JDK 21, Maven și Node.js. Alegeți un `$workRoot` extern nou și pregătiți argumentele depozitului Maven privat. Compilatorul Web își rezolvă separat dependențele. Folosiți `-Offline` pentru buildul Web și `-o` pentru selecția Maven când cache-urile lor sunt complete. [Configurarea depozitului privat](../release-tools/README.md#build-și-comenzi)
 
 <details>
 <summary><strong>Construiește și verifică pachetul local</strong></summary>
 
+<!-- chess-pair: example -->
 ```powershell
 $site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
 $report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
-mvn -B -ntp -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
 ```
 
 </details>
+
+Folosiți același `$site` la verificarea workerului și la [proba Stockfish randată](stockfish.md#proba-stockfish-randată). [Verificările Node.js directe pe pachet](tests/README.md#execuție-locală) au propriul diagnostic.
 
 ### Intrarea în meniul Web
 

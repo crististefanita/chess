@@ -146,3 +146,24 @@ Stockfish.js 19.0.1 este fixat la `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`.
 TeaVM țintește Java 17, iar testele rulează pe Java 21. Guvernanța portabilității respinge apelurile colecțiilor disponibile doar din Java 21 în runtime-ul comun.
 
 [Strategia de testare](../docs/testing/README.md) · [Profiluri Web](verification.md) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare) · [Dovezi de platformă rămase](../docs/feedback/stockfish-web.md)
+
+### Proba Stockfish randată
+
+Pentru [buildul Web extern](verification.md#paritatea-web-a-motorului), setați `$site` la directorul site-ului și `$chromium` la executabilul browserului. Folosiți argumentele Maven private și o cale nouă de raport. JUnit servește pachetul la o adresă loopback și lansează browserul în mod headless.
+
+<details>
+<summary><strong>Rulați indiciul, analiza și reîncărcarea în browser</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+$sourceCommit = (git rev-parse HEAD).Trim()
+mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable' '-Dsurefire.failIfNoSpecifiedTests=false' `
+    "-Dchess.web.bundle=$site" "-Dchess.web.playwright.browser=$chromium" `
+    "-Dchess.web.playwright.source=$sourceCommit" "-Dchess.stockfish.browser.extent=$workRoot/stockfish-browser.html"
+```
+
+</details>
+
+În Extent, consultați amprenta SHA-256 a pachetului, revizia sursei și versiunea browserului. Scenariul măsoară 390 × 844 cu text implicit, 360 × 640 la 130% și 740 × 420 la 130%. Verifică și varianta jucabilă, analiza completă cu Stockfish și mutarea exactă selectată după reîncărcare. [Sursa testului Playwright](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
+
+Proba Node separată exercită WASM-ul fixat din pachet. [Verificări de pachete Node.js](tests/README.md#execuție-locală) · [Acceptanța Android semnată](../docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei)

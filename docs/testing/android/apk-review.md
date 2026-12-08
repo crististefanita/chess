@@ -51,7 +51,8 @@ Colectorul Android din fundal, analiza partidei în curs și cea finală foloses
 |---|---|---|
 | Componente | Persistența analizei | Prefix întrerupt, restaurare independentă de proces, sufix lipsă, agregare, ramură, furnizor/corupere, scriere refuzată, worker depășit și adâncime comună |
 | Componente | `ReviewControlsLayoutTest` și testele existente de geometrie/sesiune/istoric/grafic | Ferestre înguste/late, text mărit măsurat, ținte, cursor și model comun |
-| Guvernanță | `AndroidStockfishCoachingTest`, `GameReviewGovernanceTest`, `AndroidReviewParityEvidenceTest` | Rutare exclusiv externă, politică păstrată și import care refuză aserțiuni native lipsă/eșuate |
+| Componente | `AndroidStockfishCoachingTest` · `AndroidReviewParityEvidenceTest` | Rutare către motorul extern și refuzul dovezilor native lipsă sau eșuate. |
+| Guvernanță | `GameReviewGovernanceTest` | Limitele politicii și ale surselor de analiză. |
 | Sanity nativ | `BoardSanity`, fazele `stockfish-review-collect` și `stockfish-review-resume` | Lite împachetat, prefix durabil, restart real, numai căutările lipsă, arhivă și cadrul randat original |
 
 Verificările de persistență rulează prin `StockfishReviewPersistenceComponentTest`.
@@ -68,7 +69,7 @@ Fazele native folosesc un ID nou și preferințe izolate în aplicația `.sanity
 
 Folosiți același candidat și același ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Numărul de aserțiuni și identitatea recepțiilor publicate se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
 
-## Observația curentă
+## Observația istorică din sanity
 
 Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 

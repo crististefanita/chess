@@ -55,19 +55,26 @@ flowchart LR
 
 ## Execuție locală
 
+Din rădăcina checkout-ului, rulați direct un test de navigare care nu cere pachetul. Citiți ieșirea Node a acestei rulări.
+
+<!-- chess-pair: example -->
 ```powershell
 node --test web/tests/navigation/line-navigation.test.mjs
 ```
 
-Folosește același build extern pentru WASM și pentru workerii de studiu. [Verificarea buildului](../README.md#build-și-verificare)
+Folosiți același [build Web extern](../verification.md#paritatea-web-a-motorului) pentru WASM-ul real și workerii de studiu împachetați. Testul WASM cere `J7_STOCKFISH_BUNDLE`. Testele workerului de studiu care folosesc `J7_STUDY_WEB_SITE` sunt omise când variabila lipsește. O omitere înseamnă că dovada execuției lipsește.
 
 <details>
-<summary><strong>Rulează componentele pe pachetul extern</strong></summary>
+<summary><strong>Rulați selecțiile exacte pe pachet</strong></summary>
 
+<!-- chess-pair: example -->
 ```powershell
 $env:J7_STOCKFISH_BUNDLE = $site
 $env:J7_STUDY_WEB_SITE = $site
-node --test 'web/tests/**/*.test.mjs'
+node --test web/tests/stockfish/stockfish-integration.test.mjs web/tests/study/lessons/study-quests-worker.test.mjs
 ```
 
 </details>
+
+- **Audit JVM.** `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` citește `chess.stockfish.bundle` și o transmite către Node ca `J7_STOCKFISH_BUNDLE`. Extent păstrează valorile originale ale aserțiunilor și un diagnostic limitat la eșec. [Wrapperul JVM pentru Stockfish](../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- **Comportament randat.** Folosiți [procedura Playwright](../stockfish.md#proba-stockfish-randată) pentru aplicația servită, interacțiunea în browser și reîncărcare.

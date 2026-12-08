@@ -35,13 +35,18 @@ flowchart LR
 
 ## Matricea de testare
 
-| Ce s-a schimbat | Cu ce începeți | Când extindeți verificarea |
-|---|---|---|
-| Reguli de șah, probleme, deschideri sau recapitulare | `ChessComponentSuite` sau [selectorul JVM exact](test-matrix.md#selectori-exacți). | Folosiți o probă de platformă dacă schimbarea afectează o resursă împachetată, o repornire reală sau un gest în interfață. |
-| Navigare Web sau analiza partidei în pachetul Web | Folosiți selectorul Node.js de navigare pentru variante. Pentru worker, rulați `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` cu `chess.web.bundle`. [Teste Web](../web/tests/README.md) | Folosiți Playwright când afirmația depinde de randare, de o acțiune în browser sau de reîncărcare. |
-| Recomandări sau analiză Android | Rulați `AndroidStockfishCoachingTest` în Maven/JUnit pentru adaptor. Folosiți [Android sanity](../docs/testing/android/sanity.md) pentru analiza în aplicația instalată. | Comparați recepția nativă originală și captura ei când contează comportamentul pe dispozitiv. |
-| Parcursul complet cu Stockfish Web | Construiți pachetul și selectați `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable`. Testul servește pachetul local prin loopback. [Verificare Stockfish Web](../web/stockfish.md#verificare) | Păstrați raportul pentru indiciu, recapitulare și reîncărcare, cu amprenta pachetului și profilul browserului. |
-| Documentație, politici sau admiterea dovezilor | Rulați `ChessGovernanceSuite`. [Revizuirea față de o bază Git](../docs/testing/ATF_TestingStrategy.md#schimbarea-testelor-față-de-o-bază-git) | Pentru schimbări bilingve, rulați poarta pe cele două commituri candidate din același depozit. [Guvernanța documentației](../docs/governance/README.md) |
+Alegeți granița afectată. Procedura legată conține selecția exactă, condițiile de rulare și dovada așteptată.
+
+| Schimbare | Prima verificare |
+|---|---|
+| Reguli, probleme sau partide | [Componente JVM](test-matrix.md#suite-jvm) |
+| Navigare sau interfață Web | [Node.js sau JVM](../web/tests/README.md#execuție-locală) |
+| Worker Web împachetat | [Paritatea workerului](../web/verification.md#paritatea-web-a-motorului) |
+| Recomandări sau analiză Android | [Verificări Android](../docs/testing/android/README.md) |
+| Stockfish în browser | [Probă Web randată](../web/stockfish.md#proba-stockfish-randată) |
+| Documentație sau politica dovezilor | [Verificări de guvernanță](../docs/governance/README.md#verificarea-documentației) |
+
+Pentru o clasă sau o singură metodă de test, deschideți [selectorii exacți](test-matrix.md#selectori-exacți). Folosiți procedura platformei când schimbarea privește o resursă împachetată, o acțiune reală sau reîncărcarea.
 
 ## Rulează suita offline
 

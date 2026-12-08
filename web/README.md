@@ -8,15 +8,17 @@ Folosește indexul pentru a ajunge la ghidul Web potrivit. [Verificarea Web](ver
 
 Fiecare rând trimite la o probă sau la ghidul care conține procedura. [Selecția testelor și a dovezilor](verification.md#pe-scurt)
 
-| Profil | Selector executabil sau traseu în browser | Dovada păstrată |
-| --- | --- | --- |
-| JVM și interfață Web simulată | [ChessWebShellTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [ChessWebOpeningStudyTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Aserțiunile de meniu, lecție și focus în Extent. |
-| Worker TeaVM din pachet | [ChessWebParityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java), cu `chess.web.bundle` | Rezultatele JVM și worker pentru aceleași resurse și poziții. |
-| Browser MCP · rejucarea deschiderii | [Profiluri și pași pentru Studiu](study.md#verificarea-studiului) | Pachetul servit, geometria sursei și redării, focusul și semimutarea reluată. |
-| Chromium · landscape compact | [ChessWebOpeningLandscapePlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Panourile alăturate ale lecției, tabla fixă, încadrarea și capturile în Extent dedicat. |
-| Browser cu pachet local · partide salvate și încheiate | [ChessWebMatchListPlaywrightE2e](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Aserțiuni, acțiuni și capturi pentru liste, reload și navigarea în studiu. |
-| Browser MCP · capturi Studiu | [ChessWebStudyPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) importă recepțiile capturilor. | Profilul, revizia și amprentele capturilor originale. Capturile APK arhivate servesc ca repere. |
-| Pages · pachet publicat | [PagesWorkflowComponentTest](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) și [verificarea livrării Pages](parity.md#publicarea-linkului) | Verdictul componentei, apoi execuția Actions și comparația HTTPS pentru arborele static selectat. |
+| Profil | Unde rulează | Dovada păstrată |
+|---|---|---|
+| Node.js · navigare | [Execuție locală](tests/README.md#execuție-locală) | Ieșirea testelor pentru cazurile selectate de cursor și navigare. |
+| JVM · interfață Web simulată | [Interfața Web](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [Studiul deschiderilor](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Comparațiile Extent pentru meniuri, lecții și focus. |
+| Worker TeaVM împachetat | [Paritatea workerului](verification.md#paritatea-web-a-motorului) | Rezultatele JVM și worker pentru aceleași resurse și poziții. |
+| Browser MCP · rejucarea deschiderii | [Profiluri de studiu](study.md#verificarea-studiului) | Identitatea pachetului, geometria redării, focusul și semimutarea reluată. |
+| Chromium · landscape compact | [Testul landscape](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Încadrarea panourilor, tabla fixă și capturile într-un raport Extent propriu. |
+| Chromium · partide salvate și încheiate | [Testul listei de partide](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Aserțiunile și capturile originale pentru liste, reîncărcare și studiu. |
+| Chromium · Stockfish | [Proba Stockfish randată](stockfish.md#proba-stockfish-randată) | Indiciul, analiza și reîncărcarea pentru pachetul și browserul exact. |
+| Browser MCP · capturi Studiu | [Publicatorul capturilor](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) | Amprentele capturilor originale, profilul și revizia. |
+| Pachet publicat în Pages | [Testul fluxului](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Livrarea Pages](parity.md#publicarea-linkului) | Verdictul componentei, rularea Actions și comparația octeților prin HTTPS. |
 
 [Rețeta de build](verification.md#paritatea-web-a-motorului) · [Pachete de teste](tests/README.md) · [Dovezile edițiilor publicate](../release/README.md)
 

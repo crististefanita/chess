@@ -6,42 +6,86 @@ Selectați cea mai mică fază nativă care verifică schimbarea. Instrumentarea
 
 ## Sanity Android
 
-Rezervați emulatorul pentru contractele care cer Android. La calificarea release-ului, corelați recepțiile native cu APK-ul candidat și cu dispozitivul.
+Folosiți emulatorul pentru observațiile care cer Android. Porniți dintr-un checkout dedicat sub `TEMP`. Scriptul cere PowerShell 7, ADB, seria dispozitivului și fișierul comun de rezervare. Instalați SDK Platform 36 și pregătiți APK-ul și APK-ul de instrumentare corespunzător înainte de a selecta faza.
 
-<details>
-<summary><strong>Pregătire, recepții de fază și verificări negative</strong></summary>
-
-- Chess Lab acceptă API 26 și versiunile ulterioare. Jocul și lecțiile folosesc navigarea de sistem pentru API 26–32 și callback-ul platformei de la API 33.
-- Proba de analiză trimite comanda Înapoi prin Android după mutarea Hard și verifică revenirea în meniu cu partida păstrată. Lint verifică API-urile și resursele din APK.
-
-- Verificați separat compatibilitatea surselor împachetate în aplicație:
-  rulați `gradlew.bat :app:lintDebug` din `android`, în TMP. Maven verifică
-  motorul pe JDK 21; build-ul Gradle și lint răspund la întrebări diferite
-  despre compilare și API-ul minim. Proba nativă confirmă apoi comportamentul.
-
-Pentru calificare, folosiți un emulator rezervat și curat. Din copia TMP,
-setați `ANDROID_HOME` către SDK 36, încărcați identitatea de semnare și
-construiți APK-ul de distribuție și instrumentarea lui.
-[Semnare și calificare](../../release/README.md#calificare-și-publicare)
-
-```powershell
-Push-Location android
-.\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
-Pop-Location
-./scripts/run-android-sanity.ps1 -Adb adb -Serial <serial> -LeaseFile <registru-rezervare> -Distribution -SourceCommit <sha>
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum ajunge dovada board sanity în Extent
+    accDescr: Instrumentarea produce recepțiile fazelor. Publicatorul verifică identitatea rulării și raportează verdictul.
+    APK["APK candidat"] -->|rulează pe| Device["Dispozitiv rezervat"]
+    Device -->|consemnează| Receipt["Recepții pe faze"]
+    Receipt -->|alimentează| Report["Raport Extent"]
 ```
 
-Runnerul refuză o instalare existentă a pachetului de distribuție.
-Folosiți registrul comun de rezervare pe dispozitivele partajate. Varianta
-cu alt ID de aplicație rămâne o probă de dezvoltare și nu califică APK-ul.
+<details>
+<summary><strong>Legendă — aplicația instalată și dovada</strong></summary>
 
-1. Prima instrumentare verifică meniul, culoarea, cele două trepte ale becului și încadrarea în română la font 1,3×. Rezolvă două poziții în Tactică și trece la a doua poziție nerezolvată din Antrenament tactic. În Mat în 2 observă mutarea înainte de apărare și pauza de cel puțin 650 ms. În Mat în 3 închide tabla cu a doua apărare în așteptare.
-2. Runnerul oprește procesul. A doua instrumentare verifică răspunsul restant, pragul de cinci rezolvări, poziția și punctele restaurate în Tactică și reluarea celei de-a doua probleme nerezolvate din Antrenament tactic.
-3. Extent cere un ID comun de rulare și PID-uri distincte pentru cele cinci faze. Verifică cele 58 de perechi ID–etichetă din `prepare`, cele 26 de comparații din `restore` și recepțiile de partidă. Diagnosticul apare lângă comparația nativă.
+- APK-ul sanity folosește ID-ul `ro.atf.chess.android.sanity`. Distribuția semnată folosește `ro.atf.chess.android` și cere SHA-ul exact al surselor.
+- Runnerul tablei consemnează `prepare`, `restore`, `match-prepare`, `match-restore` și `match-settled`. Publicatorul verifică un singur ID al rulării, PID-uri distincte și capturile așteptate.
+- Testați adaptorul Android cu `AndroidStockfishCoachingTest` în Maven/JUnit. Instrumentarea furnizează dovada de pe dispozitiv și din ciclul de viață real al procesului.
 
-La modificarea instrumentării, sincronizați inventarul `prepare` și numărul de aserțiuni pe fază cu `AndroidSanityPublication`. Pentru a regenera raportul, copiați dovezile native într-un dosar nou și rulați `-Dtest=AndroidSanityPublication#publishBoardSanity` cu `-Dchess.android.receipt=<dosar>/prepare.txt` și `-Dchess.android.runId=<runId>`. Citiți `runId` din `execution.json`.
+</details>
 
-`AndroidReceiptTest` verifică offline randarea celor 58 de aserțiuni și respingerea unei aserțiuni lipsă, a unui ID duplicat, a unei etichete substituite și a unei faze din altă rulare. Proba de reluare verifică și respingerea unei etichete străine pentru Antrenament tactic, cu numărul total păstrat.
+<details>
+<summary><strong>Referințe — build, executor și publicator</strong></summary>
+
+- [Buildul aplicației](../../../android/app/build.gradle)
+- [Scriptul sanity](../../../scripts/run-android-sanity.ps1)
+- [Publicatorul recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [Testele offline ale recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java)
+
+</details>
+
+### Selectarea fazei native
+
+| Ce vreți să observați | Cu ce începeți |
+|---|---|
+| Analiza partidei instalate, cu repornire reală | `-AnalysisOnly` |
+| Analiza compactă în ambele limbi | `-AnalysisOnly -CompactMatchAnalysisOnly` |
+| Sanity complet al tablei, cu raport Extent propriu | Rulați fără selector de fază. |
+| Redare compactă sau analiza partidei la promovare | [Domeniile dovezilor UI](ui-promotion.md#selectori-și-recepții-android) |
+
+<details>
+<summary><strong>Construiți APK-urile și rulați pe dispozitivul rezervat</strong></summary>
+
+Rulați exemplul de dezvoltare sau cel semnat din checkout-ul TMP. Furnizați `$adb`, `$serial` și `$leaseFile` pentru dispozitivul rezervat. Încărcați configurația de semnare înainte de buildul variantei semnate. [Semnare și calificare](../../release/README.md#calificare-și-publicare)
+
+<!-- chess-pair: example -->
+```powershell
+Push-Location android
+try {
+    .\gradlew.bat :app:assembleSanity :app:assembleSanityAndroidTest
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+} finally { Pop-Location }
+./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -AnalysisOnly
+```
+
+<!-- chess-pair: example -->
+```powershell
+$sourceCommit = (git rev-parse HEAD).Trim()
+Push-Location android
+try {
+    .\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+} finally { Pop-Location }
+./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -Distribution -SourceCommit $sourceCommit
+```
+
+Scriptul refuză o instalare existentă a pachetului de distribuție. Pentru compatibilitatea surselor, rulați separat `gradlew.bat :app:lintDebug` din `android`. Aplicația acceptă API 26 și versiunile ulterioare. Jocul și lecțiile folosesc navigarea de sistem pe API 26–32 și callback-ul platformei de la API 33.
+
+</details>
+
+<details>
+<summary><strong>Inspectați sau republicați dovada board sanity</strong></summary>
+
+1. `prepare` verifică meniul, culoarea, cele două trepte ale indiciului și încadrarea în română la 1,3×. Consemnează două poziții din Tactică, poziția în așteptare din Antrenament tactic, pauza de cel puțin 650 ms din Mat în 2 și a doua apărare în așteptare din Mat în 3.
+2. După oprirea forțată, `restore` observă răspunsul restant, pragul de cinci rezolvări, poziția și punctele restaurate din Tactică și a doua problemă nerezolvată din Antrenament tactic. Cele trei faze de partidă verifică pregătirea, reluarea și finalizarea în procese separate.
+3. Corelați cele cinci recepții și capturile cu `execution.json`. Extent verifică 58 de perechi ID–etichetă în `prepare`, 26 de comparații în `restore` și recepțiile de partidă. O rulare `-AnalysisOnly` are recepții proprii și se încheie înaintea publicatorului board sanity.
+
+Pentru republicare, copiați grupul original de recepții într-un dosar nou, fără un `android-board-sanity.html` existent. Folosiți `-Dtest=AndroidSanityPublication#publishBoardSanity`, indicați `prepare.txt` prin `chess.android.receipt` și preluați `chess.android.runId` din `execution.json`.
+
+`AndroidReceiptTest` verifică raportul offline și respinge aserțiunile lipsă, ID-urile duplicate, etichetele substituite și fazele străine. Cazul de reluare respinge o etichetă străină din Antrenament tactic chiar și când totalul coincide.
 
 </details>
 

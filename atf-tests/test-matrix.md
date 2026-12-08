@@ -42,6 +42,10 @@ flowchart LR
 | Vedeți cum verifică LangGraph dovezile JVM | [Revizuirea cu LangGraph](#revizuirea-cu-langgraph) |
 | Revizuiți o schimbare în această pagină | [Guvernanța matricei](#guvernanța-matricei) |
 
+<a id="modul--nivel-de-testare"></a>
+
+## Matrice detaliată modul × nivel de testare
+
 ✅ marchează o verificare JVM offline pentru modulul responsabil. Celulele cu nume indică probe selectate explicit. Linia arată că matricea nu are un selector reprezentativ la acel nivel.
 
 <!-- chess-coverage-summary -->
@@ -76,29 +80,6 @@ Marcajele arată ce graniță poate fi selectată. Pentru rezultatul rulării, c
 <!-- /chess-test-matrix -->
 
 </details>
-
-## Matrice detaliată modul × nivel de testare
-
-`—` indică un nivel fără selector reprezentativ. Clasele sau metodele se selectează prin Maven/JUnit, iar comenzile `node`, `pwsh` și `.ps1` folosesc executorul indicat.
-
-- **Unitar.** Comportament izolat, cu intrări controlate.
-- **Componentă.** Comportament coerent în interiorul unui subsistem.
-- **Integrare.** Interfață reală între două părți sau medii de execuție.
-- **E2E.** Un parcurs în aplicația Android instalată sau într-un browser real.
-
-
-<!-- chess-test-matrix -->
-| Modul | Unitar | Componentă | Integrare | E2E | Surse și dovezi |
-|---|---|---|---|---|---|
-| `android` | — | — | — | — | [Surse și dovezi](../android/README.md) |
-| `android/app` | — | `AndroidStockfishCoachingTest` | — | `./scripts/run-android-sanity.ps1 -AnalysisOnly` | [Surse și dovezi](../android/app/README.md) |
-| `atf-tests` | — | `ChessComponentSuite` | `AndroidSanityPublication#publishBoardSanity` | — | [Surse și dovezi](README.md) |
-| `chess-core` | — | `ChessMatchTest#historyPreservesCastlingAndEnPassant` | — | — | [Surse și dovezi](../chess-core/README.md) |
-| `release-tools` | — | `RagPlanPreparationTest` | `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot` | — | [Surse și dovezi](../release-tools/README.md) |
-| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Surse și dovezi](../web/README.md) |
-<!-- /chess-test-matrix -->
-
-Rădăcina Gradle `android` deleagă modulului `android/app`. Reactorul Maven compilează `chess-core` ca surse de producție ale modulului `atf-tests`.
 
 ## Executori și dovezi
 
