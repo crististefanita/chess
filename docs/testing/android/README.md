@@ -7,6 +7,8 @@ Start with the behavior that changed. Use JVM components for portable rules or a
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Choose JVM or installed Android evidence
+    accDescr: JVM components exercise portable behavior. The installed APK produces original device receipts.
     Change["Change"] -->|logic| JVM["JVM"]
     Change -->|device| APK["APK"]
     JVM -->|tests| JUnit["JUnit"]

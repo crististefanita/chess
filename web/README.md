@@ -35,6 +35,8 @@ navigation.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Shared Java engine in the APK and the browser
+    accDescr: Gradle packages the Java engine and YAML in the APK. TeaVM compiles the browser worker used by the Web interface.
     Core["Java + YAML"] -->|Gradle| Native["APK"]
     Core -->|TeaVM| Browser["Worker"]
     Browser -->|serves| UI["Web UI"]
