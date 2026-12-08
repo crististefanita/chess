@@ -21,6 +21,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 class StockfishProcessBurstTest {
     private static final String HISTORY = "e2e4 e7e5 f1c4 b8c6 d1h5 e8e7 d2d3 e7f6";
     private static final List<String> MATING_ROOTS = List.of("h5f7", "c1g5", "h5g5");
+    private static final MateSearch MATE_IN_ONE = new MateSearch(HISTORY, 1, MATING_ROOTS);
+    private static final MateSearch MATE_IN_TWO = new MateSearch(
+            "e2e4 e7e5 g1f3 d7d6 f1c4 c8g4 b1c3 g7g6 f3e5 g4d1", 2, List.of("c4f7 e8e7 c3d5"));
+    private static final MateSearch MATE_IN_THREE = new MateSearch(
+            HISTORY + " b1d2 c6d4", 3, List.of("h5f7 f6g5 d2f3 g5g4 h2h3"));
     private static final int DEPTHS = 245;
     private static final ExternalEngineAnalysis.Provider PROVIDER = new ExternalEngineAnalysis.Provider(
             "stockfish-19-android-component-fixture", "19", "a".repeat(64), "b".repeat(40),
@@ -83,9 +88,37 @@ class StockfishProcessBurstTest {
         } finally { release.countDown(); }
     }
 
+    @Test void delayedConsumptionKeepsTheWholeMateInTwoAndThreeVariants(Checks check) {
+        for (var mate : List.of(MATE_IN_TWO, MATE_IN_THREE)) {
+            var match = ChessMatch.restore("2|analysis|" + mate.history());
+            var process = new BurstProcess(mate);
+            var expected = mate.variations().getFirst();
+            var expectedRoot = ChessPosition.Move.fromUci(expected.split(" ", 2)[0]);
+            var finished = ChessMatch.restore("2|analysis|" + mate.history() + " " + expected);
+            try (var coaching = coaching(process)) {
+                var hint = coaching.hint(match, match.ply()).external().orElseThrow();
+                var first = hint.lines().getFirst();
+                String label = "Mate in " + mate.distance();
+                check.same(label + " replays to a white win", ChessMatch.Result.WHITE_WINS, finished.result());
+                check.same(label + " filled the transport queue", true, process.saturated);
+                check.same(label + " preserves the final depth", DEPTHS, hint.depth());
+                var expectedRoots = new ArrayList<ChessPosition.Move>();
+                expectedRoots.add(expectedRoot);
+                match.position().legalMoves().stream().filter(move -> !move.equals(expectedRoot)).limit(2).forEach(expectedRoots::add);
+                check.same(label + " preserves every MultiPV root", expectedRoots,
+                        hint.lines().stream().map(ExternalEngineAnalysis.Line::root).toList());
+                check.same(label + " preserves the signed score", mate.distance(), first.mate());
+                check.same(label + " preserves the entire principal variation", List.of(expected.split(" ")),
+                        first.pv().stream().map(ChessPosition.Move::uci).toList());
+            }
+        }
+    }
+
     private static StockfishCoaching coaching(BurstProcess process) {
         return new StockfishCoaching(() -> StockfishTransport.process(process, PROVIDER, 200_000, 3));
     }
+
+    private record MateSearch(String history, int distance, List<String> variations) { }
 
     /** Speaks UCI at the real Process boundary, with the mate burst observed at this saved position. */
     private static final class BurstProcess extends Process {
@@ -93,11 +126,16 @@ class StockfishProcessBurstTest {
         private final AtomicInteger delivered = new AtomicInteger();
         private final CountDownLatch readerClosed = new CountDownLatch(1);
         private final CountDownLatch stopped = new CountDownLatch(1);
+        private final MateSearch mate;
         private volatile Thread reader;
         private String history = "";
         private int multiPv = 3;
         private boolean saturated;
         private Runnable saturationHook = () -> { };
+
+        BurstProcess() { this(MATE_IN_ONE); }
+
+        BurstProcess(MateSearch mate) { this.mate = mate; }
 
         private final InputStream output = new InputStream() {
             @Override public int read(byte[] target, int offset, int length) throws IOException {
@@ -148,22 +186,33 @@ class StockfishProcessBurstTest {
         private void search(String command) throws IOException {
             int forcedAt = command.indexOf(" searchmoves ");
             String forced = forcedAt < 0 ? null : command.substring(forcedAt + " searchmoves ".length());
-            boolean mating = history.equals("moves " + HISTORY);
+            boolean mating = history.equals("moves " + mate.history());
             boolean burst = mating && forced == null;
             var board = ChessMatch.restore("2|analysis|" + (history.isEmpty() ? "" : history.substring(6))).position();
-            var roots = forced != null ? List.of(forced) : mating ? MATING_ROOTS
-                    : board.legalMoves().stream().limit(multiPv).map(ChessPosition.Move::uci).toList();
+            var matingLines = mating ? mate.variations() : List.<String>of();
+            var matingRoots = matingLines.stream().map(BurstProcess::root).toList();
+            var lines = new ArrayList<String>();
+            if (forced != null) {
+                lines.add(matingLines.stream().filter(line -> root(line).equals(forced)).findFirst().orElse(forced));
+            } else {
+                lines.addAll(matingLines);
+                board.legalMoves().stream().map(ChessPosition.Move::uci).filter(move -> !matingRoots.contains(move))
+                        .limit(multiPv - lines.size()).forEach(lines::add);
+            }
             int before = delivered.get();
             for (int depth = 1; depth <= (mating ? DEPTHS : 8); depth++) {
-                for (int i = 0; i < roots.size(); i++) {
-                    reply("info depth " + depth + " multipv " + (i + 1)
-                            + (mating ? " score mate 1 wdl 1000 0 0" : " score cp " + (50 - i * 5) + " wdl 200 600 200")
-                            + " nodes 200 time 1 pv " + roots.get(i));
+                for (int i = 0; i < lines.size(); i++) {
+                    String line = lines.get(i);
+                    String score = matingLines.contains(line) ? "mate " + mate.distance() + " wdl 1000 0 0"
+                            : "cp " + (50 - i * 5) + " wdl 200 600 200";
+                    reply("info depth " + depth + " multipv " + (i + 1) + " score " + score + " nodes 200 time 1 pv " + line);
                 }
             }
-            reply("bestmove " + roots.getFirst());
+            reply("bestmove " + root(lines.getFirst()));
             if (burst) waitForSaturation(before);
         }
+
+        private static String root(String line) { return line.split(" ", 2)[0]; }
 
         private void waitForSaturation(int before) throws IOException {
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
