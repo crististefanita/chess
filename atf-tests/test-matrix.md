@@ -46,17 +46,17 @@ flowchart LR
 
 ## Matrice detaliată modul × nivel de testare
 
-✅ marchează o verificare JVM offline pentru modulul responsabil. Celulele cu nume indică probe selectate explicit. Linia arată că matricea nu are un selector reprezentativ la acel nivel.
+✅ marchează o verificare de componentă în JVM, fără emulator. Executorii numiți indică un alt nivel disponibil. Deschideți modulul de mai jos pentru selectorii exacți.
 
 <!-- chess-coverage-summary -->
-| Modul responsabil | Unitar | Componentă | Integrare | E2E | Granița verificată |
-|---|:---:|:---:|:---:|:---:|---|
-| [`android`](../android/README.md) | — | — | — | — | Rădăcina Gradle deleagă aplicației. |
-| [`android/app`](../android/app/README.md) | — | ✅ | — | [Dispozitiv](#executori-și-dovezi) | Prezentarea recomandărilor în JVM și analiza nativă în aplicația instalată. |
-| [`atf-tests`](README.md) | — | ✅ | [Recepție](#executori-și-dovezi) | — | Contracte de produs offline și importul dovezii Android board sanity originale. |
-| [`chess-core`](../chess-core/README.md) | — | ✅ | — | — | Istoricul partidei păstrează rocada și captura en passant la reluare. |
-| [`release-tools`](../release-tools/README.md) | — | ✅ | [PowerShell](#executori-și-dovezi) | — | Pregătirea planului RAG și argumentele spațiului de lucru Maven. |
-| [`web`](../web/README.md) | [Node.js](#executori-și-dovezi) | ✅ | [Worker](#executori-și-dovezi) | [Playwright](#executori-și-dovezi) | Navigarea prin variante, interfața Web, workerul împachetat și parcursul Stockfish cu indiciu, recapitulare și reîncărcare. |
+| Modul responsabil | Verificări disponibile |
+| --- | --- |
+| [`android`](../android/README.md) | Delegă către `android/app` |
+| [`android/app`](../android/app/README.md) | ✅ Componentă · [Dispozitiv](#executori-și-dovezi) |
+| [`atf-tests`](README.md) | ✅ Componentă · [Recepție](#executori-și-dovezi) |
+| [`chess-core`](../chess-core/README.md) | ✅ Componentă |
+| [`release-tools`](../release-tools/README.md) | ✅ Componentă · [PowerShell](#executori-și-dovezi) |
+| [`web`](../web/README.md) | [Node.js](#executori-și-dovezi) · ✅ Componentă · [Worker](#executori-și-dovezi) · [Playwright](#executori-și-dovezi) |
 <!-- /chess-coverage-summary -->
 
 Marcajele arată ce graniță poate fi selectată. Pentru rezultatul rulării, consultați raportul sau recepția originală a testului. Convenția de prezentare urmează [matricea ATF-J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md).
@@ -65,21 +65,65 @@ Marcajele arată ce graniță poate fi selectată. Pentru rezultatul rulării, c
 
 `chess-core` rulează prin modulul Maven `atf-tests`. Selectați clasa sau metoda JUnit prin `-Dtest`. Rulați comenzile Node.js și PowerShell indicate din rădăcina proiectului.
 
-<details>
-<summary><strong>Deschideți matricea executabilă completă</strong></summary>
-
 <!-- chess-test-matrix -->
-| Modul | Unitar | Componentă | Integrare | E2E | Surse și dovezi |
-|---|---|---|---|---|---|
-| `android` | — | — | — | — | [Surse și dovezi](../android/README.md) |
-| `android/app` | — | `AndroidStockfishCoachingTest` | — | `./scripts/run-android-sanity.ps1 -AnalysisOnly` | [Surse și dovezi](../android/app/README.md) |
-| `atf-tests` | — | `ChessComponentSuite` | `AndroidSanityPublication#publishBoardSanity` | — | [Surse și dovezi](README.md) |
-| `chess-core` | — | `ChessMatchTest#historyPreservesCastlingAndEnPassant` | — | — | [Surse și dovezi](../chess-core/README.md) |
-| `release-tools` | — | `RagPlanPreparationTest` | `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot` | — | [Surse și dovezi](../release-tools/README.md) |
-| `web` | `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs` | `ChessWebShellTest` | `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis` | `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable` | [Surse și dovezi](../web/README.md) |
-<!-- /chess-test-matrix -->
+<details>
+<summary><code>android</code></summary>
+
+Rădăcina Gradle deleagă aplicației. [Surse și dovezi](../android/README.md)
 
 </details>
+
+<details>
+<summary><code>android/app</code></summary>
+
+Prezentarea recomandărilor în JVM și analiza nativă în aplicația instalată. [Surse și dovezi](../android/app/README.md)
+
+- **Componentă** `AndroidStockfishCoachingTest`
+- **E2E** `./scripts/run-android-sanity.ps1 -AnalysisOnly`
+
+</details>
+
+<details>
+<summary><code>atf-tests</code></summary>
+
+Contracte de produs offline și importul dovezii Android board sanity originale. [Surse și dovezi](README.md)
+
+- **Componentă** `ChessComponentSuite`
+- **Integrare** `AndroidSanityPublication#publishBoardSanity`
+
+</details>
+
+<details>
+<summary><code>chess-core</code></summary>
+
+Istoricul partidei păstrează rocada și captura en passant la reluare. [Surse și dovezi](../chess-core/README.md)
+
+- **Componentă** `ChessMatchTest#historyPreservesCastlingAndEnPassant`
+
+</details>
+
+<details>
+<summary><code>release-tools</code></summary>
+
+Pregătirea planului RAG și argumentele spațiului de lucru Maven. [Surse și dovezi](../release-tools/README.md)
+
+- **Componentă** `RagPlanPreparationTest`
+- **Integrare** `pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot`
+
+</details>
+
+<details>
+<summary><code>web</code></summary>
+
+Navigarea prin variante, interfața Web, workerul împachetat și parcursul Stockfish cu indiciu, recapitulare și reîncărcare. [Surse și dovezi](../web/README.md)
+
+- **Unitar** `node --test --test-name-pattern "Line cursors distinguish" web/tests/navigation/line-navigation.test.mjs`
+- **Componentă** `ChessWebShellTest`
+- **Integrare** `ChessWebParityPublication#packagedWorkerProjectsInlineMatchAnalysis`
+- **E2E** `ChessWebStockfishPlaywrightE2e#realStockfishHintReviewAndReloadRemainUsable`
+
+</details>
+<!-- /chess-test-matrix -->
 
 ## Executori și dovezi
 

@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS
+    base: "ca72c8d7d698cbdae4c81a55eab7d784809ee642"
+    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    test: ro.atf.chess.TestMatrixGovernanceTest#documentedLevelsSelectTheirRealOwnerAndExecutor
+    contract: "Verifică dacă fiecare secțiune pliabilă păstrează selectorii executabili, nivelurile și legăturile directe către ghid."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-STOCKFISH-0183-ANDROID-VERSION</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
     test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
     contract: "Selectează proba rafalei UCI native și a persistenței analizei la schimbarea transportului Stockfish. Păstrează proba Android semnată ca dovadă separată."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-STOCKFISH-0183-REACTOR-3</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-STOCKFISH-0183-REACTOR-3
-    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
-    from: release-tools/pom.xml
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
-    contract: "Verifică dacă versiunea candidatului rezolvă în continuare artefactul independent release-tools în reactorul Maven."
     allowDelete: false
 ```
 

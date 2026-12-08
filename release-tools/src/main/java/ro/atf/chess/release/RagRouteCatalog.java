@@ -496,6 +496,7 @@ final class RagRouteCatalog {
                             "lib/library-provenance.json"),
                     bind(Topic.RELEASE_ARCHIVE,
                             "release/",
+                            RELEASE_GUIDE,
                             "release-tools/scripts/sync-published-release.ps1",
                             "release-tools/src/main/java/ro/atf/chess/release/PublishedReleaseArchive.java"),
                     bind(Topic.RELEASE_DOSSIER,

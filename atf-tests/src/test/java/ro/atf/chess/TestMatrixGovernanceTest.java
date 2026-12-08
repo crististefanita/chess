@@ -29,16 +29,30 @@ class TestMatrixGovernanceTest {
     private static final String GUIDE = "atf-tests/test-matrix.md";
     private static final Pattern TABLE = Pattern.compile(
             "(?s)<!-- chess-test-matrix -->(.*?)<!-- /chess-test-matrix -->");
+    private static final Pattern OWNER_SECTION = Pattern.compile(
+            "(?ms)^<details>\\R<summary><code>([^<]+)</code></summary>\\R(.*?)^</details>\\R?");
+    private static final Pattern SELECTION = Pattern.compile("^- \\*\\*([^*]+)\\*\\* (.+)$");
     private static final Pattern OWNER_LINK = Pattern.compile("\\[[^\\]]+\\]\\(([^)]+)\\)");
     private static final Pattern JUNIT = Pattern.compile("[A-Za-z]\\w*(?:#[A-Za-z]\\w*)?");
-    private static final String EMPTY = "—";
     private static final String NODE_UNIT = "node --test --test-name-pattern \"Line cursors distinguish\" "
             + "web/tests/navigation/line-navigation.test.mjs";
     private static final String WORKSPACE_CHECK =
             "pwsh -File release-tools/scripts/tests/MavenRepositoryArguments.Tests.ps1 -WorkRoot $workRoot";
     private static final String ANDROID_PROBE = "./scripts/run-android-sanity.ps1 -AnalysisOnly";
 
-    private enum Level { UNIT, COMPONENT, INTEGRATION, E2E }
+    private enum Level {
+        UNIT, COMPONENT, INTEGRATION, E2E;
+
+        static Level fromLabel(String label) {
+            return switch (label) {
+                case "Unit", "Unitar" -> UNIT;
+                case "Component", "Componentă" -> COMPONENT;
+                case "Integration", "Integrare" -> INTEGRATION;
+                case "E2E" -> E2E;
+                default -> throw new IllegalArgumentException("Unknown test level: " + label);
+            };
+        }
+    }
 
     private record Row(Map<Level, String> selectors, String ownerGuide) { }
 
@@ -78,11 +92,13 @@ class TestMatrixGovernanceTest {
         Path root = ProjectRoot.locate();
         String source = Files.readString(root.resolve(GUIDE));
         var rows = matrix(source);
-        String withoutWeb = source.replaceAll("(?m)^\\| " + Pattern.quote(span("web")) + " \\|[^\\r\\n]*\\R", "");
-        check.same("Removing the Web row drops a real maintained owner", false, matrix(withoutWeb).containsKey("web"));
-        String componentAndE2e = span("AndroidStockfishCoachingTest") + " | " + EMPTY + " | " + span(ANDROID_PROBE);
-        String populatedWrongLevel = source.replace(componentAndE2e,
-                span(ANDROID_PROBE) + " | " + EMPTY + " | " + span("AndroidStockfishCoachingTest"));
+        String withoutWeb = source.replaceFirst(
+                "(?ms)^<details>\\R<summary><code>web</code></summary>.*?^</details>\\R", "");
+        check.same("Removing the Web section drops a real maintained owner", false, matrix(withoutWeb).containsKey("web"));
+        String component = span("AndroidStockfishCoachingTest");
+        String e2e = span(ANDROID_PROBE);
+        String populatedWrongLevel = source.replace(component, "@component-selector@")
+                .replace(e2e, component).replace("@component-selector@", e2e);
         check.same("An Android component cannot be presented as native E2E", false,
                 CONTRACTS.get("android/app").equals(matrix(populatedWrongLevel).get("android/app").selectors()));
         check.rejects("A second matrix cannot invent competing selectors", IllegalArgumentException.class,
@@ -99,24 +115,34 @@ class TestMatrixGovernanceTest {
     private static Map<String, Row> matrix(String source) {
         var matcher = TABLE.matcher(source);
         if (!matcher.find()) throw new IllegalArgumentException("Missing executable test matrix");
-        var lines = matcher.group(1).lines().filter(line -> line.startsWith("|")).toList();
-        if (matcher.find() || lines.size() < 3) throw new IllegalArgumentException("Expected one populated test matrix");
+        String content = matcher.group(1);
+        if (matcher.find()) throw new IllegalArgumentException("Expected one populated test matrix");
+        var sections = OWNER_SECTION.matcher(content);
+        if (!OWNER_SECTION.matcher(content).replaceAll("").isBlank()) {
+            throw new IllegalArgumentException("Unexpected material outside the matrix owner sections");
+        }
         var rows = new TreeMap<String, Row>();
-        for (String line : lines.subList(2, lines.size())) {
-            String[] cells = line.split("\\|", -1);
-            if (cells.length != 8) throw new IllegalArgumentException("Invalid matrix row: " + line);
-            String owner = code(cells[1].strip());
+        while (sections.find()) {
+            String owner = sections.group(1);
+            String section = sections.group(2);
             var selectors = new EnumMap<Level, String>(Level.class);
-            for (Level level : Level.values()) {
-                String text = cells[2 + level.ordinal()].strip();
-                if (!text.equals(EMPTY)) selectors.put(level, code(text));
+            for (String line : section.lines().filter(line -> line.startsWith("- ")).toList()) {
+                var selection = SELECTION.matcher(line);
+                if (!selection.matches()) throw new IllegalArgumentException("Invalid selector for " + owner + ": " + line);
+                Level level = Level.fromLabel(selection.group(1));
+                if (selectors.putIfAbsent(level, code(selection.group(2))) != null) {
+                    throw new IllegalArgumentException("Duplicate " + level + " selector for " + owner);
+                }
             }
-            var ownerLink = OWNER_LINK.matcher(cells[6].strip());
-            if (!ownerLink.matches()) throw new IllegalArgumentException("Missing owner guide: " + owner);
-            if (rows.putIfAbsent(owner, new Row(Map.copyOf(selectors), ownerLink.group(1))) != null) {
+            var ownerLink = OWNER_LINK.matcher(section);
+            if (!ownerLink.find()) throw new IllegalArgumentException("Missing owner guide: " + owner);
+            String guide = ownerLink.group(1);
+            if (ownerLink.find()) throw new IllegalArgumentException("Ambiguous owner guide: " + owner);
+            if (rows.putIfAbsent(owner, new Row(Map.copyOf(selectors), guide)) != null) {
                 throw new IllegalArgumentException("Duplicate matrix owner: " + owner);
             }
         }
+        if (rows.isEmpty()) throw new IllegalArgumentException("Expected a populated test matrix");
         return Map.copyOf(rows);
     }
 

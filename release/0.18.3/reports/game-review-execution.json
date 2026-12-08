@@ -6,7 +6,7 @@
   "apkSha256": "b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
   "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
   "variant": "release",
-  "assertions": 23,
+  "assertions": 30,
   "receiptSha256": "c80f55f8f51fdb3ebd1cf0303dabaa7c5f4cebe0e576a8607154feed4675c46f",
   "captureSha256": {
     "game-review.png": "c3bb570cca9c8cd314882035939b678059696ea1dcd9903c100e2848027e00e0",
@@ -15,5 +15,59 @@
     "game-review-comparison.png": "8d7ec22f92c1c751d70c55ca94ad0da74626d86110585716806305b7fca7238c",
     "game-review-actions.png": "b4106b7576a529a258919d64a9a2e27af8b3914e601b13036b7506df3cbe70e8"
   },
-  "runId": "c0c8b803f8304c15b26dc0c23e500bf6"
+  "runId": "c0c8b803f8304c15b26dc0c23e500bf6",
+  "phases": {
+    "game-review": {
+      "status": "PASS",
+      "scope": "game-review",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
+      "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+      "variant": "release",
+      "assertions": 23,
+      "receiptSha256": "c80f55f8f51fdb3ebd1cf0303dabaa7c5f4cebe0e576a8607154feed4675c46f",
+      "captureSha256": {
+        "game-review.png": "c3bb570cca9c8cd314882035939b678059696ea1dcd9903c100e2848027e00e0",
+        "game-review-navigation.png": "9b775c06e0de136eabab4812eae974fff1f92c7b0237cfedd2579fadddbbb6de",
+        "game-review-line.png": "8b39355517156660b9a8421ddc25559c46d546e975e903e5fa494c1e954dfbba",
+        "game-review-comparison.png": "8d7ec22f92c1c751d70c55ca94ad0da74626d86110585716806305b7fca7238c",
+        "game-review-actions.png": "b4106b7576a529a258919d64a9a2e27af8b3914e601b13036b7506df3cbe70e8"
+      },
+      "runId": "c0c8b803f8304c15b26dc0c23e500bf6"
+    },
+    "game-review-why": {
+      "status": "PASS",
+      "scope": "game-review-why",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
+      "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+      "variant": "release",
+      "assertions": 5,
+      "receiptSha256": "11c7f28fba204ae0383f0c1ad51a52c2f7eefc1728a44d03a92d206c6bee6310",
+      "captureSha256": {
+        "game-review-why.png": "a4595d7ff42044402b1fc916c03be0bcdbc22499f78da6b8aa80bfb14cddebd8",
+        "game-review-why-recommended.png": "06916fd35f6141faaf6b0dfaf3bfc97402c46329a427dc588691d564c0bb94ac",
+        "game-review-why-score.png": "c313e6c558c3d4a022b4f953e46db06a1dc3db905e4b629daa2e7136fd6d0c69"
+      },
+      "runId": "c0c8b803f8304c15b26dc0c23e500bf6"
+    },
+    "game-review-why-restore": {
+      "status": "PASS",
+      "scope": "game-review-why-restore",
+      "device": "127.0.0.1:5555",
+      "api": "28",
+      "apkSha256": "b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
+      "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+      "variant": "release",
+      "assertions": 2,
+      "receiptSha256": "3f36fb4c75e734d858646444db28b2b3f046ed1b7b04b5be15c10f82919d8878",
+      "captureSha256": {
+        "game-review-why-restore.png": "99eef6d3c69cac3889e825524faef0b2d76adb505e36f1d027adc406db3bb784"
+      },
+      "runId": "c0c8b803f8304c15b26dc0c23e500bf6"
+    }
+  },
+  "extentSha256": "5de763b7487149e205efdcd4366e166918d2a01d0e95a12bc9c5010e16637306"
 }

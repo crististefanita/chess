@@ -154,11 +154,8 @@ Pilotul opțional citește rezultatul Java din `--pilot`, parcurge cele trei nod
 flowchart LR
     accTitle: Revizuirea și reluarea LangGraph
     accDescr: Graful verifică identitatea reluării, compară selectorii în ordine și reconciliază recepțiile observate.
-    Facts["Revizuire Java"] -->|trimite date| Resume["verifyResume"]
-    Prior["Checkpoint anterior"] -->|fixează reluarea| Resume
-    Resume -->|continuă| Order["compareSelection"]
-    Order -->|compară planul| Receipts["reconcileReceipts"]
-    Receipts -->|scrie| Checkpoint["Checkpoint consultativ"]
+    Resume["Identitate"] -->|fixează| Order["Ordinea testelor"]
+    Order -->|verifică| Receipts["Surefire XML"]
 ```
 
 <details>
