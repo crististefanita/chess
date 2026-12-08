@@ -16,7 +16,7 @@ Rapoartele identifică APK-ul semnat, sursa și execuțiile originale. Deschide�
 ## Verificarea publicării
 
 - [Metadatele ediției GitHub](github-release.json) identifică tagul, ID-ul și hashul APK-ului.
-
+- [HTTP public](public-download.json) · [API autentificat](distribution-verification.json) · [Rutele README din main și main_RO](publication/readme-routes.json).
 
 ## Reluare offline
 
