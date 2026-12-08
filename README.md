@@ -9,7 +9,7 @@ Native Basic, Advanced și Hard folosesc căutarea proprie. Stockfish Lite ofer�
 
 ## Jocul
 
-- [Descarcă APK Chess Lab 0.18.2](https://github.com/crististefanita/chess/releases/download/v0.18.2/ChessLab-0.18.2.apk)
+- [Descarcă APK Chess Lab 0.18.3](https://github.com/crististefanita/chess/releases/download/v0.18.3/ChessLab-0.18.3.apk)
 - [Joacă în browser](https://crististefanita.github.io/chess/)
 
 ## Pe scurt
@@ -210,7 +210,7 @@ flowchart LR
 
 ## Ediția publicată
 
-- [Chess Lab 0.18.2 · note de versiune](https://github.com/crististefanita/chess/releases/tag/v0.18.2)
+- [Chess Lab 0.18.3 · note de versiune](https://github.com/crististefanita/chess/releases/tag/v0.18.3)
 
 ## Puncte de intrare
 

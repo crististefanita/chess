@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-[Contractul furnizorului](../../web/stockfish.md) deține identitatea Lite, MultiPV complet, perspectiva scorului, anularea și analiza salvată. [Recuperarea Android](../testing/android/apk-review.md) deține replay-ul durabil al analizei; [dovezile ediției](../../release/0.18.1/reports/README.md) dețin rezultatele livrării semnate. Comportamentul implementat și recepțiile edițiilor nu se repetă ca sarcini deschise.
+[Contractul furnizorului](../../web/stockfish.md) deține identitatea Lite, MultiPV complet, perspectiva scorului, anularea și analiza salvată. [Recuperarea Android](../testing/android/apk-review.md) deține replay-ul durabil al analizei; [dovezile ediției](https://github.com/crististefanita/chess/blob/fb51ed59206b7219dcd33cdb15c99f1014380ac8/release/0.18.1/reports/README.md) dețin rezultatele livrării semnate. Comportamentul implementat și recepțiile edițiilor nu se repetă ca sarcini deschise.
 
 Native Hard este un adversar separat. [Prioritățile Hard](hard.md) dețin forța lui de joc; schimbarea profesorului sau calibrarea Lite nu măsoară Elo Native.
 

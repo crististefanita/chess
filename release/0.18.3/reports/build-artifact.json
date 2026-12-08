@@ -1,0 +1,15 @@
+{
+  "version": "0.18.3",
+  "versionCode": 45,
+  "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+  "apkBytes": 4074262,
+  "apkSha256": "b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
+  "signingCertificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "alignment": "PASS",
+  "build": "PASS",
+  "lint": "PASS",
+  "lintWarnings": 74,
+  "zipCrc": "PASS"
+}

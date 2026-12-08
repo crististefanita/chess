@@ -1,0 +1,22 @@
+schema: 2
+candidateReceiptSha256: "51f8594bd8cc907bd087bca5d1b132da704268399f1da552f4be233a0167b8b1"
+reviewBase: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
+runId: "c75bea4132f34e109873875175b47c2a"
+checks:
+  - ro.atf.chess.release.RagRouteCatalogTest
+  - ro.atf.chess.DocumentationPairGovernanceTest
+  - ro.atf.chess.RagCliEncodingTest
+  - ro.atf.chess.ChessWebStockfishTransportTest
+  - ro.atf.chess.ChessComponentTest
+  - ro.atf.chess.QuestCatalogTest
+  - ro.atf.chess.StockfishProcessBurstTest
+  - ro.atf.chess.StockfishCoachingComponentTest
+  - ro.atf.chess.StockfishReviewPersistenceComponentTest
+  - ro.atf.chess.governance.documentation.DiagramLegendContractTest
+  - ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest
+  - ro.atf.chess.DocumentationRoutingTest
+  - ro.atf.chess.DocumentationGovernanceTest
+  - ro.atf.chess.PublishedReleaseArchiveTest
+  - ro.atf.chess.ReleaseModuleLayoutTest
+  - ro.atf.chess.ReleaseGovernanceTest
+  - ro.atf.chess.ExtentGovernanceTest

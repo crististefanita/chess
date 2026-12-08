@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "game-review",
+  "device": "127.0.0.1:5555",
+  "api": "28",
+  "apkSha256": "b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
+  "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+  "variant": "release",
+  "assertions": 23,
+  "receiptSha256": "c80f55f8f51fdb3ebd1cf0303dabaa7c5f4cebe0e576a8607154feed4675c46f",
+  "captureSha256": {
+    "game-review.png": "c3bb570cca9c8cd314882035939b678059696ea1dcd9903c100e2848027e00e0",
+    "game-review-navigation.png": "9b775c06e0de136eabab4812eae974fff1f92c7b0237cfedd2579fadddbbb6de",
+    "game-review-line.png": "8b39355517156660b9a8421ddc25559c46d546e975e903e5fa494c1e954dfbba",
+    "game-review-comparison.png": "8d7ec22f92c1c751d70c55ca94ad0da74626d86110585716806305b7fca7238c",
+    "game-review-actions.png": "b4106b7576a529a258919d64a9a2e27af8b3914e601b13036b7506df3cbe70e8"
+  },
+  "runId": "c0c8b803f8304c15b26dc0c23e500bf6"
+}

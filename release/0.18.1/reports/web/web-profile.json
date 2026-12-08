@@ -1,8 +1,0 @@
-{
-  "sourceCommit": "7c71dc5e13eed97193732806634c0b4adb42686e",
-  "runId": "17410bdf4909412fb3d8d5203997969b",
-  "bundleSha256": "ffac50bf030a044cb387cf4573af58897ee8126b83e5ef55bd556c743e72276d",
-  "originalBundleSha256": "a9fcf7366ab8e02d7273ba3a0bc796ab5bcff8d5909aacdb167e1af532b5e548",
-  "profile": "Qualification-only root-font 130%; complete production JavaScript/WASM/CSS runtime bytes unchanged",
-  "source": "C:\\work\\sah\\.studii\\release-0.18.1/web-release-site"
-}

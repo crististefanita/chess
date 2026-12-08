@@ -1,0 +1,13 @@
+{
+  "workflow": "https://github.com/crististefanita/chess/actions/runs/48136346407",
+  "workflowCommit": "b026490e179bb4fd2e8e37df0afe82ca560b4045",
+  "producerCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+  "runId": 48136346407,
+  "qualificationRunId": "c0c8b803f8304c15b26dc0c23e500bf6",
+  "runner": "Windows",
+  "node": "v24.22.3",
+  "stockfishSha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+  "artifactId": 16201109619,
+  "originalZipSha256": "sha256:5093665abe9d6be226b54cd45172cb846bdd81d7ed29be833ed873b707856a73",
+  "mavenExitCode": 0
+}

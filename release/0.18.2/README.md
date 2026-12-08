@@ -11,4 +11,4 @@
 - Planul RAG și recepțiile originale identifică exact versiunea și APK-ul semnat.
 - Antetul Web generat păstrează spațierea compactă existentă.
 
-[Dosarul de calificare și livrare](reports/README.md) · [Ediția de comparație 0.18.1](../0.18.1/README.md)
+[Dosarul de calificare și livrare](reports/README.md) · [Ediția de comparație 0.18.1](https://github.com/crististefanita/chess/blob/fb51ed59206b7219dcd33cdb15c99f1014380ac8/release/0.18.1/README.md)

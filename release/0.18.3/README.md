@@ -2,7 +2,8 @@
 
 ## Pe scurt
 
-Candidat pentru distribuția Android. APK-ul publicat este disponibil în [catalogul edițiilor](../README.md).
+- [APK semnat](https://github.com/crististefanita/chess/releases/download/v0.18.3/ChessLab-0.18.3.apk)
+- [Ediția pe GitHub](https://github.com/crististefanita/chess/releases/tag/v0.18.3)
 
 ## Schimbări
 
@@ -10,3 +11,5 @@ Candidat pentru distribuția Android. APK-ul publicat este disponibil în [catal
 - Testele de componentă reiau o partidă salvată cu mat în una, două și trei mutări. Verifică salvarea analizei complete și anularea când coada este plină.
 
 [Contractul Stockfish](../../web/stockfish.md)
+
+[Dosarul de calificare și livrare](reports/README.md) · [Ediția de comparație 0.18.2](../0.18.2/README.md)
