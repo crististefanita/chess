@@ -14,7 +14,6 @@ Native Hard este un adversar separat. [Prioritățile Hard](hard.md) dețin for�
 | P1 | Calibrarea calității Lite | Comparați contexte independente și sacrificii/recapturi cu un profesor mai puternic identificat separat. Păstrați diferențele CP/mat/WDL, configurația și incertitudinea; dimensiunea pachetului nu înseamnă forță Full sau Elo Native. |
 | P2 | Matricea ciclului de viață și randării | Completați rotația RO/EN la text mărit, restaurarea replay-ului deschis și anularea/restartul pe APK-ul semnat identificat și bundle-ul Web servit. Componentele își păstrează domeniul propriu. |
 | P2 | Calificare · intrarea în replay | Mutați fixture-ul YAML de randare păstrat în compatibilitatea componentelor Android. Acceptarea release-ului rămâne pe intrările curente ale utilizatorului și Why, cu aceleași negative de proveniență; fixture-ul nu demonstrează o rută curentă de îndrumare. |
-| P2 | Dovada redării Web | Redarea în browser arată furnizorul Lite și adâncimea, iar proba caută eticheta anterioară a furnizorului. Aliniați eticheta așteptată din [testul Playwright](../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java) cu [contractul furnizorului](../../web/stockfish.md#proba-stockfish-randată), apoi păstrați o rulare completă pentru indiciu, analiză și reîncărcare. |
 
 ## Închidere și dovezi
 

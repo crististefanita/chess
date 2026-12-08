@@ -94,7 +94,7 @@ Pentru o redare modificată, consemnează cele 64 de casete pătrate, laturile t
 | `MatchCapturesTest` · `AnalysisCaptureParityTest` · `ChessWebParityPublication#packagedWorkerProjectsRecordedApkCaptureFrames` | Valori Extent pentru semimutările 13–16, inversarea tablei și reload. [Cadre cu piese capturate](../atf-tests/src/test/resources/match-capture-rows.json) · [Randare simulată](tests/match/presentation/match-captures.test.mjs) |
 | `MatchSeatParityTest` · `MatchSetupTest` · `MatchHistorySelectionTest` | Locuri stabile, nume distincte, etichete de început și capăt și aceeași semimutare afișată. |
 
-`MatchAnalysisParityTest` verifică obligatoriu cazurile numerice Native pe JVM. Metoda cu workerul împachetat cere `-Dchess.web.nativeCompatibility=true` pentru fostul furnizor Native. Pentru comportamentul Stockfish curent, folosiți [verificările providerului](stockfish.md#verificare).
+`MatchAnalysisParityTest` verifică obligatoriu cazurile numerice Native pe JVM. Metoda cu workerul împachetat cere `-Dchess.web.nativeCompatibility=true` pentru fostul furnizor Native. Fiecare caz de compatibilitate are o limită de 600 de secunde pentru procesul care execută căutarea Native compilată cu TeaVM. Probele implicite ale workerului păstrează limita de 180 de secunde. Pentru comportamentul Stockfish curent, folosiți [verificările providerului](stockfish.md#verificare).
 
 Urmează [ghidul analizei AI](games.md#analiza-în-partida-cu-ai) pentru traseul din interfață. Asociază capturile pe compact și lat când verifici încadrarea vizuală.
 

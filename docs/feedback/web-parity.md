@@ -16,8 +16,6 @@ Registrul urmărește diferențele rămase între APK și Web.
 
 Transportul bazat pe revizii și colectarea dovezilor din browser aparțin contractului Web Chess. Calificați schimbările în componentele responsabile cu revizia cererii și dovada originală din raport. Raportați la ATF J0 o lacună reutilizabilă cu proba eșuată și coordonata exactă a bibliotecii. [Testarea Chess](../testing/README.md)
 
-**P2 · Dovada listei de partide în browser.** Parcursul Playwright ajunge la reîncărcare, dar serverul său loopback trimite WASM-ul Stockfish cu un tip MIME respins de Chromium. Aliniați răspunsul la `application/wasm`, apoi rulați din nou parcursul original până la aserțiunea care cere absența erorilor de pagină. [Proba listelor de partide](../../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) · [Verificarea Web](../../web/verification.md#partide-salvate-arhivă-și-continuare)
-
 ## WEB-01 · Motor și contract de aplicație
 
 **P1 · Responsabil Chess.** `ChessActivity` încă deține meniurile, istoricul, salvarea și replicile întârziate; `WebChessGame` consumă deja `ChessGameSession`. Extrage deciziile comune de reluare, anulare și rezultat întârziat din `ChessActivity` și `AnalysisActivity` într-un responsabil testat JVM, păstrând navigarea și politica persistenței. [Motor și proiecție](../testing/README.md#motor-și-proiecție)

@@ -3871,7 +3871,7 @@ testChanges:
     from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
     replacement: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
     test: ro.atf.chess.MatchAnalysisParityTest#nativeModelProjectsTheDisplayedMatchFrame
-    contract: "Compară checkpointul nominal exact și cadrele proiectate cu JVM prin registrul salvat și păstrează aserțiunile inițiale despre inventar, rânduri și limita de timp a snapshotului complet."
+    contract: "Compară checkpointul nominal exact și cadrele proiectate cu JVM prin registrul salvat și păstrează aserțiunile inițiale despre inventar, rânduri și limita de timp a snapshotului complet. Limitează separat durata procesului de compatibilitate Native."
     allowDelete: false
 
   - id: CHESS-JVM-NAMED-CHECKPOINT-ROUNDTRIP
