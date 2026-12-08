@@ -16,7 +16,7 @@ These reports identify the signed APK, its source and the original test executio
 ## Publication verification
 
 - [GitHub release metadata](github-release.json) records the tag, asset ID and APK digest.
-
+- [Public HTTP](public-download.json) · [Authenticated API](distribution-verification.json) · [README routes on main and main_RO](publication/readme-routes.json).
 
 ## Offline replay
 
