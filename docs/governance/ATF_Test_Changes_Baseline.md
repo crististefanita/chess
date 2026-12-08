@@ -75,6 +75,22 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS
+    base: "d4137e52684c017c38bd9512265f3e65840841b6"
+    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    test: ro.atf.chess.TestMatrixGovernanceTest#documentedLevelsSelectTheirRealOwnerAndExecutor
+    contract: "Verify each collapsed module section still owns the same executable selectors, test levels and direct guide links."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-STOCKFISH-0183-ANDROID-VERSION</strong></summary>
 
 ```yaml
@@ -101,22 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
     test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
     contract: "Select the native process burst and review persistence components for Stockfish transport changes. Preserve the signed Android check as separate evidence."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-STOCKFISH-0183-REACTOR-3</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-STOCKFISH-0183-REACTOR-3
-    base: "fb51ed59206b7219dcd33cdb15c99f1014380ac8"
-    from: release-tools/pom.xml
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    test: ro.atf.chess.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
-    contract: "Verify that the aligned candidate still resolves the independent release-tools artifact through the Maven reactor."
     allowDelete: false
 ```
 

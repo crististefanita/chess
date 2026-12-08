@@ -4050,3 +4050,11 @@ testChanges:
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
     contract: "Verify the Gradle version 0.18.3 and code 45 against the Maven reactor, active candidate catalog and preceding published Android package."
     allowDelete: false
+
+  - id: CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS
+    base: "d4137e52684c017c38bd9512265f3e65840841b6"
+    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    test: ro.atf.chess.TestMatrixGovernanceTest#documentedLevelsSelectTheirRealOwnerAndExecutor
+    contract: "Verify each collapsed module section still owns the same executable selectors, test levels and direct guide links."
+    allowDelete: false

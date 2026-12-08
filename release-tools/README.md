@@ -154,11 +154,8 @@ The optional pilot reads Java’s `--pilot` snapshot, runs the three graph nodes
 flowchart LR
     accTitle: LangGraph review and resume
     accDescr: The graph checks the resume identity, compares the ordered selectors and reconciles the observed receipts.
-    Facts["Java review"] -->|sends facts| Resume["verifyResume"]
-    Prior["Prior checkpoint"] -->|pins resume| Resume
-    Resume -->|continues| Order["compareSelection"]
-    Order -->|matches plan| Receipts["reconcileReceipts"]
-    Receipts -->|writes| Checkpoint["Advisory checkpoint"]
+    Resume["Run identity"] -->|pins| Order["Selector order"]
+    Order -->|checks| Receipts["Surefire XML"]
 ```
 
 <details>

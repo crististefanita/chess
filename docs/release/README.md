@@ -55,7 +55,7 @@ Read the current version from `origin/main`. Prepare the candidate in a clean ex
 6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
 7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
 8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
-9. Deliver the current edition into the development checkout and run `ReleaseGate local-delivery`. [Local published release](#local-published-release)
+9. Sync the published edition to `C:\work\1\atf_j7\release` and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -118,21 +118,53 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate verify-evidence $ver
 
 Pin the published Git commit and the qualified APK producer separately. The [synchronizer](../../release-tools/scripts/sync-published-release.ps1) reads the catalog and original reports from the published tree. It checks qualification, the tag, the README route and both download receipts before replacing the local projection.
 
-- Stage under `C:\work\sah` outside both checkouts. Save the previous destination for recovery and check for concurrent work before replacing the development checkout’s `release/` directory.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Deliver the published edition to ATF-J7
+    accDescr: The released source and verified APK supply the ATF-J7 projection. Verify that same destination and retain its receipt.
+    Source["Published Git"] -->|syncs| Target["ATF-J7"]
+    Target -->|verifies| Receipt["Receipt"]
+```
+
+<details>
+<summary><strong>Legend — delivery evidence</strong></summary>
+
+- The source includes the published README, both download receipts and the APK tied to the qualified producer.
+- Run synchronization and verification against the same absolute destination. Record that destination next to the green receipt.
+
+</details>
+
+<details>
+<summary><strong>References — delivery executors</strong></summary>
+
+- [Synchronizer](../../release-tools/scripts/sync-published-release.ps1) · [Local delivery gate](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
+
+</details>
+
+- Deliver the published edition to `C:\work\1\atf_j7\release`. Use `C:\work\2\sah` for preparation and verification. A successful staging check there still needs a `ReleaseGate local-delivery` receipt for the ATF-J7 destination.
+- Stage outside both checkouts. Preserve the previous projection for recovery and record the absolute destination and the gate output with the RAG evidence.
 - The local `PUBLISHED_RELEASE_CHECKOUT` index contains the current edition, exact APK, Extent, receipts and edition README. The tracked catalog owns the previous comparison edition.
 - Run `ReleaseGate local-delivery` to check every delivered file. `local-sync.yaml` binds the publication commit, qualified producer and inventory. Keep the local APK and receipt outside Git. Repeating an identical delivery returns `UNCHANGED`.
 
 <details>
-<summary><strong>Refresh the identified local release</strong></summary>
+<summary><strong>Sync the published release to ATF-J7</strong></summary>
 
 ```powershell
-git fetch origin
-$publication = git rev-parse origin/main_RO
-$destination = Join-Path $developmentCheckout 'release'
-$work = 'C:\work\sah\.studii\release-sync'
+$releaseRemote = 'https://github.com/crististefanita/chess.git'
+git fetch --tags $releaseRemote refs/heads/main_RO
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$publication = (git rev-parse FETCH_HEAD).Trim()
+$destination = 'C:\work\1\atf_j7\release'
+$work = 'C:\work\2\sah\verification\delivery-j7'
+New-Item -ItemType Directory -Force $work | Out-Null
 ./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk
+$receipt = Join-Path $work 'verify.log'
+"Destination=$destination" | Set-Content -LiteralPath $receipt
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk |
+  Tee-Object -FilePath $receipt -Append
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 ```
 
 </details>
