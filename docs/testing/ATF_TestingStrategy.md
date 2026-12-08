@@ -12,19 +12,19 @@ Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o p
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: De la schimbare la dovadă
-    accDescr: Schimbarea determină un test JVM sau o probă pe platformă. Fiecare produce dovezi pentru Extent.
+    accDescr: Schimbarea duce la un test JVM sau la o probă pe platformă. Fiecare produce dovada specifică executorului.
     Change["Schimbare"] -->|selectează| JVM["Test JVM"]
     Change -->|cere UI| Platform["Probă UI"]
-    JVM -->|raportează| Extent["Extent"]
-    Platform -->|transmite| Extent
+    JVM -->|consemnează| Evidence["Dovadă originală"]
+    Platform -->|produce| Evidence
 ```
 
 <details>
 <summary><strong>Legendă — ce observă fiecare traseu</strong></summary>
 
 - **Testul JVM** verifică o regulă, o tranziție sau un adaptor cu intrări controlate.
-- **Proba UI** observă comportamentul real pe Android sau Web. Extent importă recepția originală.
-- **Extent** arată comparațiile măsurate. Calificarea verifică sursa și domeniul lor.
+- **Proba UI** observă comportamentul real pe Android sau Web. Android poate furniza o recepție importată ulterior. Playwright scrie propriul raport de browser.
+- **Dovada originală** leagă observația de rulare, intrări și graniță. Calificarea verifică proveniența și aria acesteia.
 
 </details>
 
@@ -49,6 +49,8 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 | Guvernanță | Identitatea sursei și a rulării, paritate și recepții invalide | Regula verificată și contraexemplul respins. [Baza Git](#schimbarea-testelor-față-de-o-bază-git) |
 | E2E sau sanity pe platformă | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](android/ui-promotion.md) |
 | Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
+
+Componenta de recomandări Android rulează prin Maven/JUnit, iar analiza în aplicația instalată rulează prin instrumentare. Testul E2E Stockfish Web servește pachetul pregătit prin loopback. Consultați [ghidul executorilor și al dovezilor](../../atf-tests/ATF_TestingGuide.md#matricea-de-testare) înainte de a alege proba de platformă.
 
 Pentru E2E nativ, identifică APK-ul instalat și profilul dispozitivului. Pentru Web, consemnează browserul și buildul servit. Păstrează recepțiile originale și capturile necesare afirmației. [Dovezi publicate](../../release/README.md#ediția-publicată)
 

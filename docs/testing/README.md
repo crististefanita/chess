@@ -23,7 +23,7 @@
 ### Grupuri de ghiduri
 
 - [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · alege runnerul și localizează dovezile.
-- [Selectori executabili pe module](../../atf-tests/test-matrix.md) · alegeți comanda și sursa dovezii.
+- [Selectori executabili pe module](../../atf-tests/test-matrix.md) · consultați harta de acoperire ✅ și deschideți selectorii exacți.
 - [Verificări Android](android/README.md) deține procedurile de redare, analiză finală și upgrade.
 - [Verificări și studii ale motorului](engine/README.md) leagă dovezile Hard curente, calibrarea, experimentele de căutare și curarea problemelor.
 - [Calificarea UI](android/ui-promotion.md) și [ciclul documentației](documentation-lifecycle.md) dețin admiterea și păstrarea dovezilor.
