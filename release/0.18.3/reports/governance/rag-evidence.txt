@@ -1,0 +1,78 @@
+ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.
+DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documenta╚¢ie bilingv─â).
+  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.
+COVERED | android/app/build.gradle
+COVERED | atf-tests/pom.xml
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishTransport.java
+COVERED | docs/governance/ATF_Test_Changes_Baseline.md
+COVERED | docs/testing/test-changes.yaml
+COVERED | pom.xml
+COVERED | release-tools/pom.xml
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java
+COVERED | release/0.18.3/README.md
+COVERED | release/index.json
+COVERED | web/stockfish.md
+docs/testing/documentation-lifecycle.md:44 ## Hard and RAG authority
+  SHA-256 8c35d0f8181b8efce5962af04c90e8cfd21cc56a369e45acc30df28a550c7948
+  Verify RagRouteCatalogTest, DocumentationPairGovernanceTest and RagCliEncodingTest
+web/stockfish.md:135 ## Verification
+  SHA-256 ceb2a04b51d0ac78f21adcfd81e7836086fc6a3f4e220e35875c1a066d3d8965
+  Verify ChessWebStockfishTransportTest, node --test web/tests/stockfish/stockfish*.test.mjs with the pinned WASM, and a separate Browser MCP rendered check
+docs/testing/README.md:50 ## Engine and projection
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify ChessComponentTest and QuestCatalogTest
+docs/testing/README.md:200 ## Android Sanity
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify BoardSanity
+web/stockfish.md:150 ### Native UCI bursts near mate
+  SHA-256 ceb2a04b51d0ac78f21adcfd81e7836086fc6a3f4e220e35875c1a066d3d8965
+  Verify StockfishProcessBurstTest, StockfishCoachingComponentTest, StockfishReviewPersistenceComponentTest and signed native review via BoardSanity -Distribution -GameReviewOnly
+docs/testing/README.md:146 ## Test changes against a Git baseline
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify TestChangeReview with the explicit Git baseline and ReleaseGate preflight
+docs/testing/README.md:138 ## JVM suites
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify ChessJvmSuite and ChessGovernanceSuite
+docs/governance/README.md:49 ## Documentation Checks
+  SHA-256 c95c5f2df4b81a8d8fe0ac911788c6d9e0f294c9b001284434a65c9927aebbcc
+  Verify DiagramLegendContractTest, MarkdownDiagramGovernanceTest, DocumentationRoutingTest and DocumentationGovernanceTest
+docs/release/README.md:117 ## Local published release
+  SHA-256 e81573c7e203e17313aad852d2bb9913851610129daa61aa8f094bcf15a9256d
+  Verify PublishedReleaseArchiveTest and PublishedReleaseArchive verify
+release-tools/README.md:13 ## Responsibilities
+  SHA-256 ad40e70db6d7c1b55d2586ce9286860d49e202df4f535e716635358fa4c3a596
+  Verify ReleaseModuleLayoutTest and module JAR packaging
+docs/release/README.md:46 ## Qualification and Publication
+  SHA-256 e81573c7e203e17313aad852d2bb9913851610129daa61aa8f094bcf15a9256d
+  Verify DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest
+1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
+3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) ┬╖ [Web publication](../../web/parity.md#publishing-the-link)
+4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
+5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) ┬╖ [Replay checks](../testing/android/android-replay.md#compact-release-probe)
+7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
+8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
+9. Deliver the current edition into the development checkout and run `ReleaseGate local-delivery`. [Local published release](#local-published-release)
+RAG_EVIDENCE | source=ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b base=fb51ed59206b7219dcd33cdb15c99f1014380ac8 candidateReceiptSha256=51f8594bd8cc907bd087bca5d1b132da704268399f1da552f4be233a0167b8b1 apkSha256=b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015 planSha256=759aff79c32bbc2f553f3c4ac74655308f2007fa3d6af86acb958cfa358261d5 runId=c75bea4132f34e109873875175b47c2a
+RECEIPT_MATCHED | ro.atf.chess.release.RagRouteCatalogTest sha256=9e0186ef50a9cb5a498c5abffbd4fe1696481df0a0f4daa7a12fba703eb4922c cases=4
+RECEIPT_MATCHED | ro.atf.chess.DocumentationPairGovernanceTest sha256=7073c0d7d0af561dbf43938043e03dcc0a1df539c970df09a35c2305138c01c6 cases=3
+RECEIPT_MATCHED | ro.atf.chess.RagCliEncodingTest sha256=8dd9fc9f2682f0057a49a0f0a91b6381c24b27b6a31ec7f596b376475012475c cases=5
+RECEIPT_MATCHED | ro.atf.chess.ChessWebStockfishTransportTest sha256=b4c57b46265e16015aa206b06a7585b3c9d3166b4debefcf62ce05ac9e038861 cases=4
+RECEIPT_MATCHED | ro.atf.chess.ChessComponentTest sha256=f95bc37f1dd6753c6fa50561e8585a607cbb2be299e64cd543629d499370a09a cases=7
+RECEIPT_MATCHED | ro.atf.chess.QuestCatalogTest sha256=52240fc775b6d03040bd7f1f2b6f101571eef1dd0516454dac098cb73e08afd8 cases=13
+RECEIPT_MATCHED | ro.atf.chess.StockfishProcessBurstTest sha256=205518d473b454ac9d13189cbf36e830aefc1acd18ff0be444af66472e91c910 cases=3
+RECEIPT_MATCHED | ro.atf.chess.StockfishCoachingComponentTest sha256=4318a357492d36c56a41302d34f773f7d9f051f6b952b988c8863aeac7a5361e cases=13
+RECEIPT_MATCHED | ro.atf.chess.StockfishReviewPersistenceComponentTest sha256=58a91e094db8f2e14a5f8414ebdf11b105245c0fde2b71f22ee51f416039587f cases=8
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.DiagramLegendContractTest sha256=c387087e1b67b635f50e69d6a6d686b53d68c58fc7cf3841561da4d7201a2a84 cases=8
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest sha256=869581fba1d3fe30806c8dc9c42575e6d9a92713f6f640b2b85de1e38bb3affd cases=4
+RECEIPT_MATCHED | ro.atf.chess.DocumentationRoutingTest sha256=a652865c0e66374e4e39c85c93ec114a37ccaabe2b6894c85f0c4ef189b7e039 cases=5
+RECEIPT_MATCHED | ro.atf.chess.DocumentationGovernanceTest sha256=fac235502272e47972d7b7c64a34e4afa7a25e8c8915506666ded0acfb0d093f cases=23
+RECEIPT_MATCHED | ro.atf.chess.PublishedReleaseArchiveTest sha256=8943a936b9b73aaf0bd4fad788a12153c0a0993c98ca3b65f09651d76e53e147 cases=7
+RECEIPT_MATCHED | ro.atf.chess.ReleaseModuleLayoutTest sha256=f364a6b3d67d86bc323289405ee55708d5ea510b9220b21fa6a57495b416f6a8 cases=7
+RECEIPT_MATCHED | ro.atf.chess.ReleaseGovernanceTest sha256=84ce5a26b517b1184c59509e8b97b5b584c72fd72ef52d4d3afabfe4edad1741 cases=32
+RECEIPT_MATCHED | ro.atf.chess.ExtentGovernanceTest sha256=3259e29370b39391696f15f6fa0ee947c49fc15d177000eedb154c5b639aa114 cases=8
+OTHER_GUIDANCE | NOT_OBSERVED

@@ -2,7 +2,8 @@
 
 ## Overview
 
-Candidate for Android distribution. The published APK is listed in the [release catalog](../README.md).
+- [Signed APK](https://github.com/crististefanita/chess/releases/download/v0.18.3/ChessLab-0.18.3.apk)
+- [GitHub Release](https://github.com/crististefanita/chess/releases/tag/v0.18.3)
 
 ## Changes
 
@@ -10,3 +11,5 @@ Candidate for Android distribution. The published APK is listed in the [release 
 - Component tests replay a saved game with mate in one, two and three. They verify complete review persistence and cancellation with a full queue.
 
 [Stockfish contract](../../web/stockfish.md)
+
+[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.2](../0.18.2/README.md)

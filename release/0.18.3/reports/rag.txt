@@ -1,0 +1,70 @@
+ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.
+DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documenta╚¢ie bilingv─â).
+  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.
+COVERED | android/app/build.gradle
+COVERED | atf-tests/pom.xml
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishTransport.java
+COVERED | docs/governance/ATF_Test_Changes_Baseline.md
+COVERED | docs/testing/test-changes.yaml
+COVERED | pom.xml
+COVERED | release-tools/pom.xml
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java
+COVERED | release/0.18.3/README.md
+COVERED | release/index.json
+COVERED | web/stockfish.md
+docs/testing/documentation-lifecycle.md:44 ## Hard and RAG authority
+  SHA-256 8c35d0f8181b8efce5962af04c90e8cfd21cc56a369e45acc30df28a550c7948
+  Verify RagRouteCatalogTest, DocumentationPairGovernanceTest and RagCliEncodingTest
+web/stockfish.md:135 ## Verification
+  SHA-256 ceb2a04b51d0ac78f21adcfd81e7836086fc6a3f4e220e35875c1a066d3d8965
+  Verify ChessWebStockfishTransportTest, node --test web/tests/stockfish/stockfish*.test.mjs with the pinned WASM, and a separate Browser MCP rendered check
+docs/testing/README.md:50 ## Engine and projection
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify ChessComponentTest and QuestCatalogTest
+docs/testing/README.md:200 ## Android Sanity
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify BoardSanity
+web/stockfish.md:150 ### Native UCI bursts near mate
+  SHA-256 ceb2a04b51d0ac78f21adcfd81e7836086fc6a3f4e220e35875c1a066d3d8965
+  Verify StockfishProcessBurstTest, StockfishCoachingComponentTest, StockfishReviewPersistenceComponentTest and signed native review via BoardSanity -Distribution -GameReviewOnly
+docs/testing/README.md:146 ## Test changes against a Git baseline
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify TestChangeReview with the explicit Git baseline and ReleaseGate preflight
+docs/testing/README.md:138 ## JVM suites
+  SHA-256 e3984466d086d274d2d906d868ee8b29d9c313f2365dec554b341f7219acee7e
+  Verify ChessJvmSuite and ChessGovernanceSuite
+docs/governance/README.md:49 ## Documentation Checks
+  SHA-256 c95c5f2df4b81a8d8fe0ac911788c6d9e0f294c9b001284434a65c9927aebbcc
+  Verify DiagramLegendContractTest, MarkdownDiagramGovernanceTest, DocumentationRoutingTest and DocumentationGovernanceTest
+docs/release/README.md:117 ## Local published release
+  SHA-256 e81573c7e203e17313aad852d2bb9913851610129daa61aa8f094bcf15a9256d
+  Verify PublishedReleaseArchiveTest and PublishedReleaseArchive verify
+release-tools/README.md:13 ## Responsibilities
+  SHA-256 ad40e70db6d7c1b55d2586ce9286860d49e202df4f535e716635358fa4c3a596
+  Verify ReleaseModuleLayoutTest and module JAR packaging
+docs/release/README.md:46 ## Qualification and Publication
+  SHA-256 e81573c7e203e17313aad852d2bb9913851610129daa61aa8f094bcf15a9256d
+  Verify DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest
+1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
+3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) ┬╖ [Web publication](../../web/parity.md#publishing-the-link)
+4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
+5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) ┬╖ [Replay checks](../testing/android/android-replay.md#compact-release-probe)
+7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
+8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
+9. Deliver the current edition into the development checkout and run `ReleaseGate local-delivery`. [Local published release](#local-published-release)
+RAG_PLAN | source=ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b base=fb51ed59206b7219dcd33cdb15c99f1014380ac8 planSha256=759aff79c32bbc2f553f3c4ac74655308f2007fa3d6af86acb958cfa358261d5 runId=c75bea4132f34e109873875175b47c2a
+JVM_SELECTOR | ro.atf.chess.release.RagRouteCatalogTest,ro.atf.chess.DocumentationPairGovernanceTest,ro.atf.chess.RagCliEncodingTest,ro.atf.chess.ChessWebStockfishTransportTest,ro.atf.chess.ChessComponentTest,ro.atf.chess.QuestCatalogTest,ro.atf.chess.StockfishProcessBurstTest,ro.atf.chess.StockfishCoachingComponentTest,ro.atf.chess.StockfishReviewPersistenceComponentTest,ro.atf.chess.governance.documentation.DiagramLegendContractTest,ro.atf.chess.governance.documentation.MarkdownDiagramGovernanceTest,ro.atf.chess.DocumentationRoutingTest,ro.atf.chess.DocumentationGovernanceTest,ro.atf.chess.PublishedReleaseArchiveTest,ro.atf.chess.ReleaseModuleLayoutTest,ro.atf.chess.ReleaseGovernanceTest,ro.atf.chess.ExtentGovernanceTest
+SEPARATE_CHECK | node --test web/tests/stockfish/stockfish*.test.mjs
+SEPARATE_CHECK | BoardSanity
+SEPARATE_CHECK | BoardSanity -Distribution -GameReviewOnly
+SEPARATE_CHECK | TestChangeReview
+SEPARATE_CHECK | ReleaseGate preflight
+SEPARATE_CHECK | ChessJvmSuite
+SEPARATE_CHECK | ChessGovernanceSuite
+SEPARATE_CHECK | PublishedReleaseArchive verify
+OTHER_GUIDANCE | NOT_OBSERVED

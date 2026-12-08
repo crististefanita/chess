@@ -11,4 +11,4 @@
 - The RAG plan and original receipts identify the exact revision and signed APK.
 - The generated Web header preserves the existing compact spacing.
 
-[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.1](../0.18.1/README.md)
+[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.1](https://github.com/crististefanita/chess/blob/fb51ed59206b7219dcd33cdb15c99f1014380ac8/release/0.18.1/README.md)

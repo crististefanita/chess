@@ -1,0 +1,14 @@
+{
+  "notesUtf8": "PASS",
+  "sourceCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b",
+  "tag": "v0.18.3",
+  "bytes": 4074262,
+  "assetId": 851892186,
+  "releaseUrl": "https://github.com/crististefanita/chess/releases/tag/v0.18.3",
+  "releaseId": 474210023,
+  "digest": "sha256:b5cd45b8cb1ebbcd7ba28004fa27808a2b3dba75f76bf21f5a1f67355eeac015",
+  "assetUrl": "https://github.com/crististefanita/chess/releases/download/v0.18.3/ChessLab-0.18.3.apk",
+  "publishedUtc": "2026-12-08T19:11:45Z",
+  "draft": false,
+  "targetCommit": "ed3e9b3514a1ea7d47b30ac75e6c2cfee629af0b"
+}

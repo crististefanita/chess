@@ -2,7 +2,7 @@
 
 ## Overview
 
-The [provider contract](../../web/stockfish.md) owns Lite identity, complete MultiPV, score perspective, cancellation and saved analysis. [Android recovery](../testing/android/apk-review.md) owns durable review replay; [release evidence](../../release/0.18.1/reports/README.md) owns signed-delivery results. Implemented behavior and edition receipts are not repeated as pending tasks.
+The [provider contract](../../web/stockfish.md) owns Lite identity, complete MultiPV, score perspective, cancellation and saved analysis. [Android recovery](../testing/android/apk-review.md) owns durable review replay; [release evidence](https://github.com/crististefanita/chess/blob/fb51ed59206b7219dcd33cdb15c99f1014380ac8/release/0.18.1/reports/README.md) owns signed-delivery results. Implemented behavior and edition receipts are not repeated as pending tasks.
 
 Native Hard is a separate opponent. [Hard priorities](hard.md) own its playing-strength work; changing the teacher or calibrating Lite does not measure Native Elo.
 
