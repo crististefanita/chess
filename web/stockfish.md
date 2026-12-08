@@ -20,28 +20,37 @@ Authored solutions and measured opening references keep their original provenanc
 
 ## Request and validation
 
+The initial FEN and full move prefix carry side, rights, clocks and repetition history. Java verifies provider, build, options, depth, source and every PV move. The Web broker owns request lifetime and exact-result reuse before Java applies the result.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Bind a calculated search to its source position
-    accDescr: Java supplies the exact source context and validates the legal lines before displaying the result.
-    Source["Position"] -->|history| Search["Lite"]
-    Search -->|cohort| View["Java check"]
+    accTitle: Route a Web Stockfish request through the broker
+    accDescr: Validate the private worker request, reuse an exact cached result when possible, and discard results from cancelled or replaced jobs.
+    Worker["Java worker request"] -->|normalize| Lookup{"Cache hit?"}
+    Lookup -->|yes| Return["Reply to worker"]
+    Lookup -->|no| Search["Search Lite"]
+    Search -->|finished| Owner{"Same active job?"}
+    Owner -->|no| Drop["Discard result"]
+    Owner -->|yes| Cache["Check cache admission"]
+    Cache -->|send result| Return
+    Return -->|validate context| Apply["Java applies result"]
 ```
 
 <details>
-<summary><strong>Legend — position identity and cancellation</strong></summary>
+<summary><strong>Legend — request ownership, cache and final validation</strong></summary>
 
-- The initial FEN and full move prefix carry side, rights, clocks and repetition history. Java verifies provider, build, options, depth, source and every PV move.
-- Coaching and opponent turns own separate requests. A changed position cancels its coaching request and stale results leave the current display intact. Failed startup or incomplete exact evidence reports Lite analysis as unavailable.
+- The request ID belongs to one worker. The broker consumes private Stockfish messages before UI listeners. Cancel or termination removes that owner's job and aborts its search. A late result from a removed job cannot reach Java.
+- Each client keeps up to 64 cached results. The key binds provider/build, exact history and root, budget, MultiPV, forced move or depth, and request purpose. Cache admission requires a finished, complete and exact result for the bound source. A cache miss can return to Java even when the result is ineligible for reuse. Java decides whether the result can be used.
+- Coaching and opponent searches have separate purposes. Failed startup or incomplete exact coaching is reported as unavailable. Android supplies the same Java analysis contract through the native UCI process adapter.
 
 </details>
 
 <details>
-<summary><strong>References — transports and validation</strong></summary>
+<summary><strong>References — request routing and validation</strong></summary>
 
-- Web uses the pinned WASM via the [broker](src/main/web/stockfish-broker.mjs) and [analysis policy](src/main/web/stockfish-analysis.mjs). [Transport assertions](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
-- Android uses [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java), [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) and the [packaged-engine adapter](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java).
+- [Web broker](src/main/web/stockfish-broker.mjs) · [Analysis policy](src/main/web/stockfish-analysis.mjs) · [Broker tests](tests/stockfish/stockfish-broker.test.mjs) · [Transport assertions](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) · [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Packaged-engine adapter](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
 
 </details>
 

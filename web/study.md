@@ -59,26 +59,30 @@ sequenceDiagram
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Practice the lesson and explore a recommendation
-    accDescr: The lesson saves its cursor. Analysis of the displayed position supplies the evaluation and lines for separate replay.
-    Lesson["Lesson"] -->|saves| Cursor["Cursor"]
-    Cursor -->|analysis| Replay["Replay"]
-    Replay -->|returns| Cursor
+    accTitle: Keep the opening lesson and AI replay on the selected position
+    accDescr: The lesson supplies the taught hint. Calculated analysis is published only for the same lesson, ply and FEN.
+    Cursor["Lesson position"] -->|lesson hint| Taught["Taught move"]
+    Cursor -->|AI enabled| Calc["Calculate advice"]
+    Calc -->|same frame| Ready["Score and lines"]
+    Calc -->|frame changed| Drop["Ignore reply"]
+    Ready -->|open line| Preview["Independent replay"]
+    Preview -->|close| Cursor
 ```
 
 <details>
-<summary><strong>Legend — lesson and replay</strong></summary>
+<summary><strong>Legend — taught line, calculated advice and navigation</strong></summary>
 
-- `OpeningLesson` owns the prefix, book reply and history. **Play from here** uses the position under review. Open the lesson explanation to read the full text.
-- The lesson hint follows the taught line. With AI analysis on, Web requests Stockfish Lite for the displayed position. One result supplies both the bar and recommendations. Switching replay lines preserves the lesson cursor.
-- The comparison jumps to a decisive move only when the evidence and ply exist in the verified line. Closing returns to the lesson with its square and position retained.
+- `OpeningLesson` owns the prefix, book reply and history. The taught hint follows the lesson. **Play from here** uses the position under review. Open the lesson explanation to read the full text.
+- The AI request belongs to the lesson ID, ply and FEN. The controller checks that frame and its request number when Stockfish returns. Java also checks the prepared revision and context key. One accepted result supplies the bar and recommendations.
+- Replay tracks each candidate with a separate cursor. The comparison jumps to a decisive move only when the evidence and ply exist in the verified line. Closing retains the lesson cursor and source square.
 
 </details>
 
 <details>
-<summary><strong>References — lesson and analysis</strong></summary>
+<summary><strong>References — lesson, validity and replay checks</strong></summary>
 
-- [Lesson controller](src/main/web/study-openings.mjs) · [Lesson evidence](../docs/board/openings.md#opening-flow-evidence) · [Stockfish contract](stockfish.md#scores-hints-and-review)
+- [Lesson controller](src/main/web/study-openings.mjs) · [Java adapter](src/main/java/ro/atf/chess/WebOpeningStudy.java) · [Opening study tests](tests/study/lessons/study-openings.test.mjs)
+- [Lesson evidence](../docs/board/openings.md#opening-flow-evidence) · [Stockfish contract](stockfish.md#scores-hints-and-review)
 
 </details>
 

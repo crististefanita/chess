@@ -103,6 +103,36 @@ Use the [compact Android replay probe](android-replay.md#compact-release-probe) 
 
 ## TalkBack probe
 
+Choose the evidence according to what the probe observes.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Choose the TalkBack evidence for gestures or speech
+    accDescr: Gesture verification uses Android accessibility focus events. Speech verification uses synthesis observed within the marked action.
+    Input["TalkBack action"] -->|touch swipes| Gesture["Focus events"]
+    Input -->|review speech| Speech["Synthesis receipt"]
+    Gesture -->|ordered markers| Trace["Gesture report"]
+    Speech -->|action intervals| Review["Speech report"]
+```
+
+<details>
+<summary><strong>Legend — focus, synthesis and evidence scope</strong></summary>
+
+- The gesture route verifies active color → hinted piece → destination in both orientations. Android accessibility focus and the matching frames prove the touch sequence. The report records whether the anchor was placed programmatically or reached by touch.
+- The Game Review speech route binds the same archived fixture, locale receipts and captures to one run. The observer supplies accepted TalkBack text and PCM inside the marked actions. The report verifies those intervals.
+- JVM checks exercise hint projection, graph selection and formatting. The two native reports retain their original evidence and answer different questions.
+
+</details>
+
+<details>
+<summary><strong>References — gesture oracle and speech receipts</strong></summary>
+
+- [TalkBack publisher](../../../atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java) · [Game Review speech reader](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java)
+- [Hint projection test](../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) · [Graph layout test](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java)
+
+</details>
+
 <details>
 <summary><strong>Checks and limits — TalkBack probe</strong></summary>
 

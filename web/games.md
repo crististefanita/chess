@@ -89,11 +89,40 @@ The checkbox is inactive in history. At the current position, clearing it lets t
 
 ## Analysis in an AI match
 
-- Analysis starts unchecked and persists in the slot. The bar spans the board's left edge, White's score appears above history and the bulb sits by the arrows. The bar colors follow board orientation.
-- A separate worker calculates analysis. The 64-position cache retains complete results for the unchanged checkpoint. Returning to a cached position resets the hint cursor. A position change invalidates pending work. Reload starts with an empty analysis cache.
+Analysis starts unchecked and persists in the slot. The bar follows board orientation, White's score appears above history and the bulb sits by the arrows.
 
-- The bulb clears selection and shows the recommended move. At the current position, tapping its legal destination can play it when no piece is selected. **Calculated line** and **Mating line** keep the source board's square, with fixed header and navigation and a separately scrollable explanation. Closing returns to the history position. Reopening the slot returns to the latest move with the hint hidden. [Component and UI checks](../docs/testing/README.md#analysis-in-the-ai-game)
-- **📊 Game review** appears with the result at the final position. The menu also offers review during play when analysis is enabled and there are moves. [Per-move calculation and reopening](game-review.md#resuming-an-archived-match-review)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Keep match analysis bound to the displayed position
+    accDescr: Reuse the current session on a flip. Start a new worker for a different match, checkpoint or ply and admit only the correlated result.
+    View["Displayed match"] -->|analysis off| Stop["Close analysis"]
+    View -->|same position| Keep["Keep session"]
+    View -->|new position| Start["Replace worker"]
+    Start -->|open request| Reply{"Response current?"}
+    Reply -->|obsolete| Drop["Ignore reply"]
+    Reply -->|matches| Show["Score and hint"]
+    Reply -->|invalid| Unavailable["Analysis unavailable"]
+```
+
+<details>
+<summary><strong>Legend — session identity, cancellation and replay</strong></summary>
+
+- **Keep or replace.** A session belongs to the match ID, analysis checkpoint and displayed ply. Flipping the same position updates presentation and keeps the session. A new source or disabling analysis terminates the old worker. Reload creates a new page session and an empty in-memory broker cache.
+- **Accept the current reply.** Ignore replies from a replaced worker or a different pending request. A wrong revision or ply on the pending request marks analysis unavailable. The [Stockfish broker](stockfish.md#request-and-validation) can reuse an exact engine result even when a new UI session opens.
+- **Replay.** The bulb clears selection and shows a recommendation. At the current position, tapping its legal destination can play it when no piece is selected. The replay preserves the source board size, fixed header and navigation, and a separate explanation scroll area. Closing returns to the history position. Reopening the slot returns to the latest move with the hint hidden.
+
+</details>
+
+<details>
+<summary><strong>References — session, worker and verification</strong></summary>
+
+- [Inline session controller](src/main/web/match-inline-analysis.mjs) · [Engine worker](src/main/web/engine-worker.mjs) · [Session tests](tests/navigation/home-menu.test.mjs)
+- [Component and UI checks](../docs/testing/README.md#analysis-in-the-ai-game)
+
+</details>
+
+**📊 Game review** appears with the result at the final position. The menu also offers review during play when analysis is enabled and there are moves. [Per-move calculation and reopening](game-review.md#resuming-an-archived-match-review)
 
 ## AI match options
 

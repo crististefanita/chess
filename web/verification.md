@@ -35,15 +35,41 @@ flowchart LR
 | Selection | Observation |
 | --- | --- |
 | `ChessWebRulesComponentTest` | JVM rules, results and catalogs. |
-| `ChessWebParityPublication` with `chess.web.bundle` | The same cases in the compiled worker, including proof and review IDs. |
+| `ChessWebParityPublication` with `chess.web.bundle` | Same-fixture JVM/worker results and publication layout. The two historical root aliases must both exist or both be absent. |
 | `PortableSha256Test` · `TeaVmPortabilityGovernanceTest` | JDK hash vectors and portability, including refusal of dynamic provider or class loading. |
 
-The build generates portable YAML data and preserves the ECO index bytes. TeaVM compiles the Java 17 engine. [Resource generator](tools/GenerateChessResources.java) · [Compiler dependencies](tools/teavm-dependencies.xml)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Build the portable engine and verify the packaged worker
+    accDescr: Generate portable resources on the build JVM, translate the shared Java engine and adapter, then compare the packaged worker with JVM reference results.
+    Data["YAML and ECO index"] -->|generate| Portable["Portable loader"]
+    Portable -->|compile Java 17| Engine["TeaVM module"]
+    Engine -->|package runtime| Bundle["Immutable runtime"]
+    Bundle -->|run same cases| Parity["JVM-worker proof"]
+```
+
+<details>
+<summary><strong>Legend — generation, packaging and parity</strong></summary>
+
+- The generator uses SnakeYAML on the build JVM and preserves ECO index bytes. The compile step uses the generated loader in place of the ordinary resource loader, plus shared Java sources and the Web adapter. SnakeYAML stays outside TeaVM's translation classpath.
+- The packager verifies Stockfish assets before creating the runtime. It hashes the sorted file manifest to name `runtime/<SHA-256>/`, then rewrites `index.html` to address that runtime. An existing immutable file is accepted only when its bytes match.
+- `ChessWebParityPublication#workerAndJvmShareTheRulesAndData` runs the same fixtures through `run-parity-worker.mjs` and checks the publication layout. It accepts both historical root aliases together or neither. A lone root worker or engine fails this check. The [Pages procedure](parity.md#publishing-the-link) separately binds the qualified static tree, deployment artifact and served bytes.
+
+</details>
+
+<details>
+<summary><strong>References — build, packager and parity checks</strong></summary>
+
+- [Build entry point](Build-ChessWeb.ps1) · [Resource generator](tools/GenerateChessResources.java) · [Compiler dependencies](tools/teavm-dependencies.xml)
+- [Web packager](tools/package-web.mjs) · [Packager tests](tests/publication/package-web.test.mjs) · [Parity publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java)
+
+</details>
 
 Run from the checkout root with PowerShell 7, JDK 21, Maven and Node.js. Choose a fresh external `$workRoot` and prepare its private Maven arguments. The Web compiler has its own dependency resolution. Use `-Offline` for the Web build and `-o` for the Maven selection only when their caches are complete. [Private repository setup](../release-tools/README.md#build-and-commands)
 
 <details>
-<summary><strong>Build and verify the local bundle</strong></summary>
+<summary><strong>Build the runtime and compare the packaged worker with JVM</strong></summary>
 
 <!-- chess-pair: example -->
 ```powershell
@@ -53,6 +79,8 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWe
 ```
 
 </details>
+
+The clean build and the static tree pinned by [publication.request](publication.request) use versioned runtime URLs. Both omit the legacy root worker and engine. In a retained tree that carries the aliases, keep the pair and its original bytes.
 
 Use the same `$site` for the worker checks and any later [rendered Stockfish probe](stockfish.md#rendered-stockfish-probe). [Direct Node.js checks against the bundle](tests/README.md#local-execution) use their own diagnostics.
 

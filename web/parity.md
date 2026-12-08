@@ -90,7 +90,7 @@ flowchart LR
 
 | When | Evidence to keep |
 | --- | --- |
-| Before upload | Build in an external worktree. Retain older `runtime/<SHA-256>/` directories and legacy root URLs byte for byte. Commit the new runtime, `index.html`, `.nojekyll` and generated `.gitattributes` together. Check staged blobs. The `* -text` rule preserves their bytes. |
+| Before upload | Build in an external worktree. Retain older `runtime/<SHA-256>/` directories byte for byte, along with any legacy root URLs present in the previous static tree. Commit the new runtime, `index.html`, `.nojekyll` and generated `.gitattributes` together. Check staged blobs. The `* -text` rule preserves their bytes. |
 | During workflow | Record the static commit and `manifest_sha256` in [publication.request](publication.request). Keep the exact upload and deployment identities. |
 | After deployment | Compare HTTPS bytes independently of cache. From the README game link, verify normal reload with cache, checkpoint resumption and offline play after first load. |
 
