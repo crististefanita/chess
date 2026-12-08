@@ -86,27 +86,30 @@ Lista și APK-ul folosesc aceleași culori. **Strălucită**, **Excelentă tacti
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Salvează raportul și reia exact poziția
-    accDescr: Jurnalul alimentează primul raport. Redeschiderea verifică identitatea raportului și restaurează marcajul din arhivă.
-    Work["Jurnal"] -->|raport| Archive["Arhivă"]
-    Bookmark["Marcaj"] -->|salvează| Archive
-    Archive -->|reluare| View["Poziție"]
+    accTitle: Redeschiderea raportului arhivat la poziția salvată
+    accDescr: Găsește partida după ID și validează raportul salvat. La nevoie recalculează din checkpointul arhivat și atașează raportul doar dacă arhiva îl mai acceptă.
+    Entry["ID de partidă arhivată"] -->|citește poziția| Report{"Raport valid?"}
+    Report -->|da| Bookmark["Reface marcajul"]
+    Report -->|cere analiză| Worker["Analizează istoricul"]
+    Worker -->|checkpoint egal| Save["Atașează după ID"]
+    Save -->|salvează| Bookmark
+    Bookmark -->|restaurează| View["Poziția din analiză"]
 ```
 
 <details>
-<summary><strong>Legendă — jurnal, raport și marcaj</strong></summary>
+<summary><strong>Legendă — arhivă, raport și marcaj</strong></summary>
 
-- Jurnalul validează istoricul exact și identitatea motorului la reluare. O ramificare păstrează prefixul comun și cere calcul pentru pozițiile schimbate.
-- **Partide încheiate → Analizează partida** atașează raportul la ID-ul partidei și checkpointul validat. Analizele importate sau ale partidelor active au spațiu local separat. Migrarea veche atașează analiza o singură dată când checkpointul are o singură potrivire.
-- **Deschide analiza** reface mutarea, ramura, pasul și starea **De ce?**, inclusiv după reload. Eliminarea intrării la limita de zece partide elimină și raportul cu marcajul său.
+- **Partide încheiate → Analizează partida** identifică arhiva după ID-ul stabil. Raportul salvat trebuie validat pentru acea partidă și identitatea analizei. Dacă lipsește sau e invalid, raportul nou pornește din checkpointul arhivat.
+- Analiza unei partide cu AI poate folosi un jurnal asociat ID-ului partidei. Jurnalul validează succesiunea exactă de mutări și identitatea motorului. Un istoric schimbat poate refolosi prefixul comun validat. Raportul nou se atașează numai dacă arhiva mai acceptă același checkpoint și salvarea registrului reușește.
+- **Deschide analiza** reface semimutarea, ramura, pasul din linie și starea **De ce?**. Analizele importate și cele ale partidelor active au stocare locală separată. Migrarea veche atașează raportul doar dacă un singur checkpoint arhivat corespunde. La limita de zece partide, eliminarea intrării șterge și raportul, și marcajul său.
 
 </details>
 
 <details>
-<summary><strong>Referințe — stocare și recuperare</strong></summary>
+<summary><strong>Referințe — validare, stocare și reluare</strong></summary>
 
-- [Colectarea și stocarea locală](src/main/web/review-progress.mjs) · [Datele intrării arhivate](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
-- [Salvare și verificare](../docs/board/game-review.md#salvare-și-verificare) · [Probe de componentă](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
+- [Controlerul arhivei în browser](src/main/web/game-review.mjs) · [Validarea raportului și a marcajului](src/main/java/ro/atf/chess/WebGameReview.java) · [Datele intrării arhivate](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Jurnalul exact](src/main/web/stockfish-journal.mjs) · [Testele de reluare a jurnalului](tests/review/review-progress.test.mjs) · [Probe de componentă](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 
 </details>
 
@@ -128,23 +131,28 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveReviewsPublication' "-Dche
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Continuă din istoricul arhivat într-o partidă nouă
-    accDescr: Motorul verifică semimutarea și slotul de joc. Intrarea arhivată păstrează raportul și marcajul.
-    History["Arhivă"] -->|alege pas| Slot["Verifică slot"]
-    Slot -->|creează| Match["Partidă nouă"]
+    accTitle: Continuarea într-o partidă nouă de la o poziție legală din arhivă
+    accDescr: ID-ul și revizia partidei trebuie să corespundă. Numai o poziție jucată înaintea ultimei mutări permite alocarea unui slot. Dacă nu există un slot liber, analiza rămâne deschisă.
+    Review["Analiză arhivată"] -->|verifică poziția| History{"Poziție anterioară?"}
+    History -->|da| Slot{"Slot liber?"}
+    History -->|schimbă poziția| Review
+    Slot -->|salvează prefix| Match["Partidă activă nouă"]
+    Slot -->|plin| Keep["Analiza rămâne deschisă"]
 ```
 
 <details>
-<summary><strong>Legendă — redeschidere și continuare</strong></summary>
+<summary><strong>Legendă — cursor valid, slot și arhivă</strong></summary>
 
-- **Continuă de aici** pornește o partidă exact după semimutarea selectată. Alege o poziție anterioară celei finale din istoricul jucat. Din **De ce?** sau dintr-o variantă, revino întâi în istoric.
-- Confirmarea poate păstra răspunsurile automate într-o partidă cu AI. Dacă toate cele zece sloturi sunt active, analiza rămâne deschisă.
+- **Continuă de aici** cere ID-ul arhivei deschise și revizia curentă a analizei. Alegeți o semimutare din istoricul jucat înaintea mutării finale. Din **De ce?** sau dintr-o linie de redare, reveniți mai întâi la istoric.
+- Un slot liber primește o partidă nouă cu prefixul jucat, orientarea și modul de joc de origine. Pentru o partidă cu AI, confirmarea alege replicile automate. Arhiva originală își păstrează raportul și marcajul.
+- Dacă toate cele zece sloturi sunt active sau salvarea eșuează, analiza rămâne deschisă. Browserul intră în partida nouă după salvarea registrului.
 
 </details>
 
 <details>
-<summary><strong>Referințe — verificarea continuării</strong></summary>
+<summary><strong>Referințe — verificările continuării</strong></summary>
 
+- [Verificarea reviziei în worker](src/main/java/ro/atf/chess/WebGameReview.java) · [Regulile comune de continuare](../chess-core/src/main/java/ro/atf/chess/MatchLedger.java)
 - [Contractul de componentă](../atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java) · [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
 </details>

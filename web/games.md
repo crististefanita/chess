@@ -211,9 +211,38 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebMatchListPlaywrightE2e' "-Dchess.
 
 ## Partida locală și o analiză nouă
 
-**Partidă locală** permite mutările ambelor culori și selectarea piesei la promovare. Workerul validează mutările, iar pagina salvează checkpointul înainte să afișeze mutarea. Reload reface istoricul și tura din checkpoint. [Matricea funcțiilor](parity.md#contracte-și-probe)
+**Partidă locală** permite mutările ambelor culori și alegerea piesei la promovare. Workerul validează fiecare mutare, iar pagina salvează checkpointul înainte să o afișeze. Reîncărcarea reface istoricul și tura din acel checkpoint.
 
-**Analizează partida** capturează checkpointul confirmat și afișează progresul pe semimutare de la Stockfish Lite. **Anulează** oprește workerul de calcul, iar jocul poate continua. Pagina acceptă rezultatul pentru același checkpoint. Raportul local este pozițional, fără estimare Elo. [Politica analizei](../docs/board/game-review.md#evaluarea-unei-semimutări)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Calculul unei analize noi pentru poziția confirmată
+    accDescr: Un worker separat analizează checkpointul confirmat și raportează progresul pe semimutare. Anularea oprește workerul. Rezultatul este acceptat doar pentru partida și checkpointul curente.
+    Match["Checkpoint confirmat"] -->|analizează| Job["Worker de analiză"]
+    Job -->|pe semimutare| Progress["Progres"]
+    Job -->|gata| Current{"Același checkpoint?"}
+    Job -->|anulează| Stop["Oprește workerul"]
+    Stop -->|reia jocul| Match
+    Current -->|da| Report["Raport pozițional"]
+    Current -->|expirat| Drop["Respinge rezultatul"]
+```
+
+<details>
+<summary><strong>Legendă — partidă, worker și rezultat</strong></summary>
+
+- **Analizează partida** trimite checkpointul confirmat către un worker Stockfish Lite separat. Progresul numără semimutările analizate din acel checkpoint.
+- **Anulează** oprește workerul și lasă partida salvată gata de continuare. Pagina acceptă numai mesajele calculului curent. La final verifică partida și ruta curente, apoi compară checkpointul rezultatului cu cel al cererii.
+- Raportul local este pozițional, fără estimare Elo. Proba din browser anulează primul calcul, reîncarcă la semimutarea a treia, calculează raportul partidei în curs, apoi joacă `d8h4` și cere un raport nou pentru șah-mat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — ciclul analizei și testul din browser</strong></summary>
+
+- [Controlerul partidei și ciclul workerului](src/main/web/game-review.mjs) · [Testul partidei active în browser](tests/publication/browser-game-review.mjs)
+- [Matricea funcțiilor](parity.md#contracte-și-probe) · [Politica analizei](../docs/board/game-review.md#evaluarea-unei-semimutări)
+
+</details>
 
 Proba `--active` verifică reluarea, analiza nouă și capturile legate de build în Extent. [Probe comune și native](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 

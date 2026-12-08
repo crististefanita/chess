@@ -65,15 +65,54 @@ Alegeți proba pentru funcționalitatea afectată. Folosiți `-Distribution -Sou
 
 ## Contractul recepțiilor
 
-Runnerul Android acceptă un `-QualificationRunId` explicit pentru analiza semnată și ambele grupuri compacte. Folosiți același ID ca la componente; probele independente primesc în continuare identități noi. ID-urile invalide eșuează înaintea instrumentării. `AndroidNativeRunIdentityTest` execută helperul PowerShell comun.
+Runnerul Android acceptă un `-QualificationRunId` explicit pentru analiza semnată și ambele grupuri compacte. Folosiți același ID ca la componente. Probele independente primesc identități noi, iar ID-urile invalide sunt respinse înaintea instrumentării.
 
-- Domeniile compacte native folosesc instrumentarea și publicatoarele Extent existente la 720×1280, 320 dpi și font 1.3, în RO și EN. Analiza include pregătire și restart de proces cu formatul geometriei 2. Toate fazele leagă sursa, APK-ul release, rularea de calificare, rândurile originale, amprentele recepțiilor și PNG-urile unice capturate. Fazele lipsă, profilurile greșite, rândurile eșuate și capturile randate ori brute substituite blochează admiterea.
-- Dovada compactă din browser folosește `ro.json` și `en.json`, un viewport 360×640 și scara fontului `"1.3"`. Fiecare recepție originală a driverului înregistrează `scope`, `sourceCommit`, `runId`, `bundleSha256`, `browser`, `process` distinct, `viewport`, `observations` și `captures`. Observațiile acoperă ID-urile ordonate `menu-fit`, `game-board-square`, `opening-navigation-stable`, `review-navigation-stable`, `controls-visible`, `no-document-overflow`, cu comparații așteptat/observat trecute. Driverul capturează `menu.png`, `game.png`, `opening.png`, `review.png`; fișierele sunt salvate ca `ro-menu.png` etc. Hărțile capturilor conțin valori nume-fișier–SHA-256. Amprenta pachetului acoperă fiecare fișier relativ sortat și amprenta lui. Recepția browserului leagă pachetul servit, nu o instalare Android.
-- [CompactUiProofPublisher](../../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java) validează observațiile originale din browser și include comparațiile, identitățile și PNG-urile în Extent. Randează dovada; nu execută browserul. Cele șapte argumente sunt `version commit APK run raw-root bundle extent`, folosind classpath-ul ATF de test.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Legarea dovezii UI originale de candidatul de release
+    accDescr: Android furnizează faze legate de APK, iar browserul recepții legate de pachet. Fiecare domeniu selectat confruntă observațiile și capturile brute cu Extent.
+    Android["Faze native"] -->|APK și rulare| Native["Recepții native"]
+    Browser["Rulări în browser"] -->|pachet și rulare| Web["Recepții driver"]
+    Native -->|rânduri și PNG| Extent["Compară cu Extent"]
+    Web -->|rânduri și PNG| Extent
+    Extent -->|toate corespund| Pass["Admite dovada UI"]
+    Extent -->|nepotrivire| Fail["Respinge candidatul"]
+```
 
-Recepțiile native înregistrează suplimentar `replayPhysicalWidth`, `replayPhysicalHeight` și `replayCaptureMode`, măsurate de instrumentare și legate prin amprenta recepției. Pe API 28 cu afișaj suprascris, `screencap-full` cere rasterul fizic complet cu raportul de aspect logic: de exemplu 1080×1920 pentru 720×1280 logic. Dovada decupată la 720×1280 este respinsă în acel caz. Fără acest remediu, `ui-automation` păstrează rasterul logic. Alt API nu poate pretinde remediul. Geometria fizică și modul capturii trebuie să coincidă între fazele de limbă/restart ale domeniului și să apară nemodificate în Extent.
+<details>
+<summary><strong>Legendă — sursă, execuție și raport</strong></summary>
 
-Calificarea nu redimensionează imagini. Dimensiunile lipsă/duplicate, profilul logic sau raportul de aspect străin, nepotrivirea mod/API, PNG-urile substituite și identitatea randată modificată blochează admiterea. [Controalele de componentă](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) compară promovarea cu politica nativă și regenerează hash-uri/publicatoare concordante pentru rasterele invalide. Promovarea nouă cere câmpurile; publicatoarele/cititoarele istorice își păstrează contractele originale. Dovada sintetică offline nu pretinde o execuție nouă pe emulator.
+- Calea nativă leagă sursa, APK-ul release, rularea, rândurile originale, amprentele recepțiilor și PNG-urile originale unice. Analiza cere pregătire și restart de proces cu formatul geometriei 2.
+- Calea Web leagă sursa, rularea și pachetul servit exact pentru fiecare limbă. Amprenta acoperă fiecare cale relativă sortată și amprenta fișierului. Fiecare limbă are propriul proces de browser.
+- Extent trebuie să reproducă identitățile, observațiile și capturile domeniilor selectate. Fazele lipsă, rândurile eșuate, profilurile greșite și substituțiile blochează admiterea. Testele de componentă offline verifică regulile de respingere. Rularea pe emulator furnizează observațiile native.
+
+</details>
+
+<details>
+<summary><strong>Referințe — schemele recepțiilor, publicator și teste</strong></summary>
+
+- [Cititorul de calificare](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [Publicatorul recepției browserului](../../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java)
+- [Controalele de componentă ale promovării](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) · [Testul identității rulării native](../../../atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java)
+
+</details>
+
+| Domeniu | Profil măsurat | Dovadă originală |
+|---|---|---|
+| `analysis-compact` | 720×1280, 320 dpi, font 1.3 | Pregătire și restart în RO și EN |
+| `replay-compact` | 720×1280, 320 dpi, font 1.3 | Redarea din deschideri și analiza partidei în RO și EN |
+| `web-compact` | viewport 360×640, scara fontului `"1.3"` | `ro.json` și `en.json` cu câte patru PNG-uri |
+
+<details>
+<summary><strong>Câmpuri verificate la calificare</strong></summary>
+
+- **Raster nativ.** Instrumentarea înregistrează `replayPhysicalWidth`, `replayPhysicalHeight` și `replayCaptureMode`. Amprenta recepției leagă măsurătorile. Valorile trebuie să coincidă în fazele de limbă și restart ale domeniului și în Extent. API 28 cu afișaj suprascris folosește `screencap-full`, de exemplu 1080×1920 pentru un afișaj logic de 720×1280. Rasterul complet trebuie să păstreze raportul de aspect logic. Modul standard `ui-automation` păstrează rasterul logic.
+- **Respingerea capturii native.** Dimensiunile lipsă sau duplicate, profilul străin, rasterul decupat, nepotrivirea mod/API sau modificarea imaginii ori a identității din raport blochează calificarea. Controalele de componentă regenerează amprente și rapoarte concordante pentru rastere invalide ca să verifice geometria în sine. Calificarea folosește octeții PNG originali. Promovarea nouă cere aceste câmpuri. Cititoarele și publicatoarele istorice folosesc contractele originale.
+- **Identitatea browserului.** Fiecare recepție a driverului înregistrează `scope`, `sourceCommit`, `runId`, `bundleSha256`, `browser`, `process`, `viewport`, `observations` și `captures`.
+- **Observațiile browserului.** Comparațiile așteptat/observat trebuie să treacă în ordinea `menu-fit`, `game-board-square`, `opening-navigation-stable`, `review-navigation-stable`, `controls-visible` și `no-document-overflow`. Harta capturilor leagă fiecare nume de amprenta SHA-256. Capturile sunt `menu.png`, `game.png`, `opening.png` și `review.png`, salvate cu prefixul limbii, de exemplu `ro-menu.png`.
+- **Publicator.** `CompactUiProofPublisher` citește recepțiile driverului și include dovezile în Extent. Rulați-l cu classpath-ul ATF de test și șapte argumente în ordinea `version commit APK run raw-root bundle extent`.
+
+</details>
 
 Cererea de calificare este YAML cu schema 1; se acceptă și JSON. Căile se rezolvă relativ la cerere. Preflight și calificarea folosesc ID-uri de rulare declarate separat. Directorul preflight conține recepțiile celor trei suite de guvernanță și recepția efectivă `TestChangeReview` pentru candidatul curat și strămoșul declarat. Cititoarele release-urilor istorice își păstrează contractele originale.
 

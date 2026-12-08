@@ -116,20 +116,42 @@ nouă de raport. Nu o combinați cu testele de componentă sub același
 `chess.extent`: fiecare deține propria sesiune, iar admiterea fișierului existent
 trebuie să refuze suprascrierea unui raport cu celălalt.
 
-În API 28, framebufferul complet poate include benzi în jurul unui ecran
-logic cu alt raport de aspect. `FramebufferProjection` acceptă maparea doar
-când viewportul primar Android corespunde ecranului curent și întregului
-dreptunghi de conținut centrat. Verificările pixelilor folosesc dreptunghiul
-validat și păstrează PNG-ul original. Decuparea, viewportul lipsă/străin sau
-rotația nesuportată produc FAIL; verificările de aspect existente din
-`ScreenCaptureGeometry` rămân neschimbate.
+Proba semnată cu text mărit verifică afișajul folosit efectiv de activitatea reluată. Pe API 28, verificarea corelează starea activității, viewportul de intrare primar și captura completă.
 
-API 28 raportează `deviceSize` și `physicalFrame` în coordonatele de după
-orientare. Nu le rotiți încă o dată. După lansarea aplicației, așteptați
-concordanța activității reluate curente, rotației displayului și viewportului
-InputReader înainte de calibrarea atingerii sau capturilor. Launcherul portret
-poate recrea aplicația; o activitate veche nu poate furniza vederile sau etichetele.
-[Proiecția displayului Android](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Calibrarea redării după afișajul activ
+    accDescr: Așteaptă activitatea cu focus și rotația cerută. Pe API 28 confruntă viewportul primar și verifică rasterul complet înainte să verifice conținutul.
+    Start["Activitatea țintă"] -->|așteaptă focus| Ready["Layout stabil"]
+    Ready -->|observă rotația| Api{"API 28?"}
+    Api -->|da| Input["Viewport primar"]
+    Api -->|alt API| Usual["Geometria capturii"]
+    Input -->|afișaj identic| Full["Framebuffer complet"]
+    Full -->|mapează zona| Check["Verificări la sursă"]
+    Usual -->|mapează zona| Check
+    Input -->|nepotrivire| Retry["Reîncearcă sau eșuează"]
+    Full -->|raster greșit| Fail["Respinge captura"]
+```
+
+<details>
+<summary><strong>Legendă — activitate, viewport și captura originală</strong></summary>
+
+- Fazele cu text mărit și cu rotație în timpul redării așteaptă activitatea curentă cu focus, rotația observată și conținutul așezat. Un launcher portret poate declanșa recrearea. Verificarea reîncearcă dacă viewportul reflectă încă orientarea anterioară.
+- API 28 cere o singură proiecție concordantă pentru afișajul `0`. Cadrul logic acoperă afișajul, iar cadrul fizic este întregul dreptunghi de conținut centrat. `deviceSize` și `physicalFrame` folosesc deja coordonatele de după orientare. Rotațiile acceptate sunt 0° și 90°.
+- Verificările pixelilor folosesc dreptunghiul validat din PNG-ul original, inclusiv atunci când framebufferul are benzi laterale sau orizontale. Un raster decupat este respins. Un viewport care rămâne lipsă, străin, ambiguu sau nesuportat blochează calibrarea. Calea standard folosește `ScreenCaptureGeometry` și verificările sale de aspect.
+
+</details>
+
+<details>
+<summary><strong>Referințe — calibrare și cazuri de respingere</strong></summary>
+
+- [Instrumentarea și starea activității](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [Proiecția framebufferului](../../../atf-tests/src/test/java/ro/atf/chess/capture/FramebufferProjection.java)
+- [Testele de componentă ale proiecției](../../../atf-tests/src/test/java/ro/atf/chess/FramebufferProjectionTest.java) · [Geometria standard a capturii](../../../atf-tests/src/test/java/ro/atf/chess/capture/ScreenCaptureGeometry.java)
+
+</details>
+
+Coordonatele proiecției pe API 28 urmează orientarea activă. [Proiecția displayului Android](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/display/DisplayDevice.java#L147-L208).
 
 Pentru text mărit și rotație fizică, construiți APK-ul semnat **și** instrumentarea
 cu `-Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest`.

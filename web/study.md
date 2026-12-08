@@ -91,29 +91,34 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Ramifică studiul și revino la poziția aleasă
-    accDescr: Cursorul pornește analiza poziției, deschide raportul cu revenire în studiu sau rezervă un slot pentru o partidă.
-    Cursor["Semimutare"] -->|ramifică| Line["Linie"]
-    Cursor -->|evaluare| Score["Indicii"]
-    Cursor -->|deschide| Review["Analiză"]
-    Review -->|revine| Cursor
-    Cursor -->|continuă| Save["Partidă nouă"]
+    accTitle: Afișarea poziției de studiu înaintea evaluării
+    accDescr: Vizitele independente și cele din partidă restaurează stări diferite. Tabla apare înaintea evaluării. Analiza revine la semimutarea aleasă, iar salvarea verifică un slot liber.
+    Menu["Studiu independent"] -->|marcaj local| Board["Semimutare aleasă"]
+    Game["Contextul partidei"] -->|istoric și pas| Board
+    Board -->|cere scor| Eval["Evaluează revizia"]
+    Eval -->|rezultat curent| Board
+    Board -->|analiză istoric| Review["Analiza partidei"]
+    Review -->|reface vizita| Board
+    Board -->|continuă| Slot["Verifică slot liber"]
 ```
 
 <details>
-<summary><strong>Legendă — cursor, raport și salvare</strong></summary>
+<summary><strong>Legendă — vizită, evaluare și salvare</strong></summary>
 
-- `AnalysisLine` validează mutările, ramificarea și cursorul. Studiul independent are marcaj local. Studiul deschis din partidă își păstrează contextul vizitei. **Analizează toate mutările** revine la poziția selectată când raportul se închide.
-- Bara din stânga și rândul de istoric urmează semimutarea. Locurile pentru capturi rămân fixe și folosesc proiecția, piesele și descrierile partidei cu AI. Redarea unui indiciu separat golește capturile.
-- **Continuă ca partidă salvată** rezervă un loc disponibil și păstrează orientarea și alegerea replicilor automate.
+- `AnalysisLine` validează mutările, ramificarea și cursorul. Studiul independent citește și scrie marcajul local. Deschiderea din partidă preia checkpointul, semimutarea aleasă și orientarea. Vizita își păstrează marcajul în memorie.
+- Workerul returnează întâi tabla funcțională. La nevoie, inițializează Stockfish pentru cererea separată `evaluate`. Schimbarea semimutării sau a rutei înlocuiește evaluarea în așteptare. Numai răspunsul vizitei curente și al celei mai recente cereri poate actualiza tabla.
+- **Analizează toate mutările** deschide analiza la semimutarea aleasă. Închiderea analizei reface vizita și readuce focusul pe comanda de deschidere. Înapoi din studiul contextual revine la partida activă sau arhivată de origine.
+- Coloana din stânga și banda de mutări urmează semimutarea aleasă. Zonele pieselor capturate rămân fixe și refolosesc imaginile și descrierile accesibile din partida cu AI. Redarea separată a unui indiciu golește aceste zone.
+- **Continuă ca partidă salvată** cere un slot liber și salvează orientarea și opțiunea replicilor automate. Studiul se închide după ce salvarea reușește.
 
 </details>
 
 <details>
-<summary><strong>Referințe — proprietari și revenire</strong></summary>
+<summary><strong>Referințe — proprietarii stării și revenirea</strong></summary>
 
-- [Coordonatorul tablei](src/main/web/study-analysis.mjs) · [Dovezile tablei de analiză](../docs/board/README.md#dovezi-pentru-tabla-de-analiză)
-- [Analiza pe semimutare](game-review.md#analiza-partidei) · [Salvarea jocului](games.md#partide-salvate-și-încheiate)
+- [Sesiunea de analiză](src/main/web/study-analysis.mjs) · [Rutarea cererilor Stockfish](src/main/web/stockfish-analysis.mjs) · [Navigarea în studiu](src/main/web/game-review.mjs)
+- [Testele sesiunii și răspunsurilor întârziate](tests/study/analysis/analysis-study.test.mjs) · [Dovezile tablei de analiză](../docs/board/README.md#dovezi-pentru-tabla-de-analiză)
+- [Analiza pe semimutare](game-review.md#analiza-partidei) · [Salvarea unei partide](games.md#partide-salvate-și-încheiate)
 
 </details>
 
