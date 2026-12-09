@@ -88,7 +88,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 
 ### Game Review bookmark coverage
 
-Measure the bookmark codec with the session and persistence tests. Use a fresh external `$workRoot` for each run, as in the MatchStore audit.
+Measure one class per run in a fresh external `$workRoot`. Start with the bookmark codec and the session and persistence tests.
 
 <details>
 <summary><strong>Measure the saved review position</strong></summary>
@@ -96,17 +96,21 @@ Measure the bookmark codec with the session and persistence tests. Use a fresh e
 <!-- chess-pair: example -->
 ```powershell
 $flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
+$subject = 'GameReviewBookmark'
+$evidence = Join-Path $workRoot $subject
 $tests = 'GameReviewSessionTest,MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest'
 mvn @flags -pl atf-tests -am -Pcoverage-audit `
-    '-Dchess.coverage.subject=GameReviewBookmark' "-Dchess.coverage.tests=$tests" `
-    "-Dchess.coverage.data=$workRoot/bookmark.exec" "-Dchess.coverage.report=$workRoot/bookmark-report" `
-    "-Dchess.extent=$workRoot/bookmark.html" clean test `
+    "-Dchess.coverage.subject=$subject" "-Dchess.coverage.tests=$tests" `
+    "-Dchess.coverage.data=$evidence.exec" "-Dchess.coverage.report=$evidence-report" `
+    "-Dchess.extent=$evidence.html" clean test `
     org.jacoco:jacoco-maven-plugin:0.8.13:report@match-store-coverage-report
 ```
 
 </details>
 
-Check that the report contains exactly `GameReviewBookmark`. Keep its class SHA-256, the exact selector, Surefire XML and the original JaCoCo files. Compare method counters with the assertions that exercise the persisted format and cursor. The MatchStore `verify` command applies the persistence floor. [Session tests](src/test/java/ro/atf/chess/GameReviewSessionTest.java)
+For reopening, repeat the command once for `GameReviewSession` and once for `GameReviewTimeline` with `$tests = 'GameReviewSessionTest,GameReviewTimelineTest'`. Read the session constructor and timeline `restore` counters alongside the assertions for the final board and the saved history ply. [Session tests](src/test/java/ro/atf/chess/GameReviewSessionTest.java)
+
+Check that each report contains exactly the selected class. Keep its class SHA-256, the exact selector, Surefire XML and the original JaCoCo files. The MatchStore `verify` command applies the persistence floor.
 
 ## Preservation checks
 

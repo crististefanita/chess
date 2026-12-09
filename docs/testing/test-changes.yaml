@@ -4218,3 +4218,11 @@ testChanges:
     test: ro.atf.chess.GameReviewSessionTest#persistedBookmarkNeedsARecognizedFormatAndAReachableCursor
     contract: "Reopen the persisted recommendation and reject incompatible formats and unreachable cursor positions."
     allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-UNAVAILABLE-SAVED-VARIATION
+    base: "92de9376bae3028d55b02c51d87630c363ecc4c8"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#unavailableSavedVariationRestoresTheRecordedMove
+    contract: "Reopen the saved ply in recorded history when its recommended variation is unavailable and preserve the cursor on a refused selection."
+    allowDelete: false
