@@ -20,13 +20,6 @@ Scorul din 100 ordonează criteriile după impactul asupra acceptării. Dosarele
 | P2 | Calibrarea problemelor · numerele contractului actualizat · **78/100** | Numerele istorice ale celor patru profiluri folosesc traseul canonic. Cele 17 divergențe Lite auditate nu dovedesc probleme invalide, iar contractul material admite acum finaluri alternative sigure. | Fixați o nouă rulare a catalogului complet după schimbarea contractului, raportați prima mutare/traseul pe capitol și profil și comparați cu recepțiile imuabile 0.18.1. Înlocuiți numai obiective invalidate de analiza cu istoric exact; păstrați dificultatea, proveniența și regresia. |
 | P2 | Calibrarea problemelor · **72/100** | Benzile dificultăților importate se suprapun. | Comparați încercările și timpul pe un lot amestecat înghețat separat. |
 
-## Verificarea livrării
-
-| Prioritate | Zonă | Observație | Criteriu de închidere |
-|---|---|---|---|
-| P1 | CI · rularea în GitHub · **94/100** | [Workflow-ul](../../.github/workflows/chess-components.yml) definește două joburi cu dovezi separate. Prima execuție pentru ramurile de integrare rămâne de verificat. | Păstrați pentru fiecare ediție ambele joburi reușite, SHA-ul executat, Extent și XML-urile Surefire. |
-| P2 | Android · rularea curentă pe API 28 · **87/100** | Dosarul semnat 0.18.3 conține proba Game Review. Verificarea curentă are nevoie de acces ADB la dispozitivul rezervat. | Rulați [Game Review pe APK-ul calificat](../testing/android/apk-review.md) și păstrați recepția, amprenta APK-ului și observația după restart. |
-
 ## Responsabilitatea diagnosticelor
 
 [Lecțiile transferabile](hard-learning.md) rămân deschise. [Referința diagnosticelor Native](../testing/native-diagnostics.md) definește procedura de rejucare și verificarea cu oracol. Criteriile curente rămân la proprietari; reparațiile încheiate sunt explicate prin contractul tehnic și dovezile originale.

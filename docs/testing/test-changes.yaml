@@ -4065,3 +4065,91 @@ testChanges:
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
     contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
     allowDelete: false
+
+  - id: CHESS-DOSSIER-GAME-REVIEW-PHASES
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    test: ro.atf.chess.release.ReleaseDossierTest#gameReviewSummaryMustReconcileAllOriginalPhases
+    contract: "Refuză rezumatul Game Review incomplet sau cu recepția de restart substituită, chiar dacă restul dosarului este intact."
+    allowDelete: false
+
+  - id: CHESS-REVIEW-POSITION-WRITE-RECOVERY
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
+    contract: "Redeschide analiza și poziția Why inițiale după un cursor invalid sau o scriere refuzată, apoi persistă reîncercarea validă."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-PROFILE
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Măsoară clasa selectată într-un raport propriu și păstrează pragul de verificare MatchStore."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-CONTRACT
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verifică selecția comună a agentului și raportului și pragul fix pentru MatchStore."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-PERSISTED-CURSOR
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#persistedBookmarkNeedsARecognizedFormatAndAReachableCursor
+    contract: "Redeschide recomandarea salvată și refuză formatele incompatibile și pozițiile de cursor imposibile."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-UNAVAILABLE-SAVED-VARIATION
+    base: "e44877aa4c62dfc4590f58f4e9884de9d930bcf3"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#unavailableSavedVariationRestoresTheRecordedMove
+    contract: "Redeschide mutarea salvată din istoric când varianta recomandată lipsește și păstrează poziția dacă selectarea variantei este refuzată."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-DOSSIER
+    base: "63c79f6bc51a0ba2b74e5a5d17e64933e8d5c48f"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    test: ro.atf.chess.release.ReleaseDossierTest#gameReviewSummaryMustReconcileAllOriginalPhases
+    contract: "Reconciliază fazele Game Review arhivate cu rularea publicată și refuză o recepție incompletă sau substituită."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-STORE
+    base: "63c79f6bc51a0ba2b74e5a5d17e64933e8d5c48f"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
+    contract: "Păstrează analiza salvată după un cursor invalid sau o scriere refuzată și persistă o reîncercare validă."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-SESSION
+    base: "63c79f6bc51a0ba2b74e5a5d17e64933e8d5c48f"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#unavailableSavedVariationRestoresTheRecordedMove
+    contract: "Restaurează mutarea din istoric când varianta salvată nu este disponibilă și păstrează poziția la o selectare refuzată."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-COVERAGE-PROFILE
+    base: "63c79f6bc51a0ba2b74e5a5d17e64933e8d5c48f"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Permite raportarea unei clase separat și păstrează pragul implicit pentru MatchStore."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-COVERAGE-CONTROL
+    base: "63c79f6bc51a0ba2b74e5a5d17e64933e8d5c48f"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verifică selecția comună a agentului și a raportului și pragul fix pentru MatchStore."
+    allowDelete: false

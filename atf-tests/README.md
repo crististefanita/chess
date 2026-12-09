@@ -79,11 +79,38 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 </details>
 
 - Selecția implicită include `MatchStoreTest`, `MatchLedgerReviewTest` și `MatchStoreRecoveryTest`. Profilul folosește un singur proces Surefire și păstrează opțiunile JVM ale apelantului. `verify` aplică pragul măsurat de 167 de ramuri și 168 de linii executate în `MatchStore`.
-- Pentru a măsura un lot de comparație mai mic, setați `-Dchess.coverage.tests=<selector>` și rulați `clean test jacoco:report@match-store-coverage-report`. Pentru poarta de acoperire folosiți `clean verify` cu selecția implicită.
-- Păstrați XML-ul Surefire, Extent, timpul, fișierul `atf-tests/target/coverage/jacoco.exec`, rapoartele HTML/XML/CSV din `coverage/report` și SHA-256 pentru `target/classes/ro/atf/chess/MatchStore.class`. Comparați selectorii exacți și clasele cu octeți identici. Profilul măsoară clasa `MatchStore` propriu-zisă. Clasele imbricate, ceilalți adaptori și procesele fiu au verificări separate.
+- Pentru a măsura un lot de comparație mai mic, setați `-Dchess.coverage.tests=<selector>` și rulați `clean test org.jacoco:jacoco-maven-plugin:0.8.13:report@match-store-coverage-report`. Pentru poarta de acoperire folosiți `clean verify` cu selecția implicită.
+- Păstrați XML-ul Surefire, Extent, timpul, fișierul `atf-tests/target/coverage/jacoco.exec`, rapoartele HTML/XML/CSV din `coverage/report` și SHA-256 pentru `target/classes/ro/atf/chess/MatchStore.class`. Măsurarea implicită acoperă clasa `MatchStore` propriu-zisă.
 - Cereți fișierul de execuție, clasa corespunzătoare, inventarul testelor selectate și verificarea JaCoCo reușită în jurnalul buildului. O verificare omisă înseamnă o rulare incompletă. Comparați octeți identici în probele de paritate. Când se schimbă persistența, raportați diferențele pe metode împreună cu identitățile clasei vechi și noi.
 - Componentele de recuperare acoperă scrierile refuzate, reîncercarea după redeschidere, câmpurile de arhivă corupte și reluarea unei partide cu ordine ilizibilă. Contorul de ramuri exclude tratarea excepțiilor. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java) · [Contoare JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Verificarea Maven](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html)
 - Cazurile de recuperare redeschid snapshoturi portabile cu index lipsă, de tip greșit, trunchiat sau cu duplicate. Proba cu scriere refuzată umple arhiva, verifică snapshotul intact și reîncearcă folosind același ID, cu limita obișnuită și analizele păstrate. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+- Proba de recuperare a poziției de revizuire verifică dacă un cursor în afara partidei și o scriere refuzată păstrează analiza și varianta jucată la redeschidere. Apoi verifică restaurarea poziției nou selectate după o reîncercare reușită. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+
+### Acoperirea marcajului Game Review
+
+Măsurați o singură clasă la fiecare rulare, într-un `$workRoot` extern nou. Începeți cu codificarea marcajului și testele de sesiune și persistență.
+
+<details>
+<summary><strong>Măsoară poziția de revizuire salvată</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+$flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
+$subject = 'GameReviewBookmark'
+$evidence = Join-Path $workRoot $subject
+$tests = 'GameReviewSessionTest,MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest'
+mvn @flags -pl atf-tests -am -Pcoverage-audit `
+    "-Dchess.coverage.subject=$subject" "-Dchess.coverage.tests=$tests" `
+    "-Dchess.coverage.data=$evidence.exec" "-Dchess.coverage.report=$evidence-report" `
+    "-Dchess.extent=$evidence.html" clean test `
+    org.jacoco:jacoco-maven-plugin:0.8.13:report@match-store-coverage-report
+```
+
+</details>
+
+Pentru redeschidere, repetați comanda o dată pentru `GameReviewSession` și o dată pentru `GameReviewTimeline`, cu `$tests = 'GameReviewSessionTest,GameReviewTimelineTest'`. Citiți contoarele constructorului sesiunii și ale metodei `restore` împreună cu aserțiunile pentru tabla finală și mutarea salvată din istoric. [Teste de sesiune](src/test/java/ro/atf/chess/GameReviewSessionTest.java)
+
+Verificați că fiecare raport conține exact clasa selectată. Păstrați SHA-256 al clasei, selecția exactă, XML-ul Surefire și fișierele originale JaCoCo. Comanda `verify` pentru MatchStore aplică pragul de persistență.
 
 ## Verificări de conservare
 

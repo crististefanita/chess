@@ -93,7 +93,7 @@ flowchart LR
 Catalogul trimite la `reports/README.md` al fiecărei ediții. Păstrează câte un link direct pentru fiecare dovadă și menține căile folosite de calificare și livrare. Grupează dovezile auxiliare în `android/`, `web/`, `governance/` sau `publication/`.
 
 1. Compară octeții dovezilor înainte și după reorganizarea indexului. Păstrează rapoartele Extent, arhivele și commiturile sursă originale.
-2. Rulează verificarea offline a dosarului pe ambele ramuri. Verifică acoperirea indexului, linkurile și fișierele HTML duplicate, amprentele arhivelor și CRC-urile. Compară amprentele Extent cu cele din calificare și reconciliază fiecare caz JVM cu XML-ul Surefire original. [Verificări executabile](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
+2. Rulează verificarea offline a dosarului pe ambele ramuri. Verifică acoperirea indexului, linkurile și fișierele HTML duplicate, amprentele arhivelor și CRC-urile. Reconciliază fiecare caz JVM cu XML-ul Surefire original și reia toate cele trei faze Android Game Review, inclusiv restartul, în raport cu rularea calificată și totalul publicat de aserțiuni. [Verificări executabile](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
 3. Verifică paritatea commiturilor EN/RO. Pentru reluarea livrării folosește `local-delivery` cu APK-ul arhivat exact. Verificarea dosarului citește cele două ediții calificate din catalog și folosește checkout-ul Git și classpath-ul release-tools.
 
 ```powershell
