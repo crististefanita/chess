@@ -6,6 +6,7 @@ import java.time.Clock;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CancellationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -118,15 +119,90 @@ class StockfishReviewPersistenceComponentTest {
         c.same("Replacement history is unchanged", "d7d5", store.readMatch(1).lastMove().uci());
     }
 
+    @Test void aReusedSlotRestoresTheArchivedJournalUnderItsOriginalIdentity(Checks c) {
+        var disk = new MemoryPreferences();
+        var original = store(disk);
+        var finished = game("e2e4").resign();
+        c.same("The finished match is archived", true, original.startMatch(1, finished, true, false, false));
+        String id = original.archivedId(1);
+        var work = original.stockfishReviewWork(id, finished);
+        GameReview expected;
+        try (var owner = owner(new Channel())) {
+            expected = owner.review(finished, false, ignored -> { }, work);
+        }
+        String encoded = work.load(PROVIDER);
+        var replacement = game("d2d4");
+        c.same("The reused slot holds a separate saved game", true, original.startMatch(1, replacement, false, false, false));
+
+        var reopened = store(disk);
+        String activeId = reopened.archivedId(1);
+        c.same("The old identity still resolves to its exact finished checkpoint", finished.checkpoint(),
+                reopened.readArchivedMatch(id).match().checkpoint());
+        c.same("The replacement has a new identity", true, !id.equals(activeId));
+        c.same("The replacement has no inherited journal bytes", null,
+                reopened.stockfishReviewWork(activeId, replacement).load(PROVIDER));
+        int writes = disk.commitAttempts;
+        var channel = new Channel();
+        var restored = reopened.stockfishReviewWork(id, finished);
+        try (var owner = owner(channel)) {
+            c.same("The archived journal restores the same review", expected,
+                    owner.review(finished, false, ignored -> { }, restored));
+        }
+        c.same("Restoring a complete archived journal performs no searches or writes",
+                List.of(0, writes, encoded), List.of(channel.searches, disk.commitAttempts, restored.load(PROVIDER)));
+    }
+
+    @Test void aStaleWorkerCannotReadOrOverwriteTheJournalAfterTheSameGameChanges(Checks c) {
+        var disk = new MemoryPreferences();
+        var original = store(disk);
+        var match = game("e2e4 e7e5");
+        c.same("The original checkpoint is saved", true, original.startMatch(1, match, false, false, false));
+        String id = original.archivedId(1);
+        var stale = original.stockfishReviewWork(id, match);
+        try (var owner = owner(new Channel())) {
+            owner.review(match, false, ignored -> { }, stale);
+        }
+        String encoded = stale.load(PROVIDER);
+        for (var current : List.of(game("e2e4"), game("e2e4 c7c5"))) {
+            String checkpoint = current.checkpoint();
+            c.same("Updating the same saved game succeeds for " + checkpoint, true,
+                    original.saveMatch(1, current, false, false, false));
+            var reopened = store(disk);
+            var prior = Map.copyOf(disk.data);
+            int writes = disk.commitAttempts;
+
+            c.rejects("A stale worker cannot read after " + checkpoint, CancellationException.class,
+                    () -> stale.load(PROVIDER));
+            c.rejects("A late write is canceled after " + checkpoint, CancellationException.class,
+                    () -> stale.save(PROVIDER, encoded));
+            c.same("The same identity, played moves and stored bytes survived both rejections",
+                    List.of(id, checkpoint, prior, writes),
+                    List.of(reopened.archivedId(1), reopened.readMatch().checkpoint(), disk.data, disk.commitAttempts));
+            String retained = reopened.stockfishReviewWork(id, current).load(PROVIDER);
+            c.same("The current game can still restore the exact one-ply common prefix", 1,
+                    StockfishReviewJournal.restore(current, PROVIDER, retained).completed());
+        }
+    }
+
     @Test void anOlderCollectorCannotOverwriteALongerDurablePrefix(Checks c) {
         var disk = new MemoryPreferences(); var store = store(disk); var match = game(MOVES);
         store.startMatch(1, match, false, false, false); String id = store.archivedId(1);
         try (var owner = owner(new Channel())) { owner.review(match, false, ignored -> {}, store.stockfishReviewWork(id, match)); }
-        var old = game("e2e4 e7e5"); var channel = new Channel();
-        try (var owner = owner(channel)) { owner.review(old, false, ignored -> {}, store.stockfishReviewWork(id, old)); }
+        var current = store.stockfishReviewWork(id, match);
+        String encoded = current.load(PROVIDER);
+        var old = game("e2e4 e7e5");
+        var shorter = StockfishReviewJournal.restore(old, PROVIDER, encoded);
+        c.same("The older collector can only see its own two plies", 2, shorter.completed());
+        int writes = disk.commitAttempts;
+
+        store(disk).stockfishReviewWork(id, old).save(PROVIDER, shorter.encode());
+
+        var reopened = store(disk).stockfishReviewWork(id, match);
+        c.same("Late shorter work leaves the longer journal intact without a storage transaction",
+                List.of(encoded, writes), List.of(reopened.load(PROVIDER), disk.commitAttempts));
         var complete = new Channel();
-        try (var owner = owner(complete)) { owner.review(match, false, ignored -> {}, store.stockfishReviewWork(id, match)); }
-        c.same("Reading an older checkpoint does not erase later comparisons", 0, complete.searches);
+        try (var owner = owner(complete)) { owner.review(match, false, ignored -> { }, reopened); }
+        c.same("Reopening the longer journal requires no searches", 0, complete.searches);
     }
 
     @Test void journalRejectsDifferentHorizonsAndAnObservationForAnotherPlayedMove(Checks c) {

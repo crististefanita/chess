@@ -172,6 +172,40 @@ class MatchStoreRecoveryTest {
                         resumed.readMatch().checkpoint(), resumed.matchBlackBelow()));
     }
 
+    @Test void selectingASavedGameRetriesWithoutLosingTheExistingResumeTarget(Checks check) {
+        var disk = new MemoryPreferences();
+        var ids = new AtomicInteger();
+        var before = store(disk, ids);
+        var saved = ChessMatch.restore("3|BLACK|ADVANCED|0|e2e4");
+        check.same("The target game is saved", true, before.startMatch(4, saved, true, false, false));
+        String id = before.archivedId(4);
+        check.same("A different slot is active", true, before.startMatch(7, ChessMatch.start(), false, false, false));
+        disk.edit().putBoolean(MatchStore.RESUME_CHAPTER, true).remove(MatchStore.RESUME_MATCH).commit();
+        disk.data.put("match-checkpoint-2", "unreadable board");
+        var prior = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+
+        var reopened = store(disk, ids);
+        check.same("A stale Saved row is refused without a transaction", false, reopened.selectSaved(2));
+        check.same("Rejecting the stale row preserves the resume target and durable bytes",
+                List.of(prior, writes), List.of(disk.data, disk.commitAttempts));
+        disk.rejectCommit = true;
+        check.same("A failed selection reports the storage refusal", false, reopened.selectSaved(4));
+        var afterRefusal = store(disk, ids);
+        check.same("Reopening retains the chapter target, active slot and the exact saved state",
+                List.of(true, false, 7, prior, writes + 1),
+                List.of(disk.contains(MatchStore.RESUME_CHAPTER), afterRefusal.resumeMatch(), afterRefusal.activeMatchSlot(),
+                        disk.data, disk.commitAttempts));
+
+        disk.rejectCommit = false;
+        check.same("Retrying the selection commits successfully", true, afterRefusal.selectSaved(4));
+        var resumed = store(disk, ids);
+        check.same("One successful transaction replaces the chapter target with the exact selected game",
+                List.of(false, true, 4, id, saved.checkpoint(), true, writes + 2),
+                List.of(disk.contains(MatchStore.RESUME_CHAPTER), resumed.resumeMatch(), resumed.activeMatchSlot(),
+                        resumed.archivedId(4), resumed.readMatch().checkpoint(), resumed.matchBlackBelow(), disk.commitAttempts));
+    }
+
     @Test void reopensPortableArchivesWhenTheIndexIsMissingOrDamaged(Checks check) {
         var disk = new MatchLedgerPreferences();
         var ids = new AtomicInteger();

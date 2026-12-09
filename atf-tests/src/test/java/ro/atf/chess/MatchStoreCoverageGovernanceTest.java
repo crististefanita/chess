@@ -45,7 +45,7 @@ class MatchStoreCoverageGovernanceTest {
                 List.of("**/ChessJvmSuite.java", "", "0"), List.of(xpath.evaluate(plugin + "/m:includes/m:include", pom),
                         xpath.evaluate(plugin + "/m:argLine", pom), xpath.evaluate("count(" + profile + "/m:activation)", pom)));
         check.same("The selected persistence cohort includes the existing contracts and direct recovery tests",
-                "MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest",
+                "MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest,StockfishReviewPersistenceComponentTest",
                 xpath.evaluate(profile + "/m:properties/m:chess.coverage.tests", pom));
         check.same("Agent and report share one class selection while the gate is pinned to MatchStore",
                 List.of("MatchStore", "ro.atf.chess.${chess.coverage.subject}",

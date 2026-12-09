@@ -4153,3 +4153,35 @@ testChanges:
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
     contract: "Verifică selecția comună a agentului și a raportului și pragul fix pentru MatchStore."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-RESTORATION-MEASUREMENT
+    base: "00d4708303af67e05399b778b492746d147a5094"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Păstrează verificarea MatchStore și include componenta pentru reluarea analizei Stockfish salvate în selecția opțională."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-RESTORATION-MEASUREMENT-CONTRACT
+    base: "00d4708303af67e05399b778b492746d147a5094"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verifică includerea recuperării jurnalului Stockfish în selecția de persistență, alături de contractele existente."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-RESUME-SELECTION
+    base: "00d4708303af67e05399b778b492746d147a5094"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#selectingASavedGameRetriesWithoutLosingTheExistingResumeTarget
+    contract: "Păstrează ținta anterioară de reluare când partida salvată nu mai este disponibilă sau selectarea ei este refuzată, apoi reîncearcă într-o singură tranzacție."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-STOCKFISH-RESTORATION
+    base: "00d4708303af67e05399b778b492746d147a5094"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aStaleWorkerCannotReadOrOverwriteTheJournalAfterTheSameGameChanges
+    contract: "Anulează accesul întârziat la jurnal când aceeași partidă este scurtată sau urmează altă variantă și păstrează datele folosite la reluarea ei."
+    allowDelete: false
