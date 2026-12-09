@@ -38,12 +38,14 @@ flowchart LR
 
 | Changed owner | Mandatory supplemental scopes |
 |---|---|
-| Android production UI Java or resources. `AndroidStockfish.java` and `ChessProgressStore.java` are excluded from this owner rule. | `analysis-compact`, `replay-compact` |
-| Web production Java, static Web sources or `web/tools/` | `web-compact` |
+| Android production UI Java, resources or `android/app/src/main/AndroidManifest.xml`. `AndroidStockfish.java` and `ChessProgressStore.java` are excluded from this owner rule. | `analysis-compact`, `replay-compact` |
+| Web production Java, static Web sources, `web/tools/` or `web/Build-ChessWeb.ps1` | `web-compact` |
 | Shared layout, viewport, chrome, artwork, hint presentation, match controls or opening lesson, theory or catalog | All three scopes |
 | Documentation, general tooling, tests or engine-only code outside these selectors | No supplemental UI scope. The component and Game Review baseline still applies. |
 
 Use the affected feature's functional, accessibility and engine checks to supplement the compact baseline.
+
+The packaging selector test checks the required platform scope and its route to the owning guide. [PromotionPackagingEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java)
 
 ### Android selectors and receipts
 

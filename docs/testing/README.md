@@ -139,6 +139,8 @@ JaCoCo measures bytecode coverage. Complete games belong to replay integrity or 
 
 [Suite selectors and Extent commands](../../atf-tests/test-matrix.md#jvm-suites)
 
+[Automated verification](../../.github/workflows/chess-components.yml) runs `ChessComponentSuite` and `ChessGovernanceSuite` separately on pushes and pull requests for `main` and `main_RO`. Each job retains the tested commit, its Extent report and Surefire XML. Android and packaged-site acceptance use their platform gates.
+
 ### External-evidence gates
 
 [Opt-in inputs and fail-closed admission](../../atf-tests/test-matrix.md#external-evidence-gates)

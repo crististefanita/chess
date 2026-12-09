@@ -18,11 +18,12 @@ public final class PromotionQualification {
         for (String path : paths) {
             if ((path.startsWith("android/app/src/main/java/ro/atf/chess/android/")
                     && !path.endsWith("/AndroidStockfish.java") && !path.endsWith("/ChessProgressStore.java")
-                    ) || path.startsWith("android/app/src/main/res/")) {
+                    ) || path.startsWith("android/app/src/main/res/")
+                    || path.equals("android/app/src/main/AndroidManifest.xml")) {
                 scopes.add("analysis-compact"); scopes.add("replay-compact");
             }
             if (path.startsWith("web/src/main/web/") || path.startsWith("web/src/main/java/")
-                    || path.startsWith("web/tools/")) scopes.add("web-compact");
+                    || path.startsWith("web/tools/") || path.equals("web/Build-ChessWeb.ps1")) scopes.add("web-compact");
             if ((path.startsWith("chess-core/src/main/java/ro/atf/chess/")
                     && List.of("Layout.java", "Viewport.java", "UiChrome.java", "HintPreview.java", "HintArrow.java",
                             "HintReplayPresentation.java", "ChessPieceArtwork.java", "MatchControls.java", "OpeningTheory.java", "OpeningLesson.java")

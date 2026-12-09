@@ -1,0 +1,83 @@
+name: Chess component verification
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+  push:
+    branches: [main, main_RO]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chess-components-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.suite }}
+    runs-on: windows-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ChessComponentSuite, ChessGovernanceSuite]
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify the selected suite
+        shell: pwsh
+        env:
+          CHESS_SUITE: ${{ matrix.suite }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = (git rev-parse --verify HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $source -cne $env:GITHUB_SHA) {
+              throw 'The verification must run on the revision selected by GitHub.'
+          }
+
+          $workRoot = Join-Path $env:RUNNER_TEMP "chess-$env:CHESS_SUITE"
+          New-Item -ItemType Directory -Path $workRoot | Out-Null
+          $env:TEMP = $workRoot
+          $env:TMP = $workRoot
+          $cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
+          $repoArgs = @{ WorkRoot = $workRoot }
+          if (Test-Path -LiteralPath $cache -PathType Container) {
+              $repoArgs.CacheRepository = $cache
+          }
+          $maven = @(./release-tools/scripts/New-ChessMavenArguments.ps1 @repoArgs)
+
+          @("source=$source", "suite=$env:CHESS_SUITE", "run=$env:GITHUB_RUN_ID/$env:GITHUB_RUN_ATTEMPT") |
+              Set-Content -LiteralPath (Join-Path $workRoot 'execution.txt') -Encoding utf8
+          $extent = Join-Path $workRoot 'extent.html'
+          mvn @maven -B -ntp -pl atf-tests -am clean test "-Dtest=$env:CHESS_SUITE" '-Dsurefire.failIfNoSpecifiedTests=false' `
+              "-Dchess.ci.commit=$source" "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$extent"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path -LiteralPath $extent -PathType Leaf) -or
+              !(Get-ChildItem -LiteralPath 'atf-tests/target/surefire-reports' -Filter 'TEST-*.xml' -File -ErrorAction SilentlyContinue)) {
+              throw 'A passing suite must produce Extent and native Surefire XML.'
+          }
+
+      - name: Retain the original verification results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chess-${{ matrix.suite }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/chess-${{ matrix.suite }}/execution.txt
+            ${{ runner.temp }}/chess-${{ matrix.suite }}/extent.html
+            atf-tests/target/surefire-reports/TEST-*.xml
