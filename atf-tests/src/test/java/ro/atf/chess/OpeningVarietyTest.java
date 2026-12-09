@@ -185,6 +185,22 @@ class OpeningVarietyTest {
         check.same("Legacy deterministic benchmarks retain e5", "e7e5", replay(0, "e2e4").botDecision(Level.HARD).move().uci());
     }
 
+    @Test void publishedOpeningChoicesKeepTheirExactRepliesAfterRestore(Checks check) {
+        // Recorded from v0.18.3 before replacing the JVM shuffle for cross-runtime parity.
+        check.same("Saved games with White to move keep the 0.18.3 opening order",
+                List.of("g1f3", "e2e4", "d2d4", "g1f3", "e2e4", "d2d4", "e2e4", "d2d4", "e2e4"),
+                restoredOpeningReplies("6|BLACK|HARD|0|Mira|"));
+        check.same("Saved games after 1.e4 keep the 0.18.3 opening order",
+                List.of("c7c6", "c7c5", "e7e5", "c7c5", "c7c6", "e7e5", "c7c5", "e7e5", "c7c6"),
+                restoredOpeningReplies("6|WHITE|HARD|0|Mira|e2e4"));
+    }
+
+    private static List<String> restoredOpeningReplies(String game) {
+        return List.of(1L, 2L, 3L, 4L, 5L, 6L, 7L, 8L, Long.MAX_VALUE).stream()
+                .map(choice -> ChessMatch.restore("5|" + choice + "|" + game).chooseBotMove().uci())
+                .toList();
+    }
+
     @Test void rejectsCorruptNestedAndOverflowingChoiceCheckpoints(Checks check) {
         for (String invalid : List.of("5|0|1|", "5|-1|1|", "5|01|1|", "5|+1|1|", "5|9223372036854775808|1|",
                 "5|1|5|2|1|", "5|1|4|RESIGN|1|", "5|1|", "4|RESIGN|5|1|4|RESIGN|1|")) {

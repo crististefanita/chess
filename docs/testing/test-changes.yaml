@@ -1,4 +1,12 @@
 testChanges:
+  - id: CHESS-OPENING-PUBLISHED-CHECKPOINT-COMPONENT
+    base: "6e9af459a7c4880cd6ac4ca481d928b70000667d"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java
+    test: ro.atf.chess.OpeningVarietyTest#publishedOpeningChoicesKeepTheirExactRepliesAfterRestore
+    contract: "Restore persisted 0.18.3 games and verify the exact opening replies at cycle boundaries, for both sides and at the maximum saved choice."
+    allowDelete: false
+
   - id: CHESS-RELEASE-0182-PUBLICATION-RO-GRADLE
     base: "d2fb99d1215bfa8f03f9ae99af2764caf4320e2a"
     from: android/app/build.gradle
