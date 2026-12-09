@@ -107,6 +107,43 @@ class MatchStoreRecoveryTest {
         check.same("Reading damaged records performs no repair transaction", attempts, disk.commitAttempts);
     }
 
+    @Test void invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact(Checks check) {
+        var disk = new MemoryPreferences();
+        var ids = new AtomicInteger();
+        var before = store(disk, ids);
+        var match = ChessMatch.restore(MATE);
+        before.startMatch(1, match, false, false, false);
+        String id = before.archivedId(1);
+        String digest = GameReviewCodec.checkpointDigest(match);
+        String review = GameReviewCodec.encode(match, GameReview.analyzeLine(match, ignored -> { }));
+        var played = new Snapshot(3, Branch.PLAYED, 1, true);
+        var history = new Snapshot(2, Branch.HISTORY, 0);
+        check.same("The finished game has analysis and a saved Why position", List.of(true, true),
+                List.of(before.saveReviewRecord(id, match, review, digest),
+                        before.saveReviewBookmark(id, match, played, digest)));
+        var original = Map.copyOf(disk.data);
+        int attempts = disk.commitAttempts;
+
+        check.same("A cursor beyond the final move is refused without a write", List.of(false, attempts),
+                List.of(before.saveReviewBookmark(id, match, new Snapshot(match.ply() + 1, Branch.HISTORY, 0), digest),
+                        disk.commitAttempts));
+        disk.rejectCommit = true;
+        check.same("A valid cursor change reports storage refusal", false,
+                before.saveReviewBookmark(id, match, history, digest));
+        var reopened = store(disk, ids);
+        var saved = reopened.readReviewRecord(id);
+        check.same("Restart keeps the exact analysis and played variation after both refusals",
+                List.of(original, review, played), List.of(disk.data, saved.review(),
+                        GameReviewBookmark.decode(id, match, saved.bookmark(), digest)));
+
+        disk.rejectCommit = false;
+        check.same("The reopened store can commit the requested history position", true,
+                reopened.saveReviewBookmark(id, match, history, digest));
+        var restored = store(disk, ids).readReviewRecord(id);
+        check.same("The retry persists the new cursor and keeps the original analysis", List.of(review, history),
+                List.of(restored.review(), GameReviewBookmark.decode(id, match, restored.bookmark(), digest)));
+    }
+
     @Test void damagedSavedGameOrderStillLetsThePlayerResumeTheExactGame(Checks check) {
         var disk = new MemoryPreferences();
         var ids = new AtomicInteger();

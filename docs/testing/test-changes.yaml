@@ -4178,3 +4178,91 @@ testChanges:
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
     contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
     allowDelete: false
+
+  - id: CHESS-DOSSIER-GAME-REVIEW-PHASES
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    test: ro.atf.chess.release.ReleaseDossierTest#gameReviewSummaryMustReconcileAllOriginalPhases
+    contract: "Reject an incomplete Game Review summary or a substituted restart receipt even when the remaining dossier is intact."
+    allowDelete: false
+
+  - id: CHESS-REVIEW-POSITION-WRITE-RECOVERY
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
+    contract: "Reopen the original review and Why position after an invalid cursor or refused write, then persist a valid retry."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-PROFILE
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Measure a single chosen class with a dedicated report and keep the MatchStore verification floor."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-CONTRACT
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verify the shared agent and report scope and the fixed MatchStore gate."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-PERSISTED-CURSOR
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#persistedBookmarkNeedsARecognizedFormatAndAReachableCursor
+    contract: "Reopen the persisted recommendation and reject incompatible formats and unreachable cursor positions."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-UNAVAILABLE-SAVED-VARIATION
+    base: "92de9376bae3028d55b02c51d87630c363ecc4c8"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#unavailableSavedVariationRestoresTheRecordedMove
+    contract: "Reopen the saved ply in recorded history when its recommended variation is unavailable and preserve the cursor on a refused selection."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-DOSSIER
+    base: "55a93414043a75f0df13e9e2d2c207ec208bd399"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    test: ro.atf.chess.release.ReleaseDossierTest#gameReviewSummaryMustReconcileAllOriginalPhases
+    contract: "Reconcile the archived Game Review phases with the published run and reject an incomplete or substituted receipt."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-STORE
+    base: "55a93414043a75f0df13e9e2d2c207ec208bd399"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
+    contract: "Preserve the saved review after an invalid cursor or refused write and persist a valid retry."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-SESSION
+    base: "55a93414043a75f0df13e9e2d2c207ec208bd399"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#unavailableSavedVariationRestoresTheRecordedMove
+    contract: "Restore the recorded move when the saved variation is unavailable and preserve it on a refused selection."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-COVERAGE-PROFILE
+    base: "55a93414043a75f0df13e9e2d2c207ec208bd399"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Allow an isolated class report and preserve the default MatchStore floor."
+    allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-INTEGRATION-COVERAGE-CONTROL
+    base: "55a93414043a75f0df13e9e2d2c207ec208bd399"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verify the shared agent and report scope and the fixed MatchStore gate."
+    allowDelete: false

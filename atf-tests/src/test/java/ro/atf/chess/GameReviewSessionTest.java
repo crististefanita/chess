@@ -122,6 +122,78 @@ class GameReviewSessionTest {
                 restored.position().sameForRepetition(source.positionAt(3)));
     }
 
+    @Test void persistedBookmarkNeedsARecognizedFormatAndAReachableCursor(Checks check) {
+        var source = ChessMatch.restore(FOOLS_MATE);
+        String identity = ARCHIVE_ID + "|" + GameReviewCodec.checkpointDigest(source) + "|";
+        String currentFormat = "2|" + identity;
+        var expected = new Snapshot(3, Branch.RECOMMENDED, 1, false);
+        String saved = currentFormat + "3|RECOMMENDED|1|false";
+        check.same("The saved recommendation uses the current format and keeps Why closed", saved,
+                GameReviewBookmark.encode(ARCHIVE_ID, source, expected));
+        var reopened = ChessMatch.restore(FOOLS_MATE);
+        var session = new GameReviewSession(reopened, review(reopened),
+                GameReviewBookmark.decode(ARCHIVE_ID, reopened, saved));
+        check.same("Reopening the saved position restores the recommendation and the closed panel", expected, session.snapshot());
+        check.same("The restored recommendation highlights its first move", RECOMMENDED, session.lastMove());
+        check.same("A legacy bookmark can open the initial board with the panel closed", new Snapshot(0, Branch.HISTORY, 0),
+                GameReviewBookmark.decode(ARCHIVE_ID, reopened, "1|" + identity + "0|HISTORY|0"));
+        check.same("A missing cursor cannot write a bookmark", null, GameReviewBookmark.encode(ARCHIVE_ID, source, null));
+        check.same("A cursor without a branch cannot write a bookmark", null,
+                GameReviewBookmark.encode(ARCHIVE_ID, source, new Snapshot(3, null, 0, false)));
+
+        var invalidRecords = List.of(
+                Map.entry("A future bookmark version is refused", "3|" + identity + "3|RECOMMENDED|1|false"),
+                Map.entry("The current format requires its panel flag", currentFormat + "3|RECOMMENDED|1"),
+                Map.entry("A negative ply is outside the saved game", currentFormat + "-1|HISTORY|0|false"),
+                Map.entry("There is no move to explain at the initial position", currentFormat + "0|HISTORY|0|true"),
+                Map.entry("Recorded history cannot have a variation step", currentFormat + "3|HISTORY|1|false"),
+                Map.entry("The recommended line needs a move to branch from", currentFormat + "0|RECOMMENDED|0|false"),
+                Map.entry("A negative variation step is refused", currentFormat + "3|RECOMMENDED|-1|false"),
+                Map.entry("An oversized variation step is refused",
+                        currentFormat + "3|RECOMMENDED|" + (GameReviewCodec.MAX_LINE_LENGTH + 1) + "|false"));
+        for (var record : invalidRecords) {
+            check.same(record.getKey(), null, GameReviewBookmark.decode(ARCHIVE_ID, reopened, record.getValue()));
+        }
+    }
+
+    @Test void absentOrUnaddressableBookmarkStartsAtTheArchivedResult(Checks check) {
+        var source = ChessMatch.restore(FOOLS_MATE);
+        var savedPosition = new Snapshot(3, Branch.HISTORY, 0);
+        String digest = GameReviewCodec.checkpointDigest(source);
+        for (String id : new String[]{null, " ", "legacy|id"}) {
+            String saved = "2|" + id + "|" + digest + "|3|HISTORY|0|false";
+            check.same("Cannot save a bookmark under archive identity [" + id + "]", null,
+                    GameReviewBookmark.encode(id, source, savedPosition));
+            check.same("Cannot restore a bookmark under archive identity [" + id + "]", null,
+                    GameReviewBookmark.decode(id, source, saved));
+        }
+
+        var bookmark = GameReviewBookmark.decode(ARCHIVE_ID, source, null);
+        check.same("An archive without a saved bookmark has no cursor to restore", null, bookmark);
+        var session = new GameReviewSession(source, review(source), bookmark);
+        check.same("The archive opens on the recorded mate with the explanation closed",
+                List.of(new Snapshot(source.ply(), Branch.HISTORY, 0), MATE, true),
+                List.of(session.snapshot(), session.lastMove(), session.position().isCheckmate()));
+    }
+
+    @Test void unavailableSavedVariationRestoresTheRecordedMove(Checks check) {
+        var source = ChessMatch.restore(FOOLS_MATE);
+        String saved = GameReviewBookmark.encode(ARCHIVE_ID, source, new Snapshot(3, Branch.RECOMMENDED, 0, true));
+        var reopened = ChessMatch.restore(FOOLS_MATE);
+        var session = new GameReviewSession(reopened, review(reopened, List.of()),
+                GameReviewBookmark.decode(ARCHIVE_ID, reopened, saved));
+        var expected = new Snapshot(3, Branch.HISTORY, 0);
+        check.same("Without the saved recommendation, the session opens on the recorded move with Why closed",
+                List.of(expected, RECORDED, true), List.of(session.snapshot(), session.lastMove(),
+                        session.position().sameForRepetition(reopened.positionAt(3))));
+
+        long revision = session.revision();
+        check.same("Reopening the unavailable line is refused", Outcome.UNAVAILABLE,
+                session.dispatch(revision, Action.SELECT_RECOMMENDED, 0));
+        check.same("The refused request preserves the recorded cursor and revision",
+                List.of(expected, revision), List.of(session.snapshot(), session.revision()));
+    }
+
     @Test void keyMomentsAndTheBestLineKeepTheRecordedCursorIndependent(Checks check) {
         var source = ChessMatch.restore(FOOLS_MATE);
         var session = new GameReviewSession(source, review(source), new Snapshot(0, Branch.HISTORY, 0));
@@ -148,13 +220,17 @@ class GameReviewSessionTest {
     }
 
     private static GameReview review(ChessMatch source) {
+        return review(source, List.of(RECOMMENDED, Move.fromUci("e5d4")));
+    }
+
+    private static GameReview review(ChessMatch source, List<Move> recommendation) {
         var turns = new ArrayList<GameReview.Turn>();
         for (int ply = 1; ply <= source.ply(); ply++) {
             var move = source.moveAt(ply);
             var side = source.positionAt(ply - 1).turn();
             var turn = ply == 3
                     ? new GameReview.Turn(ply, side, move, Grade.BLUNDER, 544, 0, 544, 0, 4,
-                            List.of(RECOMMENDED, Move.fromUci("e5d4")), List.of(RECORDED, MATE), 0)
+                            recommendation, List.of(RECORDED, MATE), 0)
                     : new GameReview.Turn(ply, side, move, Grade.GOOD, 500, 500, 0, 500, 4,
                             List.of(move), List.of(move), 0);
             turns.add(turn);

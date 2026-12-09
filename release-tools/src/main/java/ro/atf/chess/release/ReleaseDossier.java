@@ -60,7 +60,7 @@ final class ReleaseDossier {
                 "Missing original component or native receipt archive");
         int components = verifyComponents(candidate, run, reports.resolve("component-receipts.zip"), extent);
         require(Integer.valueOf(components).equals(qualification.get("componentTests")), "Archived component count differs for " + version);
-        verifyPlatformReports(reports, indexed, archives, qualification);
+        verifyPlatformReports(reports, indexed, archives, qualification, candidate, run);
         return new Edition(version, indexed.size(), archives.size(), components);
     }
 
@@ -163,19 +163,36 @@ final class ReleaseDossier {
     }
 
     private static void verifyPlatformReports(Path reports, Set<String> indexed, Set<String> archives,
-                                              Map<String, Object> qualification) throws IOException {
+                                              Map<String, Object> qualification,
+                                              ReleaseEvidence.Candidate candidate, String run) throws IOException {
         var android = map(qualification.get("android"), "qualified Android reports");
         require(!android.isEmpty(), "Missing qualified Android reports");
         for (var row : android.entrySet()) {
             var evidence = map(row.getValue(), row.getKey());
-            verifyExtent(reports, indexed, text(evidence, "report"), text(evidence, "extentSha256"));
+            var extent = verifyExtent(reports, indexed, text(evidence, "report"), text(evidence, "extentSha256"));
             var execution = text(evidence, "execution");
             require(indexed.contains(execution) && execution.endsWith(".json"), "Missing indexed Android receipt: " + execution);
+            if (row.getKey().equals("game-review")) {
+                verifyGameReview(candidate, run, reports.resolve("native-receipts.zip"), extent,
+                        reports.resolve(execution), evidence.get("nativeAssertions"));
+            }
         }
         if (qualification.containsKey("web") || qualification.get("requiredUi") instanceof List<?> scopes && scopes.contains("web-compact")) {
             var web = map(qualification.get("web"), "qualified Web report");
             verifyExtent(reports, indexed, text(web, "report"), text(web, "extentSha256"));
             require(archives.contains(text(web, "archive")), "Missing original qualified Web receipts");
+        }
+    }
+
+    static void verifyGameReview(ReleaseEvidence.Candidate candidate, String run, Path archive, Path extent,
+                                 Path execution, Object expectedAssertions) throws IOException {
+        try (var zip = FileSystems.newFileSystem(archive);
+             var entries = Files.walk(zip.getPath("/"))) {
+            var markers = entries.filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().equals("game-review.txt")).limit(2).toList();
+            require(markers.size() == 1, "Expected one original Android Game Review run");
+            NativeQualification.verifyArchivedSummary(candidate, run, markers.getFirst().getParent(),
+                    extent, execution, expectedAssertions);
         }
     }
 

@@ -20,13 +20,6 @@ The score out of 100 ranks the criteria by their impact on acceptance. The ownin
 | P2 | Puzzle calibration · refreshed contract counts · **78/100** | Historical four-profile puzzle counts use the canonical-route contract. The 17 audited Lite divergences did not prove any puzzle invalid, and material acceptance now admits safe noncanonical finishes. | Freeze a new complete catalog run after the payoff-aware contract, report first move/full route by chapter and profile, and compare with the immutable 0.18.1 source receipts. Replace an entry only if exact-history analysis proves its objective invalid; preserve difficulty band, provenance and regression coverage. |
 | P2 | Puzzle calibration · **72/100** | Imported difficulty bands overlap. | Compare attempts and time on a separately frozen shuffled set. |
 
-## Delivery verification
-
-| Priority | Area | Observation | Closure Criterion |
-|---|---|---|---|
-| P1 | CI · hosted run · **94/100** | The [workflow](../../.github/workflows/chess-components.yml) defines two jobs with separate evidence. The first run on the integration branches still needs review. | Retain both successful jobs, the tested SHA, Extent and Surefire XML for each edition. |
-| P2 | Android · current API 28 run · **87/100** | The signed 0.18.3 dossier contains the Game Review proof. Current verification requires ADB access to the reserved device. | Run [Game Review on the qualified APK](../testing/android/apk-review.md) and retain the receipt, APK digest and restart observation. |
-
 ## Diagnostic ownership
 
 [Transferable lessons](hard-learning.md) remain open. The [Native diagnostic reference](../testing/native-diagnostics.md) retains source-bound cases without competing as a second backlog. Current criteria remain in their owners; completed repairs are explained by the technical contract and their original evidence.

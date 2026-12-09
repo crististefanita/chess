@@ -93,7 +93,7 @@ flowchart LR
 The catalog links each edition's `reports/README.md`. Keep one direct link per evidence file. Keep paths referenced by qualification and delivery stable. Group auxiliary evidence under `android/`, `web/`, `governance/` or `publication/`.
 
 1. Compare evidence bytes before and after reorganizing the index. Keep the original Extent, receipt archives and source commits.
-2. Run the offline dossier check on both branches. It verifies index coverage, duplicate links and HTML, ZIP fingerprints and CRCs. It checks qualification-bound Extent hashes and reconciles each JVM case against the original Surefire XML. [Executable checks](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
+2. Run the offline dossier check on both branches. It verifies index coverage, duplicate links and HTML, ZIP fingerprints and CRCs. It reconciles each JVM case with the original Surefire XML and replays all three Android Game Review phases, including restart, against the qualified run and the published assertion total. [Executable checks](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
 3. Check committed EN/RO parity. Use `local-delivery` with the exact archived APK for delivery replay. The dossier check reads the two qualified editions in the catalog and needs only the Git checkout and the release-tools classpath.
 
 ```powershell
