@@ -77,7 +77,8 @@ class ReleaseModuleLayoutTest {
         var json = new ObjectMapper().readTree(observed.output());
         check.same("Both adapters identify the same project root", layout.root(), Path.of(json.path("ProjectRoot").asText()).toRealPath());
         check.same("Both adapters identify the relocated identity", layout.signing(), Path.of(json.path("Signing").asText()).normalize());
-        Path orphan = Files.createDirectory(folder.resolve("outside"));
+        // The JUnit temporary directory itself can have a Chess checkout as an ancestor.
+        Path orphan = folder.toRealPath().getRoot();
         check.rejects("Java rejects an unrelated folder", IOException.class, () -> ReleaseWorkspace.locate(orphan));
         var rejected = powershell(". " + quote(helper()) + "; Get-ChessReleaseWorkspace -ScriptDirectory " + quote(orphan));
         check.same("PowerShell rejects the same unrelated folder", true, rejected.exit() != 0 && rejected.output().contains("No Chess release workspace"));

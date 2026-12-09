@@ -75,6 +75,38 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-CI-MANIFEST-RAG-SCOPE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-CI-MANIFEST-RAG-SCOPE
+    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
+    contract: "Keep exact guidance and require the UI policy citation when the Android manifest is in the diff."
+    allowDelete: false
+```
+
+</details>
+
+<details>
+<summary><strong>CHESS-CI-UNRELATED-WORKSPACE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-CI-UNRELATED-WORKSPACE
+    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep the relocated-checkout proof and reject a directory without a Chess ancestor in both Java and PowerShell."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-CI-RAG-EXACT-ROOT</strong></summary>
 
 ```yaml
@@ -85,38 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
     test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
     contract: "Preserve the UTF-8 diagnostic and reject an explicitly supplied subdirectory even when its parent is a valid checkout."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-CI-QUEST-WORKER-TAP</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-CI-QUEST-WORKER-TAP
-    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
-    test: ro.atf.chess.ChessWebQuestStudyTest#puzzleUiUsesNativeChaptersAndPersistsScriptedReplies
-    contract: "Keep all approved TAP titles and verify the two new summary-worker isolation and failure probes in order."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-WEB-NATIVE-OPENING-PARITY</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-WEB-NATIVE-OPENING-PARITY
-    base: "00e4b16c734d3da91aead2de4d2df9487274f126"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
-    test: ro.atf.chess.ChessWebBotEvidenceTest#seededOpeningsKeepThePublishedJvmSequence
-    contract: "Compare seeded Native opening choices across JVM and TeaVM. Preserve the existing JVM order, including cycle boundaries and a large saved choice."
     allowDelete: false
 ```
 

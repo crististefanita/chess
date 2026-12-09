@@ -511,7 +511,8 @@ class ReleaseGovernanceTest {
     @Test void ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
         var citations = ReleaseRag.retrieve(root, List.of("android/app/src/main/AndroidManifest.xml", "README.md"));
-        check.same("Two affected contracts cited", List.of("## Android Sanity", "## Qualification and Publication"), citations.stream().map(ReleaseRag.Citation::heading).toList());
+        check.same("Exact affected contracts include the manifest promotion scope",
+                List.of("## Android Sanity", "## Scope policy", "## Qualification and Publication"), citations.stream().map(ReleaseRag.Citation::heading).toList());
         Path cited = root.resolve(citations.getFirst().path());
         Path canonical = folder.resolve("canonical.md");
         Files.writeString(canonical, Files.readString(cited).replace("\r\n", "\n"));

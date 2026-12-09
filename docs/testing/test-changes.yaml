@@ -4122,3 +4122,19 @@ testChanges:
     test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
     contract: "Preserve the UTF-8 diagnostic and reject an explicitly supplied subdirectory even when its parent is a valid checkout."
     allowDelete: false
+
+  - id: CHESS-CI-UNRELATED-WORKSPACE
+    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep the relocated-checkout proof and reject a directory without a Chess ancestor in both Java and PowerShell."
+    allowDelete: false
+
+  - id: CHESS-CI-MANIFEST-RAG-SCOPE
+    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
+    contract: "Keep exact guidance and require the UI policy citation when the Android manifest is in the diff."
+    allowDelete: false

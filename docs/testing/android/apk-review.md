@@ -49,10 +49,12 @@ flowchart LR
 
 ## Focused checks
 
-- **Persistence.** `StockfishReviewPersistenceComponentTest` checks interrupted work, missing suffix, final aggregation, branch, provider and corruption rejection, write failure, stale workers and the common horizon.
-- **Layout and navigation.** `ReviewControlsLayoutTest` and the Game Review session, timeline and graph tests cover window size, enlarged text, touch targets, cursor and model parity.
-- **Provider and receipts.** `AndroidStockfishCoachingTest` checks external-engine routing. `AndroidReviewParityEvidenceTest` rejects missing or failing native evidence. `GameReviewGovernanceTest` checks the policy and production boundaries.
-- **Installed persistence probe.** `BoardSanity` collects `stockfish-review-collect` and `stockfish-review-resume`. Keep the durable prefix, real process restart, missing-only searches, archive round trip and original rendered frame.
+| Layer | What it verifies |
+|---|---|
+| JVM persistence | The [persistence regression](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) checks interruptions, missing suffix, aggregation, branching, provider or corruption rejection, write failure, stale workers and the common horizon. |
+| Layout and navigation | The [review controls](../../../atf-tests/src/test/java/ro/atf/chess/ReviewControlsLayoutTest.java), session, timeline and graph tests cover window size, enlarged text, touch targets, cursor and model parity. |
+| Provider and receipts | The [Stockfish adapter](../../../atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java) checks routing. The [receipt check](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java) rejects missing or failing evidence. [Game Review governance](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGovernanceTest.java) verifies policy and source boundaries. |
+| Persistence on the APK | [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) runs `stockfish-review-collect` and `stockfish-review-resume`. Retain the durable prefix, real restart, missing-only searches, archive round trip and original frame. |
 
 The `stockfish-review-*` phases use a fresh run ID and an isolated preference file in the `.sanity` app. Reserve the shared emulator, run collection, force-stop that app and run resume with the same ID. Preserve the original JSON, instrumentation logs, APK identity and screenshot. Restore font and settings and release the lease in `finally`. Keep this persistence probe separate from the signed qualification below.
 
