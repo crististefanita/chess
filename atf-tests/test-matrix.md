@@ -59,7 +59,7 @@ flowchart LR
 | [`web`](../web/README.md) | [Node.js](#executors-and-evidence) · ✅ Component · [Worker](#executors-and-evidence) · [Playwright](#executors-and-evidence) |
 <!-- /chess-coverage-summary -->
 
-The marks show which boundary this map can select. For execution results, check the selected test’s original report or receipt. Read the [ATF-J8 matrix](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md) for the presentation convention.
+The marks show which boundary this map can select. For execution results, check the selected test’s original report or receipt. Read the [ATF-J8 matrix](https://github.com/crististefanita/atf_j8/blob/74606f07b54adf27e694df15838eef70a6ee9964/docs/testing/ATF_TestingGuide.md) for the presentation convention.
 
 ### Exact selectors
 

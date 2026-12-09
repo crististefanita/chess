@@ -42,7 +42,7 @@ interrupted confirmation and strict YAML. [PawnRaceEvidenceTest](../../atf-tests
 retains cold Stockfish H17/H19 free/forced witnesses, rejects altered phases and preserves
 the sound supporting knight promotion against every legal reply.
 
-The external study `C:\work\sah\.studii\experiments\2026-11-20-hard-rook-defense\README.md`
+The Hard rook-defense study under `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-rook-defense/README.md`
 retains rejected candidates, the original observed games, every pre-move maximum-hint attempt,
 postgame reviews and source-bound teacher phases. Replaying a saved position is regression
 evidence, not a new observation. A win in a composed ending is conversion evidence, not Elo.

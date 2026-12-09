@@ -45,7 +45,7 @@ Enable external AI probes for the affected contract and record their inputs. For
 
 ## Qualification and Publication
 
-Read the current version from `origin/main`. Prepare the candidate in a clean external worktree from that source and transfer the reviewed changes.
+Read the current version from `origin/main`. Prepare and verify the candidate from that source in a clean external checkout, with a work directory under `$env:TEMP` or another external workspace. Use the synchronization checkout for the final delivery step.
 
 1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
 2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
@@ -142,7 +142,7 @@ flowchart LR
 
 </details>
 
-- Deliver the published edition to `release/` in the synchronization checkout. Use the study directory for staging and keep the `ReleaseGate local-delivery` receipt for the delivery destination.
+- Deliver the published edition to `release/` in the synchronization checkout after the publication checks. Keep staging files and the `ReleaseGate local-delivery` receipt in an external work directory.
 - Stage outside both checkouts. Preserve the previous projection for recovery and record the absolute destination and the gate output with the RAG evidence.
 - The local `PUBLISHED_RELEASE_CHECKOUT` index contains the current edition, exact APK, Extent, receipts and edition README. The tracked catalog owns the previous comparison edition.
 - Run `ReleaseGate local-delivery` to check every delivered file. `local-sync.yaml` binds the publication commit, qualified producer and inventory. Keep the local APK and receipt outside Git. Repeating an identical delivery returns `UNCHANGED`.
@@ -150,21 +150,22 @@ flowchart LR
 <details>
 <summary><strong>Sync the published release to the local checkout</strong></summary>
 
-Set `$syncCheckout` to the root of the synchronization checkout and `$studyRoot` to the external study directory.
+Set `$workCheckout` to the absolute path of the clean working checkout, `$publicationRef` to the published edition ref and `$syncCheckout` to the absolute path of the final delivery checkout. Set `$verifiedApk` and `$releaseClasspath` to the verified APK and the built release runtime.
 
 ```powershell
 $releaseRemote = 'https://github.com/crististefanita/chess.git'
-git fetch --tags $releaseRemote refs/heads/main_RO
+git -C $workCheckout fetch --tags $releaseRemote $publicationRef
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-$publication = (git rev-parse FETCH_HEAD).Trim()
+$publication = git -C $workCheckout rev-parse --verify FETCH_HEAD
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $destination = Join-Path $syncCheckout 'release'
-$work = Join-Path $studyRoot 'release-delivery'
-New-Item -ItemType Directory -Force $work | Out-Null
-./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
+$work = Join-Path ([IO.Path]::GetTempPath()) ('chess-release-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $work | Out-Null
+& (Join-Path $workCheckout 'release-tools/scripts/sync-published-release.ps1') -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
 $receipt = Join-Path $work 'verify.log'
 "Destination=$destination" | Set-Content -LiteralPath $receipt
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk |
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery $workCheckout $publication $destination $verifiedApk |
   Tee-Object -FilePath $receipt -Append
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 ```
@@ -175,11 +176,11 @@ Use an existing external work directory and the release runtime on the pinned Go
 
 ## Bilingual Documentation
 
-Use `main` for English and `main_RO` for Romanian. Translate authored headings, summaries, links and diagram legends. Keep identifiers, commands, SAN and quotations exact. Archive generated reports and raw receipts with their original bytes.
+Review the English and Romanian editions together. Translate authored headings, summaries, links and diagram legends. Preserve identifiers, commands, SAN, quotations and the original bytes of generated reports and raw receipts.
 
 - In the root README, use **Game** and **Published Release** in English and **Jocul** and **Ediția publicată** in Romanian. Put the APK and browser links in that order under the play heading. Place the GitHub notes below the architecture.
-- Start from the two live remote heads. Review both editions with `DocumentationGovernanceTest` and verify the two committed SHAs. Use the same release metadata and delivery routes in both languages.
-- Review translated meaning, interface labels and diagram legends. Push the verified pair atomically when publishing it. When the edition changes, verify the complete APK from `main` and confirm the same route on `main_RO`.
+- Base each edition on its published revision. Review both editions with `DocumentationGovernanceTest` and verify the two committed SHAs. Use the same release metadata and delivery routes in both languages.
+- Review translated meaning, interface labels and diagram legends. Publish the verified pair atomically. When the edition changes, verify the complete APK from the English release link and confirm that the Romanian edition uses the same route.
 
 Use a [private Maven repository](../../release-tools/README.md#build-and-commands) for each candidate worktree. Both can read the same warm cache.
 
@@ -190,7 +191,7 @@ Use a [private Maven repository](../../release-tools/README.md#build-and-command
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
-git push --atomic origin "${enCommit}:refs/heads/main" "${roCommit}:refs/heads/main_RO"
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 ```
 
 </details>
@@ -306,7 +307,7 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 
 ### LangGraph pilot
 
-The pilot reviews the ordered JVM plan and original Surefire receipts. Start or resume it with a checkpoint outside the checkout. [Pilot inputs and commands](../../release-tools/README.md#langgraph-pilot)
+The pilot reviews the ordered JVM plan and original Surefire receipts. Keep its checkpoints in an external work directory, such as a subdirectory of `$env:TEMP`. Retain the checkpoint for resume. [Pilot inputs and commands](../../release-tools/README.md#langgraph-pilot)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -354,5 +355,5 @@ node web/scripts/validate-publication-request.mjs web/publication.request
 
 Publish the qualified static commit and tree digest. If Pages cannot find the upload metadata, wait for the attempt to finish and start a fresh dispatch with those same inputs. Verify the served entry page and runtime assets against the qualified Git blobs. Keep the failed run during the investigation. APK evidence has its own publication gate. [Web publication](../../web/parity.md#publishing-the-link)
 
-- Keep `main` and `main_RO` as the permanent branches and the current release tag. Keep qualified Web commits reachable in both branch histories. Historical receipts keep their original full source SHA.
-- For explicitly requested Actions cleanup after a successful deployment, save the retired-run inventory and useful logs under `C:\work\sah`. Retain the latest successful completed run, active runs and the active deployment. Replace references to retired runs in active guides with pinned qualified source links. [Workflow-run deletion](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
+- Keep the current release tag and the qualified Web commits reachable in the publication histories. Historical receipts keep their original full source SHA.
+- For explicitly requested Actions cleanup after a successful deployment, stage the run inventory and useful logs in a temporary directory outside the checkout. Retain the latest successful completed run, active runs and the active deployment. Archive useful evidence and replace retired-run links in active guides with pinned qualified source links. [Workflow-run deletion](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)

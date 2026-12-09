@@ -97,7 +97,7 @@ Use the same candidate and run identity in the [promotion request](ui-promotion.
 
 ## Historical sanity observation
 
-The 2026-11-29 study is retained under `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Its API 28 sanity run passed 23 original assertions with font 1.3. It stopped after two committed comparisons, resumed in a new process at ply 2, searched only plies 3–4, and assembled the complete review without extra searches. Previous/next navigation retained the board rectangle. The captured APK source is `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
+The 2026-11-29 parity study (`SAH_STUDY_ROOT/.studii/2026-11-29-apk-review-parity`) passed 23 original assertions on API 28 at font scale 1.3. After two committed comparisons, a new process resumed at ply 2, searched plies 3–4 and assembled the complete review from those comparisons. Previous and Next retained the board rectangle, and the captured APK used source `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 
 This is focused sanity evidence. It does not qualify a new signed delivery, both languages in every rotation, physical TalkBack, or exact coaching on every previously incomplete context. Those remain separately selected acceptance in [feedback](../../feedback/stockfish-web.md). Current release links continue to identify their published artifact.
 
