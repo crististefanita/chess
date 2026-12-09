@@ -1,5 +1,8 @@
-package ro.atf.chess;
+package ro.atf.chess.study;
 
+import ro.atf.chess.MatchLedgerPreferences;
+import ro.atf.chess.MatchStore;
+import ro.atf.chess.QuestStore;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;

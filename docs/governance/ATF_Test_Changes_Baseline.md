@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-CI-MANIFEST-RAG-SCOPE</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-RO</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-CI-MANIFEST-RAG-SCOPE
-    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
-    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
-    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
-    contract: "Păstrează citările exacte și include politica UI când manifestul Android intră în diff."
+  - id: CHESS-WEB-PACKAGE-J0-20261210-RO
+    base: "dd85fa5d597cca5318a4f47d3bd491cea9c38804"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-CI-UNRELATED-WORKSPACE</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-EN</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-CI-UNRELATED-WORKSPACE
-    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
-    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    test: ro.atf.chess.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
-    contract: "Păstrează proba checkout-ului relocat și refuză un director fără strămoș Chess atât în Java, cât și în PowerShell."
+  - id: CHESS-WEB-PACKAGE-J0-20261210-EN
+    base: "cfacffff8a3f054096dd989d43fefb018ea93692"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-CI-RAG-EXACT-ROOT</strong></summary>
+<summary><strong>CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-CI-RAG-EXACT-ROOT
-    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
-    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
-    test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
-    contract: "Păstrează diagnosticul UTF-8 și refuză un subdirector explicit, chiar dacă părintele lui este un checkout valid."
+  - id: CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY
+    base: "384f3fa7a523be70ec08d02aad54ab3e1b625907"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
+    contract: "Păstrează posibilitatea de a relua o partidă veche fără ID și anulează accesul la jurnalul Stockfish înainte de progres, căutare sau tranzacție."
     allowDelete: false
 ```
 

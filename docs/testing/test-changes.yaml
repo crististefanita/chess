@@ -4201,3 +4201,19 @@ testChanges:
     test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
     contract: "Păstrează posibilitatea de a relua o partidă veche fără ID și anulează accesul la jurnalul Stockfish înainte de progres, căutare sau tranzacție."
     allowDelete: false
+
+  - id: CHESS-WEB-PACKAGE-J0-20261210-EN
+    base: "cfacffff8a3f054096dd989d43fefb018ea93692"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGE-J0-20261210-RO
+    base: "dd85fa5d597cca5318a4f47d3bd491cea9c38804"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
+    allowDelete: false

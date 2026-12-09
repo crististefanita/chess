@@ -1,5 +1,19 @@
-package ro.atf.chess;
+package ro.atf.chess.study;
 
+import ro.atf.chess.ChessMatch;
+import ro.atf.chess.ChessPosition;
+import ro.atf.chess.ExternalEngineAnalysis;
+import ro.atf.chess.HintComparison;
+import ro.atf.chess.HintPreview;
+import ro.atf.chess.MatchHint;
+import ro.atf.chess.OpeningCatalog;
+import ro.atf.chess.OpeningLesson;
+import ro.atf.chess.OpeningPractice;
+import ro.atf.chess.OpeningReference;
+import ro.atf.chess.QuestHint;
+import ro.atf.chess.TacticalAnalysis;
+import ro.atf.chess.WebBoardState;
+import ro.atf.chess.WebExternalAnalysis;
 import ro.atf.chess.ChessPosition.Move;
 import ro.atf.chess.ChessPosition.Side;
 import ro.atf.chess.OpeningCatalog.Opening;
@@ -10,13 +24,13 @@ import static ro.atf.chess.WebBoardState.placement;
 import static ro.atf.chess.WebBoardState.quote;
 
 /** Adapts the APK lesson and authored lines to worker messages. */
-final class WebOpeningStudy {
+public final class WebOpeningStudy {
     private int externalRevision;
     private String activeExternalKey;
     private ChessMatch externalMatch;
     private ExternalEngineAnalysis.Context externalContext;
 
-    String prepareExternal(String action, String value, int index, String saved, String option) {
+    public String prepareExternal(String action, String value, int index, String saved, String option) {
         if (!"ANALYZE".equals(action)) {
             externalRevision++; activeExternalKey = null; externalContext = null; externalMatch = null;
             return "{\"state\":" + command(action, value, index, saved, option) + ",\"revision\":" + externalRevision + ",\"request\":null}";
@@ -30,7 +44,7 @@ final class WebOpeningStudy {
                 + ",\"contextKey\":" + quote(activeExternalKey) + "},\"revision\":" + externalRevision + ",\"request\":" + externalContext.json() + "}";
     }
 
-    String applyExternal(int revision, String key, String result) {
+    public String applyExternal(int revision, String key, String result) {
         if (externalContext == null || revision != externalRevision || !key.equals(activeExternalKey)
                 || !key.equals(externalContext.contextKey())) return "{\"evaluation\":null,\"variants\":[],\"outcome\":\"STALE\"}";
         var observed = ExternalEngineAnalysis.batch(externalMatch, externalMatch.ply(), result);
@@ -77,7 +91,7 @@ final class WebOpeningStudy {
         }
     }
 
-    String command(String action, String value, int index, String saved, String option) {
+    public String command(String action, String value, int index, String saved, String option) {
         boolean romanian = "ro".equals(option);
         if ("CATALOG".equals(action)) return catalog(romanian);
         if ("START".equals(action)) {

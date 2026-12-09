@@ -51,7 +51,7 @@ sequenceDiagram
 <details>
 <summary><strong>Referințe — coordonator, progres și observații</strong></summary>
 
-- [Coordonatorul problemelor](src/main/web/study-quests.mjs) · [Regulile workerului](src/main/java/ro/atf/chess/WebQuestStudy.java) · [Modelul progresului](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [Coordonatorul problemelor](src/main/web/study-quests.mjs) · [Regulile workerului](src/main/java/ro/atf/chess/study/WebQuestStudy.java) · [Modelul progresului](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
 - [Testele coordonatorului](tests/study/lessons/study-quests.test.mjs) · [Dovezile fluxului](../docs/board/README.md#dovezi-pentru-fluxul-problemelor)
 
 </details>
@@ -83,7 +83,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — lecție, validare și redare</strong></summary>
 
-- [Coordonatorul lecției](src/main/web/study-openings.mjs) · [Adaptorul Java](src/main/java/ro/atf/chess/WebOpeningStudy.java) · [Testele lecției](tests/study/lessons/study-openings.test.mjs)
+- [Coordonatorul lecției](src/main/web/study-openings.mjs) · [Adaptorul Java](src/main/java/ro/atf/chess/study/WebOpeningStudy.java) · [Testele lecției](tests/study/lessons/study-openings.test.mjs)
 - [Dovezile lecției](../docs/board/openings.md#dovezi-pentru-fluxul-deschiderilor) · [Contractul Stockfish](stockfish.md#scoruri-indicii-și-review)
 
 </details>
