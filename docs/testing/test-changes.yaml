@@ -4193,3 +4193,11 @@ testChanges:
     test: ro.atf.chess.StockfishReviewPersistenceComponentTest#invalidJournalWritePreservesTheAcceptedJournal
     contract: "Refuză un jurnal Stockfish fără amprentă înaintea oricărei tranzacții, păstrează datele acceptate și redeschide aceeași analiză fără căutări noi."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY
+    base: "384f3fa7a523be70ec08d02aad54ab3e1b625907"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
+    contract: "Păstrează posibilitatea de a relua o partidă veche fără ID și anulează accesul la jurnalul Stockfish înainte de progres, căutare sau tranzacție."
+    allowDelete: false

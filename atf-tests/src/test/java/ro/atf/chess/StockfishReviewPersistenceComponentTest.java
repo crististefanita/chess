@@ -106,6 +106,33 @@ class StockfishReviewPersistenceComponentTest {
         }
     }
 
+    @Test void aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork(Checks c) {
+        var disk = new MemoryPreferences();
+        var match = game("e2e4");
+        c.same("The legacy checkpoint and resume marker are durable", true, disk.edit()
+                .putString("match-checkpoint", match.checkpoint()).putBoolean(MatchStore.RESUME_MATCH, true).commit());
+        var reopened = store(disk);
+        c.same("The legacy game still resumes from the exact position", List.of(match.checkpoint(), true),
+                List.of(reopened.readSavedMatch(1).checkpoint(), reopened.resumeMatch()));
+        String id = reopened.archivedId(1);
+        c.same("The legacy slot has no durable ID", null, id);
+        var work = reopened.stockfishReviewWork(id, match);
+        var journal = StockfishReviewJournal.restore(match, PROVIDER, null).encode();
+        var persisted = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+
+        var channel = new Channel();
+        var progress = new ArrayList<Integer>();
+        try (var owner = owner(channel)) {
+            c.rejects("Missing identity cancels journal load", CancellationException.class,
+                    () -> owner.review(match, false, progress::add, work));
+        }
+        c.rejects("Even a valid journal needs a durable match ID to be written", CancellationException.class,
+                () -> work.save(PROVIDER, journal));
+        c.same("Canceled work leaves the resumable save intact and produces no progress, searches or writes",
+                List.of(List.of(), 0, persisted, writes), List.of(progress, channel.searches, disk.data, disk.commitAttempts));
+    }
+
     @Test void replacedGameCancelsTheOldWriterAndCannotLeakIntoTheReplacement(Checks c) {
         var disk = new MemoryPreferences(); var store = store(disk); var match = game(MOVES);
         store.startMatch(1, match, false, false, false); var work = store.stockfishReviewWork(store.archivedId(1), match);
@@ -190,6 +217,49 @@ class StockfishReviewPersistenceComponentTest {
             c.same("The current game can still restore the exact one-ply common prefix", 1,
                     StockfishReviewJournal.restore(current, PROVIDER, retained).completed());
         }
+    }
+
+    @Test void theSameMovesUnderADifferentOpeningChoiceRequireNewReviewWork(Checks c) {
+        var disk = new MemoryPreferences();
+        var original = store(disk);
+        var match = game("e2e4");
+        c.same("The original checkpoint is saved", true, original.startMatch(1, match, false, false, false));
+        String id = original.archivedId(1);
+        var stale = original.stockfishReviewWork(id, match);
+        try (var owner = owner(new Channel())) {
+            owner.review(match, false, ignored -> { }, stale);
+        }
+        String encoded = stale.load(PROVIDER);
+
+        var current = ChessMatch.start(match.setup(), 1).play(match.moveAt(1));
+        c.same("The played move and board are identical under a different opening choice",
+                List.of(match.lastMove(), true, false), List.of(current.lastMove(),
+                        current.position().sameForRepetition(match.position()),
+                        current.continueFrom(0).checkpoint().equals(match.continueFrom(0).checkpoint())));
+        c.same("The restored checkpoint is saved under the same ID", true,
+                original.saveMatch(1, current, false, false, false));
+        var reopened = store(disk);
+        c.same("Reopening retains the same ID and the new opening choice", List.of(id, current.checkpoint()),
+                List.of(reopened.archivedId(1), reopened.readMatch().checkpoint()));
+        var durable = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+        c.rejects("The previous opening choice cannot load the current journal", CancellationException.class,
+                () -> stale.load(PROVIDER));
+        c.rejects("The previous opening choice cannot write a late result", CancellationException.class,
+                () -> stale.save(PROVIDER, encoded));
+        c.same("The canceled worker leaves the complete persisted snapshot intact",
+                List.of(durable, writes), List.of(disk.data, disk.commitAttempts));
+
+        var channel = new Channel();
+        var work = reopened.stockfishReviewWork(id, current);
+        try (var owner = owner(channel)) {
+            c.same("The restored opening choice has one newly reviewed move", 1,
+                    owner.review(current, false, ignored -> { }, work).turns().size());
+        }
+        var restored = StockfishReviewJournal.restore(current, PROVIDER, store(disk).stockfishReviewWork(id, current).load(PROVIDER));
+        c.same("The new pair is searched, committed once and reusable after reopening",
+                List.of(2, writes + 1, "REUSED", 1),
+                List.of(channel.searches, disk.commitAttempts, restored.restoration(), restored.completed()));
     }
 
     @Test void anOlderCollectorCannotOverwriteALongerDurablePrefix(Checks c) {
