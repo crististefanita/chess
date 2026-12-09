@@ -55,7 +55,7 @@ Citiți versiunea curentă din `origin/main`. Pregătiți candidatul din acea su
 6. Rulați `ChessComponentSuite`, Analiza partidei pe APK semnat și domeniile compacte selectate. Legați recepțiile originale, Extent și capturile de un singur APK, commit și ID de calificare. [Calificare](../testing/android/ui-promotion.md#comenzi) · [Probe de reluare](../testing/android/android-replay.md#proba-compactă-de-release)
 7. După calificare, publicați tagul candidatului și asset-ul GitHub. Recitiți ediția publicată după tag și ID-ul asset-ului, apoi treceți ruta canonică în ambele README-uri și promovați catalogul. [Publicare și retenție](#documentație-bilingvă)
 8. Descărcați APK-ul din README-ul EN de pe GitHub și rulați `ReleaseGate publication`. Păstrați recepțiile publice și autentificate, publicați commitul cu rapoarte și repetați descărcarea completă din README-ul final.
-9. Sincronizați ediția publicată în `C:\work\1\atf_j7\release` și păstrați ieșirea `ReleaseGate local-delivery` pentru acea cale. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
+9. Sincronizați ediția publicată în directorul `release/` al checkout-ului de sincronizare și păstrați ieșirea `ReleaseGate local-delivery` pentru acea cale. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -121,9 +121,9 @@ Fixați separat commitul publicat și producătorul calificat al APK-ului. [Sinc
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Livrarea ediției publicate în ATF-J7
-    accDescr: Sursa publicată și APK-ul verificat alimentează proiecția ATF-J7. Poarta verifică aceeași destinație și păstrează recepția.
-    Source["Git publicat"] -->|copiază| Target["ATF-J7"]
+    accTitle: Livrarea ediției publicate în checkout-ul local
+    accDescr: Sursa publicată și APK-ul verificat formează copia locală a ediției. Poarta verifică aceeași destinație și păstrează recepția.
+    Source["Git publicat"] -->|copiază| Target["Checkout local"]
     Target -->|verifică| Receipt["Recepție"]
 ```
 
@@ -142,21 +142,23 @@ flowchart LR
 
 </details>
 
-- Livrați ediția publicată în `C:\work\1\atf_j7\release`. Folosiți `C:\work\2\sah` pentru pregătire și verificare. O probă reușită aici trebuie urmată de recepția `ReleaseGate local-delivery` pentru destinația ATF-J7.
+- Livrați ediția publicată în `release/` din checkout-ul de sincronizare. Folosiți directorul de studiu pentru pregătire și păstrați recepția `ReleaseGate local-delivery` pentru destinația livrată.
 - Pregătiți copia în afara ambelor checkout-uri. Păstrați proiecția anterioară pentru recuperare și înregistrați destinația absolută și verdictul porții în dovezile RAG.
 - Indexul local `PUBLISHED_RELEASE_CHECKOUT` conține ediția curentă, APK-ul exact, Extent, recepțiile și README-ul ediției. Ediția anterioară pentru comparație aparține catalogului urmărit în Git.
-- Rulați `ReleaseGate local-delivery` pentru fiecare fișier livrat. `local-sync.yaml` leagă commitul publicat, producătorul calificat și inventarul. Păstrați APK-ul local și recepția în afara Git. O livrare identică repetată întoarce `UNCHANGED`.
+- Rulați `ReleaseGate local-delivery` pe directorul livrat pentru a verifica întregul inventar. `local-sync.yaml` leagă commitul publicat, producătorul calificat și inventarul. Păstrați APK-ul local și recepția în afara Git. O livrare identică repetată întoarce `UNCHANGED`.
 
 <details>
-<summary><strong>Sincronizează ediția publicată în ATF-J7</strong></summary>
+<summary><strong>Sincronizează ediția publicată în checkout-ul local</strong></summary>
+
+Setați `$syncCheckout` la rădăcina checkout-ului de sincronizare și `$studyRoot` la directorul de studiu extern.
 
 ```powershell
 $releaseRemote = 'https://github.com/crististefanita/chess.git'
 git fetch --tags $releaseRemote refs/heads/main_RO
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $publication = (git rev-parse FETCH_HEAD).Trim()
-$destination = 'C:\work\1\atf_j7\release'
-$work = 'C:\work\2\sah\verification\delivery-j7'
+$destination = Join-Path $syncCheckout 'release'
+$work = Join-Path $studyRoot 'release-delivery'
 New-Item -ItemType Directory -Force $work | Out-Null
 ./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
@@ -267,11 +269,13 @@ Pentru acces privat, citiți README-ul EN cu un cont autentificat, comparați `b
 <details>
 <summary><strong>Verifică descărcarea autentificată</strong></summary>
 
+Setați `$version` și `$candidateCommit` la versiunea și commitul candidatului. Indicați APK-ul calificat prin `$qualifiedApk`, cererea de promovare YAML schema 1 prin `$promotionRequest` și un director extern de ieșire nou prin `$downloadEvidence`.
+
 ```powershell
 ./release-tools/scripts/verify-authenticated-download.ps1 -Repository crististefanita/chess `
-  -Version <version> -CandidateCommit <sha> -QualifiedApk <qualified-apk> `
-  -PromotionRequest <schema-1-promotion-yaml> `
-  -OutputDirectory <new-external-study-directory>
+  -Version $version -CandidateCommit $candidateCommit -QualifiedApk $qualifiedApk `
+  -PromotionRequest $promotionRequest `
+  -OutputDirectory $downloadEvidence
 ```
 
 </details>

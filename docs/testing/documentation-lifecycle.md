@@ -33,6 +33,12 @@ flowchart LR
 
 </details>
 
+## Copii de lucru și sincronizare
+
+1. Identifică ramura de integrare și commitul de bază pentru fiecare ediție. Păstrează checkout-ul de sincronizare pentru reconciliere și folosește câte o copie dedicată pentru modificări și probe paralele.
+2. Compară afirmațiile cu sursa din copia analizată și păstrează pentru fiecare rulare propriile directoare de build, Maven și dovezi. Catalogul ediției publicate identifică APK-ul prin commit și hash. Versiunea sau starea copiei de lucru se stabilește separat.
+3. Înainte de sincronizare, revizuiește diff-ul față de baza înregistrată și verifică perechea EN/RO. Transferă numai fișierele revizuite și păstrează recepțiile istorice legate de execuțiile lor. [Verificarea edițiilor](../release/README.md#documentație-bilingvă)
+
 ## Ciclul feedbackului
 
 1. Compară sursa live, testul responsabil și ghidul tehnic.

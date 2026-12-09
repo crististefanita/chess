@@ -8,6 +8,27 @@ Selectați cea mai mică fază nativă care verifică schimbarea. Instrumentarea
 
 Folosiți emulatorul pentru observațiile care cer Android. Porniți dintr-un checkout dedicat sub `TEMP`. Scriptul cere PowerShell 7, ADB, seria dispozitivului și fișierul comun de rezervare. Instalați SDK Platform 36 și pregătiți APK-ul și APK-ul de instrumentare corespunzător înainte de a selecta faza.
 
+<details>
+<summary><strong>Verifică serverul ADB, pornirea și API-ul</strong></summary>
+
+Înainte de build, verifică dispozitivul prin același server ADB pe care îl va folosi runnerul. Folosește valorile lui `-AdbHost` și `-AdbPort`, implicit `localhost` și `5037`. Cere starea `device`, boot complet (`1`) și un API cel puțin egal cu `minSdk` din [Gradle](../../../android/app/build.gradle).
+
+<!-- chess-pair: example -->
+```powershell
+$adbHost = 'localhost'
+$adbPort = 5037
+$adbServer = @('-H', $adbHost, '-P', "$adbPort")
+& $adb @adbServer devices -l
+& $adb @adbServer -s $serial get-state
+& $adb @adbServer -s $serial shell getprop sys.boot_completed
+& $adb @adbServer -s $serial shell getprop ro.build.version.sdk
+```
+
+Aceste comenzi doar citesc starea dispozitivului. Rezultatul sanity se stabilește din instrumentare, recepții și capturi.
+
+</details>
+
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
@@ -53,7 +74,7 @@ flowchart LR
 <details>
 <summary><strong>Construiți APK-urile și rulați pe dispozitivul rezervat</strong></summary>
 
-Rulați exemplul de dezvoltare sau cel semnat din checkout-ul TMP. Furnizați `$adb`, `$serial` și `$leaseFile` pentru dispozitivul rezervat. Încărcați configurația de semnare înainte de buildul variantei semnate. [Semnare și calificare](../../release/README.md#calificare-și-publicare)
+Folosiți aceleași valori pentru `$adbHost` și `$adbPort` ca la verificarea ADB de mai sus. Rulați exemplul de dezvoltare sau cel semnat din checkout-ul TMP. Furnizați `$adb`, `$serial` și `$leaseFile` pentru dispozitivul rezervat. Încărcați configurația de semnare înainte de buildul variantei semnate. [Semnare și calificare](../../release/README.md#calificare-și-publicare)
 
 <!-- chess-pair: example -->
 ```powershell
@@ -62,7 +83,7 @@ try {
     .\gradlew.bat :app:assembleSanity :app:assembleSanityAndroidTest
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 } finally { Pop-Location }
-./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -AnalysisOnly
+./scripts/run-android-sanity.ps1 -Adb $adb -AdbHost $adbHost -AdbPort $adbPort -Serial $serial -LeaseFile $leaseFile -AnalysisOnly
 ```
 
 <!-- chess-pair: example -->
@@ -73,7 +94,7 @@ try {
     .\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 } finally { Pop-Location }
-./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -Distribution -SourceCommit $sourceCommit
+./scripts/run-android-sanity.ps1 -Adb $adb -AdbHost $adbHost -AdbPort $adbPort -Serial $serial -LeaseFile $leaseFile -Distribution -SourceCommit $sourceCommit
 ```
 
 Scriptul refuză o instalare existentă a pachetului de distribuție. Pentru compatibilitatea surselor, rulați separat `gradlew.bat :app:lintDebug` din `android`. Aplicația acceptă API 26 și versiunile ulterioare. Jocul și lecțiile folosesc navigarea de sistem pe API 26–32 și callback-ul platformei de la API 33.

@@ -37,7 +37,7 @@ flowchart LR
 - **README de modul.** Fiecare modul Maven sau Gradle și fiecare zonă de surse întreținută are un `README.md` local cu numele exact. Descrie responsabilitatea, punctul de intrare și verificările de comportament. Leagă ghidul direct din harta responsabilităților.
 - **Testare și feedback.** Păstrează alegerea nivelului și limitele de acceptare în strategie. Lasă comenzile, prerechizitele și dovezile așteptate în ghidul responsabil. Notează pentru fiecare constatare deschisă prioritatea, responsabilul, dovada și criteriul de închidere, apoi mută regula confirmată în ghid și elimină punctul închis. [Strategia de testare](../testing/README.md)
 - **Grupuri și linkuri.** Fiecare grup din `docs/` are un index și cel mult opt intrări directe de navigare. Numără fișierele Markdown, inclusiv indexul, și subgrupurile care conțin ghiduri. Folosește căi relative, verifică ancorele după mutări și folosește parametri pentru căile locale.
-- **Identitate și dovezi.** Folosește `chess` pentru rutele curente și Chess Lab pentru aplicație. Păstrează identificatorii de semnare și protocol, precum și recepțiile originale. Rulează buildurile și măsurătorile într-un director extern sub `C:\work\sah` și păstrează dovezile promovate cu ediția lor. Fixează linkul istoric la commitul care conține dovada.
+- **Identitate și dovezi.** Folosește `chess` pentru rutele curente și Chess Lab pentru aplicație. Păstrează identificatorii de semnare și protocol, precum și recepțiile originale. Rulează buildurile și măsurătorile într-un director de studiu dedicat și păstrează dovezile promovate cu ediția lor. Fixează linkul istoric la commitul care conține dovada.
 
 **Format ușor de parcurs**
 
@@ -107,3 +107,8 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsu
 ## Documentație autonomă a proiectului
 
 Păstrează comportamentul Chess, comenzile, selectorii și rutele probelor în Chess. Folosește ATF J0 pentru contractele și proveniența bibliotecilor comune, iar pentru dependențe sau specificații citează sursa care le deține. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
+
+### Practici ATF și verificări Chess
+
+- J0 deține regulile comune de documentare și alegere a nivelului de testare, descrise în `README_Atf_DocumentationBestPractices.md` și `ATF_TestingStrategy.md`. J1 exemplifică adoptarea lor într-un proiect consumator.
+- Chess verifică local perechea JAR/POM selectată, apelurile către mecanismele comune și aserțiunile proprii. Compară fiecare afirmație de produs cu sursa și cu proba de pe nivelul care observă comportamentul. [Governance Kit](../../lib/README.Governance.md) · [Strategia Chess](../testing/README.md)
