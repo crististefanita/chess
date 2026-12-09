@@ -93,7 +93,7 @@ flowchart LR
 
 Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep all three raw receipts, execution metadata and captures together. The publisher checks their run ID, the PID change between Why and restore, APK and device identity, and capture fingerprints.
 
-Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). The [0.18.3 reports](../../../release/0.18.3/reports/README.md) record all 30 assertions on API 28. Find newer published evidence in the [edition catalog](../../../release/README.md#published-release).
+Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). For the signed 0.18.4 APK, the three Game Review phases passed 30 assertions on API 28, split 23, 5 and 2. The last phase verified the restored review in a new app process. [Original 0.18.4 evidence](../../../release/0.18.4/reports/README.md) · [Published editions](../../../release/README.md#published-release)
 
 ## Historical sanity observation
 

@@ -4178,3 +4178,19 @@ testChanges:
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
     contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
     allowDelete: false
+
+  - id: CHESS-DOSSIER-GAME-REVIEW-PHASES
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    test: ro.atf.chess.release.ReleaseDossierTest#gameReviewSummaryMustReconcileAllOriginalPhases
+    contract: "Reject an incomplete Game Review summary or a substituted restart receipt even when the remaining dossier is intact."
+    allowDelete: false
+
+  - id: CHESS-REVIEW-POSITION-WRITE-RECOVERY
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
+    contract: "Reopen the original review and Why position after an invalid cursor or refused write, then persist a valid retry."
+    allowDelete: false

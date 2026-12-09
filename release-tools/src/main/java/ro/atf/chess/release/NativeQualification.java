@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.imageio.ImageIO;
+import javax.imageio.stream.MemoryCacheImageInputStream;
 
 /** Compares signed-candidate Android instrumentation and captures with the published Extent result. */
 final class NativeQualification {
@@ -70,6 +71,31 @@ final class NativeQualification {
         verifyExtent(candidate, extent, phases, captureDigests);
         return new Result(first.execution().runId(), phases.stream().mapToInt(phase -> phase.assertions().size()).sum(),
                 phases.stream().map(phase -> phase.scope().name()).toList());
+    }
+
+    static void verifyArchivedSummary(ReleaseEvidence.Candidate candidate, String run, Path root, Path extent,
+                                      Path execution, Object expectedAssertions) throws IOException {
+        var summary = PromotionDocument.read(execution);
+        require(run.equals(summary.get("runId")) && expectedAssertions instanceof Integer qualifiedCount
+                        && qualifiedCount.equals(summary.get("assertions")),
+                "Android Game Review summary does not match the qualified run and assertion total");
+        require(ReleaseEvidence.digest(extent).equals(PromotionDocument.text(summary, "extentSha256")),
+                "Android Game Review summary names another Extent report");
+        var phases = PromotionDocument.map(summary.get("phases"), "Android Game Review phases");
+        var result = verify(candidate, root, extent);
+        require(run.equals(result.runId()) && Integer.valueOf(result.assertions()).equals(expectedAssertions),
+                "Original Android Game Review run and assertion total do not match qualification");
+        var original = PromotionDocument.read(root.resolve("execution.json"));
+        for (String field : List.of("status", "scope", "device", "api", "apkSha256", "sourceCommit", "variant",
+                "runId", "receiptSha256", "captureSha256")) {
+            require(original.get(field).equals(summary.get(field)),
+                    "Android Game Review summary differs from the original " + field);
+        }
+        require(phases.keySet().equals(Set.copyOf(result.phases())), "Android Game Review summary has missing or extra phases");
+        for (Scope scope : SCOPES) {
+            var phase = PromotionDocument.read(root.resolve(scope.directory()).resolve("execution.json"));
+            require(phase.equals(phases.get(scope.name())), "Android Game Review summary differs from phase " + scope.name());
+        }
     }
 
     private static Phase readPhase(ReleaseEvidence.Candidate candidate, Path directory, Scope scope) throws IOException {
@@ -135,7 +161,7 @@ final class NativeQualification {
     }
 
     static void verifyPng(Path image, String name) throws IOException {
-        try (var stream = ImageIO.createImageInputStream(image.toFile())) {
+        try (var file = Files.newInputStream(image); var stream = new MemoryCacheImageInputStream(file)) {
             var readers = ImageIO.getImageReaders(stream);
             require(readers.hasNext(), "Invalid Android PNG: " + name);
             var reader = readers.next();

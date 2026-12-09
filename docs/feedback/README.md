@@ -24,8 +24,7 @@ The score out of 100 ranks the criteria by their impact on acceptance. The ownin
 
 | Priority | Area | Observation | Closure Criterion |
 |---|---|---|---|
-| P1 | CI · hosted run · **94/100** | The [workflow](../../.github/workflows/chess-components.yml) defines two jobs with separate evidence. The first run on the integration branches still needs review. | Retain both successful jobs, the tested SHA, Extent and Surefire XML for each edition. |
-| P2 | Android · current API 28 run · **87/100** | The signed 0.18.3 dossier contains the Game Review proof. Current verification requires ADB access to the reserved device. | Run [Game Review on the qualified APK](../testing/android/apk-review.md) and retain the receipt, APK digest and restart observation. |
+| P2 | Game Review · coverage of saved review position · **84/100** | The [JaCoCo audit](../../atf-tests/README.md) measures `MatchStore`. It leaves review bookmark serialization and restoration outside its measured scope. | Record a separate JVM selection for a saved review position, verify the restored record and position, and retain the JaCoCo counts with the original Surefire results. |
 
 ## Diagnostic ownership
 
