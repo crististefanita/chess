@@ -4146,3 +4146,35 @@ testChanges:
     test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
     contract: "Keep exact guidance and require the UI policy citation when the Android manifest is in the diff."
     allowDelete: false
+
+  - id: CHESS-RELEASE-0184-GRADLE
+    base: "6e9af459a7c4880cd6ac4ca481d928b70000667d"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-0184-REACTOR
+    base: "6e9af459a7c4880cd6ac4ca481d928b70000667d"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-0184-TOOLS
+    base: "6e9af459a7c4880cd6ac4ca481d928b70000667d"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
+    allowDelete: false
+
+  - id: CHESS-RELEASE-0184-TESTS
+    base: "6e9af459a7c4880cd6ac4ca481d928b70000667d"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
+    allowDelete: false
