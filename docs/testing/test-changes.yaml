@@ -4266,3 +4266,35 @@ testChanges:
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
     contract: "Verify the shared agent and report scope and the fixed MatchStore gate."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-RESTORATION-MEASUREMENT
+    base: "a4c90b8ae4aba3a6cdd1799d372b211e8c75813b"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Keep the existing MatchStore check and include the component for restarting a saved Stockfish review in its opt-in selection."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-RESTORATION-MEASUREMENT-CONTRACT
+    base: "a4c90b8ae4aba3a6cdd1799d372b211e8c75813b"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verify the persistence selection includes Stockfish journal recovery alongside the existing storage contracts."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-RESUME-SELECTION
+    base: "a4c90b8ae4aba3a6cdd1799d372b211e8c75813b"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#selectingASavedGameRetriesWithoutLosingTheExistingResumeTarget
+    contract: "Keep the previous resume target through stale and refused saved-game selections, then retry in one transaction."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-STOCKFISH-RESTORATION
+    base: "a4c90b8ae4aba3a6cdd1799d372b211e8c75813b"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aStaleWorkerCannotReadOrOverwriteTheJournalAfterTheSameGameChanges
+    contract: "Cancel stale journal access after the same game is shortened or branched and preserve the bytes used by its current checkpoint."
+    allowDelete: false

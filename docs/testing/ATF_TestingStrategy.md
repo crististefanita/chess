@@ -57,6 +57,7 @@ For native E2E, identify the installed APK and device profile. For Web, record t
 Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
 - **Game Review on JVM** · Check the stored format, archive identity and recovery after a refused write. If the bookmark is missing or invalid, the review opens on the recorded result. When the saved variation is unavailable, the session opens at the saved ply in recorded history. [Game Review coverage](../../atf-tests/README.md#game-review-bookmark-coverage)
+- **Session restoration in MatchStore** · Check the resume target and durable bytes after a refused selection. Exercise archive identity, stale writers and reuse of completed Stockfish work with controlled storage and UCI responses. Compare JaCoCo method counters using identical class bytes and the same test selection. [Persistence coverage](../../atf-tests/README.md#persistence-coverage)
 - **Game Review on Android** · Observe the displayed position after an app process restart. [Android qualification](android/apk-review.md#android-game-review-qualification)
 
 <details>
