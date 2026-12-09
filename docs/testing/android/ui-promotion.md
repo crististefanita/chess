@@ -38,12 +38,14 @@ flowchart LR
 
 | Proprietar modificat | Domenii suplimentare obligatorii |
 |---|---|
-| Java sau resurse UI Android de producție. `AndroidStockfish.java` și `ChessProgressStore.java` sunt exceptate din această regulă. | `analysis-compact`, `replay-compact` |
-| Java Web de producție, surse Web statice sau `web/tools/` | `web-compact` |
+| Java sau resurse UI Android de producție ori `android/app/src/main/AndroidManifest.xml`. `AndroidStockfish.java` și `ChessProgressStore.java` sunt exceptate din această regulă. | `analysis-compact`, `replay-compact` |
+| Java Web de producție, surse Web statice, `web/tools/` sau `web/Build-ChessWeb.ps1` | `web-compact` |
 | Layout, viewport, chrome, grafică, prezentarea indiciilor, controlul partidei sau lecția, teoria ori catalogul comun de deschideri | Toate cele trei domenii |
 | Documentație, unelte generale, teste sau logică de motor în afara acestor selectori | Niciun domeniu UI suplimentar. Baza de componente și Game Review se aplică în continuare. |
 
 Verificările funcționale, de accesibilitate și de motor pentru funcționalitatea afectată completează baza compactă.
+
+Proba selectorilor de împachetare verifică domeniul platformei și ruta către ghidul responsabil. [PromotionPackagingEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java)
 
 ### Selectori și recepții Android
 

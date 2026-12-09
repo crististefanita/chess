@@ -10,13 +10,22 @@ Capturile de browser și acceptarea pe platforme rămase sunt în [dovezile Web]
 
 ## Priorități de verificare a produsului
 
-| Prioritate | Zonă | Observație | Criteriu de închidere |
-|---|---|---|---|
-| P2 | Probleme · focus TalkBack în opțiuni | Dovada vorbirii pentru focusul opțiunilor este încă incompletă. | Capturați traseul focusului din meniu în ambele limbi; componentele singure nu închid acceptarea vorbirii. |
-| P2 | Android · gest Back predictiv | Anularea și reluarea necesită încă un emulator compatibil. | Verificați ambele trasee pe API 33+ cu dovezi originale ale ciclului de viață. |
-| P2 | Progres · upgrade Android | Proba progresului la upgrade semnat rămâne deschisă. | Păstrați ID-uri, soluții și puncte după upgrade și restart. |
-| P2 | Calibrarea problemelor | Benzile dificultăților importate se suprapun. | Comparați încercările și timpul pe un lot amestecat înghețat separat. |
-| P2 | Calibrarea problemelor · numerele contractului actualizat | Numerele istorice ale celor patru profiluri folosesc traseul canonic. Cele 17 divergențe Lite auditate nu dovedesc probleme invalide, iar contractul material admite acum finaluri alternative sigure. | Fixați o nouă rulare a catalogului complet după schimbarea contractului, raportați prima mutare/traseul pe capitol și profil și comparați cu recepțiile imuabile 0.18.1. Înlocuiți numai obiective invalidate de analiza cu istoric exact; păstrați dificultatea, proveniența și regresia. |
+Scorul din 100 ordonează criteriile după impactul asupra acceptării. Dosarele și testele responsabile decid închiderea.
+
+| Prioritate | Scor | Zonă | Observație | Criteriu de închidere |
+|---|---:|---|---|---|
+| P2 | 88 | Progres · upgrade Android | Proba progresului la upgrade semnat rămâne deschisă. | Păstrați ID-uri, soluții și puncte după upgrade și restart. |
+| P2 | 82 | Probleme · focus TalkBack în opțiuni | Dovada vorbirii pentru focusul opțiunilor este încă incompletă. | Capturați traseul focusului din meniu în ambele limbi; componentele singure nu închid acceptarea vorbirii. |
+| P2 | 80 | Android · gest Back predictiv | Anularea și reluarea necesită încă un emulator compatibil. | Verificați ambele trasee pe API 33+ cu dovezi originale ale ciclului de viață. |
+| P2 | 78 | Calibrarea problemelor · numerele contractului actualizat | Numerele istorice ale celor patru profiluri folosesc traseul canonic. Cele 17 divergențe Lite auditate nu dovedesc probleme invalide, iar contractul material admite acum finaluri alternative sigure. | Fixați o nouă rulare a catalogului complet după schimbarea contractului, raportați prima mutare/traseul pe capitol și profil și comparați cu recepțiile imuabile 0.18.1. Înlocuiți numai obiective invalidate de analiza cu istoric exact; păstrați dificultatea, proveniența și regresia. |
+| P2 | 72 | Calibrarea problemelor | Benzile dificultăților importate se suprapun. | Comparați încercările și timpul pe un lot amestecat înghețat separat. |
+
+## Verificarea livrării
+
+| Prioritate | Scor | Zonă | Observație | Criteriu de închidere |
+|---|---:|---|---|---|
+| P1 | 94 | CI · rularea în GitHub | [Workflow-ul](../../.github/workflows/chess-components.yml) definește două joburi cu dovezi separate. Prima execuție pentru ramurile de integrare rămâne de verificat. | Păstrați pentru fiecare ediție ambele joburi reușite, SHA-ul executat, Extent și XML-urile Surefire. |
+| P2 | 87 | Android · rularea curentă pe API 28 | Dosarul semnat 0.18.3 conține proba Game Review. Verificarea curentă are nevoie de acces ADB la dispozitivul rezervat. | Rulați [Game Review pe APK-ul calificat](../testing/android/apk-review.md) și păstrați recepția, amprenta APK-ului și observația după restart. |
 
 ## Responsabilitatea diagnosticelor
 
