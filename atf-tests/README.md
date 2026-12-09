@@ -88,7 +88,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 
 ### Acoperirea marcajului Game Review
 
-Măsurați codificarea marcajului cu testele de sesiune și persistență. Folosiți un `$workRoot` extern nou pentru fiecare rulare, ca la auditul MatchStore.
+Măsurați o singură clasă la fiecare rulare, într-un `$workRoot` extern nou. Începeți cu codificarea marcajului și testele de sesiune și persistență.
 
 <details>
 <summary><strong>Măsoară poziția de revizuire salvată</strong></summary>
@@ -96,17 +96,21 @@ Măsurați codificarea marcajului cu testele de sesiune și persistență. Folos
 <!-- chess-pair: example -->
 ```powershell
 $flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
+$subject = 'GameReviewBookmark'
+$evidence = Join-Path $workRoot $subject
 $tests = 'GameReviewSessionTest,MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest'
 mvn @flags -pl atf-tests -am -Pcoverage-audit `
-    '-Dchess.coverage.subject=GameReviewBookmark' "-Dchess.coverage.tests=$tests" `
-    "-Dchess.coverage.data=$workRoot/bookmark.exec" "-Dchess.coverage.report=$workRoot/bookmark-report" `
-    "-Dchess.extent=$workRoot/bookmark.html" clean test `
+    "-Dchess.coverage.subject=$subject" "-Dchess.coverage.tests=$tests" `
+    "-Dchess.coverage.data=$evidence.exec" "-Dchess.coverage.report=$evidence-report" `
+    "-Dchess.extent=$evidence.html" clean test `
     org.jacoco:jacoco-maven-plugin:0.8.13:report@match-store-coverage-report
 ```
 
 </details>
 
-Verificați că raportul conține exact clasa `GameReviewBookmark`. Păstrați SHA-256 al clasei, selecția exactă, XML-ul Surefire și fișierele originale JaCoCo. Citiți contoarele pe metodă împreună cu aserțiunile pentru formatul salvat și cursor. Comanda `verify` pentru MatchStore aplică pragul de persistență. [Teste de sesiune](src/test/java/ro/atf/chess/GameReviewSessionTest.java)
+Pentru redeschidere, repetați comanda o dată pentru `GameReviewSession` și o dată pentru `GameReviewTimeline`, cu `$tests = 'GameReviewSessionTest,GameReviewTimelineTest'`. Citiți contoarele constructorului sesiunii și ale metodei `restore` împreună cu aserțiunile pentru tabla finală și mutarea salvată din istoric. [Teste de sesiune](src/test/java/ro/atf/chess/GameReviewSessionTest.java)
+
+Verificați că fiecare raport conține exact clasa selectată. Păstrați SHA-256 al clasei, selecția exactă, XML-ul Surefire și fișierele originale JaCoCo. Comanda `verify` pentru MatchStore aplică pragul de persistență.
 
 ## Verificări de conservare
 

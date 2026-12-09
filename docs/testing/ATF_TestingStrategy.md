@@ -56,7 +56,8 @@ Pentru E2E nativ, identifică APK-ul instalat și profilul dispozitivului. Pentr
 
 Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
-Pentru redeschiderea unei poziții Game Review, folosiți JVM pentru formatul salvat, legarea de partida arhivată și recuperarea după o scriere refuzată. Folosiți Android pentru a observa poziția afișată după restartul real al aplicației. Raportul JaCoCo identifică deciziile executate, iar aserțiunile stabilesc poziția restaurată și datele respinse. [Acoperirea marcajului](../../atf-tests/README.md#acoperirea-marcajului-game-review) · [Calificarea Android](android/apk-review.md#calificarea-android-a-analizei-partidei)
+- **Game Review pe JVM** · Verificați formatul salvat, legarea de partida arhivată și recuperarea după o scriere refuzată. În lipsa unui marcaj valid, revizuirea se deschide la rezultatul partidei. Când varianta salvată lipsește, sesiunea revine la mutarea din istoric. [Acoperire Game Review](../../atf-tests/README.md#acoperirea-marcajului-game-review)
+- **Game Review pe Android** · Observați poziția afișată după restartul real al aplicației. [Calificarea Android](android/apk-review.md#calificarea-android-a-analizei-partidei)
 
 <details>
 <summary><strong>Trei exemple de selecție după risc</strong></summary>

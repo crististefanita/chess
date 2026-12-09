@@ -4105,3 +4105,11 @@ testChanges:
     test: ro.atf.chess.GameReviewSessionTest#persistedBookmarkNeedsARecognizedFormatAndAReachableCursor
     contract: "Redeschide recomandarea salvată și refuză formatele incompatibile și pozițiile de cursor imposibile."
     allowDelete: false
+
+  - id: CHESS-GAME-REVIEW-UNAVAILABLE-SAVED-VARIATION
+    base: "e44877aa4c62dfc4590f58f4e9884de9d930bcf3"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#unavailableSavedVariationRestoresTheRecordedMove
+    contract: "Redeschide mutarea salvată din istoric când varianta recomandată lipsește și păstrează poziția dacă selectarea variantei este refuzată."
+    allowDelete: false
