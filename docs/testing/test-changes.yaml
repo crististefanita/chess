@@ -3993,3 +3993,19 @@ testChanges:
     test: ro.atf.chess.ChessWebBotEvidenceTest#seededOpeningsKeepThePublishedJvmSequence
     contract: "Compară alegerile Native de deschidere pe JVM și TeaVM. Păstrează ordinea JVM existentă, inclusiv granițele ciclurilor și o alegere salvată mare."
     allowDelete: false
+
+  - id: CHESS-CI-QUEST-WORKER-TAP
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    test: ro.atf.chess.ChessWebQuestStudyTest#puzzleUiUsesNativeChaptersAndPersistsScriptedReplies
+    contract: "Păstrează toate titlurile TAP aprobate și verifică în ordine cele două probe noi de izolare și refuz ale workerului de rezumat."
+    allowDelete: false
+
+  - id: CHESS-CI-RAG-EXACT-ROOT
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
+    contract: "Păstrează diagnosticul UTF-8 și refuză un subdirector explicit, chiar dacă părintele lui este un checkout valid."
+    allowDelete: false

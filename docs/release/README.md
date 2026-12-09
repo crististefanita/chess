@@ -290,7 +290,7 @@ Folosiți recepția de build și planul schema 2 pentru a lega verificările JVM
 - **APK.** Păstrați împreună hash-ul descărcării, semnatarul, commitul sursă și inspecția resurselor. Verificarea vizuală sau instalarea rămân în așteptare până la execuția pe aceiași octeți.
 - **Elo.** Păstrați cohorta legată de sursă, configurația ancorei, partidele neterminate și intervalul de încredere. O afirmație nouă despre forța de joc cere o măsurare calificată sau rejucarea verificată a sursei exacte. [Calibrare](../testing/engine/calibration/current-profile-calibration.md)
 
-CLI-ul emite ieșirea și erorile în UTF-8. Păstrați codificarea când salvați ieșirea consultativă și arhivați fișierele native originale. [Contractul de proces](../../release-tools/README.md#build-și-comenzi)
+Indicați rădăcina exactă a checkout-ului analizat ca `source-root`. CLI-ul refuză subdirectoarele și emite ieșirea și erorile în UTF-8. Păstrați codificarea când salvați ieșirea consultativă și arhivați fișierele native originale. [Contractul de proces](../../release-tools/README.md#build-și-comenzi)
 
 <details>
 <summary><strong>Găsește ghidurile afectate de diff</strong></summary>

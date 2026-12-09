@@ -87,7 +87,7 @@ class RagCliEncodingTest {
     }
 
     @Test void failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess(Checks check) throws Exception {
-        Path orphan = Files.createDirectory(folder.resolve("fara-proiect · é â î"));
+        Path orphan = Files.createDirectory(fixture().resolve("fara-proiect · é â î"));
         var noWorkspace = java(orphan, List.of(COVERED));
         record(check, "Invalid Unicode source root", noWorkspace);
         check.same("An invalid workspace returns a failing process exit", true, noWorkspace.exit() != 0);

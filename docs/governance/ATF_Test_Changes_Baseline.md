@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS</strong></summary>
+<summary><strong>CHESS-CI-RAG-EXACT-ROOT</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-RESPONSIVE-MATRIX-OWNER-SECTIONS
-    base: "ca72c8d7d698cbdae4c81a55eab7d784809ee642"
-    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
-    test: ro.atf.chess.TestMatrixGovernanceTest#documentedLevelsSelectTheirRealOwnerAndExecutor
-    contract: "Verifică dacă fiecare secțiune pliabilă păstrează selectorii executabili, nivelurile și legăturile directe către ghid."
+  - id: CHESS-CI-RAG-EXACT-ROOT
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
+    contract: "Păstrează diagnosticul UTF-8 și refuză un subdirector explicit, chiar dacă părintele lui este un checkout valid."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-STOCKFISH-0183-ANDROID-VERSION</strong></summary>
+<summary><strong>CHESS-CI-QUEST-WORKER-TAP</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-STOCKFISH-0183-ANDROID-VERSION
-    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
-    from: android/app/build.gradle
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
-    test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
-    contract: "Verifică versiunea Gradle 0.18.3 și codul 45 față de reactorul Maven, catalogul candidatului activ și pachetul Android publicat anterior."
+  - id: CHESS-CI-QUEST-WORKER-TAP
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    test: ro.atf.chess.ChessWebQuestStudyTest#puzzleUiUsesNativeChaptersAndPersistsScriptedReplies
+    contract: "Păstrează toate titlurile TAP aprobate și verifică în ordine cele două probe noi de izolare și refuz ale workerului de rezumat."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-RAG-NATIVE-STOCKFISH-BURST</strong></summary>
+<summary><strong>CHESS-WEB-NATIVE-OPENING-PARITY</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-RAG-NATIVE-STOCKFISH-BURST
-    base: "b8419bee86d1de1d5bf97471ae4ba6226f3eb386"
-    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
-    test: ro.atf.chess.release.RagRouteCatalogTest#ownersAndExecutableArgumentsComeFromTheSharedCatalog
-    contract: "Selectează proba rafalei UCI native și a persistenței analizei la schimbarea transportului Stockfish. Păstrează proba Android semnată ca dovadă separată."
+  - id: CHESS-WEB-NATIVE-OPENING-PARITY
+    base: "457daaa7ce3d6e538e448df1beeec40de1b33fcc"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    test: ro.atf.chess.ChessWebBotEvidenceTest#seededOpeningsKeepThePublishedJvmSequence
+    contract: "Compară alegerile Native de deschidere pe JVM și TeaVM. Păstrează ordinea JVM existentă, inclusiv granițele ciclurilor și o alegere salvată mare."
     allowDelete: false
 ```
 
