@@ -15,7 +15,7 @@ The reports identify the signed APK, its source, and the original JVM, Android a
 
 ## Publication verification
 
-- [GitHub release metadata](github-release.json) · [Public APK download](public-download.json)
+- [GitHub release metadata](github-release.json) · [Public APK download](public-download.json) · [Authenticated download](distribution-verification.json) · [README routes on both branches](publication/readme-routes.json)
 
 ## Offline replay
 
