@@ -1,0 +1,21 @@
+{
+  "purpose": "Original receipts for independent offline replay",
+  "files": {
+    "component-receipts.zip": {
+      "bytes": 769962,
+      "sha256": "6debd328ca23f440f2572826c8eb915711ffba6113b0bb4705f3232c1ac01273"
+    },
+    "native-receipts.zip": {
+      "bytes": 3647915,
+      "sha256": "3dff314eb0ecd6b4355c9ba3ff693bded9c5900d0bd7d55ca724f2ad7a92fa62"
+    },
+    "governance/preflight-receipts.zip": {
+      "bytes": 215383,
+      "sha256": "17dd96b411c8e82993b2c551a9b43c6e9139cf167550b158eebf746e23d3c2d4"
+    },
+    "web/compact-receipts.zip": {
+      "bytes": 268655,
+      "sha256": "0717add08a6cbb00d2ba8d0337b0e0ad5435ea0e4f6403aba5d8e2c82eb5bfda"
+    }
+  }
+}

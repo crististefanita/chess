@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Chess Lab, OU=J7 Android distribution
+Signer #1 certificate SHA-256 digest: e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772
+Signer #1 certificate SHA-1 digest: f4fabb0626efd137bdd5bbb5ff1a5555d5f08cd9
+Signer #1 certificate MD5 digest: fc22abfa49ceb306848819ee65c30daa
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 2dcc873f5549633f1193a31ef8a7ba5835b8f2a3487a006ece39b02eecf9e220
+Signer #1 public key SHA-1 digest: 83cd1a0bef5d0c6cc16bdbbd3d271ca1e60c232a
+Signer #1 public key MD5 digest: e96d4f12d458d45f4632b669735857b1

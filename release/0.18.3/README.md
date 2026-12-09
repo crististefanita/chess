@@ -12,4 +12,4 @@
 
 [Stockfish contract](../../web/stockfish.md)
 
-[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.2](../0.18.2/README.md)
+[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.2](https://github.com/crististefanita/chess/blob/9c5121e0e6892c1b2fab8206a28980c792cf903f/release/0.18.2/README.md)

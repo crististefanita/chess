@@ -1,0 +1,34 @@
+{
+  "version": "0.18.4",
+  "versionCode": 46,
+  "sourceCommit": "18325975ad5083a4dc586061ae06ff4626ce6070",
+  "apkBytes": 4074786,
+  "apkSha256": "7d81b84dacf249932e0507d22ee5cb218711ffcfeb258be6b1e7d6579ceb12b4",
+  "signingCertificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "build": "PASS",
+  "lint": "PASS",
+  "zipCrc": "PASS",
+  "qualificationGate": "PASS",
+  "reviewBase": "6e9af459a7c4880cd6ac4ca481d928b70000667d",
+  "componentTests": 896,
+  "componentExtentSha256": "e656fe3d7d3975e7e279f43d42c67e3ef14ac25e8bac91d9e6ae5d7cbd02c90f",
+  "qualificationRunId": "1da2b3b0a33a43cd8f84a66598c98d77",
+  "preflightRunId": "f0edce7c53bd472997398ec85491f65a",
+  "requiredUi": [],
+  "android": {
+    "game-review": {
+      "execution": "game-review-execution.json",
+      "extentSha256": "c20291d4fc2a397a135feed1c431c6046229313fabbc6ebc0ab84176950300ca",
+      "nativeAssertions": 30,
+      "sourceCommit": "18325975ad5083a4dc586061ae06ff4626ce6070",
+      "report": "android-game-review.html"
+    }
+  },
+  "web": {
+    "archive": "web/compact-receipts.zip",
+    "extentSha256": "fd113763b9919a5260e295a1d9d5c5ee38cfab0b7b6302a901012e4dcdb52f26",
+    "report": "web/compact.html"
+  }
+}

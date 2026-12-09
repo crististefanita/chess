@@ -10,8 +10,8 @@ The catalog identifies the available release and where to verify its evidence.
 
 | Role | Version | Evidence |
 |---|---|---|
-| Current | 0.18.3 | [Changes and download](0.18.3/README.md) · [Extent and original receipts](0.18.3/reports/README.md) |
-| Previous | 0.18.2 | [Comparison release](0.18.2/README.md) |
+| Current | 0.18.4 | [Changes and download](0.18.4/README.md) · [Extent and original receipts](0.18.4/reports/README.md) |
+| Previous | 0.18.3 | [Comparison release](0.18.3/README.md) |
 
 ## Evidence and Archiving
 
@@ -27,4 +27,4 @@ Qualify the candidate and publish the asset before updating
 `currentVersion` and the README links. Verification from the published README
 closes the process. [Order of operations](../docs/release/README.md#qualification-and-publication)
 
-[Release process](../docs/release/README.md) · [Previous comparison reports](0.18.2/reports/README.md)
+[Release process](../docs/release/README.md) · [Previous comparison reports](0.18.3/reports/README.md)

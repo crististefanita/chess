@@ -1,0 +1,12 @@
+{
+  "version": "0.18.4",
+  "versionCode": 46,
+  "sourceCommit": "18325975ad5083a4dc586061ae06ff4626ce6070",
+  "apkBytes": 4074786,
+  "apkSha256": "7d81b84dacf249932e0507d22ee5cb218711ffcfeb258be6b1e7d6579ceb12b4",
+  "certificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "build": "PASS",
+  "lint": "PASS"
+}

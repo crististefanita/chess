@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "repository": "crististefanita/chess",
-  "currentVersion": "0.18.3",
-  "previousVersion": "0.18.2",
+  "currentVersion": "0.18.4",
+  "previousVersion": "0.18.3",
   "version": "0.18.4",
   "versionCode": 46,
   "versions": [
-    "0.18.3",
-    "0.18.2"
+    "0.18.4",
+    "0.18.3"
   ]
 }
