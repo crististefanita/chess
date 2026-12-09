@@ -8,6 +8,8 @@
 
 Săgețile tastaturii parcurg celulele în ordinea afișată. SVG-ul din Studiu și Canvas-ul din Game Review folosesc [`hint-arrow.mjs`](src/main/web/hint-arrow.mjs), cu [`HintArrow`](../chess-core/src/main/java/ro/atf/chess/HintArrow.java) pe Android. Vârful se oprește la 12% din latura celulei înaintea centrului destinației. Verificarea păstrează originea, capul, tija și conturul în ambele orientări și pentru celule de dimensiuni sau limite rotunjite diferite.
 
+Meniul calculează totalurile opționale ale problemelor într-un worker temporar. O partidă se poate deschide în timp ce calculul doar citește progresul. [Încărcarea analizei salvate](game-review.md#încărcarea-analizei-salvate-în-edge)
+
 ### Probleme
 
 ```mermaid

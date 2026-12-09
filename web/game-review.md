@@ -170,6 +170,39 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "
 
 </details>
 
+## Încărcarea analizei salvate în Edge
+
+Probele de grafic și accesibilitate deschid partida arhivată originală înaintea raportului salvat.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Traseul partidei salvate și al sumarului de Studiu
+    accDescr: La pornire, registrul se restaurează înainte de afișarea meniului. Arhiva folosește workerul principal, iar sumarul opțional are un worker temporar.
+    Page["Intrare în pagină"] -->|restaurează| Ledger["Registrul partidelor"]
+    Ledger -->|afișează meniul| Home["Meniu pregătit"]
+    Home -->|deschide arhiva| Archive["Partidă arhivată"]
+    Archive -->|deschide analiza| Review["Raport salvat"]
+    Home -->|arată totaluri| Study["Sumar Studiu"]
+```
+
+<details>
+<summary><strong>Legendă — pornire, arhivă și totaluri opționale</strong></summary>
+
+- Pornirea restaurează registrul și migrează raportul salvat. Driverul așteaptă meniul și încheierea pornirii. La reîncărcarea graficului așteaptă poziția exactă și rândul selectat.
+- Deschiderea partidei arhivate și a raportului salvat folosește workerul principal și checkpointul exact din fixture. Sumarul Studiului are un worker separat, care se închide la răspuns sau eroare. Rezultatul apare doar în aceeași vizită.
+- Așteptarea pornirii și a restaurării graficului este limitată la 60 de secunde. Atingerea, cursorul, geometria, tastatura și accesibilitatea păstrează verificările proprii. La expirare, jurnalul consemnează ruta, panourile ocupate și starea.
+
+</details>
+
+<details>
+<summary><strong>Referințe — runtime și publicatoarele Extent</strong></summary>
+
+- [game-review.mjs](src/main/web/game-review.mjs) · [study-quests.mjs](src/main/web/study-quests.mjs) · [browser-game-review.mjs](tests/publication/browser-game-review.mjs)
+- [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java) · [ChessWebReviewAccessibilityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java)
+
+</details>
+
 ## Graficul analizei partidei
 
 O atingere selectează aceeași semimutare în grafic, pe tablă și în istoric. Redeschiderea unui raport arhivat restaurează semimutarea din marcaj.
