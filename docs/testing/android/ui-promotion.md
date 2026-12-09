@@ -171,8 +171,39 @@ Publication repeats the same admission checks. The authenticated download adapte
 
 ## Native observation order
 
-Compact preparation records geometry before the historical hint; restoration records geometry before the localized score. Admission preserves each original numbered row in that observed order, including its expected value, actual value and verdict. Rehashed or republished rows with exchanged steps still fail. A test fixture generated from the admission labels alone cannot expose a disagreement with the native producer; reconcile the original Android receipt before publication.
+The compact match phases emit numbered observations. The publisher binds those rows to the original receipt and the gate verifies them in order.
 
-For the touch sanity, use the visible View of the current Activity to open the options menu after an Activity transition. The accessibility-root cache on API 28 can be empty at that transition. Do not claim TalkBack activation or speech from a successful touch. Keep those acceptance probes separate.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Preserve compact Android observations in producer order
+    accDescr: Preparation measures geometry before the historical hint. Restoration measures it before the localized score. Both original sequences are verified at admission.
+    Prepare["Prepare"] -->|measure| History["History geometry"]
+    History -->|then check| Hint["Historical hint"]
+    Restore["Restore"] -->|measure| Live["Live geometry"]
+    Live -->|then check| Score["Localized score"]
+    Hint -->|ordered receipt| Gate["Admission"]
+    Score -->|ordered receipt| Gate
+```
 
-The reader also reconciles insignificant spacing in JSON scalar arrays with ATF’s compact preview. Changed values and altered spacing in free text remain rejected; original receipts are not rewritten.
+<details>
+<summary><strong>Legend — original rows and independent admission</strong></summary>
+
+- Preparation seeks to the historical board and checks the hint for that position. Restoration opens the saved live position with the hint still hidden. The diagram shows the relative order of selected checks within each full phase.
+- Admission compares the ordered label, expected value, observed value and verdict. The regression test swaps original rows and republishes coherent hashes to verify rejection. Compare with a receipt produced by instrumentation to detect divergence from a synthetic admission fixture.
+
+</details>
+
+<details>
+<summary><strong>References — producer, publisher and rejection cases</strong></summary>
+
+- [BoardSanity.java](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [UiPromotionEvidence.java](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [UiPromotionGateTest.java](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+
+</details>
+
+| Observation boundary | Evidence to keep |
+| --- | --- |
+| Touch after an Activity transition | Open options through the current Activity's visible View. The API 28 accessibility-root cache can be empty during the transition. [Native sanity](sanity.md#android-sanity) |
+| Accessibility focus and speech | Use the separate TalkBack probes to observe gesture focus or messages sent to synthesis. [TalkBack evidence](sanity.md#talkback-probe) |
+| JSON scalar arrays in Extent | The reader accepts insignificant spacing introduced by the compact preview. Changed values and changes to free text fail. Preserve the original receipts. |

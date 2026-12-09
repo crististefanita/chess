@@ -172,9 +172,38 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "
 
 ## Game Review graph
 
-The graph shows White's score, a neutral axis and the selected point. A touch uses the APK calculation and selects the same ply on the board, in the list and in the bookmark. The board and controls stay fixed while the report scrolls. Pieces share the same Staunton outlines. Eligible AI matches display the Elo estimate.
+A touch selects one recorded ply for the graph, board and history. Reopening an archived report restores that ply from its bookmark.
 
-The 185-ply fixture checks touch at two widths, including point 184, and retention after reload. For the public destination, publish to Extent with `-Dchess.web.graph.public=true`. [Component and sanity checks](../docs/testing/README.md#saved-games-archive-and-continuation)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From a graph touch to a saved review position
+    accDescr: The shared plot maps a touch to a recorded ply. The applied review state updates all three views and its archive bookmark.
+    Tap["Graph touch"] -->|x and width| Map["Plot coordinates"]
+    Map -->|clamp and round| Ply["Recorded ply"]
+    Ply -->|apply review| View["Board and row"]
+    Ply -->|save cursor| Bookmark["Archive bookmark"]
+    Bookmark -->|reopen| View
+```
+
+<details>
+<summary><strong>Legend — plot span, selected move and bookmark</strong></summary>
+
+- The workspace sends the touch offset and measured CSS width. The shared Java layout clamps to the inset plot and rounds to the closest ply. In the compact fixture, using the full width would select 183 instead of 184.
+- The applied state moves the marker and exposes the selected history row. The neutral axis and White-relative score stay consistent with the plot. The board and controls stay fixed while the report scrolls. Pieces retain their Staunton outlines and eligible AI games show their Elo estimate.
+- The archived bookmark records the ply in the History branch. Reload restores the board, marker and row without a second touch.
+
+</details>
+
+<details>
+<summary><strong>References — shared geometry and rendered assertions</strong></summary>
+
+- [Review workspace](src/main/web/review-workspace.mjs) · [Review controller](src/main/web/game-review.mjs) · [GameReviewGraphLayout.java](../chess-core/src/main/java/ro/atf/chess/GameReviewGraphLayout.java)
+- [GameReviewGraphParityTest](../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java) · [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java)
+
+</details>
+
+The 185-ply fixture checks the left edge, midpoint, ply 184 at 390 × 844 and 1024 × 768, and reload at the compact size. Set `-Dchess.web.graph.public=true` to validate a receipt from the public destination. [Component and sanity checks](../docs/testing/README.md#saved-games-archive-and-continuation)
 
 <details>
 <summary><strong>Long game fixture and browser check</strong></summary>
@@ -251,9 +280,15 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.
 
 ## Screen readers in Game Review
 
-`ChessWebReviewAccessibilityTest` checks EN/RO text and the announcement routes in the [keyboard section](#keyboard-navigation-in-game-review).
+Choose the probe by the observation required.
 
-The Edge probe reuses the keyboard fixture and retains values and focus from the accessibility tree. For the public destination, use `-Dchess.web.accessibility.public=true`. For a speech check, separately record the reader, language and messages sent to the synthesizer. [Test strategy](../docs/testing/README.md#talkback-probe)
+| Evidence | What it observes |
+| --- | --- |
+| Node components | EN/RO text and announcement routing, including status fallback. [Keyboard contract](#keyboard-navigation-in-game-review) · [Component publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java) |
+| Edge accessibility tree | The focused slider keeps the same node and exposes the committed value after Left and Right. The selected row and **Why?** return keep their focus, while focus and range changes avoid duplicate live status. [Extent admission](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java) |
+| Screen reader and synthesis | Record the reader, language and messages sent to the synthesizer in a separate run. [Android TalkBack probe](../docs/testing/android/sanity.md#talkback-probe) |
+
+For a receipt from the public destination, set `-Dchess.web.accessibility.public=true`. The Edge probe reuses the keyboard fixture.
 
 <details>
 <summary><strong>Run the screen-reader probe</strong></summary>

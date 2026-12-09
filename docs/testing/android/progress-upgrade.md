@@ -6,9 +6,47 @@ Puzzle progress follows chapter and puzzle IDs when a catalog changes. Start wit
 
 ## Component selection
 
-- `QuestStoreTest#trainingExpansionRestoresAnExistingCursorAndAwardById` checks the stored ID, bookmark and score after catalog expansion.
-- `QuestStoreTest#restoresLegacyPliesAndMigratesOnlyTheSelectedQuest` checks checkpoint migration and the unchanged neighboring records.
-- `QuestStoreTest#aRejectedFinishDoesNotPublishPartialProgressOrRewards` checks a refused write. `QuestStoreTest#intermezzoKeepsItsCursorAndOnlyAwardsTheFirstCompletion` checks repeat-solve rewards. [Store tests](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+Resolve the saved ID against the candidate catalog before comparing the displayed rank.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Resolve a stored puzzle selection against a changed catalog
+    accDescr: Keep a surviving ID, choose the first entry for a new profile, or find the first unresolved puzzle in the retained chapter.
+    Profile["Saved profile"] -->|read selection| State{"Saved ID?"}
+    State -->|none| First["First entry"]
+    State -->|still present| Existing["Same puzzle"]
+    State -->|retired| Order["Chapter or order"]
+    Order -->|find unresolved| Fallback["Fallback puzzle"]
+```
+
+<details>
+<summary><strong>Legend — stable identity, fallback order and progress</strong></summary>
+
+- The saved ID, solved IDs and rewards are read separately from the candidate's display order. A surviving puzzle keeps its per-ID checkpoint even when a new entry changes its rank.
+- If an ID has been retired, use its chapter when it still has entries. Otherwise search the supplied order. Choose the first unsolved puzzle or, when all are solved, the first entry in that scope.
+- A missing saved ID starts at the first entry. The component checks drive preferences and fixtures. The signed install-over below observes persistence across two APKs.
+
+</details>
+
+<details>
+<summary><strong>References — selection, storage and regression cases</strong></summary>
+
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- **ID survives catalog expansion** · `trainingExpansionRestoresAnExistingCursorAndAwardById`
+- **Saved ID was retired** · `aRetiredTrainingIdFallsBackInsideItsChapter`
+- **Legacy checkpoint** · `restoresLegacyPliesAndMigratesOnlyTheSelectedQuest`
+- **Commit rejected or solve repeated** · `aRejectedFinishDoesNotPublishPartialProgressOrRewards` · `intermezzoKeepsItsCursorAndOnlyAwardsTheFirstCompletion`
+
+</details>
+
+| Case | Expected observation |
+| --- | --- |
+| ID survives catalog expansion | Bookmark and points stay with the same puzzle ID after its rank changes. |
+| Saved ID was retired | The next unresolved puzzle comes from the same chapter when it still exists. |
+| Legacy checkpoint | Migration updates the selected checkpoint and preserves neighboring records. |
+| Commit rejected or solve repeated | A refused write publishes no partial progress or reward. Repeating a solve retains the cursor and adds no second award. |
 
 ## Signed upgrade probe
 
@@ -36,7 +74,7 @@ sequenceDiagram
 
 - **Install identity.** Verify the candidate version code, original first-install time and distinct PIDs. A restart on the same APK only measures process recovery. A fresh install measures initialization.
 - **Before and after.** Compare current and solved IDs, YAML positions, points, streak, the assisted attempt, cursor and pending defense. Include a completed chapter when the catalog changes. Compare **Next** after restoration.
-- **When the catalog changes.** An existing ID retains its cursor even when its rank changes. For a removed ID, the store prefers its chapter when still present and picks the first unsolved puzzle in the selected order, or the first entry if all are solved. With no saved ID it starts at the first entry.
+- **Catalog check.** Record the candidate rank for the restored ID and compare the selected position with the YAML entry.
 - **Evidence.** Save the original observations with APK and process identities. A signed install-over with observed restoration satisfies the [feedback criterion](../../feedback/README.md#product-verification-priorities).
 
 </details>

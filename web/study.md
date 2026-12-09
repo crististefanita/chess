@@ -142,15 +142,42 @@ Analysis board defines the sizing reference. `board-layout.css` owns one square 
 
 ## Explanations and upgrade progress
 
-**Tactics**, **Tactical training** and **In-between move** use `QuestPayoff`. Replay shows the move, capture, material balance and available lesson or defense. **Danger** marks the verified square and announces the reason separately. Replay arrows preserve solved state and score.
+The upgrade fixture carries two solved puzzles and an unfinished Tactical training position from a previously published Pages bundle.
 
-| Step | Evidence |
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Replay a saved Study profile on the candidate build
+    accDescr: Restore both solved positions and the unfinished position, inspect a read-only explanation, then award the remaining solution once.
+    Saved["Previous save"] -->|load candidate| Open["Restore by ID"]
+    Open -->|solved entries| Replay["Read-only replay"]
+    Open -->|unfinished| Finish["Solve remaining"]
+    Finish -->|award once| Total["30 points"]
+    Replay -->|no write| Open
+```
+
+<details>
+<summary><strong>Legend — replay, pending exercise and reward</strong></summary>
+
+- **Tactics**, **Tactical training** and **In-between move** use the authored `QuestPayoff`. Explanations show the move, capture, material balance and available lesson or defense. **Danger** highlights the verified square and announces the reason separately.
+- The candidate opens the saved Tactical training ID, ply and board, with two prior solves worth 20 points. Each solved board remains solved. Opening its explanation preserves the saved record and the replay can start on the final frame.
+- After solving the remaining exercise the candidate reaches three solves and 30 points. Repeating the solution earns zero.
+
+</details>
+
+<details>
+<summary><strong>References — authored explanations and the exported Pages profile</strong></summary>
+
+- [QuestPayoff.java](../chess-core/src/main/java/ro/atf/chess/QuestPayoff.java) · [study-quests.mjs](src/main/web/study-quests.mjs)
+- [study-quests-worker.test.mjs](tests/study/lessons/study-quests-worker.test.mjs) · [material-progress-previous.json](tests/study/lessons/material-progress-previous.json)
+
+</details>
+
+| Probe | Boundary observed |
 | --- | --- |
-| Public bundle | Solve Tactics and In-between move. Stop Tactical training after the first reply. |
-| Candidate at the same URL | Reload and confirm the exact position, two solves and 20 points. |
-| Solve after upgrade | Finish the remaining puzzle and confirm a total of 30. |
-
-`material-progress-previous.json` retains the save from the previous Pages bundle, with source revision and reference positions.
+| Packaged TeaVM fixture | Replay the saved payload through the compiled `studyCommand` entry. Assert the exact ID, position, solved flag and points. |
+| Browser upgrade | Keep the same origin when replacing the served bundle. Reload the previous profile and verify the same positions and totals with the UI. |
+| Android signed upgrade | Observe the original data across an install-over with matching app ID and signer. [Android progress upgrade](../docs/testing/android/progress-upgrade.md#signed-upgrade-probe) |
 
 ## Study verification
 
