@@ -106,7 +106,7 @@ public final class ReleaseRag {
         if (mode.equals("--pilot")) {
             if (args.length != 7) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
                     + "ReleaseRag --pilot <source-root> <build-receipt> <review-base> <run-id> <plan> <receipt-directory>");
-            Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
+            Path root = sourceRoot(args[1]);
             output.print(new Yaml().dump(RagEvidenceReview.pilot(root, Path.of(args[2]), args[3], args[4], Path.of(args[5]), Path.of(args[6]))));
             output.flush();
             return;
@@ -114,7 +114,7 @@ public final class ReleaseRag {
         if (mode.equals("--plan")) {
             if (args.length != 6) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
                     + "ReleaseRag --plan <source-root> <build-receipt> <review-base> <run-id> <plan>");
-            Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
+            Path root = sourceRoot(args[1]);
             var prepared = RagEvidenceReview.prepare(root, Path.of(args[2]), args[3], args[4], Path.of(args[5]));
             printInventory(root, prepared.guidance(), output);
             output.printf("RAG_PLAN | source=%s base=%s planSha256=%s runId=%s%n",
@@ -127,7 +127,7 @@ public final class ReleaseRag {
         if (mode.equals("--index") || mode.equals("--evidence")) {
             if (args.length != 5) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
                     + "ReleaseRag " + mode + " <source-root> <build-receipt> <plan> <receipt-index>");
-            Path root = ReleaseWorkspace.locate(Path.of(args[1])).root();
+            Path root = sourceRoot(args[1]);
             Path candidate = Path.of(args[2]), plan = Path.of(args[3]), index = Path.of(args[4]);
             boolean create = mode.equals("--index");
             var review = create ? RagEvidenceReview.index(root, candidate, plan, index)
@@ -143,8 +143,17 @@ public final class ReleaseRag {
             return;
         }
         if (args.length < 2) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS + "ReleaseRag <source-root> <changed-path>...");
-        Path sourceRoot = ReleaseWorkspace.locate(Path.of(args[0])).root();
+        Path sourceRoot = sourceRoot(args[0]);
         printInventory(sourceRoot, inspect(sourceRoot, List.of(args).subList(1, args.length)), output);
+    }
+
+    private static Path sourceRoot(String supplied) throws IOException {
+        Path requested = Path.of(supplied).toRealPath();
+        Path root = ReleaseWorkspace.locate(requested).root();
+        if (!root.equals(requested)) {
+            throw new IOException("Expected a Chess release workspace root: " + supplied);
+        }
+        return root;
     }
 
     private static void printInventory(Path sourceRoot, Inventory inventory, PrintWriter output) throws IOException {

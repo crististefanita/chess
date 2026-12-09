@@ -32,6 +32,8 @@ class ChessWebQuestStudyTest {
         var passed = transcript.lines().map(PASS::matcher).filter(java.util.regex.Matcher::matches)
                 .map(match -> match.group(1)).toList();
         check.same("Puzzle adapter verifies all native contracts with mocks", List.of(
+                "The home summary owns a disposable worker and ignores an unrelated reply",
+                "A failed summary releases its worker and preserves the error",
                 "Web puzzle menu has the six APK chapters in native order in RO and EN",
                 "Only legal destinations select a move and promotion choices are preserved",
                 "Paired scripted reply commits once from the persisted quest and ply",
