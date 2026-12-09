@@ -8,10 +8,10 @@ import ro.atf.chess.ChessPosition.Side;
 import ro.atf.chess.OpeningCatalog.Text;
 
 /** Values shared by the board views exposed across the worker boundary. */
-final class WebBoardState {
+public final class WebBoardState {
     private WebBoardState() { }
 
-    static String placement(ChessPosition position) {
+    public static String placement(ChessPosition position) {
         var result = new StringBuilder();
         for (int rank = 7; rank >= 0; rank--) {
             if (rank < 7) result.append('/');
@@ -32,19 +32,19 @@ final class WebBoardState {
         return result.toString();
     }
 
-    static String move(Move move) { return move == null ? "null" : quote(move.uci()); }
+    public static String move(Move move) { return move == null ? "null" : quote(move.uci()); }
 
-    static String frame(ChessPosition position, Move last) {
+    public static String frame(ChessPosition position, Move last) {
         String squares = placement(position).replace("/", "");
         for (int count = 1; count <= 8; count++) squares = squares.replace(String.valueOf(count), " ".repeat(count));
         return "\"board\":" + quote(squares) + ",\"sideToMove\":" + quote(position.turn().name()) + ",\"lastMove\":" + move(last);
     }
 
-    static String marks(Move suggested) {
+    public static String marks(Move suggested) {
         return suggested == null ? "[]" : "[" + quote(BoardSquare.name(suggested.from())) + "," + quote(BoardSquare.name(suggested.to())) + "]";
     }
 
-    static String captures(MatchCaptures rows) {
+    public static String captures(MatchCaptures rows) {
         return "{\"top\":" + capture(rows.top()) + ",\"bottom\":" + capture(rows.bottom()) + "}";
     }
 
@@ -60,25 +60,25 @@ final class WebBoardState {
                 + ",\"advantage\":" + material.advantage() + "}";
     }
 
-    static String text(Text label) {
+    public static String text(Text label) {
         return label == null ? "null" : "{\"en\":" + quote(label.en()) + ",\"ro\":" + quote(label.ro()) + "}";
     }
 
-    static <T> String json(List<T> values, Function<T, String> encode) {
+    public static <T> String json(List<T> values, Function<T, String> encode) {
         return values.stream().map(encode).collect(Collectors.joining(",", "[", "]"));
     }
 
-    static String evaluation(MatchEvaluation evaluation) {
+    public static String evaluation(MatchEvaluation evaluation) {
         return evaluation == null ? "null" : "{\"ending\":" + quote(evaluation.ending().name())
                 + ",\"whiteShare\":" + evaluation.whiteShare() + ",\"centipawns\":" + evaluation.whiteCentipawns()
                 + ",\"mate\":" + evaluation.whiteMateMoves() + "}";
     }
 
-    static String terminalEvaluation(ChessMatch.Result result) {
+    public static String terminalEvaluation(ChessMatch.Result result) {
         return "{\"ending\":\"FINISHED\",\"whiteShare\":" + MatchEvaluation.terminalWhiteShare(result) + "}";
     }
 
-    static String quote(String token) {
+    public static String quote(String token) {
         if (token == null) return "null";
         var json = new StringBuilder().append('"');
         for (int index = 0; index < token.length(); index++) {

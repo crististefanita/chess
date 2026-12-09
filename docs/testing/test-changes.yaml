@@ -4314,3 +4314,19 @@ testChanges:
     test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
     contract: "Keep a legacy game resumable without a match ID and cancel Stockfish journal access before any progress, search or storage transaction."
     allowDelete: false
+
+  - id: CHESS-WEB-PACKAGE-J0-20261210-EN
+    base: "cfacffff8a3f054096dd989d43fefb018ea93692"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
+    allowDelete: false
+
+  - id: CHESS-WEB-PACKAGE-J0-20261210-RO
+    base: "dd85fa5d597cca5318a4f47d3bd491cea9c38804"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
+    allowDelete: false

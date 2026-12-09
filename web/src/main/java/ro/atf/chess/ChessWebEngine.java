@@ -1,5 +1,8 @@
 package ro.atf.chess;
 
+import ro.atf.chess.study.WebAnalysisStudy;
+import ro.atf.chess.study.WebOpeningStudy;
+import ro.atf.chess.study.WebQuestStudy;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.JSExport;
 import org.teavm.jso.JSFunctor;

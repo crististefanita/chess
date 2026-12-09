@@ -1,5 +1,16 @@
-package ro.atf.chess;
+package ro.atf.chess.study;
 
+import ro.atf.chess.AnalysisEntry;
+import ro.atf.chess.AnalysisLine;
+import ro.atf.chess.BoardSquare;
+import ro.atf.chess.ChessMatch;
+import ro.atf.chess.ExternalEngineAnalysis;
+import ro.atf.chess.MatchCaptures;
+import ro.atf.chess.MatchEvaluation;
+import ro.atf.chess.MatchHint;
+import ro.atf.chess.WebBoardState;
+import ro.atf.chess.WebExternalAnalysis;
+import ro.atf.chess.WebHintReplay;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -13,7 +24,7 @@ import static ro.atf.chess.WebBoardState.quote;
 import static ro.atf.chess.WebBoardState.text;
 
 /** An independent manual study using the same line, evaluation and hint cursors as Android. */
-final class WebAnalysisStudy {
+public final class WebAnalysisStudy {
     private AnalysisLine entry;
     private AnalysisLine study;
     private boolean blackBelow;
@@ -28,7 +39,7 @@ final class WebAnalysisStudy {
     private boolean externalMode;
     private boolean revealExternal;
 
-    String prepareExternal(String action, String value, int index, String saved, String option) {
+    public String prepareExternal(String action, String value, int index, String saved, String option) {
         externalMode = true;
         String state = command(action, value, index, saved, option);
         if ("hint".equals(action) && hint == null) revealExternal = true;
@@ -37,7 +48,7 @@ final class WebAnalysisStudy {
         return "{\"state\":" + state + ",\"revision\":" + revision + ",\"request\":" + (context == null ? "null" : context.json()) + "}";
     }
 
-    String applyExternal(int expectedRevision, String key, String result) {
+    public String applyExternal(int expectedRevision, String key, String result) {
         if (!externalMode || study == null || !analysis || expectedRevision != revision
                 || !ExternalEngineAnalysis.context(study.line(), study.ply()).contextKey().equals(key)) return state(null);
         var observed = ExternalEngineAnalysis.batch(study.line(), study.ply(), result);
@@ -47,7 +58,7 @@ final class WebAnalysisStudy {
         return state(null);
     }
 
-    String command(String action, String value, int index, String saved, String option) {
+    public String command(String action, String value, int index, String saved, String option) {
         if ("resume".equals(action) || entry == null && !"open".equals(action)) resume(saved);
         String continuation = null;
         switch (action) {

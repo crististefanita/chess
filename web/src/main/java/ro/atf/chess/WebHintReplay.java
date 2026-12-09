@@ -12,13 +12,13 @@ import static ro.atf.chess.WebBoardState.quote;
 import static ro.atf.chess.WebBoardState.text;
 
 /** Adapts a revealed hint and its playable lines to a read-only board cursor. */
-final class WebHintReplay {
+public final class WebHintReplay {
     private List<Replay> previews = List.of();
     private int branch;
 
-    boolean isOpen() { return !previews.isEmpty(); }
+    public boolean isOpen() { return !previews.isEmpty(); }
 
-    boolean open(ChessPosition root, MatchHint hint) {
+    public boolean open(ChessPosition root, MatchHint hint) {
         if (hint == null || isOpen()) return false;
         if (hint.external().isPresent()) {
             if (hint.revealedMove() == null) return false;
@@ -60,32 +60,32 @@ final class WebHintReplay {
         previews = List.copyOf(available);
     }
 
-    boolean close() {
+    public boolean close() {
         if (!isOpen()) return false;
         previews = List.of();
         return true;
     }
 
-    boolean select(int index) {
+    public boolean select(int index) {
         if (index < 0 || index >= previews.size()) return false;
         branch = index;
         return true;
     }
 
-    boolean seek(int index) {
+    public boolean seek(int index) {
         if (!isOpen() || index < 0 || index > previews.get(branch).length()) return false;
         previews.get(branch).seek(index);
         return true;
     }
 
-    boolean prove() {
+    public boolean prove() {
         if (!isOpen() || !(previews.get(branch) instanceof TacticalReplay line) || line.proof() == null) return false;
         branch = line.proof().branch();
         previews.get(branch).seek(line.proof().move().ply());
         return true;
     }
 
-    String state() {
+    public String state() {
         if (!isOpen()) return "null";
         var preview = previews.get(branch);
         return "{" + frame(preview.position(), preview.last()) + ",\"ply\":" + preview.ply() + ",\"total\":" + preview.length()

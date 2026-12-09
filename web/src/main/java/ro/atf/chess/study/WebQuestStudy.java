@@ -1,5 +1,16 @@
-package ro.atf.chess;
+package ro.atf.chess.study;
 
+import ro.atf.chess.BoardSquare;
+import ro.atf.chess.ChessPosition;
+import ro.atf.chess.QuestCatalog;
+import ro.atf.chess.QuestFinishStudy;
+import ro.atf.chess.QuestHint;
+import ro.atf.chess.QuestPayoff;
+import ro.atf.chess.QuestProgress;
+import ro.atf.chess.QuestReplay;
+import ro.atf.chess.QuestRewards;
+import ro.atf.chess.QuestStep;
+import ro.atf.chess.QuestStore;
 import static ro.atf.chess.WebBoardState.move;
 import static ro.atf.chess.WebBoardState.placement;
 import static ro.atf.chess.WebBoardState.quote;
@@ -11,7 +22,7 @@ import ro.atf.chess.QuestCatalog.Objective;
 import ro.atf.chess.QuestCatalog.Quest;
 
 /** Worker adapter for the same puzzle catalog, save format and decisions used by Android. */
-final class WebQuestStudy {
+public final class WebQuestStudy {
     private record Chapter(String key, List<Quest> quests, List<String> ids) {
         Chapter(String key, List<Quest> quests) { this(key, quests, quests.stream().map(Quest::id).collect(Collectors.toList())); }
     }
@@ -24,7 +35,7 @@ final class WebQuestStudy {
         static final List<String> ORDER = CHAPTERS.stream().flatMap(chapter -> chapter.ids().stream()).collect(Collectors.toList());
     }
 
-    String command(String action, String value, int index, String saved, String option) {
+    public String command(String action, String value, int index, String saved, String option) {
         var preferences = new WebQuestPreferences(saved);
         var store = new QuestStore(preferences);
         var progress = store.read(Catalog.ORDER);

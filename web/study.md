@@ -51,7 +51,7 @@ sequenceDiagram
 <details>
 <summary><strong>References — puzzle controller, state and observations</strong></summary>
 
-- [Puzzle controller](src/main/web/study-quests.mjs) · [Worker rules](src/main/java/ro/atf/chess/WebQuestStudy.java) · [Progress model](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [Puzzle controller](src/main/web/study-quests.mjs) · [Worker rules](src/main/java/ro/atf/chess/study/WebQuestStudy.java) · [Progress model](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
 - [Controller tests](tests/study/lessons/study-quests.test.mjs) · [Flow evidence](../docs/board/README.md#puzzle-flow-evidence)
 
 </details>
@@ -83,7 +83,7 @@ flowchart LR
 <details>
 <summary><strong>References — lesson, validity and replay checks</strong></summary>
 
-- [Lesson controller](src/main/web/study-openings.mjs) · [Java adapter](src/main/java/ro/atf/chess/WebOpeningStudy.java) · [Opening study tests](tests/study/lessons/study-openings.test.mjs)
+- [Lesson controller](src/main/web/study-openings.mjs) · [Java adapter](src/main/java/ro/atf/chess/study/WebOpeningStudy.java) · [Opening study tests](tests/study/lessons/study-openings.test.mjs)
 - [Lesson evidence](../docs/board/openings.md#opening-flow-evidence) · [Stockfish contract](stockfish.md#scores-hints-and-review)
 
 </details>

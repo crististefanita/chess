@@ -1,5 +1,7 @@
 package ro.atf.chess;
 
+import atf.governance.packages.PackageCohesionRules;
+import atf.governance.sources.SourceInventory;
 import atf.testkit.AtfComponentTest;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -7,6 +9,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Tag;
@@ -65,6 +69,37 @@ class WebTestPackagesGovernanceTest {
         check.same("An oversized package is rejected", true, issues.contains("Package exceeds eight entries: board"));
     }
 
+    @Test void authoredWebJavaPackagesUseThePublishedJ0Budget(Checks check) throws IOException {
+        var sources = ProjectRoot.locate().resolve("web/src/main/java");
+        check.same("The Web Java inventory is present", true, !SourceInventory.files(sources).isEmpty());
+        check.same("Web Java packages follow the shared budget", List.of(), webJavaBudget(sources));
+    }
+
+    @Test void ninthWebJavaFileRequiresASeparateOwner(Checks check) throws IOException {
+        var owner = Files.createDirectories(temp.resolve("ro/atf/chess"));
+        for (int index = 1; index <= MAX_PACKAGE_ENTRIES; index++) {
+            Files.writeString(owner.resolve("Probe" + index + ".java"), "package ro.atf.chess;");
+        }
+        check.same("The boundary accepts eight authored Java files", List.of(), webJavaBudget(temp));
+        var extra = Files.writeString(owner.resolve("Probe9.java"), "package ro.atf.chess;");
+        var findings = webJavaBudget(temp);
+        check.same("The library reports the ninth file with its owner", true,
+                findings.size() == 1 && findings.getFirst().files().contains("Probe9.java"));
+        var study = Files.createDirectory(owner.resolve("study"));
+        Files.delete(extra);
+        Files.writeString(study.resolve("Probe9.java"), "package ro.atf.chess.study;");
+        check.same("An owned Web study package repairs the same tree", List.of(), webJavaBudget(temp));
+    }
+
+    private static List<PackageCohesionRules.Finding> webJavaBudget(Path sources) throws IOException {
+        var inventory = new TreeMap<String, List<String>>();
+        for (Path file : SourceInventory.files(sources)) {
+            String owner = sources.relativize(file.getParent()).toString().replace(java.io.File.separatorChar, '/');
+            inventory.computeIfAbsent(owner, ignored -> new ArrayList<>()).add(file.getFileName().toString());
+        }
+        return PackageCohesionRules.check(inventory, MAX_PACKAGE_ENTRIES, Map.of());
+    }
+
     @Test void executableReferencesResolveToOwnedNodeFiles(Checks check) throws IOException {
         var root = ProjectRoot.locate();
         var missing = new ArrayList<String>();
@@ -103,6 +138,7 @@ class WebTestPackagesGovernanceTest {
     private static List<String> layoutIssues(Path root) throws IOException {
         var problems = new ArrayList<String>();
         var names = new HashSet<String>();
+        var inventory = new TreeMap<String, List<String>>();
         try (var tree = Files.walk(root)) {
             for (Path path : tree.sorted().toList()) {
                 if (path.equals(root)) continue;
@@ -115,13 +151,15 @@ class WebTestPackagesGovernanceTest {
                 if (Files.isSymbolicLink(path)) problems.add("Symbolic link: " + relative);
                 if (Files.isDirectory(path)) {
                     try (var children = Files.list(path)) {
-                        if (children.count() > MAX_PACKAGE_ENTRIES) problems.add("Package exceeds eight entries: " + relative);
+                        inventory.put(relative.toString(), children.map(child -> child.getFileName().toString()).sorted().toList());
                     }
                 } else if (file.endsWith(".mjs") && !names.add(file)) {
                     problems.add("Duplicate filename: " + file);
                 }
             }
         }
+        PackageCohesionRules.check(inventory, MAX_PACKAGE_ENTRIES, Map.of()).forEach(finding ->
+                problems.add("Package exceeds eight entries: " + finding.scope()));
         return problems;
     }
 }

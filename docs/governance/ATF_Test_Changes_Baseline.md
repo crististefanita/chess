@@ -75,48 +75,48 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-CI-MANIFEST-RAG-SCOPE</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-RO</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-CI-MANIFEST-RAG-SCOPE
-    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
-    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
-    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
-    contract: "Keep exact guidance and require the UI policy citation when the Android manifest is in the diff."
+  - id: CHESS-WEB-PACKAGE-J0-20261210-RO
+    base: "dd85fa5d597cca5318a4f47d3bd491cea9c38804"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-CI-UNRELATED-WORKSPACE</strong></summary>
+<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-EN</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-CI-UNRELATED-WORKSPACE
-    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
-    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
-    test: ro.atf.chess.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
-    contract: "Keep the relocated-checkout proof and reject a directory without a Chess ancestor in both Java and PowerShell."
+  - id: CHESS-WEB-PACKAGE-J0-20261210-EN
+    base: "cfacffff8a3f054096dd989d43fefb018ea93692"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
+    contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-CI-RAG-EXACT-ROOT</strong></summary>
+<summary><strong>CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-CI-RAG-EXACT-ROOT
-    base: "ce830b168ad6f8bd50575e92407b97bce0703d1b"
-    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
-    test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
-    contract: "Preserve the UTF-8 diagnostic and reject an explicitly supplied subdirectory even when its parent is a valid checkout."
+  - id: CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY
+    base: "8785b32237f3bda0c4f3358aaf10f39ee218d7c0"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
+    contract: "Keep a legacy game resumable without a match ID and cancel Stockfish journal access before any progress, search or storage transaction."
     allowDelete: false
 ```
 
