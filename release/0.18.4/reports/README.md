@@ -15,7 +15,7 @@ Rapoartele identifică APK-ul semnat, sursa lui și rulările originale din JVM,
 
 ## Verificarea publicării
 
-- [Metadatele ediției GitHub](github-release.json) · [Descărcarea publică a APK-ului](public-download.json)
+- [Metadatele ediției GitHub](github-release.json) · [Descărcarea publică a APK-ului](public-download.json) · [Descărcarea autentificată](distribution-verification.json) · [Rutele README din ambele ramuri](publication/readme-routes.json)
 
 ## Reluare offline
 
