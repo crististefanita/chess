@@ -56,6 +56,8 @@ For native E2E, identify the installed APK and device profile. For Web, record t
 
 Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
+For a saved Game Review position, use JVM tests for the stored format, archive identity and recovery after a refused write. Use Android to observe the displayed position after an app process restart. JaCoCo identifies executed decisions, and the assertions establish which position was restored and which records were refused. [Bookmark coverage](../../atf-tests/README.md#game-review-bookmark-coverage) · [Android qualification](android/apk-review.md#android-game-review-qualification)
+
 <details>
 <summary><strong>Three examples of selecting by risk</strong></summary>
 

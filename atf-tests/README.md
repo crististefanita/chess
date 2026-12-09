@@ -79,12 +79,34 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 </details>
 
 - The default selection contains `MatchStoreTest`, `MatchLedgerReviewTest` and `MatchStoreRecoveryTest`. The profile uses one Surefire fork and preserves caller JVM flags. `verify` enforces the measured floor of 167 executed branches and 168 executed lines in `MatchStore`.
-- To measure a smaller comparison cohort, set `-Dchess.coverage.tests=<selector>` and run `clean test jacoco:report@match-store-coverage-report`. Use the default `clean verify` for the coverage gate.
-- Keep the Surefire XML, Extent, elapsed time, `atf-tests/target/coverage/jacoco.exec`, the `coverage/report` HTML/XML/CSV and the SHA-256 of `target/classes/ro/atf/chess/MatchStore.class`. Compare matching class bytes and exact method selectors. The profile measures the outer `MatchStore` class. Nested classes, other adapters and child processes are outside this cohort.
+- To measure a smaller comparison cohort, set `-Dchess.coverage.tests=<selector>` and run `clean test org.jacoco:jacoco-maven-plugin:0.8.13:report@match-store-coverage-report`. Use the default `clean verify` for the coverage gate.
+- Keep the Surefire XML, Extent, elapsed time, `atf-tests/target/coverage/jacoco.exec`, the `coverage/report` HTML/XML/CSV and the SHA-256 of `target/classes/ro/atf/chess/MatchStore.class`. The default measurement covers the outer `MatchStore` class.
 - Require the execution file, the matching class, the selected test inventory and the successful JaCoCo check in the build log. A skipped check is incomplete. Compare matching class bytes for parity experiments. When the store changes, report method counter changes alongside the old and new class identities.
 - Recovery components cover refused writes, retry after reopening, damaged archive fields and a playable save with unreadable order. Branch counters omit exception handlers. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java) · [Coverage counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Maven check](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html)
 - The archive recovery cases reopen portable snapshots with missing, mistyped, truncated or duplicated indices. The write-refusal case fills the archive, verifies the unchanged snapshot, and retries with the same game ID, normal retention and preserved reviews. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
 - The review position recovery case verifies that an out-of-range cursor and a refused write preserve the saved analysis and playable variation after reopening. It then verifies that a successful retry restores the newly selected position. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+
+### Game Review bookmark coverage
+
+Measure the bookmark codec with the session and persistence tests. Use a fresh external `$workRoot` for each run, as in the MatchStore audit.
+
+<details>
+<summary><strong>Measure the saved review position</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+$flags = @(& ./release-tools/scripts/New-ChessMavenArguments.ps1 -WorkRoot $workRoot)
+$tests = 'GameReviewSessionTest,MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest'
+mvn @flags -pl atf-tests -am -Pcoverage-audit `
+    '-Dchess.coverage.subject=GameReviewBookmark' "-Dchess.coverage.tests=$tests" `
+    "-Dchess.coverage.data=$workRoot/bookmark.exec" "-Dchess.coverage.report=$workRoot/bookmark-report" `
+    "-Dchess.extent=$workRoot/bookmark.html" clean test `
+    org.jacoco:jacoco-maven-plugin:0.8.13:report@match-store-coverage-report
+```
+
+</details>
+
+Check that the report contains exactly `GameReviewBookmark`. Keep its class SHA-256, the exact selector, Surefire XML and the original JaCoCo files. Compare method counters with the assertions that exercise the persisted format and cursor. The MatchStore `verify` command applies the persistence floor. [Session tests](src/test/java/ro/atf/chess/GameReviewSessionTest.java)
 
 ## Preservation checks
 

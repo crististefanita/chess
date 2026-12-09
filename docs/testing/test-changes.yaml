@@ -4194,3 +4194,27 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
     contract: "Reopen the original review and Why position after an invalid cursor or refused write, then persist a valid retry."
     allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-PROFILE
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Measure a single chosen class with a dedicated report and keep the MatchStore verification floor."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-CONTRACT
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verify the shared agent and report scope and the fixed MatchStore gate."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-PERSISTED-CURSOR
+    base: "616f878880e4323303f19f7b3e27c004e86fcd01"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#persistedBookmarkNeedsARecognizedFormatAndAReachableCursor
+    contract: "Reopen the persisted recommendation and reject incompatible formats and unreachable cursor positions."
+    allowDelete: false

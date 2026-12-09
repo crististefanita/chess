@@ -20,12 +20,6 @@ The score out of 100 ranks the criteria by their impact on acceptance. The ownin
 | P2 | Puzzle calibration · refreshed contract counts · **78/100** | Historical four-profile puzzle counts use the canonical-route contract. The 17 audited Lite divergences did not prove any puzzle invalid, and material acceptance now admits safe noncanonical finishes. | Freeze a new complete catalog run after the payoff-aware contract, report first move/full route by chapter and profile, and compare with the immutable 0.18.1 source receipts. Replace an entry only if exact-history analysis proves its objective invalid; preserve difficulty band, provenance and regression coverage. |
 | P2 | Puzzle calibration · **72/100** | Imported difficulty bands overlap. | Compare attempts and time on a separately frozen shuffled set. |
 
-## Delivery verification
-
-| Priority | Area | Observation | Closure Criterion |
-|---|---|---|---|
-| P2 | Game Review · coverage of saved review position · **84/100** | The [JaCoCo audit](../../atf-tests/README.md) measures `MatchStore`. It leaves review bookmark serialization and restoration outside its measured scope. | Record a separate JVM selection for a saved review position, verify the restored record and position, and retain the JaCoCo counts with the original Surefire results. |
-
 ## Diagnostic ownership
 
 [Transferable lessons](hard-learning.md) remain open. The [Native diagnostic reference](../testing/native-diagnostics.md) retains source-bound cases without competing as a second backlog. Current criteria remain in their owners; completed repairs are explained by the technical contract and their original evidence.
