@@ -4081,3 +4081,27 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
     contract: "Redeschide analiza și poziția Why inițiale după un cursor invalid sau o scriere refuzată, apoi persistă reîncercarea validă."
     allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-PROFILE
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Măsoară clasa selectată într-un raport propriu și păstrează pragul de verificare MatchStore."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-COVERAGE-CONTRACT
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verifică selecția comună a agentului și raportului și pragul fix pentru MatchStore."
+    allowDelete: false
+
+  - id: CHESS-BOOKMARK-PERSISTED-CURSOR
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    test: ro.atf.chess.GameReviewSessionTest#persistedBookmarkNeedsARecognizedFormatAndAReachableCursor
+    contract: "Redeschide recomandarea salvată și refuză formatele incompatibile și pozițiile de cursor imposibile."
+    allowDelete: false

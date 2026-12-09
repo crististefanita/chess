@@ -122,6 +122,36 @@ class GameReviewSessionTest {
                 restored.position().sameForRepetition(source.positionAt(3)));
     }
 
+    @Test void persistedBookmarkNeedsARecognizedFormatAndAReachableCursor(Checks check) {
+        var source = ChessMatch.restore(FOOLS_MATE);
+        String identity = ARCHIVE_ID + "|" + GameReviewCodec.checkpointDigest(source) + "|";
+        String currentFormat = "2|" + identity;
+        var expected = new Snapshot(3, Branch.RECOMMENDED, 1, false);
+        String saved = currentFormat + "3|RECOMMENDED|1|false";
+        check.same("The saved recommendation uses the current format and keeps Why closed", saved,
+                GameReviewBookmark.encode(ARCHIVE_ID, source, expected));
+        var reopened = ChessMatch.restore(FOOLS_MATE);
+        var session = new GameReviewSession(reopened, review(reopened),
+                GameReviewBookmark.decode(ARCHIVE_ID, reopened, saved));
+        check.same("Reopening the saved position restores the recommendation and the closed panel", expected, session.snapshot());
+        check.same("The restored recommendation highlights its first move", RECOMMENDED, session.lastMove());
+        check.same("A legacy bookmark can open the initial board with the panel closed", new Snapshot(0, Branch.HISTORY, 0),
+                GameReviewBookmark.decode(ARCHIVE_ID, reopened, "1|" + identity + "0|HISTORY|0"));
+
+        var invalidRecords = List.of(
+                Map.entry("A future bookmark version is refused", "3|" + identity + "3|RECOMMENDED|1|false"),
+                Map.entry("The current format requires its panel flag", currentFormat + "3|RECOMMENDED|1"),
+                Map.entry("A negative ply is outside the saved game", currentFormat + "-1|HISTORY|0|false"),
+                Map.entry("There is no move to explain at the initial position", currentFormat + "0|HISTORY|0|true"),
+                Map.entry("Recorded history cannot have a variation step", currentFormat + "3|HISTORY|1|false"),
+                Map.entry("The recommended line needs a move to branch from", currentFormat + "0|RECOMMENDED|0|false"),
+                Map.entry("An oversized variation step is refused",
+                        currentFormat + "3|RECOMMENDED|" + (GameReviewCodec.MAX_LINE_LENGTH + 1) + "|false"));
+        for (var record : invalidRecords) {
+            check.same(record.getKey(), null, GameReviewBookmark.decode(ARCHIVE_ID, reopened, record.getValue()));
+        }
+    }
+
     @Test void keyMomentsAndTheBestLineKeepTheRecordedCursorIndependent(Checks check) {
         var source = ChessMatch.restore(FOOLS_MATE);
         var session = new GameReviewSession(source, review(source), new Snapshot(0, Branch.HISTORY, 0));
