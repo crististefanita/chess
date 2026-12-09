@@ -1,10 +1,12 @@
 package ro.atf.chess.release;
 
 import atf.testkit.AtfComponentTest;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.zip.ZipEntry;
@@ -29,6 +31,46 @@ class ReleaseDossierTest {
             check.same(edition.version() + " replays original archives and a nonempty Extent suite",
                     true, edition.files() > edition.archives() && edition.archives() >= 2 && edition.componentCases() > 0);
         }
+    }
+
+    @Test void gameReviewSummaryMustReconcileAllOriginalPhases(Checks check) throws IOException {
+        var catalog = PromotionDocument.read(Path.of("release/index.json"));
+        String version = PromotionDocument.text(catalog, "currentVersion");
+        Path reports = Path.of("release", version, "reports");
+        var qualified = PromotionDocument.read(reports.resolve("qualification.json"));
+        var candidate = new ReleaseEvidence.Candidate(version, PromotionDocument.text(qualified, "sourceCommit"),
+                ((Number) qualified.get("apkBytes")).longValue(), PromotionDocument.text(qualified, "apkSha256"));
+        String run = PromotionDocument.text(qualified, "qualificationRunId");
+        var android = PromotionDocument.map(qualified.get("android"), "Android reports");
+        var gameReview = PromotionDocument.map(android.get("game-review"), "Game Review");
+        Path archive = reports.resolve("native-receipts.zip");
+        Path extent = reports.resolve(PromotionDocument.text(gameReview, "report"));
+        Path summary = reports.resolve(PromotionDocument.text(gameReview, "execution"));
+        Object assertions = gameReview.get("nativeAssertions");
+        var original = PromotionDocument.read(summary);
+        var phases = PromotionDocument.map(original.get("phases"), "Game Review phases");
+        var json = new ObjectMapper();
+        Path changed = temp.resolve("execution.json");
+
+        json.writeValue(changed.toFile(), phases.get("game-review"));
+        check.rejects("The first phase cannot stand in for all of Game Review", IOException.class,
+                () -> ReleaseDossier.verifyGameReview(candidate, run, archive, extent, changed, assertions));
+
+        var replacedSummary = new LinkedHashMap<>(original);
+        replacedSummary.remove("phases");
+        json.writeValue(changed.toFile(), replacedSummary);
+        check.rejects("A summary with the correct total still needs the individual phases", IOException.class,
+                () -> ReleaseDossier.verifyGameReview(candidate, run, archive, extent, changed, assertions));
+
+        var replacedPhase = new LinkedHashMap<>(PromotionDocument.map(phases.get("game-review-why-restore"), "restore phase"));
+        var firstPhase = PromotionDocument.map(phases.get("game-review"), "first phase");
+        replacedPhase.put("receiptSha256", firstPhase.get("receiptSha256"));
+        var replacedPhases = new LinkedHashMap<>(phases);
+        replacedPhases.put("game-review-why-restore", replacedPhase);
+        replacedSummary.put("phases", replacedPhases);
+        json.writeValue(changed.toFile(), replacedSummary);
+        check.rejects("An unchanged summary total cannot hide a substituted restart receipt", IOException.class,
+                () -> ReleaseDossier.verifyGameReview(candidate, run, archive, extent, changed, assertions));
     }
 
     @Test void everyArtifactHasOneDirectIndexLink(Checks check) throws IOException {

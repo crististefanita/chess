@@ -84,6 +84,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 - Cereți fișierul de execuție, clasa corespunzătoare, inventarul testelor selectate și verificarea JaCoCo reușită în jurnalul buildului. O verificare omisă înseamnă o rulare incompletă. Comparați octeți identici în probele de paritate. Când se schimbă persistența, raportați diferențele pe metode împreună cu identitățile clasei vechi și noi.
 - Componentele de recuperare acoperă scrierile refuzate, reîncercarea după redeschidere, câmpurile de arhivă corupte și reluarea unei partide cu ordine ilizibilă. Contorul de ramuri exclude tratarea excepțiilor. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java) · [Contoare JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Verificarea Maven](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html)
 - Cazurile de recuperare redeschid snapshoturi portabile cu index lipsă, de tip greșit, trunchiat sau cu duplicate. Proba cu scriere refuzată umple arhiva, verifică snapshotul intact și reîncearcă folosind același ID, cu limita obișnuită și analizele păstrate. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+- Proba de recuperare a poziției de revizuire verifică dacă un cursor în afara partidei și o scriere refuzată păstrează analiza și varianta jucată la redeschidere. Apoi verifică restaurarea poziției nou selectate după o reîncercare reușită. [Componente de recuperare](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
 
 ## Verificări de conservare
 

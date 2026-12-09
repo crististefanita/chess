@@ -4065,3 +4065,19 @@ testChanges:
     test: ro.atf.chess.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
     contract: "Validate Chess Lab 0.18.4 with Android version code 46 against the reactor and the preceding published package."
     allowDelete: false
+
+  - id: CHESS-DOSSIER-GAME-REVIEW-PHASES
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    test: ro.atf.chess.release.ReleaseDossierTest#gameReviewSummaryMustReconcileAllOriginalPhases
+    contract: "Refuză rezumatul Game Review incomplet sau cu recepția de restart substituită, chiar dacă restul dosarului este intact."
+    allowDelete: false
+
+  - id: CHESS-REVIEW-POSITION-WRITE-RECOVERY
+    base: "e087e1c4d76fa3140eee8d1b4bae10bfc8746347"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact
+    contract: "Redeschide analiza și poziția Why inițiale după un cursor invalid sau o scriere refuzată, apoi persistă reîncercarea validă."
+    allowDelete: false

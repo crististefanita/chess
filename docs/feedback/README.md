@@ -24,8 +24,7 @@ Scorul din 100 ordonează criteriile după impactul asupra acceptării. Dosarele
 
 | Prioritate | Zonă | Observație | Criteriu de închidere |
 |---|---|---|---|
-| P1 | CI · rularea în GitHub · **94/100** | [Workflow-ul](../../.github/workflows/chess-components.yml) definește două joburi cu dovezi separate. Prima execuție pentru ramurile de integrare rămâne de verificat. | Păstrați pentru fiecare ediție ambele joburi reușite, SHA-ul executat, Extent și XML-urile Surefire. |
-| P2 | Android · rularea curentă pe API 28 · **87/100** | Dosarul semnat 0.18.3 conține proba Game Review. Verificarea curentă are nevoie de acces ADB la dispozitivul rezervat. | Rulați [Game Review pe APK-ul calificat](../testing/android/apk-review.md) și păstrați recepția, amprenta APK-ului și observația după restart. |
+| P2 | Game Review · acoperirea poziției salvate · **84/100** | [Auditul JaCoCo](../../atf-tests/README.md) măsoară `MatchStore`. Serializarea și restaurarea marcajului de revizuire rămân în afara măsurătorii. | Înregistrați o selecție JVM separată pentru poziția salvată, verificați partida și poziția restaurate și păstrați numărătorile JaCoCo alături de rezultatele originale Surefire. |
 
 ## Responsabilitatea diagnosticelor
 

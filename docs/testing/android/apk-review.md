@@ -93,7 +93,7 @@ flowchart LR
 
 Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați împreună cele trei recepții originale, metadatele execuției și capturile. Publicatorul verifică ID-ul rulării, schimbarea PID-ului între De ce și reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
 
-Folosiți același candidat și ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). [Rapoartele 0.18.3](../../../release/0.18.3/reports/README.md) consemnează toate cele 30 de aserțiuni pe API 28. Dovezile publicate ulterior se găsesc în [catalogul edițiilor](../../../release/README.md#ediția-publicată).
+Folosiți același candidat și ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Pentru APK-ul semnat 0.18.4, cele trei faze Game Review au trecut 30 de aserțiuni pe API 28, repartizate 23, 5 și 2. Ultima fază a verificat restaurarea revizuirii într-un proces nou al aplicației. [Dovezile originale 0.18.4](../../../release/0.18.4/reports/README.md) · [Edițiile publicate](../../../release/README.md#ediția-publicată)
 
 ## Observația istorică din sanity
 
