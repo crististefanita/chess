@@ -42,7 +42,7 @@ confirmarea întreruptă și YAML strict. [PawnRaceEvidenceTest](../../atf-tests
 păstrează martorii reci Stockfish H17/H19 liberi/forțați, respinge fazele alterate și păstrează
 subpromovarea corectă la cal împotriva fiecărei replici legale.
 
-Studiul extern `C:\work\sah\.studii\experiments\2026-11-20-hard-rook-defense\README.md`
+Studiul Hard despre apărarea cu turn din `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-rook-defense/README.md`
 păstrează candidații respinși, partidele observate inițial, fiecare încercare de indiciu maxim
 înaintea mutării, analizele finale și fazele profesorului legate de sursă. Rejucarea unei poziții
 salvate este regresie, nu observație nouă. Victoria într-un final compus este conversie, nu Elo.

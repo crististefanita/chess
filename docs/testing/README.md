@@ -139,7 +139,7 @@ JaCoCo măsoară acoperirea codului compilat. Partidele complete servesc verific
 
 [Selectori de suită și comenzi Extent](../../atf-tests/test-matrix.md#suite-jvm)
 
-[Verificarea automată](../../.github/workflows/chess-components.yml) rulează separat `ChessComponentSuite` și `ChessGovernanceSuite` la modificările și pull request-urile pentru `main` și `main_RO`. Fiecare job păstrează commitul executat, raportul Extent și XML-urile Surefire. Calificarea Android și a site-ului împachetat folosește porțile de platformă.
+[Verificarea automată](../../.github/workflows/chess-components.yml) rulează separat `ChessComponentSuite` și `ChessGovernanceSuite` pentru push-urile și pull request-urile selectate de workflow. Fiecare job păstrează commitul executat, raportul Extent și XML-urile Surefire. Calificarea Android și a site-ului împachetat folosește porțile de platformă.
 
 ### Porțile dovezilor externe
 

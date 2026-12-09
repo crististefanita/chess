@@ -59,7 +59,7 @@ flowchart LR
 | [`web`](../web/README.md) | [Node.js](#executori-și-dovezi) · ✅ Componentă · [Worker](#executori-și-dovezi) · [Playwright](#executori-și-dovezi) |
 <!-- /chess-coverage-summary -->
 
-Marcajele arată ce graniță poate fi selectată. Pentru rezultatul rulării, consultați raportul sau recepția originală a testului. Convenția de prezentare urmează [matricea ATF-J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md).
+Marcajele arată ce graniță poate fi selectată. Pentru rezultatul rulării, consultați raportul sau recepția originală a testului. Convenția de prezentare urmează [matricea ATF-J8](https://github.com/crististefanita/atf_j8/blob/74606f07b54adf27e694df15838eef70a6ee9964/docs/testing/ATF_TestingGuide.md).
 
 ### Selectori exacți
 

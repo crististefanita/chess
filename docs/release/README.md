@@ -45,7 +45,7 @@ Activați probele AI externe pentru contractul afectat și consemnați intrăril
 
 ## Calificare și publicare
 
-Citiți versiunea curentă din `origin/main`. Pregătiți candidatul din acea sursă într-un worktree extern curat și transferați schimbările revizuite.
+Citiți versiunea curentă din `origin/main`. Pregătiți și verificați candidatul din acea sursă într-un checkout extern curat, cu un director de lucru sub `$env:TEMP` sau într-un alt spațiu extern. Folosiți checkout-ul de sincronizare pentru livrarea finală.
 
 1. Fixați SHA-ul complet al strămoșului revizuit și al candidatului. [Alegeți verificările](#verificări-selectate-din-diff-ul-revizuit)
 2. Alegeți o versiune `0.x`. Creșteți patch-ul pentru o corecție sau minorul pentru o funcție nouă ori un contract schimbat. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. [Catalogul edițiilor](../../release/README.md)
@@ -142,7 +142,7 @@ flowchart LR
 
 </details>
 
-- Livrați ediția publicată în `release/` din checkout-ul de sincronizare. Folosiți directorul de studiu pentru pregătire și păstrați recepția `ReleaseGate local-delivery` pentru destinația livrată.
+- Livrați ediția publicată în `release/` din checkout-ul de sincronizare după verificările de publicare. Păstrați fișierele de pregătire și recepția `ReleaseGate local-delivery` într-un director extern de lucru.
 - Pregătiți copia în afara ambelor checkout-uri. Păstrați proiecția anterioară pentru recuperare și înregistrați destinația absolută și verdictul porții în dovezile RAG.
 - Indexul local `PUBLISHED_RELEASE_CHECKOUT` conține ediția curentă, APK-ul exact, Extent, recepțiile și README-ul ediției. Ediția anterioară pentru comparație aparține catalogului urmărit în Git.
 - Rulați `ReleaseGate local-delivery` pe directorul livrat pentru a verifica întregul inventar. `local-sync.yaml` leagă commitul publicat, producătorul calificat și inventarul. Păstrați APK-ul local și recepția în afara Git. O livrare identică repetată întoarce `UNCHANGED`.
@@ -150,21 +150,22 @@ flowchart LR
 <details>
 <summary><strong>Sincronizează ediția publicată în checkout-ul local</strong></summary>
 
-Setați `$syncCheckout` la rădăcina checkout-ului de sincronizare și `$studyRoot` la directorul de studiu extern.
+Setați `$workCheckout` la calea absolută a checkout-ului curat de lucru, `$publicationRef` la referința ediției publicate și `$syncCheckout` la calea absolută a checkout-ului de livrare finală. Setați `$verifiedApk` și `$releaseClasspath` la APK-ul verificat și la mediul de rulare construit.
 
 ```powershell
 $releaseRemote = 'https://github.com/crististefanita/chess.git'
-git fetch --tags $releaseRemote refs/heads/main_RO
+git -C $workCheckout fetch --tags $releaseRemote $publicationRef
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-$publication = (git rev-parse FETCH_HEAD).Trim()
+$publication = git -C $workCheckout rev-parse --verify FETCH_HEAD
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $destination = Join-Path $syncCheckout 'release'
-$work = Join-Path $studyRoot 'release-delivery'
-New-Item -ItemType Directory -Force $work | Out-Null
-./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
+$work = Join-Path ([IO.Path]::GetTempPath()) ('chess-release-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $work | Out-Null
+& (Join-Path $workCheckout 'release-tools/scripts/sync-published-release.ps1') -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
 $receipt = Join-Path $work 'verify.log'
 "Destination=$destination" | Set-Content -LiteralPath $receipt
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery . $publication $destination $verifiedApk |
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate local-delivery $workCheckout $publication $destination $verifiedApk |
   Tee-Object -FilePath $receipt -Append
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 ```
@@ -175,11 +176,11 @@ Folosiți un director extern existent și mediul de rulare al porților cu versi
 
 ## Documentație bilingvă
 
-Folosiți `main` pentru engleză și `main_RO` pentru română. Traduceți titlurile, rezumatele, linkurile și legendele diagramelor. Păstrați exact identificatorii, comenzile, SAN și formulările citate. Arhivați rapoartele generate și recepțiile brute cu octeții originali.
+Revizuiți împreună edițiile în engleză și română. Traduceți titlurile, rezumatele, linkurile și legendele diagramelor. Păstrați exact identificatorii, comenzile, SAN, formulările citate și octeții originali ai rapoartelor și recepțiilor.
 
 - În README-ul principal folosiți **Game** și **Published Release** în EN, respectiv **Jocul** și **Ediția publicată** în RO. Puneți întâi APK-ul și apoi linkul de joc în browser în secțiunea de joc. Puneți notele GitHub sub arhitectură.
-- Porniți de la cele două revizii remote curente. Verificați edițiile cu `DocumentationGovernanceTest` și rulați poarta pe cele două SHA-uri comise. Folosiți aceleași metadate de ediție și rute de livrare în ambele limbi.
-- Revizuiți sensul traducerii, etichetele de interfață și legendele. Publicați atomic perechea verificată. Când se schimbă ediția, verificați APK-ul complet din `main` și confirmați aceeași rută pe `main_RO`.
+- Porniți fiecare ediție de la revizia publicată. Verificați edițiile cu `DocumentationGovernanceTest` și rulați poarta pe cele două SHA-uri comise. Folosiți aceleași metadate de ediție și rute de livrare în ambele limbi.
+- Revizuiți sensul traducerii, etichetele de interfață și legendele. Publicați atomic perechea verificată. Când se schimbă ediția, verificați APK-ul complet prin linkul ediției în engleză și confirmați aceeași rută în ediția în română.
 
 Folosiți câte un [depozit Maven privat](../../release-tools/README.md#build-și-comenzi) pe worktree candidat. Ambele pot citi același cache populat.
 
@@ -190,7 +191,7 @@ Folosiți câte un [depozit Maven privat](../../release-tools/README.md#build-ș
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate documentation-pair . $enCommit $roCommit
-git push --atomic origin "${enCommit}:refs/heads/main" "${roCommit}:refs/heads/main_RO"
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 ```
 
 </details>
@@ -306,7 +307,7 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 
 ### Pilotul LangGraph
 
-Pilotul verifică ordinea planului JVM și recepțiile Surefire originale. Porniți sau reluați pilotul cu un checkpoint în afara checkout-ului. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)
+Pilotul verifică ordinea planului JVM și recepțiile Surefire originale. Folosiți un director extern de lucru pentru checkpointuri, de exemplu un subdirector din `$env:TEMP`. Păstrați checkpointul pentru reluare. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -354,5 +355,5 @@ node web/scripts/validate-publication-request.mjs web/publication.request
 
 Publicați commitul static calificat și amprenta arborelui. Dacă Pages nu găsește metadatele uploadului, așteptați încheierea încercării și porniți o rulare nouă cu aceleași intrări. Comparați pagina de intrare și resursele servite cu obiectele Git calificate. Păstrați rularea eșuată pe durata investigației. Dovada APK are propria poartă de publicare. [Publicarea Web](../../web/parity.md#publicarea-linkului)
 
-- Păstrați `main` și `main_RO` ca ramuri permanente și tagul ediției curente. Commiturile Web calificate rămân accesibile în ambele istorice. Recepțiile istorice păstrează SHA-ul complet al sursei.
-- Pentru curățarea Actions cerută explicit după un deployment reușit, salvați inventarul rulărilor retrase și logurile utile sub `C:\work\sah`. Păstrați ultima rulare reușită și încheiată, rulările active și deployment-ul activ. Înlocuiți referințele la rulările retrase din ghidurile active cu linkuri către sursa calificată fixată. [Ștergerea unei rulări workflow](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)
+- Păstrați tagul ediției curente și accesul la commiturile Web calificate în istoricul de publicare. Recepțiile istorice păstrează SHA-ul complet al sursei.
+- Pentru curățarea Actions cerută explicit după un deployment reușit, pregătiți inventarul rulărilor și logurile utile într-un director temporar extern. Păstrați ultima rulare reușită și încheiată, rulările active și deployment-ul activ. Arhivați dovezile utile și înlocuiți linkurile active către rulări retrase cu linkuri către sursa calificată fixată. [Ștergerea unei rulări workflow](https://docs.github.com/en/rest/actions/workflow-runs#delete-a-workflow-run)

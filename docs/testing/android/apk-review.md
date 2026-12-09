@@ -97,7 +97,7 @@ Folosiți același candidat și ID de rulare în [cererea de promovare](ui-promo
 
 ## Observația istorică din sanity
 
-Studiul din 2026-11-29 este în `C:\work\sah\.studii\2026-11-29-apk-review-parity`. Sanity-ul API 28 a trecut 23 de aserțiuni originale la font 1.3. S-a oprit după două comparații confirmate, a reluat într-un proces nou de la semimutarea 2, a căutat numai semimutările 3–4 și a agregat raportul fără căutări noi. Înapoi/Înainte au păstrat dreptunghiul tablei. Sursa APK-ului capturat este `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
+Studiul de paritate din 2026-11-29 (`SAH_STUDY_ROOT/.studii/2026-11-29-apk-review-parity`) a trecut 23 de aserțiuni originale pe API 28, la factorul de font 1.3. După două comparații salvate, un proces nou a reluat analiza de la semimutarea 2, a căutat semimutările 3–4 și a agregat raportul din aceste comparații. Înapoi și Înainte au păstrat dreptunghiul tablei, iar APK-ul capturat provenea din `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
 
 Este o probă sanity țintită. Nu califică o livrare semnată nouă, toate rotațiile în ambele limbi, TalkBack fizic sau completarea analizei exacte în toate contextele anterior incomplete. Acestea păstrează acceptarea separată în [feedback](../../feedback/stockfish-web.md). Linkurile ediției curente identifică în continuare artefactul publicat.
 
