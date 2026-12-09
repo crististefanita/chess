@@ -12,20 +12,20 @@ Find outstanding browser captures and platform acceptance under [Web evidence](w
 
 The score out of 100 ranks the criteria by their impact on acceptance. The owning tests and evidence decide closure.
 
-| Priority | Score | Area | Observation | Closure Criterion |
-|---|---:|---|---|---|
-| P2 | 88 | Progress · Android upgrade | A signed-upgrade progress probe remains outstanding. | Preserve IDs, solutions and points across upgrade and restart. |
-| P2 | 82 | Puzzles · TalkBack focus in options | Option-focus speech evidence is still incomplete. | Capture the menu focus path in both languages; components alone do not close speech acceptance. |
-| P2 | 80 | Android · predictive Back gesture | Cancellation and resumption still need a compatible emulator. | Verify both paths on API 33+ with original lifecycle evidence. |
-| P2 | 78 | Puzzle calibration · refreshed contract counts | Historical four-profile puzzle counts use the canonical-route contract. The 17 audited Lite divergences did not prove any puzzle invalid, and material acceptance now admits safe noncanonical finishes. | Freeze a new complete catalog run after the payoff-aware contract, report first move/full route by chapter and profile, and compare with the immutable 0.18.1 source receipts. Replace an entry only if exact-history analysis proves its objective invalid; preserve difficulty band, provenance and regression coverage. |
-| P2 | 72 | Puzzle calibration | Imported difficulty bands overlap. | Compare attempts and time on a separately frozen shuffled set. |
+| Priority | Area | Observation | Closure Criterion |
+|---|---|---|---|
+| P2 | Progress · Android upgrade · **88/100** | A signed-upgrade progress probe remains outstanding. | Preserve IDs, solutions and points across upgrade and restart. |
+| P2 | Puzzles · TalkBack focus in options · **82/100** | Option-focus speech evidence is still incomplete. | Capture the menu focus path in both languages; components alone do not close speech acceptance. |
+| P2 | Android · predictive Back gesture · **80/100** | Cancellation and resumption still need a compatible emulator. | Verify both paths on API 33+ with original lifecycle evidence. |
+| P2 | Puzzle calibration · refreshed contract counts · **78/100** | Historical four-profile puzzle counts use the canonical-route contract. The 17 audited Lite divergences did not prove any puzzle invalid, and material acceptance now admits safe noncanonical finishes. | Freeze a new complete catalog run after the payoff-aware contract, report first move/full route by chapter and profile, and compare with the immutable 0.18.1 source receipts. Replace an entry only if exact-history analysis proves its objective invalid; preserve difficulty band, provenance and regression coverage. |
+| P2 | Puzzle calibration · **72/100** | Imported difficulty bands overlap. | Compare attempts and time on a separately frozen shuffled set. |
 
 ## Delivery verification
 
-| Priority | Score | Area | Observation | Closure Criterion |
-|---|---:|---|---|---|
-| P1 | 94 | CI · hosted run | The [workflow](../../.github/workflows/chess-components.yml) defines two jobs with separate evidence. The first run on the integration branches still needs review. | Retain both successful jobs, the tested SHA, Extent and Surefire XML for each edition. |
-| P2 | 87 | Android · current API 28 run | The signed 0.18.3 dossier contains the Game Review proof. Current verification requires ADB access to the reserved device. | Run [Game Review on the qualified APK](../testing/android/apk-review.md) and retain the receipt, APK digest and restart observation. |
+| Priority | Area | Observation | Closure Criterion |
+|---|---|---|---|
+| P1 | CI · hosted run · **94/100** | The [workflow](../../.github/workflows/chess-components.yml) defines two jobs with separate evidence. The first run on the integration branches still needs review. | Retain both successful jobs, the tested SHA, Extent and Surefire XML for each edition. |
+| P2 | Android · current API 28 run · **87/100** | The signed 0.18.3 dossier contains the Game Review proof. Current verification requires ADB access to the reserved device. | Run [Game Review on the qualified APK](../testing/android/apk-review.md) and retain the receipt, APK digest and restart observation. |
 
 ## Diagnostic ownership
 
