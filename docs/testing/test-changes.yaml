@@ -4185,3 +4185,11 @@ testChanges:
     test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aStaleWorkerCannotReadOrOverwriteTheJournalAfterTheSameGameChanges
     contract: "Anulează accesul întârziat la jurnal când aceeași partidă este scurtată sau urmează altă variantă și păstrează datele folosite la reluarea ei."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-INVALID-JOURNAL-WRITE
+    base: "5f15d58e0c70558b095e8d1ea2692d2312213140"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#invalidJournalWritePreservesTheAcceptedJournal
+    contract: "Refuză un jurnal Stockfish fără amprentă înaintea oricărei tranzacții, păstrează datele acceptate și redeschide aceeași analiză fără căutări noi."
+    allowDelete: false

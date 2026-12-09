@@ -131,6 +131,14 @@ class StockfishReviewPersistenceComponentTest {
             expected = owner.review(finished, false, ignored -> { }, work);
         }
         String encoded = work.load(PROVIDER);
+        c.same("The slot loses only its checkpoint", true, disk.edit().remove("match-checkpoint").commit());
+        var incomplete = store(disk);
+        int writesBeforeRead = disk.commitAttempts;
+        c.same("The slot still points to the archived ID without a playable checkpoint",
+                List.of(false, id), List.of(incomplete.hasMatch(1), incomplete.archivedId(1)));
+        c.same("Without the slot checkpoint the archive supplies the same journal without a repair write",
+                List.of(encoded, writesBeforeRead), List.of(incomplete.stockfishReviewWork(id, finished).load(PROVIDER), disk.commitAttempts));
+
         var replacement = game("d2d4");
         c.same("The reused slot holds a separate saved game", true, original.startMatch(1, replacement, false, false, false));
 
@@ -203,6 +211,37 @@ class StockfishReviewPersistenceComponentTest {
         var complete = new Channel();
         try (var owner = owner(complete)) { owner.review(match, false, ignored -> { }, reopened); }
         c.same("Reopening the longer journal requires no searches", 0, complete.searches);
+    }
+
+    @Test void invalidJournalWritePreservesTheAcceptedJournal(Checks c) {
+        var disk = new MemoryPreferences();
+        var original = store(disk);
+        var finished = game("e2e4").resign();
+        c.same("The finished match is archived", true, original.startMatch(1, finished, false, false, false));
+        String id = original.archivedId(1);
+        var work = original.stockfishReviewWork(id, finished);
+        GameReview expected;
+        try (var owner = owner(new Channel())) {
+            expected = owner.review(finished, false, ignored -> { }, work);
+        }
+        String encoded = work.load(PROVIDER);
+        String withoutDigest = encoded.substring(0, encoded.indexOf('.') + 1);
+        var accepted = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+
+        c.rejects("A journal without its digest is rejected at the write boundary", IllegalArgumentException.class,
+                () -> work.save(PROVIDER, withoutDigest));
+        c.same("Rejecting invalid work leaves the entire snapshot intact without a storage transaction",
+                List.of(accepted, writes), List.of(disk.data, disk.commitAttempts));
+
+        var restored = store(disk).stockfishReviewWork(id, finished);
+        var channel = new Channel();
+        try (var owner = owner(channel)) {
+            c.same("Reopening after the rejected write restores the original review", expected,
+                    owner.review(finished, false, ignored -> { }, restored));
+        }
+        c.same("The accepted journal is reused exactly without searches or writes",
+                List.of(encoded, 0, writes), List.of(restored.load(PROVIDER), channel.searches, disk.commitAttempts));
     }
 
     @Test void journalRejectsDifferentHorizonsAndAnObservationForAnotherPlayedMove(Checks c) {
