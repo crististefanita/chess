@@ -49,10 +49,12 @@ flowchart LR
 
 ## Verificări țintite
 
-- **Persistență.** `StockfishReviewPersistenceComponentTest` verifică întreruperea, sufixul lipsă, agregarea finală, ramificarea, refuzul furnizorului sau datelor corupte, eșecul scrierii, workerii depășiți și adâncimea comună.
-- **Geometrie și navigare.** `ReviewControlsLayoutTest` și testele de sesiune, istoric și grafic acoperă dimensiunea ferestrei, textul mărit, țintele de apăsare, cursorul și modelul comun.
-- **Furnizor și recepții.** `AndroidStockfishCoachingTest` verifică rutarea către motorul extern. `AndroidReviewParityEvidenceTest` respinge dovezile native lipsă sau eșuate. `GameReviewGovernanceTest` verifică politica și limitele codului de producție.
-- **Persistență pe APK-ul instalat.** `BoardSanity` colectează `stockfish-review-collect` și `stockfish-review-resume`. Păstrați prefixul durabil, repornirea reală, doar căutările lipsă, redeschiderea din arhivă și cadrul randat original.
+| Strat | Ce verifică |
+|---|---|
+| Persistență JVM | [Regresia de persistență](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) acoperă întreruperea, sufixul lipsă, agregarea, ramificarea, refuzul furnizorului sau datelor corupte, eșecul scrierii, workerii depășiți și adâncimea comună. |
+| Geometrie și navigare | [Controalele review](../../../atf-tests/src/test/java/ro/atf/chess/ReviewControlsLayoutTest.java), sesiunea, istoricul și graficul acoperă dimensiunea ferestrei, textul mărit, țintele de apăsare, cursorul și modelul comun. |
+| Furnizor și recepții | [Adaptorul Stockfish](../../../atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java) verifică rutarea. [Controlul recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java) respinge dovezile lipsă sau eșuate. [Guvernanța Game Review](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGovernanceTest.java) verifică politica și limitele codului. |
+| Persistență pe APK | [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) rulează `stockfish-review-collect` și `stockfish-review-resume`. Păstrați prefixul durabil, restartul real, căutările lipsă, redeschiderea din arhivă și cadrul original. |
 
 Fazele `stockfish-review-*` folosesc un ID nou și preferințe izolate în aplicația `.sanity`. Rezervați emulatorul comun, rulați colectarea, opriți forțat acea aplicație și rulați reluarea cu același ID. Păstrați JSON-urile originale, logurile instrumentării, identitatea APK-ului și captura. Restaurați fontul și setările și eliberați rezervarea în `finally`. Tratați această probă de persistență separat de calificarea semnată de mai jos.
 

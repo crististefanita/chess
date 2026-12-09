@@ -4009,3 +4009,19 @@ testChanges:
     test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
     contract: "Păstrează diagnosticul UTF-8 și refuză un subdirector explicit, chiar dacă părintele lui este un checkout valid."
     allowDelete: false
+
+  - id: CHESS-CI-UNRELATED-WORKSPACE
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Păstrează proba checkout-ului relocat și refuză un director fără strămoș Chess atât în Java, cât și în PowerShell."
+    allowDelete: false
+
+  - id: CHESS-CI-MANIFEST-RAG-SCOPE
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
+    contract: "Păstrează citările exacte și include politica UI când manifestul Android intră în diff."
+    allowDelete: false

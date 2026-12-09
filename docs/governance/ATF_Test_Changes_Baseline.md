@@ -75,6 +75,38 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
+<summary><strong>CHESS-CI-MANIFEST-RAG-SCOPE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-CI-MANIFEST-RAG-SCOPE
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    test: ro.atf.chess.ReleaseGovernanceTest#ragRetrievesOnlyAffectedGuidanceAndVerifiesTheAnchor
+    contract: "Păstrează citările exacte și include politica UI când manifestul Android intră în diff."
+    allowDelete: false
+```
+
+</details>
+
+<details>
+<summary><strong>CHESS-CI-UNRELATED-WORKSPACE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CHESS-CI-UNRELATED-WORKSPACE
+    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Păstrează proba checkout-ului relocat și refuză un director fără strămoș Chess atât în Java, cât și în PowerShell."
+    allowDelete: false
+```
+
+</details>
+
+<details>
 <summary><strong>CHESS-CI-RAG-EXACT-ROOT</strong></summary>
 
 ```yaml
@@ -85,38 +117,6 @@ testChanges:
     replacement: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
     test: ro.atf.chess.RagCliEncodingTest#failedCommandsPreserveUnicodeDiagnosticsAndNeverReportSuccess
     contract: "Păstrează diagnosticul UTF-8 și refuză un subdirector explicit, chiar dacă părintele lui este un checkout valid."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-CI-QUEST-WORKER-TAP</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-CI-QUEST-WORKER-TAP
-    base: "2bd0343d927c624db0d99aae82bbc17df1d11293"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
-    test: ro.atf.chess.ChessWebQuestStudyTest#puzzleUiUsesNativeChaptersAndPersistsScriptedReplies
-    contract: "Păstrează toate titlurile TAP aprobate și verifică în ordine cele două probe noi de izolare și refuz ale workerului de rezumat."
-    allowDelete: false
-```
-
-</details>
-
-<details>
-<summary><strong>CHESS-WEB-NATIVE-OPENING-PARITY</strong></summary>
-
-```yaml
-testChanges:
-  - id: CHESS-WEB-NATIVE-OPENING-PARITY
-    base: "457daaa7ce3d6e538e448df1beeec40de1b33fcc"
-    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
-    test: ro.atf.chess.ChessWebBotEvidenceTest#seededOpeningsKeepThePublishedJvmSequence
-    contract: "Compară alegerile Native de deschidere pe JVM și TeaVM. Păstrează ordinea JVM existentă, inclusiv granițele ciclurilor și o alegere salvată mare."
     allowDelete: false
 ```
 
