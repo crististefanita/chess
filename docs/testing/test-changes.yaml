@@ -4306,3 +4306,11 @@ testChanges:
     test: ro.atf.chess.StockfishReviewPersistenceComponentTest#invalidJournalWritePreservesTheAcceptedJournal
     contract: "Reject a Stockfish journal with a missing digest before any transaction, preserve the accepted bytes and reopen the same review without new searches."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY
+    base: "8785b32237f3bda0c4f3358aaf10f39ee218d7c0"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
+    contract: "Keep a legacy game resumable without a match ID and cancel Stockfish journal access before any progress, search or storage transaction."
+    allowDelete: false
