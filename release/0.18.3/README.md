@@ -12,4 +12,4 @@
 
 [Contractul Stockfish](../../web/stockfish.md)
 
-[Dosarul de calificare și livrare](reports/README.md) · [Ediția de comparație 0.18.2](../0.18.2/README.md)
+[Dosarul de calificare și livrare](reports/README.md) · [Ediția de comparație 0.18.2](https://github.com/crististefanita/chess/blob/9c5121e0e6892c1b2fab8206a28980c792cf903f/release/0.18.2/README.md)

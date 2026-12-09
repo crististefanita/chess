@@ -10,8 +10,8 @@ Catalogul indică ediția disponibilă și locul unde pot fi verificate dovezile
 
 | Rol | Versiune | Dovezi |
 |---|---|---|
-| Curentă | 0.18.3 | [Schimbări și descărcare](0.18.3/README.md) · [Extent și recepții originale](0.18.3/reports/README.md) |
-| Precedentă | 0.18.2 | [Ediția de comparație](0.18.2/README.md) |
+| Curentă | 0.18.4 | [Schimbări și descărcare](0.18.4/README.md) · [Extent și recepții originale](0.18.4/reports/README.md) |
+| Precedentă | 0.18.3 | [Ediția de comparație](0.18.3/README.md) |
 
 ## Dovezi și arhivare
 
@@ -27,4 +27,4 @@ Calificați candidatul și publicați asset-ul înainte de a actualiza
 `currentVersion` și linkurile din README. Proba din README-ul publicat
 închide procesul. [Ordinea operațiilor](../docs/release/README.md#calificare-și-publicare)
 
-[Procesul de release](../docs/release/README.md) · [Rapoartele ediției de comparație](0.18.2/reports/README.md)
+[Procesul de release](../docs/release/README.md) · [Rapoartele ediției de comparație](0.18.3/reports/README.md)

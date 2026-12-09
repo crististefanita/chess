@@ -1,0 +1,204 @@
+ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.
+DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documentație bilingvă).
+  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.
+COVERED | .github/workflows/chess-components.yml
+COVERED | README.md
+COVERED | android/app/README.md
+COVERED | android/app/build.gradle
+COVERED | atf-tests/pom.xml
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebBotPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java
+COVERED | atf-tests/test-matrix.md
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningRepertoire.java
+COVERED | docs/feedback/README.md
+COVERED | docs/feedback/stockfish-web.md
+COVERED | docs/governance/ATF_Test_Changes_Baseline.md
+COVERED | docs/governance/README.md
+COVERED | docs/release/README.md
+COVERED | docs/testing/README.md
+COVERED | docs/testing/documentation-lifecycle.md
+COVERED | docs/testing/test-changes.yaml
+COVERED | pom.xml
+COVERED | release-tools/README.md
+COVERED | release-tools/pom.xml
+COVERED | release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java
+COVERED | release/0.18.1/README.md
+COVERED | release/0.18.1/reports/README.md
+COVERED | release/0.18.1/reports/analysis-compact-execution.json
+COVERED | release/0.18.1/reports/android-analysis-compact.html
+COVERED | release/0.18.1/reports/android-game-review.html
+COVERED | release/0.18.1/reports/android/analysis-tool-source.json
+COVERED | release/0.18.1/reports/build-artifact.json
+COVERED | release/0.18.1/reports/component-receipts.zip
+COVERED | release/0.18.1/reports/distribution-verification.json
+COVERED | release/0.18.1/reports/game-review-execution.json
+COVERED | release/0.18.1/reports/github-release.json
+COVERED | release/0.18.1/reports/governance-execution.json
+COVERED | release/0.18.1/reports/governance.html
+COVERED | release/0.18.1/reports/governance.html.proof.html
+COVERED | release/0.18.1/reports/governance/promotion-regression.html
+COVERED | release/0.18.1/reports/native-receipts.zip
+COVERED | release/0.18.1/reports/public-download.json
+COVERED | release/0.18.1/reports/publication-governance-en.html
+COVERED | release/0.18.1/reports/publication-governance-en.html.proof.html
+COVERED | release/0.18.1/reports/publication-governance-execution.json
+COVERED | release/0.18.1/reports/publication-governance-ro.html
+COVERED | release/0.18.1/reports/publication-governance-ro.html.proof.html
+COVERED | release/0.18.1/reports/publication/browser-audit.html
+COVERED | release/0.18.1/reports/publication/browser-download.json
+COVERED | release/0.18.1/reports/publication/retention.json
+COVERED | release/0.18.1/reports/qualification-gate.txt
+COVERED | release/0.18.1/reports/qualification.json
+COVERED | release/0.18.1/reports/rag.txt
+COVERED | release/0.18.1/reports/receipt-archives.json
+COVERED | release/0.18.1/reports/replay-compact-execution.json
+COVERED | release/0.18.1/reports/signed-review-execution.json
+COVERED | release/0.18.1/reports/signed-review.html
+COVERED | release/0.18.1/reports/source-continuity.json
+COVERED | release/0.18.1/reports/web-compact.html
+COVERED | release/0.18.1/reports/web-receipts.zip
+COVERED | release/0.18.1/reports/web/served-web.html
+COVERED | release/0.18.1/reports/web/served-web.json
+COVERED | release/0.18.1/reports/web/web-profile.json
+COVERED | release/0.18.1/reports/web/web-request-governance.html
+COVERED | release/0.18.1/reports/web/web-source-equivalence.json
+COVERED | release/0.18.2/README.md
+COVERED | release/0.18.3/README.md
+COVERED | release/0.18.3/reports/README.md
+COVERED | release/0.18.3/reports/android-game-review.html
+COVERED | release/0.18.3/reports/android/apksigner.txt
+COVERED | release/0.18.3/reports/android/lint.html
+COVERED | release/0.18.3/reports/android/signing-continuity.json
+COVERED | release/0.18.3/reports/android/transition-settings.txt
+COVERED | release/0.18.3/reports/build-artifact.json
+COVERED | release/0.18.3/reports/component-receipts.zip
+COVERED | release/0.18.3/reports/components.html
+COVERED | release/0.18.3/reports/distribution-verification.json
+COVERED | release/0.18.3/reports/game-review-execution.json
+COVERED | release/0.18.3/reports/github-release.json
+COVERED | release/0.18.3/reports/governance/component-execution.json
+COVERED | release/0.18.3/reports/governance/documentation-pair.txt
+COVERED | release/0.18.3/reports/governance/preflight-receipts.zip
+COVERED | release/0.18.3/reports/governance/preflight.txt
+COVERED | release/0.18.3/reports/governance/rag-candidate.json
+COVERED | release/0.18.3/reports/governance/rag-evidence.txt
+COVERED | release/0.18.3/reports/governance/rag-plan.yaml
+COVERED | release/0.18.3/reports/governance/rag-receipts.zip
+COVERED | release/0.18.3/reports/governance/test-changes-proof.html
+COVERED | release/0.18.3/reports/governance/test-changes.html
+COVERED | release/0.18.3/reports/native-receipts.zip
+COVERED | release/0.18.3/reports/public-download.json
+COVERED | release/0.18.3/reports/publication/readme-routes.json
+COVERED | release/0.18.3/reports/qualification-gate.txt
+COVERED | release/0.18.3/reports/qualification.json
+COVERED | release/0.18.3/reports/rag.txt
+COVERED | release/0.18.3/reports/receipt-archives.json
+COVERED | release/0.18.4/README.md
+COVERED | release/README.md
+COVERED | release/index.json
+COVERED | web/src/main/web/game-review.mjs
+COVERED | web/stockfish.md
+COVERED | web/tests/README.md
+COVERED | web/tests/match/analysis/stockfish-match-reference.mjs
+COVERED | web/tests/publication/browser-game-review.mjs
+COVERED | web/tests/publication/stockfish-review-reference.mjs
+COVERED | web/tests/study/lessons/study-quests.test.mjs
+NEEDS_REVIEW | docs/testing/android/README.md
+NEEDS_REVIEW | docs/testing/android/android-replay.md
+NEEDS_REVIEW | docs/testing/android/apk-review.md
+NEEDS_REVIEW | docs/testing/android/progress-upgrade.md
+NEEDS_REVIEW | docs/testing/android/sanity.md
+NEEDS_REVIEW | docs/testing/android/ui-promotion.md
+NEEDS_REVIEW | web/README.md
+NEEDS_REVIEW | web/game-review.md
+NEEDS_REVIEW | web/games.md
+NEEDS_REVIEW | web/parity.md
+NEEDS_REVIEW | web/src/main/web/study-quests.mjs
+NEEDS_REVIEW | web/study.md
+NEEDS_REVIEW | web/verification.md
+release-tools/README.md:41 ## Build and commands
+  SHA-256 1ab59cb2e7b2b55e7bf4cd797a8ae79d006e8198272c475f955526d5313f5e82
+  Verify RagCliEncodingTest: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives
+web/tests/README.md:7 ### Functional packages
+  SHA-256 ce33c4f650216716e2e7cdc524554ea3d0bbd2af7b83f029c374368f762e3674
+  Verify WebTestPackagesGovernanceTest checks ownership and executable Node paths
+docs/testing/documentation-lifecycle.md:50 ## Hard and RAG authority
+  SHA-256 9480a5a02bab99c4bd61a33b88dbf0835bfbc84b0d217630e9ace097dfcfac52
+  Verify RagRouteCatalogTest, DocumentationPairGovernanceTest and RagCliEncodingTest
+docs/testing/README.md:86 ### Menu and hint parity
+  SHA-256 96a733989c39f034d840524f8d0284743e53395236674775cc887f8ed969d586
+  Verify ChessWebShellTest, ChessWebOptionsMenuTest and MCP compact RO/EN at 130%
+web/stockfish.md:136 ## Verification
+  SHA-256 bff5c2d46efd054f4e9e03a1aa694d02fb6386527e6d6858ed45adf0dcf6728a
+  Verify ChessWebStockfishTransportTest, node --test web/tests/stockfish/stockfish*.test.mjs with the pinned WASM, and a separate Browser MCP rendered check
+docs/testing/README.md:50 ## Engine and projection
+  SHA-256 96a733989c39f034d840524f8d0284743e53395236674775cc887f8ed969d586
+  Verify ChessComponentTest and QuestCatalogTest
+docs/testing/README.md:202 ## Android Sanity
+  SHA-256 96a733989c39f034d840524f8d0284743e53395236674775cc887f8ed969d586
+  Verify BoardSanity
+docs/testing/README.md:148 ## Test changes against a Git baseline
+  SHA-256 96a733989c39f034d840524f8d0284743e53395236674775cc887f8ed969d586
+  Verify TestChangeReview with the explicit Git baseline and ReleaseGate preflight
+docs/testing/android/ui-promotion.md:7 ## Scope policy
+  SHA-256 0f483e9216476090fe30caf4365c2fba05811d00ca0aa5aab3d1496b0a784a9c
+  Verify UiPromotionGateTest: reviewed diff, missing scopes, foreign phases and no-UI control
+docs/testing/README.md:138 ## JVM suites
+  SHA-256 96a733989c39f034d840524f8d0284743e53395236674775cc887f8ed969d586
+  Verify ChessJvmSuite and ChessGovernanceSuite
+docs/release/README.md:200 ## Strict Exception for Installing the Exact APK
+  SHA-256 fce6c0689e68c0cec42522d3efa2b5dbdf2133346ead7f70292eb1665117ff94
+  Verify ReleaseGovernanceTest with negative cases for commit, hash, authorization, and Extent
+docs/release/README.md:200 ## Strict Exception for Installing the Exact APK
+  SHA-256 fce6c0689e68c0cec42522d3efa2b5dbdf2133346ead7f70292eb1665117ff94
+  Verify DocumentationGovernanceTest and ReleaseGovernanceTest
+docs/testing/README.md:152 ## Extent Reporting
+  SHA-256 96a733989c39f034d840524f8d0284743e53395236674775cc887f8ed969d586
+  Verify ExtentGovernanceTest
+docs/governance/README.md:49 ## Documentation Checks
+  SHA-256 bab8375364b84b07cc45c9b4f0419abe6a7de90cd7e0dd417506f910854e47e6
+  Verify DiagramLegendContractTest, MarkdownDiagramGovernanceTest, DocumentationRoutingTest and DocumentationGovernanceTest
+docs/testing/documentation-lifecycle.md:42 ## Feedback lifecycle
+  SHA-256 9480a5a02bab99c4bd61a33b88dbf0835bfbc84b0d217630e9ace097dfcfac52
+  Verify FeedbackLifecycleTest, DocumentationGovernanceTest and DocumentationPairGovernanceTest
+docs/feedback/README.md:1 # Feedback · Chess Lab
+  SHA-256 bdaa72c78621ddbde7c067d70b1b530869ee80630f6684df4b616c41dddd88c8
+  Verify DocumentationGovernanceTest and review of open criteria
+docs/release/README.md:117 ## Local published release
+  SHA-256 fce6c0689e68c0cec42522d3efa2b5dbdf2133346ead7f70292eb1665117ff94
+  Verify PublishedReleaseArchiveTest and PublishedReleaseArchive verify. Close delivery with ReleaseGate local-delivery on C:\work\1\atf_j7\release.
+docs/release/README.md:91 ## Report layout
+  SHA-256 fce6c0689e68c0cec42522d3efa2b5dbdf2133346ead7f70292eb1665117ff94
+  Verify the retained report indexes, receipt ZIPs and Extent with ReleaseDossierTest and ReleaseGate report-dossier
+release-tools/README.md:13 ## Responsibilities
+  SHA-256 1ab59cb2e7b2b55e7bf4cd797a8ae79d006e8198272c475f955526d5313f5e82
+  Verify ReleaseModuleLayoutTest and module JAR packaging
+docs/release/README.md:46 ## Qualification and Publication
+  SHA-256 fce6c0689e68c0cec42522d3efa2b5dbdf2133346ead7f70292eb1665117ff94
+  Verify DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest
+1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
+3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
+4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
+5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
+7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
+8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
+9. Sync the published edition to the `release/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
