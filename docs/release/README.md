@@ -55,7 +55,7 @@ Read the current version from `origin/main`. Prepare the candidate in a clean ex
 6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
 7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
 8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
-9. Sync the published edition to `C:\work\1\atf_j7\release` and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
+9. Sync the published edition to the `release/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -121,9 +121,9 @@ Pin the published Git commit and the qualified APK producer separately. The [syn
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Deliver the published edition to ATF-J7
-    accDescr: The released source and verified APK supply the ATF-J7 projection. Verify that same destination and retain its receipt.
-    Source["Published Git"] -->|syncs| Target["ATF-J7"]
+    accTitle: Deliver the published edition to the local checkout
+    accDescr: The released source and verified APK form the local copy of the release. Verify that same destination and retain its receipt.
+    Source["Published Git"] -->|syncs| Target["Local checkout"]
     Target -->|verifies| Receipt["Receipt"]
 ```
 
@@ -142,21 +142,23 @@ flowchart LR
 
 </details>
 
-- Deliver the published edition to `C:\work\1\atf_j7\release`. Use `C:\work\2\sah` for preparation and verification. A successful staging check there still needs a `ReleaseGate local-delivery` receipt for the ATF-J7 destination.
+- Deliver the published edition to `release/` in the synchronization checkout. Use the study directory for staging and keep the `ReleaseGate local-delivery` receipt for the delivery destination.
 - Stage outside both checkouts. Preserve the previous projection for recovery and record the absolute destination and the gate output with the RAG evidence.
 - The local `PUBLISHED_RELEASE_CHECKOUT` index contains the current edition, exact APK, Extent, receipts and edition README. The tracked catalog owns the previous comparison edition.
 - Run `ReleaseGate local-delivery` to check every delivered file. `local-sync.yaml` binds the publication commit, qualified producer and inventory. Keep the local APK and receipt outside Git. Repeating an identical delivery returns `UNCHANGED`.
 
 <details>
-<summary><strong>Sync the published release to ATF-J7</strong></summary>
+<summary><strong>Sync the published release to the local checkout</strong></summary>
+
+Set `$syncCheckout` to the root of the synchronization checkout and `$studyRoot` to the external study directory.
 
 ```powershell
 $releaseRemote = 'https://github.com/crististefanita/chess.git'
 git fetch --tags $releaseRemote refs/heads/main_RO
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $publication = (git rev-parse FETCH_HEAD).Trim()
-$destination = 'C:\work\1\atf_j7\release'
-$work = 'C:\work\2\sah\verification\delivery-j7'
+$destination = Join-Path $syncCheckout 'release'
+$work = Join-Path $studyRoot 'release-delivery'
 New-Item -ItemType Directory -Force $work | Out-Null
 ./release-tools/scripts/sync-published-release.ps1 -PublicationCommit $publication -Destination $destination `
   -WorkRoot $work -Apk $verifiedApk -Classpath $releaseClasspath
@@ -267,11 +269,13 @@ For private access, read the English README with an authenticated account, match
 <details>
 <summary><strong>Verify the authenticated download</strong></summary>
 
+Set `$version` and `$candidateCommit` to the candidate version and commit. Supply the qualified APK as `$qualifiedApk`, the schema 1 promotion YAML as `$promotionRequest` and a new external output directory as `$downloadEvidence`.
+
 ```powershell
 ./release-tools/scripts/verify-authenticated-download.ps1 -Repository crististefanita/chess `
-  -Version <version> -CandidateCommit <sha> -QualifiedApk <qualified-apk> `
-  -PromotionRequest <schema-1-promotion-yaml> `
-  -OutputDirectory <new-external-study-directory>
+  -Version $version -CandidateCommit $candidateCommit -QualifiedApk $qualifiedApk `
+  -PromotionRequest $promotionRequest `
+  -OutputDirectory $downloadEvidence
 ```
 
 </details>

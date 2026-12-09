@@ -33,6 +33,12 @@ flowchart LR
 
 </details>
 
+## Working copies and synchronization
+
+1. Identify the integration branch and base commit for each edition. Reserve the synchronization checkout for reconciliation and use a dedicated copy for each parallel change and its checks.
+2. Compare claims with the source in the reviewed copy. Give each run its own build, Maven and evidence directories. The publication catalog identifies the APK by commit and digest. Record the version or state of the working copy separately.
+3. Review the diff against the recorded base and verify the EN/RO pair before synchronization. Carry over the reviewed files and retain historical receipts with their original runs. [Edition checks](../release/README.md#bilingual-documentation)
+
 ## Feedback lifecycle
 
 1. Compare the live source, the owner test and the technical guide.

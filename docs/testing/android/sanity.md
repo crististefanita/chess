@@ -8,6 +8,27 @@ Select the smallest native phase that answers the change. The instrumentation ow
 
 Use an emulator for observations that require Android. Start from a dedicated checkout below `TEMP`. The launcher requires PowerShell 7, ADB, a serial and the shared lease file. Install SDK Platform 36 and prepare the matching APK and instrumentation APK before selecting a phase.
 
+<details>
+<summary><strong>Check the ADB server, boot and API level</strong></summary>
+
+Before building, check the device through the same ADB server the runner will use. Use its `-AdbHost` and `-AdbPort` values, which default to `localhost` and `5037`. Require the `device` state, completed boot (`1`) and an API level at least as high as `minSdk` in [Gradle](../../../android/app/build.gradle).
+
+<!-- chess-pair: example -->
+```powershell
+$adbHost = 'localhost'
+$adbPort = 5037
+$adbServer = @('-H', $adbHost, '-P', "$adbPort")
+& $adb @adbServer devices -l
+& $adb @adbServer -s $serial get-state
+& $adb @adbServer -s $serial shell getprop sys.boot_completed
+& $adb @adbServer -s $serial shell getprop ro.build.version.sdk
+```
+
+These commands read device state. Instrumentation, receipts and captures establish the sanity result.
+
+</details>
+
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
@@ -53,7 +74,7 @@ flowchart LR
 <details>
 <summary><strong>Build the APKs and run on the reserved device</strong></summary>
 
-Run the development example or the signed example from the TMP checkout. Supply `$adb`, `$serial` and `$leaseFile` for the reserved device. Load the signing configuration before building the signed variant. [Signing and qualification](../../release/README.md#qualification-and-publication)
+Use the same `$adbHost` and `$adbPort` values as in the ADB check above. Run the development example or the signed example from the TMP checkout. Supply `$adb`, `$serial` and `$leaseFile` for the reserved device. Load the signing configuration before building the signed variant. [Signing and qualification](../../release/README.md#qualification-and-publication)
 
 <!-- chess-pair: example -->
 ```powershell
@@ -62,7 +83,7 @@ try {
     .\gradlew.bat :app:assembleSanity :app:assembleSanityAndroidTest
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 } finally { Pop-Location }
-./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -AnalysisOnly
+./scripts/run-android-sanity.ps1 -Adb $adb -AdbHost $adbHost -AdbPort $adbPort -Serial $serial -LeaseFile $leaseFile -AnalysisOnly
 ```
 
 <!-- chess-pair: example -->
@@ -73,7 +94,7 @@ try {
     .\gradlew.bat -Pj7Distribution :app:assembleRelease :app:assembleReleaseAndroidTest
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 } finally { Pop-Location }
-./scripts/run-android-sanity.ps1 -Adb $adb -Serial $serial -LeaseFile $leaseFile -Distribution -SourceCommit $sourceCommit
+./scripts/run-android-sanity.ps1 -Adb $adb -AdbHost $adbHost -AdbPort $adbPort -Serial $serial -LeaseFile $leaseFile -Distribution -SourceCommit $sourceCommit
 ```
 
 The launcher refuses a pre-existing distribution installation. For source compatibility, run `gradlew.bat :app:lintDebug` from `android` separately. The app supports API 26 and later. The game and lessons use system navigation on API 26–32 and the platform callback from API 33.

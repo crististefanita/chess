@@ -37,7 +37,7 @@ flowchart LR
 - **Module README.** Give each Maven or Gradle module and each maintained source area a local, case-sensitive `README.md`. Describe ownership, the build or source entry point and the behavior checks. Link directly from the owner map.
 - **Testing and feedback.** Put level selection and acceptance boundaries in the strategy. Keep commands, prerequisites and expected evidence with their owner. Record each open finding with priority, owner, evidence and closure criteria, then move the confirmed rule to its guide and remove the closed item. [Testing strategy](../testing/README.md)
 - **Groups and links.** Each group in `docs/` has an index and at most eight immediate navigation entries. Count the Markdown files, including the index, and child groups that contain guides. Use relative targets, validate anchors after moves and use parameters for local paths.
-- **Identity and evidence.** Use `chess` for current routes and Chess Lab for the app. Preserve signing and protocol identifiers and original receipts. Stage builds and measurements in an external work directory under `C:\work\sah` and retain promoted evidence with its edition. Pin historical links to the commit that contains the evidence.
+- **Identity and evidence.** Use `chess` for current routes and Chess Lab for the app. Preserve signing and protocol identifiers and original receipts. Stage builds and measurements in an external work directory in a dedicated study directory and retain promoted evidence with its edition. Pin historical links to the commit that contains the evidence.
 
 **Format for scanning**
 
@@ -107,3 +107,8 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsu
 ## Self-contained project documentation
 
 Keep Chess behavior, commands, selectors and evidence routes in Chess. Use ATF J0 for the contracts and provenance of shared ATF libraries, and upstream references for the dependencies or specifications they own. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
+
+### ATF practices and Chess checks
+
+- J0 owns the shared documentation and test-level practices in `README_Atf_DocumentationBestPractices.md` and `ATF_TestingStrategy.md`. J1 provides an example of their adoption by a consumer project.
+- Chess checks the selected JAR/POM pair, calls to shared mechanisms and its own assertions. Compare each product claim with the source and the evidence at the level that observes the behavior. [Governance Kit](../../lib/README.Governance.md) · [Chess testing strategy](../testing/README.md)
