@@ -4298,3 +4298,11 @@ testChanges:
     test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aStaleWorkerCannotReadOrOverwriteTheJournalAfterTheSameGameChanges
     contract: "Cancel stale journal access after the same game is shortened or branched and preserve the bytes used by its current checkpoint."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-INVALID-JOURNAL-WRITE
+    base: "0ceb18b7138b60e59b32e83787c38dd8b4726e27"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#invalidJournalWritePreservesTheAcceptedJournal
+    contract: "Reject a Stockfish journal with a missing digest before any transaction, preserve the accepted bytes and reopen the same review without new searches."
+    allowDelete: false
