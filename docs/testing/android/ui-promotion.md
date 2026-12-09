@@ -171,8 +171,39 @@ Publicarea repetă aceleași verificări de admitere. Adaptorul de descărcare a
 
 ## Ordinea observațiilor native
 
-Pregătirea compactă înregistrează geometria înaintea indiciului istoric; restaurarea înregistrează geometria înaintea scorului localizat. Admiterea păstrează fiecare rând original numerotat în ordinea observată, inclusiv valoarea așteptată, valoarea efectivă și verdictul. Rândurile cu etape schimbate eșuează chiar după recalcularea amprentei și republicare. O recepție simulată generată numai din etichetele admiterii nu poate arăta o nealiniere cu producătorul nativ; confruntați recepția Android originală înaintea publicării.
+Fazele compacte ale partidei emit observații numerotate. Publicatorul le leagă de recepția originală, iar poarta le verifică în ordine.
 
-Pentru sanity prin atingere, folosiți View-ul vizibil al activității curente ca să deschideți opțiunile după tranziția dintre activități. Cache-ul rădăcinii de accesibilitate pe API 28 poate fi gol la tranziție. O atingere reușită nu demonstrează activarea sau vorbirea TalkBack. Păstrați separat acele probe de acceptare.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Păstrarea ordinii observațiilor Android compacte
+    accDescr: Pregătirea măsoară geometria înaintea indiciului istoric. Restaurarea o măsoară înaintea scorului localizat. Admiterea verifică ambele secvențe originale.
+    Prepare["Pregătire"] -->|măsoară| History["Geometrie istoric"]
+    History -->|apoi verifică| Hint["Indiciu istoric"]
+    Restore["Restaurare"] -->|măsoară| Live["Geometrie live"]
+    Live -->|apoi verifică| Score["Scor localizat"]
+    Hint -->|recepție| Gate["Admitere"]
+    Score -->|recepție| Gate
+```
 
-Cititorul reconciliază și spațierea nesemnificativă din listele JSON scalare cu previzualizarea compactă ATF. Valorile schimbate și spațierea modificată în text liber rămân respinse; recepțiile originale nu sunt rescrise.
+<details>
+<summary><strong>Legendă — rânduri originale și admitere independentă</strong></summary>
+
+- Pregătirea deschide tabla la poziția istorică și verifică indiciul pentru acea poziție. Restaurarea redeschide poziția live salvată, cu indiciul ascuns. Schema arată ordinea relativă a unor verificări din fiecare fază completă.
+- Admiterea compară, în ordine, eticheta, valoarea așteptată, valoarea observată și verdictul. Testul de regresie schimbă ordinea rândurilor și republică amprente coerente pentru a verifica respingerea. Compară cu o recepție emisă de instrumentare pentru a detecta diferențele față de un fixture sintetic de admitere.
+
+</details>
+
+<details>
+<summary><strong>Referințe — producător, publicator și cazuri de respingere</strong></summary>
+
+- [BoardSanity.java](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [UiPromotionEvidence.java](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [UiPromotionGateTest.java](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+
+</details>
+
+| Limita observației | Dovada de păstrat |
+| --- | --- |
+| Atingere după tranziția între activități | Deschide opțiunile prin View-ul vizibil din activitatea curentă. Cache-ul rădăcinii de accesibilitate pe API 28 poate fi gol la tranziție. [Sanity nativ](sanity.md#sanity-android) |
+| Focus de accesibilitate și vorbire | Folosește probele TalkBack separate pentru a observa focusul prin gesturi sau mesajele trimise sintetizatorului. [Dovezi TalkBack](sanity.md#proba-talkback) |
+| Liste de scalari JSON în Extent | Cititorul acceptă spațierea nesemnificativă din previzualizarea compactă. Valorile schimbate și modificările textului liber eșuează. Păstrează recepțiile originale. |

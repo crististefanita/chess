@@ -6,9 +6,47 @@ Progresul urmează ID-urile capitolelor și problemelor când se schimbă catalo
 
 ## Alegerea componentei
 
-- `QuestStoreTest#trainingExpansionRestoresAnExistingCursorAndAwardById` verifică ID-ul memorat, marcajul și punctele după extinderea catalogului.
-- `QuestStoreTest#restoresLegacyPliesAndMigratesOnlyTheSelectedQuest` verifică migrarea checkpointului și păstrarea înregistrărilor vecine.
-- `QuestStoreTest#aRejectedFinishDoesNotPublishPartialProgressOrRewards` verifică refuzul scrierii. `QuestStoreTest#intermezzoKeepsItsCursorAndOnlyAwardsTheFirstCompletion` verifică punctajul la repetarea problemei. [Testele de stocare](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+Caută ID-ul salvat în catalogul candidat înainte să compari rangul afișat.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Selectarea problemei salvate într-un catalog schimbat
+    accDescr: Păstrează ID-ul existent, alege prima intrare pentru un profil nou sau caută prima problemă nerezolvată în capitolul păstrat.
+    Profile["Profil salvat"] -->|citește selecția| State{"ID salvat?"}
+    State -->|lipsește| First["Prima intrare"]
+    State -->|încă există| Existing["Aceeași problemă"]
+    State -->|retras| Order["Capitol sau ordine"]
+    Order -->|caută în ordine| Fallback["Problemă de rezervă"]
+```
+
+<details>
+<summary><strong>Legendă — identitate stabilă, ordinea de rezervă și progres</strong></summary>
+
+- ID-ul salvat, ID-urile rezolvate și punctele se citesc separat de ordinea de afișare din candidat. O problemă păstrată își reține checkpointul după ID chiar dacă o intrare nouă îi schimbă rangul.
+- Pentru un ID retras, caută în capitolul lui dacă mai conține intrări. Altfel, folosește ordinea primită. Alege prima problemă nerezolvată sau, dacă toate sunt rezolvate, prima intrare din acea selecție.
+- Fără ID memorat, selecția pornește de la prima intrare. Componentele exercită stocarea prin preferințe și fixture-uri. Proba semnată de mai jos observă persistența între două APK-uri.
+
+</details>
+
+<details>
+<summary><strong>Referințe — selecție, stocare și cazuri de regresie</strong></summary>
+
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- **ID păstrat la extinderea catalogului** · `trainingExpansionRestoresAnExistingCursorAndAwardById`
+- **ID salvat retras** · `aRetiredTrainingIdFallsBackInsideItsChapter`
+- **Checkpoint vechi** · `restoresLegacyPliesAndMigratesOnlyTheSelectedQuest`
+- **Scriere refuzată sau soluție repetată** · `aRejectedFinishDoesNotPublishPartialProgressOrRewards` · `intermezzoKeepsItsCursorAndOnlyAwardsTheFirstCompletion`
+
+</details>
+
+| Caz | Observație așteptată |
+| --- | --- |
+| ID păstrat la extinderea catalogului | Marcajul și punctele rămân la același ID chiar dacă se schimbă rangul. |
+| ID salvat retras | Prima problemă nerezolvată se caută în același capitol dacă acesta mai există. |
+| Checkpoint vechi | Migrarea actualizează checkpointul selectat și păstrează înregistrările vecine. |
+| Scriere refuzată sau soluție repetată | Scrierea refuzată nu publică progres sau puncte parțiale. Repetarea păstrează cursorul și acordă punctele o singură dată. |
 
 ## Proba de upgrade semnat
 
@@ -36,7 +74,7 @@ sequenceDiagram
 
 - **Instalare.** Verificați codul versiunii candidate, timpul inițial de instalare și PID-urile distincte. Repornirea aceluiași APK măsoară recuperarea procesului. Instalarea curată măsoară inițializarea.
 - **Înainte și după.** Comparați ID-urile curente și rezolvate, pozițiile în YAML, punctele, seria, încercarea asistată, cursorul și apărarea în așteptare. Includeți un capitol complet dacă se schimbă catalogul. Verificați **Următoarea** după restaurare.
-- **Catalog schimbat.** Un ID existent își păstrează cursorul chiar dacă se schimbă rangul. Dacă ID-ul a dispărut, stocarea preferă capitolul lui când acesta mai există și alege prima problemă nerezolvată din ordinea selectată sau prima intrare dacă toate sunt rezolvate. Fără ID salvat, pornește de la prima intrare.
+- **Verificarea catalogului.** Notează rangul candidatului pentru ID-ul restaurat și compară poziția selectată cu intrarea din YAML.
 - **Dovezi.** Păstrați observațiile originale cu identitățile APK-ului și ale proceselor. Instalarea peste versiunea semnată, cu restaurare observată, îndeplinește [criteriul din feedback](../../feedback/README.md#priorități-de-verificare-a-produsului).
 
 </details>

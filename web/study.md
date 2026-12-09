@@ -142,15 +142,42 @@ Tabla de analiză este reperul. `board-layout.css` păstrează într-un singur l
 
 ## Explicațiile și progresul la actualizare
 
-**Tactică**, **Antrenament tactic** și **Mutarea intermediară** folosesc `QuestPayoff`. Redarea arată mutarea, captura, bilanțul material și, când există, lecția sau apărarea. **Pericol** marchează câmpul verificat și anunță motivul separat. Săgețile de redare păstrează rezolvarea și punctajul.
+Fixture-ul de upgrade preia două probleme rezolvate și o poziție neîncheiată din Antrenament tactic, salvate de un pachet Pages publicat anterior.
 
-| Pas | Dovadă |
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Redeschiderea unui profil de Studiu în pachetul candidat
+    accDescr: Restaurează pozițiile rezolvate și pe cea neîncheiată, consultă explicația fără scriere și acordă o singură dată punctele problemei rămase.
+    Saved["Salvare anterioară"] -->|încarcă salvarea| Open["Restaurează după ID"]
+    Open -->|rezolvate| Replay["Redare fără scriere"]
+    Open -->|neîncheiată| Finish["Rezolvă problema"]
+    Finish -->|acordă o dată| Total["30 de puncte"]
+    Replay -->|păstrează datele| Open
+```
+
+<details>
+<summary><strong>Legendă — redare, exercițiu în curs și punctaj</strong></summary>
+
+- **Tactică**, **Antrenament tactic** și **Mutarea intermediară** folosesc `QuestPayoff` din catalog. Explicațiile arată mutarea, captura, bilanțul material și, când există, lecția sau apărarea. **Pericol** marchează câmpul verificat și anunță motivul separat.
+- Candidatul restaurează ID-ul, semimutarea și tabla salvate în Antrenament tactic, alături de cele două rezolvări și 20 de puncte. Tablele rezolvate își păstrează starea. Explicația păstrează datele salvate, iar redarea poate începe la cadrul final.
+- După rezolvarea exercițiului rămas, candidatul ajunge la trei rezolvări și 30 de puncte. Repetarea soluției aduce zero puncte.
+
+</details>
+
+<details>
+<summary><strong>Referințe — explicațiile din catalog și profilul exportat din Pages</strong></summary>
+
+- [QuestPayoff.java](../chess-core/src/main/java/ro/atf/chess/QuestPayoff.java) · [study-quests.mjs](src/main/web/study-quests.mjs)
+- [study-quests-worker.test.mjs](tests/study/lessons/study-quests-worker.test.mjs) · [material-progress-previous.json](tests/study/lessons/material-progress-previous.json)
+
+</details>
+
+| Probă | Limita observației |
 | --- | --- |
-| Pachet public | Rezolvă Tactică și Mutarea intermediară. Oprește Antrenamentul tactic după prima replică. |
-| Candidat la aceeași adresă | Reîncarcă și confirmă poziția exactă, cele două rezolvări și 20 de puncte. |
-| Rezolvare după actualizare | Continuă problema rămasă și confirmă totalul de 30. |
-
-`material-progress-previous.json` păstrează salvarea din pachetul Pages anterior, cu revizia sursă și pozițiile de control.
+| Fixture în pachetul TeaVM | Redă salvarea prin intrarea compilată `studyCommand`. Verifică ID-ul, poziția, starea de rezolvare și punctajul. |
+| Upgrade în browser | Păstrează aceeași origine când schimbi pachetul servit. Reîncarcă profilul anterior și verifică în interfață aceleași poziții și totaluri. |
+| Upgrade Android semnat | Observă datele originale după instalarea peste versiunea anterioară, cu același ID de aplicație și același semnatar. [Upgrade-ul progresului Android](../docs/testing/android/progress-upgrade.md#proba-de-upgrade-semnat) |
 
 ## Verificarea studiului
 

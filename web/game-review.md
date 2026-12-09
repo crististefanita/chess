@@ -172,9 +172,38 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "
 
 ## Graficul analizei partidei
 
-Graficul afișează scorul albului, axa neutră și poziția selectată. Atingerea folosește același calcul ca APK-ul și selectează aceeași semimutare pe tablă, în listă și în marcaj. Tabla și comenzile rămân fixe, iar raportul se derulează separat. Piesele folosesc aceleași contururi Staunton. Partidele eligibile cu AI afișează estimarea Elo.
+O atingere selectează aceeași semimutare în grafic, pe tablă și în istoric. Redeschiderea unui raport arhivat restaurează semimutarea din marcaj.
 
-Fixture-ul de 185 de semimutări verifică atingerea la două lățimi, inclusiv la punctul 184, și păstrarea poziției după reload. Pentru destinația publică, publică în Extent cu `-Dchess.web.graph.public=true`. [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: De la atingerea graficului la poziția salvată
+    accDescr: Graficul comun mapează atingerea la o semimutare jucată. Starea aplicată actualizează cele trei vederi și marcajul arhivei.
+    Tap["Atingere în grafic"] -->|x și lățime| Map["Coordonate grafic"]
+    Map -->|rotunjește| Ply["Semimutare jucată"]
+    Ply -->|aplică selecția| View["Tablă și rând"]
+    Ply -->|salvează poziția| Bookmark["Marcaj în arhivă"]
+    Bookmark -->|redeschide| View
+```
+
+<details>
+<summary><strong>Legendă — aria graficului, mutarea și marcajul</strong></summary>
+
+- Interfața trimite distanța de la marginea graficului și lățimea măsurată în CSS. Calculul Java comun limitează selecția la aria dintre marginile interioare și rotunjește la semimutarea cea mai apropiată. În fixture-ul compact, lățimea integrală ar selecta 183 în loc de 184.
+- Starea aplicată mută marcajul graficului și afișează rândul selectat. Axa neutră și scorul din perspectiva Albului rămân aliniate cu graficul. Tabla și comenzile rămân fixe când raportul se derulează. Piesele păstrează contururile Staunton, iar partidele eligibile cu AI afișează estimarea Elo.
+- Marcajul arhivei reține semimutarea din ramura Istoric. Reîncărcarea restaurează tabla, marcajul graficului și rândul fără o nouă atingere.
+
+</details>
+
+<details>
+<summary><strong>Referințe — geometria comună și aserțiunile din browser</strong></summary>
+
+- [Review workspace](src/main/web/review-workspace.mjs) · [Review controller](src/main/web/game-review.mjs) · [GameReviewGraphLayout.java](../chess-core/src/main/java/ro/atf/chess/GameReviewGraphLayout.java)
+- [GameReviewGraphParityTest](../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java) · [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java)
+
+</details>
+
+Fixture-ul de 185 de semimutări verifică marginea stângă, mijlocul, semimutarea 184 la 390 × 844 și 1024 × 768, apoi reîncărcarea la dimensiunea compactă. Folosește `-Dchess.web.graph.public=true` pentru a valida o recepție a destinației publice. [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
 <details>
 <summary><strong>Fixture de partidă lungă și probă de browser</strong></summary>
@@ -251,9 +280,15 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewFocusPublication' "-Dchess.
 
 ## Cititorul de ecran în analiza partidei
 
-`ChessWebReviewAccessibilityTest` verifică textele EN/RO și traseele anunțurilor din [secțiunea despre tastatură](#tastatura-în-analiza-partidei).
+Alege proba după observația necesară.
 
-Proba Edge reia fixture-ul de tastatură și păstrează valorile și focusul din arborele de accesibilitate. Pentru destinația publică, folosește `-Dchess.web.accessibility.public=true`. Pentru validarea vorbirii, consemnează separat cititorul, limba și mesajele trimise efectiv sintetizatorului. [Strategia de testare](../docs/testing/README.md#proba-talkback)
+| Dovadă | Ce observă |
+| --- | --- |
+| Componente Node | Textele EN/RO și rutarea anunțurilor, inclusiv revenirea la mesajul de stare. [Contractul tastaturii](#tastatura-în-analiza-partidei) · [Publicatorul de componente](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java) |
+| Arborele de accesibilitate Edge | Cursorul păstrează același nod în focus și expune valoarea confirmată după Stânga și Dreapta. Rândul selectat și revenirea la **De ce?** păstrează focusul, iar schimbările de focus și de valoare evită un mesaj de stare duplicat. [Admiterea în Extent](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java) |
+| Cititor și sinteză vocală | Într-o probă separată, consemnează cititorul, limba și mesajele trimise sintetizatorului. [Proba Android TalkBack](../docs/testing/android/sanity.md#proba-talkback) |
+
+Pentru recepția destinației publice, folosește `-Dchess.web.accessibility.public=true`. Proba Edge reutilizează fixture-ul de tastatură.
 
 <details>
 <summary><strong>Rulează proba cu cititorul de ecran</strong></summary>
