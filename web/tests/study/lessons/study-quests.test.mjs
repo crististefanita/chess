@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
-import { createQuestController, createQuestStudy, questChapterLabels, questLessons, selectQuestSquare } from '../../../src/main/web/study-quests.mjs';
+import { createQuestController, createQuestStudy, questChapterLabels, questLessons, requestQuestSummary, selectQuestSquare } from '../../../src/main/web/study-quests.mjs';
 
 const initial = { type: 'puzzle', id: 'mate2-001', ply: 0, hint: 'NONE', legalMoves: ['h2h4'] };
 const pending = { ...initial, ply: 1, pending: true, legalMoves: [] };
@@ -33,6 +33,30 @@ function fixture(call) {
     });
     return { controller, data, storage, changes, errors, requests, callbacks };
 }
+
+test('The home summary owns a disposable worker and ignores an unrelated reply', async () => {
+    const worker = Object.assign(new EventTarget(), {
+        postMessage(message) { this.request = message; },
+        terminate() { this.closed = true; },
+    });
+    const fields = { feature: 'quests', action: 'summary', saved: 'saved-progress', value: '', index: 0, option: '', locale: 'ro' };
+    const pending = requestQuestSummary(() => worker, fields);
+    assert.deepEqual(worker.request, { ...fields, id: 'quest-summary', type: 'study' });
+    worker.dispatchEvent(new MessageEvent('message', { data: { id: 'other', study: {} } }));
+    assert.equal(worker.closed, undefined);
+    worker.dispatchEvent(new MessageEvent('message', { data: { id: 'quest-summary', study: { data: menu } } }));
+    assert.deepEqual(await pending, { data: menu });
+    assert.equal(worker.closed, true);
+});
+
+test('A failed summary releases its worker and preserves the error', async () => {
+    const worker = Object.assign(new EventTarget(), {
+        postMessage() { this.dispatchEvent(new MessageEvent('messageerror')); },
+        terminate() { this.closed = true; },
+    });
+    await assert.rejects(requestQuestSummary(() => worker, { feature: 'quests', action: 'summary' }), /Puzzle summary worker failed/);
+    assert.equal(worker.closed, true);
+});
 
 test('Web puzzle menu has the six APK chapters in native order in RO and EN', async () => {
     const base = new URL('../../../../android/app/src/main/res/', import.meta.url);

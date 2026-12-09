@@ -2,7 +2,7 @@ import { installChrome, compactAutomation, backLabel, matchBackPage } from './sc
 import { createReviewWorkspace, showReviewPiece } from './review-workspace.mjs';
 import { createHomeMenu, homeLabels, homeLocale, reloadProfileLanguage } from './home-menu.mjs';
 import { bindBoardSelection, boardPlacement, mountStudyArrow, studyMarkers, studySquareDescription } from './study-board.mjs';
-import { createQuestStudy } from './study-quests.mjs';
+import { createQuestStudy, requestQuestSummary } from './study-quests.mjs';
 import { createOpeningStudy } from './study-openings.mjs';
 import { createAnalysisStudy } from './study-analysis.mjs';
 import { matchAnalysisNavigation, pageBackVisible, routeForHash, routeHashes, watchRouteHistory, writeModeHash } from './study-navigation.mjs';
@@ -223,8 +223,11 @@ const studyPanels = Object.fromEntries(Object.entries(studyRoutes).map(([route, 
     return [route, create({
         root, locale, home: leaveStudy, board: createStudyBoard,
         openReview: openStudyReview, continueGame: continueStudyGame, captureArtwork: () => pieceArtwork,
-        call: async (action, { value = '', index = 0, saved = '', option = '' } = {}) =>
-            (await call('study', { feature: route, action, value, index, saved, option, locale })).study,
+        call: async (action, { value = '', index = 0, saved = '', option = '' } = {}) => {
+            const request = { feature: route, action, value, index, saved, option, locale };
+            if (route === 'quests' && action === 'summary') return requestQuestSummary(createEngineWorker, request);
+            return (await call('study', request)).study;
+        },
     })];
 }));
 

@@ -168,6 +168,27 @@ export function selectQuestSquare(puzzle, selected, square) {
     return { selected: targets.length ? square : null, targets, chosen: [] };
 }
 
+// A cold puzzle catalog must not queue behind or in front of saved-game commands.
+export async function requestQuestSummary(createWorker, fields) {
+    const worker = createWorker();
+    try {
+        return await new Promise((resolve, reject) => {
+            const id = 'quest-summary';
+            const fail = event => reject(event.error ?? new Error(event.message || 'Puzzle summary worker failed'));
+            worker.addEventListener('error', fail);
+            worker.addEventListener('messageerror', fail);
+            worker.addEventListener('message', ({ data }) => {
+                if (data?.id !== id) return;
+                if (data.error) reject(new Error(data.error));
+                else resolve(data.study);
+            });
+            worker.postMessage({ ...fields, id, type: 'study' });
+        });
+    } finally {
+        worker.terminate();
+    }
+}
+
 export function createQuestController({ call, storage, onChange, onError, schedule = setTimeout, cancel = clearTimeout }) {
     let generation = 0;
     let active = false;

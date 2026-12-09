@@ -170,6 +170,39 @@ mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebArchiveContinuationPublication' "
 
 </details>
 
+## Loading a saved review in Edge
+
+Both graph and accessibility probes open the original archived game before opening its saved report.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Follow the saved game and the separate Study summary
+    accDescr: Boot restores the ledger before the menu is ready. The archive uses the main worker. The optional Study summary has a disposable worker.
+    Page["Page entry"] -->|restore| Ledger["Game ledger"]
+    Ledger -->|show menu| Home["Home ready"]
+    Home -->|open archive| Archive["Archived game"]
+    Archive -->|open review| Review["Saved report"]
+    Home -->|show totals| Study["Study summary"]
+```
+
+<details>
+<summary><strong>Legend — startup, archive and optional totals</strong></summary>
+
+- Startup restores the ledger and migrates the saved report. The driver waits for the home menu and the completed startup state. On graph reload it waits for the exact saved position and selected row.
+- Opening an archived game and its cached report uses the main worker and the exact fixture checkpoint. The home Study totals use a separate worker that closes on reply or error. Its result is shown only in the same visit.
+- The startup and graph restoration waits are bounded at 60 seconds. Touch, cursor, geometry, keyboard and accessibility assertions keep their own checks. A timeout records the route, busy panels and status.
+
+</details>
+
+<details>
+<summary><strong>References — runtime and Extent publishers</strong></summary>
+
+- [game-review.mjs](src/main/web/game-review.mjs) · [study-quests.mjs](src/main/web/study-quests.mjs) · [browser-game-review.mjs](tests/publication/browser-game-review.mjs)
+- [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java) · [ChessWebReviewAccessibilityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java)
+
+</details>
+
 ## Game Review graph
 
 A touch selects one recorded ply for the graph, board and history. Reopening an archived report restores that ply from its bookmark.

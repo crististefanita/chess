@@ -8,6 +8,8 @@
 
 Keyboard arrows follow the displayed square order. Study SVG and Game Review Canvas share [`hint-arrow.mjs`](src/main/web/hint-arrow.mjs), with [`HintArrow`](../chess-core/src/main/java/ro/atf/chess/HintArrow.java) on Android. The tip stops 12% of the cell side before the target center. Checks retain the origin, head, shaft and outline in both orientations, including different cell sizes and rounded bounds.
 
+The home menu calculates its optional puzzle totals in a disposable worker. Opening a game can proceed while that read-only calculation is pending. [Saved review loading](game-review.md#loading-a-saved-review-in-edge)
+
 ### Puzzles
 
 ```mermaid

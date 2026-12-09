@@ -18,6 +18,7 @@ assert.ok(args.length === 4 || args.length === 5, 'Usage: node browser-game-revi
 const [site, , evidence, browserPath] = args.map(path => resolve(path));
 const activeScenario = args[1] === '--active';
 const engineCalculationTimeout = 150_000;
+const reviewLoadTimeout = 60_000;
 const aiScenario = args[1] === '--ai';
 const ledgerScenario = args[1] === '--ledger';
 const archivesScenario = args[1] === '--archives';
@@ -38,6 +39,7 @@ const fixture = fixtureBytes && JSON.parse(fixtureBytes.toString('utf8'));
 const anchor = fixture?.expected;
 const reviewGraphScenario = fixture?.scope === 'review-graph';
 const reviewFocusScenario = fixture?.scope === 'review-focus';
+const migratedReviewScenario = reviewGraphScenario || reviewFocusScenario;
 assert.ok(!accessibilityScenario || reviewFocusScenario, '--accessibility requires the review-focus fixture');
 if (publicUrl) assert.ok((aiScenario || ledgerScenario || archivesScenario || reviewContinueScenario || reviewGraphScenario || reviewFocusScenario) &&
     publicUrl === readmeUrl, `Public smoke requires an evidence scenario and the README URL ${readmeUrl}`);
@@ -266,6 +268,16 @@ try {
     const ledgerKey = 'chesslab.match-ledger.v1';
     const savedMatch = "document.querySelector('#match').dataset.checkpoint";
     const savedReview = "JSON.parse(localStorage.getItem('chesslab.game-review.v1'))";
+    const loadState = () => evaluate(`(() => {
+        const panel = id => {
+            const element = document.getElementById(id);
+            return element ? { hidden: element.hidden, busy: element.getAttribute('aria-busy'),
+                matchId: element.dataset.matchId, ply: element.dataset.ply } : null;
+        };
+        return { route: location.hash, document: document.readyState, home: panel('home-menu'),
+            list: panel('match-list'), match: panel('match'), review: panel('review'),
+            status: document.getElementById('status')?.textContent };
+    })()`);
     const activeState = () => evaluate(`(() => {
         const match = document.querySelector('#match');
         if (match.hidden || match.getAttribute('aria-busy') !== 'false') return null;
@@ -288,8 +300,8 @@ try {
         const state = await activeState();
         return state && predicate(state) ? state : null;
     }, label, timeout).catch(async failure => {
-        const state = await activeState().catch(() => null);
-        throw new Error(`${failure.message}. Active game: ${JSON.stringify(state)}`, { cause: failure });
+        const snapshot = await loadState().catch(() => null);
+        throw new Error(`${failure.message}. Browser state: ${JSON.stringify(snapshot)}`, { cause: failure });
     });
     const square = key => `#match-board button[data-square="${key}"]`;
 
@@ -867,7 +879,8 @@ try {
 
         await resize(viewport);
         await reload();
-        const reopened = await wait('native target and selected row after a real page reload', review => review.ply === 184 && review.selected === 184);
+        const reopened = await wait('native target and selected row after a real page reload',
+            review => review.ply === 184 && review.selected === 184, reviewLoadTimeout);
         assert.equal(await evaluate('window.chessWebAudit.graphTaps.length'), 0);
         observed('reload-cursor', reopened, await readSelection(184));
         await capture('graph-reload.png');
@@ -908,7 +921,13 @@ try {
             }` });
     }
     await send('Page.navigate', { url: page });
-    await until(() => evaluate("document.querySelector('#review')?.getAttribute('aria-busy') === 'false'"), 'review page ready');
+    const loadReady = "document.querySelector('#review')?.getAttribute('aria-busy') === 'false'";
+    const entryReady = migratedReviewScenario ? `${loadReady} && ${visible('#home-menu')}` : loadReady;
+    await until(() => evaluate(entryReady), 'review page ready', migratedReviewScenario ? reviewLoadTimeout : undefined)
+        .catch(async failure => {
+            const snapshot = await loadState().catch(() => null);
+            throw new Error(`${failure.message}. Browser state: ${JSON.stringify(snapshot)}`, { cause: failure });
+        });
     if (publicUrl) {
         await until(() => evaluate(`${visible('#home-menu')} && !(${visible('#ai-setup')}) &&
             location.href === ${JSON.stringify(publicUrl)} && document.documentElement.lang === 'en'`),
