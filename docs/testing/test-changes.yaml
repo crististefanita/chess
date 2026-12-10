@@ -4217,3 +4217,11 @@ testChanges:
     test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
     contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVED-REVIEW-RETRY
+    base: "e925512bdb5047a793184cce0bf05ae0804b97ed"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#aRefusedReviewSaveCanBeRetriedWithoutLosingTheBookmark
+    contract: "Reîncearcă salvarea raportului pentru checkpointul exact al partidei încheiate. Înlocuiește doar raportul și păstrează poziția salvată."
+    allowDelete: false

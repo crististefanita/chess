@@ -2,6 +2,7 @@ package ro.atf.chess;
 
 import atf.testkit.AtfComponentTest;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -105,6 +106,108 @@ class MatchStoreRecoveryTest {
         check.same("A mistyped cursor on the healthy archive falls back to its default", null,
                 reopened.readReviewBookmark(healthy, match));
         check.same("Reading damaged records performs no repair transaction", attempts, disk.commitAttempts);
+    }
+
+    @Test void damagedReviewPayloadsLeaveBothArchivedGamesReadable(Checks check) {
+        var disk = new MemoryPreferences();
+        var ids = new AtomicInteger();
+        var original = store(disk, ids);
+        var finished = ChessMatch.restore("1|e2e4").resign();
+        var otherCheckpoint = finished.withAnalysis(true);
+        var report = GameReview.analyze(finished, ignored -> { });
+        check.same("Both checkpoints are archived and only the original has a report", List.of(true, true, true),
+                List.of(original.startMatch(1, finished, false, false, false),
+                        original.startMatch(2, otherCheckpoint, false, false, false),
+                        original.saveReview(original.archivedId(1), finished, report)));
+        String healthyId = original.archivedId(1);
+        String damagedId = original.archivedId(2);
+        String reviewKey = "match-archive-" + damagedId + "-review";
+
+        var reopened = store(disk, ids);
+        check.same("A request without an archive ID cannot reopen a report", null, reopened.readReview(null, finished));
+        check.same("An archive without a report still has its game", otherCheckpoint.checkpoint(),
+                reopened.readArchivedMatch(damagedId).match().checkpoint());
+        check.same("Opening an archive without a report yields no cached analysis", null,
+                reopened.readReview(damagedId, otherCheckpoint));
+
+        for (var entry : List.of(Map.entry("Malformed encoding", "invalid review!"), Map.entry("Wrong payload type", 17),
+                Map.entry("Report bound to a different checkpoint", GameReviewCodec.encode(finished, report)))) {
+            disk.data.put(reviewKey, entry.getValue());
+            var persisted = Map.copyOf(disk.data);
+            int writes = disk.commitAttempts;
+            var restored = store(disk, ids);
+            var archived = restored.readArchivedMatch(damagedId).match();
+            check.same(entry.getKey() + " cannot supply a cached report", null, restored.readReview(damagedId, archived));
+            check.same("Both archived boards and the independent report survive a read without repair",
+                    List.of(otherCheckpoint.checkpoint(), finished.checkpoint(), report, persisted, writes),
+                    List.of(archived.checkpoint(), restored.readArchivedMatch(healthyId).match().checkpoint(),
+                            restored.readReview(healthyId, finished), disk.data, disk.commitAttempts));
+        }
+    }
+
+    @Test void reviewWritesRequireTheExactFinishedArchiveCheckpoint(Checks check) {
+        var disk = new MemoryPreferences();
+        var ids = new AtomicInteger();
+        var original = store(disk, ids);
+        var finished = ChessMatch.restore("1|e2e4").resign();
+        var report = GameReview.analyze(finished, ignored -> { });
+        check.same("The finished checkpoint is archived", true, original.startMatch(1, finished, false, false, false));
+        String id = original.archivedId(1);
+
+        var reopened = store(disk, ids);
+        var persisted = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+        check.same("A missing ID, missing match or a different checkpoint is refused", List.of(false, false, false),
+                List.of(reopened.saveReview(null, finished, report), reopened.saveReview(id, null, report),
+                        reopened.saveReview(id, finished.withAnalysis(true), report)));
+        check.same("Unowned writes leave the archive untouched without opening a transaction",
+                List.of(persisted, writes), List.of(disk.data, disk.commitAttempts));
+
+        var active = ChessMatch.restore("1|e2e4");
+        String checkpointKey = "match-archive-" + id + "-checkpoint";
+        disk.data.put(checkpointKey, active.checkpoint());
+        check.same("Even a byte-matching active checkpoint cannot acquire an archived report", false,
+                store(disk, ids).saveReview(id, active, report));
+        disk.data.put(checkpointKey, 17);
+        check.same("A mistyped archive checkpoint cannot acquire a report", false,
+                store(disk, ids).saveReview(id, finished, report));
+        var damaged = new HashMap<>(persisted);
+        damaged.put(checkpointKey, 17);
+        check.same("Refusing unusable checkpoints writes neither a report nor a repaired archive",
+                List.of(damaged, writes), List.of(disk.data, disk.commitAttempts));
+    }
+
+    @Test void aRefusedReviewSaveCanBeRetriedWithoutLosingTheBookmark(Checks check) {
+        var disk = new MemoryPreferences();
+        var ids = new AtomicInteger();
+        var original = store(disk, ids);
+        var finished = ChessMatch.restore("1|e2e4").resign();
+        var report = GameReview.analyze(finished, ignored -> { });
+        check.same("The finished checkpoint is archived", true, original.startMatch(1, finished, true, false, false));
+        String id = original.archivedId(1);
+        var bookmark = new Snapshot(0, Branch.HISTORY, 0);
+        check.same("The archive has a saved history position", true, original.saveReviewBookmark(id, finished, bookmark));
+        String reviewKey = "match-archive-" + id + "-review";
+        disk.data.put(reviewKey, "unreadable older report");
+        var persisted = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+
+        disk.rejectCommit = true;
+        check.same("A valid repair reports storage refusal", false, original.saveReview(id, finished, report));
+        var reopened = store(disk, ids);
+        check.same("Reopening retains the same snapshot and saved position after refusal",
+                List.of(persisted, bookmark, writes + 1),
+                List.of(disk.data, reopened.readReviewBookmark(id, finished), disk.commitAttempts));
+        check.same("The failed repair supplies no cached analysis", null, reopened.readReview(id, finished));
+
+        disk.rejectCommit = false;
+        check.same("A successful retry writes a report for the exact archive", true, reopened.saveReview(id, finished, report));
+        var restored = store(disk, ids);
+        var expected = new HashMap<>(persisted);
+        expected.put(reviewKey, GameReviewCodec.encode(finished, report));
+        check.same("The retry changes only the report and restores the original position",
+                List.of(expected, report, bookmark, writes + 2),
+                List.of(disk.data, restored.readReview(id, finished), restored.readReviewBookmark(id, finished), disk.commitAttempts));
     }
 
     @Test void invalidOrUncommittedReviewPositionLeavesTheStoredPositionIntact(Checks check) {
