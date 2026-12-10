@@ -6,7 +6,7 @@ Use the current Hard contracts to select the check and the studies to trace its 
 
 | Goal | Guide |
 |---|---|
-| Check Hard’s measured baseline | [Current Hard status and limits](hard-status.md) |
+| Understand what a Hard test can show | [Hard evaluation](hard-status.md) |
 | Audit a decision from a position | [Position-only Hard audit](hard-audit.md) |
 | Audit play, hint and review together | [Hard hint studies and publication](hard-hint-study.md) |
 | Collect Native hint receipts | [Offline hint collection](hint-audit.md) |

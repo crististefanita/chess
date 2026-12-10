@@ -2,7 +2,7 @@
 
 ## Overview
 
-Calibrate opponent strength with a fixed comparison scope and declared uncertainty. Each guide owns its cohort and engine identity.
+Choose a guide by the question you need to answer. The guides explain the method. The [evidence index](../../../../artifacts/engine/calibration/README.md) retains the figures, settings and findings for each cohort.
 
 | Goal | Guide |
 |---|---|

@@ -5,7 +5,7 @@
 The shared position model recognizes a narrow pawn-ending structure: an advanced passed pawn
 is directly blocked by the opposing king, while the blocking side has a distant passer that
 the defending king cannot catch. This corrects an advancement bonus, not material, a search
-result or a tablebase outcome. [Current results](../testing/engine/hard-status.md)
+result or a tablebase outcome. [Hard evaluation](../testing/engine/hard-status.md)
 
 ## Structural evaluation
 
@@ -42,7 +42,7 @@ interrupted confirmation and strict YAML. [PawnRaceEvidenceTest](../../atf-tests
 retains cold Stockfish H17/H19 free/forced witnesses, rejects altered phases and preserves
 the sound supporting knight promotion against every legal reply.
 
-The Hard rook-defense study under `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-rook-defense/README.md`
+The [Hard rook-defense study](../../artifacts/engine/calibration/hard-studies.md#qualified-outside-pawn-race)
 retains rejected candidates, the original observed games, every pre-move maximum-hint attempt,
 postgame reviews and source-bound teacher phases. Replaying a saved position is regression
 evidence, not a new observation. A win in a composed ending is conversion evidence, not Elo.

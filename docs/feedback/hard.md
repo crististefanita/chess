@@ -6,7 +6,7 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 ## Evidence owners
 
 - [Game witnesses](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) provide legal prefixes, decisive defenses and cold oracle phases. [The diagnostic procedure](../testing/native-diagnostics.md) describes how to observe the next decision.
-- [Calibration history](../testing/engine/calibration/four-profile-calibration.md) provides the previous measurements and their scope. Select current work using newly verified positions and the owning component.
+- [Calibration history](../../artifacts/engine/calibration/README.md) provides the previous measurements and their scope. Select current work using newly verified positions and the owning component.
 
 ## Current priorities
 
@@ -19,7 +19,7 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 
 ## Ownership and limits
 
-- [Current measurement](../testing/engine/calibration/four-profile-calibration.md), [larger Native baseline](../testing/engine/calibration/current-profile-calibration.md) and [separate anchor refresh](../testing/engine/calibration/four-profile-calibration.md#separate-anchor-refresh) own their numbers and limits. Do not pool differently configured cohorts or copy a candidate rating into the live selector.
+- The [four-profile method](../testing/engine/calibration/four-profile-calibration.md), [shared Native reference](../testing/engine/calibration/current-profile-calibration.md) and [anchor refresh](../testing/engine/calibration/four-profile-calibration.md#separate-anchor-refresh) explain what each comparison can establish. Read each result with its own settings.
 - Stockfish Lite owns hints, the evaluation bar and reviews; its playable mode is an external engine. [Provider priorities](stockfish-web.md) do not replace Native Hard's search or prove Native Elo.
 - Rejected A3, aspiration and forcing probes remain in [variant results](../testing/engine/search/hard-current-variants.md) and the [frontier study](../testing/engine/search/native-forcing-frontier.md). Reopen a protected case only for a newly reproduced regression.
 - [Archived-receipt compatibility](../testing/engine/hard-audit.md#optional-decision-metadata-and-old-receipts) and [Pawn race](../testing/engine/puzzles/pawn-race.md) are technical owners, not active ToDos. Changed curriculum is not an engine gain.

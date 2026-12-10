@@ -62,9 +62,7 @@ Legacy learning frames retain their original checkpoint and canonical digest. Th
 
 ## Signed Android regression
 
-The qualification reader follows the actual Extent case/phase hierarchy. Informational child cards stay inside the body they document; their titles cannot create a new testcase or phase. Negative governance cases reject bodies without evaluated assertions, including reports with setup-only assertions or escaped assertion markup. The raw Surefire case set still has to match the rendered report exactly.
-
-The packaged-engine smoke retains its original 37 coaching assertions and adds eight separate opponent assertions from the same two checkpoint fixtures. The Android and component fixture bytes must match. Offline import rejects changed context, transcript, invented scores and failed original verdicts. Both sections retain their complete raw evidence in Extent; an opponent decision never qualifies exact coaching.
+The Android package check shares its reference positions with the component tests. Opponent moves and exact coaching have separate verdicts. The qualification reader checks that the cases executed match the Extent report.
 
 ## Nonsaturated calibration, at most 100 games
 
@@ -84,10 +82,6 @@ To audit the finished collection, add `-Dchess.liteLeague=$collection` to the su
 
 The current summary is `rating-clustered.json`. A retained older producer's `rating.json` can contain its original nominal-label fit; it is not silently overwritten. `LiteOpponentRating plan` derives the structural cluster plan, and `LiteOpponentRating summarize` performs the corrected post-collection fit using the separately identified analysis classes. Neither step changes a played move or the frozen playing engine.
 
-The retained final calibration has 40 games: 13 wins, 9 draws, 8 losses and 10 unfinished, against desktop Stockfish 19 at UCI_Elo 3190 / 4M requested nodes. Lite keeps its repertoire and 200k policy. Resolved-game performance is 3248, with a descriptive clustered/censoring 95% envelope of 3101–3411 and unfinished all-loss/all-win sensitivity of 3146–3327. Three correlated starting clusters underlie the opening labels; every pilot and interrupted attempt counts toward 98 started games. The original collection and corrected `rating-clustered.json` remain under `.studii/lite-opponent` in `SAH_STUDY_ROOT`. This configuration-relative result establishes neither Android execution, human Elo nor Native Hard improvement.
-
 ## Evidence and delivery
 
-Set `SAH_STUDY_ROOT` to the external study directory. Follow the [archive admission contract](../puzzles/learning-archive.md) to locate the source-qualified collection through its external README; current repair evidence is `.studii/lite-opponent`. Extent embeds expected/actual assertions and verdicts. Original PGN/UCI ledgers remain separate because they permit independent offline replay; temporary compiler output does not become a permanent study artifact.
-
-For each edition, build and sign the merged source, run bounded platform sanity and verify README-to-asset download through RAG. [Edition 0.18.0](https://github.com/crististefanita/chess/blob/c83becefe66fb81f0841cd1edf3f96f44ed67959/release/0.18.0/reports/README.md) retains the exact signed APK qualification: 807 components and 75 native assertions, including both formerly stopped opponent contexts. Its original execution scopes remain separate from the earlier calibration study.
+Keep source identity, PGNs, engine exchanges and the original report with the [measurement record](../../../../artifacts/engine/calibration/lite-opponent.md). The [release workflow](../../../release/README.md) explains package and download qualification.

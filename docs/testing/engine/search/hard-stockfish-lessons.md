@@ -70,18 +70,9 @@ The full catalog is now consumed regression evidence. Demand new cases with actu
 
 This is a source-backed research roadmap with one measured bound-comparison prototype; it does not claim a new trained model or production engine promotion. Coaching ownership stays with Lite; Basic, Advanced and Hard remain independent Native opponents.
 
-## Quiet history A/B · 2026-12-03
 
-The quiet-history candidate was rejected at the tactical gate. Keep both priority cases as controls.
+## Quiet-move history
 
-<details>
-<summary><strong>Experiment settings and verdict</strong></summary>
+Evaluate a move-ordering change on its own. Use the same limits and evaluator for both variants, then check whether the change recovers priority cases. A variant that changes too few decisions to recover them remains a diagnostic.
 
-The experiment penalized quiet alternatives already searched before another quiet move cut off the node. It adapted the [Stockfish 19 search history idea](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp) to the existing decision-local Java history. Both arms kept the same evaluator, horizon and cache allowance. The fixed screen used 44,000 extra nodes in both arms. The three diagnostics also ran with the published adaptive policy of 100,000 base and 200,000 maximum extra nodes.
-
-- On 24 generated positions from 12 held-back opening families, B changed one move. In Nimzo-Indian, `Nf3` improved Stockfish's expected score by 72.5‰ over `dxe4` at depth 16. The other 23 choices matched. All 60 paired Basic/Advanced observations retained the same move, depth, extra nodes and returned lines.
-- King's Indian `…e6` and Scotch `…Re8+` remained missed at both budgets. Stockfish 19 confirmed both as its free first choice at depths 16 and 18. In Ruy Lopez, the Native repertoire supplies `c3`; the compared-reply failure belongs to the separate hint path.
-- The live trace reached `…e6` at H5 and bounded it below `…Bd7`. The 44k trace started `…Re8+` at H6 and stopped during the root. The live trace finished that root below `…dxc3`. Isolated full-window probes of the parent still ranked the Stockfish preference lower at H6: −250 versus −238 for `…e6` / `…Bd7`, and −335 versus −20 for `…Re8+` / `…dxc3`. These are Native scores at a diagnostic horizon. Ordering alone cannot make these completed comparisons prefer the teacher root.
-- **Rejected at the priority gate.** The one-position gain did not recover either priority case. Delta Elo remains `NOT_MEASURED`. Original Extent, working traces, UCI, scoring and the sealed plan reside in `SAH_STUDY_ROOT/studii/2026-12-03-hard-quiet-history/README.md`.
-
-</details>
+[A/B settings, traces and verdict](../../../../artifacts/engine/calibration/hard-search.md)

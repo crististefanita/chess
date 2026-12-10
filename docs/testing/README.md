@@ -45,7 +45,7 @@ The [Testing strategy](ATF_TestingStrategy.md) owns level selection, acceptance 
 
 For each changed behavior, name the player action, observable outcome and nearest refusal or recovery case. Report the covered behaviors and remaining platform observations separately.
 
-JaCoCo measures bytecode coverage. Complete games belong to replay integrity or playing-strength measurements, with their own evidence.
+JaCoCo shows which code branches the tests exercised. Replay verifies what happened in a game, and calibration estimates playing strength under a defined comparison. [Calibration method](engine/calibration/README.md) · [Measurement evidence](../../artifacts/engine/calibration/README.md)
 
 ## Engine and projection
 

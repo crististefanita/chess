@@ -56,6 +56,8 @@ flowchart LR
 
 ## Evidence storage and archived paths
 
+Keep the date, source fingerprints, counts and interpretation of an execution with its evidence. The project guide explains the method and links to the [calibration evidence index](../../artifacts/engine/calibration/README.md).
+
 The local laboratory stages builds and collects PGN, UCI and Extent while a result is under review. To open a live issue, commit the smallest replayable history, expected behavior, counterexample and oracle receipt or pinned project report. Any qualified release evidence follows the release catalog.
 
 Use local archives for recovery and historical comparison. A new task needs reproduction on current source. Record its executable selector in the project owner before treating the finding as an open regression.

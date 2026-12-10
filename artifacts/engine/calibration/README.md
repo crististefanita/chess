@@ -1,0 +1,15 @@
+# Engine calibration evidence
+
+## Overview
+
+This index archives the published findings for each measured collection. Each record retains the settings, interpretation and location of the raw collection under the external study root. For help interpreting and reproducing measurements, see the [calibration guide](../../../docs/testing/engine/calibration/README.md).
+
+| Record | Contents |
+|---|---|
+| [Four profiles](four-profile.md) | Relative Elo, puzzles, independent checks and the separate anchor cohort |
+| [Native baseline](native-baseline.md) | Paired games for three profiles, puzzles and coaching attempts |
+| [Stockfish Lite](lite-opponent.md) | Clustered estimate, technical stops and historical Android qualification |
+| [Native Hard studies](hard-studies.md) | Puzzle catalog, retained league and studies of moves and replies |
+| [Hard search experiments](hard-search.md) | Bound-only prototype and quiet-history A/B experiment |
+
+Words such as “current” in these records refer to their original publication. Figures belong to the stated collections, with their own sources and settings. The PGNs, raw logs and Extent reports remain in the identified collections.
