@@ -118,11 +118,4 @@ Compară fiecare semimutare ipotetică și apărare liniștită. Scrie un martor
 
 Împarte lotul înainte de antrenare după partida-sursă, transpoziții și familii echivalente la inversarea culorilor. Include alternative corecte și pierzătoare. Măsoară separat ordinea, deciziile complete, apărările și conversia la bugete egale. [Protocolul studiului](hard-puzzle-study.md) · [Priorități deschise](../../../feedback/hard-learning.md)
 
-<details>
-<summary><strong>Interpretarea martorului istoric de ordonare</strong></summary>
-
-- Studiul liniar înghețat a modificat ordinea și a păstrat alegerile finale în lotul său de transfer tactic.
-- Intervalul din partidele pereche include egalitatea. Rezultatul istoric H5/44k rămâne legat de mediul original.
-- Păstrează în indexul extern identitatea studiului și martorii deja analizați. Testează familii noi pe profilul live înainte de a susține o creștere de forță.
-
-</details>
+Pentru o concluzie despre forță, folosiți familii noi pe profilul publicat și păstrați identitatea comparației. [Rezultatul martorului păstrat](../../../../artifacts/engine/calibration/hard-search.md#martorul-istoric-de-ordonare)

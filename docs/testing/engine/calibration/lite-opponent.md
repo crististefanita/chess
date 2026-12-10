@@ -1,87 +1,104 @@
-# Stockfish Lite: joc fiabil și calibrare Elo limitată
+# Stockfish Lite în joc și analiză
 
-[Strategia de testare](../../README.md) · [Contractul furnizorului](../../../../web/stockfish.md) · [Lucrări deschise](../../../feedback/stockfish-web.md)
+[Calibrarea motorului](README.md) · [Contractul Web și Android](../../../../web/stockfish.md) · [Dovezile măsurării](../../../../artifacts/engine/calibration/lite-opponent.md)
+
+## Pe scurt
+
+Stockfish Lite este un adversar opțional și motorul care oferă indicii, bara de evaluare și Game Review. Adversarul are nevoie de o mutare legală pentru tura curentă. Pentru analiză, mai avem nevoie de un scor verificat și o continuare legală.
 
 ## Jocul și evaluarea sunt contracte separate
 
 ```mermaid
 flowchart LR
-    A["Furnizor Lite fixat"] -->|returnează| B["Bestmove legal"]
+    accTitle: Ce îi oferă Stockfish Lite jucătorului
+    accDescr: Motorul primește poziția curentă. Pentru joc, verificăm mutarea legală. Pentru îndrumare, verificăm și scorul exact și continuarea. Ambele trasee păstrează schimbul original cu motorul.
+    A["Poziția curentă"] -->|joacă| B["Mutare legală"]
     A -->|analizează| C["Analiză exactă"]
-    B -->|consemnează| D["Recepții distincte"]
-    C -->|consemnează| D
+    B -->|păstrează| D["Schimbul original"]
+    C -->|păstrează| D
 ```
 
 <details>
 <summary><strong>Legendă — Joc și evaluare</strong></summary>
 
-- Contractul adversarului verifică mutarea legală și contextul.
-- Indiciile cer o observație exactă și o linie legală.
-- Arhivează UCI original pentru reușită și eșec.
+- **Mutare legală.** Lite încearcă mai întâi repertoriul Hard. În afara repertoriului, Chess Lab verifică legalitatea mutării propuse și dacă aparține poziției și turei curente.
+- **Analiză exactă.** Un indiciu sau Game Review păstrează scorul verificat, continuarea legală și adâncimea efectiv terminată. Motorul poate oferi o mutare legală chiar când ultimul scor este doar o limită.
+- **Schimbul original.** Păstrăm cererea și răspunsul motorului împreună cu poziția și istoricul mutărilor, atât la succes, cât și la eșec. Dacă motorul este indisponibil, jucătorul poate reîncerca aceeași tură.
 
 </details>
 
 <details>
-<summary><strong>Referințe — cod și verificări</strong></summary>
+<summary><strong>Referințe — joc și analiză</strong></summary>
 
-- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
-- [LiteOpponentRating](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java)
-- [ChessWebStockfishTransportTest](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- [StockfishTransport](../../../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java)
+- [StockfishCoaching](../../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [Testul modului adversar](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java)
 
 </details>
-
-La limita de noduri, UCI poate încheia o căutare cu bestmove legal, dar ultimul scor este doar limită inferioară. Checkpointurile Catalană/Petroff reproduc la 200.000. Condiția de PV exact pentru adversar oprea incorect ambele jocuri cu No exact PV.
-
-Căutarea adversarului produce acum ENGINE_BESTMOVE: furnizor, identitatea poziției/istoricului și mutarea legală reală, fără adâncime/scor/linii evaluate. Java validează contextul și legalitatea. Web folosește aceeași limită tipizată; Android, transportul comun. Repertoriul Hard are prioritate; eroarea furnizorului nu alege adversar Native de rezervă.
-
-Indiciile, bara și Game Review cer în continuare observații exacte, legale, legate de sursă și adâncimea completă potrivită. Decizia fără scor nu poate deveni analiză evaluată. Corecția nu completează automat analiza anterior incompletă.
-
-Deciziile și erorile păstrează UCI original. La eroare se păstrează întregul context înaintea închiderii transportului. Android salvează atomic în jurnal limitat; Web atașează cererea și rezultatul brut. O componentă sau procesul gazdă nu dovedesc randarea/executabilul Android.
-
-Celulele aserțiunilor Extent au previzualizare compactă. Checks.evidence publică întreg contextul, eroarea/UCI, rezultatele, PGN și metadatele ratingului în corpuri ATF distincte, fiecare limitat explicit la 8 MiB. Previzualizarea corpurilor originale este dezactivată, cea a aserțiunilor rămâne. Observația nu ține loc de aserțiune; corpul fără aserțiuni eșuează. Guvernanța verifică finalul unei observații de 40.000 caractere și cazul fără aserțiuni.
 
 ## Suită de componente reproductibilă
 
-stockfish-opponent-stops.json păstrează ambele checkpointuri și ieșirile observate. Componentele reproduc erorile, resping bestmove ilegal/vechi, păstrează schimbul de coaching eșuat și resping scoruri exacte inventate. Proba Web compilată execută aceleași cazuri cu WASM fixat și validare Java.
-
-<details>
-<summary><strong>Rulează componentele Lite reproductibile</strong></summary>
-
-```powershell
-mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
-  "-Dchess.stockfish.bundle=$site" "-Dchess.extent=$report"
-```
-
-</details>
-
-$site este buildul Web extern calificat. Fără el, proba compilată este omisă explicit. LiteOpponentSuite importă valorile originale Node în ATF Extent; numărul TAP sau lipsa aserțiunilor nu califică rularea. Acoperă și coaching strict, izolarea furnizorilor, matematica ratingului și negativele politicii.
-
-Importul celor patru profiluri, obiectivele de calitate explicit nerezolvate și importul ligii Lite sunt audituri etichetate benchmark. Se execută explicit sau prin suitele lor; o colecție istorică absentă nu produce componente de produs omise la calificare. CalibrationSuiteSelectionTest descoperă planurile JUnit reale și protejează ambele limite. Probele Web compilat/proces gazdă păstrează intrări explicite.
-
-Cadrele istorice de învățare își păstrează checkpointul și amprenta canonică. Mapperul citește setup-ul Native/numele implicit fără producător inventat; câmpurile moderne explicite sunt validate și contribuie la identitate. Componentele resping motor null/necunoscut și înlocuirea Native istoric cu Lite. Contractul meniului Android verifică toate patru opțiunile în ordinea consumată. Sunt corecții de compatibilitate ale auditului/testelor; algoritmii de joc rămân neschimbați.
+| Întrebare | Verificare potrivită |
+|---|---|
+| Poate adversarul juca atunci când scorul este încă provizoriu? | Cazuri de componentă pentru mutări legale, expirate și ilegale |
+| Pachetul Web compilat aplică același contract? | [Proba Stockfish pe Web](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java) cu pachetul compilat |
+| Poate un proces Stockfish desktop să ofere indicii și analiză finală? | [Proba UCI nativă](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java) cu un executabil verificat |
+| Pachetul Android semnat se comportă la fel? | Verificări ale pachetului, cu dovezi separate pentru joc și analiză |
 
 ## Regresie Android semnată
 
-Pe Android, verificarea pachetului folosește poziții de referință comune cu testele de componentă. Aserțiunile pentru mutarea adversarului și pentru analiza exactă au verdicte separate. Cititorul de calificare verifică legătura dintre cazurile executate și raportul Extent.
+Verificarea motorului din pachet refolosește pozițiile de referință din suita de componente. [Fluxul de release](../../../release/README.md) stabilește verdictul pachetului semnat și identitatea APK-ului.
 
 ## Calibrare nesaturată, maximum 100 jocuri
 
-[Politica YAML](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) colectează într-un director extern nou sub `SAH_STUDY_ROOT`, cu clasele de joc înghețate.
+O probă alege adversarul de referință pentru un lot final separat. Ratingul este relativ la setările alese, iar raportul arată și incertitudinea și partidele neterminate.
 
-- Pilot: două familii, ambele culori, pentru fiecare buget predeclarat al ancorei. Dacă niciun scor rezolvat nu intră în interval, se folosește fallbackul declarat. Toate încercările intră în același plafon.
-- Se alege ancora pilot cea mai apropiată de 50%; neterminatele rămân separate. Rezultatele finale nu schimbă ancora.
-- Finalul folosește alte etichete și prefixe declarate, ambele culori. Etichetele pot avea același start. rating-clusters.json le grupează după primele două semimutări reale din plan, fără rezultate. Intervalul reeșantionează clusterele corelate cu ponderile lor reale; nu tratează prefixele repetate drept familii independente. API-ul obișnuit cu ponderi egale păstrează garda strictă de eșantionare.
-- Fiecare joc păstrează registrul legal complet, observațiile, comenzile ancorei, PGN și rezultat. La plafon rămâne neterminat, fără adjudecare artificială ca remiză.
-- Estimarea este relativă la configurația Stockfish 19 desktop și nodurile sale; nu este Elo uman/FIDE, echivalență Full sau ΔElo Native. Saturarea păstrează rezultatul infinit/indisponibil și limita sa.
+```mermaid
+flowchart LR
+    accTitle: Cum folosește calibrarea Lite o probă
+    accDescr: Fixăm întâi lotul și limitele. Proba alege ancora. Estimăm forța din partidele lotului final și raportăm separat partidele neterminate.
+    A["Plan fixat"] -->|pregătește| B["Partide de probă"]
+    B -->|aleg| C["Adversar de referință"]
+    C -->|joacă| D["Lot final separat"]
+    D -->|rezumă| E["Estimare și limite"]
+```
 
-Dacă ancora rămâne nepotrivită după pilot, opriți prospectiv și păstrați toate încercările/prefixele. Colecția exploratorie întreagă este exclusă din estimarea redesenată. Înghețați noua politică înaintea jocului, excludeți familiile încercate și taxați tentativele anterioare în plafonul comun. README-ul colecției deține numerele și rezultatele; nu agregați configurații diferite într-un rating favorabil.
+<details>
+<summary><strong>Legendă — Proba și lotul final</strong></summary>
 
-Excluderea etichetei de deschidere nu dovedește poziție nouă. Calibrarea măsoară configurația fixă pe lotul declarat; învățarea tactică pe familii noi cere excluderea canonică/sursă din [evaluarea Native A/B](../../hard-ab-elo.md).
+- Declarăm dinainte ancorele și opțiunea de rezervă. Toate încercările intră în limita de partide. Dacă refacem planul, îl fixăm înaintea noii măsurări.
+- Jucăm ambele culori. La calculul incertitudinii, păstrăm împreună pozițiile de start înrudite chiar dacă au etichete de deschidere diferite.
+- Consemnăm partidele oprite la limită ca neterminate. Un scor maxim sau minim poate lăsa estimarea fără o valoare finită. O afirmație despre progresul unui candidat cere [partide pereche pe poziții rezervate](../../hard-ab-elo.md).
 
-Pentru audit adăugați -Dchess.liteLeague=$collection. Importul reia mutările, PGN, rezultatele, excluderea pilotului și recalculează ratingul/intervalul/sensibilitatea. Negativele resping registre/faze străine chiar cu hash recalculat.
+</details>
 
-Rezumatul curent este rating-clustered.json. rating.json al producătorului vechi păstrează ajustarea nominală originală și nu este suprascris. LiteOpponentRating plan derivă clusterele, summarize calculează analiza corectată cu clase identificate separat. Niciun pas nu schimbă mutările sau motorul înghețat.
+<details>
+<summary><strong>Referințe — planul de calibrare și ratingul</strong></summary>
+
+- [Politica de calibrare Lite](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml)
+- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
+- [LiteLeagueEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java)
+
+</details>
 
 ## Dovezi și livrare
 
-Păstrăm evaluarea sursei, PGN-urile, schimburile cu motorul și raportul original în [dosarul de dovezi](../../../../artifacts/engine/calibration/lite-opponent.md). [Fluxul de release](../../../release/README.md) explică verificarea pachetului și a descărcării.
+[Indexul de dovezi al calibrării](../../../../artifacts/engine/calibration/README.md) duce la rezultatele consemnate. [Ghidul de admitere în arhivă](../puzzles/learning-archive.md) explică ce condiții trebuie să îndeplinească o partidă pentru studiu.
+
+<details>
+<summary><strong>Rulați suita Lite și rejucați o ligă arhivată</strong></summary>
+
+Folosiți o cale externă nouă pentru raport. Furnizați pachetul Web compilat, colecția originală a ligii și executabilul desktop verificat pentru probele lor. Rulați fiecare selecție cu propriul raport Extent.
+
+```powershell
+mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
+  "-Dchess.stockfish.bundle=$site" "-Dchess.liteLeague=$collection" `
+  "-Dchess.extent=$report"
+mvn -o -B -ntp -pl atf-tests test '-Dtest=StockfishNativeTransportTest' `
+  "-Dchess.stockfish.executable=$engine" "-Dchess.stockfish.receipts=$uci" `
+  "-Dchess.extent=$nativeReport"
+```
+
+Importul ligii reia mutările legale originale și recalculează ratingul, intervalul și sensibilitatea la partidele neterminate. Păstrăm cu rezultatul planul, identitatea sursei, PGN-urile, schimburile brute cu motorul și raportul.
+
+</details>

@@ -1,6 +1,6 @@
 # Analiza Stockfish pe Web și Android
 
-## Migrarea cerută la Lite
+## Pe scurt
 
 Stockfish Lite furnizează analiza calculată pe Web și Android și este disponibil ca adversar opțional. Native Basic, Advanced și Hard au politici de joc și măsurători Elo proprii. [Acceptarea furnizorului](../docs/feedback/stockfish-web.md) · [A/B și Elo Native](../docs/testing/hard-ab-elo.md)
 
@@ -135,12 +135,14 @@ Stockfish.js 19.0.1 este fixat la `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`.
 
 ## Verificare
 
-- **Transport Web.** `ChessWebStockfishTransportTest` importă în Extent valorile originale Node pentru așteptări, observații și verdicte. Fiecare dintre cele cinci scripturi are 60 de secunde.
-- **WASM Web real.** Rulează `compiledPortsRunTheRealShippedEngine` din aceeași clasă. Are 210 secunde și transmite `chess.stockfish.bundle` neschimbat în `J7_STOCKFISH_BUNDLE`. Lipsa pachetului omite execuția. O intrare invalidă păstrează ieșirea Node originală și TAP-ul limitat.
-- **JVM și Android.** `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` acoperă istoricul exact, adâncimea încheiată, liniile parțiale și cu limite, anularea, jocul independent al adversarului, WDL, PV legale și arhive invalide.
-- **Proces host.** Activează separat `StockfishNativeTransportTest` și păstrează recepțiile de pe host.
-- **Recuperare nativă.** `StockfishReviewPersistenceComponentTest` verifică adaptoarele reale de jurnal și preferințe cu disc și UCI simulate. Sanity-ul în două procese observă Lite împachetat, recuperarea sufixului și analiza randată la 1,3× pe APK-ul de sanity.
-- **APK semnat și Web randat.** Păstrează pornirea motorului împachetat, UCI brut, aserțiunile originale și o captură a APK-ului semnat în Extent. Păstrează separat geometria Browser MCP pentru text, rotație și redarea la dimensiunea sursei când sunt afectate.
+| Întrebare | Verificare |
+|---|---|
+| Cererea și rezultatul corespund aceleiași poziții? | Testele JVM și Node verifică istoricul, adâncimea și mutările legale. |
+| Motorul real funcționează cu adaptorul? | Rulați separat proba Web cu pachetul compilat și proba UCI cu executabilul desktop. |
+| Analiza supraviețuiește întreruperii? | Testele jurnalului verifică reluarea, iar APK-ul semnat califică motorul din pachet. |
+| Ce vede jucătorul? | Folosiți o captură din browser sau din APK pentru afișare, focus și navigare. |
+
+[Selectoare și intrări pentru probele Stockfish](../docs/testing/engine/calibration/lite-opponent.md) explică unde se rulează fiecare verificare.
 
 TeaVM țintește Java 17, iar testele rulează pe Java 21. Guvernanța portabilității respinge apelurile colecțiilor disponibile doar din Java 21 în runtime-ul comun.
 
@@ -193,7 +195,7 @@ sequenceDiagram
 | Mat în două și trei mutări | Coada plină, toate cele trei rădăcini MultiPV, adâncimea și distanța cu semn până la mat, plus varianta principală legală completă pentru fiecare poziție. |
 | Închidere cu coada plină | Cititorul se oprește, iar căutarea anulată nu publică niciun indiciu. |
 
-Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Dovezile 0.18.3](../release/0.18.3/reports/README.md)
+Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Catalogul de release](../release/README.md)
 
 ### Proba Stockfish randată
 

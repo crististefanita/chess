@@ -2,6 +2,8 @@
 
 ## Pe scurt
 
+Aceeași poziție poate produce o mutare jucată, o mutare sugerată și o evaluare. Studiul înregistrează separat fiecare răspuns, apoi folosește un al doilea motor pentru a le compara calitatea.
+
 ```mermaid
 flowchart LR
     A["Același checkpoint"] -->|înregistrează| B
@@ -33,19 +35,30 @@ flowchart LR
 
 ## Captura pereche
 
-Hard nativ păstrează alocația configurată de 100k–200k noduri suplimentare; căutarea H3 inițială nu intră în acel contor. Căutarea obișnuită a indiciului nativ are propriul plafon de 200k de noduri pentru căutarea inițială, frontiera tactică și comparație. Dovada tactică are contor și plafon proprii. Bara folosește estimarea proprie. Niciun scor nativ în centipioni nu este scor Stockfish sau probabilitate calibrată de victorie. [Politici](../../board/ai-quality.md)
+| Observație înainte de mutare | Ce păstrăm |
+|---|---|
+| Alegerea efectivă a profilului Hard | Poziția, istoricul complet și ce a căutat motorul |
+| Indiciul public | Mutările oferite, continuările și efortul de căutare |
+| Bara de evaluare | Estimarea afișată și culoarea din perspectiva căreia este exprimată |
 
-Recepția păstrează checkpoint-ul, FEN-ul, culoarea, contoarele, drepturile, PV-urile native efective, toate indiciile oferite, candidații diagnostici, orizonturile selectat și inițial, nodurile și estimarea afișată pentru alb. Sugestia publică poate diferi de alegerea nativă. O altă mutare legală a adversarului își păstrează identitatea; nu eticheta sugestia drept mutare jucată.
+O mutare legală consumă observația pregătită. O cerere invalidă o lasă disponibilă pentru reîncercare. Dacă jucătorul alege altceva, păstrăm mutarea efectiv jucată. [Testele capturii](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
 
-[Componentele capturii pereche](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java) resping dovezi lipsă, schimbate sau străine. Mutarea invalidă păstrează recepția în așteptare; una legală o consumă. Colectorul apelează fiecare căutare nativă și de indiciu o singură dată pe checkpoint.
+<details>
+<summary><strong>Limitele căutării și sursa scorurilor</strong></summary>
+
+Mutarea obișnuită, indiciul și dovada tactică au limite de lucru distincte. Bara are propriul scor. Păstrăm drepturile poziției, contoarele, nodurile reale și adâncimile încheiate cu fiecare observație. [Politicile motorului](../../board/ai-quality.md)
+
+</details>
 
 ## Verificarea oracolului
 
-Folosește procese Stockfish 19 reci, un fir, hash de 32 MiB, putere completă și ieșire WDL. Se constrânge numai prima mutare testată. Compară fiecare alegere efectivă și sugestie publică cu o căutare liberă pe același istoric și orizont complet. Evaluează independent prima replică adversă din fiecare PV și inspectează finalul liniei. Colecția nu evaluează exhaustiv toate replicile ipotetice ulterioare.
+Motorul independent evaluează de două ori istoricul exact la fiecare adâncime declarată. O căutare poate alege liber, iar cealaltă pornește obligatoriu cu mutarea verificată. Comparația verifică și prima replică adversă și inspectează poziția finală a fiecărei variante oferite.
 
-`StockfishStudyAudit` verifică binarul, rularea și sursa, comenzile exacte, adâncimea atinsă, scorul UCI fără limită de fereastră, WDL, nodurile efective și PV-ul legal. O limită de tăiere nu poate înlocui o valoare exactă. FEN-ul și contoarele identice nu autorizează alt istoric. Proiecția respinge varianta oferită lipsă, altă rădăcină sau alt orizont. [Componente negative](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- Păstrăm cele două schimburi UCI originale, identitatea binarului și opțiunile de căutare.
+- Acceptăm comparația dacă adâncimea atinsă, istoricul complet, scorul exact și continuarea legală corespund cererii.
+- Raportăm pierderea ca diferență între scorurile așteptate, considerând diferențele negative zero. [Politica studiului](../../../atf-tests/src/test/resources/hard-hint-study.yaml) stabilește pragul.
 
-Scorul așteptat este `W + D/2` în miimi, pentru culoarea la mutare. Păstrează valorile brute libere și constrânse; pierderea diagnostică este diferența plafonată la zero. Pragul fix al pierderii mari este 150‰. Diferențele mici dintre căutări reci separate nu sunt câștiguri Elo. [Politica studiului](../../../atf-tests/src/test/resources/hard-hint-study.yaml)
+[Verificările pentru dovezi străine sau incomplete](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
 
 ## Publicarea offline
 

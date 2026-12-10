@@ -86,3 +86,14 @@ Experimentul a penalizat alternativele liniștite deja căutate înainte ca alt�
 - **Respins la verificarea priorităților.** Câștigul dintr-o singură poziție nu a recuperat niciun caz prioritar. Delta Elo rămâne `NOT_MEASURED`. Extent original, trasările, UCI, scorurile și planul sigilat sunt în `SAH_STUDY_ROOT/studii/2026-12-03-hard-quiet-history/README.md`.
 
 </details>
+
+## Martorul istoric de ordonare
+
+<details>
+<summary><strong>Interpretarea martorului istoric de ordonare</strong></summary>
+
+- Studiul liniar înghețat a modificat ordinea și a păstrat alegerile finale în lotul său de transfer tactic.
+- Intervalul din partidele pereche include egalitatea. Rezultatul istoric H5/44k rămâne legat de mediul original.
+- Păstrează în indexul extern identitatea studiului și martorii deja analizați. Testează familii noi pe profilul live înainte de a susține o creștere de forță.
+
+</details>
