@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** An atomic, portable snapshot of the MatchStore preferences for a browser profile. */
-final class MatchLedgerPreferences implements MatchStore.Preferences {
+public final class MatchLedgerPreferences implements MatchStore.Preferences {
     private static final int VERSION = 1;
     private static final int MAX_BYTES = 2 * 1024 * 1024;
     private static final int MAX_ENTRIES = 1024;
@@ -22,9 +22,9 @@ final class MatchLedgerPreferences implements MatchStore.Preferences {
     private static final int LONG = 4;
     private Map<String, Object> values = new LinkedHashMap<>();
 
-    MatchLedgerPreferences() { }
+    public MatchLedgerPreferences() { }
 
-    MatchLedgerPreferences(String encoded) {
+    public MatchLedgerPreferences(String encoded) {
         if (encoded == null || encoded.length() > (MAX_BYTES + 2) / 3 * 4) throw invalid();
         byte[] bytes = Base64.getDecoder().decode(encoded);
         if (bytes.length > MAX_BYTES) throw invalid();
@@ -49,7 +49,7 @@ final class MatchLedgerPreferences implements MatchStore.Preferences {
         }
     }
 
-    String snapshot() {
+    public String snapshot() {
         if (values.size() > MAX_ENTRIES) throw new IllegalStateException("Too many match preferences");
         var bytes = new ByteArrayOutputStream();
         try (var output = new DataOutputStream(bytes)) {

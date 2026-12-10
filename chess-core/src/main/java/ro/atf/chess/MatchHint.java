@@ -110,7 +110,7 @@ public final class MatchHint {
         return choices.isEmpty() ? analyze(position) : new MatchHint(position, List.of(), null, choices);
     }
 
-    List<TacticalAnalysis.Variation> lines() { return lines; }
+    public List<TacticalAnalysis.Variation> lines() { return lines; }
     public int count() { return theory.isEmpty() ? lines.size() : theory.size(); }
     public int number() { return index + 1; }
     public TacticalAnalysis.Variation first() { return lines.get(0); }
