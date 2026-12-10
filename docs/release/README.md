@@ -307,11 +307,13 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 
 ### LangGraph pilot
 
-The pilot reviews the ordered JVM plan and original Surefire receipts. Keep its checkpoints in an external work directory, such as a subdirectory of `$env:TEMP`. Retain the checkpoint for resume. [Pilot inputs and commands](../../release-tools/README.md#langgraph-pilot)
+Use the pilot to review which JVM checks ran and which receipts are available for the candidate release. Keep its progress file, called a checkpoint, in an external work directory such as a subdirectory of `$env:TEMP`. It lets a reviewer resume after more receipts arrive. [Pilot inputs and commands](../../release-tools/README.md#langgraph-pilot)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Review release evidence with LangGraph
+    accDescr: The pilot checks the identity for a resumed review, compares the order of JVM checks and reconciles their receipts. It saves an advisory checkpoint.
     Java["Java review"] -->|supplies| Resume["Check identity"]
     Prior["Prior checkpoint"] -->|on resume| Resume
     Resume -->|continues| Order["Compare order"]

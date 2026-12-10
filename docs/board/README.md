@@ -15,6 +15,7 @@ The [analysis source map](analysis-sources.md) identifies stored opening referen
 | Interpret AI choices and evidence limits | [AI evaluation](ai-quality.md) |
 | Inspect the experimental Hard A search and its gates | [Hard A contract](hard-candidates.md) |
 | Follow review state and navigation | [Game Review](game-review.md) |
+| Understand how the finished-game list recovers | [Archive recovery](#recovering-the-finished-game-list) |
 | Choose component or platform proof | [Test strategy](../testing/README.md) |
 
 ## Tactics and points
@@ -256,7 +257,7 @@ flowchart LR
 <summary><strong>Legend — match lists and continuation</strong></summary>
 
 - A finished game moves from saved to finished in the same save.
-- Each list keeps up to ten entries. Active games sort by start time and results by finish time, newest first.
+- Each list keeps up to ten entries. The active list follows game creation order, newest first. The finished list normally shows the most recently completed results first.
 - Continuing an archived position uses an available slot and preserves the original result.
 
 </details>
@@ -279,7 +280,40 @@ The row counts each move by either color. Older entries without a date keep the 
 
 - **New game.** Use the first empty slot, then an archived slot. When all slots are active, setup announces replacement of the oldest saved match. Resuming preserves its position in the list.
 - **Archive limit.** The eleventh completion evicts the oldest result and its analysis.
-- **Recovery.** An unreadable active-order value falls back to slot order. A missing or damaged archive index is rebuilt from the readable finished checkpoints, using finish dates and the match ID for ties or unknown dates. The next successful completion commits the repaired index with the new result.
+- **Recovery.** Saved games fall back to slot order if their saved order cannot be read.
+
+### Recovering the finished-game list
+
+The archive stores each game's moves and result separately from the list's order. If the order is lost, **Finished games** can still show the games that can be opened.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: How Finished games chooses an order
+    accDescr: The list uses a usable saved order or recovers one from readable finished games. The next successful completion saves the selected order with its result.
+    Open["Finished games"] -->|checks| Order{"Order usable?"}
+    Order -->|yes| List["Show games"]
+    Order -->|no| Rebuild["Recover order"]
+    Rebuild -->|displays| List
+    Rebuild -->|on next finish| Save["Save result and order"]
+```
+
+<details>
+<summary><strong>Legend — saved order and recovery</strong></summary>
+
+- **Order usable.** Keep the saved sequence when it matches the archive's recognized IDs or the subset whose finished games can still be opened.
+- **Recover order.** Use readable finished games, newest finish first. Undated games follow the dated results, and match IDs give entries with the same or missing finish date a stable order.
+- **Save result and order.** Browsing reads the archive. The next successful completion commits the result and the selected order together. If the write is refused, the prior snapshot stays available for retry.
+
+</details>
+
+<details>
+<summary><strong>References — archive storage and recovery</strong></summary>
+
+- [Archive storage](../../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Recovery criteria](../testing/ATF_TestingStrategy.md#choosing-the-test-level)
+
+</details>
 
 ### Game flow evidence
 

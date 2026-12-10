@@ -6,6 +6,8 @@
 
 Choose the smallest check that can observe the behavior at risk. Add a platform probe when packaging, rendering or lifecycle is part of the contract. [Testing guide](../../atf-tests/ATF_TestingGuide.md) · [Testing index and executable selections](README.md).
 
+Keep dates, results and interpretations of individual executions in the release artifacts for the build they describe. The strategy records the expected behavior and how to verify it. [Release catalog](../../release/README.md) · [LangGraph evidence review](../release/README.md#langgraph-pilot)
+
 ## From change to evidence
 
 ```mermaid
@@ -56,9 +58,9 @@ For native E2E, identify the installed APK and device profile. For Web, record t
 
 Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
-- **Game Review on JVM** · Check the stored format, archive identity and recovery after a refused write. If the bookmark is missing or invalid, the review opens on the recorded result. When the saved variation is unavailable, the session opens at the saved ply in recorded history. At the archive boundary, verify that an unusable report leaves the game available, a stale checkpoint cannot restore its bookmark, and a refused write preserves the saved cursor. Check missing digests in the portable ledger, rejection of active or mismatched legacy reviews, and atomic replacement of an archived report and cursor on explicit external reanalysis. [Game Review coverage](../../atf-tests/README.md#game-review-bookmark-coverage)
-- **Opening the archive** · Exercise missing IDs, metadata without a checkpoint, and unreadable or unfinished entries. Verify that independent finished games remain readable and lookup leaves the snapshot intact. [Persistence coverage](../../atf-tests/README.md#persistence-coverage)
-- **Session restoration in MatchStore** · Check the resume target and durable bytes after a refused selection. With controlled storage and UCI responses, verify archive fallback when a slot loses its checkpoint. Exercise journal ownership when a legacy save has no ID or the opening choice changes, and check that stale, shorter or invalid writes preserve the accepted journal. Compare JaCoCo method counters using identical class bytes and the same test selection. [Persistence coverage](../../atf-tests/README.md#persistence-coverage)
+- **Game Review on JVM** · Check archive identity, bookmark fallback and recovery after a refused write. Exercise legacy import and explicit external reanalysis at the storage boundary. [Game Review coverage](../../atf-tests/README.md#game-review-bookmark-coverage)
+- **Opening the archive** · Exercise missing IDs, malformed storage keys and unreadable results. Check that viewing the list preserves the saved data and that the next completed save writes the result and recovered order together. [Finished-game recovery](../board/README.md#recovering-the-finished-game-list)
+- **Session restoration** · Verify what reopens after a restart or a refused selection. Use controlled storage and engine responses for journal ownership. Compare JaCoCo method counters with identical class bytes and test selection. [Persistence coverage](../../atf-tests/README.md#persistence-coverage)
 - **Game Review on Android** · Observe the displayed position after an app process restart. [Android qualification](android/apk-review.md#android-game-review-qualification)
 
 <details>

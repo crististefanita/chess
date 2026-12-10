@@ -93,16 +93,10 @@ flowchart LR
 
 Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep all three raw receipts, execution metadata and captures together. The publisher checks their run ID, the PID change between Why and restore, APK and device identity, and capture fingerprints.
 
-Use the same candidate and run identity in the [promotion request](ui-promotion.md#receipt-contract). For the signed 0.18.4 APK, the three Game Review phases passed 30 assertions on API 28, split 23, 5 and 2. The last phase verified the restored review in a new app process. [Original 0.18.4 evidence](../../../release/0.18.4/reports/README.md) · [Published editions](../../../release/README.md#published-release)
+Use the same candidate and run identity for the promotion request. Keep the results, device settings and original receipts with the published APK. [Promotion request](ui-promotion.md#receipt-contract) · [Published release evidence](../../../release/README.md#published-release)
 
-## Historical sanity observation
+## Choosing evidence for recovery
 
-The 2026-11-29 parity study (`SAH_STUDY_ROOT/.studii/2026-11-29-apk-review-parity`) passed 23 original assertions on API 28 at font scale 1.3. After two committed comparisons, a new process resumed at ply 2, searched plies 3–4 and assembled the complete review from those comparisons. Previous and Next retained the board rectangle, and the captured APK used source `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
+Use a focused sanity probe to investigate a restart or a visual regression. Use the signed qualification when the claim concerns the distributed APK. Select language, rotation and speech checks according to the behavior affected. [Platform acceptance](../../feedback/stockfish-web.md)
 
-This is focused sanity evidence. It does not qualify a new signed delivery, both languages in every rotation, physical TalkBack, or exact coaching on every previously incomplete context. Those remain separately selected acceptance in [feedback](../../feedback/stockfish-web.md). Current release links continue to identify their published artifact.
-
-## Signed delivery 0.18.1
-
-Edition [0.18.1](https://github.com/crististefanita/chess/blob/fb51ed59206b7219dcd33cdb15c99f1014380ac8/release/0.18.1/reports/README.md) carries this repair in the signed distribution APK, producer `7c71dc5e13eed97193732806634c0b4adb42686e`. The new API 28 probe checks 23 assertions on the distribution package: two comparisons are committed before force-stop, a new process resumes the prefix and searches only the missing suffix, and final aggregation starts no searches. Navigation and the actual frame remain bound to original UCI journals. The earlier isolated probe retains its original source and scope.
-
-Application source and instrumentation revision are declared separately. Oracle corrections reconcile the published batch with its exact UCI journal, including cache reuse; the newest journal is not necessarily the displayed observation. Compact acceptance covers Stockfish hints in RO/EN and restart. YAML renderer compatibility is an explicit fixture, distinct from the user's Stockfish entry. The full rotation and speech matrix remains in feedback.
+When refining a probe, record the application source and instrumentation revision separately. Reconcile what was displayed with the original engine transcript for that action. A packaged replay fixture exercises geometry and controls, while the Stockfish probe observes the analysis from the packaged provider.

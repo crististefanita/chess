@@ -4394,3 +4394,11 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#absentArchiveIdsCannotAliasAStoredTextId
     contract: "Reject missing and unknown archive IDs without aliasing a stored textual ID, and reopen the saved finished game without a storage transaction."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVE-ORDER-KEYS
+    base: "71e54807c1e8352860225c64cc7d06700aa92d28"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#aRejectedArchiveRepairPreservesAllResultsForRetry
+    contract: "Exclude foreign keys and invalid archive IDs when recovering the finished-game order, preserve the original bytes on a refused write, and save the repaired order with the next result."
+    allowDelete: false
