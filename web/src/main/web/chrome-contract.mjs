@@ -1,4 +1,4 @@
-// Generated from ro.atf.chess.UiChrome by web/tools/GenerateUiChrome.java.
+// Generated from ro.atf.chess.locale.UiChrome by web/tools/GenerateUiChrome.java.
 export const chrome = Object.freeze({ target: 48, title: 19, gap: 6, inset: 8, navigationMax: 384, compactWidth: 600 });
 export const backTargets = Object.freeze({
     MATCH: 'HOME',

@@ -29,7 +29,7 @@ flowchart LR
 
 - [Documentation governance](../governance/README.md)
 - [Release procedure](../release/README.md)
-- [RAG route catalog](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java)
+- [RAG route catalog](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagRouteCatalog.java)
 
 </details>
 
@@ -45,13 +45,13 @@ flowchart LR
 2. Keep unmet criteria and partial acceptance in active feedback. Move confirmed reusable behavior into its owner. Remove completed checklist entries and archive the original receipts.
 3. Put case IDs, lines, node counts and verdicts in the owning test data. From open feedback, link the executable case and keep the procedure reusable. [Native diagnostics](native-diagnostics.md)
 
-[FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java) rejects explicit closed statuses and completed checklists in EN and RO. It preserves open failures, fenced examples and source-line diagnostics. Reproduce the behavior to establish closure.
+[FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/governance/feedback/FeedbackLifecycleTest.java) rejects explicit closed statuses and completed checklists in EN and RO. It preserves open failures, fenced examples and source-line diagnostics. Reproduce the behavior to establish closure.
 
 ## Hard and RAG authority
 
-- **Hard selection.** Cite current priorities, component and transfer admission, and paired Elo before generic board guidance. Preserve the actual runtime selector and Basic/Advanced parity. [Hard feedback](../feedback/hard.md) · [Measurement protocol](hard-ab-elo.md) · [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java)
+- **Hard selection.** Cite current priorities, component and transfer admission, and paired Elo before generic board guidance. Preserve the actual runtime selector and Basic/Advanced parity. [Hard feedback](../feedback/hard.md) · [Measurement protocol](hard-ab-elo.md) · [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/ai/HardRagGovernanceTest.java)
 - **Separate verdicts.** Track move correctness, work saved, puzzle-route acceptance, independent transfer and measured Elo separately. Report `NOT_MEASURED` until qualified games supply Native Elo evidence.
-- **EN/RO.** The shared catalog owns paths, selectors and ordered verification IDs. Edition text owns headings and localized prose. Pair review compares catalog and retriever bytes and includes localized Java guidance and the test-change registry, even for an unmapped advisory route. [Locale checks](../../atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java) · [Catalog tests](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
+- **EN/RO.** The shared catalog owns paths, selectors and ordered verification IDs. Edition text owns headings and localized prose. Pair review compares catalog and retriever bytes and includes localized Java guidance and the test-change registry, even for an unmapped advisory route. [Locale checks](../../atf-tests/src/test/java/ro/atf/chess/release/rag/RagLocaleGovernanceTest.java) · [Catalog tests](../../atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java)
 - **Advisory evidence.** The optional LangGraph pilot compares the exact JVM plan and original Surefire receipts. APK and platform qualification use their own gates. [LangGraph pilot](../../release-tools/README.md#langgraph-pilot)
 
 ## Evidence storage and archived paths
@@ -64,4 +64,4 @@ Use local archives for recovery and historical comparison. A new task needs repr
 
 ## Verification boundaries
 
-[Documentation governance](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) checks navigation and owner structure; [paired governance](../../atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java) checks EN/RO inventory, outline and targets. Semantic translation still requires review. Component success is not Android/Web rendering, APK qualification or a playing-strength promotion.
+[Documentation governance](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java) checks navigation and owner structure; [paired governance](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java) checks EN/RO inventory, outline and targets. Semantic translation still requires review. Component success is not Android/Web rendering, APK qualification or a playing-strength promotion.

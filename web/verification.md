@@ -26,7 +26,7 @@ flowchart LR
 <details>
 <summary><strong>References — selection and proof</strong></summary>
 
-- [Test packages](tests/README.md) · [JVM and worker comparison](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java) · [APK–Web contracts](parity.md#contracts-and-checks)
+- [Test packages](tests/README.md) · [JVM and worker comparison](../atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java) · [APK–Web contracts](parity.md#contracts-and-checks)
 
 </details>
 
@@ -62,7 +62,7 @@ flowchart LR
 <summary><strong>References — build, packager and parity checks</strong></summary>
 
 - [Build entry point](Build-ChessWeb.ps1) · [Resource generator](tools/GenerateChessResources.java) · [Compiler dependencies](tools/teavm-dependencies.xml)
-- [Web packager](tools/package-web.mjs) · [Packager tests](tests/publication/package-web.test.mjs) · [Parity publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java)
+- [Web packager](tools/package-web.mjs) · [Packager tests](tests/publication/package-web.test.mjs) · [Parity publisher](../atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java)
 
 </details>
 
@@ -130,7 +130,7 @@ Use the [AI analysis guide](games.md#analysis-in-an-ai-match) for the UI journey
 
 - **Component.** `ReplayBoardLayoutTest` and `ChessWebStudyShellTest#replayChromeKeepsFixedSlots` check the fixed frames and invalid geometry. `ChessWebMatchAnalysisEvidenceTest` checks that a batch from the live position cannot qualify the history score or variation.
 - **Android.** Run `-AnalysisOnly -CompactMatchAnalysisOnly`, with `-Distribution -SourceCommit <sha>` for the exact signed APK. Import the original receipts with `AndroidSanityPublication#publishCompactMatchAnalysisSanity`. [Device setup and receipt](../docs/testing/android/android-replay.md#source-sized-replay-and-enlarged-text)
-- **Web.** `ChessWebMatchAnalysisPublication` verifies `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` and `chess.web.match.source`. Use a fresh `chess.web.match.extent`. The publisher runs Node against that immutable runtime and saves the reference batches beside the original captures. [Stockfish reference](tests/match/analysis/stockfish-match-reference.mjs) · [JVM publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java)
+- **Web.** `ChessWebMatchAnalysisPublication` verifies `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` and `chess.web.match.source`. Use a fresh `chess.web.match.extent`. The publisher runs Node against that immutable runtime and saves the reference batches beside the original captures. [Stockfish reference](tests/match/analysis/stockfish-match-reference.mjs) · [JVM publisher](../atf-tests/src/test/java/ro/atf/chess/web/evidence/match/ChessWebMatchAnalysisPublication.java)
 
 | Checkpoint | Assertion |
 | --- | --- |
@@ -197,7 +197,7 @@ The [review commands](game-review.md#game-review) own import and a real reload. 
 | Fresh active and archived reports | Independent run of the packaged Stockfish WASM in calculation order | Exact projected review and both batches per ply. [Stockfish comparison](#stockfish-review-comparison-in-extent) |
 | Compact analysis in an AI match | Exact packaged Stockfish batches for the history and live positions | Localized score, meter, hint and replay from the displayed ply. [Compact receipt](#native-source-sized-replay-sanity) |
 
-Both runtimes derive the shuffle seed from the same board fields and use the original JVM bounded-index rule. Saved choices keep their historical JVM order. The parity snapshot checks sequences from the initial position and after 1.e4, including cycle boundaries and a large saved choice. [Portable opening selection](../chess-core/src/main/java/ro/atf/chess/OpeningRepertoire.java) · [Seeded reply regression](../atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java)
+Both runtimes derive the shuffle seed from the same board fields and use the original JVM bounded-index rule. Saved choices keep their historical JVM order. The parity snapshot checks sequences from the initial position and after 1.e4, including cycle boundaries and a large saved choice. [Portable opening selection](../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningRepertoire.java) · [Seeded reply regression](../atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebBotEvidenceTest.java)
 
 ### Stockfish review comparison in Extent
 
@@ -226,8 +226,8 @@ flowchart LR
 <details>
 <summary><strong>References — reference run and receipt validation</strong></summary>
 
-- [Node Stockfish reference](tests/publication/stockfish-review-reference.mjs) · [JVM comparison](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java) · [Comparator regression test](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java)
-- [Active-game publication](../atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java) · [Archive publication](../atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java)
+- [Node Stockfish reference](tests/publication/stockfish-review-reference.mjs) · [JVM comparison](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/WebStockfishReviewReference.java) · [Comparator regression test](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/WebStockfishReviewReferenceTest.java)
+- [Active-game publication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebGamePublication.java) · [Archive publication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebArchiveReviewsPublication.java)
 
 </details>
 
@@ -261,7 +261,7 @@ flowchart LR
 <details>
 <summary><strong>References — review and acceptance</strong></summary>
 
-- [Pilot commands](../release-tools/README.md#langgraph-pilot) · [LangGraph implementation](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Release qualification](../docs/release/README.md#qualification-and-publication)
+- [Pilot commands](../release-tools/README.md#langgraph-pilot) · [LangGraph implementation](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/release/rag/RagLangGraphPilotAudit.java) · [Release qualification](../docs/release/README.md#qualification-and-publication)
 
 </details>
 

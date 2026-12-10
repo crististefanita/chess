@@ -32,7 +32,7 @@ Position history determines legal repetition and continues to matter after a cac
 - **Legal continuation.** Let `L(s)` be the legal moves at state `s`. For target `q`, use `R(s,q) = { m ∈ L(s) | destination(m) = q and victim(s,m) exists }`.
 - **Frontier value.** In check, search legal evasions. Outside check, keep the maximum of the static score and the negated scores of eligible children. Terminal outcomes keep their own scores.
 - **Comparable roots.** Use the same horizon, extension mode and budget. Separate exact scores from bounds. Count roots only after completion and charge visits from interrupted work as well.
-- **Reported line.** The score and variation come from the same search. Its nominal horizon does not include extra frontier visits. [Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Native diagnostics](../testing/native-diagnostics.md)
+- **Reported line.** The score and variation come from the same search. Its nominal horizon does not include extra frontier visits. [Frontier components](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java) · [Native diagnostics](../testing/native-diagnostics.md)
 
 ### Adaptive foreground budget
 
@@ -65,7 +65,7 @@ flowchart LR
 <summary><strong>References — source and checks</strong></summary>
 
 - [match-ai.yaml](../../chess-core/src/main/resources/match-ai.yaml)
-- [AiDocumentationBudgetTest.java](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java)
+- [AiDocumentationBudgetTest.java](../../atf-tests/src/test/java/ro/atf/chess/governance/source/AiDocumentationBudgetTest.java)
 
 </details>
 
@@ -75,7 +75,7 @@ flowchart LR
 | Keep work | Retain the recursive stack, root order and transpositions of this decision. Charge reserved work to the same allowance. |
 | Accept a changed final leader | Require the applicable [promotion](#closed-promotion-confirmation), [queen reply](#capture-root-queen-reply-verification) or [outside-pawn](pawn-race.md) proof. |
 
-[Adaptive and interruption components](../../atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java)
+[Adaptive and interruption components](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardAdaptivePolicyTest.java)
 
 ### Recapture at the Hard frontier
 
@@ -83,11 +83,11 @@ The root guard is eligible when a pawn and a queen can legally capture the **sam
 
 - Inspect the last capture for a rook or queen recapture after taking a pawn on its penultimate rank, or a pawn recapture after a minor-piece exchange.
 - Charge the extra reply to the existing budget. Keep the nominal H5 line and store exact recapture values separately by target square.
-- Compare positions at the same horizon, then verify the roots the normal search actually publishes. [Executable frontier witnesses](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) · [Stockfish 19 search](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+- Compare positions at the same horizon, then verify the roots the normal search actually publishes. [Executable frontier witnesses](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java) · [Stockfish 19 search](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
 
 ### Exact cache for Hard
 
-Cache an exact line under the position, remaining depth, distance from the root, objective and active extension mode. Preserve the target square for a targeted recapture. A cached visit still consumes one visit. [Recapture and interruption components](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
+Cache an exact line under the position, remaining depth, distance from the root, objective and active extension mode. Preserve the target square for a targeted recapture. A cached visit still consumes one visit. [Recapture and interruption components](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java)
 
 | Entry | Valid use |
 |---|---|
@@ -96,7 +96,7 @@ Cache an exact line under the position, remaining depth, distance from the root,
 | Exact | Reuse the full-window score and legal line. |
 | Interrupted | Leave the branch and its iteration incomplete. |
 
-[Frontier components](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+[Frontier components](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
 
 ### Calibrating Basic with selective depth
 
@@ -120,7 +120,7 @@ For competing roots, verify the pawn exchange from complete comparisons at a com
 2. If a winning mate is absent, use a narrow mate threshold to nominate an omitted root.
 3. Accept it only after full-window confirmation at the same proof horizon with the same allowance and repetition context. Otherwise retain the finished result.
 
-Report the horizon that proved the mate. [Budget boundary and repetition controls](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
+Report the horizon that proved the mate. [Budget boundary and repetition controls](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java)
 
 #### Rook-mate qualification baseline
 
@@ -128,15 +128,15 @@ Check the first choice and every legal defense without supplying the quest key t
 
 ### Closed promotion confirmation
 
-When a deeper iteration changes the leader, verify the promotion exchange from completed search evidence. Check both roots to the same depth and confirm the opponent’s reply within the original allowance. Preserve the incumbent on incomplete evidence. [Promotion verification](../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java)
+When a deeper iteration changes the leader, verify the promotion exchange from completed search evidence. Check both roots to the same depth and confirm the opponent’s reply within the original allowance. Preserve the incumbent on incomplete evidence. [Promotion verification](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicyTest.java)
 
 ### Bounded pawn-ending conversion
 
-Derive promotion plans from the board and legal replies. Search under the current budget and report proof, draw and interruption separately. [Pawn race algorithm](pawn-race.md) · [Component proof](../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java)
+Derive promotion plans from the board and legal replies. Search under the current budget and report proof, draw and interruption separately. [Pawn race algorithm](pawn-race.md) · [Component proof](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnPushProofTest.java)
 
 ### Native secondary-move verification
 
-With principal variation search enabled, a secondary move first probes a null window. A full-width search follows only when the probe improves alpha inside the current window. [Independent minimax components](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+With principal variation search enabled, a secondary move first probes a null window. A full-width search follows only when the probe improves alpha inside the current window. [Independent minimax components](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardPrincipalVariationTest.java)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -163,12 +163,12 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [Search implementation](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java)
-- [Minimax and bound checks](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+- [Search implementation](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java)
+- [Minimax and bound checks](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardPrincipalVariationTest.java)
 
 </details>
 
-[Portable witnesses](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Frontier quality checks](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
+[Portable witnesses](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Frontier quality checks](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/TacticalFrontierCheckTest.java)
 
 ### Closing a pawn recapture at the completed horizon
 
@@ -178,7 +178,7 @@ A non-mating piece capture at an odd horizon can leave an immediate legal pawn r
 - Charge confirmation to the shared budget. If the search stops before proof, keep the eligible result.
 - Keep the scored PV and the mate or draw status attached to their own comparison.
 
-[Recapture components](../../atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java) · [Cache components](../../atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java) · [Portable oracle phases](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
+[Recapture components](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/FrenchRecaptureTest.java) · [Cache components](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/FrontierCacheTest.java) · [Portable oracle phases](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
 
 ### Capture-root queen-reply verification
 
@@ -186,13 +186,13 @@ A root capture can leave an exposed queen at the end of the odd horizon. Recheck
 
 - The [configuration](../../chess-core/src/main/resources/queen-reply-verification.yaml) sets activation, minimum phase and the aspiration window.
 - Proofs retain actual legal replies, the common score window and original oracle receipts.
-- The [component](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) covers configuration, exact ties and foreign receipts. [Verification evidence](../../artifacts/engine/calibration/hard-studies.md#bounded-queen-reply-verification)
+- The [component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) covers configuration, exact ties and foreign receipts. [Verification evidence](../../artifacts/engine/calibration/hard-studies.md#bounded-queen-reply-verification)
 
 ## Opening lessons and puzzles
 
 ### Verified Nimzo development
 
-Use verified repertoire entries for exact positions that already carry a qualified recommendation. Keep move legality, active color and castling rights in the position identity. Keep the actual opponent and coaching routes separate when auditing a recommendation. [Nimzo and scope components](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
+Use verified repertoire entries for exact positions that already carry a qualified recommendation. Keep move legality, active color and castling rights in the position identity. Keep the actual opponent and coaching routes separate when auditing a recommendation. [Nimzo and scope components](../../atf-tests/src/test/java/ro/atf/chess/opening/book/NimzoRepertoireTest.java)
 
 ### Opening checks
 
@@ -237,20 +237,20 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [Stockfish coaching](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
-- [Coaching component checks](../../atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java)
+- [Stockfish coaching](../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java)
+- [Coaching component checks](../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishCoachingComponentTest.java)
 - [Native hint audit](../testing/engine/hint-audit.md)
 
 </details>
 
-For product hints, the MultiPV projection offers up to three legal lines. Alternatives must lie within both **60 cp** and **50 WDL expected-score points**, or have the same mate distance. Changing tabs reuses the result for that context. [Projection](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Provider contract](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
+For product hints, the MultiPV projection offers up to three legal lines. Alternatives must lie within both **60 cp** and **50 WDL expected-score points**, or have the same mate distance. Changing tabs reuses the result for that context. [Projection](../../chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java) · [Provider contract](../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/ExternalEngineAnalysisTest.java)
 
 ### Hint exchange verification
 
 The Native hint budget covers the seed, tactical exchanges and root comparison. The triggered proof uses its own reserve. [Match policy](../../chess-core/src/main/resources/match-ai.yaml) · [Dynamic proof](#dynamic-coaching-frontier)
 
-- **Scored result.** Retain the source position, completed depth, score and legal PV. [Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java)
-- **Preview.** Replay the recorded line. A static replay estimate is an auxiliary value. [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
+- **Scored result.** Retain the source position, completed depth, score and legal PV. [Hint contracts](../../atf-tests/src/test/java/ro/atf/chess/analysis/MatchHintTest.java)
+- **Preview.** Replay the recorded line. A static replay estimate is an auxiliary value. [Read-only replay](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPreviewTest.java)
 
 ### Selective hint comparison and move-by-move audit
 
@@ -262,11 +262,11 @@ Keep the seed leader and at least one challenger from another completed horizon.
 | Odd depth `h` | `h − 1` |
 | Confirmation incomplete in the same mode | Publish the seed at its actual depth. |
 
-For a referee comparison, keep the same position, perspective, depth and options. Grade the root, first reply and endpoint separately. [Audit protocol](../testing/engine/hint-audit.md) · [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+For a referee comparison, keep the same position, perspective, depth and options. Grade the root, first reply and endpoint separately. [Audit protocol](../testing/engine/hint-audit.md) · [Component contracts](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
 
 ### Italian credit correction and native Hard calibration
 
-Earlier-horizon credit can nominate a candidate. Demote a material offer when its raw completed score leaves the admissible window. Keep balanced exchanges and challengers whose bounds leave the outcome open. [Credit and sound-sacrifice checks](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
+Earlier-horizon credit can nominate a candidate. Demote a material offer when its raw completed score leaves the admissible window. Keep balanced exchanges and challengers whose bounds leave the outcome open. [Credit and sound-sacrifice checks](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
 
 Calibrate the foreground opponent through the actual playing route and pair both colors under a fixed configuration. Keep unfinished outcomes visible and separate from draws. [League protocol](../testing/hard-ab-elo.md)
 
@@ -293,7 +293,7 @@ Record the foreground decision, offered hints and displayed estimate at the same
 | Competing capture roots | All selected roots are captures. One captures a pawn and a root taking another piece admits a legal checking pawn capture. |
 | A candidate line ends in an open exchange | At or beyond the seed horizon, the ending capture admits a legal recapture under the configured predicate. Recompute the whole comparison on activation. |
 
-The extension allowance and its zero setting come from [the match policy](../../chess-core/src/main/resources/match-ai.yaml). Each route applies its own legality predicate before scoring. [Competing captures](../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java) · [Closing the scored exchange](../../atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java)
+The extension allowance and its zero setting come from [the match policy](../../chess-core/src/main/resources/match-ai.yaml). Each route applies its own legality predicate before scoring. [Competing captures](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintRecaptureRegressionTest.java) · [Closing the scored exchange](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenPieceRecaptureTest.java)
 
 ### Scored line continuity
 
@@ -302,7 +302,7 @@ After a selective comparison, publish its own leader, variation and completed de
 - Exact position and cache mode.
 - Legal PV, score, completed depth and charged work.
 
-Review and foreground play retain their own evaluation routes. [Continuity components](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Evidence and scope](../testing/engine/hard-hint-study.md)
+Review and foreground play retain their own evaluation routes. [Continuity components](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenRecaptureTest.java) · [Evidence and scope](../testing/engine/hard-hint-study.md)
 
 ### Preference on exact score ties
 
@@ -312,7 +312,7 @@ Apply the preference only when two non-mating values are exactly equal. Verify t
 - The added defense is legal and the new defender cannot be captured immediately.
 - When the piece behind the ray is a queen, account for any pin on the attacker.
 
-Publish the preferred move and retain the other root in the diagnostic result. [Predicate](../../chess-core/src/main/java/ro/atf/chess/HintPinSupport.java) · [Component counterexamples](../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
+Publish the preferred move and retain the other root in the diagnostic result. [Predicate](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/HintPinSupport.java) · [Component counterexamples](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPinSupportTest.java)
 
 ### Root coverage and ranking
 
@@ -321,18 +321,18 @@ For a two-root defensive comparison, add eligible, distinct moves in order.
 1. Add the missing theory root once.
 2. Add up to one legal quiet queen move pressuring an undefended pawn and an opposing minor. Rank by affected pawns, then affected minors, then canonical move order.
 
-All selected roots consume the same comparison budget and are ranked by the scored search. Grade the selected root, first opposing reply and endpoint separately. [Coverage policy](../../chess-core/src/main/java/ro/atf/chess/HintCandidateCoverage.java) · [Component checks](../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java)
+All selected roots consume the same comparison budget and are ranked by the scored search. Grade the selected root, first opposing reply and endpoint separately. [Coverage policy](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/HintCandidateCoverage.java) · [Component checks](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintCandidateCoverageTest.java)
 
 ### Dynamic coaching frontier
 
-The Native hint study can trigger a separately charged tactical proof. An incomplete proof records its status and publishes no scored continuation. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
+The Native hint study can trigger a separately charged tactical proof. An incomplete proof records its status and publishes no scored continuation. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/CoachingProof.java)
 
 | Input or result | Owner |
 |---|---|
 | Trigger and reserve | [Proof configuration](../../chess-core/src/main/resources/coaching-proof.yaml) |
-| Legal continuation and incomplete proof | [Coaching components](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java) |
-| Scope and stability | [Scope](../../atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java) · [Stability](../../atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java) |
-| Independent evaluation | [Cold oracle controls](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java) |
+| Legal continuation and incomplete proof | [Coaching components](../../atf-tests/src/test/java/ro/atf/chess/engine/analysis/CoachingProofTest.java) |
+| Scope and stability | [Scope](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingScopeTest.java) · [Stability](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingStabilityTest.java) |
+| Independent evaluation | [Cold oracle controls](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingProofOracleTest.java) |
 
 ### Free counterplay after a short checking line
 
@@ -342,7 +342,7 @@ When an eligible quiet check ends in unsupported material compensation, compare 
 - Use known sound sacrifices and interrupted proofs as counterexamples.
 - Preserve the original receipts when reading earlier analysis cache formats.
 
-[Counterplay components](../../atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java)
+[Counterplay components](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/FrenchCoachingTest.java)
 
 ### Quiet opposing offers inside a hint
 
@@ -352,7 +352,7 @@ If a quiet non-pawn offer is immediately captured in the proposed line, verify l
 - Preserve generation order, original histories and the known sound offers.
 - Keep selected depth, work counters and preview bound to the scored line.
 
-[Components](../../atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java) · [Independent comparison](../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java)
+[Components](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyReplyTest.java) · [Independent comparison](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java)
 
 ## Evidence and qualification
 
@@ -419,7 +419,7 @@ Expected score is `E = W + D/2` in permille. Compare forced roots at a common co
 | Hard foreground | Up to H6 with a stable leader, plus the conditional rook extension | 100,000–200,000 adaptively |
 | Hint | Offline Native reference, up to H7 ordinary | 200,000 ordinary and a separate [proof reserve](#dynamic-coaching-frontier) |
 
-`AiLeagueBenchmarkTest` plays Basic, Advanced and Hard from the same opening prefixes with colors reversed. It reports W/D/L/U and the paired interval. Unfinished games retain their own status at the cap. [League benchmark](../../atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java)
+`AiLeagueBenchmarkTest` plays Basic, Advanced and Hard from the same opening prefixes with colors reversed. It reports W/D/L/U and the paired interval. Unfinished games retain their own status at the cap. [League benchmark](../../atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeagueBenchmarkTest.java)
 
 The Native conversion tests cover elementary rook and queen endings for both colors. The product bar reports the Stockfish result from White’s perspective.
 
@@ -433,7 +433,7 @@ Freeze the Stockfish binary, strength, node request and game cap before playing 
 
 - **Displayed rating.** [Original anchor fixture](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Game Review rating model](game-review.md)
 - **Candidate strength.** [Paired calibration protocol](../testing/hard-ab-elo.md#paired-games-and-elo)
-- **Fresh anchor run.** `AiAnchorBenchmarkTest` plays both colors against the configured Stockfish. It checks each result by replaying the recorded checkpoint and writes a new TSV with Extent. [Anchor benchmark](../../atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java)
+- **Fresh anchor run.** `AiAnchorBenchmarkTest` plays both colors against the configured Stockfish. It checks each result by replaying the recorded checkpoint and writes a new TSV with Extent. [Anchor benchmark](../../atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AiAnchorBenchmarkTest.java)
 
 #### Live-version calibration
 
@@ -449,6 +449,6 @@ Store the played root, the first opposing reply and the endpoint separately. Kee
 
 ### Native frontier study and quest audit
 
-Check for quiet defenses and unfinished exchanges at a common horizon under one shared allowance. An isolated root probe explains a line, and the complete search determines the published choice. [Executable oracle witnesses](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+Check for quiet defenses and unfinished exchanges at a common horizon under one shared allowance. An isolated root probe explains a line, and the complete search determines the published choice. [Executable oracle witnesses](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
 
 Use the actual opponent policy to audit exercise choices. Track each selected move, its completed depth, charged visits and the resulting variation. Check the configured repertoire and adaptive ceilings independently. [Exercise benchmark](../testing/engine/puzzles/hard-puzzle-study.md)

@@ -21,7 +21,7 @@ try {
 
     $snakeYaml = Join-Path $repository 'org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar'
     $classPath = "atf-tests/target/classes$([IO.Path]::PathSeparator)$snakeYaml"
-    $entryPoint = 'ro.atf.chess.QuestDifficulty'
+    $entryPoint = 'ro.atf.chess.puzzle.study.QuestDifficulty'
     $order = & java -cp $classPath $entryPoint
     if ($LASTEXITCODE -ne 0) { throw 'Could not generate the mate-in-one order.' }
 

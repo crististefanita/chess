@@ -25,7 +25,7 @@ flowchart LR
 <summary><strong>References — promotion authority</strong></summary>
 
 - [ReleaseGate.java](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
-- [PromotionQualification.java](../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java)
+- [PromotionQualification.java](../../release-tools/src/main/java/ro/atf/chess/release/qualification/PromotionQualification.java)
 
 </details>
 
@@ -93,7 +93,7 @@ flowchart LR
 The catalog links each edition's `reports/README.md`. Keep one direct link per evidence file. Keep paths referenced by qualification and delivery stable. Group auxiliary evidence under `android/`, `web/`, `governance/` or `publication/`.
 
 1. Compare evidence bytes before and after reorganizing the index. Keep the original Extent, receipt archives and source commits.
-2. Run the offline dossier check on both branches. It verifies index coverage, duplicate links and HTML, ZIP fingerprints and CRCs. It reconciles each JVM case with the original Surefire XML and replays all three Android Game Review phases, including restart, against the qualified run and the published assertion total. [Executable checks](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
+2. Run the offline dossier check on both branches. It verifies index coverage, duplicate links and HTML, ZIP fingerprints and CRCs. It reconciles each JVM case with the original Surefire XML and replays all three Android Game Review phases, including restart, against the qualified run and the published assertion total. [Executable checks](../../atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java)
 3. Check committed EN/RO parity. Use `local-delivery` with the exact archived APK for delivery replay. The dossier check reads the two qualified editions in the catalog and needs only the Git checkout and the release-tools classpath.
 
 ```powershell
@@ -196,7 +196,7 @@ if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
 </details>
 
-The pair gate compares tracked Markdown, heading order, links, exact release evidence and shared Git objects. Its declared edition-specific files carry the localized governance and RAG behavior. [Pair contract](../../release-tools/src/main/java/ro/atf/chess/release/DocumentationPair.java) · [Testing strategy](../testing/README.md#choosing-the-test-level)
+The pair gate compares tracked Markdown, heading order, links, exact release evidence and shared Git objects. Its declared edition-specific files carry the localized governance and RAG behavior. [Pair contract](../../release-tools/src/main/java/ro/atf/chess/release/documentation/DocumentationPair.java) · [Testing strategy](../testing/README.md#choosing-the-test-level)
 
 ## Strict Exception for Installing the Exact APK
 
@@ -217,7 +217,7 @@ Use this exception when publication has explicit approval, the signer changed, a
 - Read the current certificate from the [release catalog](../../release/README.md). Strict releases identify it in the qualification receipt. Exception releases identify it in the build receipt.
 - `Initialize-J7Signing.ps1` checks the complete signing record in `infrastructure/signing` under `-DataRoot`, outside the source and TMP. The project record in [`.atf-signing`](../../release-tools/.atf-signing/README.md) loads automatically when present. Its PKCS12 password is DPAPI-protected for the original Windows account. Recover the identity separately on a different account.
 - Load `J7_SIGNING_STORE` and `J7_SIGNING_PASSWORD` by dot-sourcing the signing script in the build session. An authorized replacement uses `-StartNewIdentity`, with `-ProjectIdentity` for the project record. Initialization uses the catalog for current certificate evidence; the continuity script can use an explicit baseline.
-- `signing-continuity` requires the same certificate in `UPGRADE`. A changed certificate needs `CLEAN_INSTALL`. Android does not migrate local saves across different signers. Signed distribution sanity checks the installed APK bytes and requires a device without the game package. [Certificate controls](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
+- `signing-continuity` requires the same certificate in `UPGRADE`. A changed certificate needs `CLEAN_INSTALL`. Android does not migrate local saves across different signers. Signed distribution sanity checks the installed APK bytes and requires a device without the game package. [Certificate controls](../../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java)
 
 Use the externally staged candidate, its own Maven repository and fresh report paths. Verify Android API compatibility with `-Pj7Distribution :app:assembleRelease :app:lintRelease`. Keep the lint result with the signed APK build receipt. Run `:app:assembleReleaseAndroidTest` when preparing the separate device checks.
 
@@ -300,7 +300,7 @@ Supply the exact checkout root as `source-root`. The CLI rejects subdirectories 
 $paths = @(git -C $checkout diff --name-only --no-renames $reviewBase $candidateCommit)
 . "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch release-tools)
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
+java -cp $releaseClasspath ro.atf.chess.release.rag.ReleaseRag $scratch @paths
 ```
 
 </details>
@@ -333,7 +333,7 @@ flowchart LR
 <details>
 <summary><strong>References — review and checkpoint</strong></summary>
 
-- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java)
 - [pilot.mjs](../../release-tools/langgraph/pilot.mjs)
 
 </details>

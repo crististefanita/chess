@@ -28,9 +28,9 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [HardMoveAudit](../../atf-tests/src/test/java/ro/atf/chess/HardMoveAudit.java)
-- [NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
-- [HardQuestTransferBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+- [HardMoveAudit](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAudit.java)
+- [NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java)
+- [HardQuestTransferBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestTransferBenchmarkTest.java)
 
 </details>
 
@@ -125,9 +125,9 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [PairedElo](../../atf-tests/src/test/java/ro/atf/chess/PairedElo.java)
-- [PairedEloResolvedTest](../../atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java)
-- [NativeHardPairedExchangeTest](../../atf-tests/src/test/java/ro/atf/chess/NativeHardPairedExchangeTest.java)
+- [PairedElo](../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/PairedElo.java)
+- [PairedEloResolvedTest](../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/PairedEloResolvedTest.java)
+- [NativeHardPairedExchangeTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardPairedExchangeTest.java)
 
 </details>
 
@@ -154,6 +154,6 @@ Report W/D/L/U, resolved ΔElo and its 95% interval, and the unfinished sensitiv
 
 ## Auditable result and decision
 
-Publish the original expected, actual and verdict rows in Extent. Bind evidence to source, run and history. Retain the study index, complete PGNs and replayable decision journal under the external `SAH_STUDY_ROOT`; keep raw referee or coaching records needed to reproduce the claim. [League receipt controls](../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
+Publish the original expected, actual and verdict rows in Extent. Bind evidence to source, run and history. Retain the study index, complete PGNs and replayable decision journal under the external `SAH_STUDY_ROOT`; keep raw referee or coaching records needed to reproduce the claim. [League receipt controls](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java)
 
 Record the parent and candidate, the single change, regression and transfer verdicts, conversion, W/D/L/U, ΔElo with uncertainty or `NOT_MEASURED`, charged work and p95. State the decision and the criterion that determined it. The release workflow owns APK qualification.

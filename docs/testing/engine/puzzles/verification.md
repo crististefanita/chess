@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [Puzzle replay](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java) · [Android runner](../../../../scripts/run-android-sanity.ps1) · [Receipt publisher](../../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [Puzzle replay](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java) · [Android runner](../../../../scripts/run-android-sanity.ps1) · [Receipt publisher](../../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -40,10 +40,10 @@ flowchart LR
 
 | Check | What it proves |
 |---|---|
-| [Catalog and solution](../../../../atf-tests/src/test/java/ro/atf/chess/TacticsCatalogTest.java) | Unique key, legal payoff, stable IDs and replies after the published line. |
-| [Payoff and saved attempts](../../../../atf-tests/src/test/java/ro/atf/chess/QuestPayoffTest.java) | Intermediate stages, alternative endings and restored progress. |
-| [Awards](../../../../atf-tests/src/test/java/ro/atf/chess/QuestRewardsTest.java) | Streak, cap, duplicate-award prevention and separate totals. |
-| [Explanation studies](../../../../atf-tests/src/test/java/ro/atf/chess/QuestDefenseStudyTest.java) | Key, legal defense, locale and material. Hard receives the board and level before the authored answer is used for comparison. |
+| [Catalog and solution](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java) | Unique key, legal payoff, stable IDs and replies after the published line. |
+| [Payoff and saved attempts](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java) | Intermediate stages, alternative endings and restored progress. |
+| [Awards](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java) | Streak, cap, duplicate-award prevention and separate totals. |
+| [Explanation studies](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java) | Key, legal defense, locale and material. Hard receives the board and level before the authored answer is used for comparison. |
 
 The chapter fingerprint covers the key and result at three plies. The verifier also replays each published `payoff-line`, including legal replies after its final move. The independent set stays in test resources.
 
@@ -65,20 +65,20 @@ node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-t
 
 | Contract | Component |
 |---|---|
-| Keep the saved defense and move cursor in both directions. | [Replay](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java) |
-| Show the piece hint, move hint and explanation in order. | [Hint stages](../../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) |
-| Keep the board square, 48 dp targets and space for Danger. | [Explanation layout](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java) · [Board size](../../../../atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java) |
-| Distinguish a real threat from an illegal or neutralized capture. | [Danger](../../../../atf-tests/src/test/java/ro/atf/chess/QuestDangerTest.java) |
+| Keep the saved defense and move cursor in both directions. | [Replay](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java) |
+| Show the piece hint, move hint and explanation in order. | [Hint stages](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java) |
+| Keep the board square, 48 dp targets and space for Danger. | [Explanation layout](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java) · [Board size](../../../../atf-tests/src/test/java/ro/atf/chess/board/BoardPanelLayoutTest.java) |
+| Distinguish a real threat from an illegal or neutralized capture. | [Danger](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestDangerTest.java) |
 
-For a rendered replay, read `replayDisplay` in the original receipt. At 1.3× text the capture source can differ by display profile. Validate all four board corners against the reported geometry. [Capture geometry](../../../../atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java)
+For a rendered replay, read `replayDisplay` in the original receipt. At 1.3× text the capture source can differ by display profile. Validate all four board corners against the reported geometry. [Capture geometry](../../../../atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java)
 
 At 720 × 1280 logical resolution and 320 dpi, the Android 9 probe may need the full device frame when UI Automation crops it. At 1080 × 1920 the probe can use UI Automation. Both reference profiles use 1.3× text.
 
 ## Puzzle progress
 
-- **Saved state.** Resume by ID after catalog growth, retry a rejected write, and award a solved exercise once. Check shared streak and chapter totals at the storage boundary. [Progress](../../../../atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java) · [Store](../../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
-- **Navigation.** Keep options, flip and Back consistent with the allocated board area. Check locale persistence and footer targets with their component owners. [Language](../../../../atf-tests/src/test/java/ro/atf/chess/AppLanguagePreferenceTest.java) · [Chrome](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java) · [Android/Web presentation](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java)
-- **Catalog.** Check public uniqueness and keep the independent holdout separate. Consult the current test for counts. [Catalog inventory](../../../../atf-tests/src/test/java/ro/atf/chess/QuestCatalogTest.java)
+- **Saved state.** Resume by ID after catalog growth, retry a rejected write, and award a solved exercise once. Check shared streak and chapter totals at the storage boundary. [Progress](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java) · [Store](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+- **Navigation.** Keep options, flip and Back consistent with the allocated board area. Check locale persistence and footer targets with their component owners. [Language](../../../../atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java) · [Chrome](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java) · [Android/Web presentation](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java)
+- **Catalog.** Check public uniqueness and keep the independent holdout separate. Consult the current test for counts. [Catalog inventory](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java)
 
 <details>
 <summary><strong>Select an Android probe and publish its receipt</strong></summary>
@@ -96,7 +96,7 @@ Pass the relevant switch to `scripts/run-android-sanity.ps1`. In Maven, use `-Dt
 - Run the six-chapter navigation probe in `ro` at 720 × 1280 / 320 dpi and in `en` at 1080 × 1920 / 440 dpi, both at 1.3× text. Check that opening options or flipping preserves the board geometry and that Back closes options first.
 - Use `puzzle_options`, `puzzle_flip_board`, `puzzle_main_menu`, `puzzle_points`, `puzzle_streak`, `quest_previous` and `quest_next` to identify the controls in the accessibility tree.
 
-Extent binds the assertions and capture fingerprints to the run and APK. [Native prerequisites](../../README.md#android-sanity) · [Receipt publisher](../../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+Extent binds the assertions and capture fingerprints to the run and APK. [Native prerequisites](../../README.md#android-sanity) · [Receipt publisher](../../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -106,9 +106,9 @@ For browser behavior use the [Web acceptance checks](../../README.md#web-engine-
 
 | Evidence | Owner |
 |---|---|
-| Legal candidates, exact scores, fallback and fixed budgets | [Hint candidate coverage](../../../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java) |
-| Oracle origin, clocks and full legal prefix | [FEN audit](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java) |
-| Ordinary Hard against all legal mate defenses | [Native mate benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java) |
-| Root, full continuation and rejected receipts | [Promotion negative control](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java) |
+| Legal candidates, exact scores, fallback and fixed budgets | [Hint candidate coverage](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintCandidateCoverageTest.java) |
+| Oracle origin, clocks and full legal prefix | [FEN audit](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishFenAuditTest.java) |
+| Ordinary Hard against all legal mate defenses | [Native mate benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java) |
+| Root, full continuation and rejected receipts | [Promotion negative control](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java) |
 
-Use the [study procedure](hard-puzzle-study.md) to freeze the inventory and the [learning archive](learning-archive.md#root-and-full-line-admission) to interpret independent H17/H19 comparisons. The opt-in Ruy and Scotch continuation benchmarks record their own quality verdicts. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchContinuationBenchmarkTest.java)
+Use the [study procedure](hard-puzzle-study.md) to freeze the inventory and the [learning archive](learning-archive.md#root-and-full-line-admission) to interpret independent H17/H19 comparisons. The opt-in Ruy and Scotch continuation benchmarks record their own quality verdicts. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/ScotchContinuationBenchmarkTest.java)

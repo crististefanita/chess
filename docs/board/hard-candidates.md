@@ -8,8 +8,8 @@
 |---|---|
 | [Master policy](../../chess-core/src/main/resources/hard-master.yaml) | Experimental reference, separate core and certificate allowances |
 | [Next-candidate policy](../../chess-core/src/main/resources/hard-next.yaml) | Versioned settings and mechanisms, only for explicit comparisons |
-| [Search](../../chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java) | Iterative alpha-beta, optional PVS, quiescence and result bounds |
-| [Adapter](../../chess-core/src/main/java/ro/atf/chess/HardMaster.java) | Context, executable decision and complete calculation accounting |
+| [Search](../../chess-core/src/main/java/ro/atf/chess/engine/hard/HardCandidateSearch.java) | Iterative alpha-beta, optional PVS, quiescence and result bounds |
+| [Adapter](../../chess-core/src/main/java/ro/atf/chess/engine/hard/HardMaster.java) | Context, executable decision and complete calculation accounting |
 
 The integration preserves `start(setup, openingChoice)` and `openingChoice()`, the `5|` checkpoint, history branching and the public repertoire. A shares the capture-order calculation with `TacticalAnalysis`. The A preset does not replace native evaluation or bonuses.
 
@@ -44,15 +44,15 @@ For tactical transfer, use both colors and positions from independent families. 
 
 ## Reproducible confirmation
 
-The [confirmation harness](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java) prepares fixed starts across opening families and matches both colors. The plan records the game cap and fingerprints the compiled classes, resources, runner, statistics and exclusions.
+The [confirmation harness](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationLeague.java) prepares fixed starts across opening families and matches both colors. The plan records the game cap and fingerprints the compiled classes, resources, runner, statistics and exclusions.
 
-The opt-in [study phases](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java) are:
+The opt-in [study phases](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationStudyTest.java) are:
 
 1. `freeze` fixes the corpus, identities and copied exclusions before any engine game. Subsequent phases reject changed inputs.
 2. `run` records each actual observed action once, including its completed `EXACT` score, PV and total core/certificate work. Book actions are declared separately; a missing playable result stays explicitly unavailable.
 3. `replay` uses the frozen compiled snapshot to reconstruct legal histories, PVs, costs and every color pair before deriving W/D/L/unfinished, ΔElo, a 95% family-cluster interval and unfinished-game sensitivity bounds.
 
-The [seven coverage components](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java) reject missing/foreign/duplicate pairs, truncated or altered ledgers, changed budgets, substituted corpus/exclusions and changed actual harness bytecode. They also verify deterministic freshness and SAN.
+The [seven coverage components](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java) reject missing/foreign/duplicate pairs, truncated or altered ledgers, changed budgets, substituted corpus/exclusions and changed actual harness bytecode. They also verify deterministic freshness and SAN.
 
 Publish the measured effect only after both phases pass with zero unavailable decisions. Report the family-cluster interval and unfinished-game sensitivity, especially when few independent families are sampled.
 

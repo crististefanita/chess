@@ -1,5 +1,11 @@
 package ro.atf.chess.release;
 
+import ro.atf.chess.release.documentation.DocumentationPair;
+import ro.atf.chess.release.qualification.ComponentQualification;
+import ro.atf.chess.release.qualification.GovernancePreflight;
+import ro.atf.chess.release.qualification.NativeQualification;
+import ro.atf.chess.release.qualification.PromotionQualification;
+import ro.atf.chess.release.qualification.ReleaseDossier;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

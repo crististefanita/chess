@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary><strong>References — routing and editions</strong></summary>
 
-- [DocumentationRoutingTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java)
+- [DocumentationRoutingTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationRoutingTest.java)
 - [Bilingual documentation](../release/README.md#bilingual-documentation)
 
 </details>
@@ -44,7 +44,7 @@ flowchart LR
 - Use one title, semantic Markdown and typed fences. Use ordered steps for procedures and compact tables for comparisons. On selected tables, the shared check measures visible unbroken text runs. Check column widths in the rendered page.
 - Keep visible paragraphs in the strategy, governance and AI quality guides to three sentences. Follow at most two consecutive multi-sentence paragraphs with a list, table or diagram. Fold secondary rationale and long commands.
 - Use `flowchart LR` for flow, `sequenceDiagram` for message order, `stateDiagram-v2` for transitions and `classDiagram` for types. Include executable content. Flow labels occupy one line, with up to 18 characters per project README node and 24 elsewhere. Quote explicit node labels and use 2–16 characters per relationship.
-- Follow each diagram with a closed legend containing short bullets, then a separate closed **References** section linking to project sources. [AI quality](../board/ai-quality.md) · [Visual contract](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java)
+- Follow each diagram with a closed legend containing short bullets, then a separate closed **References** section linking to project sources. [AI quality](../board/ai-quality.md) · [Visual contract](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownVisualContract.java)
 
 ## Documentation Checks
 
@@ -73,18 +73,18 @@ flowchart LR
 <summary><strong>References — checks and qualification</strong></summary>
 
 - [ChessGovernanceSuite](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessGovernanceSuite.java)
-- [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java)
+- [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java)
 - [Qualification](../release/README.md#qualification-and-publication)
 
 </details>
 
 | Check area | Executable source |
 |---|---|
-| Prose, links and groups | [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) |
-| Diagram and legend | [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) · [Focused suite](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) |
-| Selected tables | [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java) |
-| README and build ownership | [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java) · [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) |
-| Documented game flows | [GameFlowDocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java) · [Executable matrix](../../atf-tests/test-matrix.md) |
+| Prose, links and groups | [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java) |
+| Diagram and legend | [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/DiagramLegendContractTest.java) · [Focused suite](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) |
+| Selected tables | [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/governance/ai/HardDocumentationTest.java) |
+| README and build ownership | [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/ModuleReadmeGovernanceTest.java) · [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java) |
+| Documented game flows | [GameFlowDocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/GameFlowDocumentationGovernanceTest.java) · [Executable matrix](../../atf-tests/test-matrix.md) |
 
 Use JDK 21 from the checkout root and set `$workRoot` to an existing external directory. The diagram suite is a focused subset. Use `ChessGovernanceSuite` for the full component governance checks.
 
@@ -101,12 +101,12 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsu
 
 </details>
 
-- Use [ProjectDocumentationIdentityTest](../../atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java) for current routes and historical Git targets, and [AiDocumentationBudgetTest](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java) for claim-to-YAML budget checks.
+- Use [ProjectDocumentationIdentityTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java) for current routes and historical Git targets, and [AiDocumentationBudgetTest](../../atf-tests/src/test/java/ro/atf/chess/governance/source/AiDocumentationBudgetTest.java) for claim-to-YAML budget checks.
 - Review the [committed EN/RO pair](../release/README.md#bilingual-documentation) before publishing. Record protected test changes in the [local test change register](ATF_Test_Changes_Baseline.md).
 
 ## Self-contained project documentation
 
-Keep Chess behavior, commands, selectors and evidence routes in Chess. Use ATF J0 for the contracts and provenance of shared ATF libraries, and upstream references for the dependencies or specifications they own. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
+Keep Chess behavior, commands, selectors and evidence routes in Chess. Use ATF J0 for the contracts and provenance of shared ATF libraries, and upstream references for the dependencies or specifications they own. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationAutonomyTest.java)
 
 ### ATF practices and Chess checks
 

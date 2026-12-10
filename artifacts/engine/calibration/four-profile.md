@@ -25,15 +25,15 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
-- [FourProfileEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java)
-- [FourProfileQualityGoalsTest](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java)
+- [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java)
+- [FourProfileEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileEvidenceTest.java)
+- [FourProfileQualityGoalsTest](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileQualityGoalsTest.java)
 
 </details>
 
 The product choices are **Basic**, **Advanced**, **Hard** and **Stockfish Lite**. The first three use the Native Java opponent. Stockfish Lite uses the shared Hard repertoire followed by the pinned Lite WASM engine at 200,000 requested nodes, one thread, 32 MiB hash and MultiPV 1. Its identity is `STOCKFISH_LITE`; saved checkpoints retain this engine independently of the historical `HARD` difficulty field. Calculated coaching keeps its separate MultiPV 3 policy.
 
-The offline collector is [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java). The [calibration suite](../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) combines rating mathematics, negative receipt controls, catalog contracts and original Node assertions imported into ATF Extent. It does not run Android or browser rendering.
+The offline collector is [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java). The [calibration suite](../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) combines rating mathematics, negative receipt controls, catalog contracts and original Node assertions imported into ATF Extent. It does not run Android or browser rendering.
 
 ## Frozen diagnostic design
 
@@ -107,7 +107,7 @@ The historical 0.18.0 refresh exposed a saturated Basic sample and substantial L
 
 ## Separate anchor refresh
 
-[AnchorCalibration](../../../atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java) collects Basic and Lite without changing either player. Its test-only [YAML policy](../../../atf-tests/src/test/resources/anchor-refresh.yaml) counts every pilot, fallback and final attempt against the same ceiling of 100 games. The two pilot branches are structurally excluded from the final cohort. Anchor selection sees only pilot outcomes: require at least 75% resolved games and a resolved score from 20% to 80%. Draws are useful pilot information; an all-draw pilot does not imply that a larger final cohort has zero uncertainty. A declared fallback is tried once; an ineligible pilot cannot silently supply a final anchor.
+[AnchorCalibration](../../../atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibration.java) collects Basic and Lite without changing either player. Its test-only [YAML policy](../../../atf-tests/src/test/resources/anchor-refresh.yaml) counts every pilot, fallback and final attempt against the same ceiling of 100 games. The two pilot branches are structurally excluded from the final cohort. Anchor selection sees only pilot outcomes: require at least 75% resolved games and a resolved score from 20% to 80%. Draws are useful pilot information; an all-draw pilot does not imply that a larger final cohort has zero uncertainty. A declared fallback is tried once; an ineligible pilot cannot silently supply a final anchor.
 
 The final roster has twelve Basic and twenty-six Lite color pairs, sampled deterministically from the authored opening catalog. Related labels are grouped by their first two actual plies; they are not independent families. The 400-ply cap is fixed before collection and never converted to a draw. A smaller requested anchor budget changes the measurement conditions, not the player's strength or certified human Elo. Retain reported UCI nodes as well, since the engine may exceed a request while finishing an iteration. Final data does not participate in choosing the anchor, and is never pooled with the pilot or older differently configured cohorts.
 
@@ -119,7 +119,7 @@ The collector checks the actual JS/WASM bytes and license assets against the pro
 <summary><strong>Refresh the independent anchor</strong></summary>
 
 ```powershell
-java -cp $classpath ro.atf.chess.AnchorCalibration $evidence $anchor $lite
+java -cp $classpath ro.atf.chess.calibration.anchor.AnchorCalibration $evidence $anchor $lite
 mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
   "-Dchess.anchorRefresh=$evidence" "-Dchess.extent=$report" `
   "-DargLine=-Djava.io.tmpdir=$scratch"

@@ -34,8 +34,8 @@ flowchart LR
 <details>
 <summary><strong>References — journal, store and observed behavior</strong></summary>
 
-- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java) · [StockfishCoaching.java](../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
-- [MatchStore.java](../../../chess-core/src/main/java/ro/atf/chess/MatchStore.java) · [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
+- [StockfishReviewJournal.java](../../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java) · [StockfishCoaching.java](../../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java)
+- [MatchStore.java](../../../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) · [StockfishReviewPersistenceComponentTest.java](../../../atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java)
 
 </details>
 
@@ -51,9 +51,9 @@ flowchart LR
 
 | Layer | What it verifies |
 |---|---|
-| JVM persistence | The [persistence regression](../../../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) checks interruptions, missing suffix, aggregation, branching, provider or corruption rejection, write failure, stale workers and the common horizon. |
-| Layout and navigation | The [review controls](../../../atf-tests/src/test/java/ro/atf/chess/ReviewControlsLayoutTest.java), session, timeline and graph tests cover window size, enlarged text, touch targets, cursor and model parity. |
-| Provider and receipts | The [Stockfish adapter](../../../atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java) checks routing. The [receipt check](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java) rejects missing or failing evidence. [Game Review governance](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGovernanceTest.java) verifies policy and source boundaries. |
+| JVM persistence | The [persistence regression](../../../atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java) checks interruptions, missing suffix, aggregation, branching, provider or corruption rejection, write failure, stale workers and the common horizon. |
+| Layout and navigation | The [review controls](../../../atf-tests/src/test/java/ro/atf/chess/review/layout/ReviewControlsLayoutTest.java), session, timeline and graph tests cover window size, enlarged text, touch targets, cursor and model parity. |
+| Provider and receipts | The [Stockfish adapter](../../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/AndroidStockfishCoachingTest.java) checks routing. The [receipt check](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/review/AndroidReviewParityEvidenceTest.java) rejects missing or failing evidence. [Game Review governance](../../../atf-tests/src/test/java/ro/atf/chess/governance/ui/GameReviewGovernanceTest.java) verifies policy and source boundaries. |
 | Persistence on the APK | [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) runs `stockfish-review-collect` and `stockfish-review-resume`. Retain the durable prefix, real restart, missing-only searches, archive round trip and original frame. |
 
 The `stockfish-review-*` phases use a fresh run ID and an isolated preference file in the `.sanity` app. Reserve the shared emulator, run collection, force-stop that app and run resume with the same ID. Preserve the original JSON, instrumentation logs, APK identity and screenshot. Restore font and settings and release the lease in `finally`. Keep this persistence probe separate from the signed qualification below.
@@ -87,7 +87,7 @@ flowchart LR
 
 - [Sanity launcher](../../../scripts/run-android-sanity.ps1)
 - [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
-- [NativeQualification](../../../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
+- [NativeQualification](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/NativeQualification.java)
 
 </details>
 

@@ -155,7 +155,7 @@ flowchart LR
 <details>
 <summary><strong>References — storage and presentation</strong></summary>
 
-- [Shared storage](../chess-core/src/main/java/ro/atf/chess/MatchStore.java) · [APK–Web matrix](parity.md#contracts-and-checks)
+- [Shared storage](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) · [APK–Web matrix](parity.md#contracts-and-checks)
 - [Component and publication checks](../docs/testing/README.md#saved-games-archive-and-continuation)
 
 </details>
@@ -181,7 +181,7 @@ flowchart LR
 <details>
 <summary><strong>References — recovery and continuation</strong></summary>
 
-- [Slot projection](../atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java) · [Continuing from a saved review](game-review.md#continuing-from-game-review)
+- [Slot projection](../atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchListsProjectionTest.java) · [Continuing from a saved review](game-review.md#continuing-from-game-review)
 
 </details>
 

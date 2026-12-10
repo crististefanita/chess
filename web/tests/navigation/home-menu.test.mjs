@@ -119,7 +119,7 @@ test('Standalone import clears canceled and repeated selections without opening 
 test('Game controls keep profile and new-game actions on the native home route', async () => {
     const [html, adapter, native] = await Promise.all([
         read('web/src/main/web/index.html'), read('web/src/main/web/game-review.mjs'),
-        read('chess-core/src/main/java/ro/atf/chess/MatchControls.java'),
+        read('chess-core/src/main/java/ro/atf/chess/match/presentation/MatchControls.java'),
     ]);
     assert.doesNotMatch(html, /id="(?:open-profile|new-match|open-match)"/);
     assert.doesNotMatch(adapter, /find\('(?:open-profile|new-match|open-match)'\)/);

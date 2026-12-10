@@ -23,8 +23,8 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [NativeSelectedWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java)
-- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java)
+- [NativeSelectedWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeSelectedWindowTest.java)
+- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/NativeContinuationRouteTest.java)
 
 </details>
 

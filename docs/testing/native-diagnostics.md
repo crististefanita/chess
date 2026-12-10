@@ -40,8 +40,8 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [NativeHardFilePinTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java)
-- [NativeHardQueenFileTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
+- [NativeHardFilePinTest.java](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardFilePinTest.java)
+- [NativeHardQueenFileTest.java](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java)
 
 </details>
 
@@ -51,7 +51,7 @@ At H5, reuse the stored reply to order the first two levels below a root move wh
 
 Count each root only after its search returns a score or a valid bound. Keep total legal roots and completed comparisons together for each horizon. An early cutoff supplies a typed bound. Budget interruption keeps the last eligible result under the existing stability rule.
 
-Qualify fixed and adaptive search separately at the same cache capacity. Require both colors, independent families, rook controls and cold WDL checks for changed choices. [Executable review](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+Qualify fixed and adaptive search separately at the same cache capacity. Require both colors, independent families, rook controls and cold WDL checks for changed choices. [Executable review](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
 
 When extending ordering beyond the file-pin predicate, compare the cost of the same horizon before counting additional roots. Test reply order, root order and the budget extension separately. A preferred move is an ordering observation. The search must prove its score or bound in the current window. [Stockfish 19 move selection](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
 
@@ -87,22 +87,22 @@ Establish the nominal horizon before changing the leaf evaluator. Compare the sa
 | A capture ends the visible line | Replay every relevant legal reply. Compare the static value and one charged, targeted recapture at the same frontier. |
 | The preferred root changes | Recheck every new selected move with Stockfish at H17/H19. Require both colors, independent families, rook controls and Advanced parity. |
 
-Bind FEN, legal prefix, bound type and oracle identity to the [component witness](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java). The recapture proof is separate from the nominal variation. [Stockfish 19 search and quiescence](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+Bind FEN, legal prefix, bound type and oracle identity to the [component witness](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java). The recapture proof is separate from the nominal variation. [Stockfish 19 search and quiescence](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
 
 Compare the guard within each budget and compare the budgets within each revision. For exact forced roots from the same position, set `E = W + D/2` in permille. Compute `Δguard = E(live) − E(parent)` and `Δbudget = E(adaptive) − E(fixed)` separately at H17 and H19. A change to a later reply under the same published root cannot by itself pass the positional gate.
 
-For two replies from the same parent, compare exact H5 scores in a full window and normalize the leaf to the defending side. When the side to move changes, use `1000 − E` for WDL and negate centipawns. A new search started at a replayed leaf can expose a shorter horizon or a different continuation. The forced-reply result at the parent is the comparable oracle for ordering replies. [H5 component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java)
+For two replies from the same parent, compare exact H5 scores in a full window and normalize the leaf to the defending side. When the side to move changes, use `1000 − E` for WDL and negate centipawns. A new search started at a replayed leaf can expose a shorter horizon or a different continuation. The forced-reply result at the parent is the comparable oracle for ordering replies. [H5 component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardHorizonReplyTest.java)
 
 ## Executable evidence
 
 | What to verify | Owner |
 |---|---|
-| Played histories, original cold oracle and a legality counterexample | [Fresh game witness component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) |
-| File-pin trigger, legal recaptures and fixed-budget decision evidence | [Native file-pin component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
-| Recapture key, charged reuse and scores at a common completed horizon | [Queen-file search component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
-| Portable diagnostic inputs, incomplete oracle coverage and frontier defenses | [Native diagnostic component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
-| Recapture branches, root eligibility and both-color counterexamples | [Exchange frontier witness](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) |
-| New guard activations, both-color WDL, budget attribution and rook controls | [Recapture transfer component](../../atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java) |
+| Played histories, original cold oracle and a legality counterexample | [Fresh game witness component](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/NativeHardLiveGameTest.java) |
+| File-pin trigger, legal recaptures and fixed-budget decision evidence | [Native file-pin component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardFilePinTest.java) |
+| Recapture key, charged reuse and scores at a common completed horizon | [Queen-file search component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java) |
+| Portable diagnostic inputs, incomplete oracle coverage and frontier defenses | [Native diagnostic component](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/NativeHardDiagnosticTest.java) |
+| Recapture branches, root eligibility and both-color counterexamples | [Exchange frontier witness](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java) |
+| New guard activations, both-color WDL, budget attribution and rook controls | [Recapture transfer component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardRecaptureTransferTest.java) |
 | Candidate position, commands and exact reproduced result | [Documentation lifecycle](documentation-lifecycle.md) |
 
 Use the component selector for an auditable Extent report. The optional benchmark reports each ID and observation from the executable inputs. Store the smallest reproducible history and original receipt with the owning test. Keep individual case records out of this guide.

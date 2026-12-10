@@ -17,7 +17,7 @@ passer, another piece or a pawn that is not directly king-blocked keeps the orig
 The typed [policy](../../chess-core/src/main/resources/pawn-blockade.yaml) removes a configurable
 fraction of the existing endgame advancement bonus. Zero or disabled means no adjustment.
 The model is shared by Basic, Advanced, Hard, hints and Game Review; unchanged node policies
-do not imply unchanged lower-level choices. [Geometry](../../chess-core/src/main/java/ro/atf/chess/PawnRace.java)
+do not imply unchanged lower-level choices. [Geometry](../../chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnRace.java)
 contains no puzzle ID, FEN lookup, curriculum answer or teacher score.
 
 ## Charged leader confirmation
@@ -36,9 +36,9 @@ without converting the resulting game was insufficient.
 
 ## Evidence and boundaries
 
-[PawnBlockadeTest](../../atf-tests/src/test/java/ro/atf/chess/PawnBlockadeTest.java) checks both
+[PawnBlockadeTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnBlockadeTest.java) checks both
 colors, initial tempo, reachable kings, neighboring passers, unchanged rook positions,
-interrupted confirmation and strict YAML. [PawnRaceEvidenceTest](../../atf-tests/src/test/java/ro/atf/chess/PawnRaceEvidenceTest.java)
+interrupted confirmation and strict YAML. [PawnRaceEvidenceTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceEvidenceTest.java)
 retains cold Stockfish H17/H19 free/forced witnesses, rejects altered phases and preserves
 the sound supporting knight promotion against every legal reply.
 
@@ -49,6 +49,6 @@ evidence, not a new observation. A win in a composed ending is conversion eviden
 Keep recommendation quality, score calibration, complete canonical puzzles and game strength
 as separate verdicts. [Native study protocol](../testing/engine/puzzles/hard-puzzle-study.md)
 
-[PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java)
+[PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceScoreBenchmarkTest.java)
 keeps a separate open quality goal: the independently confirmed win-to-draw `Ke6` must not
 receive GOOD after the winning recommendation has been repaired. Its FAIL is retained.

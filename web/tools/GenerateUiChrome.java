@@ -2,7 +2,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.stream.Collectors;
-import ro.atf.chess.UiChrome;
+import ro.atf.chess.locale.UiChrome;
 
 /** Emits the Web adapter contract from the shared chrome policy. */
 public final class GenerateUiChrome {
@@ -15,7 +15,7 @@ public final class GenerateUiChrome {
                 .map(page -> "    " + page.name() + ": '" + page.back().name() + "'").collect(Collectors.joining(",\n"));
         String reviewBacks = Arrays.stream(UiChrome.Page.values())
                 .map(page -> "    " + page.name() + ": '" + UiChrome.back(page, true).name() + "'").collect(Collectors.joining(",\n"));
-        String module = "// Generated from ro.atf.chess.UiChrome by web/tools/GenerateUiChrome.java.\n"
+        String module = "// Generated from ro.atf.chess.locale.UiChrome by web/tools/GenerateUiChrome.java.\n"
                 + "export const chrome = Object.freeze({ target: " + UiChrome.TARGET + ", title: " + UiChrome.TITLE
                 + ", gap: " + UiChrome.GAP + ", inset: " + WEB_HEADER_INSET + ", navigationMax: " + UiChrome.NAVIGATION_MAX
                 + ", compactWidth: " + UiChrome.COMPACT_WIDTH + " });\n"

@@ -31,8 +31,8 @@ flowchart LR
 <details>
 <summary><strong>References — selector, receipts and refusal cases</strong></summary>
 
-- [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java) · [UiPromotionEvidence](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java)
-- [UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+- [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/PromotionQualification.java) · [UiPromotionEvidence](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java)
+- [UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java)
 
 </details>
 
@@ -45,7 +45,7 @@ flowchart LR
 
 Use the affected feature's functional, accessibility and engine checks to supplement the compact baseline.
 
-The packaging selector test checks the required platform scope and its route to the owning guide. [PromotionPackagingEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java)
+The packaging selector test checks the required platform scope and its route to the owning guide. [PromotionPackagingEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java)
 
 ### Android selectors and receipts
 
@@ -94,8 +94,8 @@ flowchart LR
 <details>
 <summary><strong>References — receipt schemas, publisher and gate tests</strong></summary>
 
-- [Qualification reader](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [Browser receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java)
-- [Promotion component controls](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) · [Native run identity test](../../../atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java)
+- [Qualification reader](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java) · [Browser receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/CompactUiProofPublisher.java)
+- [Promotion component controls](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java) · [Native run identity test](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidNativeRunIdentityTest.java)
 
 </details>
 
@@ -169,7 +169,7 @@ Publication repeats the same admission checks. The authenticated download adapte
 
 ## Verification
 
-[UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) uses real temporary Git repositories and synthetic driver receipts. It verifies no-UI acceptance, omitted scopes/locales, source/APK/run substitution, false counts, failed rows, changed bundles and PNGs, dirty source, renames and old-command bypasses. Actual ATF publishers generate the fixture HTML. These are offline admission tests, not Android or browser rendering acceptance. [Test strategy](../README.md)
+[UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java) uses real temporary Git repositories and synthetic driver receipts. It verifies no-UI acceptance, omitted scopes/locales, source/APK/run substitution, false counts, failed rows, changed bundles and PNGs, dirty source, renames and old-command bypasses. Actual ATF publishers generate the fixture HTML. These are offline admission tests, not Android or browser rendering acceptance. [Test strategy](../README.md)
 
 ## Native observation order
 
@@ -199,8 +199,8 @@ flowchart LR
 <details>
 <summary><strong>References — producer, publisher and rejection cases</strong></summary>
 
-- [BoardSanity.java](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
-- [UiPromotionEvidence.java](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [UiPromotionGateTest.java](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+- [BoardSanity.java](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
+- [UiPromotionEvidence.java](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java) · [UiPromotionGateTest.java](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java)
 
 </details>
 

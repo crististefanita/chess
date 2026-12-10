@@ -24,9 +24,9 @@ Select here for move legality, hints and measured search quality. The component 
 <details>
 <summary>Opening and repertoire evidence</summary>
 
-Opening variety is governed by [OpeningVarietyTest](../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): complete authored-pool coverage, native decisions for all levels, atomic persistence failures, legacy checkpoints, history and slot replacement. The same-position hint and final review must remain identical across game choices. A new audited game measures transfer quality separately from these deterministic component contracts.
+Opening variety is governed by [OpeningVarietyTest](../atf-tests/src/test/java/ro/atf/chess/opening/book/OpeningVarietyTest.java): complete authored-pool coverage, native decisions for all levels, atomic persistence failures, legacy checkpoints, history and slot replacement. The same-position hint and final review must remain identical across game choices. A new audited game measures transfer quality separately from these deterministic component contracts.
 
-Repertoire changes need their own scope check: freeze the independently verified root and all offered PV plies, compare free opposing replies at H17/H19, preserve the existing horizon and node allowance, and include a context where the same piece move is sound. An exact-position correction must not be reported as a general search or Elo gain. [Native example and independent evidence](../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
+Repertoire changes need their own scope check: freeze the independently verified root and all offered PV plies, compare free opposing replies at H17/H19, preserve the existing horizon and node allowance, and include a context where the same piece move is sound. An exact-position correction must not be reported as a general search or Elo gain. [Native example and independent evidence](../atf-tests/src/test/java/ro/atf/chess/opening/book/NimzoRepertoireTest.java)
 
 </details>
 
@@ -75,12 +75,12 @@ node scripts/verify-mate-in-three.cjs $chessJs chess-core/src/main/resources/mat
 
 ### Position legality invariants
 
-[VirtualLegalityComponentTest](../atf-tests/src/test/java/ro/atf/chess/VirtualLegalityComponentTest.java)
-and [RayOccupancyComponentTest](../atf-tests/src/test/java/ro/atf/chess/RayOccupancyComponentTest.java)
+[VirtualLegalityComponentTest](../atf-tests/src/test/java/ro/atf/chess/position/VirtualLegalityComponentTest.java)
+and [RayOccupancyComponentTest](../atf-tests/src/test/java/ro/atf/chess/position/RayOccupancyComponentTest.java)
 provide eight component tests. They compare complete ordered legal and tactical
 move lists, check and outcome, repetition keys and resulting boards against the
-test-only [LegalityReferencePosition](../atf-tests/src/test/java/ro/atf/chess/LegalityReferencePosition.java)
-and [LegalityReferenceRules](../atf-tests/src/test/java/ro/atf/chess/LegalityReferenceRules.java),
+test-only [LegalityReferencePosition](../atf-tests/src/test/java/ro/atf/chess/position/LegalityReferencePosition.java)
+and [LegalityReferenceRules](../atf-tests/src/test/java/ro/atf/chess/position/LegalityReferenceRules.java),
 frozen from `800d1a527df3d8f094b2538767dcee82ed58cf8e`. This whole-position
 reference retains the earlier legality calculation independently of the
 optimized virtual-attack and occupancy path.
@@ -133,7 +133,7 @@ rebranching, exact transpositions, lost castling rights, and the real exit from
 theory. Profile and review-only overrides keep their scopes. Every authored
 frame and whole documented continuation is replayed by the actual rules.
 
-[Hint frontier](../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Opening contracts](../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java) · [Web replay parity](../atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java)
+[Hint frontier](../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java) · [Opening contracts](../atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningPlayTest.java) · [Web replay parity](../atf-tests/src/test/java/ro/atf/chess/engine/coaching/replay/WebHintReplayComponentTest.java)
 
 `HintRecaptureRegressionTest` protects legal checking capture replies, completed-root comparisons, mode-aware cache and the bounded policy. [Extension eligibility](../docs/board/ai-quality.md#extension-eligibility)
 
@@ -162,7 +162,7 @@ Start another campaign only after a named candidate changes a retained failure t
 
 - [Stockfish qualification](../web/stockfish.md#verification) separates components, real host transport, the pinned Web WASM and the actual Android APK. `ChessWebStockfishTransportTest` imports original Node assertion values and verdicts into Extent and rejects foreign or empty receipts. Shared provider validation does not make browser or host results into an Android device PASS. Native Hard remains the independent opponent.
 
-The shared [StockfishCoaching](src/main/java/ro/atf/chess/StockfishCoaching.java) facade and [StockfishTransport](src/main/java/ro/atf/chess/StockfishTransport.java) transport are separate from the Native opponent. Match, manual-board, opening and review requests must carry the full initial FEN/history, exact source/options and legal PVs. Free/played comparisons use one common completed depth, never mixed bounds or a partial MultiPV iteration. A longer PV is not a stronger move, a completed search is not an exhaustive proof, and the requested node cap is not actual consumed work.
+The shared [StockfishCoaching](src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java) facade and [StockfishTransport](src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) transport are separate from the Native opponent. Match, manual-board, opening and review requests must carry the full initial FEN/history, exact source/options and legal PVs. Free/played comparisons use one common completed depth, never mixed bounds or a partial MultiPV iteration. A longer PV is not a stronger move, a completed search is not an exhaustive proof, and the requested node cap is not actual consumed work.
 
 The component gate covers `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest`: exact histories, complete cohorts, cancellation, archive integrity and WDL perspective. A stalled Stockfish search must allow the independently scheduled Native opponent to finish with the same move, horizon and work. The compiled Web probe checks this boundary with the real Java opponent as well. Extent retains the actual run counts and assertions; components alone do not qualify Android rendering.
 

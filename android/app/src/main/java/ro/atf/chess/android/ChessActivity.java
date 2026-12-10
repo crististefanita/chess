@@ -1,5 +1,21 @@
 package ro.atf.chess.android;
 
+import ro.atf.chess.android.board.BoardCaption;
+import ro.atf.chess.android.board.BoardDetails;
+import ro.atf.chess.android.board.BoardPanel;
+import ro.atf.chess.android.board.BoardView;
+import ro.atf.chess.android.board.CenteredControls;
+import ro.atf.chess.android.board.ChessHeader;
+import ro.atf.chess.android.match.MatchCapturesView;
+import ro.atf.chess.android.match.MatchHistoryView;
+import ro.atf.chess.android.match.MatchLabels;
+import ro.atf.chess.android.storage.ChessProgressStore;
+import ro.atf.chess.android.puzzle.PuzzleChrome;
+import ro.atf.chess.android.puzzle.QuestPayoffDialog;
+import ro.atf.chess.android.review.GameReviewDialog;
+import ro.atf.chess.android.review.MatchAnalysisView;
+import ro.atf.chess.android.settings.PlayerNameEditor;
+import ro.atf.chess.android.settings.SettingsDialog;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -31,26 +47,26 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
-import ro.atf.chess.BoardSquare;
-import ro.atf.chess.ChessMatch;
-import ro.atf.chess.ChessPosition;
-import ro.atf.chess.ChessPosition.Move;
-import ro.atf.chess.ChessPosition.Side;
-import ro.atf.chess.GameReview;
-import ro.atf.chess.MatchControls;
-import ro.atf.chess.MatchCaptures;
-import ro.atf.chess.MatchSetup;
-import ro.atf.chess.MatchSlots;
-import ro.atf.chess.PuzzleChromeLayout;
-import ro.atf.chess.QuestCatalog;
-import ro.atf.chess.QuestFinishStudy;
-import ro.atf.chess.QuestHint;
-import ro.atf.chess.QuestPayoff;
-import ro.atf.chess.QuestReplay;
-import ro.atf.chess.QuestProgress;
-import ro.atf.chess.QuestRewards;
-import ro.atf.chess.QuestStep;
-import ro.atf.chess.TacticalAnalysis;
+import ro.atf.chess.board.BoardSquare;
+import ro.atf.chess.match.ChessMatch;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.position.ChessPosition.Move;
+import ro.atf.chess.position.ChessPosition.Side;
+import ro.atf.chess.review.GameReview;
+import ro.atf.chess.match.presentation.MatchControls;
+import ro.atf.chess.match.presentation.MatchCaptures;
+import ro.atf.chess.match.MatchSetup;
+import ro.atf.chess.match.storage.MatchSlots;
+import ro.atf.chess.puzzle.layout.PuzzleChromeLayout;
+import ro.atf.chess.puzzle.QuestCatalog;
+import ro.atf.chess.puzzle.study.QuestFinishStudy;
+import ro.atf.chess.puzzle.QuestHint;
+import ro.atf.chess.puzzle.QuestPayoff;
+import ro.atf.chess.puzzle.QuestReplay;
+import ro.atf.chess.puzzle.progress.QuestProgress;
+import ro.atf.chess.puzzle.progress.QuestRewards;
+import ro.atf.chess.puzzle.QuestStep;
+import ro.atf.chess.engine.analysis.TacticalAnalysis;
 
 public final class ChessActivity extends BackNavigableActivity {
     private static final int BACKGROUND = 0xff262522;
@@ -70,9 +86,9 @@ public final class ChessActivity extends BackNavigableActivity {
     private final Runnable botReply = this::startBotSearch;
     private final ExecutorService bot = Executors.newSingleThreadExecutor();
     private final ExecutorService reviewWorker = Executors.newSingleThreadExecutor();
-    private ro.atf.chess.ReviewCollector reviewCollector;
-    private ro.atf.chess.StockfishCoaching reviewCoaching;
-    private ro.atf.chess.StockfishCoaching opponentCoaching;
+    private ro.atf.chess.review.ReviewCollector reviewCollector;
+    private ro.atf.chess.engine.stockfish.StockfishCoaching reviewCoaching;
+    private ro.atf.chess.engine.stockfish.StockfishCoaching opponentCoaching;
     private Future<?> botJob;
     private int botGeneration;
     private List<Chapter> chapters;
@@ -82,7 +98,7 @@ public final class ChessActivity extends BackNavigableActivity {
     private ChessProgressStore store;
     private ChessMatch match;
     private int matchSlot = 1;
-    private ro.atf.chess.MatchStore.ArchivedMatch archivedMatch;
+    private ro.atf.chess.match.storage.MatchStore.ArchivedMatch archivedMatch;
     private boolean manualAi;
     private CheckBox automaticAi;
     private boolean inMatch;
@@ -141,7 +157,7 @@ public final class ChessActivity extends BackNavigableActivity {
                 new Chapter(R.id.chapter_intermezzo, R.string.open_intermezzo, R.id.chapter_intermezzo_totals, QuestCatalog.loadIntermezzo()));
         allIds = chapters.stream().flatMap(chapter -> chapter.ids().stream()).collect(Collectors.toList());
         store = new ChessProgressStore(this);
-        reviewCollector = new ro.atf.chess.ReviewCollector(reviewWorker,
+        reviewCollector = new ro.atf.chess.review.ReviewCollector(reviewWorker,
                 request -> prepareStockfishReview(request.id(), request.match(), false, ignored -> { }),
                 failure -> {
                     android.util.Log.e("GameReview", "Stockfish background analysis unavailable", failure);
@@ -238,7 +254,7 @@ public final class ChessActivity extends BackNavigableActivity {
 
     private void showPuzzles() {
         var menu = openMenu(MenuPage.PUZZLES, R.layout.puzzle_menu);
-        var header = new ChessHeader(this, ro.atf.chess.UiChrome.Page.PUZZLES, R.id.puzzles_home, getString(R.string.menu_puzzles), this::showMenu);
+        var header = new ChessHeader(this, ro.atf.chess.locale.UiChrome.Page.PUZZLES, R.id.puzzles_home, getString(R.string.menu_puzzles), this::showMenu);
         ((ViewGroup) menu.findViewById(R.id.puzzles_header)).addView(header);
         for (int index = 0; index < chapters.size(); index++) {
             int destination = index;
@@ -254,7 +270,7 @@ public final class ChessActivity extends BackNavigableActivity {
 
     private void showMatchSetup() {
         var menu = openMenu(MenuPage.MATCH_SETUP, R.layout.match_setup);
-        var header = new ChessHeader(this, ro.atf.chess.UiChrome.Page.SETUP, R.id.setup_home, getString(R.string.chrome_match_title), this::showMenu);
+        var header = new ChessHeader(this, ro.atf.chess.locale.UiChrome.Page.SETUP, R.id.setup_home, getString(R.string.chrome_match_title), this::showMenu);
         ((ViewGroup) menu.findViewById(R.id.setup_header)).addView(header);
         Spinner colors = menu.findViewById(R.id.match_color);
         Spinner levels = menu.findViewById(R.id.match_level);
@@ -370,14 +386,14 @@ public final class ChessActivity extends BackNavigableActivity {
     private LinearLayout buildMatchBoardScreen() {
         boolean compact = compactMatchLayout();
         var screen = screen();
-        var toolbar = new ChessHeader(this, ro.atf.chess.UiChrome.Page.MATCH, R.id.match_back_home,
+        var toolbar = new ChessHeader(this, ro.atf.chess.locale.UiChrome.Page.MATCH, R.id.match_back_home,
                 getString(archivedMatch == null ? R.string.chrome_match_title : R.string.match_archive), this::leaveBoard);
         toolbar.setId(R.id.match_toolbar);
         toolbar.title().setId(R.id.match_header_title);
         getLayoutInflater().inflate(R.layout.match_toolbar, toolbar);
         toolbar.findViewById(R.id.match_actions).setOnClickListener(this::showMatchActions);
         automaticAi = toolbar.findViewById(R.id.match_automatic_ai);
-        if (getResources().getConfiguration().screenWidthDp <= ro.atf.chess.UiChrome.COMPACT_WIDTH) automaticAi.setText(R.string.chrome_automatic_short);
+        if (getResources().getConfiguration().screenWidthDp <= ro.atf.chess.locale.UiChrome.COMPACT_WIDTH) automaticAi.setText(R.string.chrome_automatic_short);
         automaticAi.setOnClickListener(view -> setManualAi(!automaticAi.isChecked()));
         screen.addView(toolbar);
 
@@ -451,7 +467,7 @@ public final class ChessActivity extends BackNavigableActivity {
 
     private boolean compactMatchLayout() {
         var configuration = getResources().getConfiguration();
-        return new ro.atf.chess.MatchViewport(configuration.screenWidthDp, configuration.screenHeightDp).compact();
+        return new ro.atf.chess.board.MatchViewport(configuration.screenWidthDp, configuration.screenHeightDp).compact();
     }
 
     private TextView compactMatchStatus() {
@@ -519,7 +535,7 @@ public final class ChessActivity extends BackNavigableActivity {
         showSolution(authored, null);
     }
 
-    private void showSolution(QuestCatalog.Quest authored, ro.atf.chess.ReplayCheckpoint restored) {
+    private void showSolution(QuestCatalog.Quest authored, ro.atf.chess.match.storage.ReplayCheckpoint restored) {
         var quest = completedQuest == null ? authored : completedQuest;
         if (quest.objective() == QuestCatalog.Objective.MATERIAL) {
             var study = QuestFinishStudy.forStage(quest, quest.playerMoves() - 1);
@@ -576,14 +592,14 @@ public final class ChessActivity extends BackNavigableActivity {
         return notation(this, move);
     }
 
-    static String notation(android.content.Context context, Move move) {
+    public static String notation(android.content.Context context, Move move) {
         String from = BoardSquare.name(move.from());
         String to = BoardSquare.name(move.to());
         return move.promotion() == null ? context.getString(R.string.solution_move, from, to)
                 : context.getString(R.string.solution_promotion, from, to, context.getString(BoardView.kindLabel(move.promotion())));
     }
 
-    static String compactNotation(Move move) {
+    public static String compactNotation(Move move) {
         String uci = move.uci();
         String squares = uci.substring(0, 2) + "–" + uci.substring(2, 4);
         return move.promotion() == null ? squares : squares + "=" + Character.toUpperCase(uci.charAt(4));
@@ -891,7 +907,7 @@ public final class ChessActivity extends BackNavigableActivity {
 
     /** Coaching uses a separate owner from the native opponent and from each hint view. */
     private GameReview prepareStockfishReview(String id, ChessMatch snapshot, boolean rated, java.util.function.IntConsumer progress) {
-        ro.atf.chess.StockfishCoaching owner;
+        ro.atf.chess.engine.stockfish.StockfishCoaching owner;
         synchronized (this) {
             if (Thread.currentThread().isInterrupted()) throw new java.util.concurrent.CancellationException();
             if (reviewCoaching == null) reviewCoaching = AndroidStockfish.coaching(this);
@@ -901,7 +917,7 @@ public final class ChessActivity extends BackNavigableActivity {
     }
 
     private void cancelReviewAnalysis() {
-        ro.atf.chess.StockfishCoaching owner;
+        ro.atf.chess.engine.stockfish.StockfishCoaching owner;
         synchronized (this) { owner = reviewCoaching; reviewCoaching = null; }
         if (owner != null) owner.close();
     }
@@ -1033,7 +1049,7 @@ public final class ChessActivity extends BackNavigableActivity {
         });
     }
 
-    private synchronized ro.atf.chess.StockfishCoaching opponentCoaching() {
+    private synchronized ro.atf.chess.engine.stockfish.StockfishCoaching opponentCoaching() {
         if (opponentCoaching == null) opponentCoaching = AndroidStockfish.coaching(this);
         return opponentCoaching;
     }
@@ -1304,7 +1320,7 @@ public final class ChessActivity extends BackNavigableActivity {
         scheduleBot();
         if (inMatch && matchAnalysis != null) renderMatch();
         String mate = suspendedMate;
-        if (!inMatch && chapterIndex >= 0 && board != null) ro.atf.chess.ReplayCheckpoint.decode(mate).ifPresent(restored -> board.post(() -> {
+        if (!inMatch && chapterIndex >= 0 && board != null) ro.atf.chess.match.storage.ReplayCheckpoint.decode(mate).ifPresent(restored -> board.post(() -> {
             if (resumed && !inMatch && chapterIndex >= 0 && restored.source().equals(matingSource())) {
                 showSolution(quests.get(questIndex), restored);
                 suspendedMate = null;

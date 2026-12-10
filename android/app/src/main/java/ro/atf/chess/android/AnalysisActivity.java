@@ -1,5 +1,15 @@
 package ro.atf.chess.android;
 
+import ro.atf.chess.android.board.BoardCaption;
+import ro.atf.chess.android.board.BoardPanel;
+import ro.atf.chess.android.board.BoardView;
+import ro.atf.chess.android.board.CenteredControls;
+import ro.atf.chess.android.board.ChessHeader;
+import ro.atf.chess.android.match.MatchCapturesView;
+import ro.atf.chess.android.match.MatchHistoryView;
+import ro.atf.chess.android.storage.ChessProgressStore;
+import ro.atf.chess.android.review.GameReviewDialog;
+import ro.atf.chess.android.review.MatchAnalysisView;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
@@ -21,12 +31,12 @@ import java.util.concurrent.Executors;
 import java.util.function.BiConsumer;
 import java.util.function.IntConsumer;
 import java.util.stream.Collectors;
-import ro.atf.chess.AnalysisEntry;
-import ro.atf.chess.AnalysisLine;
-import ro.atf.chess.ChessMatch;
-import ro.atf.chess.MatchCaptures;
-import ro.atf.chess.ChessPosition.Move;
-import ro.atf.chess.ChessPosition.Side;
+import ro.atf.chess.analysis.AnalysisEntry;
+import ro.atf.chess.analysis.AnalysisLine;
+import ro.atf.chess.match.ChessMatch;
+import ro.atf.chess.match.presentation.MatchCaptures;
+import ro.atf.chess.position.ChessPosition.Move;
+import ro.atf.chess.position.ChessPosition.Side;
 
 /** A local study board whose line belongs to the activity, independently of the saved match. */
 public final class AnalysisActivity extends LocalizedActivity {
@@ -99,7 +109,7 @@ public final class AnalysisActivity extends LocalizedActivity {
                 return insets;
             });
         }
-        var header = new ChessHeader(this, ro.atf.chess.UiChrome.Page.ANALYSIS, R.id.screen_back,
+        var header = new ChessHeader(this, ro.atf.chess.locale.UiChrome.Page.ANALYSIS, R.id.screen_back,
                 getString(R.string.manual_analysis), this::finish);
         var reset = button(android.R.drawable.ic_menu_revert, R.string.manual_reset, view -> select(entry));
         reset.setId(R.id.manual_reset_line);

@@ -56,8 +56,8 @@ flowchart LR
 
 - [App build](../../../android/app/build.gradle)
 - [Sanity launcher](../../../scripts/run-android-sanity.ps1) · [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
-- [Receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
-- [Offline receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java)
+- [Receipt publisher](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
+- [Offline receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidReceiptTest.java)
 
 </details>
 
@@ -149,8 +149,8 @@ flowchart LR
 <details>
 <summary><strong>References — gesture oracle and speech receipts</strong></summary>
 
-- [TalkBack publisher](../../../atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java) · [Game Review speech reader](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java)
-- [Hint projection test](../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) · [Graph layout test](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java)
+- [TalkBack publisher](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/TalkBackPublication.java) · [Game Review speech reader](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/review/GameReviewSpeechEvidence.java)
+- [Hint projection test](../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java) · [Graph layout test](../../../atf-tests/src/test/java/ro/atf/chess/review/layout/GameReviewGraphLayoutTest.java)
 
 </details>
 

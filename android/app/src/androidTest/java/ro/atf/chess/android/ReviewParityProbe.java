@@ -1,5 +1,7 @@
 package ro.atf.chess.android;
 
+import ro.atf.chess.android.storage.AndroidGamePreferences;
+import ro.atf.chess.android.review.GameReviewDialog;
 import android.app.Activity;
 import android.app.Dialog;
 import android.app.Instrumentation;
@@ -21,9 +23,9 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import ro.atf.chess.ChessMatch;
-import ro.atf.chess.GameReview;
-import ro.atf.chess.MatchStore;
+import ro.atf.chess.match.ChessMatch;
+import ro.atf.chess.review.GameReview;
+import ro.atf.chess.match.storage.MatchStore;
 
 /** Two short native phases separated by a real force-stop. Uses an isolated preference file in the sanity app. */
 final class ReviewParityProbe {

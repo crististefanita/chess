@@ -49,8 +49,8 @@ flowchart LR
 <details>
 <summary><strong>References — request routing and validation</strong></summary>
 
-- [Web broker](src/main/web/stockfish-broker.mjs) · [Analysis policy](src/main/web/stockfish-analysis.mjs) · [Broker tests](tests/stockfish/stockfish-broker.test.mjs) · [Transport assertions](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
-- [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) · [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Packaged-engine adapter](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
+- [Web broker](src/main/web/stockfish-broker.mjs) · [Analysis policy](src/main/web/stockfish-analysis.mjs) · [Broker tests](tests/stockfish/stockfish-broker.test.mjs) · [Transport assertions](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java)
+- [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java) · [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Packaged-engine adapter](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
 
 </details>
 
@@ -78,7 +78,7 @@ flowchart LR
 <details>
 <summary><strong>References — opponent policy and reproductions</strong></summary>
 
-- [Shared book and turn policy](../chess-core/src/main/java/ro/atf/chess/ChessMatch.java) · [Exact-history reference](../chess-core/src/main/resources/opening-reference.yaml) · [Reproductions and bounded Elo](../docs/testing/engine/calibration/lite-opponent.md)
+- [Shared book and turn policy](../chess-core/src/main/java/ro/atf/chess/match/ChessMatch.java) · [Exact-history reference](../chess-core/src/main/resources/opening-reference.yaml) · [Reproductions and bounded Elo](../docs/testing/engine/calibration/lite-opponent.md)
 
 </details>
 
@@ -109,7 +109,7 @@ flowchart LR
 <details>
 <summary><strong>References — score and review rules</strong></summary>
 
-- [Hint line filter](../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Score conventions and replay](../docs/board/analysis-sources.md#score-conventions) · [Per-move review](../docs/board/game-review.md#evaluating-a-ply)
+- [Hint line filter](../chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java) · [Score conventions and replay](../docs/board/analysis-sources.md#score-conventions) · [Per-move review](../docs/board/game-review.md#evaluating-a-ply)
 
 </details>
 
@@ -122,7 +122,7 @@ flowchart LR
 | Android `stockfish-work` | Commit the pair before publishing progress. Resume missing work after restart. Branches keep the exact common history. Recollect foreign or corrupt pairs. Failed writes block completion. |
 | Completed archive and diagnostics | Keep the original Full or Native provider until explicit reanalysis. Retain diagnostic UCI separately, up to 64 receipts on Android. |
 
-[Persistence component](../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) · [Native recovery and qualified evidence](../docs/testing/android/apk-review.md)
+[Persistence component](../atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java) · [Native recovery and qualified evidence](../docs/testing/android/apk-review.md)
 
 ## Distribution
 
@@ -185,7 +185,7 @@ sequenceDiagram
 <details>
 <summary><strong>References — process lifecycle and regression</strong></summary>
 
-- [StockfishTransport.java](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [StockfishProcessBurstTest.java](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+- [StockfishTransport.java](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [StockfishProcessBurstTest.java](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java)
 
 </details>
 
@@ -195,7 +195,7 @@ sequenceDiagram
 | Mate in two and three | A saturated queue, all three MultiPV roots, the depth and signed mate distance, and the complete legal principal variation for each position. |
 | Close while full | The reader exits and the canceled search publishes no hint. |
 
-The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Release catalog](../release/README.md)
+The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Release catalog](../release/README.md)
 
 ### Rendered Stockfish probe
 
@@ -214,6 +214,6 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebStockfishPlaywrightE2e#rea
 
 </details>
 
-Read the bundle SHA-256, source revision and browser version in Extent. The scenario measures 390 × 844 at default text, 360 × 640 at 130% and 740 × 420 at 130%. It checks the Stockfish 19 Lite label and depth in the playable variation, the exact provider in full review and the selected move after reload. [Playwright test source](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
+Read the bundle SHA-256, source revision and browser version in Extent. The scenario measures 390 × 844 at default text, 360 × 640 at 130% and 740 × 420 at 130%. It checks the Stockfish 19 Lite label and depth in the playable variation, the exact provider in full review and the selected move after reload. [Playwright test source](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishPlaywrightE2e.java)
 
 The separate Node fixture exercises the pinned WASM in the bundle. [Node.js package checks](tests/README.md#local-execution) · [Signed Android acceptance](../docs/testing/android/apk-review.md#android-game-review-qualification)

@@ -1,5 +1,12 @@
 package ro.atf.chess.android;
 
+import ro.atf.chess.android.board.BoardCaption;
+import ro.atf.chess.android.board.BoardPanel;
+import ro.atf.chess.android.board.BoardView;
+import ro.atf.chess.android.board.CenteredControls;
+import ro.atf.chess.android.board.ChessHeader;
+import ro.atf.chess.android.opening.OpeningWorkspace;
+import ro.atf.chess.android.review.MatchAnalysisView;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -25,16 +32,16 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.util.List;
-import ro.atf.chess.BoardSquare;
-import ro.atf.chess.ChessPosition.Move;
-import ro.atf.chess.ChessPosition.Side;
-import ro.atf.chess.OpeningCatalog;
-import ro.atf.chess.OpeningCatalog.Opening;
-import ro.atf.chess.OpeningCatalog.Text;
-import ro.atf.chess.OpeningLesson;
-import ro.atf.chess.OpeningPractice;
-import ro.atf.chess.OpeningPractice.Phase;
-import ro.atf.chess.QuestHint;
+import ro.atf.chess.board.BoardSquare;
+import ro.atf.chess.position.ChessPosition.Move;
+import ro.atf.chess.position.ChessPosition.Side;
+import ro.atf.chess.opening.study.OpeningCatalog;
+import ro.atf.chess.opening.study.OpeningCatalog.Opening;
+import ro.atf.chess.opening.study.OpeningCatalog.Text;
+import ro.atf.chess.opening.study.OpeningLesson;
+import ro.atf.chess.opening.study.OpeningPractice;
+import ro.atf.chess.opening.study.OpeningPractice.Phase;
+import ro.atf.chess.puzzle.QuestHint;
 
 public final class OpeningActivity extends BackNavigableActivity {
     private static final int BACKGROUND = 0xff262522;
@@ -103,7 +110,7 @@ public final class OpeningActivity extends BackNavigableActivity {
         closePractice();
         lesson = null;
         var root = screen();
-        root.addView(header(getString(R.string.openings_title), ro.atf.chess.UiChrome.Page.OPENINGS));
+        root.addView(header(getString(R.string.openings_title), ro.atf.chess.locale.UiChrome.Page.OPENINGS));
         var scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         var cards = column();
@@ -166,7 +173,7 @@ public final class OpeningActivity extends BackNavigableActivity {
         theoryHint = QuestHint.NONE;
         offLine = false;
         var root = screen();
-        root.addView(header(localized(next.practice().opening().title()), ro.atf.chess.UiChrome.Page.OPENING));
+        root.addView(header(localized(next.practice().opening().title()), ro.atf.chess.locale.UiChrome.Page.OPENING));
         root.addView(navigation());
 
         top = seat();
@@ -463,7 +470,7 @@ public final class OpeningActivity extends BackNavigableActivity {
         label.setTextColor(toMove ? ACCENT : MUTED);
     }
 
-    private ChessHeader header(String title, ro.atf.chess.UiChrome.Page page) {
+    private ChessHeader header(String title, ro.atf.chess.locale.UiChrome.Page page) {
         chrome = new ChessHeader(this, page, R.id.screen_back, title, this::back);
         return chrome;
     }

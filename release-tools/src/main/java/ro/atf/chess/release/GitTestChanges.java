@@ -112,13 +112,13 @@ public final class GitTestChanges {
         return !paths.isEmpty();
     }
 
-    static List<String> changedPaths(Path root, String base, String commit) throws IOException {
+    public static List<String> changedPaths(Path root, String base, String commit) throws IOException {
         // No renames: both the deletion and addition participate in scope selection.
         return fields(command(root, "diff", "--no-ext-diff", "--no-textconv", "--no-relative",
                 "--no-renames", "--name-only", "-z", base, commit, "--")).stream().distinct().sorted().toList();
     }
 
-    static List<String> fields(String value) throws IOException {
+    public static List<String> fields(String value) throws IOException {
         if (value.isEmpty()) return List.of();
         if (value.charAt(value.length() - 1) != 0) throw new IOException("Git output is missing its NUL terminator");
         var parts = Arrays.asList(value.split("\u0000", -1));
@@ -127,15 +127,15 @@ public final class GitTestChanges {
         return result;
     }
 
-    static String line(String output) {
+    public static String line(String output) {
         return output.replaceFirst("\\r?\\n\\z", "");
     }
 
-    static String command(Path root, String... args) throws IOException {
+    public static String command(Path root, String... args) throws IOException {
         return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(command(root, new byte[0], args))).toString();
     }
 
-    static byte[] command(Path root, byte[] input, String... args) throws IOException {
+    public static byte[] command(Path root, byte[] input, String... args) throws IOException {
         var invocation = new ArrayList<>(List.of("git", "-C", root.toString(), "-c", "core.fsmonitor=false"));
         invocation.addAll(List.of(args));
         var builder = new ProcessBuilder(invocation);

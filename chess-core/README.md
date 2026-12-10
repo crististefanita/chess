@@ -10,9 +10,9 @@ Chess Core owns the rules, positions, match state, Native AI and learning catalo
 
 | Concern | Owner |
 |---|---|
-| Legal moves, position history and game results | [ChessPosition](src/main/java/ro/atf/chess/ChessPosition.java) · [ChessMatch](src/main/java/ro/atf/chess/ChessMatch.java) · [rules](src/main/resources/chess-rules.yaml) |
-| Native search and its configured profiles | [TacticalAnalysis](src/main/java/ro/atf/chess/TacticalAnalysis.java) · [AI profiles](src/main/resources/match-ai.yaml) · [Hard runtime policy](../docs/board/hard-candidates.md) |
-| Puzzle and opening content | [QuestCatalog](src/main/java/ro/atf/chess/QuestCatalog.java) · [YAML resources](src/main/resources) · [curation rules](../docs/board/quest-curation.md) |
+| Legal moves, position history and game results | [ChessPosition](src/main/java/ro/atf/chess/position/ChessPosition.java) · [ChessMatch](src/main/java/ro/atf/chess/match/ChessMatch.java) · [rules](src/main/resources/chess-rules.yaml) |
+| Native search and its configured profiles | [TacticalAnalysis](src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java) · [AI profiles](src/main/resources/match-ai.yaml) · [Hard runtime policy](../docs/board/hard-candidates.md) |
+| Puzzle and opening content | [QuestCatalog](src/main/java/ro/atf/chess/puzzle/QuestCatalog.java) · [YAML resources](src/main/resources) · [curation rules](../docs/board/quest-curation.md) |
 
 Keep stable puzzle IDs when editing catalogs because saved progress references them. Changes to legality or match state flow through both platform adapters. Stockfish Lite runs in the platform runtime. The shared Java code validates its observations before using them. [Architecture atlas](../docs/architecture.md) · [Stockfish contract](../web/stockfish.md)
 

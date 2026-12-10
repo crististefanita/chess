@@ -130,7 +130,7 @@ public final class ReleaseEvidence {
         return link.group(2);
     }
 
-    static void apk(Candidate candidate, Path apk) throws IOException {
+    public static void apk(Candidate candidate, Path apk) throws IOException {
         require(Files.isRegularFile(apk) && Files.size(apk) == candidate.apkBytes()
                 && digest(apk).equals(candidate.apkSha256()), "APK bytes or SHA-256 differ from qualification");
         try (var zip = new ZipFile(apk.toFile())) {

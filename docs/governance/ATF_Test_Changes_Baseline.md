@@ -39,7 +39,7 @@ flowchart LR
 <summary><strong>References — source and checks</strong></summary>
 
 - [test-changes.yaml](../testing/test-changes.yaml)
-- [TestChangePolicyTest.java](../../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java)
+- [TestChangePolicyTest.java](../../atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java)
 
 </details>
 
@@ -75,49 +75,49 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-RO</strong></summary>
+<summary><strong>CHESS-STRICT-J0-EN-373</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGE-J0-20261210-RO
-    base: "dd85fa5d597cca5318a4f47d3bd491cea9c38804"
-    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
-    contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
+  - id: CHESS-STRICT-J0-EN-373
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-EN</strong></summary>
+<summary><strong>CHESS-STRICT-J0-EN-372</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGE-J0-20261210-EN
-    base: "cfacffff8a3f054096dd989d43fefb018ea93692"
-    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
-    contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
-    allowDelete: false
+  - id: CHESS-STRICT-J0-EN-372
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY</strong></summary>
+<summary><strong>CHESS-STRICT-J0-EN-371</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY
-    base: "8785b32237f3bda0c4f3358aaf10f39ee218d7c0"
-    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
-    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
-    contract: "Keep a legacy game resumable without a match ID and cancel Stockfish journal access before any progress, search or storage transaction."
-    allowDelete: false
+  - id: CHESS-STRICT-J0-EN-371
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
 ```
 
 </details>

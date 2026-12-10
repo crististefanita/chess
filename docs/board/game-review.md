@@ -6,7 +6,7 @@ The [Stockfish Lite provider contract](../../web/stockfish.md) covers complete a
 
 Game Review aggregates complete provider-bound Stockfish Lite comparisons on Web and Android. Older reviews retain their original source. Stored opening references and the replay static delta have separate provenance: [analysis source map](analysis-sources.md) · [Saved analyses and journals](../../web/stockfish.md#saved-analyses).
 
-- **Scope.** `GameReview` calculates grades, accuracy, and the replay of the played and recommended lines. Elo requires an eligible finished match. [Calculation](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- **Scope.** `GameReview` calculates grades, accuracy, and the replay of the played and recommended lines. Elo requires an eligible finished match. [Calculation](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 - **Checks.** `GameReviewTest` checks the calculations, `GameReviewTimelineTest` checks legal replay, and `GameReviewGraphParityTest` checks navigation across surfaces.
 
 - **Game review** is available after a final result, including a draw or resignation. With **AI analysis** enabled, the menu can also analyze the moves recorded so far. **Review all moves** on the study board applies the same search to the explored line. In manual study, the table and accuracy are displayed for White and Black. The interim report and study use positional results, and Elo is calculated for an eligible finished match.
@@ -36,18 +36,18 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [StockfishReviewJournal.java](../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
-- [ReviewIncrementalPersistenceComponentTest.java](../../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java)
+- [StockfishReviewJournal.java](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java)
+- [ReviewIncrementalPersistenceComponentTest.java](../../atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewIncrementalPersistenceComponentTest.java)
 
 </details>
 
-- The ECO index identifies the last named position, including positions reached by transposition. It separately marks the move prefix that actually follows a book line. A move in that prefix receives the **Book** grade only if its loss against the recommendation is below 100‰. [ECO index](../../chess-core/src/main/java/ro/atf/chess/OpeningIndex.java)
+- The ECO index identifies the last named position, including positions reached by transposition. It separately marks the move prefix that actually follows a book line. A move in that prefix receives the **Book** grade only if its loss against the recommendation is below 100‰. [ECO index](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningIndex.java)
 
 ## Evaluating a ply
 
 - **Stockfish comparisons.** Before each played move, retain the full initial FEN and history. Compare the free recommendation and, when different, the constrained played root at their highest common completed depth under the same engine build and resource policy. Only exact completed rows qualify; an incomplete batch, missing comparison or illegal PV prevents a completed review. Preserve raw CP/mate, WDL, actual nodes, selective depth and time. A requested node cap is not the work reported by a branch, and PV length is not completed depth or strength. Android must satisfy this same contract before qualification; failure must not invoke Native analysis.
 
-- **Native legacy scope.** A ply is a move by one side. The original analyzer identifies root moves that immediately lead to an automatic draw by material, repetition or the quiet-move counter. It compares both roots at one completed depth, starting at three plies and attempting six with a tactical extension and an ordinary allowance of 85,000 additional nodes. Exhaustion retains the previous completed result. These native settings and the formula below describe historical/native evidence, not the Stockfish policy. [Search](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java) · [Configuration](../../chess-core/src/main/resources/game-review.yaml)
+- **Native legacy scope.** A ply is a move by one side. The original analyzer identifies root moves that immediately lead to an automatic draw by material, repetition or the quiet-move counter. It compares both roots at one completed depth, starting at three plies and attempting six with a tactical extension and an ordinary allowance of 85,000 additional nodes. Exhaustion retains the previous completed result. These native settings and the formula below describe historical/native evidence, not the Stockfish policy. [Search](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java) · [Configuration](../../chess-core/src/main/resources/game-review.yaml)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -71,7 +71,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 - [game-review.yaml](../../chess-core/src/main/resources/game-review.yaml)
 
 </details>
@@ -83,7 +83,7 @@ points(cp) = round(1000 / (1 + exp(-cp / 220)))
 loss = max(0, points(recommendation) - points(played move))
 ```
 
-- For example, if the recommendation scores +220 cp and the played move scores 0 cp, the values are 731‰ and 500‰. The loss is **231‰**. On the graph, 500‰ means balance. For a move by Black, the plotted value is `1000 − points(played move)`, so the upper side always favors White. The first point uses the evaluation of the recommendation in the starting position. [Calculation and graph](../../chess-core/src/main/java/ro/atf/chess/GameReview.java) · [Android display](../../android/app/src/main/java/ro/atf/chess/android/GameReviewDialog.java)
+- For example, if the recommendation scores +220 cp and the played move scores 0 cp, the values are 731‰ and 500‰. The loss is **231‰**. On the graph, 500‰ means balance. For a move by Black, the plotted value is `1000 − points(played move)`, so the upper side always favors White. The first point uses the evaluation of the recommendation in the starting position. [Calculation and graph](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java) · [Android display](../../android/app/src/main/java/ro/atf/chess/android/review/GameReviewDialog.java)
 
 - In native legacy positions from the verified repertoire, the report recommends the repertoire reply and evaluates both lines at the same completed depth. A proven terminal line or automatic draw at the root keeps priority. If the local evaluation of the played move exceeds the recommendation score, the loss stays zero. External comparisons preserve both actual free/constrained scores, including finite-search selectivity differences. [Repertoire](../../chess-core/src/main/resources/ai-repertoire.yaml)
 
@@ -109,7 +109,7 @@ loss = max(0, points(recommendation) - points(played move))
 accuracy = round(100 - total losses / (10 × number of moves with a choice))
 ```
 
-- With two eligible moves losing 231‰ and 50‰, the rounded accuracy is **86%**. With no eligible moves, the field remains blank. [Classification and aggregation](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- With two eligible moves losing 231‰ and 50‰, the rounded accuracy is **86%**. With no eligible moves, the field remains blank. [Classification and aggregation](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 
 ## How Elo is estimated
 
@@ -134,8 +134,8 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [GameReviewPolicy.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewPolicy.java)
-- [GameReviewTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java)
+- [GameReviewPolicy.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReviewPolicy.java)
+- [GameReviewTest.java](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewTest.java)
 
 </details>
 
@@ -187,14 +187,14 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [GameReviewSession.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewSession.java)
-- [GameReviewGraphParityTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java)
+- [GameReviewSession.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReviewSession.java)
+- [GameReviewGraphParityTest.java](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewGraphParityTest.java)
 
 </details>
 
 - The lightbulb opens the recommended line directly in Game Review. For a move that loses score, **Why?** opens the same full-screen window as Opening Theory. The board and arrows remain fixed, and the explanation scrolls separately. **After move** and **Recommended** both start at the position before the selected move. The first move in **After move** is the one played in the match, and the continuation includes the calculated replies. **Back** restores the selected move and returns the graph and list to their previous positions. [Opening theory on the analysis board](openings.md#opening-theory-hints-on-the-analysis-board)
 
-- For a move that loses score, the explanation uses lines validated against the rules and position history. In the `g4` example, the played line shows `…Qh4#`. For mate by promotion, the explanation names the piece that reached the last rank. For material, it compares branches at the same step count and names the capture that causes the greatest loss still present at the end of the comparison. The net deficit describes the whole comparison. When the recommended branch proves a missed material gain at the same horizon, the explanation names the capture and the value that remains after the defense. When tactical proof is unavailable, the explanation shows the played evaluation, the recommended evaluation, and their common depth from the side-to-move perspective. An illegal cached line remains unavailable. [Move check](../../atf-tests/src/test/java/ro/atf/chess/GameReviewTimelineTest.java)
+- For a move that loses score, the explanation uses lines validated against the rules and position history. In the `g4` example, the played line shows `…Qh4#`. For mate by promotion, the explanation names the piece that reached the last rank. For material, it compares branches at the same step count and names the capture that causes the greatest loss still present at the end of the comparison. The net deficit describes the whole comparison. When the recommended branch proves a missed material gain at the same horizon, the explanation names the capture and the value that remains after the defense. When tactical proof is unavailable, the explanation shows the played evaluation, the recommended evaluation, and their common depth from the side-to-move perspective. An illegal cached line remains unavailable. [Move check](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewTimelineTest.java)
 
 - In the actions menu, **Show on board** closes Game Review and sets the active cursor to the selected ply. **Try this move again** asks for confirmation before continuing from the previous position for the player's moves, or for either side in study. Cancellation or a lack of free slots keeps the analysis on the current line and step. Confirmed continuation from the archive opens a new match from the original prefix.
 
@@ -216,7 +216,7 @@ The subsequent Sicilian exact-tie hint preference also preserves the sixty match
 
 ## Persistent per-move work
 
-[ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/ReviewJournal.java) retains legacy native comparisons. Web Stockfish and Android's [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java) keep separate durable external observations. Android commits each complete free/played pair before advancing progress. A new process restores the validated prefix, searches only missing pairs and aggregates completed work without UCI searches. The RAM hint cache and diagnostic UCI receipts remain separate. Completed reports retain the versioned archive codec. [APK parity and recovery checks](../testing/android/apk-review.md)
+[ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java) retains legacy native comparisons. Web Stockfish and Android's [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java) keep separate durable external observations. Android commits each complete free/played pair before advancing progress. A new process restores the validated prefix, searches only missing pairs and aggregates completed work without UCI searches. The RAM hint cache and diagnostic UCI receipts remain separate. Completed reports retain the versioned archive codec. [APK parity and recovery checks](../testing/android/apk-review.md)
 
 - **Evidence before grades.** Persist best/played observations, common depth, both complete legal lines and source-specific work. Native samples retain any actual sacrifice and forcing receipt; Stockfish samples retain build/source/options, CP/mate, WDL and reported work without a fabricated native proof. Final assembly derives grades and accuracy from those samples. Existing rating eligibility belongs to the finished game and its native opponent policy; replacing the analyzer does not measure a new opponent Elo or candidate ΔElo. Opening-reference scores and gameplay hint values are never substituted.
 - **Restart and branches.** Bind work to stable game ID, original setup and exact move history. Reload keeps the common prefix; taking back or branching discards the changed suffix. Replacing or evicting a game prevents late writes. Native work fingerprints its rules/search/evaluation YAML. External work instead binds raw evidence to the actual engine build, source and options; classification is derived with the current policy. A modified or foreign external journal is rejected and recollected, never graded as stored evidence.

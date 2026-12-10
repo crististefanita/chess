@@ -22,15 +22,15 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [HintAuditSessionTest](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
-- [HintTransferRegressionTest](../../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
-- [HintFrontierTest](../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+- [HintAuditSessionTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java)
+- [HintTransferRegressionTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintTransferRegressionTest.java)
+- [HintFrontierTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
 
 </details>
 
 - **Purpose.** Follow a short game one decision at a time, retain every offered hint and its opposing replies, and compare node budgets from identical positions. This is a diagnostic collection, with no Elo claim.
 - **Owner.** The test-side `HintAuditPolicy` and `HintAuditSession` consume the real engine through a single bounded call per decision. They do not train or configure the live opponent.
-- **Checks.** `HintAuditSessionTest` covers receipt integrity with mocks. Its separately tagged benchmark method creates an actual collection and an auditable Extent report. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracts](../../../atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java)
+- **Checks.** `HintAuditSessionTest` covers receipt integrity with mocks. Its separately tagged benchmark method creates an actual collection and an auditable Extent report. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java)
 
 ## Run an actual collection
 
@@ -126,9 +126,9 @@ oracle inputs, free defenses and source are pinned. Retain a known correct
 incumbent and sound-sacrifice counterexamples alongside each failure. Inspected
 cases are no longer an untouched transfer set. Raw game outcomes do not become
 automatic learning labels, and runtime FEN bans cannot stand in for search.
-[Frozen transfer contracts](../../../atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java)
+[Frozen transfer contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintTransferRegressionTest.java)
 
-The three initial Italian probes were rejected. The subsequent correction retains raw H4 evidence and demotes only a credit-backed material offer contradicted by that evidence. S5 recommends `…Qg6` and no longer offers `…Bxf2+` or `…Nge7` as equivalent. Among 44 matched requests, only that leader changes; four new histories keep their leaders. The balanced Sicilian exchange and Traxler `…Bxf2+` sacrifice remain valid. Diagnostic comparisons stay distinct from public suggestions, and fallback scores exclude historical credit. Preference order may include earlier-horizon support and does not promise numeric sorting by those raw scores. [Regressions and counterexamples](../../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
+The three initial Italian probes were rejected. The subsequent correction retains raw H4 evidence and demotes only a credit-backed material offer contradicted by that evidence. S5 recommends `…Qg6` and no longer offers `…Bxf2+` or `…Nge7` as equivalent. Among 44 matched requests, only that leader changes; four new histories keep their leaders. The balanced Sicilian exchange and Traxler `…Bxf2+` sacrifice remain valid. Diagnostic comparisons stay distinct from public suggestions, and fallback scores exclude historical credit. Preference order may include earlier-horizon support and does not promise numeric sorting by those raw scores. [Regressions and counterexamples](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
 
 Native Hard and the hint remain distinct APIs. [Per-move game audit and Elo](hard-audit.md) measure actual games separately.
 

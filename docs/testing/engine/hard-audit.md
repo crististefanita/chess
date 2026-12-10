@@ -22,9 +22,9 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [HardAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java)
-- [HardMoveAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
-- [HardLeagueAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
+- [HardAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardAuditedGameTest.java)
+- [HardMoveAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAuditTest.java)
+- [HardLeagueAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java)
 
 </details>
 
@@ -32,7 +32,7 @@ This guide describes the retained Native audit contracts. New calculated coachin
 
 - **One search per position.** `ChessMatch.analyzeBot(HARD)` returns the selected move and the report from that same native decision. `HardAuditedGame` caches its receipt until a legal move advances the checkpoint.
 - **Every played ply.** Frozen opening moves and Stockfish replies also require a Hard shadow analysis before play. The shadow suggestion stays separate from the actual move.
-- **Qualification.** [Component contracts](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java) reject missing or foreign evidence. The [league publisher](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java) replays raw receipts before publishing the rating in Extent.
+- **Qualification.** [Component contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardAuditedGameTest.java) reject missing or foreign evidence. The [league publisher](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java) replays raw receipts before publishing the rating in Extent.
 
 ## Search identity and interpretation
 
@@ -50,7 +50,7 @@ Normal Hard starts with 100k additional nodes and can continue to 200k. Repertoi
 
 ## Receipt validation
 
-`HardMoveAudit` replays every PV and validates legality, material, terminal labels, clocks and rights. A zero-score PV ending before its horizon is accepted only when the full prior game together with the searched path proves at least three occurrences. A same-FEN counterexample with a different earlier history must fail. [Native receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
+`HardMoveAudit` replays every PV and validates legality, material, terminal labels, clocks and rights. A zero-score PV ending before its horizon is accepted only when the full prior game together with the searched path proves at least three occurrences. A same-FEN counterexample with a different earlier history must fail. [Native receipt tests](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAuditTest.java)
 
 A game cannot play before analyzing its current checkpoint. An invalid move retains the pending receipt; a legal move consumes it. The league verifier rejects skipped, repeated, reordered or foreign receipts and requires Hard to play its actual audited choice.
 
@@ -63,7 +63,7 @@ The separately trusted manifest digest pins six fixed roles: combined move JSONL
 
 The ceiling follows the actual path: exact repertoire retains the explicit allowance from `match-ai.yaml`, while an exit uses active `hard-adaptive.yaml`. One node over either ceiling fails. Reported nodes here are additional: initial H3 search remains outside that counter under the native API. Do not label this value as the total of all visits. Correcting accounting does not change `hard-quest-transfer.yaml` floors or the frozen training boundary. The report measures first decisions, without proving every reply or complete conversion.
 
-[Audit contracts](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java) · [Native benchmark](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+[Audit contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestAuditTest.java) · [Native benchmark](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestTransferBenchmarkTest.java)
 
 ## Running and publishing a calibration
 

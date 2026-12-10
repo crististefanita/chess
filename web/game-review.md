@@ -108,7 +108,7 @@ flowchart LR
 <details>
 <summary><strong>References — validation, storage and recovery</strong></summary>
 
-- [Browser archive controller](src/main/web/game-review.mjs) · [Report and bookmark validation](src/main/java/ro/atf/chess/WebGameReview.java) · [Archived entry storage](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Browser archive controller](src/main/web/game-review.mjs) · [Report and bookmark validation](src/main/java/ro/atf/chess/WebGameReview.java) · [Archived entry storage](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java)
 - [Exact journal](src/main/web/stockfish-journal.mjs) · [Journal recovery tests](tests/review/review-progress.test.mjs) · [Component checks](../docs/testing/README.md#resuming-game-review-on-android-and-the-web)
 
 </details>
@@ -152,8 +152,8 @@ flowchart LR
 <details>
 <summary><strong>References — continuation checks</strong></summary>
 
-- [Worker revision check](src/main/java/ro/atf/chess/WebGameReview.java) · [Shared continuation rules](../chess-core/src/main/java/ro/atf/chess/MatchLedger.java)
-- [Component contract](../atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java) · [Component and sanity checks](../docs/testing/README.md#saved-games-archive-and-continuation)
+- [Worker revision check](src/main/java/ro/atf/chess/WebGameReview.java) · [Shared continuation rules](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchLedger.java)
+- [Component contract](../atf-tests/src/test/java/ro/atf/chess/review/ArchivedReviewContinuationTest.java) · [Component and sanity checks](../docs/testing/README.md#saved-games-archive-and-continuation)
 
 </details>
 
@@ -199,7 +199,7 @@ flowchart LR
 <summary><strong>References — runtime and Extent publishers</strong></summary>
 
 - [game-review.mjs](src/main/web/game-review.mjs) · [study-quests.mjs](src/main/web/study-quests.mjs) · [browser-game-review.mjs](tests/publication/browser-game-review.mjs)
-- [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java) · [ChessWebReviewAccessibilityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java)
+- [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewGraphPublication.java) · [ChessWebReviewAccessibilityPublication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewAccessibilityPublication.java)
 
 </details>
 
@@ -231,8 +231,8 @@ flowchart LR
 <details>
 <summary><strong>References — shared geometry and rendered assertions</strong></summary>
 
-- [Review workspace](src/main/web/review-workspace.mjs) · [Review controller](src/main/web/game-review.mjs) · [GameReviewGraphLayout.java](../chess-core/src/main/java/ro/atf/chess/GameReviewGraphLayout.java)
-- [GameReviewGraphParityTest](../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java) · [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java)
+- [Review workspace](src/main/web/review-workspace.mjs) · [Review controller](src/main/web/game-review.mjs) · [GameReviewGraphLayout.java](../chess-core/src/main/java/ro/atf/chess/review/layout/GameReviewGraphLayout.java)
+- [GameReviewGraphParityTest](../atf-tests/src/test/java/ro/atf/chess/review/GameReviewGraphParityTest.java) · [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewGraphPublication.java)
 
 </details>
 
@@ -243,7 +243,7 @@ The 185-ply fixture checks the left edge, midpoint, ply 184 at 390 × 844 and 10
 
 ```powershell
 $fixture = Join-Path $workRoot 'review-graph.json'
-java -cp $cp ro.atf.chess.GameReviewGraphFixture $fixture
+java -cp $cp ro.atf.chess.review.GameReviewGraphFixture $fixture
 node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.web.bundle=$site" "-Dchess.web.graph.fixture=$fixture" "-Dchess.web.graph.receipt=$receipt"
@@ -281,7 +281,7 @@ flowchart LR
 <summary><strong>References — focus policy, announcements and checks</strong></summary>
 
 - [Review controller](src/main/web/game-review.mjs) · [Focus candidates](src/main/web/review-focus.mjs) · [Announcement routing](src/main/web/review-announcement.mjs)
-- [Keyboard and focus tests](tests/review/accessibility/review-focus.test.mjs) · [ChessWebReviewAccessibilityTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java)
+- [Keyboard and focus tests](tests/review/accessibility/review-focus.test.mjs) · [ChessWebReviewAccessibilityTest](../atf-tests/src/test/java/ro/atf/chess/web/review/ChessWebReviewAccessibilityTest.java)
 
 </details>
 
@@ -317,8 +317,8 @@ Choose the probe by the observation required.
 
 | Evidence | What it observes |
 | --- | --- |
-| Node components | EN/RO text and announcement routing, including status fallback. [Keyboard contract](#keyboard-navigation-in-game-review) · [Component publisher](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java) |
-| Edge accessibility tree | The focused slider keeps the same node and exposes the committed value after Left and Right. The selected row and **Why?** return keep their focus, while focus and range changes avoid duplicate live status. [Extent admission](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java) |
+| Node components | EN/RO text and announcement routing, including status fallback. [Keyboard contract](#keyboard-navigation-in-game-review) · [Component publisher](../atf-tests/src/test/java/ro/atf/chess/web/review/ChessWebReviewAccessibilityTest.java) |
+| Edge accessibility tree | The focused slider keeps the same node and exposes the committed value after Left and Right. The selected row and **Why?** return keep their focus, while focus and range changes avoid duplicate live status. [Extent admission](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewAccessibilityPublication.java) |
 | Screen reader and synthesis | Record the reader, language and messages sent to the synthesizer in a separate run. [Android TalkBack probe](../docs/testing/android/sanity.md#talkback-probe) |
 
 For a receipt from the public destination, set `-Dchess.web.accessibility.public=true`. The Edge probe reuses the keyboard fixture.

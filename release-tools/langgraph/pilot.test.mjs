@@ -8,8 +8,8 @@ import { inspectPilot, runPilot } from './pilot.mjs';
 const { assert, test } = await import(process.env.CHESS_ASSERTIONS_MODULE
     ? pathToFileURL(process.env.CHESS_ASSERTIONS_MODULE).href : '../../web/tests/support/atf-node.mjs');
 
-const docs = 'ro.atf.chess.DocumentationGovernanceTest';
-const extent = 'ro.atf.chess.ExtentGovernanceTest';
+const docs = 'ro.atf.chess.governance.documentation.DocumentationGovernanceTest';
+const extent = 'ro.atf.chess.governance.audit.ExtentGovernanceTest';
 const hash = 'f'.repeat(64);
 const verified = { sha256: hash, cases: 2 };
 

@@ -26,9 +26,9 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
-- [LiteOpponentRating](../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java)
-- [ChessWebStockfishTransportTest](../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java)
+- [LiteOpponentRating](../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentRating.java)
+- [ChessWebStockfishTransportTest](../../../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java)
 
 </details>
 
@@ -70,7 +70,7 @@ The packaged-engine smoke retains its original 37 coaching assertions and adds e
 
 ## Nonsaturated calibration, at most 100 games
 
-[The YAML policy](../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `SAH_STUDY_ROOT` using frozen playing classes.
+[The YAML policy](../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java) collects into a fresh external directory under `SAH_STUDY_ROOT` using frozen playing classes.
 
 - Pilot: two opening families, both colors, at each predeclared anchor budget. If neither resolved score falls in the declared interval, use the predeclared fallback budget. All pilot and fallback games count toward the same ceiling.
 - Selection: choose the pilot anchor closest to 50%; report capped games separately. No final outcome selects or changes the anchor.

@@ -36,10 +36,10 @@ flowchart LR
 <details>
 <summary><strong>References — journal and oracle</strong></summary>
 
-- [Journal contract](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
-- [Component checks](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
-- [Archive benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/LearningArchiveBenchmarkTest.java)
-- [Stockfish receipt](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java)
+- [Journal contract](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameAudit.java)
+- [Component checks](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameAuditTest.java)
+- [Archive benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningArchiveBenchmarkTest.java)
+- [Stockfish receipt](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java)
 
 </details>
 
@@ -60,7 +60,7 @@ Record the work actually used. Hint and native decision can finish within their 
 | Hint and review quality | Compare every offered root, hypothetical reply and endpoint in both colors. Keep public hint and post-game verdicts distinct. |
 | Transfer and Elo | Use untouched families first, then the paired-game protocol for a strength claim. |
 
-For a common position and oracle depth, let `E = W + D/2` in permille (wins plus half the draws) and `L = max(0, E_free − E_forced)`. A stable large loss means `L ≥ 150` at both H17 and H19. Bind both queries to the same full history, origin, binary and options. [Oracle contract](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [League protocol](../hard-audit.md#elo-and-unfinished-games)
+For a common position and oracle depth, let `E = W + D/2` in permille (wins plus half the draws) and `L = max(0, E_free − E_forced)`. A stable large loss means `L ≥ 150` at both H17 and H19. Bind both queries to the same full history, origin, binary and options. [Oracle contract](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java) · [League protocol](../hard-audit.md#elo-and-unfinished-games)
 
 ## Reproduction and retention
 
@@ -92,11 +92,11 @@ mvn -pl atf-tests -am test '-Dtest=LearningArchiveBenchmarkTest' '-Dsurefire.fai
 | Review uses extra proof work | Keep its ordinary and reserve accounting when the receipt supplies them. The review policy configures 85,000 ordinary additional nodes. |
 | Hint reaches its displayed endpoint | Verify the last move and inspect legal capture or quiet defenses. A sound sacrifice remains a positive control for the line. |
 
-Retain the played and recommended review branches, grades and score perspective. A completed game's local rating estimate follows its actor roles. League Elo comes from paired games. [Review policy](../../../../chess-core/src/main/resources/game-review.yaml) · [Review audit](../../../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java) · [Post-game benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
+Retain the played and recommended review branches, grades and score perspective. A completed game's local rating estimate follows its actor roles. League Elo comes from paired games. [Review policy](../../../../chess-core/src/main/resources/game-review.yaml) · [Review audit](../../../../atf-tests/src/test/java/ro/atf/chess/review/learning/LearningReviewAudit.java) · [Post-game benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/review/learning/LearningPostgameBenchmarkTest.java)
 
 ## Reconfirming a queen capture
 
-Keep the original counterexample. Compare the corrected hint at the same completed horizon and capture scope, retaining the actual work and each offered branch. Add a sound sacrifice and fresh defenses to verify transfer. [Portable witnesses](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml) · [Current-source benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessBenchmarkTest.java)
+Keep the original counterexample. Compare the corrected hint at the same completed horizon and capture scope, retaining the actual work and each offered branch. Add a sound sacrifice and fresh defenses to verify transfer. [Portable witnesses](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml) · [Current-source benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/HardLearningWitnessBenchmarkTest.java)
 
 ## Finished-game continuation studies
 
@@ -112,7 +112,7 @@ Compare every hypothetical ply and quiet opposing defense. Write a small first-l
 
 - Verify the corrected root with exact free and forced receipts.
 - Verify every later ply from its real prefix and report stable losses and conflicting depth grades.
-- Admit the line when the root passes and no stable large loss or unresolved depth dispute remains. Bind the native body to the complete teacher inventory. [Negative control](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java)
+- Admit the line when the root passes and no stable large loss or unresolved depth dispute remains. Bind the native body to the complete teacher inventory. [Negative control](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java)
 
 ## Learned ordering studies
 

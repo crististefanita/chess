@@ -1,9 +1,15 @@
 package ro.atf.chess;
 
+import ro.atf.chess.analysis.MatchHint;
+import ro.atf.chess.engine.analysis.HintComparison;
+import ro.atf.chess.engine.analysis.HintPreview;
+import ro.atf.chess.engine.stockfish.ExternalEngineAnalysis;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.opening.study.OpeningReplay;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import ro.atf.chess.ChessPosition.Move;
+import ro.atf.chess.position.ChessPosition.Move;
 import static ro.atf.chess.WebBoardState.frame;
 import static ro.atf.chess.WebBoardState.json;
 import static ro.atf.chess.WebBoardState.marks;

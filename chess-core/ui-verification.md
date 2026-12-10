@@ -188,8 +188,8 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [UiChrome.java](src/main/java/ro/atf/chess/UiChrome.java)
-- [BoardPanelLayoutTest.java](../atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java)
+- [UiChrome.java](src/main/java/ro/atf/chess/locale/UiChrome.java)
+- [BoardPanelLayoutTest.java](../atf-tests/src/test/java/ro/atf/chess/board/BoardPanelLayoutTest.java)
 
 </details>
 

@@ -32,8 +32,8 @@ flowchart LR
 <details>
 <summary><strong>References — selection, storage and regression cases</strong></summary>
 
-- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
-- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
 - **ID survives catalog expansion** · `trainingExpansionRestoresAnExistingCursorAndAwardById`
 - **Saved ID was retired** · `aRetiredTrainingIdFallsBackInsideItsChapter`
 - **Legacy checkpoint** · `restoresLegacyPliesAndMigratesOnlyTheSelectedQuest`
@@ -82,8 +82,8 @@ sequenceDiagram
 <details>
 <summary><strong>References — restored state and regression fixtures</strong></summary>
 
-- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
-- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
 
 </details>
 

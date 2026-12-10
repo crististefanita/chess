@@ -83,7 +83,7 @@ flowchart LR
 <summary><strong>References — deployment policy and release</strong></summary>
 
 - [Pages workflow](../.github/workflows/chess-pages.yml) · [Request validator](scripts/validate-publication-request.mjs) · [Deploy policy](scripts/deploy-pages.mjs)
-- [Workflow component](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Deployment policy tests](tests/publication/pages-deployment.test.mjs)
+- [Workflow component](../atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java) · [Deployment policy tests](tests/publication/pages-deployment.test.mjs)
 - [Web upgrade checks](verification.md#updating-the-web-bundle) · [Release process](../docs/release/README.md) · [Published APK](../release/README.md)
 
 </details>

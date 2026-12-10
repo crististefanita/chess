@@ -10,7 +10,7 @@ import org.junit.platform.suite.api.Suite;
 
 /** Focused diagram subset; ChessGovernanceSuite remains its sole primary suite. */
 @Suite
-@SelectPackages("ro.atf.chess.governance.documentation")
+@SelectPackages("ro.atf.chess.governance.documentation.diagram")
 @IncludeClassNamePatterns("^[^$]+Test$")
 @IncludeEngines("junit-jupiter")
 @IncludeTags("component & governance")

@@ -36,9 +36,9 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [Native collector](../../../../atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollector.java)
-- [Search receipt audit](../../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAudit.java)
-- [Catalog benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
+- [Native collector](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeCatalogCollector.java)
+- [Search receipt audit](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestAudit.java)
+- [Catalog benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardPuzzleStudyBenchmarkTest.java)
 
 </details>
 
@@ -78,7 +78,7 @@ Integrity rechecks digests, catalog coverage, order, origin, budget, legal PV, c
 
 </details>
 
-For oracle checks, compare cold free and forced Stockfish searches at H17/H19 with identical FEN, prefix, binary and options. Preserve raw UCI, exact score, WDL and legal PV. A missed material objective can still retain a win. Confirm WDL loss at both horizons before calling it a playing regression. [Composed-position receipt checks](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java)
+For oracle checks, compare cold free and forced Stockfish searches at H17/H19 with identical FEN, prefix, binary and options. Preserve raw UCI, exact score, WDL and legal PV. A missed material objective can still retain a win. Confirm WDL loss at both horizons before calling it a playing regression. [Composed-position receipt checks](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishFenAuditTest.java)
 
 ## Qualification and next steps
 
@@ -106,7 +106,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [Rook controls](../../../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java) · [All mate defenses](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Rook controls](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java) · [All mate defenses](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java)
 - [Paired-game protocol](../../hard-ab-elo.md#paired-games-and-elo)
 
 </details>
@@ -138,7 +138,7 @@ The LangGraph release pilot reconciles the Git-derived plan with original JVM re
 | Free continuation | Freeze starts and ply cap. Follow each actual move and the free reply. Keep paired analyses, Basic/Advanced parity, PGN and the termination reason. |
 | Oracle loss | At each completed horizon, report `max(0, E(free) − E(forced))` from the same referee. Store the first verified loss with history, defense and counterexample. |
 
-A disabled mechanism must restore move, depth, work and PV. Keep contextual YAML for study outside runtime policy. [Promotion controls](../../../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java) · [Oracle receipt audit](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java)
+A disabled mechanism must restore move, depth, work and PV. Keep contextual YAML for study outside runtime policy. [Promotion controls](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicyTest.java) · [Oracle receipt audit](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java)
 
 ## Auditing winning-plan certificates
 
@@ -146,7 +146,7 @@ A disabled mechanism must restore move, depth, work and PV. Keep contextual YAML
 - **Check the proof.** Bind `pawnPushPolicy`, strategy and history digests, quiet clock, plan length, defender coverage, cache and visits. Proof work is part of the ordinary decision allowance.
 - **Test boundaries.** Cover budget interruption, unsafe promotion, stalemate, rook-pawn draws, a foreign history and the fifty-move claim. Measure actual conversion to a terminal result separately from a plan ending in safe queen material.
 
-Keep the FEN quiet clock and the native clock visible. The composed-match API starts the latter at zero. Verify the origin explicitly before comparing a real draw claim. [Bounded pawn-proof controls](../../../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java) · [Historical defeat audit](../hard-status.md#first-confirmed-losses-in-the-retained-league)
+Keep the FEN quiet clock and the native clock visible. The composed-match API starts the latter at zero. Verify the origin explicitly before comparing a real draw claim. [Bounded pawn-proof controls](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnPushProofTest.java) · [Historical defeat audit](../hard-status.md#first-confirmed-losses-in-the-retained-league)
 
 ## Qualifying a selective frontier change
 
@@ -156,7 +156,7 @@ Keep the FEN quiet clock and the native clock visible. The composed-match API st
 
 ## Portable native collection
 
-Run `ro.atf.chess.NativeCatalogCollector <external directory> <producer commit>` with the pinned test classpath. Use a fresh destination outside the checkout. The collector writes `identity.json`, `catalog.json` and digest-enveloped `native.jsonl`. The publisher adds `qualified-grades.json` and verifies it on republication.
+Run `ro.atf.chess.puzzle.study.NativeCatalogCollector <external directory> <producer commit>` with the pinned test classpath. Use a fresh destination outside the checkout. The collector writes `identity.json`, `catalog.json` and digest-enveloped `native.jsonl`. The publisher adds `qualified-grades.json` and verifies it on republication.
 
 | Input | Bound evidence |
 |---|---|
@@ -164,4 +164,4 @@ Run `ro.atf.chess.NativeCatalogCollector <external directory> <producer commit>`
 | Catalog | Chapters, stable IDs, FENs, authored lines and objectives |
 | Stage | Actual `nativeQuietPlies`, source FEN and prefix, analysis, accepted stage and intervention flags. Native receipts have empty hint score credits. |
 
-Keep historical inputs with the producer and compatible reader that created them. The current reader rejects missing or foreign policy snapshots and native clocks. [Metadata controls](../../../../atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java) · [Measured snapshot](../hard-status.md)
+Keep historical inputs with the producer and compatible reader that created them. The current reader rejects missing or foreign policy snapshots and native clocks. [Metadata controls](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeModelAuditTest.java) · [Measured snapshot](../hard-status.md)

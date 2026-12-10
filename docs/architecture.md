@@ -57,9 +57,9 @@ stateDiagram-v2
 <details>
 <summary><strong>Legend — command identity and persistence</strong></summary>
 
-- [`ChessGameSession`](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java) checks the expected revision before applying a player or bot move. Legality, the game result and the acting side still constrain the command.
+- [`ChessGameSession`](../chess-core/src/main/java/ro/atf/chess/match/ChessGameSession.java) checks the expected revision before applying a player or bot move. Legality, the game result and the acting side still constrain the command.
 - The adapter owns persistence and delayed work. Receiving a reply does not authorize applying it to another position or slot.
-- [`MatchStore`](../chess-core/src/main/java/ro/atf/chess/MatchStore.java) and the platform preferences preserve recorded games. [`GameReviewSession`](../chess-core/src/main/java/ro/atf/chess/GameReviewSession.java) owns review navigation; inspecting a variation must preserve its source history.
+- [`MatchStore`](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) and the platform preferences preserve recorded games. [`GameReviewSession`](../chess-core/src/main/java/ro/atf/chess/review/GameReviewSession.java) owns review navigation; inspecting a variation must preserve its source history.
 - Components check restoration with real codecs and in-memory preferences. A real process restart and platform focus remain native integration evidence.
 
 </details>
@@ -67,8 +67,8 @@ stateDiagram-v2
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [ChessGameSession.java](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
-- [MatchStore.java](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [ChessGameSession.java](../chess-core/src/main/java/ro/atf/chess/match/ChessGameSession.java)
+- [MatchStore.java](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java)
 
 </details>
 
@@ -87,7 +87,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — separate decisions and quality verdicts</strong></summary>
 
-- [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java) and the YAML policies define the opponent and analysis allowances. Preserve their actual work receipts when comparing results.
+- [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/engine/analysis/MatchAiPolicy.java) and the YAML policies define the opponent and analysis allowances. Preserve their actual work receipts when comparing results.
 - A Basic or Advanced move remains that profile's decision when Hard shadow analysis or a public hint is also observed.
 - The hint compares candidate lines and their replies. Game Review evaluates the recorded game with its own configured allowance. A failed proof must not invent a final score or a completed recommendation.
 - [AI quality](board/ai-quality.md) owns search semantics. [Native status](testing/engine/hard-status.md) distinguishes accepted objectives, independent oracle findings and uncertainty in the rating protocol.
@@ -97,8 +97,8 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [MatchHint.java](../chess-core/src/main/java/ro/atf/chess/MatchHint.java)
-- [GameReview.java](../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- [MatchHint.java](../chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java)
+- [GameReview.java](../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 
 </details>
 
@@ -132,8 +132,8 @@ flowchart LR
 <summary><strong>References — source and checks</strong></summary>
 
 - [ExtentAudit.java](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
-- [ComponentQualification.java](../release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java)
-- [NativeQualification.java](../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
+- [ComponentQualification.java](../release-tools/src/main/java/ro/atf/chess/release/qualification/ComponentQualification.java)
+- [NativeQualification.java](../release-tools/src/main/java/ro/atf/chess/release/qualification/NativeQualification.java)
 
 </details>
 

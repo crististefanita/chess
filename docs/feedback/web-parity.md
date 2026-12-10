@@ -44,7 +44,7 @@ stack leaves substantial unused width. Explore a shared landscape arrangement
 with explanation beside the board, keeping source/replay sizing aligned and
 48 dp controls. Require RO/EN component bounds and native captures before
 changing the current no-jump contract.
-[Puzzle explanation controls](../../atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java)
+[Puzzle explanation controls](../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java)
 
 **P2 · Native compact accessibility readiness.** The legacy compact replay stops at a visible Game Review command because its accessibility-node snapshot reports it unavailable. Retain that failed observation; refresh and verify the actual node before any click, without increasing the timeout. Keep compact large-text Game Review and the separate RO/EN rotation probe as regression controls. These checks do not close the legacy helper's failure.
 
@@ -108,4 +108,4 @@ Verify the last option, keyboard dismissal, focus return and the preserved sourc
 
 ## Cached replay source labels
 
-**P2 · Native rendered provenance.** The signed distribution APK contains the EN/RO Stockfish summary and score resources. A native visual pass is parked until an emulator run is authorized. The compact Web pass observed the live Stockfish 19 Lite label and the unchanged board in both languages. The cached reference and local estimate remain covered by the [audited opening component](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Score sources](../board/analysis-sources.md)
+**P2 · Native rendered provenance.** The signed distribution APK contains the EN/RO Stockfish summary and score resources. A native visual pass is parked until an emulator run is authorized. The compact Web pass observed the live Stockfish 19 Lite label and the unchanged board in both languages. The cached reference and local estimate remain covered by the [audited opening component](../../atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebOpeningStudyTest.java). [Score sources](../board/analysis-sources.md)

@@ -21,8 +21,8 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [SearchKeyPackingTest](../../../../atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java)
-- [NativeHorizonGuardTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java)
+- [SearchKeyPackingTest](../../../../atf-tests/src/test/java/ro/atf/chess/position/SearchKeyPackingTest.java)
+- [NativeHorizonGuardTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/NativeHorizonGuardTest.java)
 
 </details>
 

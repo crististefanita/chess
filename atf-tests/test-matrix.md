@@ -164,7 +164,7 @@ flowchart LR
 <summary><strong>References — runner and publisher</strong></summary>
 
 - [Android sanity guide](../docs/testing/android/sanity.md)
-- [Publication source](src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [Publication source](src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -217,7 +217,7 @@ Receipt-backed probes appear as skipped when their output property is absent or 
 - **Offline league.** `AiLeagueBenchmarkTest` plays 72 games with at most three workers and independently verifies each replay. Use a fresh TSV at `-Dchess.league` and a fresh Extent path to retain results and checkpoints.
 - **Hard transfer.** In `ChessBenchmarkSuite`, one `HardQuestTransferBenchmarkTest` probe checks every public and independent puzzle using position and objective. The other measures the Hard opponent from the position alone, with chapter totals, misses and the cap in Extent. The Tactical training floor is 39 for the frozen set of 48 IDs. [Regression thresholds](src/test/resources/hard-quest-transfer.yaml)
 - **Puzzle search.** Retain the search from the same call and distinguish repertoire from adaptive ceilings. The audit uses negative cases and frozen accuracy floors. [Puzzle audit contract](../docs/testing/engine/hard-audit.md#position-only-puzzle-audit)
-- **RAG CLI and receipts.** [RagCliEncodingTest](src/test/java/ro/atf/chess/RagCliEncodingTest.java) launches separate JVMs and uses PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`). Legacy stdout and stderr code pages must still yield valid UTF-8 bytes. Unicode fixtures preserve citation hashes. Invalid workspaces, missing anchors and malformed input fail without a success receipt. Extent retains the command, exit result and original bytes.
+- **RAG CLI and receipts.** [RagCliEncodingTest](src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java) launches separate JVMs and uses PowerShell 7.4+ (`pwsh` on PATH or `chess.pwsh`). Legacy stdout and stderr code pages must still yield valid UTF-8 bytes. Unicode fixtures preserve citation hashes. Invalid workspaces, missing anchors and malformed input fail without a success receipt. Extent retains the command, exit result and original bytes.
 
 </details>
 
@@ -258,7 +258,7 @@ flowchart LR
 <summary><strong>References — pilot and executable audit</strong></summary>
 
 - [LangGraph audit command](../release-tools/README.md#langgraph-pilot)
-- [Audit source](src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+- [Audit source](src/test/java/ro/atf/chess/release/rag/RagLangGraphPilotAudit.java)
 
 </details>
 
@@ -268,11 +268,11 @@ flowchart LR
 
 | Check | What it verifies |
 |---|---|
-| [TestMatrixGovernanceTest](src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java) | One row per maintained owner, exact level and selector, direct link to the owner README, and selector resolution. |
-| [SuiteGovernanceTest](src/test/java/ro/atf/chess/SuiteGovernanceTest.java) | One primary suite per audited JVM method, plus offline and opt-in boundaries. |
-| [DocumentationGovernanceTest](src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) | Local files and Markdown anchors, including feedback links. |
-| [MarkdownDiagramGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java) | Portable Mermaid structure, labelled flow edges and adjacent collapsed legends. |
-| [DocumentationPairGovernanceTest](src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java) | The pair gate compares tracked EN/RO document inventory, structure and link destinations. Review translation meaning in both editions. |
+| [TestMatrixGovernanceTest](src/test/java/ro/atf/chess/governance/suites/TestMatrixGovernanceTest.java) | One row per maintained owner, exact level and selector, direct link to the owner README, and selector resolution. |
+| [SuiteGovernanceTest](src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java) | One primary suite per audited JVM method, plus offline and opt-in boundaries. |
+| [DocumentationGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java) | Local files and Markdown anchors, including feedback links. |
+| [MarkdownDiagramGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownDiagramGovernanceTest.java) | Portable Mermaid structure, labelled flow edges and adjacent collapsed legends. |
+| [DocumentationPairGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java) | The pair gate compares tracked EN/RO document inventory, structure and link destinations. Review translation meaning in both editions. |
 
 When an owner or selector changes, verify it in the source and build declarations, update the marked table in both editions and run the governance suite. Keep commands, evidence limits and section routes aligned across EN and RO. [Writing rules](../docs/governance/README.md) · [Evidence lifecycle](../docs/testing/documentation-lifecycle.md)
 

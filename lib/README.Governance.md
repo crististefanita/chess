@@ -27,13 +27,15 @@ flowchart LR
 <summary><strong>References — source and checks</strong></summary>
 
 - [library-provenance.json](library-provenance.json)
-- [SharedGovernanceAdoptionTest.java](../atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java)
+- [SharedGovernanceAdoptionTest.java](../atf-tests/src/test/java/ro/atf/chess/governance/source/SharedGovernanceAdoptionTest.java)
+- [PackageCohesionGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java)
 
 </details>
 
 | Mechanism | Shared API | Local responsibility |
 |---|---|---|
 | Java inventory and syntax | `SourceInventory`, `JavaSourceContext`, `JavaSourceFacts` | Required modules, forbidden imports and Android API 26 policy. |
+| Package cohesion | `PackageCohesionRules` | Eight Java files per package and source set, with matching declarations and directories. |
 | Markdown and diagrams | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Supported types, LR relationships, localized summaries and strict bullet legends and opt-in visible-run budgets for selected tables. |
 | Links and Maven facts | `MarkdownLinkSyntax`, `MarkdownAnchorIndex`, `MavenProject` | Required routes, module graph and restricted source-declaration queries. |
 | XML documents and reports | `XmlDocuments`, `NativeXmlReports` | Chess receipt schema, source/run identity and Extent reconciliation. |
@@ -58,7 +60,7 @@ Use a complete JDK 21, Maven and an owned external temporary directory. Resolve 
 ```powershell
 $workRoot = Join-Path (Split-Path (Get-Location).Path -Parent) ('chess-verification-' + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $workRoot | Out-Null
-mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,MarkdownDiagramGovernanceTest,DiagramLegendContractTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
+mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PackageCohesionGovernanceTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,MarkdownDiagramGovernanceTest,DiagramLegendContractTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
 ```
 
 </details>
@@ -72,10 +74,10 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,Platform
 
 The adoption preserves four pre-existing localized Java deltas; the new shared adapters are identical in both editions.
 
-- [Documentation roles and localized fixtures](../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java).
-- [Release documentation fixtures](../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java).
-- [Localized approval fixtures](../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java).
-- [Translated RAG guidance](../release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java).
+- [Documentation roles and localized fixtures](../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java).
+- [Release documentation fixtures](../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java).
+- [Localized approval fixtures](../atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java).
+- [Translated RAG guidance](../release-tools/src/main/java/ro/atf/chess/release/rag/RagEditionText.java).
 
 </details>
 

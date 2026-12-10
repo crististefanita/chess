@@ -8,7 +8,7 @@ The standalone JVM module builds `chess-release-tools`. Use RAG to select checks
 
 - The pinned Governance Kit and ATF Core provide Markdown and secure XML processing. Chess owns release identities, Extent reconciliation, bilingual checks and admission. [Responsibility map](../lib/README.Governance.md)
 - Maven places runtime libraries in `target/lib`. The JAR manifest and `Get-ChessReleaseClasspath` use that layout. The adapter verifies dependencies against `lib/library-provenance.json` before launch. Rebuild if a runtime file is absent, altered or stale.
-- `atf-tests` consumes the compiled JAR through Maven and publishes Extent from its suites. Android and Web have separate runtimes. `ReleaseModuleLayoutTest` covers relocation, tampered dependencies and XML preflight. [Module component](../atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java)
+- `atf-tests` consumes the compiled JAR through Maven and publishes Extent from its suites. Android and Web have separate runtimes. `ReleaseModuleLayoutTest` covers relocation, tampered dependencies and XML preflight. [Module component](../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java)
 
 ## Responsibilities
 
@@ -34,7 +34,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [ReleaseRag.java](src/main/java/ro/atf/chess/release/ReleaseRag.java) · [ReleaseGate.java](src/main/java/ro/atf/chess/release/ReleaseGate.java) · [UI admission](../docs/testing/android/ui-promotion.md)
+- [ReleaseRag.java](src/main/java/ro/atf/chess/release/rag/ReleaseRag.java) · [ReleaseGate.java](src/main/java/ro/atf/chess/release/ReleaseGate.java) · [UI admission](../docs/testing/android/ui-promotion.md)
 
 </details>
 
@@ -54,12 +54,12 @@ $version = ([xml](Get-Content -Raw pom.xml)).project.version
 $releaseJar = "release-tools/target/chess-release-tools-$version.jar"
 java -jar $releaseJar links README.md
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-java -cp $releaseJar ro.atf.chess.release.ReleaseRag . release-tools/pom.xml
+java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag . release-tools/pom.xml
 ```
 
 </details>
 
-`ReleaseRag` writes stdout and stderr as UTF-8. Failures return a nonzero exit with the original diagnostic. The output contract begins after Windows passes the command arguments to Java. `RagCliEncodingTest` checks exact redirected bytes using PowerShell 7.4+ and embeds the diagnostic in Extent. Set `chess.pwsh` if needed. [RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java)
+`ReleaseRag` writes stdout and stderr as UTF-8. Failures return a nonzero exit with the original diagnostic. The output contract begins after Windows passes the command arguments to Java. `RagCliEncodingTest` checks exact redirected bytes using PowerShell 7.4+ and embeds the diagnostic in Extent. Set `chess.pwsh` if needed. [RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java)
 
 ## Identity and migration
 
@@ -96,7 +96,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/RagEvidenceReview.java) · [RagPlanPreparationTest](../atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java)
+- [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java) · [RagPlanPreparationTest](../atf-tests/src/test/java/ro/atf/chess/release/rag/RagPlanPreparationTest.java)
 
 </details>
 
@@ -108,7 +108,7 @@ flowchart LR
 $run = [guid]::NewGuid().ToString('N')
 $plan = Join-Path $workRoot 'rag-plan.yaml'
 $receiptIndex = Join-Path $receipts 'rag-index.yaml'
-$guidance = java -cp $releaseJar ro.atf.chess.release.ReleaseRag --plan $checkout $buildReceipt $base $run $plan
+$guidance = java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag --plan $checkout $buildReceipt $base $run $plan
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $guidance
 $selectorLine = $guidance | Where-Object { $_.StartsWith('JVM_SELECTOR | ') } | Select-Object -First 1
@@ -133,9 +133,9 @@ foreach ($suite in $selector.Split(',')) {
     $xml = Join-Path $checkout "atf-tests/target/surefire-reports/TEST-$suite.xml"
     Copy-Item -LiteralPath $xml -Destination $receipts -ErrorAction Stop
 }
-java -cp $releaseJar ro.atf.chess.release.ReleaseRag --index $checkout $buildReceipt $plan $receiptIndex
+java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag --index $checkout $buildReceipt $plan $receiptIndex
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
+java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag --evidence $checkout $buildReceipt $plan $receiptIndex
 ```
 
 </details>
@@ -143,7 +143,7 @@ java -cp $releaseJar ro.atf.chess.release.ReleaseRag --evidence $checkout $build
 <!-- chess-pair: translated -->
 `RECEIPT_MATCHED` reports verified JVM evidence. `OTHER_GUIDANCE | NOT_OBSERVED` leaves other guidance open. Use a fresh path for each output. Preserve the plan, index and original XML together. The path-only command and manual schema 1 review remain available. ReleaseGate owns APK and platform admission.
 
-Marked examples are compared after line-ending normalization. Marked translated prose is checked for copy-through. Review the meaning of EN and RO during pair review. [PairedMarkdownContentTest](../atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java)
+Marked examples are compared after line-ending normalization. Marked translated prose is checked for copy-through. Review the meaning of EN and RO during pair review. [PairedMarkdownContentTest](../atf-tests/src/test/java/ro/atf/chess/release/documentation/PairedMarkdownContentTest.java)
 
 ## LangGraph pilot
 
@@ -170,7 +170,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [pilot.mjs](langgraph/pilot.mjs) · [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [pilot.mjs](langgraph/pilot.mjs) · [RagEvidenceReview.java](src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java)
 
 </details>
 
@@ -200,7 +200,7 @@ node $pilot resume $releaseJar $checkout $buildReceipt $base $run $plan $receipt
 
 The table shows decision order. An invalid invocation or rejected resume exits with 1. Read the checkpoint status even when exit is 0. Every checkpoint is `ADVISORY_ONLY`.
 
-Run the optional audit with the external pilot directory in `chess.langgraph.dir`. It compares staged runtime files to the candidate and imports the original Node assertions into a fresh Extent report. The property is required to enable the audit. [RagLangGraphPilotAudit.java](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+Run the optional audit with the external pilot directory in `chess.langgraph.dir`. It compares staged runtime files to the candidate and imports the original Node assertions into a fresh Extent report. The property is required to enable the audit. [RagLangGraphPilotAudit.java](../atf-tests/src/test/java/ro/atf/chess/release/rag/RagLangGraphPilotAudit.java)
 
 <details>
 <summary><strong>Run the optional LangGraph audit</strong></summary>

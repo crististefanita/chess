@@ -23,8 +23,8 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
-- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java)
+- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
 
 </details>
 
@@ -46,7 +46,7 @@ The implementation references are Stockfish 19's [search and quiescence](https:/
 
 The second idea now has a [measured decision-local cache child](hard-cache-reuse.md): 8.98% less extra work on the frozen catalog and 22.13% on 24 source-held-out decisions, with scope-limited serial CPU observations. A real promotion-proof memory defect was reproduced and repaired in a separate v2 freeze. The corrected paired measurement remains separate; the known training-090 moderate loss stays visible.
 
-The first baseline already has a component oracle: [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java) independently enumerates every legal branch in small H1-H3 trees, using the declared shared leaf evaluator. Full PVS/alpha-beta, null-window boundaries, strict wins versus ties and warmed full searches must agree with it. The separate retained H5 witnesses protect the actual three continuation contexts. These checks do not establish a trained evaluator or an Elo improvement.
+The first baseline already has a component oracle: [NativeMinimaxWindowTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java) independently enumerates every legal branch in small H1-H3 trees, using the declared shared leaf evaluator. Full PVS/alpha-beta, null-window boundaries, strict wins versus ties and warmed full searches must agree with it. The separate retained H5 witnesses protect the actual three continuation contexts. These checks do not establish a trained evaluator or an Elo improvement.
 
 ## First bound-only prototype
 

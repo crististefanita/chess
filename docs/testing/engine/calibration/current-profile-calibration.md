@@ -27,8 +27,8 @@ flowchart LR
 <details>
 <summary><strong>References — Rating and replay</strong></summary>
 
-- [Rating calculation](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java)
-- [Evidence reader](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java)
+- [Rating calculation](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRating.java)
+- [Evidence reader](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidence.java)
 
 </details>
 
@@ -46,4 +46,4 @@ flowchart LR
 2. Keep the original decisions, UCI exchanges and PGNs. A technical continuation starts from the exact prefix and records the new engine session separately.
 3. Replay legal moves and terminal results, then recompute puzzle verdicts and the family-based interval. Preserve missing colors, duplicates or foreign records as audit failures and remember that an unfinished game contributes no resolved score.
 
-[Rating checks](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java) · [Evidence reader](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java) · [Four-profile method](four-profile-calibration.md)
+[Rating checks](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRatingTest.java) · [Evidence reader](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidence.java) · [Four-profile method](four-profile-calibration.md)

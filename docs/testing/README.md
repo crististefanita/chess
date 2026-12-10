@@ -141,6 +141,9 @@ JaCoCo shows which code branches the tests exercised. Replay verifies what happe
 
 [Automated verification](../../.github/workflows/chess-components.yml) runs `ChessComponentSuite` and `ChessGovernanceSuite` separately for the pushes and pull requests selected by the workflow. Each job retains the tested commit, its Extent report and Surefire XML. Android and packaged-site acceptance use their platform gates.
 
+The governance suite checks package size and directory ownership directly from
+Java sources. The report lists the packages and files that need review. [Package cohesion](../code-quality.md#package-cohesion)
+
 ### External-evidence gates
 
 [Opt-in inputs and fail-closed admission](../../atf-tests/test-matrix.md#external-evidence-gates)
@@ -177,7 +180,7 @@ flowchart LR
 <summary><strong>References — source and checks</strong></summary>
 
 - [ExtentAudit.java](../../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
-- [ExtentGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
+- [ExtentGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/governance/audit/ExtentGovernanceTest.java)
 
 </details>
 

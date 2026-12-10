@@ -30,9 +30,9 @@ flowchart LR
 <details>
 <summary><strong>References — playing and analysis</strong></summary>
 
-- [StockfishTransport](../../../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java)
-- [StockfishCoaching](../../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
-- [Opponent mode component](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java)
+- [StockfishTransport](../../../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java)
+- [StockfishCoaching](../../../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java)
+- [Opponent mode component](../../../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishOpponentModeComponentTest.java)
 
 </details>
 
@@ -41,8 +41,8 @@ flowchart LR
 | Question | Appropriate check |
 |---|---|
 | Can an opponent play while its score is still provisional? | Component cases for legal, stale and illegal decisions |
-| Does the compiled Web bundle use the same contract? | [Web Stockfish transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java) with the compiled bundle |
-| Can a desktop Stockfish process supply a hint and review? | [Native UCI transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java) with a pinned executable |
+| Does the compiled Web bundle use the same contract? | [Web Stockfish transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java) with the compiled bundle |
+| Can a desktop Stockfish process supply a hint and review? | [Native UCI transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishNativeTransportTest.java) with a pinned executable |
 | Does the signed Android package behave the same way? | Signed-package checks with separate opponent and analysis receipts |
 
 ## Verifying the signed Android package
@@ -76,8 +76,8 @@ flowchart LR
 <summary><strong>References — calibration plan and rating</strong></summary>
 
 - [Lite calibration policy](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml)
-- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
-- [LiteLeagueEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java)
+- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java)
+- [LiteLeagueEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteLeagueEvidenceTest.java)
 
 </details>
 

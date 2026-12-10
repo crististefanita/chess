@@ -47,18 +47,18 @@ Select the JVM method for the affected behavior and find its exact rows under **
 <!-- chess-pair: example -->
 ```text
 opening-lesson
-ro.atf.chess.OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply(ro.atf.chess.Checks)
+ro.atf.chess.opening.study.OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply(ro.atf.chess.audit.Checks)
 A legal alternative cannot advance the lesson
 The authored move commits the first position
 The authored move makes the scripted reply available
 
 lesson-hint
-ro.atf.chess.OpeningLessonTest#lessonHintCuesRevealThePieceThenTheAuthoredMove(ro.atf.chess.Checks)
+ro.atf.chess.opening.study.OpeningLessonTest#lessonHintCuesRevealThePieceThenTheAuthoredMove(ro.atf.chess.audit.Checks)
 The first lesson hint reveals only e2
 Show move reveals the e2 to e4 arrow
 
 lesson-replay
-ro.atf.chess.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(ro.atf.chess.Checks)
+ro.atf.chess.opening.study.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(ro.atf.chess.audit.Checks)
 A reviewed position requires explicit replay
 A queued reply cannot fire while reviewing
 Replaying from the middle preserves the selected two-move prefix
@@ -82,7 +82,7 @@ The learner can replay Nf3 from the restored prefix
 
 ## Measured opening references
 
-[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/OpeningReference.java) reads [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) for the exact legal lesson prefix. The current 139 unique prefixes cover every catalog frame; 133 retain at least two close roots and 122 retain all three. The key retains the full UCI history, side to move and replayed castling/en-passant rights. The legacy reference reader starts Native analysis for a missing prefix. Calculated coaching in the current Web and Android adapters instead uses the external Lite owner for that exact history. Invalid producer fields, illegal or duplicate lines and inconsistent deltas are rejected during loading.
+[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java) reads [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) for the exact legal lesson prefix. The current 139 unique prefixes cover every catalog frame; 133 retain at least two close roots and 122 retain all three. The key retains the full UCI history, side to move and replayed castling/en-passant rights. The legacy reference reader starts Native analysis for a missing prefix. Calculated coaching in the current Web and Android adapters instead uses the external Lite owner for that exact history. Invalid producer fields, illegal or duplicate lines and inconsistent deltas are rejected during loading.
 
 - **Measured source.** Stockfish 19, depth 16, one thread, 16 MiB hash and MultiPV 3, with a fresh game and cleared hash for every prefix. The YAML records the engine binary digest. These are bounded reference evaluations, not universal scores or a native strength claim.
 - **One result.** The bar and up to three legal continuations use the same record and completed depth. Keep only roots within 40 cp of the best. An authored lesson move is not automatically the measured best move. The reference has no native forcing-proof receipt.

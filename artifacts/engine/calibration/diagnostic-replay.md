@@ -21,7 +21,7 @@ The unfinished Hard game remains outside the resolved-game score. Basic's observ
 
 ## Replay
 
-[Original observations](../../../atf-tests/src/test/resources/calibration/diagnostic-replay.zip) · [ATF component test](../../../atf-tests/src/test/java/ro/atf/chess/CalibrationSampleTest.java)
+[Original observations](../../../atf-tests/src/test/resources/calibration/diagnostic-replay.zip) · [ATF component test](../../../atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java)
 
 Run from a working checkout. Write Extent to a fresh external path.
 

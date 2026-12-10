@@ -14,8 +14,8 @@ J0 owns implementation and generic regressions; Chess Lab verifies its own integ
   records the identity of the delivered files and stays beside the pairs in `lib` as the single manifest.
 - The [test POM](../atf-tests/pom.xml) declares Reporting, Test Kit, Governance Kit and the selected Core
   directly with `test` scope. Android packages the game engine and interface.
-- The [provenance probe](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)
-  verifies the pairs. [Extent governance](../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
+- The [provenance probe](../atf-tests/src/test/java/ro/atf/chess/governance/source/PlatformLibraryProvenanceTest.java)
+  verifies the pairs. [Extent governance](../atf-tests/src/test/java/ro/atf/chess/governance/audit/ExtentGovernanceTest.java)
   verifies the HTML produced in Chess Lab, including diagnostics and negative controls.
 
 ## Usage guides

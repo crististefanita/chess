@@ -6,7 +6,7 @@
 
 ## Study
 
-Keyboard arrows follow the displayed square order. Study SVG and Game Review Canvas share [`hint-arrow.mjs`](src/main/web/hint-arrow.mjs), with [`HintArrow`](../chess-core/src/main/java/ro/atf/chess/HintArrow.java) on Android. The tip stops 12% of the cell side before the target center. Checks retain the origin, head, shaft and outline in both orientations, including different cell sizes and rounded bounds.
+Keyboard arrows follow the displayed square order. Study SVG and Game Review Canvas share [`hint-arrow.mjs`](src/main/web/hint-arrow.mjs), with [`HintArrow`](../chess-core/src/main/java/ro/atf/chess/board/HintArrow.java) on Android. The tip stops 12% of the cell side before the target center. Checks retain the origin, head, shaft and outline in both orientations, including different cell sizes and rounded bounds.
 
 The home menu calculates its optional puzzle totals in a disposable worker. Opening a game can proceed while that read-only calculation is pending. [Saved review loading](game-review.md#loading-a-saved-review-in-edge)
 
@@ -51,7 +51,7 @@ sequenceDiagram
 <details>
 <summary><strong>References — puzzle controller, state and observations</strong></summary>
 
-- [Puzzle controller](src/main/web/study-quests.mjs) · [Worker rules](src/main/java/ro/atf/chess/study/WebQuestStudy.java) · [Progress model](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [Puzzle controller](src/main/web/study-quests.mjs) · [Worker rules](src/main/java/ro/atf/chess/study/WebQuestStudy.java) · [Progress model](../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java)
 - [Controller tests](tests/study/lessons/study-quests.test.mjs) · [Flow evidence](../docs/board/README.md#puzzle-flow-evidence)
 
 </details>
@@ -170,7 +170,7 @@ flowchart LR
 <details>
 <summary><strong>References — authored explanations and the exported Pages profile</strong></summary>
 
-- [QuestPayoff.java](../chess-core/src/main/java/ro/atf/chess/QuestPayoff.java) · [study-quests.mjs](src/main/web/study-quests.mjs)
+- [QuestPayoff.java](../chess-core/src/main/java/ro/atf/chess/puzzle/QuestPayoff.java) · [study-quests.mjs](src/main/web/study-quests.mjs)
 - [study-quests-worker.test.mjs](tests/study/lessons/study-quests-worker.test.mjs) · [material-progress-previous.json](tests/study/lessons/material-progress-previous.json)
 
 </details>

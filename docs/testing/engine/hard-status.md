@@ -28,8 +28,8 @@ flowchart LR
 <details>
 <summary><strong>References — Puzzle and proof</strong></summary>
 
-- [Hard puzzle study](../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
-- [Mate defense proof](../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Hard puzzle study](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardPuzzleStudyBenchmarkTest.java)
+- [Mate defense proof](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java)
 
 </details>
 
@@ -47,7 +47,7 @@ Use a completed game and its original move history to locate the first decision 
 
 ## Bounded queen-reply verification
 
-The queen-reply control checks whether a promising line survives a free reply. The [component check](../../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) includes weaker alternatives, malformed policy and changed context. The evidence index carries the original study verdict.
+The queen-reply control checks whether a promising line survives a free reply. The [component check](../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) includes weaker alternatives, malformed policy and changed context. The evidence index carries the original study verdict.
 
 ## Evidence and next study
 

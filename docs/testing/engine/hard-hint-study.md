@@ -23,15 +23,15 @@ flowchart LR
 <details>
 <summary><strong>References — code and checks</strong></summary>
 
-- [HardHintAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
-- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
-- [HardHintStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
+- [HardHintAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintAuditedGameTest.java)
+- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
+- [HardHintStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintStudyBenchmarkTest.java)
 
 </details>
 
 - **Capture.** `HardHintAuditedGame` requires the actual Hard decision, public hint and displayed estimate before every played move, including opening prefixes and the opposing turn. Repeated inspection reuses the same receipt.
 - **Oracle.** Stockfish 19 evaluates the full played history at H17 and H19 with opposing replies free. Raw UCI commands and output remain in one source-bound JSONL file.
-- **Verdicts.** Evidence integrity and chess quality are separate benchmark methods. A valid audit must still report inaccurate suggestions as a quality failure. [Publisher](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
+- **Verdicts.** Evidence integrity and chess quality are separate benchmark methods. A valid audit must still report inaccurate suggestions as a quality failure. [Publisher](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintStudyBenchmarkTest.java)
 
 ## Paired capture
 
@@ -41,7 +41,7 @@ flowchart LR
 | Public hint | Offered moves, continuations and the search effort behind them |
 | Evaluation bar | The displayed estimate with its score perspective |
 
-A legal move consumes the pending observation. An invalid request leaves it available for retry. Keep the actual move if the player chooses a different one. [Capture tests](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
+A legal move consumes the pending observation. An invalid request leaves it available for retry. Keep the actual move if the player chooses a different one. [Capture tests](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintAuditedGameTest.java)
 
 <details>
 <summary><strong>Search limits and score ownership</strong></summary>
@@ -58,7 +58,7 @@ The independent engine evaluates the exact history twice at each declared depth.
 - Accept a comparison when the achieved depth, full history, exact score and legal continuation agree with the request.
 - Report the loss as the difference between the two expected scores, with negative differences counted as zero. The [study policy](../../../atf-tests/src/test/resources/hard-hint-study.yaml) owns the threshold.
 
-[Checks for foreign or incomplete evidence](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+[Checks for foreign or incomplete evidence](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
 
 ## Offline publication
 
@@ -105,12 +105,12 @@ Keep the corrected Caro–Kann pair before and after `6.e6` as a regression cont
 
 ## Comparing the corrected Caro–Kann hint
 
-Keep the same played history and separate the public hint, manual comparison and native decision. A changed tactical frontier must recompute any exposed score under its new mode. [Mode, budget and continuity checks](../../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java)
+Keep the same played history and separate the public hint, manual comparison and native decision. A changed tactical frontier must recompute any exposed score under its new mode. [Mode, budget and continuity checks](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintRecaptureRegressionTest.java)
 
 ## Italian comparison and new thematic histories
 
-Check legal and pinned recaptures in both colors with a cold common-horizon comparison. Keep a sound sacrifice and an interrupted comparison as controls. [Recapture components](../../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java)
+Check legal and pinned recaptures in both colors with a cold common-horizon comparison. Keep a sound sacrifice and an interrupted comparison as controls. [Recapture components](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenRecaptureTest.java)
 
 ## Reusing unchanged oracle evidence without relabeling
 
-Reuse a receipt only when history, root, depth and oracle identity match the current query. Keep the original raw verdict and provenance. Compare separately the hint, preview and manual-board decision when an exact tie changes the order. [Oracle validator](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [Tie controls](../../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
+Reuse a receipt only when history, root, depth and oracle identity match the current query. Keep the original raw verdict and provenance. Compare separately the hint, preview and manual-board decision when an exact tie changes the order. [Oracle validator](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java) · [Tie controls](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPinSupportTest.java)

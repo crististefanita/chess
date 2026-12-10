@@ -25,8 +25,8 @@ flowchart LR
 <details>
 <summary><strong>References — model and publisher</strong></summary>
 
-- [ReplayBoardLayout.java](../../../chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java)
-- [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [ReplayBoardLayout.java](../../../chess-core/src/main/java/ro/atf/chess/board/ReplayBoardLayout.java)
+- [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -147,7 +147,7 @@ flowchart LR
 <summary><strong>References — calibration and rejection cases</strong></summary>
 
 - [Instrumentation and Activity readiness](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [Framebuffer projection](../../../atf-tests/src/test/java/ro/atf/chess/capture/FramebufferProjection.java)
-- [Projection component tests](../../../atf-tests/src/test/java/ro/atf/chess/FramebufferProjectionTest.java) · [Standard capture geometry](../../../atf-tests/src/test/java/ro/atf/chess/capture/ScreenCaptureGeometry.java)
+- [Projection component tests](../../../atf-tests/src/test/java/ro/atf/chess/board/FramebufferProjectionTest.java) · [Standard capture geometry](../../../atf-tests/src/test/java/ro/atf/chess/capture/ScreenCaptureGeometry.java)
 
 </details>
 
@@ -206,9 +206,9 @@ flowchart LR
 <details>
 <summary><strong>References — saved state, dialogs and verification</strong></summary>
 
-- [ReplayCheckpoint](../../../chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java) · [MatchAnalysisView](../../../android/app/src/main/java/ro/atf/chess/android/MatchAnalysisView.java)
-- [HintPreviewDialog](../../../android/app/src/main/java/ro/atf/chess/android/HintPreviewDialog.java) · [QuestPayoffDialog](../../../android/app/src/main/java/ro/atf/chess/android/QuestPayoffDialog.java)
-- [ReplayCheckpointTest](../../../atf-tests/src/test/java/ro/atf/chess/ReplayCheckpointTest.java) · [OpenReplayRotationReceiptTest](../../../atf-tests/src/test/java/ro/atf/chess/OpenReplayRotationReceiptTest.java)
+- [ReplayCheckpoint](../../../chess-core/src/main/java/ro/atf/chess/match/storage/ReplayCheckpoint.java) · [MatchAnalysisView](../../../android/app/src/main/java/ro/atf/chess/android/review/MatchAnalysisView.java)
+- [HintPreviewDialog](../../../android/app/src/main/java/ro/atf/chess/android/review/HintPreviewDialog.java) · [QuestPayoffDialog](../../../android/app/src/main/java/ro/atf/chess/android/puzzle/QuestPayoffDialog.java)
+- [ReplayCheckpointTest](../../../atf-tests/src/test/java/ro/atf/chess/match/storage/ReplayCheckpointTest.java) · [OpenReplayRotationReceiptTest](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/replay/OpenReplayRotationReceiptTest.java)
 
 </details>
 

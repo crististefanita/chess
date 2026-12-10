@@ -4402,3 +4402,2987 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#aRejectedArchiveRepairPreservesAllResultsForRetry
     contract: "Exclude foreign keys and invalid archive IDs when recovering the finished-game order, preserve the original bytes on a refused write, and save the repaired order with the next result."
     allowDelete: false
+
+  - id: CHESS-STRICT-J0-EN-001
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/source/AndroidAdapterApiTest.java
+    test: ro.atf.chess.governance.source.AndroidAdapterApiTest#nativeSourcesUseTheApi28CompatibleCollector
+    contract: "Verify Android API compatibility at the reorganized client boundary. Gradle also compiles the retained instrumentation."
+    allowDelete: false
+
+  - id: CHESS-STRICT-J0-EN-002
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/ReviewParityProbe.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/source/AndroidAdapterApiTest.java
+    test: ro.atf.chess.governance.source.AndroidAdapterApiTest#nativeSourcesUseTheApi28CompatibleCollector
+    contract: "Verify Android API compatibility at the reorganized client boundary. Gradle also compiles the retained instrumentation."
+    allowDelete: false
+
+  - id: CHESS-STRICT-J0-EN-003
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/coverage/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.governance.coverage.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verify that the JaCoCo selector reaches the relocated MatchStore and preserves the coverage floor."
+    allowDelete: false
+
+  - id: CHESS-STRICT-J0-EN-004
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-005
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiAnchorEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-006
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservation.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-007
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-008
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-009
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiLeague.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-010
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-011
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiLeagueComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-012
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiOpeningRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-013
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-014
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-015
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-016
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-017
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AiQualityGuideGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-018
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AnalysisCaptureParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-019
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AnalysisLineTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-020
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-021
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-022
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationPolicy.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-023
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-024
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidAdapterApiTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-025
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-026
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-027
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-028
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-029
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-030
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-031
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-032
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidSourceReplayReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-033
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-034
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-035
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-036
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-037
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AppLanguagePreferenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-038
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-039
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-040
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-041
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-042
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/BoardSizingGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-043
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CalibrationSampleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-044
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-045
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/Checks.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/audit/AuditBoundaryGovernanceTest.java
+    test: ro.atf.chess.governance.audit.AuditBoundaryGovernanceTest#replacementProofCanUseAPublicAuditConsumer
+    contract: "Execute the shared Extent API through a real component test after removing the legacy alias."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-046
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-047
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessDocumentationOwners.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-048
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessGameBotSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-049
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessGameSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-050
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessMatchTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-051
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessPublicationRoutes.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-052
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-053
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-054
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveContinuationPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-055
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-056
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-057
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-058
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBotPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-059
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-060
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebLedgerPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-061
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-062
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-063
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-064
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-065
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-066
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-067
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOptionsMenuTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-068
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-069
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-070
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-071
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-072
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-073
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewFocusPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-074
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-075
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-076
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-077
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebRulesComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-078
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-079
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-080
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-081
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-082
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-083
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-084
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingLineEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-085
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-086
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-087
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-088
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-089
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-090
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-091
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-092
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-093
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-094
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-095
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/audit/AuditBoundaryGovernanceTest.java
+    test: ro.atf.chess.governance.audit.AuditBoundaryGovernanceTest#replacementProofCanUseAPublicAuditConsumer
+    contract: "Execute the shared Extent API through a real component test after removing the legacy alias."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-096
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-097
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-098
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycle.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-099
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-100
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-101
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-102
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-103
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FramebufferProjectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-104
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-105
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-106
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-107
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-108
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-109
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGraphFixture.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-110
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-111
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-112
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-113
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-114
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-115
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-116
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-117
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewTimelineTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-118
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GeometryRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-119
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/GitTestChangesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-120
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/Hard078ContinuationStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-121
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-122
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-123
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAuditedGame.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-124
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-125
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateCheckExtensionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-126
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateCutoffOrderingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-127
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateMoveHintTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-128
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidatePinnedAttackerTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-129
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidatePinnedQueenBatteryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-130
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidatePvsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-131
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateQuietCheckTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-132
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateQuietQueenPinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-133
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateRootPvTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-134
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateSearchTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-135
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateTwoQuietChecksTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-136
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+    test: ro.atf.chess.engine.hard.confirmation.HardConfirmationCoverageTest#runnerIdentityBindsActualReaderAndStatisticsButNotIndependentTests
+    contract: "Verify that evidence fingerprints bind the runner and statistics classes to their new packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-137
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+    test: ro.atf.chess.engine.hard.confirmation.HardConfirmationCoverageTest#runnerIdentityBindsActualReaderAndStatisticsButNotIndependentTests
+    contract: "Verify that evidence fingerprints bind the runner and statistics classes to their new packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-138
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+    test: ro.atf.chess.engine.hard.confirmation.HardConfirmationCoverageTest#runnerIdentityBindsActualReaderAndStatisticsButNotIndependentTests
+    contract: "Verify that evidence fingerprints bind the runner and statistics classes to their new packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-139
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardContinuationWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-140
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDefeatBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-141
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDefeatWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-142
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-143
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGame.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-144
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-145
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-146
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardKingPressurePinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-147
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLateContinuationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-148
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLateContinuationWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-149
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLeagueAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-150
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-151
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-152
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-153
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-154
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterCertificateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-155
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-156
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterObservedDecisionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-157
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterPublicationStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-158
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterRemoteCompatibilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-159
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMoveAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-160
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-161
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardNextPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-162
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardPinnedQueenPatternTransferTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-163
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-164
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-165
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQueenPinFrontierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-166
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-167
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuestAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-168
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-169
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-170
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuietTacticsPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-171
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-172
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintArrowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-173
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintAuditPolicy.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-174
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintAuditSession.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-175
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-176
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-177
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintComparisonTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-178
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-179
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-180
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-181
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-182
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-183
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-184
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-185
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintReplayPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-186
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-187
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-188
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/KingsIndianHintBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-189
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/KingsIndianWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-190
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningArchiveBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-191
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-192
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-193
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningGameCollector.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-194
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-195
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-196
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningReviewAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-197
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningReviewCollector.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-198
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LegalityReferencePosition.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-199
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LegalityReferenceRules.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-200
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteCalibrationPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-201
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-202
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-203
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-204
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-205
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchActionsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-206
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAiBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-207
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAiGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-208
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisCacheComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-209
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-210
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchArchiveTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-211
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchCapturesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-212
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchControlsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-213
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchEvaluationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-214
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-215
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchHistorySelectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-216
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerPreferencesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-217
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-218
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-219
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchListEntryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-220
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-221
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchMaterialTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-222
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSeatParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-223
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSetupTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-224
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSlotsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-225
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-226
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-227
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-228
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-229
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchViewportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-230
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MateExplanationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-231
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MateInThreeCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-232
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MateInTwoCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-233
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MaterialAlternativeAcceptanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-234
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MaterialRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-235
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/MemoryPreferences.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-236
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-237
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollector.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-238
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollectorTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-239
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-240
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-241
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-242
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-243
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-244
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-245
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-246
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-247
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-248
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardPairedExchangeTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-249
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-250
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-251
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-252
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeMateAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-253
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-254
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-255
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeModelAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-256
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-257
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeOpeningReceipt.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-258
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-259
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeUnpinnedOrderingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-260
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NavigationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-261
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NimzoHintBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-262
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-263
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/NimzoWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-264
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpenReplayRotationReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-265
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-266
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningLessonTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-267
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningNavigationLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-268
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-269
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningReferenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-270
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningTheoryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-271
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-272
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verify the release policy routes actual sources and evidence to the current owners."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-273
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PairedElo.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-274
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Replay the paired games through the same legality and rating checks in the calibration packages."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-275
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnBlockadeTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-276
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-277
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnRaceEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-278
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-279
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-280
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PlayerProfileTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-281
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PortableSha256Test.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-282
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-283
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ProjectRoot.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-284
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-285
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PublishedReleaseArchiveTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-286
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-287
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-288
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-289
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-290
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QueenReplyWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-291
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-292
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestDangerTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-293
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestDefenseStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-294
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-295
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestPayoffTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-296
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-297
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-298
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestRewardsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-299
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestStepTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-300
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-301
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-302
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-303
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-304
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RayOccupancyComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-305
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-306
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verify the release policy routes actual sources and evidence to the current owners."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-307
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verify the release policy routes actual sources and evidence to the current owners."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-308
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verify the release policy routes actual sources and evidence to the current owners."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-309
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReplayBoardLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-310
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReplayCheckpointTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Check recovered order and portability after the storage package relocation."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-311
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewControlsLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-312
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-313
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewJournalComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-314
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewProgressWebComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-315
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RookEndgameHistoryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-316
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Run the independent fixed-depth search oracle across the relocated rules and engine."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-317
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-318
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-319
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchContinuationBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-320
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-321
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchReviewClassificationBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-322
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-323
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-324
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-325
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-326
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/SignedSourceReplayReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-327
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-328
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-329
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-330
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-331
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-332
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-333
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verify exact Game Review restoration and return to the recorded move."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-334
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-335
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-336
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishUci.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-337
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StudyFen.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-338
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/StudyFenContractTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-339
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-340
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TacticalAnalysisTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-341
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-342
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TacticsCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-343
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-344
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TeaVmPortabilityGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-345
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangePolicy.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-346
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-347
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeProof.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-348
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeProofTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-349
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeReview.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-350
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-351
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-352
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-353
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/UiChromeParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-354
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-355
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/VirtualLegalityComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-356
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebEvidencePublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-357
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-358
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebPublicationRequestTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-359
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-360
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-361
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-362
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/WebUiParityGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-363
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-364
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-365
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-366
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-367
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-368
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-369
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-370
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-371
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-372
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verify the relocated JVM test inventory and its unique suite membership and Extent audit."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-EN-373
+    base: "54b6f223f1ecfa9c67db0e6532d4ea97eb85fd1c"
+    from: atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verify the current source ownership with the strict J0 package and directory rule."
+    allowDelete: false

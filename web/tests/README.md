@@ -43,9 +43,9 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java)
 - [NodeTapReceipt.java](../../atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java)
-- [WebTestPackagesGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java)
+- [WebTestPackagesGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/governance/structure/WebTestPackagesGovernanceTest.java)
 
 </details>
 
@@ -72,5 +72,5 @@ node --test web/tests/stockfish/stockfish-integration.test.mjs web/tests/study/l
 
 </details>
 
-- **JVM audit.** `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` reads `chess.stockfish.bundle` and passes it to Node as `J7_STOCKFISH_BUNDLE`. Extent retains the original assertion values and a bounded diagnostic on failure. [Stockfish JVM wrapper](../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- **JVM audit.** `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` reads `chess.stockfish.bundle` and passes it to Node as `J7_STOCKFISH_BUNDLE`. Extent retains the original assertion values and a bounded diagnostic on failure. [Stockfish JVM wrapper](../../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java)
 - **Rendered behavior.** Use the [Playwright procedure](../stockfish.md#rendered-stockfish-probe) for the served app, browser interaction and reload.

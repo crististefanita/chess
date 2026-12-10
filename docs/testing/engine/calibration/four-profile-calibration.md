@@ -39,8 +39,8 @@ flowchart LR
 <details>
 <summary><strong>References — Games and estimation</strong></summary>
 
-- [Game collector](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
-- [Rating calculation](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java)
+- [Game collector](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java)
+- [Rating calculation](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRating.java)
 
 </details>
 
@@ -70,7 +70,7 @@ flowchart LR
 <details>
 <summary><strong>References — Puzzle replay</strong></summary>
 
-- [Prefix and verdict verification](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java)
+- [Prefix and verdict verification](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileEvidenceTest.java)
 
 </details>
 
@@ -107,7 +107,7 @@ mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
   "-Dchess.anchorRefresh=$anchorEvidence" "-Dchess.extent=$anchorReport"
 ```
 
-For a new collection use [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java) or [AnchorCalibration](../../../../atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java), with the playing classes and engine binaries prepared and fixed before collection. Continue an interrupted game only under the documented exact-prefix rule and retain its original attempt.
+For a new collection use [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java) or [AnchorCalibration](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibration.java), with the playing classes and engine binaries prepared and fixed before collection. Continue an interrupted game only under the documented exact-prefix rule and retain its original attempt.
 
 </details>
 

@@ -27,9 +27,9 @@ flowchart LR
 <details>
 <summary><strong>References — adapter, runner and publisher</strong></summary>
 
-- [AndroidStockfishCoachingTest](../../../atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java)
+- [AndroidStockfishCoachingTest](../../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/AndroidStockfishCoachingTest.java)
 - [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
-- [AndroidSanityPublication](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [AndroidSanityPublication](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 

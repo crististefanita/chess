@@ -117,7 +117,7 @@ export async function runPilot({ mode, checkout, checkpoint, previous, review })
 }
 
 function readReviewed(classpath, inputs) {
-    const raw = execFileSync('java', ['-cp', classpath, 'ro.atf.chess.release.ReleaseRag', '--pilot', ...inputs],
+    const raw = execFileSync('java', ['-cp', classpath, 'ro.atf.chess.release.rag.ReleaseRag', '--pilot', ...inputs],
         { encoding: 'utf8', timeout: 240_000, maxBuffer: 8 * 1024 * 1024 });
     return parse(raw, { maxAliasCount: 16 });
 }
