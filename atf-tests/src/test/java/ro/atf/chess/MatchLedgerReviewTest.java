@@ -58,6 +58,8 @@ class MatchLedgerReviewTest {
                 store.saveReviewRecord(first.id(), second.match(), second.review(), second.digest()));
         check.same("An inconsistent checkpoint digest cannot admit a report", false,
                 store.saveReviewRecord(first.id(), first.match(), first.review(), second.digest()));
+        check.same("A valid report without a checkpoint digest cannot populate the archive", false,
+                store.saveReviewRecord(first.id(), first.match(), first.review(), null));
         check.same("The invalid attempts leave all archive data byte-identical", initial, ledger.snapshot());
         check.same("Writing the genuine report and bookmark succeeds", List.of(true, true),
                 List.of(save(store, first), bookmark(store, first, PLAYED)));
@@ -68,8 +70,15 @@ class MatchLedgerReviewTest {
                 store.saveReviewBookmark(first.id(), second.match(), HISTORY, second.digest()));
         check.same("The correct source cannot write a bookmark under an unrelated digest", false,
                 store.saveReviewBookmark(first.id(), first.match(), HISTORY, second.digest()));
-        check.same("Late responses preserve the previously committed report, cursor and ledger", List.of(first.record(PLAYED), committed),
-                List.of(store.readReviewRecord(first.id()), ledger.snapshot()));
+        check.same("Without the checkpoint digest a cursor write is refused", false,
+                store.saveReviewBookmark(first.id(), first.match(), HISTORY, null));
+
+        var restored = reopen(ledger);
+        var restoredStore = restored.matches();
+        check.same("Reopening preserves the committed report, exact cursor and ledger bytes",
+                List.of(first.record(PLAYED), PLAYED, committed),
+                List.of(restoredStore.readReviewRecord(first.id()), restoredStore.readReviewBookmark(first.id(), first.match()),
+                        restored.snapshot()));
     }
 
     @Test void archiveEvictionDeletesTheReviewAndBookmarkAndLateWritesCannotRecreateThem(Checks check) {

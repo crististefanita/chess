@@ -4225,3 +4225,19 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#aRefusedReviewSaveCanBeRetriedWithoutLosingTheBookmark
     contract: "Reîncearcă salvarea raportului pentru checkpointul exact al partidei încheiate. Înlocuiește doar raportul și păstrează poziția salvată."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVED-BOOKMARK-OWNERSHIP
+    base: "0a7be696f027743d78c8d729b41a5bb4c4832056"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+    test: ro.atf.chess.MatchStoreTest#rejectsBookmarksFromAnotherArchiveOrCheckpointAndMalformedPayloads
+    contract: "Refuză marcajul unui checkpoint vechi chiar dacă apelantul îl poate decoda și păstrează partida arhivată și datele marcajului."
+    allowDelete: false
+
+  - id: CHESS-MATCH-LEDGER-REQUIRES-REVIEW-DIGEST
+    base: "0a7be696f027743d78c8d729b41a5bb4c4832056"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    test: ro.atf.chess.MatchLedgerReviewTest#rejectsWrongCheckpointAndLateWritesWithoutOverwritingAnExistingReview
+    contract: "Refuză scrierea raportului și a poziției în registrul portabil fără amprenta checkpointului și restaurează datele acceptate la redeschidere."
+    allowDelete: false

@@ -234,10 +234,21 @@ class MatchStoreTest {
                 store.readReviewBookmark(duplicate, game));
         var edited = ChessMatch.restore("1|f2f3 e7e6 g2g4 d8h4");
         disk.data.put("match-archive-" + first + "-checkpoint", edited.checkpoint());
+        var persisted = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+        var reopened = store(disk, FINISH);
+        check.same("The archive reopens on the updated checkpoint", edited.checkpoint(),
+                reopened.readArchivedMatch(first).match().checkpoint());
+        check.same("The previous bookmark still decodes against the old checkpoint by itself", bookmark,
+                GameReviewBookmark.decode(first, game, encoded));
         check.same("The previous bookmark does not apply to a changed checkpoint under the same ID", null,
-                store.readReviewBookmark(first, edited));
+                reopened.readReviewBookmark(first, edited));
+        check.same("A caller holding the old checkpoint cannot restore its bookmark on the changed archive", null,
+                reopened.readReviewBookmark(first, game));
         check.same("A stale checkpoint cannot write a bookmark for the edited archive", false,
-                store.saveReviewBookmark(first, game, bookmark));
+                reopened.saveReviewBookmark(first, game, bookmark));
+        check.same("Refusing the stale bookmark preserves the archive and bookmark bytes without a transaction",
+                List.of(persisted, writes), List.of(disk.data, disk.commitAttempts));
 
         disk.data.put("match-archive-" + first + "-checkpoint", game.checkpoint());
         disk.data.put(key, encoded.replace("|RECOMMENDED|0|", "|RECOMMENDED|65|"));
