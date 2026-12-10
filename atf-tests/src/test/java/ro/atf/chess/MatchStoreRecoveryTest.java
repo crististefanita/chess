@@ -85,6 +85,30 @@ class MatchStoreRecoveryTest {
         check.same("An already committed import does not write again", attempts, disk.commitAttempts);
     }
 
+    @Test void absentArchiveIdsCannotAliasAStoredTextId(Checks check) {
+        var disk = new MemoryPreferences();
+        var original = new MatchStore(disk, () -> 1234L, () -> "null");
+        var match = ChessMatch.restore(MATE);
+        check.same("The finished game is saved under a literal text ID", true,
+                original.startMatch(1, match, true, false, false));
+        var stored = Map.copyOf(disk.data);
+        int writes = disk.commitAttempts;
+
+        var reopened = store(disk, new AtomicInteger());
+        check.same("Neither a missing nor an unknown ID has an archive checkpoint", List.of(false, false),
+                List.of(reopened.hasArchived(null), reopened.hasArchived("unknown")));
+        check.same("A missing ID cannot open an archive whose text ID is null", null, reopened.readArchivedMatch(null));
+        check.same("An unknown ID has no archived game", null, reopened.readArchivedMatch("unknown"));
+
+        var archived = reopened.readArchivedMatch("null");
+        check.same("The literal ID reopens the original completed game and orientation",
+                List.of(true, "null", MATE, ChessMatch.Result.BLACK_WINS, true, 1234L),
+                List.of(reopened.hasArchived("null"), archived.id(), archived.match().checkpoint(), archived.match().result(),
+                        archived.blackBelow(), archived.finishedAt()));
+        check.same("Archive lookups preserve all stored bytes and perform no transaction",
+                List.of(stored, writes), List.of(disk.data, disk.commitAttempts));
+    }
+
     @Test void malformedArchiveFieldTypesCannotHideAnIndependentFinishedGame(Checks check) {
         var disk = new MemoryPreferences();
         var ids = new AtomicInteger();
@@ -95,17 +119,26 @@ class MatchStoreRecoveryTest {
         String healthy = original.archivedId(1);
         String damaged = original.archivedId(2);
         disk.data.put("match-archive-" + damaged + "-finished-at", "wrong type");
+        disk.data.put("match-archive-unfinished-checkpoint", match.continueFrom(1).checkpoint());
+        disk.data.put("match-archive-orphaned-finished-at", 10L);
         disk.data.put("match-archive-" + healthy + "-review-bookmark", 12);
+        var stored = Map.copyOf(disk.data);
         int attempts = disk.commitAttempts;
 
         var reopened = store(disk, ids);
-        check.same("A bad archive field cannot hide the independent result", List.of(healthy),
+        check.same("Only entries with a checkpoint key are present", List.of(true, true, false),
+                List.of(reopened.hasArchived(damaged), reopened.hasArchived("unfinished"), reopened.hasArchived("orphaned")));
+        check.same("A mistyped archive field prevents reopening its game", null, reopened.readArchivedMatch(damaged));
+        check.same("A playable checkpoint cannot open as a finished game", null, reopened.readArchivedMatch("unfinished"));
+        check.same("Metadata alone cannot reopen an archive without a checkpoint", null, reopened.readArchivedMatch("orphaned"));
+        check.same("The damaged entries cannot hide the independent result", List.of(healthy),
                 reopened.archivedMatches().stream().map(MatchStore.ArchivedMatch::id).toList());
         check.same("The healthy archive keeps its exact saved match", MATE,
                 reopened.readArchivedMatch(healthy).match().checkpoint());
         check.same("A mistyped cursor on the healthy archive falls back to its default", null,
                 reopened.readReviewBookmark(healthy, match));
-        check.same("Reading damaged records performs no repair transaction", attempts, disk.commitAttempts);
+        check.same("Reading damaged records preserves the stored snapshot without a repair transaction",
+                List.of(stored, attempts), List.of(disk.data, disk.commitAttempts));
     }
 
     @Test void damagedReviewPayloadsLeaveBothArchivedGamesReadable(Checks check) {

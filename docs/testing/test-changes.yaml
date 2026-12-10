@@ -4386,3 +4386,11 @@ testChanges:
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
     contract: "Keep the persistence scope bounded to the explicit external reanalysis method from the engine tests."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVE-LOOKUP-IDENTITY
+    base: "d7eca956685eba885ee41469dee3b3b86e943f91"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#absentArchiveIdsCannotAliasAStoredTextId
+    contract: "Reject missing and unknown archive IDs without aliasing a stored textual ID, and reopen the saved finished game without a storage transaction."
+    allowDelete: false
