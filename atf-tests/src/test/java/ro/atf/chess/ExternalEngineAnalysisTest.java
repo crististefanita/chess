@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import ro.atf.chess.GameReviewTimeline.Branch;
+import ro.atf.chess.GameReviewTimeline.Snapshot;
 import static ro.atf.chess.ChessPosition.Move.fromUci;
 
 @AtfComponentTest
@@ -120,24 +122,55 @@ class ExternalEngineAnalysisTest {
     }
 
     @Test void explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure(Checks c) {
-        var m = game("f2f3 e7e5 g2g4 d8h4"); var disk = new MemoryPreferences();
+        var match = game("f2f3 e7e5 g2g4 d8h4");
+        var disk = new MemoryPreferences();
         var store = new MatchStore(disk, () -> 1234L, () -> "fixture-game");
-        c.same("Finished match saves once", true, store.startMatch(1, m, false, true, true));
-        String id = store.archivedId(1), digest = GameReviewCodec.checkpointDigest(m);
-        var original = store.readArchivedMatch(id); var nativeReview = GameReview.analyzeLine(m, p -> {});
-        String legacy = GameReviewCodec.encode(m, nativeReview);
-        c.same("Native v3 stays native", null, GameReviewCodec.decode(m, legacy).external());
-        c.same("Original review saves", true, store.saveReviewRecord(id, m, legacy, digest));
-        c.same("Opening legacy does not rewrite its bytes", legacy, store.readReviewRecord(id).review());
-        String external = GameReviewCodec.encode(m, GameReview.external(m, observations(m)));
-        var before = new HashMap<>(disk.data); disk.rejectCommit = true;
-        c.same("Storage failure is surfaced", false, store.saveExternalReviewRecord(id, m, external, digest));
-        c.same("Storage failure preserves every ledger key", before, disk.data); disk.rejectCommit = false;
-        c.same("Explicit replacement succeeds", true, store.saveExternalReviewRecord(id, m, external, digest));
-        var reopened = store.readArchivedMatch(id);
-        c.same("ID, match, orientation and finish date stay intact", List.of(original.id(), original.match().checkpoint(), original.blackBelow(), original.finishedAt()),
-                List.of(reopened.id(), reopened.match().checkpoint(), reopened.blackBelow(), reopened.finishedAt()));
-        c.same("Explicitly saved analysis marks the archive reviewed", true, reopened.reviewed());
-        c.same("Reopened analysis retains the provider", PROVIDER, GameReviewCodec.decode(m, store.readReviewRecord(id).review()).external().provider());
+        c.same("Finished match saves once", true, store.startMatch(1, match, true, true, true));
+        String id = store.archivedId(1);
+        String digest = GameReviewCodec.checkpointDigest(match);
+        String legacy = GameReviewCodec.encode(match, GameReview.analyzeLine(match, ignored -> { }));
+        c.same("Native v3 stays native", null, GameReviewCodec.decode(match, legacy).external());
+        c.same("Original review saves", true, store.saveReviewRecord(id, match, legacy, digest));
+        var cursor = new Snapshot(3, Branch.HISTORY, 0);
+        c.same("The prior analysis has a saved cursor", true, store.saveReviewBookmark(id, match, cursor, digest));
+        var original = store.readArchivedMatch(id);
+        var priorRecord = store.readReviewRecord(id);
+        c.same("Opening legacy does not rewrite its bytes", legacy, priorRecord.review());
+
+        String external = GameReviewCodec.encode(match, GameReview.external(match, observations(match)));
+        var other = match.withAnalysis(false);
+        String otherDigest = GameReviewCodec.checkpointDigest(other);
+        String otherReport = GameReviewCodec.encode(other, GameReview.external(other, observations(other)));
+        var before = new HashMap<>(disk.data);
+        int writes = disk.commitAttempts;
+        c.same("A valid external report for another checkpoint cannot replace this archive", false,
+                store.saveExternalReviewRecord(id, other, otherReport, otherDigest));
+        c.same("An external report with another checkpoint digest is refused", false,
+                store.saveExternalReviewRecord(id, match, external, otherDigest));
+        c.same("The explicit external route refuses a valid native report", false,
+                store.saveExternalReviewRecord(id, match, legacy, digest));
+        c.same("All validation refusals preserve the report and cursor without attempting a transaction",
+                List.of(before, writes), List.of(disk.data, disk.commitAttempts));
+
+        disk.rejectCommit = true;
+        c.same("Storage failure is surfaced", false, store.saveExternalReviewRecord(id, match, external, digest));
+        var reopened = new MatchStore(disk, () -> 5678L, () -> "unexpected-new-game");
+        c.same("A failed transaction preserves every key and the prior pair on reopen",
+                List.of(before, priorRecord, writes + 1), List.of(disk.data, reopened.readReviewRecord(id), disk.commitAttempts));
+
+        disk.rejectCommit = false;
+        c.same("Explicit replacement succeeds", true, reopened.saveExternalReviewRecord(id, match, external, digest));
+        var restored = new MatchStore(disk, () -> 5678L, () -> "unexpected-new-game");
+        var expected = new HashMap<>(before);
+        expected.put("match-archive-" + id + "-review", external);
+        expected.remove("match-archive-" + id + "-review-bookmark");
+        c.same("The accepted report and cursor removal commit together and leave all other keys intact",
+                List.of(expected, new MatchStore.ReviewRecord(external, null), writes + 2),
+                List.of(disk.data, restored.readReviewRecord(id), disk.commitAttempts));
+        var archive = restored.readArchivedMatch(id);
+        c.same("The replacement retains the original archive identity and metadata",
+                List.of(original.id(), original.match().checkpoint(), original.finishedAt(), original.blackBelow(), original.manualUsed(), true),
+                List.of(archive.id(), archive.match().checkpoint(), archive.finishedAt(), archive.blackBelow(), archive.manualUsed(), archive.reviewed()));
+        c.same("Reopened analysis retains the provider", PROVIDER, restored.readReview(id, match).external().provider());
     }
 }

@@ -150,18 +150,37 @@ class MatchLedgerReviewTest {
     }
 
     @Test void aRejectedLegacyAttemptIsNotRetriedAndAnInvalidBookmarkHasNoEffect(Checks check) {
-        var ledger = open();
-        var first = entry(ledger.matches(), LOCAL);
-        ledger.importLegacyReview(LEGACY_REVIEW, null, first.review(), null, first.digest());
-        String rejected = ledger.snapshot();
-        var restored = reopen(ledger);
-        restored.importLegacyReview(LEGACY_REVIEW, first.match(), first.review(), null, first.digest());
-        check.same("Rejecting invalid legacy data permanently finishes the migration attempt", rejected, restored.snapshot());
-        check.same("A later valid leftover cannot populate the affected archive", record(null, null), restored.matches().readReviewRecord(first.id()));
+        var finished = ChessMatch.restore(LOCAL);
+        String digest = GameReviewCodec.checkpointDigest(finished);
+        var active = finished.continueFrom(1);
+        String activeDigest = GameReviewCodec.checkpointDigest(active);
+        String activeReview = GameReviewCodec.encode(active, GameReview.analyzeLine(active, ignored -> { }));
+        record LegacyCandidate(String label, ChessMatch match, String report, String digest) { }
+        var invalid = List.of(
+                new LegacyCandidate("Missing checkpoint", null, ANALYSES.get(LOCAL), digest),
+                new LegacyCandidate("Active checkpoint with a valid analysis", active, activeReview, activeDigest),
+                new LegacyCandidate("Finished checkpoint with another game's report", finished, ANALYSES.get(AI), digest));
+        for (var candidate : invalid) {
+            var ledger = open();
+            var first = entry(ledger.matches(), LOCAL);
+            var expected = new MatchLedgerPreferences(ledger.snapshot());
+            expected.edit().putBoolean("legacy-web-review-checked", true).commit();
+            check.same(candidate.label() + " cannot migrate into the archive", false,
+                    ledger.importLegacyReview(LEGACY_REVIEW, candidate.match(), candidate.report(), null, candidate.digest()));
+            check.same("Rejecting " + candidate.label() + " records only that migration was checked",
+                    expected.snapshot(), ledger.snapshot());
+
+            var restored = reopen(ledger);
+            check.same("A valid leftover cannot retry the completed migration check", false,
+                    restored.importLegacyReview(LEGACY_REVIEW, first.match(), first.review(), null, first.digest()));
+            check.same("Reopening retains the archive without inventing a report or cursor",
+                    List.of(expected.snapshot(), record(null, null)),
+                    List.of(restored.snapshot(), restored.matches().readReviewRecord(first.id())));
+        }
 
         var other = open();
         var second = entry(other.matches(), AI);
-        var wrongBookmark = GameReviewBookmark.encode(LEGACY_REVIEW, first.match(), PLAYED, first.digest());
+        var wrongBookmark = GameReviewBookmark.encode(LEGACY_REVIEW, finished, PLAYED, digest);
         other.importLegacyReview(LEGACY_REVIEW, second.match(), second.review(), wrongBookmark, second.digest());
         check.same("A valid report with an unrelated bookmark opens at its default cursor", record(second.review(), null),
                 other.matches().readReviewRecord(second.id()));

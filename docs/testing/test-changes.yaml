@@ -4241,3 +4241,35 @@ testChanges:
     test: ro.atf.chess.MatchLedgerReviewTest#rejectsWrongCheckpointAndLateWritesWithoutOverwritingAnExistingReview
     contract: "Refuză scrierea raportului și a poziției în registrul portabil fără amprenta checkpointului și restaurează datele acceptate la redeschidere."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-LEGACY-REVIEW-ADMISSION
+    base: "2cc94ae0d510080772414a48588e8462d8139e25"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    test: ro.atf.chess.MatchLedgerReviewTest#aRejectedLegacyAttemptIsNotRetriedAndAnInvalidBookmarkHasNoEffect
+    contract: "Înregistrează verificarea fără import pentru o partidă activă sau un raport vechi străin și păstrează înregistrările la redeschidere."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-EXTERNAL-REVIEW-REPLACEMENT
+    base: "2cc94ae0d510080772414a48588e8462d8139e25"
+    from: atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+    test: ro.atf.chess.ExternalEngineAnalysisTest#explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure
+    contract: "Verifică refuzul datelor invalide și recuperarea după o scriere refuzată, apoi salvarea raportului extern și ștergerea marcajului în aceeași tranzacție."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-EXTERNAL-REVIEW-COVERAGE-PROFILE
+    base: "2cc94ae0d510080772414a48588e8462d8139e25"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Include metoda de reanaliză externă explicită în profilul de audit al persistenței."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-EXTERNAL-REVIEW-COVERAGE-CONTRACT
+    base: "2cc94ae0d510080772414a48588e8462d8139e25"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Menține selecția din suita motorului limitată la metoda de reanaliză externă explicită."
+    allowDelete: false
