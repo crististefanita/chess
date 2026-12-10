@@ -62,9 +62,7 @@ Cadrele istorice de învățare își păstrează checkpointul și amprenta cano
 
 ## Regresie Android semnată
 
-Cititorul de calificare urmărește ierarhia reală caz/fază din Extent. Cardurile informative rămân în corpul documentat; titlurile lor nu pot crea alt caz sau altă fază. Probele negative de guvernanță resping corpurile fără aserțiuni evaluate, inclusiv rapoartele cu aserțiuni doar în pregătire sau marcaj de aserțiune escapat. Mulțimea cazurilor Surefire originale trebuie să coincidă exact cu raportul randat.
-
-Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaugă opt aserțiuni separate pentru adversar, din aceleași două fixture-uri. Octeții Android/componentă trebuie să coincidă. Importul respinge context/transcript schimbat, scor inventat și verdict original eșuat. Extent păstrează întregul rezultat brut; decizia de joc nu califică evaluarea exactă.
+Pe Android, verificarea pachetului folosește poziții de referință comune cu testele de componentă. Aserțiunile pentru mutarea adversarului și pentru analiza exactă au verdicte separate. Cititorul de calificare verifică legătura dintre cazurile executate și raportul Extent.
 
 ## Calibrare nesaturată, maximum 100 jocuri
 
@@ -84,10 +82,6 @@ Pentru audit adăugați -Dchess.liteLeague=$collection. Importul reia mutările,
 
 Rezumatul curent este rating-clustered.json. rating.json al producătorului vechi păstrează ajustarea nominală originală și nu este suprascris. LiteOpponentRating plan derivă clusterele, summarize calculează analiza corectată cu clase identificate separat. Niciun pas nu schimbă mutările sau motorul înghețat.
 
-Calibrarea finală păstrată are 40 de partide: 13 victorii, 9 remize, 8 înfrângeri și 10 neterminate, contra Stockfish 19 desktop la UCI_Elo 3190 / 4M noduri solicitate. Lite păstrează repertoriul și politica de 200k. Performanța pe partidele încheiate este 3248, cu anvelopă descriptivă 95% pe clustere/cenzurare de 3101–3411 și sensibilitate toate-pierdute/toate-câștigate pentru neterminate de 3146–3327. Etichetele deschiderilor provin din trei clustere inițiale corelate; fiecare pilot și încercare întreruptă intră în totalul de 98 de partide începute. Colecția originală și `rating-clustered.json` corectat rămân sub `.studii/lite-opponent` în `SAH_STUDY_ROOT`. Rezultatul relativ la configurație nu dovedește execuția Android, Elo uman sau progres pentru Native Hard.
-
 ## Dovezi și livrare
 
-Configurează `SAH_STUDY_ROOT` cu directorul extern al studiilor. Urmați [contractul admiterii în arhivă](../puzzles/learning-archive.md) pentru a localiza colecția cu sursă verificată prin README-ul său extern; corecția curentă este în .studii/lite-opponent. Extent include expected/actual și verdictele. Registrele PGN/UCI originale rămân separat pentru reluare independentă; compilările temporare nu devin studii permanente.
-
-Pentru fiecare ediție, construiți și semnați sursa integrată, rulați sanity limitat și verificați descărcarea README→asset prin RAG. [Ediția 0.18.0](https://github.com/crististefanita/chess/blob/c83becefe66fb81f0841cd1edf3f96f44ed67959/release/0.18.0/reports/README.md) păstrează calificarea APK-ului semnat exact: 807 componente și 75 aserțiuni native, inclusiv ambele contexte anterior blocate. Domeniile execuțiilor originale rămân distincte de studiul anterior de calibrare.
+Păstrăm evaluarea sursei, PGN-urile, schimburile cu motorul și raportul original în [dosarul de dovezi](../../../../artifacts/engine/calibration/lite-opponent.md). [Fluxul de release](../../../release/README.md) explică verificarea pachetului și a descărcării.

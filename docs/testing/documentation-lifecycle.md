@@ -56,6 +56,8 @@ flowchart LR
 
 ## Stocarea dovezilor și căile arhivate
 
+Păstrați data, amprentele sursei, numărătorile și interpretarea unei execuții în dosarul ei. Ghidul proiectului explică metoda și leagă [indexul de dovezi al calibrării](../../artifacts/engine/calibration/README.md).
+
 Laboratorul local găzduiește buildurile și colectează PGN, UCI și Extent pe durata analizei. Pentru o problemă activă, comiteți cel mai mic istoric rejucabil, comportamentul așteptat, contraexemplul și recepția oracolului sau raportul din proiect fixat pe sursă. Dovezile de release calificate urmează catalogul edițiilor.
 
 Folosiți arhivele locale pentru recuperare și comparație istorică. O sarcină nouă cere reproducere pe sursa curentă. Înregistrați selectorul executabil la proprietarul din proiect înainte de a trata observația drept regresie deschisă.

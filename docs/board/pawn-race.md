@@ -5,7 +5,7 @@
 Modelul comun recunoaște o structură restrânsă de final: un pion liber avansat este blocat
 direct de regele advers, iar partea care îl blochează are un pion exterior pe care regele
 apărător nu îl ajunge. Corecția privește bonusul avansării, nu materialul, rezultatul căutării
-sau rezultatul unei baze de finaluri. [Rezultate curente](../testing/engine/hard-status.md)
+sau rezultatul unei baze de finaluri. [Evaluarea profilului Hard](../testing/engine/hard-status.md)
 
 ## Evaluarea structurii
 
@@ -42,7 +42,7 @@ confirmarea întreruptă și YAML strict. [PawnRaceEvidenceTest](../../atf-tests
 păstrează martorii reci Stockfish H17/H19 liberi/forțați, respinge fazele alterate și păstrează
 subpromovarea corectă la cal împotriva fiecărei replici legale.
 
-Studiul Hard despre apărarea cu turn din `SAH_STUDY_ROOT/.studii/experiments/2026-11-20-hard-rook-defense/README.md`
+[Studiul Hard despre apărarea cu turn](../../artifacts/engine/calibration/hard-studies.md#cursa-calificată-a-pionului-exterior)
 păstrează candidații respinși, partidele observate inițial, fiecare încercare de indiciu maxim
 înaintea mutării, analizele finale și fazele profesorului legate de sursă. Rejucarea unei poziții
 salvate este regresie, nu observație nouă. Victoria într-un final compus este conversie, nu Elo.

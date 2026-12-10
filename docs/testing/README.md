@@ -45,7 +45,7 @@
 
 Pentru fiecare comportament schimbat, numiți acțiunea jucătorului, rezultatul observabil și cazul apropiat de refuz sau recuperare. Raportați separat comportamentele verificate și observațiile de platformă rămase.
 
-JaCoCo măsoară acoperirea codului compilat. Partidele complete servesc verificării integrității la replay sau măsurării forței de joc, cu dovezile lor.
+JaCoCo arată ce ramuri de cod au fost parcurse de teste. Rejucarea verifică ce s-a întâmplat într-o partidă, iar calibrarea estimează forța într-o comparație stabilită. [Metoda de calibrare](engine/calibration/README.md) · [Dovezile măsurărilor](../../artifacts/engine/calibration/README.md)
 
 ## Motor și proiecție
 

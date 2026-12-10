@@ -6,7 +6,7 @@ Contractele Hard curente indică verificarea potrivită, iar studiile arată cum
 
 | Obiectiv | Ghid |
 |---|---|
-| Consultă reperul măsurat pentru Hard | [Starea actuală și limitele Hard](hard-status.md) |
+| Înțelege ce poate demonstra un test Hard | [Evaluarea profilului Hard](hard-status.md) |
 | Auditează o decizie dintr-o poziție | [Auditul Hard pe baza poziției](hard-audit.md) |
 | Compară jocul, indiciul și analiza | [Studiile și publicarea indiciilor Hard](hard-hint-study.md) |
 | Colectează recepțiile indiciilor native | [Colectarea offline a indiciilor](hint-audit.md) |

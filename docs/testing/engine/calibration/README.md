@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Măsurați forța adversarilor cu același domeniu de comparație și incertitudine declarată. Fiecare ghid își identifică lotul și motorul folosit.
+Alegeți ghidul după întrebarea pe care o aveți. Ghidurile explică metoda. [Indexul de dovezi](../../../../artifacts/engine/calibration/README.md) păstrează cifrele, setările și concluziile loturilor.
 
 | Obiectiv | Ghid |
 |---|---|

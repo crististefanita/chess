@@ -6,7 +6,7 @@ Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaț
 ## Responsabilii dovezilor
 
 - [Martorii partidelor](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) conțin prefixele legale, apărările decisive și fazele oracolului la rece. [Procedura de diagnostic](../testing/native-diagnostics.md) descrie cum se observă următoarea decizie.
-- [Istoricul calibrării](../testing/engine/calibration/four-profile-calibration.md) păstrează măsurătorile anterioare și domeniul lor. Alegeți lucrul curent pe baza pozițiilor reverificate și a componentei responsabile.
+- [Istoricul calibrării](../../artifacts/engine/calibration/README.md) păstrează măsurătorile anterioare și domeniul lor. Alegeți lucrul curent pe baza pozițiilor reverificate și a componentei responsabile.
 
 ## Priorități curente
 
@@ -19,7 +19,7 @@ Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaț
 
 ## Responsabilități și limite
 
-- [Măsurarea curentă](../testing/engine/calibration/four-profile-calibration.md), [reperul Native mai mare](../testing/engine/calibration/current-profile-calibration.md) și [recalibrarea separată a ancorei](../testing/engine/calibration/four-profile-calibration.md#recalibrarea-separată-a-ancorei) dețin numerele și limitele lor. Nu agregați loturi cu setări diferite și nu copiați ratingul unui candidat în selectorul live.
+- [Metoda celor patru profiluri](../testing/engine/calibration/four-profile-calibration.md), [reperul Native comun](../testing/engine/calibration/current-profile-calibration.md) și [recalibrarea ancorei](../testing/engine/calibration/four-profile-calibration.md#recalibrarea-separată-a-ancorei) explică limitele fiecărei comparații. Citiți fiecare rezultat împreună cu setările lui.
 - Stockfish Lite deține indiciile, bara de evaluare și analizele; modul său jucabil este un motor extern. [Prioritățile furnizorului](stockfish-web.md) nu înlocuiesc căutarea Native Hard și nu demonstrează Elo Native.
 - Probele A3, aspiration și forcing respinse rămân în [rezultatele variantelor](../testing/engine/search/hard-current-variants.md) și [studiul frontierei](../testing/engine/search/native-forcing-frontier.md). Redeschideți un martor protejat numai pentru o regresie nou reprodusă.
 - [Compatibilitatea recepțiilor arhivate](../testing/engine/hard-audit.md#metadate-opționale-ale-deciziei-și-recepții-vechi) și [Cursa pionilor](../testing/engine/puzzles/pawn-race.md) sunt proprietari tehnici, nu ToDo-uri active. Curriculumul schimbat nu este câștig de motor.
