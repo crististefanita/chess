@@ -45,11 +45,11 @@ flowchart LR
 | Poate un proces Stockfish desktop să ofere indicii și analiză finală? | [Proba UCI nativă](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java) cu un executabil verificat |
 | Pachetul Android semnat se comportă la fel? | Verificări ale pachetului, cu dovezi separate pentru joc și analiză |
 
-## Regresie Android semnată
+## Verificarea pachetului Android
 
 Verificarea motorului din pachet refolosește pozițiile de referință din suita de componente. [Fluxul de release](../../../release/README.md) stabilește verdictul pachetului semnat și identitatea APK-ului.
 
-## Calibrare nesaturată, maximum 100 jocuri
+## Cum măsurăm forța Lite
 
 O probă alege adversarul de referință pentru un lot final separat. Ratingul este relativ la setările alese, iar raportul arată și incertitudinea și partidele neterminate.
 
