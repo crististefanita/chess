@@ -10,6 +10,8 @@ This index archives the published findings for each measured collection. Each re
 | [Native baseline](native-baseline.md) | Paired games for three profiles, puzzles and coaching attempts |
 | [Stockfish Lite](lite-opponent.md) | Clustered estimate, technical stops and historical Android qualification |
 | [Native Hard studies](hard-studies.md) | Puzzle catalog, retained league and studies of moves and replies |
+| [Mate puzzle defenses](mate-defense.md) | Hard verification against every legal reply |
+| [Diagnostic replay](diagnostic-replay.md) | Archived paired games and puzzles for ATF verification |
 | [Hard search experiments](hard-search.md) | Bound-only prototype and quiet-history A/B experiment |
 
 Words such as “current” in these records refer to their original publication. Figures belong to the stated collections, with their own sources and settings. The PGNs, raw logs and Extent reports remain in the identified collections.

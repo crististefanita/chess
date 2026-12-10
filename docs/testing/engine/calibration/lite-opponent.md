@@ -45,11 +45,11 @@ flowchart LR
 | Can a desktop Stockfish process supply a hint and review? | [Native UCI transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java) with a pinned executable |
 | Does the signed Android package behave the same way? | Signed-package checks with separate opponent and analysis receipts |
 
-## Signed Android regression
+## Verifying the signed Android package
 
 The packaged-engine check reuses the reference positions from the component suite. The [release workflow](../../../release/README.md) owns the signed-package verdict and APK identity.
 
-## Nonsaturated calibration, at most 100 games
+## How Lite strength is measured
 
 A pilot chooses the reference opponent for a separate final group. The result is a rating relative to the selected settings, with uncertainty and unfinished games reported alongside it.
 
