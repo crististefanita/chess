@@ -15,6 +15,7 @@
 | Interpretează alegerile AI și limitele dovezilor | [Evaluarea AI](ai-quality.md) |
 | Înțelegerea căutării experimentale Hard A și a porților sale | [Contractul Hard A](hard-candidates.md) |
 | Urmărește starea și navigarea analizei | [Game Review](game-review.md) |
+| Înțelege recuperarea listei de partide încheiate | [Recuperarea arhivei](#recuperarea-listei-de-partide-încheiate) |
 | Alege proba de componentă sau de platformă | [Strategia de testare](../testing/README.md) |
 
 ## Tactică și puncte
@@ -256,7 +257,7 @@ flowchart LR
 <summary><strong>Legendă — liste și continuare</strong></summary>
 
 - O partidă încheiată trece din salvate în încheiate în aceeași salvare.
-- Fiecare listă păstrează cel mult zece intrări. Partidele active se ordonează după început, iar rezultatele după final, cu cele mai recente primele.
+- Fiecare listă păstrează cel mult zece intrări. Lista activă urmează ordinea în care au fost create partidele, cu cele mai noi primele. Arhiva afișează de obicei primele rezultatele încheiate cel mai recent.
 - Continuarea din arhivă folosește un loc disponibil și păstrează rezultatul original.
 
 </details>
@@ -279,7 +280,40 @@ Rândul numără fiecare mutare a oricărei culori. Intrările vechi fără dat�
 
 - **Partidă nouă.** Se folosește primul loc gol, apoi un loc arhivat. Dacă toate locurile sunt active, configurarea anunță înlocuirea celei mai vechi partide salvate. Reluarea îi păstrează poziția în listă.
 - **Limita arhivei.** Al unsprezecelea rezultat elimină cel mai vechi rezultat și analiza lui.
-- **Recuperare.** Dacă ordinea activă nu se poate citi, folosește ordinea locurilor. Un index de arhivă lipsă sau deteriorat se reconstruiește din checkpointurile lizibile, cu datele de final și ID-ul partidei pentru date egale sau necunoscute. Următoarea finalizare salvată scrie indexul refăcut împreună cu rezultatul.
+- **Recuperare.** Partidele salvate revin la ordinea locurilor când ordinea memorată nu poate fi citită.
+
+### Recuperarea listei de partide încheiate
+
+Arhiva păstrează mutările și rezultatul fiecărei partide separat de ordinea listei. Dacă ordinea se pierde, **Partide încheiate** poate afișa în continuare partidele care se pot deschide.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum se ordonează partidele încheiate
+    accDescr: Lista folosește ordinea salvată când aceasta este utilizabilă sau o reface din partidele încheiate lizibile. Următoarea finalizare salvată înregistrează ordinea aleasă împreună cu rezultatul.
+    Open["Partide încheiate"] -->|verifică| Order{"Ordine utilizabilă?"}
+    Order -->|da| List["Afișează partidele"]
+    Order -->|nu| Rebuild["Reface ordinea"]
+    Rebuild -->|afișează| List
+    Rebuild -->|la finalizare| Save["Rezultat și ordine"]
+```
+
+<details>
+<summary><strong>Legendă — ordinea salvată și recuperarea</strong></summary>
+
+- **Ordine utilizabilă.** Păstrează succesiunea salvată dacă aceasta corespunde ID-urilor recunoscute din arhivă sau subsetului de partide încheiate care se pot deschide.
+- **Reface ordinea.** Folosește partidele încheiate lizibile, cu finalizările recente primele. Partidele fără dată urmează după cele datate, iar ID-ul partidei dă o ordine stabilă când datele coincid sau lipsesc.
+- **Rezultat și ordine.** Deschiderea listei citește arhiva. Următoarea finalizare salvată înregistrează rezultatul și ordinea aleasă împreună. Dacă scrierea este refuzată, datele anterioare rămân disponibile pentru reîncercare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — stocarea și recuperarea arhivei</strong></summary>
+
+- [Stocarea arhivei](../../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Criterii de recuperare](../testing/ATF_TestingStrategy.md#alegerea-nivelului)
+
+</details>
 
 ### Dovezi pentru fluxul partidei
 

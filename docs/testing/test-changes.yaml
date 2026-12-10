@@ -4281,3 +4281,11 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#absentArchiveIdsCannotAliasAStoredTextId
     contract: "Refuză ID-urile lipsă și necunoscute fără a le confunda cu un ID textual salvat și redeschide partida încheiată fără tranzacții de stocare."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVE-ORDER-KEYS
+    base: "d63404bd8df49f363e284f52dec9a679b65f1537"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#aRejectedArchiveRepairPreservesAllResultsForRetry
+    contract: "Exclude cheile din afara arhivei și ID-urile invalide la refacerea ordinii, păstrează datele la un refuz și salvează ordinea refăcută odată cu următorul rezultat."
+    allowDelete: false

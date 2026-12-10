@@ -307,11 +307,13 @@ java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
 
 ### Pilotul LangGraph
 
-Pilotul verifică ordinea planului JVM și recepțiile Surefire originale. Folosiți un director extern de lucru pentru checkpointuri, de exemplu un subdirector din `$env:TEMP`. Păstrați checkpointul pentru reluare. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)
+Pilotul arată ce verificări JVM au rulat și ce recepții sunt disponibile pentru candidatul de release. Păstrați fișierul de progres, numit checkpoint, într-un director extern, de exemplu un subdirector din `$env:TEMP`. Revizuirea poate fi reluată când sosesc alte recepții. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Revizuirea dovezilor de release cu LangGraph
+    accDescr: La reluare, pilotul verifică identitatea, compară ordinea verificărilor JVM și reconciliază recepțiile. Salvează un checkpoint consultativ.
     Java["Revizuire Java"] -->|furnizează| Resume["Verifică identitatea"]
     Prior["Checkpoint anterior"] -->|la reluare| Resume
     Resume -->|continuă| Order["Compară ordinea"]

@@ -93,16 +93,10 @@ flowchart LR
 
 Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați împreună cele trei recepții originale, metadatele execuției și capturile. Publicatorul verifică ID-ul rulării, schimbarea PID-ului între De ce și reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
 
-Folosiți același candidat și ID de rulare în [cererea de promovare](ui-promotion.md#contractul-recepțiilor). Pentru APK-ul semnat 0.18.4, cele trei faze Game Review au trecut 30 de aserțiuni pe API 28, repartizate 23, 5 și 2. Ultima fază a verificat restaurarea revizuirii într-un proces nou al aplicației. [Dovezile originale 0.18.4](../../../release/0.18.4/reports/README.md) · [Edițiile publicate](../../../release/README.md#ediția-publicată)
+Folosiți același candidat și ID de rulare în cererea de promovare. Păstrați rezultatele, setările dispozitivului și recepțiile originale alături de APK-ul publicat. [Cererea de promovare](ui-promotion.md#contractul-recepțiilor) · [Dovezile edițiilor publicate](../../../release/README.md#ediția-publicată)
 
-## Observația istorică din sanity
+## Alegerea dovezilor pentru recuperare
 
-Studiul de paritate din 2026-11-29 (`SAH_STUDY_ROOT/.studii/2026-11-29-apk-review-parity`) a trecut 23 de aserțiuni originale pe API 28, la factorul de font 1.3. După două comparații salvate, un proces nou a reluat analiza de la semimutarea 2, a căutat semimutările 3–4 și a agregat raportul din aceste comparații. Înapoi și Înainte au păstrat dreptunghiul tablei, iar APK-ul capturat provenea din `ae8e9c9cb0dd6ba21f487374130ad06a69c3d1fb`.
+Folosiți o probă sanity țintită pentru a investiga un restart sau o regresie vizuală. Folosiți calificarea semnată când se verifică APK-ul distribuit. Alegeți verificările de limbă, rotație și vorbire în funcție de comportamentul afectat. [Acceptarea pe platformă](../../feedback/stockfish-web.md)
 
-Este o probă sanity țintită. Nu califică o livrare semnată nouă, toate rotațiile în ambele limbi, TalkBack fizic sau completarea analizei exacte în toate contextele anterior incomplete. Acestea păstrează acceptarea separată în [feedback](../../feedback/stockfish-web.md). Linkurile ediției curente identifică în continuare artefactul publicat.
-
-## Livrare semnată 0.18.1
-
-Ediția [0.18.1](https://github.com/crististefanita/chess/blob/fb51ed59206b7219dcd33cdb15c99f1014380ac8/release/0.18.1/reports/README.md) transportă această corecție în APK-ul de distribuție semnat, sursa `7c71dc5e13eed97193732806634c0b4adb42686e`. Proba nouă API 28 verifică 23 de aserțiuni pe pachetul de distribuție: două comparații sunt salvate înainte de force-stop, un proces nou reia de la prefix și calculează numai partea lipsă, iar agregarea finală nu lansează căutări. Navigarea și cadrul real rămân legate de jurnalele UCI originale. Proba anterioară izolată își păstrează sursa și domeniul original.
-
-Sursa aplicației și revizia instrumentării sunt declarate separat. Corecțiile oracolului reconciliază batch-ul publicat cu jurnalul UCI exact, inclusiv la reutilizarea cache-ului; cel mai nou jurnal nu este obligatoriu cel afișat. Proba compactă acoperă indiciile Stockfish în RO/EN și restartul. Compatibilitatea rendererului YAML este un fixture explicit, distinct de intrarea Stockfish a utilizatorului. Matricea completă de rotație și vorbire rămâne în feedback.
+Când ajustați o probă, consemnați separat sursa aplicației și revizia instrumentării. Reconciliați ce s-a afișat cu jurnalul original al motorului pentru acțiunea observată. Scenariul de rejucare inclus în APK verifică geometria și comenzile, iar proba Stockfish observă analiza produsă de furnizorul împachetat.

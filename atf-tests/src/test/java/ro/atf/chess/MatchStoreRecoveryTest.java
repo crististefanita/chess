@@ -417,6 +417,9 @@ class MatchStoreRecoveryTest {
         disk.data.put("match-archive-order", false);
         disk.data.put("match-archive-damaged-checkpoint", "unreadable board");
         disk.data.put("match-archive-damaged-finished-at", sequence.get() + 1);
+        var invalidKeys = List.of("study-archive-replay-history-checkpoint",
+                "match-archive-   -checkpoint", "match-archive-legacy,split-checkpoint");
+        for (String key : invalidKeys) disk.data.put(key, MATE);
         var before = Map.copyOf(disk.data);
         int attempts = disk.commitAttempts;
 
@@ -446,6 +449,8 @@ class MatchStoreRecoveryTest {
                         recovered.readReview(kept, mate), recovered.readReviewBookmark(kept, mate)));
         check.same("Unreadable records take no place in retention and their bytes remain available",
                 "unreadable board", disk.data.get("match-archive-damaged-checkpoint"));
+        check.same("Foreign keys, blank IDs and comma-separated IDs keep their bytes outside the repaired index",
+                List.of(MATE, MATE, MATE), invalidKeys.stream().map(disk.data::get).toList());
         check.same("Repeating a saved completion leaves the same archive with no duplicate ID", true,
                 recovered.saveMatch(1, mate, true, false, false) && archiveIds(store(disk, ids)).equals(expected));
     }

@@ -6,6 +6,8 @@
 
 Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o probă pe platformă când contractul depinde de împachetare, randare sau ciclul de viață. [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · [Indexul testării și selecțiile executabile](README.md).
 
+Păstrați datele, rezultatele și interpretările rulărilor individuale în artefactele de release ale buildului la care se referă. Strategia descrie comportamentul așteptat și cum se verifică. [Catalogul edițiilor](../../release/README.md) · [Revizuirea dovezilor cu LangGraph](../release/README.md#pilotul-langgraph)
+
 ## De la schimbare la dovadă
 
 ```mermaid
@@ -56,9 +58,9 @@ Pentru E2E nativ, identifică APK-ul instalat și profilul dispozitivului. Pentr
 
 Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
-- **Game Review pe JVM** · Verificați formatul salvat, legarea de partida arhivată și recuperarea după o scriere refuzată. În lipsa unui marcaj valid, revizuirea se deschide la rezultatul partidei. Când varianta salvată lipsește, sesiunea revine la mutarea din istoric. La redeschiderea din arhivă, verificați că un raport inutilizabil lasă partida disponibilă, că un checkpoint vechi nu poate redeschide marcajul și că o scriere refuzată păstrează poziția salvată. Verificați amprentele lipsă în registrul portabil, refuzul migrării pentru partide active sau rapoarte de la alt checkpoint și înlocuirea atomică a raportului cu ștergerea marcajului la reanaliza externă explicită. [Acoperire Game Review](../../atf-tests/README.md#acoperirea-marcajului-game-review)
-- **Deschiderea arhivei** · Verificați ID-urile lipsă, metadatele fără checkpoint și intrările ilizibile sau neîncheiate. Confirmați că partidele încheiate independente rămân lizibile și că redeschiderea păstrează datele intacte. [Acoperirea persistenței](../../atf-tests/README.md#acoperirea-persistenței)
-- **Restaurarea sesiunii în MatchStore** · Verificați ținta de reluare și datele persistate după o selectare refuzată. Verificați cu stocare și răspunsuri UCI controlate recuperarea din arhivă când slotul pierde checkpointul. Verificați legarea jurnalului de partidă când o salvare veche nu are ID sau alegerea de deschidere se schimbă și păstrarea jurnalului acceptat la scrieri întârziate, mai scurte sau invalide. Comparați contoarele JaCoCo pe metodă folosind octeți identici ai clasei și aceeași selecție de teste. [Acoperirea persistenței](../../atf-tests/README.md#acoperirea-persistenței)
+- **Game Review pe JVM** · Verificați legarea de partida arhivată, revenirea când marcajul nu se poate folosi și recuperarea după o scriere refuzată. Verificați migrarea și reanaliza externă explicită în componenta de stocare. [Acoperire Game Review](../../atf-tests/README.md#acoperirea-marcajului-game-review)
+- **Deschiderea arhivei** · Verificați ID-urile lipsă, cheile invalide și rezultatele ilizibile. Confirmați că deschiderea listei păstrează datele și că următoarea finalizare salvată scrie rezultatul și ordinea refăcută împreună. [Recuperarea listei](../board/README.md#recuperarea-listei-de-partide-încheiate)
+- **Restaurarea sesiunii** · Verificați ce se redeschide după un restart sau o selectare refuzată. Folosiți stocare și răspunsuri controlate ale motorului pentru legarea jurnalului de partidă. Comparați contoarele JaCoCo pe metodă cu octeți identici ai clasei și aceeași selecție de teste. [Acoperirea persistenței](../../atf-tests/README.md#acoperirea-persistenței)
 - **Game Review pe Android** · Observați poziția afișată după restartul real al aplicației. [Calificarea Android](android/apk-review.md#calificarea-android-a-analizei-partidei)
 
 <details>
