@@ -4273,3 +4273,11 @@ testChanges:
     test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
     contract: "Menține selecția din suita motorului limitată la metoda de reanaliză externă explicită."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVE-LOOKUP-IDENTITY
+    base: "686a24290065a52c3b4158977f628e188e611670"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#absentArchiveIdsCannotAliasAStoredTextId
+    contract: "Refuză ID-urile lipsă și necunoscute fără a le confunda cu un ID textual salvat și redeschide partida încheiată fără tranzacții de stocare."
+    allowDelete: false
