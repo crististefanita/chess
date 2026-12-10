@@ -14,4 +14,4 @@ Use the current Hard contracts to select the check and the studies to trace its 
 | Compare search variants | [Search experiments](search/README.md) |
 | Verify puzzles and study admission | [Puzzle and learning studies](puzzles/README.md) |
 
-[Testing strategy](../README.md) · [Hard A/B and Elo protocol](../hard-ab-elo.md)
+[Puzzle and Elo evidence status](../../../artifacts/engine/calibration/status.md) · [Testing strategy](../README.md) · [Hard A/B and Elo protocol](../hard-ab-elo.md)

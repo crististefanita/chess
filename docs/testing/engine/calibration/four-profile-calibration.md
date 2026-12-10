@@ -98,7 +98,7 @@ Keep collections in a separate study directory. Save the source identity, rules,
 <details>
 <summary><strong>Replay a retained collection</strong></summary>
 
-Set `$evidence` and `$anchorEvidence` to the respective collection directories under `SAH_STUDY_ROOT`. Write each report to a unique path in an external work directory, such as a subdirectory of `$env:TEMP`.
+Extract the [portable calibration collection](../../../../artifacts/engine/calibration/four-profile-replay.zip) to a temporary directory and point `$evidence` to its root. Set `$anchorEvidence` to a separate completed anchor collection. Write each report to a unique path in an external work directory, such as a subdirectory of `$env:TEMP`.
 
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=FourProfileCalibrationSuite' `

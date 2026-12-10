@@ -111,4 +111,6 @@ For browser behavior use the [Web acceptance checks](../../README.md#web-engine-
 | Ordinary Hard against all legal mate defenses | [Native mate benchmark](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java) |
 | Root, full continuation and rejected receipts | [Promotion negative control](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java) |
 
+The [evidence status](../../../../artifacts/engine/calibration/status.md) tracks first accepted moves, complete authored routes and checks against all legal defenses.
+
 Use the [study procedure](hard-puzzle-study.md) to freeze the inventory and the [learning archive](learning-archive.md#root-and-full-line-admission) to interpret independent H17/H19 comparisons. The opt-in Ruy and Scotch continuation benchmarks record their own quality verdicts. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/ScotchContinuationBenchmarkTest.java)
