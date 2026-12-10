@@ -14,4 +14,4 @@ Contractele Hard curente indică verificarea potrivită, iar studiile arată cum
 | Compară variantele de căutare | [Experimente de căutare](search/README.md) |
 | Verifică problemele și admiterea studiilor | [Studii de probleme și învățare](puzzles/README.md) |
 
-[Strategia de testare](../README.md) · [Protocolul Hard A/B și Elo](../hard-ab-elo.md)
+[Starea dovezilor pentru puzzle-uri și Elo](../../../artifacts/engine/calibration/status.md) · [Strategia de testare](../README.md) · [Protocolul Hard A/B și Elo](../hard-ab-elo.md)

@@ -111,4 +111,6 @@ Pentru comportamentul în browser, folosește [verificările Web](../../README.m
 | Hard obișnuit contra tuturor apărărilor legale la mat | [Benchmarkul de mat nativ](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java) |
 | Prima mutare, continuarea completă și recepțiile respinse | [Martor negativ pentru promovare](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java) |
 
+Pagina [Starea dovezilor](../../../../artifacts/engine/calibration/status.md) urmărește prima mutare acceptată, traseul publicat complet și verificarea tuturor apărărilor legale.
+
 Folosește [procedura de studiu](hard-puzzle-study.md) pentru înghețarea inventarului și [arhiva de învățare](learning-archive.md#admiterea-rădăcinii-și-a-liniei-complete) pentru comparațiile independente H17/H19. Benchmarkurile opționale de continuare Ruy și Scotch își consemnează propriile verdicte de calitate. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/ScotchContinuationBenchmarkTest.java)
