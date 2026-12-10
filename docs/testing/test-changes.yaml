@@ -4338,3 +4338,19 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#aRefusedReviewSaveCanBeRetriedWithoutLosingTheBookmark
     contract: "Retry a refused report write for the exact finished archive, replacing only the report while keeping the saved review position."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVED-BOOKMARK-OWNERSHIP
+    base: "ac219bf793608759569e2fb46c49992ad12af447"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+    test: ro.atf.chess.MatchStoreTest#rejectsBookmarksFromAnotherArchiveOrCheckpointAndMalformedPayloads
+    contract: "Refuse a bookmark for an older checkpoint even when the caller can still decode it, and preserve the archived game and bookmark bytes."
+    allowDelete: false
+
+  - id: CHESS-MATCH-LEDGER-REQUIRES-REVIEW-DIGEST
+    base: "ac219bf793608759569e2fb46c49992ad12af447"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    test: ro.atf.chess.MatchLedgerReviewTest#rejectsWrongCheckpointAndLateWritesWithoutOverwritingAnExistingReview
+    contract: "Refuse portable report and cursor writes without the checkpoint digest, and restore the committed pair on reopen."
+    allowDelete: false
