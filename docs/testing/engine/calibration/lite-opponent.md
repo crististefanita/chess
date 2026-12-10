@@ -1,6 +1,6 @@
 # Stockfish Lite în joc și analiză
 
-[Calibrarea motorului](README.md) · [Contractul Web și Android](../../../../web/stockfish.md) · [Dovezile măsurării](../../../../artifacts/engine/calibration/lite-opponent.md)
+[Calibrarea motorului](README.md) · [Contractul Web și Android](../../../../web/stockfish.md) · [Dovezile măsurării](../../../../artifacts/engine/calibration/status.md)
 
 ## Pe scurt
 

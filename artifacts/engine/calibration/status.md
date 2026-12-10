@@ -7,7 +7,7 @@
 | Poate Hard forța fiecare mat publicat împotriva oricărei replici legale? | Verificat cu Hard nativ | [Apărările în puzzle-uri de mat](#apărările-în-puzzle-uri-de-mat) |
 | Cât parcurge fiecare profil din soluțiile publicate? | Cataloage complete, măsurate și rejucate | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) · [Rularea Hard nativ](#rularea-hard-nativ) |
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |
-| Avem o ancoră recalibrată și o estimare Lite nouă? | Colecții incomplete | [Măsurători deschise](#măsurători-deschise) |
+| Avem o ancoră recalibrată și o estimare Lite nouă? | Pilotul ancorei a fost verificat. Lotul final Lite rămâne deschis. | [Pilotul ancorei și lotul final Lite](#pilotul-ancorei-și-lotul-final-lite) |
 
 **Prima mutare** trece de pasul inițial. **Traseul complet** urmează apărările publicate până la obiectiv. La **verificarea matului**, testul parcurge fiecare replică legală și rulează din nou Hard după fiecare dintre ele.
 
@@ -51,14 +51,18 @@ Hard a jucat 24 de partide în 12 perechi cu culori inversate împotriva ancorei
 
 `NativeMateDefenseBenchmarkTest` a trecut pe sursa în română `c5ffc4e9105c73183e0a8a42927d8fba1aebd766` pe 2026-12-10. A verificat toate cele 1.000 de puzzle-uri de mat, 2.236 de decizii Hard, 1.236 de ramuri de apărare și 1.500 de linii terminate. [Dosarul pentru apărări](mate-defense.md) păstrează dovada anterioară și sursa ei.
 
-## Măsurători deschise
+## Pilotul ancorei și lotul final Lite
 
-| Colecție | Rezultat consemnat | Ce lipsește pentru o estimare nouă |
+| Colecție | Rezultat consemnat | Dovadă |
 |---|---|---|
-| Recalibrarea ancorei pentru patru profiluri | Pilotul are 15 rezultate din 16 partide începute și un timeout la `readyok`. Lotul final a rămas neînceput. | Încheierea pilotului cu transport funcțional și verificarea separată a lotului final. |
-| Forța Stockfish Lite | Pilotul și proba de rezervă au 12 rezultate. Lotul final are 16 rezultate din 40 de partide planificate. | Încheierea tuturor perechilor din lotul final și verificarea lor înainte de estimarea Elo. |
+| Pilotul ancorei pentru patru profiluri | Toate cele 16 partide planificate au fost rejucate. Pilotul a ales 256 de noduri pentru Basic și 250.000 pentru Lite. | [Arhiva pilotului](anchor-pilot-replay.zip) |
+| Lotul final Stockfish Lite | Colecția întreruptă păstrează 16 din 40 de rezultate finale și 12 rezultate din pilot și proba de rezervă. | [Dosarul calibrării Lite](lite-opponent.md) |
 
-Dosarele pentru [ancoră](four-profile.md) și [Lite](lite-opponent.md) păstrează estimările anterioare, în condițiile fiecărui protocol.
+Pe 2026-12-10, partida întreruptă din pilotul ancorei a continuat de la semimutarea 77 și s-a încheiat prin remiză prin repetare la semimutarea 133. În jurnalul inițial, după `isready` lipsește răspunsul `readyok`. În lotul final Lite, motorul a confirmat că era pregătit și a ajuns la 110.471 de noduri înainte să expire așteptarea pentru `bestmove`. Ambele poziții au produs mutări legale la reluarea din istoricul salvat.
+
+Arhiva pilotului păstrează ambele culori, prefixul exact al partidei reluate, timeout-ul original și selecția recalculată. La fiecare setare aleasă, trei din patru partide s-au încheiat, cu un scor de 50% în partidele încheiate. O estimare nouă pentru recalibrarea ancorei cere lotul final separat.
+
+**SHA-256 al arhivei pilotului** `608e31a4da6a268ccd745cdb35944a5d8c259dad4eaef5dd85199682c65c9871`
 
 ## Rejucarea colecției
 
