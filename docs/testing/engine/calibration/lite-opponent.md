@@ -1,87 +1,104 @@
-# Stockfish Lite: reliable play and bounded Elo calibration
+# Stockfish Lite in play and analysis
 
-[Testing strategy](../../README.md) · [Provider contract](../../../../web/stockfish.md) · [Open work](../../../feedback/stockfish-web.md)
+[Engine calibration](README.md) · [Web and Android contract](../../../../web/stockfish.md) · [Measurement evidence](../../../../artifacts/engine/calibration/lite-opponent.md)
+
+## At a glance
+
+Stockfish Lite is an optional opponent and the engine behind hints, the evaluation bar and Game Review. An opponent needs a legal move for the current turn. Analysis also needs a verified score and a legal continuation.
 
 ## Playing and scoring are separate contracts
 
 ```mermaid
 flowchart LR
-    A["Pinned Lite provider"] -->|returns| B["Legal bestmove"]
-    A -->|analyzes| C["Exact analysis"]
-    B -->|records| D["Separate receipts"]
-    C -->|records| D
+    accTitle: What Stockfish Lite returns to the player
+    accDescr: The current position goes to the engine. Play needs a verified legal move. Coaching also needs an exact score and line. Both paths retain the original exchange.
+    A["Current position"] -->|play| B["Legal move"]
+    A -->|coach| C["Exact analysis"]
+    B -->|preserve| D["Original exchange"]
+    C -->|preserve| D
 ```
 
 <details>
 <summary><strong>Legend — Playing and scoring</strong></summary>
 
-- The opponent contract verifies a legal bestmove and its context.
-- Coaching requires an exact observation and a legal line.
-- Archive the original UCI for success and failure.
+- **Legal move.** Lite follows the Hard opening book first. Outside the book, Chess Lab checks the engine's move and verifies that it belongs to the current position and turn.
+- **Exact analysis.** A hint or Game Review keeps the verified score, the legal continuation and the depth actually completed. A legal playing move can still be available when the last score is only a bound.
+- **Original exchange.** Keep the engine request and response with the position and move history for both success and failure. If the provider is unavailable, the player can retry the same turn.
 
 </details>
 
 <details>
-<summary><strong>References — code and checks</strong></summary>
+<summary><strong>References — playing and analysis</strong></summary>
 
-- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
-- [LiteOpponentRating](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java)
-- [ChessWebStockfishTransportTest](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- [StockfishTransport](../../../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java)
+- [StockfishCoaching](../../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
+- [Opponent mode component](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java)
 
 </details>
-
-At a node limit, UCI can finish an aspiration search with a legal `bestmove` whose last score is only a lower bound. The retained Catalan and Petroff checkpoints reproduce this at 200,000 requested nodes. Requiring an exact principal variation for an opponent turn incorrectly stopped both games with `No exact PV`.
-
-Opponent search now produces `ENGINE_BESTMOVE`: provider, full position/history identity and the actual legal move. It contains no depth, score or scored lines. Java validates the context and legal move before play. Web uses the same typed boundary; Android uses the shared transport. The Hard opening repertoire still takes precedence, and provider failure never selects a Native fallback.
-
-Hints, the evaluation bar and Game Review still require exact, legal, source-bound observations at the appropriate completed depth. An unscored opponent decision cannot be converted into a scored analysis. The fix does not make previously incomplete coaching complete.
-
-Both successful opponent decisions and failures retain the original UCI exchange. A failure preserves its full source context before the transport is closed. Android stores these receipts atomically in its bounded journal; Web errors carry the failing request and raw provider output. A component or host-process result does not establish Android rendering or packaged execution.
-
-Extent assertion cells are intentionally compact previews. `Checks.evidence` publishes full original context, error/UCI transcript, game results, PGNs and rating metadata as separate ATF text bodies. Each is bounded to 8 MiB by the adapter; the report's body preview limit is disabled for these explicit originals while assertion previews retain their configured limit. Evidence does not count as an assertion: an observation-only test body still fails. Governance verifies the end of a 40,000-character observation and the missing-assertion negative case, so a truncated table cannot masquerade as the complete receipt.
 
 ## Reproducible component suite
 
-`stockfish-opponent-stops.json` contains the two original checkpoints and observed engine rows. Components replay both failures, reject illegal or stale bestmoves, preserve the raw failed coaching exchange and reject invented exact scores. The compiled Web probe also runs both checkpoints through the real pinned WASM and Java validation.
-
-<details>
-<summary><strong>Run the reproducible Lite components</strong></summary>
-
-```powershell
-mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
-  "-Dchess.stockfish.bundle=$site" "-Dchess.extent=$report"
-```
-
-</details>
-
-Supply the external qualified Web build as `$site`. Without it, the compiled-runtime test is explicitly skipped. `LiteOpponentSuite` imports original Node assertion values into ATF Extent; a TAP count or a missing assertion cannot qualify the test. The suite also covers strict coaching, provider isolation, rating mathematics and calibration-policy negatives.
-
-The four-profile collection import, its explicit unresolved quality goals and the Lite league import are benchmark-tagged audit cases. They remain in their named/direct selections; missing historical collections cannot create skipped product cases in release qualification. `CalibrationSuiteSelectionTest` discovers the actual JUnit plans and protects both boundaries. Real compiled Web and host-engine probes retain their explicit artifact inputs.
-
-Legacy learning frames retain their original checkpoint and canonical digest. The audit mapper reads their implied Native/default-name setup without inventing a new producer; explicit modern engine/name fields remain validated and affect identity. Components reject null/unknown engines and a Lite decision substituted into a historical Native envelope. The Android menu contract now checks all four choices, in the actual consumed order. These are test/audit compatibility repairs; the playing algorithms are unchanged.
+| Question | Appropriate check |
+|---|---|
+| Can an opponent play while its score is still provisional? | Component cases for legal, stale and illegal decisions |
+| Does the compiled Web bundle use the same contract? | [Web Stockfish transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java) with the compiled bundle |
+| Can a desktop Stockfish process supply a hint and review? | [Native UCI transport probe](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java) with a pinned executable |
+| Does the signed Android package behave the same way? | Signed-package checks with separate opponent and analysis receipts |
 
 ## Signed Android regression
 
-The Android package check shares its reference positions with the component tests. Opponent moves and exact coaching have separate verdicts. The qualification reader checks that the cases executed match the Extent report.
+The packaged-engine check reuses the reference positions from the component suite. The [release workflow](../../../release/README.md) owns the signed-package verdict and APK identity.
 
 ## Nonsaturated calibration, at most 100 games
 
-[The YAML policy](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixes the game ceiling, pilot nodes, anchor configuration, opening families, prefix lengths and bootstrap before play. [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) collects into a fresh external directory under `SAH_STUDY_ROOT` using frozen playing classes.
+A pilot chooses the reference opponent for a separate final group. The result is a rating relative to the selected settings, with uncertainty and unfinished games reported alongside it.
 
-- Pilot: two opening families, both colors, at each predeclared anchor budget. If neither resolved score falls in the declared interval, use the predeclared fallback budget. All pilot and fallback games count toward the same ceiling.
-- Selection: choose the pilot anchor closest to 50%; report capped games separately. No final outcome selects or changes the anchor.
-- Final: other opening labels and short prefixes declared by YAML, with both colors. Labels can share a start. `rating-clusters.json` groups them by their first two actual plies, derived from the plan without reading outcomes. The interval resamples those correlated clusters, retaining their actual game weights; it does not count duplicate prefixes or related labels as independent families. The ordinary equal-family rating API retains its strict sampling guard.
-- Every game retains its complete legal move ledger, original provider observations, anchor commands, PGN and result. At the ply cap it remains unfinished; it is never adjudicated as a draw to obtain Elo.
-- The estimate is performance relative to the configured desktop Stockfish 19 anchor and its node budget. It is not human/FIDE Elo, Full-equivalent strength, or a Native Hard Delta Elo. If the final sample saturates, keep the infinite or unavailable result and describe the limitation.
+```mermaid
+flowchart LR
+    accTitle: How the Lite calibration uses a pilot
+    accDescr: Fix the roster and limits first. Use the pilot to select the anchor. Estimate strength from the separate final games and report unfinished games separately.
+    A["Frozen plan"] -->|sets up| B["Pilot games"]
+    B -->|select| C["Reference opponent"]
+    C -->|plays| D["Separate final games"]
+    D -->|summarize| E["Estimate and limits"]
+```
 
-If an anchor remains inadequate after its pilot, stop prospectively and preserve every started game, including interrupted ledgers. Exclude that whole exploratory collection from a redesigned estimate. Freeze the new policy before play, exclude previously started families and charge earlier attempts against the same overall ceiling. The collection's README owns the concrete redesign, counts and results; differently configured lots are not pooled into a favorable rating.
+<details>
+<summary><strong>Legend — Pilot and final games</strong></summary>
 
-Opening-label exclusions do not prove unseen-position transfer: different labels can share the same prefix. This calibration measures the fixed playing configuration on its declared roster. A claim about new-family tactical learning requires the stronger canonical-position and source-game exclusion protocol from [Native A/B evaluation](../../hard-ab-elo.md).
+- Predeclare the anchor options and fallback, and count every attempt against the game limit. Freeze any redesigned plan before collecting a new estimate.
+- Play both colors. Keep related opening starts together when estimating uncertainty, even when the opening labels differ.
+- Record capped games as unfinished. A sweep can leave the estimate unbounded. Claims about a candidate's improved strength need [paired games on reserved positions](../../hard-ab-elo.md).
 
-To audit the finished collection, add `-Dchess.liteLeague=$collection` to the suite command. The importer replays every move, reconstructs PGNs and terminal results, checks exclusion of pilot families and recomputes the final rating, family interval and unfinished-game sensitivity. Negative controls reject modified ledgers and foreign phases even when their digest is recomputed.
+</details>
 
-The current summary is `rating-clustered.json`. A retained older producer's `rating.json` can contain its original nominal-label fit; it is not silently overwritten. `LiteOpponentRating plan` derives the structural cluster plan, and `LiteOpponentRating summarize` performs the corrected post-collection fit using the separately identified analysis classes. Neither step changes a played move or the frozen playing engine.
+<details>
+<summary><strong>References — calibration plan and rating</strong></summary>
+
+- [Lite calibration policy](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml)
+- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
+- [LiteLeagueEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java)
+
+</details>
 
 ## Evidence and delivery
 
-Keep source identity, PGNs, engine exchanges and the original report with the [measurement record](../../../../artifacts/engine/calibration/lite-opponent.md). The [release workflow](../../../release/README.md) explains package and download qualification.
+The [calibration evidence index](../../../../artifacts/engine/calibration/README.md) leads to the recorded results. The [archive admission guide](../puzzles/learning-archive.md) explains what makes a game suitable for study.
+
+<details>
+<summary><strong>Run the Lite suite and replay an archived league</strong></summary>
+
+Use a fresh external report path. Supply the compiled Web bundle, original league collection and verified desktop executable for their respective probes. Run each selection with its own Extent report.
+
+```powershell
+mvn -o -B -ntp -pl atf-tests test '-Dtest=LiteOpponentSuite' `
+  "-Dchess.stockfish.bundle=$site" "-Dchess.liteLeague=$collection" `
+  "-Dchess.extent=$report"
+mvn -o -B -ntp -pl atf-tests test '-Dtest=StockfishNativeTransportTest' `
+  "-Dchess.stockfish.executable=$engine" "-Dchess.stockfish.receipts=$uci" `
+  "-Dchess.extent=$nativeReport"
+```
+
+The league importer replays the original legal moves and recomputes the rating, interval and unfinished-game sensitivity. Preserve the plan, source identity, PGNs, raw engine exchanges and report with the result.
+
+</details>

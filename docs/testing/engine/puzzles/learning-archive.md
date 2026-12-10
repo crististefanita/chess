@@ -118,11 +118,4 @@ Compare every hypothetical ply and quiet opposing defense. Write a small first-l
 
 Split by source game, transposition and color-equivalent family before fitting. Include sound and losing alternatives. Measure move order, complete decisions, defenses and conversion separately at matched budgets. [Study protocol](hard-puzzle-study.md) · [Open learning priorities](../../../feedback/hard-learning.md)
 
-<details>
-<summary><strong>Interpret the historical ordering control</strong></summary>
-
-- The frozen linear study changed ordering and retained the same final choices on its tactical transfer lot.
-- Its paired game interval included equality. The historical H5/44k result remains scoped to its original runtime.
-- Keep the original identity and already inspected controls in the external index. Test new families on the live profile before making a strength claim.
-
-</details>
+Use new families on the published profile to support a strength claim and keep the comparison's identity. [Result of the retained control](../../../../artifacts/engine/calibration/hard-search.md#historical-ordering-control)

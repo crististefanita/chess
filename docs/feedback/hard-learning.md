@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use the [current Hard priorities](hard.md) and [ordered process](../testing/hard-progress.md) to choose the next experiment. This register owns only the remaining learning-specific evidence. The [admission guide](../testing/engine/puzzles/learning-archive.md#learned-ordering-studies) retains completed studies and consumed diagnostic controls.
+Use the [current Hard priorities](hard.md) and [ordered process](../testing/hard-progress.md) to choose the next experiment. This register owns only the remaining learning-specific evidence. The [admission guide](../testing/engine/puzzles/learning-archive.md#learned-ordering-studies) explains verification and leads to the retained studies.
 
 | Priority | Gap | Closure criterion |
 |---|---|---|

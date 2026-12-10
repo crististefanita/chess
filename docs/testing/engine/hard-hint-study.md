@@ -2,6 +2,8 @@
 
 ## Overview
 
+The same board position can produce a played move, a suggested move and an evaluation. This study records each response independently, then uses a second engine to compare their quality.
+
 ```mermaid
 flowchart LR
     A["Same checkpoint"] -->|records| B
@@ -33,19 +35,30 @@ flowchart LR
 
 ## Paired capture
 
-Native Hard keeps its configured 100k–200k additional-node allowance; initial H3 is outside that counter. The Native hint’s ordinary search uses its own 200k node limit for the seed, tactical frontier and comparison. Its tactical proof has a separate node counter and ceiling. The bar uses its own estimate. None of these native centipawn scores is a Stockfish score or a calibrated win probability. [Policies](../../board/ai-quality.md)
+| Observation before a move | What the record preserves |
+|---|---|
+| Hard's actual choice | The position, complete move history and what the engine searched |
+| Public hint | Offered moves, continuations and the search effort behind them |
+| Evaluation bar | The displayed estimate with its score perspective |
 
-The receipt retains checkpoint, FEN, side, clocks, rights, actual native PVs, every offered hint, diagnostic comparison candidates, selected and seed horizons, nodes and displayed White estimate. Public suggestions need not equal the native choice. Playing a different legal opposing move preserves its identity rather than relabeling the suggestion as played.
+A legal move consumes the pending observation. An invalid request leaves it available for retry. Keep the actual move if the player chooses a different one. [Capture tests](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
 
-[Paired-capture components](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java) reject missing, altered or foreign evidence. Invalid play retains the pending receipt; a legal move consumes it. The collector runs each native/hint search once per checkpoint.
+<details>
+<summary><strong>Search limits and score ownership</strong></summary>
+
+The ordinary move, hint and tactical proof have separate work limits. The bar has its own score. Retain the position rights, move counters, actual nodes and completed horizons with each observation. [Runtime policies](../../board/ai-quality.md)
+
+</details>
 
 ## Oracle verification
 
-Use cold Stockfish 19 processes, one thread, 32 MiB hash, full strength and WDL output. Only a tested first move is constrained. Grade every actual choice and public suggestion against a free-root search at the same history and completed horizon. Independently grade the first opposing reply in each PV and inspect its endpoint. Deeper hypothetical replies are not exhaustively graded by this collection.
+The independent engine evaluates the exact history twice at each declared depth. One search can choose freely and one must start with the move being checked. The comparison also checks the first opposing reply and inspects the final position of each offered line.
 
-`StockfishStudyAudit` checks the binary, run and source, exact commands, achieved depth, unbounded UCI score, WDL, actual nodes and legal PV. A cutoff bound cannot impersonate an exact value. Identical FEN and clocks do not authorize a different history. Query projection rejects a missing offered variant, another root or another horizon. [Negative components](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- Keep both original UCI exchanges, the binary identity and the options used for the search.
+- Accept a comparison when the achieved depth, full history, exact score and legal continuation agree with the request.
+- Report the loss as the difference between the two expected scores, with negative differences counted as zero. The [study policy](../../../atf-tests/src/test/resources/hard-hint-study.yaml) owns the threshold.
 
-Expected score is `W + D/2` in permille for the side to move. Retain raw free and constrained values; diagnostic loss is their difference clamped at zero. The fixed large-loss boundary is 150‰. Small differences between separate cold searches are not Elo gains. [Study policy](../../../atf-tests/src/test/resources/hard-hint-study.yaml)
+[Checks for foreign or incomplete evidence](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
 
 ## Offline publication
 

@@ -1,6 +1,6 @@
 # Stockfish analysis on Web and Android
 
-## Requested Lite migration
+## Overview
 
 Stockfish Lite supplies calculated coaching on Web and Android and is an optional opponent. Native Basic, Advanced and Hard have their own playing policies and Elo measurements. [Provider acceptance](../docs/feedback/stockfish-web.md) · [Native A/B and Elo](../docs/testing/hard-ab-elo.md)
 
@@ -135,12 +135,14 @@ Stockfish.js 19.0.1 is pinned to `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6`.
 
 ## Verification
 
-- **Web transport.** `ChessWebStockfishTransportTest` imports the original expected values, observations and verdicts from Node into Extent. Five scripts get 60 seconds each.
-- **Real Web WASM.** Run `compiledPortsRunTheRealShippedEngine` in the same class. It gets 210 seconds and passes `chess.stockfish.bundle` unchanged as `J7_STOCKFISH_BUNDLE`. An absent bundle skips execution. Invalid input retains the original Node exit and bounded TAP.
-- **JVM and Android.** `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` and `ExternalEngineAnalysisTest` cover exact history, completed depth, partial and bounded lines, cancellation, independent opponent work, WDL, legal PVs and invalid archives.
-- **Host process.** Enable `StockfishNativeTransportTest` separately and keep the host receipts.
-- **Native recovery.** `StockfishReviewPersistenceComponentTest` exercises real journal and preference adapters with mocked disk and UCI. Two-process sanity observes packaged Lite, suffix recovery and the rendered review at 1.3× on the sanity APK.
-- **Signed APK and rendered Web.** Retain packaged-engine startup, raw UCI, original assertions and a signed-APK capture in Extent. Keep separate Browser MCP geometry for font, rotation and source-sized replay when affected.
+| Question | Verification |
+|---|---|
+| Do the request and result describe the same position? | JVM and Node checks validate history, depth and legal moves. |
+| Does the real engine work with the adapter? | Run the compiled Web bundle probe and the desktop executable probe separately. |
+| Does analysis survive an interruption? | Journal checks verify recovery, and the signed APK qualifies the packaged engine. |
+| What does the player see? | Capture the browser or APK for rendered layout, focus and navigation. |
+
+[Stockfish test selectors and inputs](../docs/testing/engine/calibration/lite-opponent.md) explain where to run each check.
 
 TeaVM targets Java 17 and the tests run on Java 21. Portability governance rejects Java 21-only collection calls in the shared runtime.
 
@@ -193,7 +195,7 @@ sequenceDiagram
 | Mate in two and three | A saturated queue, all three MultiPV roots, the depth and signed mate distance, and the complete legal principal variation for each position. |
 | Close while full | The reader exits and the canceled search publishes no hint. |
 
-The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Evidence for 0.18.3](../release/0.18.3/reports/README.md)
+The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Release catalog](../release/README.md)
 
 ### Rendered Stockfish probe
 

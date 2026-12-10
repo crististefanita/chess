@@ -87,3 +87,14 @@ The experiment penalized quiet alternatives already searched before another quie
 - **Rejected at the priority gate.** The one-position gain did not recover either priority case. Delta Elo remains `NOT_MEASURED`. Original Extent, working traces, UCI, scoring and the sealed plan reside in `SAH_STUDY_ROOT/studii/2026-12-03-hard-quiet-history/README.md`.
 
 </details>
+
+## Historical ordering control
+
+<details>
+<summary><strong>Interpret the historical ordering control</strong></summary>
+
+- The frozen linear study changed ordering and retained the same final choices on its tactical transfer lot.
+- Its paired game interval included equality. The historical H5/44k result remains scoped to its original runtime.
+- Keep the original identity and already inspected controls in the external index. Test new families on the live profile before making a strength claim.
+
+</details>
