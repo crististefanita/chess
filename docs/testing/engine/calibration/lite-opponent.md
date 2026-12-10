@@ -1,6 +1,6 @@
 # Stockfish Lite in play and analysis
 
-[Engine calibration](README.md) · [Web and Android contract](../../../../web/stockfish.md) · [Measurement evidence](../../../../artifacts/engine/calibration/lite-opponent.md)
+[Engine calibration](README.md) · [Web and Android contract](../../../../web/stockfish.md) · [Measurement evidence](../../../../artifacts/engine/calibration/status.md)
 
 ## At a glance
 
