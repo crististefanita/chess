@@ -153,7 +153,7 @@ public final class ChessPosition {
         return new SearchKey(first, second, third, fourth, turn.ordinal(), castleRights, legalEnPassant());
     }
 
-    boolean sameForRepetition(ChessPosition other) {
+    public boolean sameForRepetition(ChessPosition other) {
         return turn == other.turn && castleRights == other.castleRights && Arrays.equals(board, other.board)
                 && (enPassant == other.enPassant || legalEnPassant() == other.legalEnPassant());
     }
