@@ -4330,3 +4330,11 @@ testChanges:
     test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
     contract: "Verify the shared eight-file budget for Web Java, reject a ninth file, and accept a separate study owner."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-ARCHIVED-REVIEW-RETRY
+    base: "a3c12de28be4c2578c3dfb995c335b94280dd73d"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.MatchStoreRecoveryTest#aRefusedReviewSaveCanBeRetriedWithoutLosingTheBookmark
+    contract: "Retry a refused report write for the exact finished archive, replacing only the report while keeping the saved review position."
+    allowDelete: false

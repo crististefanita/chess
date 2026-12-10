@@ -87,6 +87,7 @@ mvn @flags -pl atf-tests -am -Pcoverage-audit "-Dchess.extent=$workRoot/match-st
 - The review position recovery case verifies that an out-of-range cursor and a refused write preserve the saved analysis and playable variation after reopening. It then verifies that a successful retry restores the newly selected position. [Recovery components](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
 - When selecting a saved game fails, the previous resume target survives reopening. A successful retry switches to the selected game in one transaction. [Saved selection](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
 - Stockfish recovery reads the complete journal from the archive when the slot retains its ID but loses its checkpoint, and after the slot is reused. Work without a durable ID is canceled before search or storage. A change to the opening choice cancels old work even when the moves match, and the reopened game collects fresh evidence. Shorter or invalid writes leave the accepted journal intact. [Stockfish journal](src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java)
+- Archived review components check the report separately from the saved cursor. Missing, malformed or foreign reports yield no cached analysis and leave the archived game available. A report write requires the exact finished checkpoint. A refused write preserves all stored bytes and a retry replaces only the report. [Archive recovery tests](src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
 
 ### Game Review bookmark coverage
 
