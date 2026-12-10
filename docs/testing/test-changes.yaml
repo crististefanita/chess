@@ -4354,3 +4354,35 @@ testChanges:
     test: ro.atf.chess.MatchLedgerReviewTest#rejectsWrongCheckpointAndLateWritesWithoutOverwritingAnExistingReview
     contract: "Refuse portable report and cursor writes without the checkpoint digest, and restore the committed pair on reopen."
     allowDelete: false
+
+  - id: CHESS-MATCH-STORE-LEGACY-REVIEW-ADMISSION
+    base: "20f030d74eb5f5cdc4e1f47e36608ca7feaf3886"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    test: ro.atf.chess.MatchLedgerReviewTest#aRejectedLegacyAttemptIsNotRetriedAndAnInvalidBookmarkHasNoEffect
+    contract: "Record and persist a skipped migration for an active game or a foreign legacy report, keeping archive records intact on reopen."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-EXTERNAL-REVIEW-REPLACEMENT
+    base: "20f030d74eb5f5cdc4e1f47e36608ca7feaf3886"
+    from: atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+    test: ro.atf.chess.ExternalEngineAnalysisTest#explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure
+    contract: "Check that explicit external replacement refuses invalid input and rolls back a failed write, then commits the report and cursor removal together."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-EXTERNAL-REVIEW-COVERAGE-PROFILE
+    base: "20f030d74eb5f5cdc4e1f47e36608ca7feaf3886"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Include the explicit external reanalysis method in the persistence audit profile."
+    allowDelete: false
+
+  - id: CHESS-MATCH-STORE-EXTERNAL-REVIEW-COVERAGE-CONTRACT
+    base: "20f030d74eb5f5cdc4e1f47e36608ca7feaf3886"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Keep the persistence scope bounded to the explicit external reanalysis method from the engine tests."
+    allowDelete: false
