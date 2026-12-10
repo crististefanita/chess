@@ -1,8 +1,8 @@
 # Contractul de calitate a codului
 
 Folosiți ghidul împreună cu [atlasul arhitecturii](architecture.md) pentru a
-stabili ownerul unei schimbări, apoi alegeți dovezile din [strategia de testare](testing/README.md). Documentul înregistrează limitele Chess și
-întrebările de revizie; nu impune praguri de număr de clase sau linii.
+stabili ownerul unei schimbări, apoi alegeți dovezile din [strategia de testare](testing/README.md).
+Ghidul descrie limitele și regulile verificabile ale proiectului Chess.
 
 ## Proprietatea și direcția dependențelor
 
@@ -35,7 +35,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [SourceBoundaryGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java)
+- [SourceBoundaryGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/governance/source/SourceBoundaryGovernanceTest.java)
 - [architecture.md](architecture.md)
 
 </details>
@@ -68,6 +68,7 @@ topologiei build-ului. Acest ghid deține doar regulile de revizie de mai jos.
 | Contract | Guard | Ce nu demonstrează |
 |---|---|---|
 | Importurile surselor de producție respectă limitele platformelor | `SourceBoundaryGovernanceTest` | Reflecție, bytecode generat și comportament runtime |
+| Fiecare pachet Java respectă limita de opt fișiere | `PackageCohesionGovernanceTest` | Comportamentul jocului |
 | Parserele comune rămân la producător, iar fațadele execută apelurile declarate | `SharedGovernanceAdoptionTest` | Corectitudinea fiecărei decizii de politică specifice proiectului |
 | Arhitectura din README corespunde declarațiilor Maven și Gradle | `DocumentationGovernanceTest` | Dacă proza explică fiecare clasă |
 | Linkurile, ancorele, Markdown-ul și diagramele rămân navigabile | `DocumentationGovernanceTest`, `MarkdownDiagramGovernanceTest`, `DiagramLegendContractTest` | Sensul traducerii sau pixelii randării Android/Web |
@@ -90,6 +91,47 @@ mvn -pl atf-tests -am test '-Dtest=ChessGovernanceSuite' '-Dsurefire.failIfNoSpe
 Verificarea importurilor analizează fișierele din toate directoarele de producție obligatorii într-o singură invocare a compilatorului. Comentariile și exemplele între ghilimele nu introduc dependențe. Compilatorul recunoaște tokenurile Java scrise cu secvențe Unicode. Controlul eșuează dacă un director obligatoriu lipsește sau este gol. Numai validatorul independent de release poate folosi pachetele bibliotecii de guvernanță. Modulele jocului rămân independente.
 
 `DocumentationGovernanceTest` folosește biblioteca pentru a analiza Markdown, legăturile și declarațiile Maven. Verificările resurselor XML și cititoarele dovezilor de release folosesc același parser securizat. Proiectul Chess decide profilul de compilare, politica API Android, regulile diagramelor localizate și asocierea dintre sursă și dovezile rulării. [Mecanisme comune și limite](../lib/README.Governance.md)
+
+### Coeziunea pachetelor
+
+Grupați fișierele Java în jurul unei singure responsabilități. În fiecare modul
+și set de surse, Chess permite maximum opt fișiere pe pachet și verifică dacă
+declarația fiecărui fișier corespunde directorului.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Verificarea coeziunii pachetelor
+    accDescr: Inventarul surselor Java trece prin regula J0 și produce un raport pe pachete.
+    Sources["Surse Java"] -->|intră în| Rule["Regula J0 pentru pachete"]
+    Rule -->|produce| Report["Raport pe pachete"]
+```
+
+<details>
+<summary><strong>Legendă — coeziunea pachetelor</strong></summary>
+
+- Sursele de producție și cele de test au limite independente.
+- Raportul numește pachetul și fișierele sale. Alegeți granița fiecărei separări după responsabilitatea codului.
+- Orice pachet peste limită face verificarea să eșueze. Raportul numește pachetele și fișierele lor.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [PackageCohesionGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java)
+- [Dovezi de măsurare](../artifacts/governance/package-cohesion.md)
+
+</details>
+
+`ChessGovernanceSuite` aplică regula J0 în mod strict la fiecare rulare.
+
+| Responsabilitate | Pachete Java comune | Verificare JVM |
+|---|---|---|
+| Mutări legale și starea partidei | `position`, `match` | Componente de poziție și partidă |
+| Analiză și forță de joc | `engine.*`, `analysis` | Componente de motor și calibrare |
+| Partide și rapoarte salvate | `match.storage`, `review.*` | Restaurare, arhivă și rejucare |
+| Puzzle-uri și studiul deschiderilor | `puzzle.*`, `opening.*` | Contracte de catalog, rejucare și progres |
 
 ## Responsabilitatea feedback-ului
 

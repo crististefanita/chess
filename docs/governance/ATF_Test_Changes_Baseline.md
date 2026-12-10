@@ -39,7 +39,7 @@ flowchart LR
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
 - [test-changes.yaml](../testing/test-changes.yaml)
-- [TestChangePolicyTest.java](../../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java)
+- [TestChangePolicyTest.java](../../atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java)
 
 </details>
 
@@ -75,49 +75,49 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-RO</strong></summary>
+<summary><strong>CHESS-STRICT-J0-RO-373</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGE-J0-20261210-RO
-    base: "dd85fa5d597cca5318a4f47d3bd491cea9c38804"
-    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
-    contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
+  - id: CHESS-STRICT-J0-RO-373
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-WEB-PACKAGE-J0-20261210-EN</strong></summary>
+<summary><strong>CHESS-STRICT-J0-RO-372</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-WEB-PACKAGE-J0-20261210-EN
-    base: "cfacffff8a3f054096dd989d43fefb018ea93692"
-    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
-    test: ro.atf.chess.WebTestPackagesGovernanceTest#ninthWebJavaFileRequiresASeparateOwner
-    contract: "Verifică pragul comun de opt fișiere Java Web, respinge al nouălea și acceptă un pachet propriu pentru studiu."
-    allowDelete: false
+  - id: CHESS-STRICT-J0-RO-372
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY</strong></summary>
+<summary><strong>CHESS-STRICT-J0-RO-371</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-MATCH-STORE-REVIEW-SOURCE-IDENTITY
-    base: "384f3fa7a523be70ec08d02aad54ab3e1b625907"
-    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
-    test: ro.atf.chess.StockfishReviewPersistenceComponentTest#aLegacySaveWithoutAnIdentityCannotLoadOrWriteReviewWork
-    contract: "Păstrează posibilitatea de a relua o partidă veche fără ID și anulează accesul la jurnalul Stockfish înainte de progres, căutare sau tranzacție."
-    allowDelete: false
+  - id: CHESS-STRICT-J0-RO-371
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
 ```
 
 </details>

@@ -23,15 +23,15 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [HardHintAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
-- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
-- [HardHintStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
+- [HardHintAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintAuditedGameTest.java)
+- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
+- [HardHintStudyBenchmarkTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintStudyBenchmarkTest.java)
 
 </details>
 
 - **Captură.** `HardHintAuditedGame` cere decizia Hard efectivă, indiciul public și estimarea afișată înaintea fiecărei mutări, inclusiv în prefix și la mutarea adversarului. Inspectarea repetată reutilizează aceeași recepție.
 - **Oracol.** Stockfish 19 evaluează istoricul complet la H17 și H19, cu replicile adverse libere. Comenzile și răspunsurile UCI brute rămân într-un singur JSONL legat de sursă.
-- **Verdicte.** Integritatea dovezilor și calitatea șahului sunt metode benchmark separate. Un audit valid trebuie să raporteze totuși sugestiile inexacte ca eșec de calitate. [Publicator](../../../atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java)
+- **Verdicte.** Integritatea dovezilor și calitatea șahului sunt metode benchmark separate. Un audit valid trebuie să raporteze totuși sugestiile inexacte ca eșec de calitate. [Publicator](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintStudyBenchmarkTest.java)
 
 ## Captura pereche
 
@@ -41,7 +41,7 @@ flowchart LR
 | Indiciul public | Mutările oferite, continuările și efortul de căutare |
 | Bara de evaluare | Estimarea afișată și culoarea din perspectiva căreia este exprimată |
 
-O mutare legală consumă observația pregătită. O cerere invalidă o lasă disponibilă pentru reîncercare. Dacă jucătorul alege altceva, păstrăm mutarea efectiv jucată. [Testele capturii](../../../atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java)
+O mutare legală consumă observația pregătită. O cerere invalidă o lasă disponibilă pentru reîncercare. Dacă jucătorul alege altceva, păstrăm mutarea efectiv jucată. [Testele capturii](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintAuditedGameTest.java)
 
 <details>
 <summary><strong>Limitele căutării și sursa scorurilor</strong></summary>
@@ -58,7 +58,7 @@ Motorul independent evaluează de două ori istoricul exact la fiecare adâncime
 - Acceptăm comparația dacă adâncimea atinsă, istoricul complet, scorul exact și continuarea legală corespund cererii.
 - Raportăm pierderea ca diferență între scorurile așteptate, considerând diferențele negative zero. [Politica studiului](../../../atf-tests/src/test/resources/hard-hint-study.yaml) stabilește pragul.
 
-[Verificările pentru dovezi străine sau incomplete](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+[Verificările pentru dovezi străine sau incomplete](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
 
 ## Publicarea offline
 
@@ -105,12 +105,12 @@ Păstrează perechea Caro–Kann corectată înainte și după `6.e6` ca martor 
 
 ## Compararea indiciului Caro–Kann corectat
 
-Mențineți istoricul jucat și verificați separat indiciul public, comparația manuală și decizia nativă. O frontieră schimbată recalculează scorurile expuse în modul nou. [Controale de mod, buget și continuitate](../../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java)
+Mențineți istoricul jucat și verificați separat indiciul public, comparația manuală și decizia nativă. O frontieră schimbată recalculează scorurile expuse în modul nou. [Controale de mod, buget și continuitate](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintRecaptureRegressionTest.java)
 
 ## Comparația italiană și istorii tematice noi
 
-Verificați recapturile legale și legate, în ambele culori, prin căutări la rece la același orizont. Păstrați drept controale un sacrificiu corect și o comparație întreruptă. [Componente de recaptură](../../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java)
+Verificați recapturile legale și legate, în ambele culori, prin căutări la rece la același orizont. Păstrați drept controale un sacrificiu corect și o comparație întreruptă. [Componente de recaptură](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenRecaptureTest.java)
 
 ## Refolosirea dovezilor de oracol fără reetichetare
 
-Reutilizați o recepție doar dacă istoricul, rădăcina, adâncimea și identitatea oracolului coincid cu cererea curentă. Păstrați verdictul original și proveniența. Când egalitatea exactă schimbă ordinea, comparați separat indiciul, previzualizarea și decizia de pe tabla manuală. [Validatorul oracolului](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [Controale de egalitate](../../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
+Reutilizați o recepție doar dacă istoricul, rădăcina, adâncimea și identitatea oracolului coincid cu cererea curentă. Păstrați verdictul original și proveniența. Când egalitatea exactă schimbă ordinea, comparați separat indiciul, previzualizarea și decizia de pe tabla manuală. [Validatorul oracolului](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java) · [Controale de egalitate](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPinSupportTest.java)

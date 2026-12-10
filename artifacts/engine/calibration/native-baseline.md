@@ -25,9 +25,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [AiProfileRatingTest](../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java)
-- [AiProfileEvidence](../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java)
-- [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
+- [AiProfileRatingTest](../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRatingTest.java)
+- [AiProfileEvidence](../../../atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidence.java)
+- [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java)
 
 </details>
 

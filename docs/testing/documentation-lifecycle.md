@@ -29,7 +29,7 @@ flowchart LR
 
 - [Guvernanța documentației](../governance/README.md)
 - [Procedura de release](../release/README.md)
-- [Catalogul de rute RAG](../../release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java)
+- [Catalogul de rute RAG](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagRouteCatalog.java)
 
 </details>
 
@@ -45,13 +45,13 @@ flowchart LR
 2. Păstrează criteriile neîndeplinite și acceptarea parțială în feedback. Mută comportamentul confirmat și reutilizabil în ghidul responsabil. Elimină punctele închise și arhivează recepțiile originale.
 3. Pune ID-urile cazurilor, liniile, consumul și verdictele în datele testului responsabil. Leagă cazul executabil din feedback și păstrează procedura reutilizabilă. [Diagnostic Native](native-diagnostics.md)
 
-[FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java) respinge stările explicit închise și listele completate în EN și RO. Păstrează eșecurile deschise, exemplele de cod și linia diagnosticului. Reproduce comportamentul ca să confirmi închiderea.
+[FeedbackLifecycleTest](../../atf-tests/src/test/java/ro/atf/chess/governance/feedback/FeedbackLifecycleTest.java) respinge stările explicit închise și listele completate în EN și RO. Păstrează eșecurile deschise, exemplele de cod și linia diagnosticului. Reproduce comportamentul ca să confirmi închiderea.
 
 ## Autoritatea Hard și RAG
 
-- **Selecția Hard.** Citează prioritățile curente, admiterea componentelor și a transferului, apoi măsurarea Elo pe perechi, înaintea ghidului general. Păstrează selectorul efectiv și paritatea Basic/Advanced. [Feedback Hard](../feedback/hard.md) · [Protocolul măsurării](hard-ab-elo.md) · [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java)
+- **Selecția Hard.** Citează prioritățile curente, admiterea componentelor și a transferului, apoi măsurarea Elo pe perechi, înaintea ghidului general. Păstrează selectorul efectiv și paritatea Basic/Advanced. [Feedback Hard](../feedback/hard.md) · [Protocolul măsurării](hard-ab-elo.md) · [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/ai/HardRagGovernanceTest.java)
 - **Verdicte distincte.** Urmărește separat corectitudinea mutării, economia de căutare, acceptarea liniei de puzzle, transferul independent și Elo măsurat. Raportează `NOT_MEASURED` până când partidele calificate furnizează dovada Elo Native.
-- **EN/RO.** Catalogul comun deține căile, selectorii și identificatorii de verificare în ordine. Ediția deține titlurile și textul localizat. Verificarea perechii compară octeții catalogului și ai retrieverului și include îndrumarea Java și registrul testelor, chiar și pentru o rută consultativă nemapată. [Testele de localizare](../../atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java) · [Testele catalogului](../../atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java)
+- **EN/RO.** Catalogul comun deține căile, selectorii și identificatorii de verificare în ordine. Ediția deține titlurile și textul localizat. Verificarea perechii compară octeții catalogului și ai retrieverului și include îndrumarea Java și registrul testelor, chiar și pentru o rută consultativă nemapată. [Testele de localizare](../../atf-tests/src/test/java/ro/atf/chess/release/rag/RagLocaleGovernanceTest.java) · [Testele catalogului](../../atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java)
 - **Dovezi consultative.** Pilotul LangGraph compară planul JVM exact și recepțiile Surefire originale. Dovezile APK și de platformă au porți de calificare proprii. [Pilotul LangGraph](../../release-tools/README.md#pilotul-langgraph)
 
 ## Stocarea dovezilor și căile arhivate
@@ -64,4 +64,4 @@ Folosiți arhivele locale pentru recuperare și comparație istorică. O sarcin�
 
 ## Limitele verificării
 
-[Guvernanța documentației](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) verifică navigarea și structura proprietarilor; [guvernanța perechii](../../atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java) verifică inventarul EN/RO, structura și destinațiile. Traducerea semantică necesită încă revizie. Componentele trecute nu înseamnă randare Android/Web, calificare APK sau promovarea forței de joc.
+[Guvernanța documentației](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java) verifică navigarea și structura proprietarilor; [guvernanța perechii](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java) verifică inventarul EN/RO, structura și destinațiile. Traducerea semantică necesită încă revizie. Componentele trecute nu înseamnă randare Android/Web, calificare APK sau promovarea forței de joc.

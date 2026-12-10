@@ -49,8 +49,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — rutarea cererilor și validarea</strong></summary>
 
-- [Brokerul Web](src/main/web/stockfish-broker.mjs) · [Politica de analiză](src/main/web/stockfish-analysis.mjs) · [Testele brokerului](tests/stockfish/stockfish-broker.test.mjs) · [Aserțiunile transportului](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
-- [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java) · [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Adaptorul motorului împachetat](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
+- [Brokerul Web](src/main/web/stockfish-broker.mjs) · [Politica de analiză](src/main/web/stockfish-analysis.mjs) · [Testele brokerului](tests/stockfish/stockfish-broker.test.mjs) · [Aserțiunile transportului](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java)
+- [StockfishCoaching](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java) · [StockfishTransport](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Adaptorul motorului împachetat](../android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
 
 </details>
 
@@ -78,7 +78,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — politica adversarului și reproduceri</strong></summary>
 
-- [Repertoriu și tură](../chess-core/src/main/java/ro/atf/chess/ChessMatch.java) · [Referința pentru istoricul exact](../chess-core/src/main/resources/opening-reference.yaml) · [Reproduceri și Elo limitat](../docs/testing/engine/calibration/lite-opponent.md)
+- [Repertoriu și tură](../chess-core/src/main/java/ro/atf/chess/match/ChessMatch.java) · [Referința pentru istoricul exact](../chess-core/src/main/resources/opening-reference.yaml) · [Reproduceri și Elo limitat](../docs/testing/engine/calibration/lite-opponent.md)
 
 </details>
 
@@ -109,7 +109,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — reguli de scor și analiză</strong></summary>
 
-- [Filtrul liniilor de indiciu](../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Convenții de scor și redare](../docs/board/analysis-sources.md#convențiile-scorurilor) · [Analiza unei semimutări](../docs/board/game-review.md#evaluarea-unei-semimutări)
+- [Filtrul liniilor de indiciu](../chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java) · [Convenții de scor și redare](../docs/board/analysis-sources.md#convențiile-scorurilor) · [Analiza unei semimutări](../docs/board/game-review.md#evaluarea-unei-semimutări)
 
 </details>
 
@@ -122,7 +122,7 @@ flowchart LR
 | `stockfish-work` pe Android | Salvează perechea înainte de a publica progresul. La restart reia doar lipsurile. Ramurile păstrează istoricul comun exact. Perechile străine sau corupte se recalculează. O scriere eșuată oprește finalizarea. |
 | Arhivă finală și diagnostic | Păstrează furnizorul inițial al arhivelor Full sau Native până la reanalizarea explicită. Conservă separat UCI de diagnostic, până la 64 de recepții pe Android. |
 
-[Componenta de persistență](../atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java) · [Recuperarea nativă și dovezile calificate](../docs/testing/android/apk-review.md)
+[Componenta de persistență](../atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java) · [Recuperarea nativă și dovezile calificate](../docs/testing/android/apk-review.md)
 
 ## Distribuție
 
@@ -185,7 +185,7 @@ sequenceDiagram
 <details>
 <summary><strong>Referințe — ciclul de viață al procesului și regresia</strong></summary>
 
-- [StockfishTransport.java](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [StockfishProcessBurstTest.java](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java)
+- [StockfishTransport.java](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [StockfishProcessBurstTest.java](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java)
 
 </details>
 
@@ -195,7 +195,7 @@ sequenceDiagram
 | Mat în două și trei mutări | Coada plină, toate cele trei rădăcini MultiPV, adâncimea și distanța cu semn până la mat, plus varianta principală legală completă pentru fiecare poziție. |
 | Închidere cu coada plină | Cititorul se oprește, iar căutarea anulată nu publică niciun indiciu. |
 
-Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java) · [Catalogul de release](../release/README.md)
+Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Catalogul de release](../release/README.md)
 
 ### Proba Stockfish randată
 
@@ -214,6 +214,6 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebStockfishPlaywrightE2e#rea
 
 </details>
 
-În Extent, consultați amprenta SHA-256 a pachetului, revizia sursei și versiunea browserului. Scenariul măsoară 390 × 844 cu text implicit, 360 × 640 la 130% și 740 × 420 la 130%. Verifică eticheta Stockfish 19 Lite și adâncimea în varianta jucabilă, furnizorul exact în analiza completă și mutarea selectată după reîncărcare. [Sursa testului Playwright](../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java)
+În Extent, consultați amprenta SHA-256 a pachetului, revizia sursei și versiunea browserului. Scenariul măsoară 390 × 844 cu text implicit, 360 × 640 la 130% și 740 × 420 la 130%. Verifică eticheta Stockfish 19 Lite și adâncimea în varianta jucabilă, furnizorul exact în analiza completă și mutarea selectată după reîncărcare. [Sursa testului Playwright](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishPlaywrightE2e.java)
 
 Proba Node separată exercită WASM-ul fixat din pachet. [Verificări de pachete Node.js](tests/README.md#execuție-locală) · [Acceptanța Android semnată](../docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei)

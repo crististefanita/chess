@@ -8,8 +8,8 @@ Nucleul `HardCandidateSearch` este un experiment explicit, separat de algoritmul
 |---|---|
 | [Politica masterului](../../chess-core/src/main/resources/hard-master.yaml) | Reper experimental, bugete distincte pentru nucleu și certificat |
 | [Politica următorului candidat](../../chess-core/src/main/resources/hard-next.yaml) | Parametri și mecanisme versionate, numai pentru comparații explicite |
-| [Căutarea](../../chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java) | Alpha-beta iterativ, PVS opțional, quiescence și limite de rezultat |
-| [Adaptorul](../../chess-core/src/main/java/ro/atf/chess/HardMaster.java) | Context, rezultat executabil și taxarea integrală a calculului |
+| [Căutarea](../../chess-core/src/main/java/ro/atf/chess/engine/hard/HardCandidateSearch.java) | Alpha-beta iterativ, PVS opțional, quiescence și limite de rezultat |
+| [Adaptorul](../../chess-core/src/main/java/ro/atf/chess/engine/hard/HardMaster.java) | Context, rezultat executabil și taxarea integrală a calculului |
 
 Integrarea păstrează API-urile `start(setup, openingChoice)` și `openingChoice()`, checkpointul `5|`, ramificarea istoricului și repertoriul public. A reutilizează calculul ordinii capturilor din `TacticalAnalysis`. Presetul A nu înlocuiește evaluarea sau bonusurile native.
 
@@ -45,15 +45,15 @@ Pentru transfer tactic, folosiți ambele culori și poziții din familii indepen
 
 ## Confirmare reproductibilă
 
-[Harnessul de confirmare](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java) fixează starturi din mai multe familii de deschideri și le joacă în ambele culori. Planul înregistrează plafonul de joc și amprentează clasele compilate, resursele, runnerul, statistica și excluderile.
+[Harnessul de confirmare](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationLeague.java) fixează starturi din mai multe familii de deschideri și le joacă în ambele culori. Planul înregistrează plafonul de joc și amprentează clasele compilate, resursele, runnerul, statistica și excluderile.
 
-[Fazele studiului](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java), activate explicit, sunt:
+[Fazele studiului](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationStudyTest.java), activate explicit, sunt:
 
 1. `freeze` fixează corpusul, identitățile și excluderile copiate înaintea primei partide a motoarelor. Fazele ulterioare resping datele de intrare schimbate.
 2. `run` înregistrează o singură dată fiecare acțiune observată efectiv, inclusiv scorul `EXACT` al orizontului încheiat, PV și costul total al nucleului/certificatului. Acțiunile din carte sunt declarate separat; lipsa unui rezultat executabil rămâne explicit indisponibilă.
 3. `replay` folosește snapshotul compilat înghețat pentru a reconstrui istoriile legale, PV, costurile și fiecare pereche de culori, înainte de a calcula victorii/remize/înfrângeri/neterminate, ΔElo, intervalul de 95% prin gruparea familiilor și sensibilitatea la partidele neterminate.
 
-Cele [șapte componente de acoperire](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java) resping perechile lipsă/străine/duplicate, registrele trunchiate sau modificate, bugetele schimbate, corpusul/excluderile substituite și bytecode-ul modificat al harnessului real. Verifică și noutatea deterministă și SAN.
+Cele [șapte componente de acoperire](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java) resping perechile lipsă/străine/duplicate, registrele trunchiate sau modificate, bugetele schimbate, corpusul/excluderile substituite și bytecode-ul modificat al harnessului real. Verifică și noutatea deterministă și SAN.
 
 Publicați efectul măsurat după ce ambele faze trec fără decizii indisponibile. Raportați intervalul pe familii și sensibilitatea la partidele neterminate, în special când eșantionul conține puține familii independente.
 

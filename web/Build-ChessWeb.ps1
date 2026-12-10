@@ -16,7 +16,7 @@ if ($relative -ne '..' -and !$relative.StartsWith($parent) -and ![IO.Path]::IsPa
 }
 
 $run = Join-Path $root ('chess-web-' + [guid]::NewGuid().ToString('N'))
-$generatedPackage = Join-Path $run 'generated/ro/atf/chess'
+$generatedPackage = Join-Path $run 'generated/ro/atf/chess/resources'
 $classes = Join-Path $run 'classes'
 $compiled = Join-Path $run 'compiled'
 $site = Join-Path $run 'site'
@@ -39,12 +39,12 @@ $log = Join-Path $run 'generate-resources.log'
 & java "-Djava.io.tmpdir=$run" -cp $classpath $generator (Join-Path $core 'resources') $generatedPackage *> $log
 if ($LASTEXITCODE -ne 0) { throw "Could not generate the portable chess data. See $log" }
 
-$coreLoader = Join-Path $core 'java/ro/atf/chess/ChessResourceLoader.java'
+$coreLoader = Join-Path $core 'java/ro/atf/chess/resources/ChessResourceLoader.java'
 $sources = @(Get-ChildItem -LiteralPath (Join-Path $core 'java') -Recurse -File -Filter '*.java' |
     Where-Object FullName -ne $coreLoader | Sort-Object FullName | ForEach-Object FullName)
 $sources += @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src/main/java'), $generatedPackage -Recurse -File -Filter '*.java' |
     Sort-Object FullName | ForEach-Object FullName)
-$sources += Join-Path $project 'atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java'
+$sources += Join-Path $project 'atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParity.java'
 
 # SnakeYAML runs on the build JVM. Keep it outside the classpath that TeaVM translates.
 $webClasspath = ($classpath.Split([IO.Path]::PathSeparator) |

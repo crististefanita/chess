@@ -11,7 +11,7 @@ import java.util.stream.IntStream;
 import org.w3c.dom.Element;
 
 final class TestChangeReceipt {
-    private static final String SUITE = "ro.atf.chess.TestChangeReview";
+    private static final String SUITE = "ro.atf.chess.release.changes.TestChangeReview";
     private static final String CASE = "verifiesReviewedChanges(Checks)";
 
     private TestChangeReceipt() { }

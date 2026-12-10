@@ -4289,3 +4289,2987 @@ testChanges:
     test: ro.atf.chess.MatchStoreRecoveryTest#aRejectedArchiveRepairPreservesAllResultsForRetry
     contract: "Exclude cheile din afara arhivei și ID-urile invalide la refacerea ordinii, păstrează datele la un refuz și salvează ordinea refăcută odată cu următorul rezultat."
     allowDelete: false
+
+  - id: CHESS-STRICT-J0-RO-001
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/source/AndroidAdapterApiTest.java
+    test: ro.atf.chess.governance.source.AndroidAdapterApiTest#nativeSourcesUseTheApi28CompatibleCollector
+    contract: "Verifică compatibilitatea API a adaptorului Android reorganizat. Gradle compilează și instrumentarea păstrată."
+    allowDelete: false
+
+  - id: CHESS-STRICT-J0-RO-002
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: android/app/src/androidTest/java/ro/atf/chess/android/ReviewParityProbe.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/source/AndroidAdapterApiTest.java
+    test: ro.atf.chess.governance.source.AndroidAdapterApiTest#nativeSourcesUseTheApi28CompatibleCollector
+    contract: "Verifică compatibilitatea API a adaptorului Android reorganizat. Gradle compilează și instrumentarea păstrată."
+    allowDelete: false
+
+  - id: CHESS-STRICT-J0-RO-003
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/coverage/MatchStoreCoverageGovernanceTest.java
+    test: ro.atf.chess.governance.coverage.MatchStoreCoverageGovernanceTest#checkedInProfileKeepsThePersistenceMeasureOptInAndOwned
+    contract: "Verifică dacă selectorul JaCoCo ajunge la MatchStore după mutare și păstrează pragul de acoperire."
+    allowDelete: false
+
+  - id: CHESS-STRICT-J0-RO-004
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-005
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiAnchorEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-006
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservation.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-007
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-008
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-009
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiLeague.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-010
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-011
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiLeagueComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-012
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiOpeningRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-013
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-014
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-015
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-016
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-017
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AiQualityGuideGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-018
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AnalysisCaptureParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-019
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AnalysisLineTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-020
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-021
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-022
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationPolicy.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-023
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-024
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidAdapterApiTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-025
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-026
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-027
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-028
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-029
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-030
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-031
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-032
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidSourceReplayReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-033
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-034
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-035
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-036
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-037
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AppLanguagePreferenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-038
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-039
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-040
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-041
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-042
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/BoardSizingGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-043
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CalibrationSampleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-044
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-045
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/Checks.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/audit/AuditBoundaryGovernanceTest.java
+    test: ro.atf.chess.governance.audit.AuditBoundaryGovernanceTest#replacementProofCanUseAPublicAuditConsumer
+    contract: "Execută API-ul comun Extent printr-un test real de componentă după eliminarea aliasului anterior."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-046
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-047
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessDocumentationOwners.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-048
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessGameBotSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-049
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessGameSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-050
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessMatchTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-051
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessPublicationRoutes.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-052
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-053
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-054
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveContinuationPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-055
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-056
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-057
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-058
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebBotPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-059
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-060
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebLedgerPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-061
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-062
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-063
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-064
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-065
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-066
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-067
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebOptionsMenuTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-068
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-069
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-070
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-071
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-072
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-073
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewFocusPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-074
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-075
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-076
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-077
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebRulesComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-078
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-079
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-080
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-081
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-082
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-083
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-084
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingLineEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-085
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-086
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-087
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-088
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-089
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-090
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-091
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-092
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-093
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-094
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-095
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/audit/AuditBoundaryGovernanceTest.java
+    test: ro.atf.chess.governance.audit.AuditBoundaryGovernanceTest#replacementProofCanUseAPublicAuditConsumer
+    contract: "Execută API-ul comun Extent printr-un test real de componentă după eliminarea aliasului anterior."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-096
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-097
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-098
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycle.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-099
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-100
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-101
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-102
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-103
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FramebufferProjectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-104
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-105
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-106
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-107
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-108
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-109
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGraphFixture.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-110
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-111
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-112
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-113
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-114
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-115
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-116
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-117
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GameReviewTimelineTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-118
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GeometryRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-119
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/GitTestChangesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-120
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/Hard078ContinuationStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-121
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-122
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-123
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAuditedGame.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-124
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-125
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateCheckExtensionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-126
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateCutoffOrderingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-127
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateMoveHintTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-128
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidatePinnedAttackerTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-129
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidatePinnedQueenBatteryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-130
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidatePvsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-131
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateQuietCheckTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-132
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateQuietQueenPinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-133
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateRootPvTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-134
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateSearchTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-135
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardCandidateTwoQuietChecksTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-136
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+    test: ro.atf.chess.engine.hard.confirmation.HardConfirmationCoverageTest#runnerIdentityBindsActualReaderAndStatisticsButNotIndependentTests
+    contract: "Verifică legarea amprentei dovezilor de clasele de rulare și de statistică din pachetele noi."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-137
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+    test: ro.atf.chess.engine.hard.confirmation.HardConfirmationCoverageTest#runnerIdentityBindsActualReaderAndStatisticsButNotIndependentTests
+    contract: "Verifică legarea amprentei dovezilor de clasele de rulare și de statistică din pachetele noi."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-138
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+    test: ro.atf.chess.engine.hard.confirmation.HardConfirmationCoverageTest#runnerIdentityBindsActualReaderAndStatisticsButNotIndependentTests
+    contract: "Verifică legarea amprentei dovezilor de clasele de rulare și de statistică din pachetele noi."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-139
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardContinuationWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-140
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDefeatBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-141
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDefeatWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-142
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-143
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGame.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-144
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-145
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-146
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardKingPressurePinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-147
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLateContinuationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-148
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLateContinuationWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-149
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLeagueAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-150
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-151
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-152
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-153
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardLearningWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-154
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterCertificateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-155
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-156
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterObservedDecisionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-157
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterPublicationStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-158
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMasterRemoteCompatibilityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-159
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMoveAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-160
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-161
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardNextPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-162
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardPinnedQueenPatternTransferTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-163
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-164
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-165
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQueenPinFrontierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-166
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-167
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuestAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-168
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-169
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-170
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardQuietTacticsPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-171
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-172
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintArrowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-173
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintAuditPolicy.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-174
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintAuditSession.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-175
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-176
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-177
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintComparisonTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-178
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-179
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-180
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-181
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-182
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-183
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-184
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-185
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintReplayPresentationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-186
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-187
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-188
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/KingsIndianHintBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-189
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/KingsIndianWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-190
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningArchiveBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-191
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-192
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-193
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningGameCollector.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-194
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-195
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-196
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningReviewAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-197
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LearningReviewCollector.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-198
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LegalityReferencePosition.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-199
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LegalityReferenceRules.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-200
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteCalibrationPolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-201
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-202
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-203
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-204
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-205
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchActionsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-206
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAiBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-207
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAiGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-208
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisCacheComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-209
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-210
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchArchiveTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-211
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchCapturesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-212
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchControlsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-213
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchEvaluationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-214
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-215
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchHistorySelectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-216
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerPreferencesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-217
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-218
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchLedgerTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-219
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchListEntryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-220
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-221
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchMaterialTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-222
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSeatParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-223
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSetupTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-224
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchSlotsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-225
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-226
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-227
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-228
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-229
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MatchViewportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-230
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MateExplanationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-231
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MateInThreeCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-232
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MateInTwoCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-233
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MaterialAlternativeAcceptanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-234
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MaterialRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-235
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/MemoryPreferences.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-236
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-237
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollector.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-238
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollectorTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-239
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-240
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-241
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-242
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-243
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-244
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-245
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-246
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-247
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-248
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardPairedExchangeTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-249
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-250
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-251
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-252
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeMateAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-253
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-254
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-255
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeModelAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-256
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-257
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeOpeningReceipt.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-258
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-259
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NativeUnpinnedOrderingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-260
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NavigationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-261
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NimzoHintBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-262
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-263
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/NimzoWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-264
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpenReplayRotationReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-265
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-266
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningLessonTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-267
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningNavigationLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-268
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-269
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningReferenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-270
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningTheoryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-271
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-272
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verifică rutarea surselor și a dovezilor către responsabilitățile actuale ale release-ului."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-273
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PairedElo.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-274
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+    test: ro.atf.chess.calibration.CalibrationSampleTest#replaysPairedGamesWithTheirOwnAnchorAndCountsUnfinishedSeparately
+    contract: "Rejoacă partidele pereche prin aceleași verificări de legalitate și estimare în pachetele de calibrare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-275
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnBlockadeTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-276
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-277
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnRaceEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-278
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-279
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-280
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PlayerProfileTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-281
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PortableSha256Test.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-282
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-283
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ProjectRoot.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-284
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-285
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PublishedReleaseArchiveTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-286
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-287
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-288
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-289
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-290
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QueenReplyWitnesses.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-291
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-292
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestDangerTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-293
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestDefenseStudyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-294
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-295
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestPayoffTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-296
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-297
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-298
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestRewardsTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-299
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestStepTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-300
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-301
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-302
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-303
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-304
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RayOccupancyComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-305
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-306
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verifică rutarea surselor și a dovezilor către responsabilitățile actuale ale release-ului."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-307
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verifică rutarea surselor și a dovezilor către responsabilitățile actuale ale release-ului."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-308
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragReportsCoverageForEveryPathInAMixedDiff
+    contract: "Verifică rutarea surselor și a dovezilor către responsabilitățile actuale ale release-ului."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-309
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReplayBoardLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-310
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReplayCheckpointTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+    test: ro.atf.chess.match.storage.MatchStoreRecoveryTest#reopensPortableArchivesWhenTheIndexIsMissingOrDamaged
+    contract: "Verifică recuperarea ordinii și portabilitatea după mutarea pachetului de stocare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-311
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewControlsLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-312
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-313
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewJournalComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-314
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ReviewProgressWebComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-315
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RookEndgameHistoryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-316
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+    test: ro.atf.chess.engine.hard.HardCandidateSearchTest#fixedDepthMatchesIndependentExhaustiveMinimaxIncludingSpecialMoves
+    contract: "Execută oracolul independent de căutare pentru regulile și motorul mutate."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-317
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-318
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-319
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchContinuationBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-320
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-321
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchReviewClassificationBenchmarkTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-322
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ScotchWitnessTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-323
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-324
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-325
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-326
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/SignedSourceReplayReceiptTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-327
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-328
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-329
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-330
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-331
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-332
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-333
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+    test: ro.atf.chess.review.GameReviewSessionTest#archivedExplanationResumesTheExactBranchAndReturnsToTheOriginalMove
+    contract: "Verifică restaurarea exactă în Game Review și revenirea la mutarea înregistrată."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-334
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-335
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-336
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StockfishUci.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-337
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StudyFen.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-338
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/StudyFenContractTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-339
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-340
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TacticalAnalysisTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-341
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-342
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TacticsCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-343
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-344
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TeaVmPortabilityGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-345
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangePolicy.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-346
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-347
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeProof.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-348
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeProofTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-349
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TestChangeReview.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-350
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-351
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-352
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-353
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/UiChromeParityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-354
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-355
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/VirtualLegalityComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-356
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebEvidencePublication.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-357
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-358
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebPublicationRequestTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-359
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-360
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-361
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-362
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/WebUiParityGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-363
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-364
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-365
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-366
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-367
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-368
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-369
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-370
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-371
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-372
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
+    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
+    allowDelete: true
+
+  - id: CHESS-STRICT-J0-RO-373
+    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
+    from: atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
+    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+    allowDelete: false

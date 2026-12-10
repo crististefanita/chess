@@ -27,13 +27,15 @@ flowchart LR
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
 - [library-provenance.json](library-provenance.json)
-- [SharedGovernanceAdoptionTest.java](../atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java)
+- [SharedGovernanceAdoptionTest.java](../atf-tests/src/test/java/ro/atf/chess/governance/source/SharedGovernanceAdoptionTest.java)
+- [PackageCohesionGovernanceTest.java](../atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java)
 
 </details>
 
 | Mecanism | API comun | Responsabilitate locală |
 |---|---|---|
 | Inventar și sintaxă Java | `SourceInventory`, `JavaSourceContext`, `JavaSourceFacts` | Module obligatorii, importuri interzise și politica Android API 26. |
+| Coeziunea pachetelor | `PackageCohesionRules` | Opt fișiere Java pe pachet și set de surse, cu declarații și directoare conforme. |
 | Markdown și diagrame | `MarkdownSource`, `MermaidGraph`, `MarkdownChecks`, `LegendBodyRules` | Tipuri acceptate, relații LR, rezumate localizate și legende stricte cu marcatori și limite opționale de lizibilitate pentru tabele. |
 | Linkuri și fapte Maven | `MarkdownLinkSyntax`, `MarkdownAnchorIndex`, `MavenProject` | Rute obligatorii, graful modulelor și interogări restrânse ale declarațiilor de surse. |
 | Documente și rapoarte XML | `XmlDocuments`, `NativeXmlReports` | Schema recepțiilor Chess, identitatea sursei/rulării și reconcilierea Extent. |
@@ -58,7 +60,7 @@ Folosiți un JDK 21 complet, Maven și un director temporar extern deținut. Rez
 ```powershell
 $workRoot = Join-Path (Split-Path (Get-Location).Path -Parent) ('chess-verification-' + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $workRoot | Out-Null
-mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,MarkdownDiagramGovernanceTest,DiagramLegendContractTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
+mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PackageCohesionGovernanceTest,PlatformLibraryProvenanceTest,SourceBoundaryGovernanceTest,ReleaseModuleLayoutTest,MarkdownDiagramGovernanceTest,DiagramLegendContractTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$workRoot/governance-report.html"
 ```
 
 </details>
@@ -72,10 +74,10 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,Platform
 
 Adoptarea păstrează patru diferențe Java localizate preexistente; adaptoarele comune noi sunt identice în ambele ediții.
 
-- [Roluri și fixture-uri de documentație localizate](../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java).
-- [Fixture-uri pentru documentația release-ului](../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java).
-- [Fixture-uri ale aprobărilor localizate](../atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java).
-- [Ghidaj RAG tradus](../release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java).
+- [Roluri și fixture-uri de documentație localizate](../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java).
+- [Fixture-uri pentru documentația release-ului](../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java).
+- [Fixture-uri ale aprobărilor localizate](../atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java).
+- [Ghidaj RAG tradus](../release-tools/src/main/java/ro/atf/chess/release/rag/RagEditionText.java).
 
 </details>
 

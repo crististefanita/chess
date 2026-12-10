@@ -108,7 +108,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — validare, stocare și reluare</strong></summary>
 
-- [Controlerul arhivei în browser](src/main/web/game-review.mjs) · [Validarea raportului și a marcajului](src/main/java/ro/atf/chess/WebGameReview.java) · [Datele intrării arhivate](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Controlerul arhivei în browser](src/main/web/game-review.mjs) · [Validarea raportului și a marcajului](src/main/java/ro/atf/chess/WebGameReview.java) · [Datele intrării arhivate](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java)
 - [Jurnalul exact](src/main/web/stockfish-journal.mjs) · [Testele de reluare a jurnalului](tests/review/review-progress.test.mjs) · [Probe de componentă](../docs/testing/README.md#reluarea-game-review-pe-android-și-web)
 
 </details>
@@ -152,8 +152,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — verificările continuării</strong></summary>
 
-- [Verificarea reviziei în worker](src/main/java/ro/atf/chess/WebGameReview.java) · [Regulile comune de continuare](../chess-core/src/main/java/ro/atf/chess/MatchLedger.java)
-- [Contractul de componentă](../atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java) · [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
+- [Verificarea reviziei în worker](src/main/java/ro/atf/chess/WebGameReview.java) · [Regulile comune de continuare](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchLedger.java)
+- [Contractul de componentă](../atf-tests/src/test/java/ro/atf/chess/review/ArchivedReviewContinuationTest.java) · [Probe de componentă și sanity](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
 </details>
 
@@ -199,7 +199,7 @@ flowchart LR
 <summary><strong>Referințe — runtime și publicatoarele Extent</strong></summary>
 
 - [game-review.mjs](src/main/web/game-review.mjs) · [study-quests.mjs](src/main/web/study-quests.mjs) · [browser-game-review.mjs](tests/publication/browser-game-review.mjs)
-- [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java) · [ChessWebReviewAccessibilityPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java)
+- [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewGraphPublication.java) · [ChessWebReviewAccessibilityPublication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewAccessibilityPublication.java)
 
 </details>
 
@@ -231,8 +231,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — geometria comună și aserțiunile din browser</strong></summary>
 
-- [Review workspace](src/main/web/review-workspace.mjs) · [Review controller](src/main/web/game-review.mjs) · [GameReviewGraphLayout.java](../chess-core/src/main/java/ro/atf/chess/GameReviewGraphLayout.java)
-- [GameReviewGraphParityTest](../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java) · [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java)
+- [Review workspace](src/main/web/review-workspace.mjs) · [Review controller](src/main/web/game-review.mjs) · [GameReviewGraphLayout.java](../chess-core/src/main/java/ro/atf/chess/review/layout/GameReviewGraphLayout.java)
+- [GameReviewGraphParityTest](../atf-tests/src/test/java/ro/atf/chess/review/GameReviewGraphParityTest.java) · [ChessWebReviewGraphPublication](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewGraphPublication.java)
 
 </details>
 
@@ -243,7 +243,7 @@ Fixture-ul de 185 de semimutări verifică marginea stângă, mijlocul, semimuta
 
 ```powershell
 $fixture = Join-Path $workRoot 'review-graph.json'
-java -cp $cp ro.atf.chess.GameReviewGraphFixture $fixture
+java -cp $cp ro.atf.chess.review.GameReviewGraphFixture $fixture
 node ./web/tests/publication/browser-game-review.mjs $site $fixture $evidence $edge
 $receipt = Join-Path $evidence 'result.json'
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebReviewGraphPublication' "-Dchess.web.bundle=$site" "-Dchess.web.graph.fixture=$fixture" "-Dchess.web.graph.receipt=$receipt"
@@ -281,7 +281,7 @@ flowchart LR
 <summary><strong>Referințe — politica de focus, anunțurile și probele</strong></summary>
 
 - [Coordonatorul analizei](src/main/web/game-review.mjs) · [Candidații pentru focus](src/main/web/review-focus.mjs) · [Rutarea anunțurilor](src/main/web/review-announcement.mjs)
-- [Testele tastaturii și focusului](tests/review/accessibility/review-focus.test.mjs) · [ChessWebReviewAccessibilityTest](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java)
+- [Testele tastaturii și focusului](tests/review/accessibility/review-focus.test.mjs) · [ChessWebReviewAccessibilityTest](../atf-tests/src/test/java/ro/atf/chess/web/review/ChessWebReviewAccessibilityTest.java)
 
 </details>
 
@@ -317,8 +317,8 @@ Alege proba după observația necesară.
 
 | Dovadă | Ce observă |
 | --- | --- |
-| Componente Node | Textele EN/RO și rutarea anunțurilor, inclusiv revenirea la mesajul de stare. [Contractul tastaturii](#tastatura-în-analiza-partidei) · [Publicatorul de componente](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java) |
-| Arborele de accesibilitate Edge | Cursorul păstrează același nod în focus și expune valoarea confirmată după Stânga și Dreapta. Rândul selectat și revenirea la **De ce?** păstrează focusul, iar schimbările de focus și de valoare evită un mesaj de stare duplicat. [Admiterea în Extent](../atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java) |
+| Componente Node | Textele EN/RO și rutarea anunțurilor, inclusiv revenirea la mesajul de stare. [Contractul tastaturii](#tastatura-în-analiza-partidei) · [Publicatorul de componente](../atf-tests/src/test/java/ro/atf/chess/web/review/ChessWebReviewAccessibilityTest.java) |
+| Arborele de accesibilitate Edge | Cursorul păstrează același nod în focus și expune valoarea confirmată după Stânga și Dreapta. Rândul selectat și revenirea la **De ce?** păstrează focusul, iar schimbările de focus și de valoare evită un mesaj de stare duplicat. [Admiterea în Extent](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewAccessibilityPublication.java) |
 | Cititor și sinteză vocală | Într-o probă separată, consemnează cititorul, limba și mesajele trimise sintetizatorului. [Proba Android TalkBack](../docs/testing/android/sanity.md#proba-talkback) |
 
 Pentru recepția destinației publice, folosește `-Dchess.web.accessibility.public=true`. Proba Edge reutilizează fixture-ul de tastatură.

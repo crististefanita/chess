@@ -28,8 +28,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — Puzzle și dovadă</strong></summary>
 
-- [Studiul soluțiilor Hard](../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
-- [Dovada împotriva apărărilor de mat](../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Studiul soluțiilor Hard](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardPuzzleStudyBenchmarkTest.java)
+- [Dovada împotriva apărărilor de mat](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java)
 
 </details>
 
@@ -47,7 +47,7 @@ Pornim de la o partidă încheiată și istoricul original pentru a găsi prima 
 
 ## Verificarea limitată a replicii damei
 
-Verificarea replicii damei arată dacă o linie promițătoare rezistă la o replică liberă. [Testul de componentă](../../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) include alternative mai slabe, politici invalide și context schimbat. Indexul de dovezi păstrează verdictul studiului original.
+Verificarea replicii damei arată dacă o linie promițătoare rezistă la o replică liberă. [Testul de componentă](../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) include alternative mai slabe, politici invalide și context schimbat. Indexul de dovezi păstrează verdictul studiului original.
 
 ## Dovezi și studiul următor
 

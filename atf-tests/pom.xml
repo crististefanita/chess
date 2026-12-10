@@ -113,7 +113,7 @@
                                     <propertyName>chess.coverage.agent</propertyName>
                                     <destFile>${chess.coverage.data}</destFile>
                                     <append>false</append>
-                                    <includes><include>ro.atf.chess.${chess.coverage.subject}</include></includes>
+                                    <includes><include>ro.atf.chess.*.${chess.coverage.subject}</include></includes>
                                 </configuration>
                             </execution>
                             <execution>
@@ -122,7 +122,7 @@
                                 <configuration>
                                     <dataFile>${chess.coverage.data}</dataFile>
                                     <outputDirectory>${chess.coverage.report}</outputDirectory>
-                                    <includes><include>ro/atf/chess/${chess.coverage.subject}.class</include></includes>
+                                    <includes><include>ro/atf/chess/**/${chess.coverage.subject}.class</include></includes>
                                 </configuration>
                             </execution>
                             <execution>
@@ -130,7 +130,7 @@
                                 <goals><goal>check</goal></goals>
                                 <configuration>
                                     <dataFile>${chess.coverage.data}</dataFile>
-                                    <includes><include>ro/atf/chess/MatchStore.class</include></includes>
+                                    <includes><include>ro/atf/chess/match/storage/MatchStore.class</include></includes>
                                     <haltOnFailure>true</haltOnFailure>
                                     <rules>
                                         <rule>

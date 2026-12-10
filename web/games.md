@@ -155,7 +155,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — stocare și afișare</strong></summary>
 
-- [Stocarea comună](../chess-core/src/main/java/ro/atf/chess/MatchStore.java) · [Matricea APK–Web](parity.md#contracte-și-probe)
+- [Stocarea comună](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) · [Matricea APK–Web](parity.md#contracte-și-probe)
 - [Probe de componentă și publicare](../docs/testing/README.md#partide-salvate-arhivă-și-continuare)
 
 </details>
@@ -181,7 +181,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — regăsire și continuare</strong></summary>
 
-- [Proiecția sloturilor](../atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java) · [Continuarea dintr-un raport salvat](game-review.md#continuarea-din-analiza-partidei)
+- [Proiecția sloturilor](../atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchListsProjectionTest.java) · [Continuarea dintr-un raport salvat](game-review.md#continuarea-din-analiza-partidei)
 
 </details>
 

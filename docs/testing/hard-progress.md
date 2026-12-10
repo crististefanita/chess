@@ -30,9 +30,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java)
-- [HardConfirmationCoverageTest](../../atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java)
-- [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java)
+- [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/governance/ai/HardDocumentationTest.java)
+- [HardConfirmationCoverageTest](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java)
+- [HardRagGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/ai/HardRagGovernanceTest.java)
 
 </details>
 

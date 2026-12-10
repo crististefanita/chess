@@ -40,8 +40,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [NativeHardFilePinTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java)
-- [NativeHardQueenFileTest.java](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
+- [NativeHardFilePinTest.java](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardFilePinTest.java)
+- [NativeHardQueenFileTest.java](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java)
 
 </details>
 
@@ -51,7 +51,7 @@ La H5, folosiți replica memorată pentru a ordona primele două niveluri după 
 
 Numărați o rădăcină doar după ce căutarea întoarce un scor sau o limită validă. Raportați pentru fiecare orizont totalul rădăcinilor legale și comparațiile încheiate. Tăierea produce o limită tipizată. La întrerupere, rămâne ultimul rezultat eligibil după regula de stabilitate existentă.
 
-Calificați separat căutarea fixă și cea adaptivă, cu aceeași capacitate de cache. Verificați ambele culori, familii independente, controalele pentru turn și WDL la rece pentru alegerile schimbate. [Verificare executabilă](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+Calificați separat căutarea fixă și cea adaptivă, cu aceeași capacitate de cache. Verificați ambele culori, familii independente, controalele pentru turn și WDL la rece pentru alegerile schimbate. [Verificare executabilă](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
 
 Când extindeți ordonarea dincolo de predicatul legării, comparați costul aceluiași orizont înainte de a număra rădăcinile câștigate. Testați separat ordinea replicilor, ordinea rădăcinilor și rezerva de buget. Mutarea preferată oferă o informație de ordonare. Căutarea trebuie să dovedească scorul sau limita în fereastra curentă. [Selecția mutărilor în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
 
@@ -87,22 +87,22 @@ Stabiliți orizontul nominal înainte de a schimba evaluarea frunzei. Comparați
 | O captură încheie linia vizibilă | Rejucați replicile legale relevante. Comparați valoarea statică și o recaptură țintită, taxată la aceeași frontieră. |
 | Rădăcina preferată se schimbă | Verificați fiecare nouă mutare aleasă cu Stockfish la H17/H19. Păstrați ambele culori, familiile independente, martorii de turn și paritatea Advanced. |
 
-Legați FEN-ul, prefixul legal, tipul limitei și identitatea oracolului de [martorul de componentă](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java). Dovada recapturii rămâne separată de varianta nominală. [Căutarea și liniștirea în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+Legați FEN-ul, prefixul legal, tipul limitei și identitatea oracolului de [martorul de componentă](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java). Dovada recapturii rămâne separată de varianta nominală. [Căutarea și liniștirea în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
 
 Compară garda în interiorul fiecărui buget și bugetele în interiorul fiecărei revizii. Pentru mutări impuse la rădăcină, cu scor exact în aceeași poziție, notează `E = V + R/2` în miimi. Calculează separat `Δgardă = E(live) − E(reper)` și `Δbuget = E(adaptiv) − E(fix)` la H17 și H19. Schimbarea unei replici ulterioare sub aceeași mutare publicată nu este suficientă pentru a trece poarta pe poziții.
 
-Pentru două replici din același nod, compară scorurile exacte la H5 în fereastră completă și exprimă frunza din perspectiva apărătorului. Când rândul trece la cealaltă culoare, folosește `1000 − E` pentru WDL și schimbă semnul centipawnilor. Căutarea nouă din frunză poate descoperi un orizont mai scurt sau altă continuare. Rezultatul replicii impuse în nodul părinte este comparația de referință pentru ordonare. [Componenta H5](../../atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java)
+Pentru două replici din același nod, compară scorurile exacte la H5 în fereastră completă și exprimă frunza din perspectiva apărătorului. Când rândul trece la cealaltă culoare, folosește `1000 − E` pentru WDL și schimbă semnul centipawnilor. Căutarea nouă din frunză poate descoperi un orizont mai scurt sau altă continuare. Rezultatul replicii impuse în nodul părinte este comparația de referință pentru ordonare. [Componenta H5](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardHorizonReplyTest.java)
 
 ## Dovezi executabile
 
 | Ce se verifică | Responsabil |
 |---|---|
-| Istoricul jucat, oracolul original la rece și contraexemplul de legalitate | [Componenta martorilor din partide noi](../../atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java) |
-| Activarea legării, recapturile legale și dovezile la buget fix | [Componenta legării pe coloană](../../atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java) |
-| Cheia recapturii, vizita taxată și scorurile la orizont comun | [Componenta căutării cu legare de damă](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java) |
-| Intrările portabile, acoperirea incompletă a oracolului și apărările la frontieră | [Componenta diagnosticelor Native](../../atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java) |
-| Ramurile de recaptură, criteriul de la rădăcină și contraexemplele în ambele culori | [Martorul frontierei schimbului](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) |
-| Activări noi ale gărzii, WDL în ambele culori, efectul bugetului și martorii de turn | [Componenta de transfer a recapturii](../../atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java) |
+| Istoricul jucat, oracolul original la rece și contraexemplul de legalitate | [Componenta martorilor din partide noi](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/NativeHardLiveGameTest.java) |
+| Activarea legării, recapturile legale și dovezile la buget fix | [Componenta legării pe coloană](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardFilePinTest.java) |
+| Cheia recapturii, vizita taxată și scorurile la orizont comun | [Componenta căutării cu legare de damă](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java) |
+| Intrările portabile, acoperirea incompletă a oracolului și apărările la frontieră | [Componenta diagnosticelor Native](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/NativeHardDiagnosticTest.java) |
+| Ramurile de recaptură, criteriul de la rădăcină și contraexemplele în ambele culori | [Martorul frontierei schimbului](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java) |
+| Activări noi ale gărzii, WDL în ambele culori, efectul bugetului și martorii de turn | [Componenta de transfer a recapturii](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardRecaptureTransferTest.java) |
 | Poziția candidatului, comenzile și rezultatul exact reprodus | [Ciclul documentației](documentation-lifecycle.md) |
 
 Folosiți selectorul componentei pentru un raport Extent auditabil. Benchmarkul opțional raportează fiecare ID și observație pe baza intrărilor executabile. Păstrați cel mai mic istoric reproductibil și recepția originală lângă testul responsabil. Fișele individuale rămân în datele testelor.

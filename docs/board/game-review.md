@@ -6,7 +6,7 @@
 
 Analiza partidei agregă comparații complete Stockfish Lite pe Web și Android. Arhivele vechi păstrează sursa. Referințele deschiderilor și delta statică a redării au proveniență separată: [harta surselor](analysis-sources.md) · [Analize salvate și jurnale](../../web/stockfish.md#analize-salvate).
 
-- **Domeniu.** `GameReview` calculează categoriile, precizia și variantele jucate și recomandate pentru redare. Elo cere o partidă încheiată eligibilă. [Calculul](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- **Domeniu.** `GameReview` calculează categoriile, precizia și variantele jucate și recomandate pentru redare. Elo cere o partidă încheiată eligibilă. [Calculul](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 - **Probe.** `GameReviewTest` verifică formulele, `GameReviewTimelineTest` verifică legalitatea redării, iar `GameReviewGraphParityTest` verifică navigarea între interfețe.
 
 - **Analiza partidei** este disponibilă după un rezultat final, inclusiv după remiză sau renunțare. Cu **Analiză AI** bifată, meniul poate porni și analiza mutărilor înregistrate până atunci. **Analizează toate mutările** din tabla de studiu aplică aceeași căutare liniei explorate. În studiul manual, tabelul și precizia se afișează pe alb și negru. Raportul provizoriu și studiul folosesc rezultatele poziționale, iar Elo se calculează pentru o partidă încheiată eligibilă.
@@ -36,18 +36,18 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [StockfishReviewJournal.java](../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java)
-- [ReviewIncrementalPersistenceComponentTest.java](../../atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java)
+- [StockfishReviewJournal.java](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java)
+- [ReviewIncrementalPersistenceComponentTest.java](../../atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewIncrementalPersistenceComponentTest.java)
 
 </details>
 
-- Indexul ECO identifică ultima poziție denumită, inclusiv dacă poziția a fost atinsă prin transpoziție. Separat, marchează prefixul de mutări care urmează efectiv o linie de carte. O mutare din acel prefix primește categoria **De carte** doar dacă pierde sub 100‰ față de recomandare. [Indexul ECO](../../chess-core/src/main/java/ro/atf/chess/OpeningIndex.java)
+- Indexul ECO identifică ultima poziție denumită, inclusiv dacă poziția a fost atinsă prin transpoziție. Separat, marchează prefixul de mutări care urmează efectiv o linie de carte. O mutare din acel prefix primește categoria **De carte** doar dacă pierde sub 100‰ față de recomandare. [Indexul ECO](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningIndex.java)
 
 ## Evaluarea unei semimutări
 
 - **Comparații Stockfish.** Înainte de fiecare mutare păstrați FEN inițial și istoricul complet. Comparați recomandarea liberă și rădăcina jucată la cea mai mare adâncime comună încheiată, același build și politică. Doar rândurile exacte complete sunt admise; lotul incomplet, comparația lipsă sau PV ilegală blochează review-ul complet. Păstrați CP/mat, WDL, noduri, adâncime selectivă și timp. Plafonul cerut și lungimea PV nu sunt lucru efectiv sau adâncime încheiată. Android respectă același contract, fără fallback Native.
 
-- **Domeniul Native istoric.** O semimutare este mutarea unei singure culori. Înaintea fiecăreia, motorul recuperează poziția și istoricul. La rădăcina căutării identifică mutările care duc imediat la remiză automată prin material, repetiție sau numărul de semimutări fără pion ori captură. Analiza compară cea mai bună variantă găsită și mutarea jucată la aceeași adâncime finalizată. Căutarea pornește de la trei semimutări și încearcă să ajungă la șase, cu extensie tactică și un buget ordinar de 85.000 de noduri suplimentare pe poziție. Dacă o iterație depășește bugetul, rămâne rezultatul iterației precedente. Aceste setări și formula de mai jos descriu dovezile Native istorice, nu politica Stockfish. [Căutarea](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java) · [Configurația](../../chess-core/src/main/resources/game-review.yaml)
+- **Domeniul Native istoric.** O semimutare este mutarea unei singure culori. Înaintea fiecăreia, motorul recuperează poziția și istoricul. La rădăcina căutării identifică mutările care duc imediat la remiză automată prin material, repetiție sau numărul de semimutări fără pion ori captură. Analiza compară cea mai bună variantă găsită și mutarea jucată la aceeași adâncime finalizată. Căutarea pornește de la trei semimutări și încearcă să ajungă la șase, cu extensie tactică și un buget ordinar de 85.000 de noduri suplimentare pe poziție. Dacă o iterație depășește bugetul, rămâne rezultatul iterației precedente. Aceste setări și formula de mai jos descriu dovezile Native istorice, nu politica Stockfish. [Căutarea](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java) · [Configurația](../../chess-core/src/main/resources/game-review.yaml)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -71,7 +71,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 - [game-review.yaml](../../chess-core/src/main/resources/game-review.yaml)
 
 </details>
@@ -83,7 +83,7 @@ puncte(cp) = rotunjire(1000 / (1 + exp(-cp / 220)))
 pierdere = max(0, puncte(recomandare) - puncte(mutare jucată))
 ```
 
-- De exemplu, dacă recomandarea are +220 cp și mutarea jucată 0 cp, valorile sunt 731‰ și 500‰. Pierderea este **231‰**. Pe grafic, 500‰ înseamnă echilibru. Pentru o mutare a negrului, valoarea desenată este `1000 − puncte(mutare jucată)`, astfel încât partea de sus favorizează mereu albul. Primul punct pornește de la evaluarea recomandării din poziția inițială. [Calcul și grafic](../../chess-core/src/main/java/ro/atf/chess/GameReview.java) · [Afișarea Android](../../android/app/src/main/java/ro/atf/chess/android/GameReviewDialog.java)
+- De exemplu, dacă recomandarea are +220 cp și mutarea jucată 0 cp, valorile sunt 731‰ și 500‰. Pierderea este **231‰**. Pe grafic, 500‰ înseamnă echilibru. Pentru o mutare a negrului, valoarea desenată este `1000 − puncte(mutare jucată)`, astfel încât partea de sus favorizează mereu albul. Primul punct pornește de la evaluarea recomandării din poziția inițială. [Calcul și grafic](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java) · [Afișarea Android](../../android/app/src/main/java/ro/atf/chess/android/review/GameReviewDialog.java)
 
 - În pozițiile exacte din repertoriul verificat, raportul recomandă replica de repertoriu și evaluează ambele variante la aceeași adâncime încheiată. O linie terminală demonstrată sau o remiză automată la rădăcină păstrează prioritatea. Dacă evaluarea locală a mutării jucate depășește scorul recomandării, pierderea rămâne zero. [Repertoriul](../../chess-core/src/main/resources/ai-repertoire.yaml)
 
@@ -109,7 +109,7 @@ pierdere = max(0, puncte(recomandare) - puncte(mutare jucată))
 precizie = rotunjire(100 - suma pierderilor / (10 × numărul de mutări cu alegere))
 ```
 
-- Cu două mutări eligibile care pierd 231‰ și 50‰, precizia este **86%** după rotunjire. Fără mutări eligibile, câmpul rămâne necompletat. [Clasificarea și agregarea](../../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- Cu două mutări eligibile care pierd 231‰ și 50‰, precizia este **86%** după rotunjire. Fără mutări eligibile, câmpul rămâne necompletat. [Clasificarea și agregarea](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 
 ## Cum se estimează Elo
 
@@ -134,8 +134,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [GameReviewPolicy.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewPolicy.java)
-- [GameReviewTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java)
+- [GameReviewPolicy.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReviewPolicy.java)
+- [GameReviewTest.java](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewTest.java)
 
 </details>
 
@@ -187,14 +187,14 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [GameReviewSession.java](../../chess-core/src/main/java/ro/atf/chess/GameReviewSession.java)
-- [GameReviewGraphParityTest.java](../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java)
+- [GameReviewSession.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReviewSession.java)
+- [GameReviewGraphParityTest.java](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewGraphParityTest.java)
 
 </details>
 
 - Becul deschide linia recomandată direct în review. La o mutare care pierde scor, **De ce?** deschide aceeași fereastră pe tot ecranul ca Teoria deschiderilor. Tabla și săgețile rămân fixe, iar explicația se derulează separat. **După mutare** și **Recomandată** pornesc din poziția anterioară mutării selectate. Prima mutare din **După mutare** este cea din partidă, iar continuarea conține replicile calculate. **Înapoi** revine la mutarea selectată, cu graficul și lista în locul în care erau. [Teoria pe tabla de analiză](openings.md#indicii-de-teorie-pe-tabla-de-analiză)
 
-- Pentru o mutare cu pierdere de scor, explicația folosește liniile validate cu regulile și istoricul poziției. În exemplul `g4`, linia jucată arată `…Qh4#`. La mat prin promovare, explicația numește piesa ajunsă pe ultima linie. La material, compară ramurile la același număr de pași și numește captura care produce cea mai mare pierdere ce persistă până la finalul comparației. Deficitul net descrie întreaga comparație. Când ramura recomandată dovedește un câștig material ratat la același orizont, explicația numește captura și valoarea care rămâne după apărare. Când dovada tactică lipsește, explicația arată evaluarea mutării jucate, evaluarea recomandării și adâncimea comună, din perspectiva culorii care mută. O linie ilegală din cache rămâne indisponibilă. [Proba mutării](../../atf-tests/src/test/java/ro/atf/chess/GameReviewTimelineTest.java)
+- Pentru o mutare cu pierdere de scor, explicația folosește liniile validate cu regulile și istoricul poziției. În exemplul `g4`, linia jucată arată `…Qh4#`. La mat prin promovare, explicația numește piesa ajunsă pe ultima linie. La material, compară ramurile la același număr de pași și numește captura care produce cea mai mare pierdere ce persistă până la finalul comparației. Deficitul net descrie întreaga comparație. Când ramura recomandată dovedește un câștig material ratat la același orizont, explicația numește captura și valoarea care rămâne după apărare. Când dovada tactică lipsește, explicația arată evaluarea mutării jucate, evaluarea recomandării și adâncimea comună, din perspectiva culorii care mută. O linie ilegală din cache rămâne indisponibilă. [Proba mutării](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewTimelineTest.java)
 
 - În meniul de acțiuni, **Vezi pe tablă** închide review-ul și mută cursorul activ la semimutarea aleasă. **Reîncearcă mutarea** cere confirmarea continuării din poziția anterioară pentru mutările jucătorului sau pentru ambele culori în studiu. Anularea sau lipsa unui loc liber păstrează analiza la linia și pasul curent. Continuarea confirmată din arhivă deschide o partidă nouă din prefixul original.
 
@@ -216,7 +216,7 @@ Preferința siciliană ulterioară pentru indiciile cu scor exact egal păstreaz
 
 ## Lucru persistent pe fiecare mutare
 
-[ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/ReviewJournal.java) păstrează comparațiile Native istorice. Stockfish Web și [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java) din Android păstrează observațiile externe separat. Android confirmă fiecare pereche completă liber/jucat înaintea progresului. Procesul nou restaurează prefixul validat, calculează doar perechile lipsă și agregă lucrul complet fără căutări UCI. Cache-ul RAM de indicii și recepțiile UCI de diagnostic rămân separate. Rapoartele complete păstrează codec-ul versionat de arhivă. [Paritate și recuperare APK](../testing/android/apk-review.md)
+[ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java) păstrează comparațiile Native istorice. Stockfish Web și [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java) din Android păstrează observațiile externe separat. Android confirmă fiecare pereche completă liber/jucat înaintea progresului. Procesul nou restaurează prefixul validat, calculează doar perechile lipsă și agregă lucrul complet fără căutări UCI. Cache-ul RAM de indicii și recepțiile UCI de diagnostic rămân separate. Rapoartele complete păstrează codec-ul versionat de arhivă. [Paritate și recuperare APK](../testing/android/apk-review.md)
 
 - **Dovezi înainte de categorii.** Se persistă observațiile recomandat/jucat, adâncimea comună, liniile legale complete și costul specific sursei. Native păstrează sacrificiul și eventuala dovadă forțată reală; Stockfish păstrează build/sursă/opțiuni, CP/mat, WDL și costul raportat, fără dovadă nativă inventată. Categoriile și precizia derivă din aceste date. Eligibilitatea Elo aparține partidei terminate și politicii adversarului Native; schimbarea analizorului nu măsoară un nou Elo sau ΔElo. Scorurile deschiderilor și indiciile nu substituie comparațiile.
 - **Restart și ramificare.** Jurnalul este legat de ID, configurația inițială și istoricul exact. Reîncărcarea păstrează prefixul comun; întoarcerea sau ramificarea elimină sufixul schimbat. Înlocuirea ori evacuarea refuză scrierile întârziate. Native amprentează YAML-urile regulilor/căutării/evaluării. Lucrul extern leagă dovezile brute de buildul, sursa și opțiunile motorului; clasificarea folosește politica actuală. Jurnalul modificat sau străin este respins și recalculat, nu clasificat ca dovadă salvată.

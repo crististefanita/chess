@@ -24,8 +24,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java)
-- [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java)
+- [Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060PayoffTest.java)
+- [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060TablebaseTest.java)
 
 </details>
 
@@ -54,13 +54,13 @@ Reluarea independentă ajunge la FEN cu șase piese 8/8/8/K3p3/4q2p/6k1/3Q4/8 w 
 
 [Contractul API](https://github.com/lichess-org/lila-tablebase#http-api) separă DTZ de distanța la mat. Linia DTZ se reia independent în 22 semimutări legale până la mat negru; resetarea este la opt, ceas maxim unsprezece. Nu pretinde mat forțat în 22 contra apărării optime pentru distanța la mat.
 
-hard-lessons/training-060-final-syzygy.json fixează semantic răspunsul și contextul. [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java) adaugă două componente pentru FEN/ceasuri, inventarul legal, categorie/DTZ, LF/CRLF și negative cu FEN/categorie/distanță schimbate. Confirmă doar poziția finală cu șase piese; cursa anterioară păstrează domeniul H17/H19. Nu implică tablebase inițial sau Elo.
+hard-lessons/training-060-final-syzygy.json fixează semantic răspunsul și contextul. [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060TablebaseTest.java) adaugă două componente pentru FEN/ceasuri, inventarul legal, categorie/DTZ, LF/CRLF și negative cu FEN/categorie/distanță schimbate. Confirmă doar poziția finală cu șase piese; cursa anterioară păstrează domeniul H17/H19. Nu implică tablebase inițial sau Elo.
 
 </details>
 
 ## Contracte de componente și upgrade
 
-[Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java) verifică:
+[Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060PayoffTest.java) verifică:
 
 - ID/FEN/cheie/ordine stabile și prefixul autentic înaintea extensiei etichetate.
 - Indiciu legal în fiecare etapă, restart cu apărare în așteptare și următoarea tablă exactă.

@@ -16,12 +16,12 @@ import java.util.UUID;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import ro.atf.chess.ExternalEngineAnalysis;
-import ro.atf.chess.StockfishCoaching;
-import ro.atf.chess.StockfishTransport;
+import ro.atf.chess.engine.stockfish.ExternalEngineAnalysis;
+import ro.atf.chess.engine.stockfish.StockfishCoaching;
+import ro.atf.chess.engine.stockfish.StockfishTransport;
 
 /** The APK's pinned, native Stockfish process. Each coaching owner has its own lifecycle. */
-final class AndroidStockfish {
+public final class AndroidStockfish {
     private static final String SOURCE = "0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6";
     private static final String NETWORK = "nn-61e7af4bb97d.nnue";
     private static final String NETWORK_SHA = "61e7af4bb97d51eeeb25d322916f86513b5cd3a827ce189c98c6e31946f99e5b";
@@ -35,7 +35,7 @@ final class AndroidStockfish {
     private AndroidStockfish() { }
 
     /** Construction is lazy; asset verification, process startup and journal I/O run on the caller's search worker. */
-    static StockfishCoaching coaching(Context context) {
+    public static StockfishCoaching coaching(Context context) {
         Context app = context.getApplicationContext();
         return new StockfishCoaching(() -> open(app), new StockfishCoaching.Audit() {
             public void observed(String phase, StockfishTransport.Search result) { record(app, phase, result); }

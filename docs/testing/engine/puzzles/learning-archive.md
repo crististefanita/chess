@@ -36,10 +36,10 @@ flowchart LR
 <details>
 <summary><strong>Referințe — jurnal și oracol</strong></summary>
 
-- [Contractul jurnalului](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java)
-- [Verificări de componentă](../../../../atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java)
-- [Benchmarkul arhivei](../../../../atf-tests/src/test/java/ro/atf/chess/LearningArchiveBenchmarkTest.java)
-- [Recepția Stockfish](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java)
+- [Contractul jurnalului](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameAudit.java)
+- [Verificări de componentă](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameAuditTest.java)
+- [Benchmarkul arhivei](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningArchiveBenchmarkTest.java)
+- [Recepția Stockfish](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java)
 
 </details>
 
@@ -60,7 +60,7 @@ flowchart LR
 | Calitatea indiciului și analizei | Compară fiecare mutare de start oferită, replică ipotetică și poziție finală, în ambele culori. Indiciul public și analiza finală au verdicte distincte. |
 | Transfer și Elo | Folosește întâi familii neconsultate, apoi protocolul de partide pereche pentru a măsura forța. |
 
-În aceeași poziție și la același orizont al oracolului, `E = W + D/2` este scorul așteptat în miimi (victorii plus jumătate din remize), iar `L = max(0, E_free − E_forced)` este pierderea. O pierdere mare stabilă înseamnă `L ≥ 150` la H17 și H19. Leagă ambele cereri de același istoric complet, aceeași poziție inițială, același binar și aceleași opțiuni. [Contractul oracolului](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java) · [Protocolul ligii](../hard-audit.md#elo-și-partidele-neterminate)
+În aceeași poziție și la același orizont al oracolului, `E = W + D/2` este scorul așteptat în miimi (victorii plus jumătate din remize), iar `L = max(0, E_free − E_forced)` este pierderea. O pierdere mare stabilă înseamnă `L ≥ 150` la H17 și H19. Leagă ambele cereri de același istoric complet, aceeași poziție inițială, același binar și aceleași opțiuni. [Contractul oracolului](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java) · [Protocolul ligii](../hard-audit.md#elo-și-partidele-neterminate)
 
 ## Reproducere și retenție
 
@@ -92,11 +92,11 @@ mvn -pl atf-tests -am test '-Dtest=LearningArchiveBenchmarkTest' '-Dsurefire.fai
 | Analiza folosește rezervă de dovadă | Păstrează consumul obișnuit și rezerva când le furnizează recepția. Politica analizei configurează 85.000 de noduri suplimentare obișnuite. |
 | Indiciul ajunge la poziția finală afișată | Verifică ultima mutare, capturile legale și apărările liniștite. Un sacrificiu corect rămâne martor pentru linie. |
 
-Păstrează ramurile jucate și recomandate, calificativele și perspectiva scorului. Estimarea locală a unei partide încheiate respectă rolurile jucătorilor. Elo-ul ligii vine din partide pereche. [Politica analizei](../../../../chess-core/src/main/resources/game-review.yaml) · [Auditul analizei](../../../../atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java) · [Benchmarkul de după partidă](../../../../atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java)
+Păstrează ramurile jucate și recomandate, calificativele și perspectiva scorului. Estimarea locală a unei partide încheiate respectă rolurile jucătorilor. Elo-ul ligii vine din partide pereche. [Politica analizei](../../../../chess-core/src/main/resources/game-review.yaml) · [Auditul analizei](../../../../atf-tests/src/test/java/ro/atf/chess/review/learning/LearningReviewAudit.java) · [Benchmarkul de după partidă](../../../../atf-tests/src/test/java/ro/atf/chess/review/learning/LearningPostgameBenchmarkTest.java)
 
 ## Reconfirmarea unei capturi cu dama
 
-Păstrează contraexemplul original. Compară indiciul corectat la același orizont complet și cu același domeniu de capturi, cu nodurile efective și fiecare ramură oferită. Adaugă un sacrificiu corect și apărări noi pentru a verifica transferul. [Martori portabili](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml) · [Benchmark pe sursa curentă](../../../../atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessBenchmarkTest.java)
+Păstrează contraexemplul original. Compară indiciul corectat la același orizont complet și cu același domeniu de capturi, cu nodurile efective și fiecare ramură oferită. Adaugă un sacrificiu corect și apărări noi pentru a verifica transferul. [Martori portabili](../../../../atf-tests/src/test/resources/hard-learning-witnesses.yaml) · [Benchmark pe sursa curentă](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/HardLearningWitnessBenchmarkTest.java)
 
 ## Studii de continuare până la rezultat
 
@@ -112,7 +112,7 @@ Compară fiecare semimutare ipotetică și apărare liniștită. Scrie un martor
 
 - Verifică prima mutare corectată cu recepții exacte, libere și impuse.
 - Verifică fiecare semimutare ulterioară de la prefixul ei real și raportează pierderile stabile și verdictele divergente între adâncimi.
-- Admite linia când prima mutare trece și nu rămâne nicio pierdere mare stabilă sau divergență nerezolvată între adâncimi. Leagă rezultatul nativ de inventarul complet al oracolului. [Martor negativ](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java)
+- Admite linia când prima mutare trece și nu rămâne nicio pierdere mare stabilă sau divergență nerezolvată între adâncimi. Leagă rezultatul nativ de inventarul complet al oracolului. [Martor negativ](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java)
 
 ## Studii de ordonare învățată
 

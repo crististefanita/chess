@@ -11,14 +11,14 @@ Fiecare rând trimite la o probă sau la ghidul care conține procedura. [Selec�
 | Profil | Unde rulează | Dovada păstrată |
 |---|---|---|
 | Node.js · navigare | [Execuție locală](tests/README.md#execuție-locală) | Ieșirea testelor pentru cazurile selectate de cursor și navigare. |
-| JVM · interfață Web simulată | [Interfața Web](../atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java) · [Studiul deschiderilor](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java) | Comparațiile Extent pentru meniuri, lecții și focus. |
+| JVM · interfață Web simulată | [Interfața Web](../atf-tests/src/test/java/ro/atf/chess/web/shell/ChessWebShellTest.java) · [Studiul deschiderilor](../atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebOpeningStudyTest.java) | Comparațiile Extent pentru meniuri, lecții și focus. |
 | Worker TeaVM împachetat | [Paritatea workerului](verification.md#paritatea-web-a-motorului) | Rezultatele JVM și worker pentru aceleași resurse și poziții. |
 | Browser MCP · rejucarea deschiderii | [Profiluri de studiu](study.md#verificarea-studiului) | Identitatea pachetului, geometria redării, focusul și semimutarea reluată. |
-| Chromium · landscape compact | [Testul landscape](../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java) | Încadrarea panourilor, tabla fixă și capturile într-un raport Extent propriu. |
-| Chromium · partide salvate și încheiate | [Testul listei de partide](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java) | Aserțiunile și capturile originale pentru liste, reîncărcare și studiu. |
+| Chromium · landscape compact | [Testul landscape](../atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebOpeningLandscapePlaywrightE2e.java) | Încadrarea panourilor, tabla fixă și capturile într-un raport Extent propriu. |
+| Chromium · partide salvate și încheiate | [Testul listei de partide](../atf-tests/src/test/java/ro/atf/chess/web/evidence/match/ChessWebMatchListPlaywrightE2e.java) | Aserțiunile și capturile originale pentru liste, reîncărcare și studiu. |
 | Chromium · Stockfish | [Proba Stockfish randată](stockfish.md#proba-stockfish-randată) | Indiciul, analiza și reîncărcarea pentru pachetul și browserul exact. |
-| Browser MCP · capturi Studiu | [Publicatorul capturilor](../atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java) | Amprentele capturilor originale, profilul și revizia. |
-| Pachet publicat în Pages | [Testul fluxului](../atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java) · [Livrarea Pages](parity.md#publicarea-linkului) | Verdictul componentei, rularea Actions și comparația octeților prin HTTPS. |
+| Browser MCP · capturi Studiu | [Publicatorul capturilor](../atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebStudyPublication.java) | Amprentele capturilor originale, profilul și revizia. |
+| Pachet publicat în Pages | [Testul fluxului](../atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java) · [Livrarea Pages](parity.md#publicarea-linkului) | Verdictul componentei, rularea Actions și comparația octeților prin HTTPS. |
 
 [Rețeta de build](verification.md#paritatea-web-a-motorului) · [Pachete de teste](tests/README.md) · [Dovezile edițiilor publicate](../release/README.md)
 
@@ -47,7 +47,7 @@ flowchart LR
 
 - Gradle include resursele YAML în APK. Adaptorul nativ redă prin Android
   `View` și conectează `MatchStore` la preferințele aplicației.
-  [Gradle](../android/app/build.gradle) · [Stocarea nativă](../android/app/src/main/java/ro/atf/chess/android/AndroidGamePreferences.java)
+  [Gradle](../android/app/build.gradle) · [Stocarea nativă](../android/app/src/main/java/ro/atf/chess/android/storage/AndroidGamePreferences.java)
 - Generatorul Web citește aceleași YAML-uri în timpul buildului. TeaVM
   compilează motorul și adaptorul Java într-un modul ES, iar browserul
   îl execută în worker. Interfața convertește intrările în comenzi și

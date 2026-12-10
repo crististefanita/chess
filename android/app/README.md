@@ -32,7 +32,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — build, transport și dovezi</strong></summary>
 
-- [Buildul aplicației](build.gradle) · [Poarta pachetului Stockfish](../stockfish-package.gradle) · [Testele adaptorului nativ](../../atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java)
+- [Buildul aplicației](build.gradle) · [Poarta pachetului Stockfish](../stockfish-package.gradle) · [Testele adaptorului nativ](../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/AndroidStockfishCoachingTest.java)
 - [BoardSanity](src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [Instrucțiuni sanity](../../docs/testing/android/sanity.md) · [Dovezi de release](../../docs/release/README.md)
 
 </details>

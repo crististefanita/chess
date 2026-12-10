@@ -45,7 +45,7 @@
 ### Comenzile de indiciu și explicație
 
 - **Indiciu** marchează discret cu turcoaz pătratul piesei și îi anunță numele și coordonata. **Arată mutarea** adaugă o săgeată subțire și textul „Mutare sugerată”, cu piesa necesară la promovare. Celulele anunță textual marcajele, iar săgeata urmează coordonatele la întoarcerea tablei. După apărare, indiciul pornește de la noua poziție.
-- Vârful geometric al săgeții se oprește la 12% din latura pătratului înaintea centrului destinației, pe direcția mutării. Originea, dimensiunea capului și grosimea păstrează aceleași proporții pe APK și Web. Android folosește centrele măsurate ale celulelor prin [`HintArrow`](../../chess-core/src/main/java/ro/atf/chess/HintArrow.java), inclusiv când rotunjirea la pixeli întregi produce lățimi ușor diferite pentru celulele vecine.
+- Vârful geometric al săgeții se oprește la 12% din latura pătratului înaintea centrului destinației, pe direcția mutării. Originea, dimensiunea capului și grosimea păstrează aceleași proporții pe APK și Web. Android folosește centrele măsurate ale celulelor prin [`HintArrow`](../../chess-core/src/main/java/ro/atf/chess/board/HintArrow.java), inclusiv când rotunjirea la pixeli întregi produce lățimi ușor diferite pentru celulele vecine.
 - Cititorul de ecran anunță culoarea și piesa la **Indiciu**, apoi include destinația la **Arată mutarea**. La atingerea unui prag, confirmarea matului include și pragul. Bara de progres păstrează pragul vizibil la revenire.
 - În **Mat în 1**, **Explică** deschide poziția de mat pe o tablă separată. În **Mat în 2** și **Mat în 3**, săgețile parcurg linia câte o semimutare. În timpul rezolvării, linia pornește de la poziția curentă. După rezolvare pornește de la început și arată finalul jucat, inclusiv un mat alternativ acceptat. La ultimul pas apar explicația șahului și câmpurile de fugă.
 - În explicație, mutarea curentă apare prima sub tabla fixă, deasupra motivului derulabil. **Pericol**, între săgeți, conturează regele aflat în mat sau câmpul piesei capturate și anunță motivul. Pentru o captură, calculează câștigul minim de material rămas după orice replică legală. Recaptura care șterge câștigul, matul advers și patul opresc marcajul. Săgețile îl sting la fiecare schimbare de poziție. Butonul **OK** din antet revine la problemă cu progresul și punctele păstrate.
@@ -66,23 +66,23 @@ Deschide `TEST BODY → Assertions` în Extent pentru metoda indicată. Liniile 
 <!-- chess-pair: example -->
 ```text
 puzzles
-ro.atf.chess.QuestProgressTest#restartAndReorderRetainCurrentAndAllSolvedIdentities(ro.atf.chess.Checks)
+ro.atf.chess.puzzle.progress.QuestProgressTest#restartAndReorderRetainCurrentAndAllSolvedIdentities(ro.atf.chess.audit.Checks)
 Resume the same quest now at a different index
 The selected unfinished quest remains unfinished
 
 hint-levels
-ro.atf.chess.QuestHintTest#labelsTheNextActionWithoutChangingTheHintStage(ro.atf.chess.Checks)
+ro.atf.chess.puzzle.QuestHintTest#labelsTheNextActionWithoutChangingTheHintStage(ro.atf.chess.audit.Checks)
 The visible action names what the next press will reveal
 A completed puzzle always offers the explanation
 The pending defense disables guidance at every level
 
 hint-squares
-ro.atf.chess.QuestHintTest#displayMappingPreservesHintRolesInBothOrientations(ro.atf.chess.Checks)
+ro.atf.chess.puzzle.QuestHintTest#displayMappingPreservesHintRolesInBothOrientations(ro.atf.chess.audit.Checks)
 The piece-only hint leaves no destination after a flip
 White below anchors the same piece at row 1 column 4 and destination at row 5 column 8
 
 next-puzzle
-ro.atf.chess.QuestProgressTest#unlocksNextOnlyForTheCurrentSolve(ro.atf.chess.Checks)
+ro.atf.chess.puzzle.progress.QuestProgressTest#unlocksNextOnlyForTheCurrentSolve(ro.atf.chess.audit.Checks)
 A solve outside the chapter leaves Next locked
 Solving the current puzzle unlocks the following position
 Opening the next puzzle requires its own solve
@@ -132,9 +132,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [ReplayBoardLayout.java](../../chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java)
-- [AnalysisReplayDialog.java](../../android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java)
-- [ChessWebBoardSizingTest.java](../../atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java)
+- [ReplayBoardLayout.java](../../chess-core/src/main/java/ro/atf/chess/board/ReplayBoardLayout.java)
+- [AnalysisReplayDialog.java](../../android/app/src/main/java/ro/atf/chess/android/review/AnalysisReplayDialog.java)
+- [ChessWebBoardSizingTest.java](../../atf-tests/src/test/java/ro/atf/chess/web/shell/ChessWebBoardSizingTest.java)
 
 </details>
 
@@ -164,8 +164,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [ReplayCheckpoint.java](../../chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java)
-- [QuestReplayTest.java](../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java)
+- [ReplayCheckpoint.java](../../chess-core/src/main/java/ro/atf/chess/match/storage/ReplayCheckpoint.java)
+- [QuestReplayTest.java](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java)
 
 </details>
 
@@ -214,24 +214,24 @@ Rulați aceste componente pentru istoric, legalitate în poziții terminale, cap
 <!-- chess-pair: example -->
 ```text
 analysis-history
-ro.atf.chess.AnalysisLineTest#exploresBothColorsFromHistoryAndPreservesTheOriginalCheckpoint(ro.atf.chess.Checks)
+ro.atf.chess.analysis.AnalysisLineTest#exploresBothColorsFromHistoryAndPreservesTheOriginalCheckpoint(ro.atf.chess.audit.Checks)
 Both colors are playable and the divergent move replaces only the study suffix
 Previous, next and reset address exact positions
 The checkpoint and result of the saved game are unaffected
 
 terminal-study
-ro.atf.chess.AnalysisLineTest#historyKeepsSpecialMoveRightsAndRejectsIllegalOrTerminalPlay(ro.atf.chess.Checks)
+ro.atf.chess.analysis.AnalysisLineTest#historyKeepsSpecialMoveRightsAndRejectsIllegalOrTerminalPlay(ro.atf.chess.audit.Checks)
 An attempted move for the inactive color is rejected
 A new move at mate is rejected
 Earlier positions in a finished game can start a playable analysis branch
 
 save-study
-ro.atf.chess.MatchSlotsTest#aStudyContinuationOccupiesOnlyTheFreeSlotAndCannotDisplaceTenGames(ro.atf.chess.Checks)
+ro.atf.chess.match.storage.MatchSlotsTest#aStudyContinuationOccupiesOnlyTheFreeSlotAndCannotDisplaceTenGames(ro.atf.chess.audit.Checks)
 The continuation takes the tenth place
 A full list has no replacement target for a study line
 
 study-web-return
-ro.atf.chess.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser(ro.atf.chess.Checks)
+ro.atf.chess.web.study.ChessWebAnalysisStudyTest#analysisStudyUsesMockWorkersWithoutABrowser(ro.atf.chess.audit.Checks)
 The script covers session recovery, localized feedback and Analysis board controls
 ```
 
@@ -265,8 +265,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — stocare și navigare</strong></summary>
 
-- [Stocarea partidelor](../../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
-- [Contractul de recuperare](../../atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java)
+- [Stocarea partidelor](../../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java)
+- [Contractul de recuperare](../../atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java)
 - [Intrarea și analiza partidei](game-review.md)
 
 </details>
@@ -310,7 +310,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — stocarea și recuperarea arhivei</strong></summary>
 
-- [Stocarea arhivei](../../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [Stocarea arhivei](../../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java)
 - [Criterii de recuperare](../testing/ATF_TestingStrategy.md#alegerea-nivelului)
 
 </details>
@@ -329,19 +329,19 @@ Deschide `TEST BODY → Assertions` în Extent pentru metoda indicată. Linia de
 <!-- chess-pair: example -->
 ```text
 new-game
-ro.atf.chess.MatchSetupTest#resumesAfterTheComputersWhiteOpeningForABlackPlayer(ro.atf.chess.Checks)
+ro.atf.chess.match.MatchSetupTest#resumesAfterTheComputersWhiteOpeningForABlackPlayer(ro.atf.chess.audit.Checks)
 The same match resumes on the human's Black turn
 
 saved-games
-ro.atf.chess.MatchStoreRecoveryTest#damagedSavedGameOrderStillLetsThePlayerResumeTheExactGame(ro.atf.chess.audit.Checks)
+ro.atf.chess.match.storage.MatchStoreRecoveryTest#damagedSavedGameOrderStillLetsThePlayerResumeTheExactGame(ro.atf.chess.audit.Checks)
 A new store resumes the same game, position and orientation
 
 finished-games
-ro.atf.chess.MatchStoreTest#movesCompletedGamesOutOfSavedAfterCommitAndRestart(ro.atf.chess.Checks)
+ro.atf.chess.match.storage.MatchStoreTest#movesCompletedGamesOutOfSavedAfterCommitAndRestart(ro.atf.chess.audit.Checks)
 Restart keeps active and finished games in disjoint menus
 
 game-review
-ro.atf.chess.MatchStoreTest#reopensAnArchivedReviewBookmarkWithoutRewritingTheGameOrReport(ro.atf.chess.Checks)
+ro.atf.chess.match.storage.MatchStoreTest#reopensAnArchivedReviewBookmarkWithoutRewritingTheGameOrReport(ro.atf.chess.audit.Checks)
 Reopening with a new store restores the exact branch and step
 ```
 

@@ -6,7 +6,7 @@
 
 ## Studiu
 
-Săgețile tastaturii parcurg celulele în ordinea afișată. SVG-ul din Studiu și Canvas-ul din Game Review folosesc [`hint-arrow.mjs`](src/main/web/hint-arrow.mjs), cu [`HintArrow`](../chess-core/src/main/java/ro/atf/chess/HintArrow.java) pe Android. Vârful se oprește la 12% din latura celulei înaintea centrului destinației. Verificarea păstrează originea, capul, tija și conturul în ambele orientări și pentru celule de dimensiuni sau limite rotunjite diferite.
+Săgețile tastaturii parcurg celulele în ordinea afișată. SVG-ul din Studiu și Canvas-ul din Game Review folosesc [`hint-arrow.mjs`](src/main/web/hint-arrow.mjs), cu [`HintArrow`](../chess-core/src/main/java/ro/atf/chess/board/HintArrow.java) pe Android. Vârful se oprește la 12% din latura celulei înaintea centrului destinației. Verificarea păstrează originea, capul, tija și conturul în ambele orientări și pentru celule de dimensiuni sau limite rotunjite diferite.
 
 Meniul calculează totalurile opționale ale problemelor într-un worker temporar. O partidă se poate deschide în timp ce calculul doar citește progresul. [Încărcarea analizei salvate](game-review.md#încărcarea-analizei-salvate-în-edge)
 
@@ -51,7 +51,7 @@ sequenceDiagram
 <details>
 <summary><strong>Referințe — coordonator, progres și observații</strong></summary>
 
-- [Coordonatorul problemelor](src/main/web/study-quests.mjs) · [Regulile workerului](src/main/java/ro/atf/chess/study/WebQuestStudy.java) · [Modelul progresului](../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
+- [Coordonatorul problemelor](src/main/web/study-quests.mjs) · [Regulile workerului](src/main/java/ro/atf/chess/study/WebQuestStudy.java) · [Modelul progresului](../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java)
 - [Testele coordonatorului](tests/study/lessons/study-quests.test.mjs) · [Dovezile fluxului](../docs/board/README.md#dovezi-pentru-fluxul-problemelor)
 
 </details>
@@ -170,7 +170,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — explicațiile din catalog și profilul exportat din Pages</strong></summary>
 
-- [QuestPayoff.java](../chess-core/src/main/java/ro/atf/chess/QuestPayoff.java) · [study-quests.mjs](src/main/web/study-quests.mjs)
+- [QuestPayoff.java](../chess-core/src/main/java/ro/atf/chess/puzzle/QuestPayoff.java) · [study-quests.mjs](src/main/web/study-quests.mjs)
 - [study-quests-worker.test.mjs](tests/study/lessons/study-quests-worker.test.mjs) · [material-progress-previous.json](tests/study/lessons/material-progress-previous.json)
 
 </details>

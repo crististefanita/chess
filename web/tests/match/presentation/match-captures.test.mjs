@@ -120,7 +120,7 @@ test('capture rows provide the same accessible contract in Romanian', () => {
 test('captured pieces match the APK silhouette, palette, and icon scale', async () => {
     const tray = element();
     const shape = 'M 12 39 C 12 34 17 31 19 28 Z';
-    const native = await readFile(new URL('../../../../android/app/src/main/java/ro/atf/chess/android/MatchCapturesView.java', import.meta.url), 'utf8');
+    const native = await readFile(new URL('../../../../android/app/src/main/java/ro/atf/chess/android/match/MatchCapturesView.java', import.meta.url), 'utf8');
     const css = await readFile(new URL('../../../src/main/web/game-review.css', import.meta.url), 'utf8');
     assert.equal(renderMatchCaptures(tray, { side: 'BLACK', pieces: [{ kind: 'PAWN', count: 1 }], advantage: 0 },
         { p: { body: shape, details: 'M 1 1 L 9 9' } }, words), true);

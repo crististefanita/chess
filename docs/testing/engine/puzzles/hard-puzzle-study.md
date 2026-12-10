@@ -36,9 +36,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [Colectorul nativ](../../../../atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollector.java)
-- [Verificarea căutării](../../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAudit.java)
-- [Benchmarkul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java)
+- [Colectorul nativ](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeCatalogCollector.java)
+- [Verificarea căutării](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestAudit.java)
+- [Benchmarkul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardPuzzleStudyBenchmarkTest.java)
 
 </details>
 
@@ -78,7 +78,7 @@ Verificarea de integritate acoperă amprentele, catalogul, ordinea, originea, bu
 
 </details>
 
-La arbitraj, compară interogări Stockfish reci, libere și forțate, la H17/H19 cu același FEN, prefix, binar și opțiuni. Păstrează UCI brut, scorul exact, WDL și PV-ul legal. O ratare a obiectivului de material poate păstra victoria. Confirmă că pierderea WDL apare la ambele orizonturi înainte de a o clasifica drept regresie de joc. [Verificarea recepțiilor pentru poziții compuse](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java)
+La arbitraj, compară interogări Stockfish reci, libere și forțate, la H17/H19 cu același FEN, prefix, binar și opțiuni. Păstrează UCI brut, scorul exact, WDL și PV-ul legal. O ratare a obiectivului de material poate păstra victoria. Confirmă că pierderea WDL apare la ambele orizonturi înainte de a o clasifica drept regresie de joc. [Verificarea recepțiilor pentru poziții compuse](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishFenAuditTest.java)
 
 ## Calificare și pașii următori
 
@@ -106,7 +106,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [Martori de turn](../../../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java) · [Toate apărările la mat](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java)
+- [Martori de turn](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java) · [Toate apărările la mat](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java)
 - [Protocolul partidelor pereche](../../hard-ab-elo.md#partide-pereche-și-elo)
 
 </details>
@@ -138,7 +138,7 @@ Pilotul LangGraph de release confruntă planul derivat din Git cu recepțiile JV
 | Continuare liberă | Îngheață starturile și limita de semimutări. Urmează mutarea efectivă și replica liberă. Păstrează analizele pereche, paritatea Basic/Advanced, PGN-ul și motivul terminării. |
 | Pierdere la arbitraj | La fiecare orizont încheiat, raportează `max(0, E(liber) − E(forțat))` de la același arbitru. Păstrează prima pierdere verificată, cu istoric, apărare și contraexemplu. |
 
-Mecanismul dezactivat trebuie să refacă mutarea, adâncimea, lucrul și PV-ul. YAML-ul contextual pentru studiu stă separat de politica folosită la joc. [Controale de promovare](../../../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java) · [Auditul recepțiilor oracolului](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java)
+Mecanismul dezactivat trebuie să refacă mutarea, adâncimea, lucrul și PV-ul. YAML-ul contextual pentru studiu stă separat de politica folosită la joc. [Controale de promovare](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicyTest.java) · [Auditul recepțiilor oracolului](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java)
 
 ## Auditarea certificatelor planurilor câștigătoare
 
@@ -146,7 +146,7 @@ Mecanismul dezactivat trebuie să refacă mutarea, adâncimea, lucrul și PV-ul.
 - **Verificarea dovezii.** Leagă `pawnPushPolicy`, amprentele strategiei și istoricului, contorul fără progres, lungimea planului, apărările, cache-ul și vizitele. Lucrul dovezii intră în bugetul deciziei.
 - **Cazuri-limită.** Verifică întreruperea, promovarea nesigură, patul, remizele cu pion de turn, istoricul străin și revendicarea la cincizeci de mutări. Măsoară separat conversia până la rezultatul terminal și planul care se termină cu o damă în siguranță.
 
-Păstrează vizibile contorul din FEN și contorul nativ. API-ul pentru partida compusă îl pornește pe cel nativ la zero. Verifică explicit originea înainte de a compara o revendicare de remiză. [Controalele dovezii cu pioni](../../../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java) · [Auditul înfrângerilor istorice](../hard-status.md#primele-pierderi-confirmate-din-liga-păstrată)
+Păstrează vizibile contorul din FEN și contorul nativ. API-ul pentru partida compusă îl pornește pe cel nativ la zero. Verifică explicit originea înainte de a compara o revendicare de remiză. [Controalele dovezii cu pioni](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnPushProofTest.java) · [Auditul înfrângerilor istorice](../hard-status.md#primele-pierderi-confirmate-din-liga-păstrată)
 
 ## Calificarea unei schimbări selective de frontieră
 
@@ -156,7 +156,7 @@ Păstrează vizibile contorul din FEN și contorul nativ. API-ul pentru partida 
 
 ## Colectare nativă portabilă
 
-Rulează `ro.atf.chess.NativeCatalogCollector <director extern> <commit producător>` cu classpath-ul fixat al testelor. Folosește o destinație nouă, în afara checkout-ului. Colectorul scrie `identity.json`, `catalog.json` și `native.jsonl` cu amprente. Publicatorul adaugă `qualified-grades.json` și îl verifică la republicare.
+Rulează `ro.atf.chess.puzzle.study.NativeCatalogCollector <director extern> <commit producător>` cu classpath-ul fixat al testelor. Folosește o destinație nouă, în afara checkout-ului. Colectorul scrie `identity.json`, `catalog.json` și `native.jsonl` cu amprente. Publicatorul adaugă `qualified-grades.json` și îl verifică la republicare.
 
 | Intrare | Dovadă asociată |
 |---|---|
@@ -164,4 +164,4 @@ Rulează `ro.atf.chess.NativeCatalogCollector <director extern> <commit producă
 | Catalog | Capitole, ID-uri stabile, FEN-uri, linii publicate și obiective |
 | Etapă | `nativeQuietPlies` efectiv, FEN-ul și prefixul sursă, analiza, acceptarea și marcajul de intervenție. Recepțiile native au creditele de indiciu goale. |
 
-Păstrează intrările istorice cu producătorul și cititorul compatibil care le-au generat și verificat. Cititorul curent respinge politicile și contoarele native absente sau străine. [Controale de metadate](../../../../atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java) · [Instantaneul măsurat](../hard-status.md)
+Păstrează intrările istorice cu producătorul și cititorul compatibil care le-au generat și verificat. Cititorul curent respinge politicile și contoarele native absente sau străine. [Controale de metadate](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeModelAuditTest.java) · [Instantaneul măsurat](../hard-status.md)

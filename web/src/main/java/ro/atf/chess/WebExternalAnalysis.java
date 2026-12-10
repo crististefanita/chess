@@ -1,5 +1,9 @@
 package ro.atf.chess;
 
+import ro.atf.chess.engine.stockfish.ExternalEngineAnalysis;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.review.GameReview;
+
 /** Current Web integration identity; archived observations retain their original provider. */
 public final class WebExternalAnalysis {
     private WebExternalAnalysis() { }

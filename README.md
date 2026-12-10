@@ -43,7 +43,7 @@ Stiva de mai jos separă jocul livrat de uneltele de build și verificare. Decla
 | Stockfish Lite | Analiză calculată locală și adversarul Stockfish opțional; profilurile Native păstrează căutarea proprie. | [Motor Web fixat](web/src/main/web/stockfish/manifest.json), [împachetare Android](android/stockfish-package.gradle), [contract furnizor](web/stockfish.md) |
 | HTML / CSS / JavaScript | Ecrane Web, mesaje worker și persistență locală; WebAssembly execută motorul Stockfish fixat. | [Surse Web](web/src/main/web), [contract platformă](web/README.md) |
 | SnakeYAML / JSON | YAML definește cataloage și politici; JSON structurat transportă starea, observațiile furnizorului și dovezile. | [Cataloage](chess-core/src/main/resources), [dependențe teste](atf-tests/pom.xml), [dependențe release](release-tools/pom.xml) |
-| ATF Reporting / Test Kit | Reporting publică aserțiuni în HTML Extent/fallback; Test Kit integrează JUnit. Consumatorul de teste le selectează împreună cu Governance Kit în scope `test`. Validatorul independent de release folosește și Governance Kit cu nucleul neutru Core ca dependențe de tooling. | [POM teste](atf-tests/pom.xml), [POM release](release-tools/pom.xml), [mecanisme comune](lib/README.Governance.md), [adaptor audit](atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java) |
+| ATF Reporting / Test Kit | Reporting publică aserțiuni în HTML Extent/fallback; Test Kit integrează JUnit. Consumatorul de teste le selectează împreună cu Governance Kit în scope `test`. Validatorul independent de release folosește și Governance Kit cu nucleul neutru Core ca dependențe de tooling. | [POM teste](atf-tests/pom.xml), [POM release](release-tools/pom.xml), [mecanisme comune](lib/README.Governance.md), [adaptor audit](atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java) |
 | ExtentReports / Spark | Rendererul Reporting folosește șabloane FreeMarker și inspecție HTML Jsoup, prin dependența consumată în scope `test`. | [POM Reporting fixat](lib/atf-reporting-1.0.0-j25.pom), [adoptare Reporting](lib/README.Reporting.md) |
 | JUnit 5 / JUnit Platform | Suite de componente, guvernanță și benchmark, cu contracte explicite de aserțiuni și dovezi. | [POM teste](atf-tests/pom.xml), [owneri suite](atf-tests/src/test/java/ro/atf/chess/suites) |
 | Playwright for Java | Interacțiuni browser și verificări Web randate explicite, în scope `test`. Probele Android folosesc ADB/instrumentare. | [POM teste](atf-tests/pom.xml), [strategia de testare](docs/testing/README.md) |
@@ -91,7 +91,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [ChessGameSession.java](chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
+- [ChessGameSession.java](chess-core/src/main/java/ro/atf/chess/match/ChessGameSession.java)
 - [AndroidStockfish.java](android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java)
 - [engine-worker.mjs](web/src/main/web/engine-worker.mjs)
 
@@ -200,7 +200,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [ReleaseRag.java](release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java)
+- [ReleaseRag.java](release-tools/src/main/java/ro/atf/chess/release/rag/ReleaseRag.java)
 - [documentation-lifecycle.md](docs/testing/documentation-lifecycle.md)
 
 </details>

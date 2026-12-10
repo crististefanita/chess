@@ -1,0 +1,67 @@
+package ro.atf.chess.release.rag;
+
+import atf.testkit.AtfComponentTest;
+import java.util.List;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import ro.atf.chess.audit.Checks;
+import ro.atf.chess.audit.ExtentAudit;
+
+@AtfComponentTest
+@Tag("governance")
+@ExtendWith(ExtentAudit.class)
+class RagRouteCatalogTest {
+    @Test void allTopicsRenderTheirEditionText(Checks check) {
+        for (var topic : RagRouteCatalog.Topic.values()) {
+            var wording = RagEditionText.wording(topic);
+            String guidance = topic.render(wording.template());
+            check.same(topic.name() + " names a heading", true, wording.heading().matches("#{1,6} .+"));
+            check.same(topic.name() + " has rendered verification guidance", true,
+                    !guidance.isBlank() && !guidance.contains("{}"));
+        }
+    }
+
+    @Test void aMissingOrExtraPlaceholderCannotChangeVerification(Checks check) {
+        var topic = RagRouteCatalog.Topic.TEST_CHANGE_REVIEW;
+        check.rejects("Missing verification identifiers fail closed", IllegalArgumentException.class,
+                () -> topic.render("{}"));
+        check.rejects("Extra verification placeholders fail closed", IllegalArgumentException.class,
+                () -> topic.render("{} {} {}"));
+        check.same("The review keeps both commands in catalog order",
+                "TestChangeReview / ReleaseGate preflight", topic.render("{} / {}"));
+    }
+
+    @Test void matchArchiveGuidanceIncludesRecoveryLintAndSeparateDeviceChecks(Checks check) {
+        var topic = RagRouteCatalog.Topic.MATCH_ARCHIVE;
+        var path = "chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java";
+        check.same("A MatchStore change reaches the archive route", true,
+                RagRouteCatalog.ROUTES.stream().anyMatch(route -> route.topic() == topic && route.matches(path)));
+        check.same("Archive recovery selects the existing JVM component and keeps lint and device checks explicit",
+                List.of("MatchListEntryTest", "MatchStoreTest", "MatchStoreRecoveryTest",
+                        "MatchArchiveTest", "MatchSlotsTest", "MainMenuLayoutTest",
+                        ":app:lintRelease", "BoardSanity -MatchMenusOnly"),
+                topic.checks());
+    }
+
+    @Test void ownersAndExecutableArgumentsComeFromTheSharedCatalog(Checks check) {
+        var review = RagRouteCatalog.Topic.GAME_REVIEW;
+        check.same("Game analysis keeps its testing guide owner", "docs/testing/README.md", review.document());
+        check.same("The review preserves test order and native flags",
+                "GameReviewTest|GameReviewTimelineTest|GameReviewLayoutTest|GameReviewGraphLayoutTest|GameReviewGovernanceTest|MatchStoreTest|BoardSanity -Distribution -GameReviewOnly",
+                review.render("{}|{}|{}|{}|{}|{}|{}"));
+        check.same("The Stockfish verification keeps the pinned invocation",
+                "ChessWebStockfishTransportTest|node --test web/tests/stockfish/stockfish*.test.mjs",
+                RagRouteCatalog.Topic.WEB_STOCKFISH.render("{}|{}"));
+        var nativeStockfish = RagRouteCatalog.Topic.NATIVE_STOCKFISH;
+        var transport = "chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java";
+        check.same("A native transport change selects the mate burst proof", true, RagRouteCatalog.ROUTES.stream()
+                .anyMatch(route -> route.topic() == nativeStockfish && route.matches(transport)));
+        check.same("Native transport keeps the executable regression and the separate device check",
+                List.of("StockfishProcessBurstTest", "StockfishCoachingComponentTest", "StockfishReviewPersistenceComponentTest",
+                        "BoardSanity -Distribution -GameReviewOnly"), nativeStockfish.checks());
+        check.same("The promotion hint keeps the complete qualification command",
+                "UiPromotionGateTest|ReleaseGate qualification",
+                RagRouteCatalog.Topic.PROMOTION_QUALIFICATION.render("{}|{}"));
+    }
+}

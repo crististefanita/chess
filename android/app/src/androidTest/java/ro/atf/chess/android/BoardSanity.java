@@ -1,5 +1,13 @@
 package ro.atf.chess.android;
 
+import ro.atf.chess.android.storage.AndroidGamePreferences;
+import ro.atf.chess.android.board.BoardView;
+import ro.atf.chess.android.match.CoachingPresentation;
+import ro.atf.chess.android.review.HintPreviewDialog;
+import ro.atf.chess.android.storage.ChessProgressStore;
+import ro.atf.chess.android.puzzle.QuestPayoffDialog;
+import ro.atf.chess.android.review.AnalysisReplayDialog;
+import ro.atf.chess.android.review.MatchAnalysisView;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Activity;
 import android.app.Instrumentation;
@@ -45,23 +53,23 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.function.Predicate;
-import ro.atf.chess.AnalysisLine;
-import ro.atf.chess.AppLanguage;
-import ro.atf.chess.AppLanguagePreference;
-import ro.atf.chess.BoardSquare;
-import ro.atf.chess.ChessMatch;
-import ro.atf.chess.ChessPosition;
-import ro.atf.chess.ChessPosition.Move;
-import ro.atf.chess.ChessPosition.Side;
-import ro.atf.chess.GameReview;
-import ro.atf.chess.GameReviewTimeline;
-import ro.atf.chess.MatchSetup;
-import ro.atf.chess.MatchSlots;
-import ro.atf.chess.MatchStore;
-import ro.atf.chess.QuestCatalog;
-import ro.atf.chess.QuestPayoff;
-import ro.atf.chess.QuestProgress;
-import ro.atf.chess.QuestRewards;
+import ro.atf.chess.analysis.AnalysisLine;
+import ro.atf.chess.locale.AppLanguage;
+import ro.atf.chess.locale.AppLanguagePreference;
+import ro.atf.chess.board.BoardSquare;
+import ro.atf.chess.match.ChessMatch;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.position.ChessPosition.Move;
+import ro.atf.chess.position.ChessPosition.Side;
+import ro.atf.chess.review.GameReview;
+import ro.atf.chess.review.GameReviewTimeline;
+import ro.atf.chess.match.MatchSetup;
+import ro.atf.chess.match.storage.MatchSlots;
+import ro.atf.chess.match.storage.MatchStore;
+import ro.atf.chess.puzzle.QuestCatalog;
+import ro.atf.chess.puzzle.QuestPayoff;
+import ro.atf.chess.puzzle.progress.QuestProgress;
+import ro.atf.chess.puzzle.progress.QuestRewards;
 import ro.atf.chess.capture.ScreenCaptureGeometry;
 
 public final class BoardSanity extends Instrumentation {
@@ -177,7 +185,7 @@ public final class BoardSanity extends Instrumentation {
             stockfishHint(owner, "match", game, 2, observations);
             var manual = new AnalysisLine(game, 1);
             stockfishHint(owner, "manual", manual.line(), manual.ply(), observations);
-            var opening = ro.atf.chess.OpeningCatalog.load().get(0);
+            var opening = ro.atf.chess.opening.study.OpeningCatalog.load().get(0);
             var prefix = CoachingPresentation.opening(opening, Math.min(4, opening.steps().size()));
             stockfishHint(owner, "opening", prefix, prefix.ply(), observations);
             review = owner.review(reviewSource, false, ignored -> { });
@@ -194,9 +202,9 @@ public final class BoardSanity extends Instrumentation {
         compare("Each review turn compares its actual played root at one common completed depth", true, matched);
         compare("The explicitly unrated review never invents a player rating", true,
                 review.white().rating().isEmpty() && review.black().rating().isEmpty());
-        String encoded = ro.atf.chess.GameReviewCodec.encode(reviewSource, review);
+        String encoded = ro.atf.chess.review.GameReviewCodec.encode(reviewSource, review);
         compare("The archived external evidence survives its actual codec round trip", review.external().json(),
-                ro.atf.chess.GameReviewCodec.decode(reviewSource, encoded).external().json());
+                ro.atf.chess.review.GameReviewCodec.decode(reviewSource, encoded).external().json());
 
         var raw = new org.json.JSONArray();
         File[] journals = new File(getTargetContext().getFilesDir(), "stockfish-audit").listFiles((dir, name) -> name.endsWith(".json"));
@@ -223,15 +231,15 @@ public final class BoardSanity extends Instrumentation {
                 var original = row.getJSONObject("context");
                 var measured = ChessMatch.restore(original.getString("checkpoint"));
                 int measuredPly = original.getInt("ply");
-                if (!ro.atf.chess.ExternalEngineAnalysis.context(measured, measuredPly).moves().equals(observed.batch().context().moves())) continue;
+                if (!ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.context(measured, measuredPly).moves().equals(observed.batch().context().moves())) continue;
                 var selected = row.getJSONObject("batch");
-                var measuredBatch = ro.atf.chess.ExternalEngineAnalysis.batch(measured, measuredPly, selected.toString());
-                if (ro.atf.chess.ExternalEngineAnalysis.rebind(observed.match(), observed.ply(), measuredBatch).equals(observed.batch())) found = true;
+                var measuredBatch = ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.batch(measured, measuredPly, selected.toString());
+                if (ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.rebind(observed.match(), observed.ply(), measuredBatch).equals(observed.batch())) found = true;
                 var completed = row.getJSONArray("completedDepthBatches");
                 for (int index = 0; index < completed.length(); index++) {
                     var item = completed.getJSONObject(index);
-                    var accepted = ro.atf.chess.ExternalEngineAnalysis.batch(measured, measuredPly, item.toString());
-                    if (ro.atf.chess.ExternalEngineAnalysis.rebind(observed.match(), observed.ply(), accepted).equals(observed.batch())) found = true;
+                    var accepted = ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.batch(measured, measuredPly, item.toString());
+                    if (ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.rebind(observed.match(), observed.ply(), accepted).equals(observed.batch())) found = true;
                 }
             }
             compare("Original completed UCI evidence binds " + observed.name(), true, found);
@@ -284,7 +292,7 @@ public final class BoardSanity extends Instrumentation {
         receipt.putString("stockfishAssertions", Integer.toString(comparisons));
     }
 
-    private record StockfishObservation(String name, ChessMatch match, int ply, ro.atf.chess.ExternalEngineAnalysis.Batch batch) { }
+    private record StockfishObservation(String name, ChessMatch match, int ply, ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.Batch batch) { }
 
     private org.json.JSONArray stockfishOpponentChecks() throws Exception {
         byte[] fixture;
@@ -301,7 +309,7 @@ public final class BoardSanity extends Instrumentation {
             var match = ChessMatch.restore(item.getString("checkpoint"));
             long started = System.currentTimeMillis(); Move move;
             try (var owner = AndroidStockfish.coaching(getTargetContext())) { move = owner.chooseOpponentMove(match); }
-            var context = new org.json.JSONObject(ro.atf.chess.ExternalEngineAnalysis.context(match, match.ply()).json());
+            var context = new org.json.JSONObject(ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.context(match, match.ply()).json());
             org.json.JSONObject original = null;
             File[] files = new File(getTargetContext().getFilesDir(), "stockfish-audit").listFiles((dir, name) -> name.endsWith(".json"));
             if (files != null) for (var file : files) {
@@ -333,13 +341,13 @@ public final class BoardSanity extends Instrumentation {
         if (!passed) throw new AssertionError(name + ": expected=" + expected + ", actual=" + actual);
     }
 
-    private void stockfishHint(ro.atf.chess.StockfishCoaching owner, String name, ChessMatch match, int ply,
+    private void stockfishHint(ro.atf.chess.engine.stockfish.StockfishCoaching owner, String name, ChessMatch match, int ply,
                                List<StockfishObservation> observed) {
         var hint = owner.hint(match, ply);
         var batch = hint.external().orElseThrow(() -> new AssertionError("A native hint cannot qualify Stockfish"));
         compare(name + " uses the pinned packaged Android engine", true,
                 batch.provider().providerID().startsWith("stockfish-19.0.1-android-lite-") && "19.0.1".equals(batch.provider().version()));
-        compare(name + " preserves the complete history and clocks", ro.atf.chess.ExternalEngineAnalysis.context(match, ply), batch.context());
+        compare(name + " preserves the complete history and clocks", ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.context(match, ply), batch.context());
         compare(name + " has a positive completed depth", true, batch.depth() > 0);
         compare(name + " has only legal offered roots", true,
                 batch.lines().stream().allMatch(line -> match.positionAt(ply).legalMoves().contains(line.root())));
@@ -1146,7 +1154,7 @@ public final class BoardSanity extends Instrumentation {
 
         for (int ply = 2; ply <= match.ply(); ply++) playMove(board, match.moveAt(ply));
         var offBook = match.position();
-        var engine = ro.atf.chess.MatchHint.analyze(offBook);
+        var engine = ro.atf.chess.analysis.MatchHint.analyze(offBook);
         engine.revealNext();
         boolean readyOutside = awaitHiddenAnalysis(study, 6);
         tap(study.findViewById(R.id.match_hint));
@@ -1410,7 +1418,7 @@ public final class BoardSanity extends Instrumentation {
         tap(bulb);
         var start = ChessMatch.restore("2|analysis|e2e4");
         var first = revealedTheory(start, 0);
-        boolean before = first.move().equals(ro.atf.chess.ChessPosition.Move.fromUci("e2e4"))
+        boolean before = first.move().equals(ro.atf.chess.position.ChessPosition.Move.fromUci("e2e4"))
                 && theoryShown(study, board, first, 0);
 
         var alternative = ChessMatch.restore("2|analysis|d2d4");
@@ -1424,13 +1432,13 @@ public final class BoardSanity extends Instrumentation {
         return before && after && awaitHiddenAnalysis(study, 0);
     }
 
-    private static ro.atf.chess.MatchHint.Theory revealedTheory(ChessMatch match, int ply) {
+    private static ro.atf.chess.analysis.MatchHint.Theory revealedTheory(ChessMatch match, int ply) {
         var hint = new AnalysisLine(match, ply).hint();
         hint.revealNext();
         return hint.revealedTheory();
     }
 
-    private boolean verifyTheoryPaths(Activity study, ChessMatch match, ro.atf.chess.MatchHint.Theory theory) throws Exception {
+    private boolean verifyTheoryPaths(Activity study, ChessMatch match, ro.atf.chess.analysis.MatchHint.Theory theory) throws Exception {
         var line = new AnalysisLine(match, 1);
         var hint = line.hint();
         hint.revealNext();
@@ -1461,7 +1469,7 @@ public final class BoardSanity extends Instrumentation {
         return explained && second && finished && rewound && history.getChildCount() == 2 && history.getChildAt(1).isSelected();
     }
 
-    private static boolean theoryShown(Activity activity, BoardView board, ro.atf.chess.MatchHint.Theory theory, int ply) {
+    private static boolean theoryShown(Activity activity, BoardView board, ro.atf.chess.analysis.MatchHint.Theory theory, int ply) {
         var locale = activity.getResources().getConfiguration().getLocales().get(0);
         String family = theory.family().in(locale);
         String move = ChessActivity.compactNotation(theory.move());
@@ -1654,7 +1662,7 @@ public final class BoardSanity extends Instrumentation {
         waitForIdleSync();
         var tokens = (ViewGroup) activity.findViewById(R.id.match_history_moves);
         compare("Confirming saves the prefix, removes old history chips and enables the selected side",
-                List.of(branch.checkpoint(), 1, true, ro.atf.chess.MatchHistorySelection.at(branch, branchPly).compact()),
+                List.of(branch.checkpoint(), 1, true, ro.atf.chess.match.presentation.MatchHistorySelection.at(branch, branchPly).compact()),
                 List.of(store.matches().readMatch().checkpoint(), tokens.getChildCount(), cell(board, "b2").isEnabled(),
                         ((TextView) tokens.getChildAt(0)).getText().toString()));
         tap(cell(board, "b2"));
@@ -2033,7 +2041,7 @@ public final class BoardSanity extends Instrumentation {
         waitForIdleSync();
     }
 
-    private boolean showsRating(Activity activity, int role, ro.atf.chess.GameReview.Player player) throws Exception {
+    private boolean showsRating(Activity activity, int role, ro.atf.chess.review.GameReview.Player player) throws Exception {
         if (player.rating().isEmpty() || player.accuracy().isEmpty()) return false;
         var rating = player.rating().orElseThrow();
         if (rating.low() == null) return false;
@@ -2041,7 +2049,7 @@ public final class BoardSanity extends Instrumentation {
         return dialogNode(activity.getString(role, player.accuracy().getAsInt() + "%", interval), AccessibilityNodeInfo::isVisibleToUser, 500) != null;
     }
 
-    private String moveLabel(Activity activity, ro.atf.chess.GameReview.Turn turn) {
+    private String moveLabel(Activity activity, ro.atf.chess.review.GameReview.Turn turn) {
         Move move = turn.played();
         String from = BoardSquare.name(move.from());
         String to = BoardSquare.name(move.to());
@@ -2050,7 +2058,7 @@ public final class BoardSanity extends Instrumentation {
         return (turn.ply() + 1) / 2 + (turn.side() == ChessPosition.Side.WHITE ? ". " : "… ") + squares;
     }
 
-    private String gradeLabel(Activity activity, ro.atf.chess.GameReview.Grade grade) {
+    private String gradeLabel(Activity activity, ro.atf.chess.review.GameReview.Grade grade) {
         return activity.getString(switch (grade) {
             case BOOK -> R.string.game_review_book;
             case FORCED -> R.string.game_review_forced;
@@ -2176,7 +2184,7 @@ public final class BoardSanity extends Instrumentation {
         if (lesson == null) throw new AssertionError("Home did not open the Openings screen");
         waitForIdleSync();
         var cards = (ViewGroup) lesson.findViewById(R.id.opening_catalog);
-        var catalog = ro.atf.chess.OpeningCatalog.load();
+        var catalog = ro.atf.chess.opening.study.OpeningCatalog.load();
         compare("The Openings button exposes every configured lesson", catalog.size(), cards.getChildCount());
         captureFrame("opening-catalog", "The first opening cards are fully visible",
                 image -> fullyVisible(cards.getChildAt(0)) && fullyVisible(cards.getChildAt(1)));
@@ -2199,7 +2207,7 @@ public final class BoardSanity extends Instrumentation {
         systemBack();
         var firstPage = (ViewGroup) lesson.findViewById(R.id.opening_catalog);
         tap(firstPage.getChildAt(0));
-        var title = ro.atf.chess.OpeningCatalog.load().get(0).title().in(lesson.getResources().getConfiguration().getLocales().get(0));
+        var title = ro.atf.chess.opening.study.OpeningCatalog.load().get(0).title().in(lesson.getResources().getConfiguration().getLocales().get(0));
         compare("The first lesson explains the Italian line and offers both colors", true,
                 dialogNode(title) != null && dialogNode(lesson.getString(R.string.opening_train_white)) != null
                         && dialogNode(lesson.getString(R.string.opening_train_black)) != null);
@@ -3134,12 +3142,12 @@ public final class BoardSanity extends Instrumentation {
     }
 
     /** Reconcile the published view observation with its exact original UCI batch, including cache reuse. */
-    private ro.atf.chess.MatchHint observedStockfishHint(Activity activity, ChessMatch match, int ply) throws Exception {
+    private ro.atf.chess.analysis.MatchHint observedStockfishHint(Activity activity, ChessMatch match, int ply) throws Exception {
         var field = MatchAnalysisView.class.getDeclaredField("hint");
         field.setAccessible(true);
-        var published = new ro.atf.chess.MatchHint[1];
+        var published = new ro.atf.chess.analysis.MatchHint[1];
         runOnMainSync(() -> {
-            try { published[0] = (ro.atf.chess.MatchHint) field.get(activity.findViewById(R.id.match_analysis)); }
+            try { published[0] = (ro.atf.chess.analysis.MatchHint) field.get(activity.findViewById(R.id.match_analysis)); }
             catch (IllegalAccessException failure) { throw new AssertionError("Cannot inspect the published hint", failure); }
         });
         if (published[0] == null) throw new AssertionError("No Stockfish observation has been published");
@@ -3152,27 +3160,27 @@ public final class BoardSanity extends Instrumentation {
             var context = row.getJSONObject("context");
             var measured = ChessMatch.restore(context.getString("checkpoint"));
             int measuredPly = context.getInt("ply");
-            if (!ro.atf.chess.ExternalEngineAnalysis.context(measured, measuredPly).equals(
-                    ro.atf.chess.ExternalEngineAnalysis.context(match, ply))) continue;
+            if (!ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.context(measured, measuredPly).equals(
+                    ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.context(match, ply))) continue;
             String transcript = row.getString("rawUCITranscript");
             if (!stockfishSha(transcript.getBytes(java.nio.charset.StandardCharsets.UTF_8)).equals(row.getString("transcriptSha256"))
                     || !transcript.contains("bestmove ")) throw new AssertionError("Substituted or incomplete hint UCI");
-            var batch = ro.atf.chess.ExternalEngineAnalysis.batch(match, ply, row.getJSONObject("batch").toString());
+            var batch = ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.batch(match, ply, row.getJSONObject("batch").toString());
             if (!claimed.equals(batch)) continue;
             receipt.putString("compactStockfishTranscriptSha256At" + ply, row.getString("transcriptSha256"));
-            return ro.atf.chess.MatchHint.external(match.positionAt(ply), batch);
+            return ro.atf.chess.analysis.MatchHint.external(match.positionAt(ply), batch);
         }
         throw new AssertionError("The published Stockfish batch has no matching original UCI journal");
     }
 
-    private void checkHintPreview(Activity activity, String frame, ChessPosition root, ro.atf.chess.MatchHint.Playback expected, ro.atf.chess.ExternalEngineAnalysis.Batch observed) throws Exception {
+    private void checkHintPreview(Activity activity, String frame, ChessPosition root, ro.atf.chess.analysis.MatchHint.Playback expected, ro.atf.chess.engine.stockfish.ExternalEngineAnalysis.Batch observed) throws Exception {
         tap(activity.findViewById(R.id.match_analysis));
         var previewBoard = nodeBounds(reviewNode(R.id.hint_preview_board, 4500));
         if (phase.startsWith("analysis-compact-")) receipt.putString("previewBoardBounds", previewBoard.flattenToString());
         boolean branchesAligned = checkHintBranches(activity, root, expected, previewBoard);
         clickReviewIcon(R.id.hint_preview_next);
         clickReviewIcon(R.id.hint_preview_next);
-        var main = ro.atf.chess.HintPreview.openDefended(root, expected.lines().get(0)).orElseThrow();
+        var main = ro.atf.chess.engine.analysis.HintPreview.openDefended(root, expected.lines().get(0)).orElseThrow();
         boolean secondReached = hintStepShows(activity, main, 2);
         clickReviewIcon(R.id.hint_preview_previous);
         compare("Next shows the calculated reply and Previous returns to the first move", true,
@@ -3200,7 +3208,7 @@ public final class BoardSanity extends Instrumentation {
         clickReviewIcon(R.id.hint_preview_return);
     }
 
-    private boolean checkHintBranches(Activity activity, ChessPosition root, ro.atf.chess.MatchHint.Playback expected, Rect previewBoard) throws Exception {
+    private boolean checkHintBranches(Activity activity, ChessPosition root, ro.atf.chess.analysis.MatchHint.Playback expected, Rect previewBoard) throws Exception {
         int[] ids = {R.id.hint_compare_best, R.id.hint_compare_other, R.id.hint_compare_third};
         var lines = expected.lines();
         if (lines.size() == 1) return java.util.Arrays.stream(ids).noneMatch(id -> visibleReviewNode(id) != null);
@@ -3226,7 +3234,7 @@ public final class BoardSanity extends Instrumentation {
             clickReviewIcon(ids[index]);
             var active = visibleReviewNode(ids[index]);
             clickReviewIcon(R.id.hint_preview_next);
-            var replay = ro.atf.chess.HintPreview.openDefended(root, line).orElseThrow();
+            var replay = ro.atf.chess.engine.analysis.HintPreview.openDefended(root, line).orElseThrow();
             if (active == null || !active.isSelected() || !hintStepShows(activity, replay, 1)
                     || !previewBoard.equals(nodeBounds(visibleReviewNode(R.id.hint_preview_board)))) return false;
         }
@@ -3234,7 +3242,7 @@ public final class BoardSanity extends Instrumentation {
         return true;
     }
 
-    private boolean hintStepShows(Activity activity, ro.atf.chess.HintPreview replay, int ply) throws Exception {
+    private boolean hintStepShows(Activity activity, ro.atf.chess.engine.analysis.HintPreview replay, int ply) throws Exception {
         var node = reviewNode(R.id.hint_preview_step, 2500);
         if (node == null || node.getText() == null || replay.length() < ply) return false;
         replay.seek(ply);
@@ -3281,7 +3289,7 @@ public final class BoardSanity extends Instrumentation {
         ViewGroup moves = activity.findViewById(R.id.match_history_moves);
         if (panel == null || bulb == null || moves == null) return false;
         String current = match == null ? null : ply == 0 ? activity.getString(R.string.match_history_start)
-                : ro.atf.chess.MatchHistorySelection.at(match, ply).compact();
+                : ro.atf.chess.match.presentation.MatchHistorySelection.at(match, ply).compact();
         boolean[] matches = {false};
         long deadline = SystemClock.uptimeMillis() + waitMillis;
         do {
@@ -3314,7 +3322,7 @@ public final class BoardSanity extends Instrumentation {
         waitForIdleSync();
     }
 
-    private static boolean hintShown(Activity activity, BoardView board, ro.atf.chess.MatchHint hint) {
+    private static boolean hintShown(Activity activity, BoardView board, ro.atf.chess.analysis.MatchHint hint) {
         var variation = hint.revealed();
         String firstMove = ChessActivity.compactNotation(variation.move());
         String choice = hint.count() == 1 ? firstMove : activity.getString(R.string.match_analysis_variant, hint.number(), hint.count(), firstMove);

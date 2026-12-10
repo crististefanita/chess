@@ -23,8 +23,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java)
-- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- [NativeContinuationRouteTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/NativeContinuationRouteTest.java)
+- [StockfishStudyAuditTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
 
 </details>
 

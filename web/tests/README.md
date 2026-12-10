@@ -43,9 +43,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java)
 - [NodeTapReceipt.java](../../atf-tests/src/test/java/ro/atf/chess/audit/node/NodeTapReceipt.java)
-- [WebTestPackagesGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java)
+- [WebTestPackagesGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/governance/structure/WebTestPackagesGovernanceTest.java)
 
 </details>
 
@@ -72,5 +72,5 @@ node --test web/tests/stockfish/stockfish-integration.test.mjs web/tests/study/l
 
 </details>
 
-- **Audit JVM.** `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` citește `chess.stockfish.bundle` și o transmite către Node ca `J7_STOCKFISH_BUNDLE`. Extent păstrează valorile originale ale aserțiunilor și un diagnostic limitat la eșec. [Wrapperul JVM pentru Stockfish](../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- **Audit JVM.** `ChessWebStockfishTransportTest#compiledPortsRunTheRealShippedEngine` citește `chess.stockfish.bundle` și o transmite către Node ca `J7_STOCKFISH_BUNDLE`. Extent păstrează valorile originale ale aserțiunilor și un diagnostic limitat la eșec. [Wrapperul JVM pentru Stockfish](../../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java)
 - **Comportament randat.** Folosiți [procedura Playwright](../stockfish.md#proba-stockfish-randată) pentru aplicația servită, interacțiunea în browser și reîncărcare.

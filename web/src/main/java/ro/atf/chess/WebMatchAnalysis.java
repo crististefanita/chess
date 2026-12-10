@@ -1,6 +1,11 @@
 package ro.atf.chess;
 
-import ro.atf.chess.ChessMatch.Result;
+import ro.atf.chess.analysis.MatchAnalysisCache;
+import ro.atf.chess.analysis.MatchHint;
+import ro.atf.chess.engine.stockfish.ExternalEngineAnalysis;
+import ro.atf.chess.match.ChessMatch;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.match.ChessMatch.Result;
 import static ro.atf.chess.WebBoardState.move;
 import static ro.atf.chess.WebBoardState.quote;
 

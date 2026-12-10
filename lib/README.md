@@ -14,8 +14,8 @@ Implementarea și regresiile generice aparțin J0; Chess Lab verifică integrare
   fixează identitatea fișierelor livrate și rămâne lângă perechi în `lib`, ca manifest unic.
 - [POM-ul testelor](../atf-tests/pom.xml) declară Reporting, Test Kit, Governance Kit și versiunea Core selectată
   direct, cu scope `test`. Android împachetează motorul și interfața jocului.
-- [Proba de proveniență](../atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java)
-  verifică perechile. [Guvernanța Extent](../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
+- [Proba de proveniență](../atf-tests/src/test/java/ro/atf/chess/governance/source/PlatformLibraryProvenanceTest.java)
+  verifică perechile. [Guvernanța Extent](../atf-tests/src/test/java/ro/atf/chess/governance/audit/ExtentGovernanceTest.java)
   verifică HTML-ul produs în Chess Lab, inclusiv diagnosticul și probele negative.
 
 ## Ghiduri de utilizare

@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — rute și ediții</strong></summary>
 
-- [DocumentationRoutingTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java)
+- [DocumentationRoutingTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationRoutingTest.java)
 - [Documentație bilingvă](../release/README.md#documentație-bilingvă)
 
 </details>
@@ -44,7 +44,7 @@ flowchart LR
 - Folosește un titlu, Markdown semantic și blocuri cu limbaj declarat. Folosește pași ordonați pentru proceduri și tabele compacte pentru comparații. În tabelele selectate, regula comună măsoară secvențele vizibile de text neîntrerupt. Verifică lățimea coloanelor în pagina randată.
 - Limitează paragrafele vizibile din strategie, guvernanță și calitatea AI la trei propoziții. După cel mult două paragrafe consecutive cu mai multe propoziții, folosește o listă, un tabel sau o schemă. Pliază explicațiile secundare și comenzile lungi.
 - Alege `flowchart LR` pentru flux, `sequenceDiagram` pentru ordinea mesajelor, `stateDiagram-v2` pentru tranziții și `classDiagram` pentru tipuri. Include conținut executabil. Etichetele ocupă o singură linie, cu maximum 18 caractere pe nod în README-ul principal și 24 în rest. Pune etichetele explicite ale nodurilor între ghilimele și folosește 2–16 caractere pentru relații.
-- După fiecare diagramă, pune o legendă închisă cu puncte scurte, urmată de o secțiune **Referințe** separată și închisă. Leagă surse din proiect. [Calitatea AI](../board/ai-quality.md) · [Contractul vizual](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java)
+- După fiecare diagramă, pune o legendă închisă cu puncte scurte, urmată de o secțiune **Referințe** separată și închisă. Leagă surse din proiect. [Calitatea AI](../board/ai-quality.md) · [Contractul vizual](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownVisualContract.java)
 
 ## Verificarea documentației
 
@@ -73,18 +73,18 @@ flowchart LR
 <summary><strong>Referințe — verificări și calificare</strong></summary>
 
 - [ChessGovernanceSuite](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessGovernanceSuite.java)
-- [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java)
+- [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java)
 - [Calificare](../release/README.md#calificare-și-publicare)
 
 </details>
 
 | Zonă verificată | Sursă executabilă |
 |---|---|
-| Proză, linkuri, grupuri | [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) |
-| Diagramă și legendă | [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java) · [Suita punctuală](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) |
-| Tabele selectate | [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java) |
-| README și build | [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java) · [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java) |
-| Fluxuri de joc | [GameFlowDocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java) · [Matricea executabilă](../../atf-tests/test-matrix.md) |
+| Proză, linkuri, grupuri | [DocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java) |
+| Diagramă și legendă | [DiagramLegendContractTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/DiagramLegendContractTest.java) · [Suita punctuală](../../atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) |
+| Tabele selectate | [HardDocumentationTest](../../atf-tests/src/test/java/ro/atf/chess/governance/ai/HardDocumentationTest.java) |
+| README și build | [ModuleReadmeGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/ModuleReadmeGovernanceTest.java) · [ReadmeStackGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java) |
+| Fluxuri de joc | [GameFlowDocumentationGovernanceTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/GameFlowDocumentationGovernanceTest.java) · [Matricea executabilă](../../atf-tests/test-matrix.md) |
 
 Folosește JDK 21 din rădăcina checkout-ului și setează `$workRoot` la un director extern existent. Suita diagramelor acoperă verificările punctuale. Pentru toate componentele de guvernanță, folosește `ChessGovernanceSuite`.
 
@@ -101,12 +101,12 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessDiagramGovernanceSuite' '-Dsu
 
 </details>
 
-- Folosește [ProjectDocumentationIdentityTest](../../atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java) pentru rutele actuale și destinațiile Git istorice, iar [AiDocumentationBudgetTest](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java) pentru limitele documentate și valorile YAML.
+- Folosește [ProjectDocumentationIdentityTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java) pentru rutele actuale și destinațiile Git istorice, iar [AiDocumentationBudgetTest](../../atf-tests/src/test/java/ro/atf/chess/governance/source/AiDocumentationBudgetTest.java) pentru limitele documentate și valorile YAML.
 - Revizuiește [perechea EN/RO comisă](../release/README.md#documentație-bilingvă) înainte de publicare. Înregistrează modificările testelor protejate în [registrul local](ATF_Test_Changes_Baseline.md).
 
 ## Documentație autonomă a proiectului
 
-Păstrează comportamentul Chess, comenzile, selectorii și rutele probelor în Chess. Folosește ATF J0 pentru contractele și proveniența bibliotecilor comune, iar pentru dependențe sau specificații citează sursa care le deține. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java)
+Păstrează comportamentul Chess, comenzile, selectorii și rutele probelor în Chess. Folosește ATF J0 pentru contractele și proveniența bibliotecilor comune, iar pentru dependențe sau specificații citează sursa care le deține. [DocumentationAutonomyTest](../../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationAutonomyTest.java)
 
 ### Practici ATF și verificări Chess
 

@@ -31,8 +31,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — selector, recepții și cazuri de refuz</strong></summary>
 
-- [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java) · [UiPromotionEvidence](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java)
-- [UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+- [PromotionQualification](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/PromotionQualification.java) · [UiPromotionEvidence](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java)
+- [UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java)
 
 </details>
 
@@ -45,7 +45,7 @@ flowchart LR
 
 Verificările funcționale, de accesibilitate și de motor pentru funcționalitatea afectată completează baza compactă.
 
-Proba selectorilor de împachetare verifică domeniul platformei și ruta către ghidul responsabil. [PromotionPackagingEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java)
+Proba selectorilor de împachetare verifică domeniul platformei și ruta către ghidul responsabil. [PromotionPackagingEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java)
 
 ### Selectori și recepții Android
 
@@ -94,8 +94,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — schemele recepțiilor, publicator și teste</strong></summary>
 
-- [Cititorul de calificare](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [Publicatorul recepției browserului](../../../atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java)
-- [Controalele de componentă ale promovării](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) · [Testul identității rulării native](../../../atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java)
+- [Cititorul de calificare](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java) · [Publicatorul recepției browserului](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/CompactUiProofPublisher.java)
+- [Controalele de componentă ale promovării](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java) · [Testul identității rulării native](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidNativeRunIdentityTest.java)
 
 </details>
 
@@ -169,7 +169,7 @@ Publicarea repetă aceleași verificări de admitere. Adaptorul de descărcare a
 
 ## Verificare
 
-[UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java) folosește depozite Git temporare reale și recepții sintetice de driver. Verifică acceptarea fără UI, domenii/limbi omise, substituirea sursei/APK-ului/rulării, contoare false, rânduri eșuate, pachete și PNG-uri modificate, sursa murdară, redenumiri și ocolirea prin comenzi vechi. Publicatoarele ATF efective generează HTML-ul fixture-urilor. Acestea sunt teste offline de admitere, nu acceptare de randare Android sau browser. [Strategia de testare](../README.md)
+[UiPromotionGateTest](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java) folosește depozite Git temporare reale și recepții sintetice de driver. Verifică acceptarea fără UI, domenii/limbi omise, substituirea sursei/APK-ului/rulării, contoare false, rânduri eșuate, pachete și PNG-uri modificate, sursa murdară, redenumiri și ocolirea prin comenzi vechi. Publicatoarele ATF efective generează HTML-ul fixture-urilor. Acestea sunt teste offline de admitere, nu acceptare de randare Android sau browser. [Strategia de testare](../README.md)
 
 ## Ordinea observațiilor native
 
@@ -199,8 +199,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — producător, publicator și cazuri de respingere</strong></summary>
 
-- [BoardSanity.java](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
-- [UiPromotionEvidence.java](../../../release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java) · [UiPromotionGateTest.java](../../../atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java)
+- [BoardSanity.java](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java) · [AndroidSanityPublication.java](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
+- [UiPromotionEvidence.java](../../../release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java) · [UiPromotionGateTest.java](../../../atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java)
 
 </details>
 

@@ -1,25 +1,25 @@
 package ro.atf.chess.study;
 
-import ro.atf.chess.BoardSquare;
-import ro.atf.chess.ChessPosition;
-import ro.atf.chess.QuestCatalog;
-import ro.atf.chess.QuestFinishStudy;
-import ro.atf.chess.QuestHint;
-import ro.atf.chess.QuestPayoff;
-import ro.atf.chess.QuestProgress;
-import ro.atf.chess.QuestReplay;
-import ro.atf.chess.QuestRewards;
-import ro.atf.chess.QuestStep;
-import ro.atf.chess.QuestStore;
+import ro.atf.chess.board.BoardSquare;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.puzzle.QuestCatalog;
+import ro.atf.chess.puzzle.study.QuestFinishStudy;
+import ro.atf.chess.puzzle.QuestHint;
+import ro.atf.chess.puzzle.QuestPayoff;
+import ro.atf.chess.puzzle.progress.QuestProgress;
+import ro.atf.chess.puzzle.QuestReplay;
+import ro.atf.chess.puzzle.progress.QuestRewards;
+import ro.atf.chess.puzzle.QuestStep;
+import ro.atf.chess.puzzle.progress.QuestStore;
 import static ro.atf.chess.WebBoardState.move;
 import static ro.atf.chess.WebBoardState.placement;
 import static ro.atf.chess.WebBoardState.quote;
 
 import java.util.List;
 import java.util.stream.Collectors;
-import ro.atf.chess.ChessPosition.Move;
-import ro.atf.chess.QuestCatalog.Objective;
-import ro.atf.chess.QuestCatalog.Quest;
+import ro.atf.chess.position.ChessPosition.Move;
+import ro.atf.chess.puzzle.QuestCatalog.Objective;
+import ro.atf.chess.puzzle.QuestCatalog.Quest;
 
 /** Worker adapter for the same puzzle catalog, save format and decisions used by Android. */
 public final class WebQuestStudy {

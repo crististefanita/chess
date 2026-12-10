@@ -25,7 +25,7 @@ flowchart LR
 <summary><strong>Referințe — autoritatea de promovare</strong></summary>
 
 - [ReleaseGate.java](../../release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java)
-- [PromotionQualification.java](../../release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java)
+- [PromotionQualification.java](../../release-tools/src/main/java/ro/atf/chess/release/qualification/PromotionQualification.java)
 
 </details>
 
@@ -93,7 +93,7 @@ flowchart LR
 Catalogul trimite la `reports/README.md` al fiecărei ediții. Păstrează câte un link direct pentru fiecare dovadă și menține căile folosite de calificare și livrare. Grupează dovezile auxiliare în `android/`, `web/`, `governance/` sau `publication/`.
 
 1. Compară octeții dovezilor înainte și după reorganizarea indexului. Păstrează rapoartele Extent, arhivele și commiturile sursă originale.
-2. Rulează verificarea offline a dosarului pe ambele ramuri. Verifică acoperirea indexului, linkurile și fișierele HTML duplicate, amprentele arhivelor și CRC-urile. Reconciliază fiecare caz JVM cu XML-ul Surefire original și reia toate cele trei faze Android Game Review, inclusiv restartul, în raport cu rularea calificată și totalul publicat de aserțiuni. [Verificări executabile](../../atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java)
+2. Rulează verificarea offline a dosarului pe ambele ramuri. Verifică acoperirea indexului, linkurile și fișierele HTML duplicate, amprentele arhivelor și CRC-urile. Reconciliază fiecare caz JVM cu XML-ul Surefire original și reia toate cele trei faze Android Game Review, inclusiv restartul, în raport cu rularea calificată și totalul publicat de aserțiuni. [Verificări executabile](../../atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java)
 3. Verifică paritatea commiturilor EN/RO. Pentru reluarea livrării folosește `local-delivery` cu APK-ul arhivat exact. Verificarea dosarului citește cele două ediții calificate din catalog și folosește checkout-ul Git și classpath-ul release-tools.
 
 ```powershell
@@ -196,7 +196,7 @@ if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
 </details>
 
-Poarta de paritate compară documentele urmărite în Git, ordinea titlurilor, linkurile, dovezile exacte ale ediției și obiectele Git comune. Fișierele declarate separat pe ediție conțin elementele localizate de guvernanță și RAG. [Contractul perechii](../../release-tools/src/main/java/ro/atf/chess/release/DocumentationPair.java) · [Strategia de testare](../testing/README.md#alegerea-nivelului)
+Poarta de paritate compară documentele urmărite în Git, ordinea titlurilor, linkurile, dovezile exacte ale ediției și obiectele Git comune. Fișierele declarate separat pe ediție conțin elementele localizate de guvernanță și RAG. [Contractul perechii](../../release-tools/src/main/java/ro/atf/chess/release/documentation/DocumentationPair.java) · [Strategia de testare](../testing/README.md#alegerea-nivelului)
 
 ## Excepție strictă pentru instalarea APK-ului exact
 
@@ -217,7 +217,7 @@ Aplicați excepția când publicarea are aprobare explicită, semnatarul s-a sch
 - Citiți certificatul curent din [catalogul edițiilor](../../release/README.md). Edițiile stricte îl identifică în recepția de calificare. Edițiile cu excepție îl identifică în recepția de build.
 - `Initialize-J7Signing.ps1` verifică înregistrarea completă de semnare din `infrastructure/signing` sub `-DataRoot`, în afara surselor și a TMP. Înregistrarea [`.atf-signing`](../../release-tools/.atf-signing/README.md) din proiect se încarcă automat dacă există. Parola PKCS12 este protejată cu DPAPI pentru contul Windows original. Recuperați identitatea separat pe alt cont.
 - Încărcați `J7_SIGNING_STORE` și `J7_SIGNING_PASSWORD` prin dot-sourcing în sesiunea de build. O înlocuire autorizată folosește `-StartNewIdentity`, cu `-ProjectIdentity` pentru înregistrarea proiectului. Inițializarea citește certificatul curent din catalog. Scriptul de continuitate acceptă și o bază explicită.
-- `signing-continuity` cere același certificat în modul `UPGRADE`. Un certificat schimbat cere `CLEAN_INSTALL`. Android nu migrează salvările între semnatari diferiți. Proba semnată compară octeții APK-ului instalat și cere un emulator fără jocul instalat. [Controale ale certificatului](../../atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java)
+- `signing-continuity` cere același certificat în modul `UPGRADE`. Un certificat schimbat cere `CLEAN_INSTALL`. Android nu migrează salvările între semnatari diferiți. Proba semnată compară octeții APK-ului instalat și cere un emulator fără jocul instalat. [Controale ale certificatului](../../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java)
 
 Folosiți candidatul extern, propriul depozit Maven și căi noi pentru rapoarte. Verificați compatibilitatea API Android cu `-Pj7Distribution :app:assembleRelease :app:lintRelease`. Păstrați rezultatul lint alături de recepția APK-ului semnat. Rulați `:app:assembleReleaseAndroidTest` când pregătiți verificările separate pe dispozitiv.
 
@@ -300,7 +300,7 @@ Indicați rădăcina exactă a checkout-ului analizat ca `source-root`. CLI-ul r
 $paths = @(git -C $checkout diff --name-only --no-renames $reviewBase $candidateCommit)
 . "$scratch/release-tools/scripts/ReleaseWorkspace.ps1"
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Join-Path $scratch release-tools)
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseRag $scratch @paths
+java -cp $releaseClasspath ro.atf.chess.release.rag.ReleaseRag $scratch @paths
 ```
 
 </details>
@@ -333,7 +333,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — revizuire și checkpoint</strong></summary>
 
-- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java)
+- [RagEvidenceReview.java](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java)
 - [pilot.mjs](../../release-tools/langgraph/pilot.mjs)
 
 </details>

@@ -22,9 +22,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [HardAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java)
-- [HardMoveAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
-- [HardLeagueAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
+- [HardAuditedGameTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardAuditedGameTest.java)
+- [HardMoveAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAuditTest.java)
+- [HardLeagueAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java)
 
 </details>
 
@@ -32,7 +32,7 @@ Acest ghid păstrează contractele auditului Native. Analiza calculată nouă ap
 
 - **O singură căutare pe poziție.** `ChessMatch.analyzeBot(HARD)` întoarce mutarea aleasă și raportul aceleiași decizii native. `HardAuditedGame` păstrează recepția până când o mutare legală avansează checkpoint-ul.
 - **Fiecare semimutare jucată.** Mutările de deschidere înghețate și replicile Stockfish cer și ele o analiză Hard înainte de joc. Sugestia de control rămâne separată de mutarea efectivă.
-- **Calificare.** [Contractele de componentă](../../../atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java) resping dovezile lipsă sau străine. [Publicatorul ligii](../../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java) rejucă recepțiile brute înainte de publicarea ratingului în Extent.
+- **Calificare.** [Contractele de componentă](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardAuditedGameTest.java) resping dovezile lipsă sau străine. [Publicatorul ligii](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java) rejucă recepțiile brute înainte de publicarea ratingului în Extent.
 
 ## Identitatea căutării și interpretarea
 
@@ -50,7 +50,7 @@ LearningGameAuditTest verifică forma JSON veche, metadatele reale, schimbarea i
 
 ## Validarea recepțiilor
 
-`HardMoveAudit` rejucă fiecare PV și verifică legalitatea, materialul, finalurile, contoarele și drepturile. Un PV cu scor zero oprit înaintea orizontului este acceptat numai când întregul istoric anterior împreună cu traseul căutat dovedește cel puțin trei apariții. Un contraexemplu cu același FEN, dar alt istoric anterior, trebuie respins. [Testele recepției native](../../../atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java)
+`HardMoveAudit` rejucă fiecare PV și verifică legalitatea, materialul, finalurile, contoarele și drepturile. Un PV cu scor zero oprit înaintea orizontului este acceptat numai când întregul istoric anterior împreună cu traseul căutat dovedește cel puțin trei apariții. Un contraexemplu cu același FEN, dar alt istoric anterior, trebuie respins. [Testele recepției native](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAuditTest.java)
 
 Partida nu poate juca înaintea analizei checkpoint-ului curent. O mutare invalidă păstrează recepția în așteptare; una legală o consumă. Verificatorul ligii respinge recepțiile omise, repetate, reordonate sau străine și cere ca Hard să joace alegerea efectiv auditată.
 
@@ -63,7 +63,7 @@ Amprenta de manifest de încredere, păstrată separat, fixează șase roluri: J
 
 Plafonul depinde de calea efectivă: repertoriul exact păstrează alocația explicită din `match-ai.yaml`, iar ieșirea din repertoriu folosește politica activă `hard-adaptive.yaml`. O depășire cu un nod eșuează în ambele cazuri. Nodurile raportate aici sunt suplimentare: căutarea inițială H3 rămâne în afara acelui contor, conform API-ului nativ. Nu eticheta valoarea drept totalul tuturor vizitelor. Corectarea contabilizării nu schimbă pragurile `hard-quest-transfer.yaml` sau granița lotului de antrenament. Raportul măsoară prime decizii; nu dovedește toate replicile ori conversia completă.
 
-[Contractele auditului](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java) · [Benchmarkul nativ](../../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+[Contractele auditului](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestAuditTest.java) · [Benchmarkul nativ](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestTransferBenchmarkTest.java)
 
 ## Rularea și publicarea calibrării
 

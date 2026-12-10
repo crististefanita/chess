@@ -17,7 +17,7 @@ pionul de pe coloana vecină, altă piesă sau lipsa blocajului direct păstreaz
 [Politica tipizată](../../chess-core/src/main/resources/pawn-blockade.yaml) elimină o fracție
 configurabilă din bonusul existent al avansării în final. Zero sau dezactivarea sunt neutre.
 Modelul este comun pentru Basic, Advanced, Hard, indicii și Game Review; politica de noduri
-neschimbată nu implică alegeri identice la nivelurile inferioare. [Geometria](../../chess-core/src/main/java/ro/atf/chess/PawnRace.java)
+neschimbată nu implică alegeri identice la nivelurile inferioare. [Geometria](../../chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnRace.java)
 nu conține ID de problemă, căutare după FEN, cheie din catalog sau scor de la profesor.
 
 ## Confirmarea taxată a liderului
@@ -36,9 +36,9 @@ conversia partidei rezultate nu a fost suficientă.
 
 ## Probe și limite
 
-[PawnBlockadeTest](../../atf-tests/src/test/java/ro/atf/chess/PawnBlockadeTest.java) verifică ambele
+[PawnBlockadeTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnBlockadeTest.java) verifică ambele
 culori, tempoul inițial, regele care ajunge promovarea, pionii vecini, neutralitatea cu turnuri,
-confirmarea întreruptă și YAML strict. [PawnRaceEvidenceTest](../../atf-tests/src/test/java/ro/atf/chess/PawnRaceEvidenceTest.java)
+confirmarea întreruptă și YAML strict. [PawnRaceEvidenceTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceEvidenceTest.java)
 păstrează martorii reci Stockfish H17/H19 liberi/forțați, respinge fazele alterate și păstrează
 subpromovarea corectă la cal împotriva fiecărei replici legale.
 
@@ -49,6 +49,6 @@ salvate este regresie, nu observație nouă. Victoria într-un final compus este
 Păstrează verdicte separate pentru recomandare, calibrarea scorului, catalogul complet și forța
 în partide. [Protocolul studiilor native](../testing/engine/puzzles/hard-puzzle-study.md)
 
-[PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java)
+[PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceScoreBenchmarkTest.java)
 păstrează separat obiectivul deschis: `Ke6`, confirmat independent ca victorie→remiză, nu
 poate primi GOOD după repararea recomandării câștigătoare. Eșecul rămâne explicit.

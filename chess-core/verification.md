@@ -24,9 +24,9 @@ Aici se aleg verificările de legalitate, indicii și forță măsurată. Compon
 <details>
 <summary>Dovezi pentru deschideri și repertoriu</summary>
 
-Variația deschiderilor este guvernată de [OpeningVarietyTest](../atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java): întregul catalog redactat, decizii native la toate nivelurile, eșecuri de persistare atomică, salvări vechi, istoric și înlocuirea sloturilor. Indiciul aceleiași poziții și analiza finală trebuie să fie identice între alegerile partidelor. O partidă auditată nouă măsoară separat calitatea transferului față de aceste contracte deterministe de componentă.
+Variația deschiderilor este guvernată de [OpeningVarietyTest](../atf-tests/src/test/java/ro/atf/chess/opening/book/OpeningVarietyTest.java): întregul catalog redactat, decizii native la toate nivelurile, eșecuri de persistare atomică, salvări vechi, istoric și înlocuirea sloturilor. Indiciul aceleiași poziții și analiza finală trebuie să fie identice între alegerile partidelor. O partidă auditată nouă măsoară separat calitatea transferului față de aceste contracte deterministe de componentă.
 
-Schimbările repertoriului cer propria verificare a domeniului: fixează rădăcina verificată independent și toate semimutările PV oferite, compară replicile adverse libere la H17/H19, păstrează orizontul și alocația de noduri și include un context unde aceeași mutare de piesă este bună. O corecție de poziție exactă nu trebuie raportată drept câștig general de căutare ori Elo. [Exemplu nativ și dovadă independentă](../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
+Schimbările repertoriului cer propria verificare a domeniului: fixează rădăcina verificată independent și toate semimutările PV oferite, compară replicile adverse libere la H17/H19, păstrează orizontul și alocația de noduri și include un context unde aceeași mutare de piesă este bună. O corecție de poziție exactă nu trebuie raportată drept câștig general de căutare ori Elo. [Exemplu nativ și dovadă independentă](../atf-tests/src/test/java/ro/atf/chess/opening/book/NimzoRepertoireTest.java)
 
 </details>
 
@@ -75,12 +75,12 @@ node scripts/verify-mate-in-three.cjs $chessJs chess-core/src/main/resources/mat
 
 ### Invariantele legalității poziției
 
-[VirtualLegalityComponentTest](../atf-tests/src/test/java/ro/atf/chess/VirtualLegalityComponentTest.java)
-și [RayOccupancyComponentTest](../atf-tests/src/test/java/ro/atf/chess/RayOccupancyComponentTest.java)
+[VirtualLegalityComponentTest](../atf-tests/src/test/java/ro/atf/chess/position/VirtualLegalityComponentTest.java)
+și [RayOccupancyComponentTest](../atf-tests/src/test/java/ro/atf/chess/position/RayOccupancyComponentTest.java)
 oferă opt teste de componentă. Compară listele complete și ordonate de mutări
 legale și tactice, șahul și rezultatul, cheile de repetiție și tablele rezultate cu
-[LegalityReferencePosition](../atf-tests/src/test/java/ro/atf/chess/LegalityReferencePosition.java)
-și [LegalityReferenceRules](../atf-tests/src/test/java/ro/atf/chess/LegalityReferenceRules.java),
+[LegalityReferencePosition](../atf-tests/src/test/java/ro/atf/chess/position/LegalityReferencePosition.java)
+și [LegalityReferenceRules](../atf-tests/src/test/java/ro/atf/chess/position/LegalityReferenceRules.java),
 referințe rezervate testelor și înghețate din `800d1a527df3d8f094b2538767dcee82ed58cf8e`.
 Această referință a poziției complete păstrează calculul anterior al legalității,
 independent de calea optimizată a atacurilor virtuale și ocupării.
@@ -134,7 +134,7 @@ schimbarea ramurii, transpozițiile exacte, pierderea rocadei și ieșirea real�
 din teorie. Replicile pe profil și cele rezervate analizei își păstrează domeniul.
 Regulile efective rejucă fiecare cadru și întreaga continuare documentată.
 
-[Frontiera indiciului](../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Contractele deschiderilor](../atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java) · [Paritatea rejucării Web](../atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java)
+[Frontiera indiciului](../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java) · [Contractele deschiderilor](../atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningPlayTest.java) · [Paritatea rejucării Web](../atf-tests/src/test/java/ro/atf/chess/engine/coaching/replay/WebHintReplayComponentTest.java)
 
 `HintRecaptureRegressionTest` verifică răspunsurile legale de captură cu șah, comparația rădăcinilor încheiate, modul cache-ului și politica plafonată. [Eligibilitatea extensiei](../docs/board/ai-quality.md#eligibilitatea-extensiei)
 
@@ -163,7 +163,7 @@ Porniți altă campanie doar după ce un candidat numit schimbă o ratare păstr
 
 - [Calificarea Stockfish](../web/stockfish.md#verificare) separă componente, transport gazdă, WASM și APK real. ChessWebStockfishTransportTest importă aserțiunile originale Node și respinge recepțiile străine/goale. Validarea comună nu declară Android trecut. Native Hard rămâne independent.
 
-Fațada [StockfishCoaching](src/main/java/ro/atf/chess/StockfishCoaching.java) și transportul [StockfishTransport](src/main/java/ro/atf/chess/StockfishTransport.java) sunt separate de adversarul Native. Partida, tabla manuală, deschiderea și review-ul cer FEN/istoric complet, identitate exactă de sursă/opțiuni și PV legale. Comparațiile liber/jucat au adâncime comună încheiată, fără limite amestecate sau lot MultiPV parțial. PV mai lungă nu dovedește forță; căutarea încheiată nu este dovadă exhaustivă, iar plafonul cerut nu este lucrul consumat.
+Fațada [StockfishCoaching](src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java) și transportul [StockfishTransport](src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) sunt separate de adversarul Native. Partida, tabla manuală, deschiderea și review-ul cer FEN/istoric complet, identitate exactă de sursă/opțiuni și PV legale. Comparațiile liber/jucat au adâncime comună încheiată, fără limite amestecate sau lot MultiPV parțial. PV mai lungă nu dovedește forță; căutarea încheiată nu este dovadă exhaustivă, iar plafonul cerut nu este lucrul consumat.
 
 Componentele `StockfishCoachingComponentTest`, `AndroidStockfishCoachingTest` și `ExternalEngineAnalysisTest` verifică istorice, cohorte complete, anulare, arhive și perspectiva WDL. Stockfish blocat permite adversarului Native programat independent să încheie cu aceeași mutare, orizont și lucru. Proba Web compilată verifică și ea această graniță cu adversarul Java real. Extent păstrează numerele și aserțiunile rulării; componentele nu califică randarea Android.
 

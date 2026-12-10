@@ -1,5 +1,8 @@
 package ro.atf.chess.android;
 
+import ro.atf.chess.android.board.ChessHeader;
+import ro.atf.chess.android.match.MatchLabels;
+import ro.atf.chess.android.storage.ChessProgressStore;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Build;
@@ -12,8 +15,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.Date;
-import ro.atf.chess.MatchListEntry;
-import ro.atf.chess.MatchStore;
+import ro.atf.chess.match.presentation.MatchListEntry;
+import ro.atf.chess.match.storage.MatchStore;
 
 public final class MatchListActivity extends LocalizedActivity {
     static final int SAVED_REQUEST = 18;
@@ -48,7 +51,7 @@ public final class MatchListActivity extends LocalizedActivity {
         }
         boolean finished = getIntent().getBooleanExtra(FINISHED, false);
         var store = new ChessProgressStore(this).matches();
-        var header = new ChessHeader(this, finished ? ro.atf.chess.UiChrome.Page.FINISHED : ro.atf.chess.UiChrome.Page.SAVED,
+        var header = new ChessHeader(this, finished ? ro.atf.chess.locale.UiChrome.Page.FINISHED : ro.atf.chess.locale.UiChrome.Page.SAVED,
                 R.id.match_list_back, getString(finished ? R.string.match_archive : R.string.match_saved_games), this::finish);
         header.title().setId(R.id.match_list_title);
         ((android.view.ViewGroup) page.findViewById(R.id.match_list_header)).addView(header);

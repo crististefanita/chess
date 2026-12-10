@@ -26,9 +26,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
-- [LiteOpponentRating](../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java)
-- [ChessWebStockfishTransportTest](../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java)
+- [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java)
+- [LiteOpponentRating](../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentRating.java)
+- [ChessWebStockfishTransportTest](../../../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java)
 
 </details>
 
@@ -70,7 +70,7 @@ Sanity-ul motorului inclus păstrează cele 37 aserțiuni de coaching și adaug�
 
 ## Calibrare nesaturată, maximum 100 jocuri
 
-[Politica YAML](../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java) colectează într-un director extern nou sub `SAH_STUDY_ROOT`, cu clasele de joc înghețate.
+[Politica YAML](../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml) fixează plafonul, nodurile pilotului, ancora, familiile, prefixele și bootstrapul înainte de joc. [LiteOpponentLeague](../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java) colectează într-un director extern nou sub `SAH_STUDY_ROOT`, cu clasele de joc înghețate.
 
 - Pilot: două familii, ambele culori, pentru fiecare buget predeclarat al ancorei. Dacă niciun scor rezolvat nu intră în interval, se folosește fallbackul declarat. Toate încercările intră în același plafon.
 - Se alege ancora pilot cea mai apropiată de 50%; neterminatele rămân separate. Rezultatele finale nu schimbă ancora.

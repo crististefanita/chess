@@ -25,8 +25,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [NativeMinimaxWindowTest](../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
-- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java)
+- [NativeMinimaxWindowTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java)
+- [StockfishStudyAuditTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java)
 
 </details>
 
@@ -48,7 +48,7 @@ Referințe Stockfish 19: [căutare și liniștire](https://github.com/official-s
 
 A doua idee are un [copil cu cache pe decizie](../../../docs/testing/engine/search/hard-cache-reuse.md): −8,98% lucru pe catalog și −22,13% pe 24 surse excluse, cu CPU serial limitat ca domeniu. Defectul real de memorie al dovezii a fost reparat în v2 separat. Meciul corectat și regresia moderată training-090 rămân distincte.
 
-[NativeMinimaxWindowTest](../../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java) enumeră independent toate ramurile H1–H3 cu evaluatorul comun declarat. PVS/alpha-beta, ferestre nule, câștiguri stricte/egalități și cache cald trebuie să coincidă. Martorii H5 protejează cele trei continuări reale. Nu dovedește evaluator antrenat sau Elo.
+[NativeMinimaxWindowTest](../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java) enumeră independent toate ramurile H1–H3 cu evaluatorul comun declarat. PVS/alpha-beta, ferestre nule, câștiguri stricte/egalități și cache cald trebuie să coincidă. Martorii H5 protejează cele trei continuări reale. Nu dovedește evaluator antrenat sau Elo.
 
 ## Primul prototip cu limite
 

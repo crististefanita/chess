@@ -23,8 +23,8 @@ test('AI name and level are adjacent to their captures across orientation and hi
 });
 
 test('AI names and level remain adjacent to captures without a browser or emulator', async () => {
-    const core = await readFile(new URL('../../../../chess-core/src/main/java/ro/atf/chess/MatchOpponentName.java', import.meta.url), 'utf8');
-    const native = await readFile(new URL('../../../../android/app/src/main/java/ro/atf/chess/android/MatchLabels.java', import.meta.url), 'utf8');
+    const core = await readFile(new URL('../../../../chess-core/src/main/java/ro/atf/chess/match/MatchOpponentName.java', import.meta.url), 'utf8');
+    const native = await readFile(new URL('../../../../android/app/src/main/java/ro/atf/chess/android/match/MatchLabels.java', import.meta.url), 'utf8');
     const activity = await readFile(new URL('../../../../android/app/src/main/java/ro/atf/chess/android/ChessActivity.java', import.meta.url), 'utf8');
     const worker = await readFile(new URL('../../../src/main/java/ro/atf/chess/WebChessGame.java', import.meta.url), 'utf8');
     for (const [level, name] of [['BASIC', 'Alex'], ['ADVANCED', 'Mira'], ['HARD', 'Atlas']]) {

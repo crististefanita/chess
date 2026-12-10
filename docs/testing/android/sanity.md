@@ -56,8 +56,8 @@ flowchart LR
 
 - [Buildul aplicației](../../../android/app/build.gradle)
 - [Scriptul sanity](../../../scripts/run-android-sanity.ps1) · [BoardSanity](../../../android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java)
-- [Publicatorul recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
-- [Testele offline ale recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java)
+- [Publicatorul recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
+- [Testele offline ale recepțiilor](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidReceiptTest.java)
 
 </details>
 
@@ -149,8 +149,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — verificarea gesturilor și recepțiile de vorbire</strong></summary>
 
-- [Publicatorul TalkBack](../../../atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java) · [Cititorul dovezilor de vorbire](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java)
-- [Testul proiecției indiciului](../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) · [Testul graficului](../../../atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java)
+- [Publicatorul TalkBack](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/TalkBackPublication.java) · [Cititorul dovezilor de vorbire](../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/review/GameReviewSpeechEvidence.java)
+- [Testul proiecției indiciului](../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java) · [Testul graficului](../../../atf-tests/src/test/java/ro/atf/chess/review/layout/GameReviewGraphLayoutTest.java)
 
 </details>
 

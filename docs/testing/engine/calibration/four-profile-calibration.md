@@ -39,8 +39,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — Jocuri și estimare</strong></summary>
 
-- [Colectorul de partide](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
-- [Calculul ratingului](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java)
+- [Colectorul de partide](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java)
+- [Calculul ratingului](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRating.java)
 
 </details>
 
@@ -70,7 +70,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — Rejucarea puzzle-urilor</strong></summary>
 
-- [Verificarea prefixului și a verdictului](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java)
+- [Verificarea prefixului și a verdictului](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileEvidenceTest.java)
 
 </details>
 
@@ -107,7 +107,7 @@ mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
   "-Dchess.anchorRefresh=$anchorEvidence" "-Dchess.extent=$anchorReport"
 ```
 
-Pentru o colecție nouă folosiți [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java) sau [AnchorCalibration](../../../../atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java), cu clasele de joc și binarele motoarelor pregătite și fixate înainte de colectare. Reluați o partidă întreruptă numai conform regulii prefixului exact și păstrați încercarea originală.
+Pentru o colecție nouă folosiți [FourProfileMeasurement](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java) sau [AnchorCalibration](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibration.java), cu clasele de joc și binarele motoarelor pregătite și fixate înainte de colectare. Reluați o partidă întreruptă numai conform regulii prefixului exact și păstrați încercarea originală.
 
 </details>
 

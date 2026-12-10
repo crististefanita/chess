@@ -141,6 +141,9 @@ JaCoCo arată ce ramuri de cod au fost parcurse de teste. Rejucarea verifică ce
 
 [Verificarea automată](../../.github/workflows/chess-components.yml) rulează separat `ChessComponentSuite` și `ChessGovernanceSuite` pentru push-urile și pull request-urile selectate de workflow. Fiecare job păstrează commitul executat, raportul Extent și XML-urile Surefire. Calificarea Android și a site-ului împachetat folosește porțile de platformă.
 
+Suita de guvernanță verifică dimensiunea pachetelor și organizarea directoarelor
+direct din sursele Java. Raportul numește pachetele și fișierele de revizuit. [Coeziunea pachetelor](../code-quality.md#coeziunea-pachetelor)
+
 ### Porțile dovezilor externe
 
 [Intrări explicite și refuzul dovezilor nevalide](../../atf-tests/test-matrix.md#porțile-dovezilor-externe)
@@ -177,7 +180,7 @@ flowchart LR
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
 - [ExtentAudit.java](../../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
-- [ExtentGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java)
+- [ExtentGovernanceTest.java](../../atf-tests/src/test/java/ro/atf/chess/governance/audit/ExtentGovernanceTest.java)
 
 </details>
 

@@ -44,7 +44,7 @@ verticală lasă multă lățime nefolosită. Explorați o așezare peisaj comun
 cu explicația lângă tablă, păstrând dimensiunea sursă/redare și comenzile
 de 48 dp. Cereți dreptunghiuri în componente RO/EN și capturi native înainte
 de schimbarea contractului actual fără salturi.
-[Controalele explicației](../../atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java)
+[Controalele explicației](../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java)
 
 **P2 · Pregătirea accesibilității native compacte.** Proba compactă veche se oprește la comanda Game Review vizibilă, deoarece instantaneul nodului de accesibilitate o raportează indisponibilă. Păstrați observația eșuată; actualizați și verificați nodul real înaintea apăsării, fără creșterea timeout-ului. Păstrați verificările Game Review cu text mărit și rotația RO/EN drept controale de regresie separate. Acestea nu închid eșecul helperului vechi.
 
@@ -111,4 +111,4 @@ Verificați ultima opțiune, închiderea prin tastatură, revenirea focusului ș
 
 ## Etichetele surselor în redarea memorată
 
-**P2 · Proveniență randată pe Android.** APK-ul de distribuție semnat conține resursele EN/RO pentru sumarul și scorul Stockfish. Verificarea vizuală nativă rămâne parcată până la o rulare autorizată pe emulator. Proba Web compactă a observat eticheta Stockfish 19 Lite live și tabla fixă în ambele limbi. Referința memorată și estimarea locală rămân acoperite de [componenta auditată Deschideri](../../atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java). [Sursele scorurilor](../board/analysis-sources.md)
+**P2 · Proveniență randată pe Android.** APK-ul de distribuție semnat conține resursele EN/RO pentru sumarul și scorul Stockfish. Verificarea vizuală nativă rămâne parcată până la o rulare autorizată pe emulator. Proba Web compactă a observat eticheta Stockfish 19 Lite live și tabla fixă în ambele limbi. Referința memorată și estimarea locală rămân acoperite de [componenta auditată Deschideri](../../atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebOpeningStudyTest.java). [Sursele scorurilor](../board/analysis-sources.md)

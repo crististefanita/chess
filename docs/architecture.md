@@ -57,9 +57,9 @@ stateDiagram-v2
 <details>
 <summary><strong>Legendă — identitatea comenzii și persistența</strong></summary>
 
-- [`ChessGameSession`](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java) verifică revizia așteptată înaintea mutării jucătorului sau botului. Legalitatea, rezultatul partidei și partea la mutare continuă să limiteze comanda.
+- [`ChessGameSession`](../chess-core/src/main/java/ro/atf/chess/match/ChessGameSession.java) verifică revizia așteptată înaintea mutării jucătorului sau botului. Legalitatea, rezultatul partidei și partea la mutare continuă să limiteze comanda.
 - Adaptorul deține persistența și lucrul amânat. Primirea unei replici nu autorizează aplicarea ei la altă poziție sau în alt slot.
-- [`MatchStore`](../chess-core/src/main/java/ro/atf/chess/MatchStore.java) și preferințele platformei păstrează partidele înregistrate. [`GameReviewSession`](../chess-core/src/main/java/ro/atf/chess/GameReviewSession.java) deține navigarea analizei; inspectarea unei variante păstrează istoricul sursă.
+- [`MatchStore`](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) și preferințele platformei păstrează partidele înregistrate. [`GameReviewSession`](../chess-core/src/main/java/ro/atf/chess/review/GameReviewSession.java) deține navigarea analizei; inspectarea unei variante păstrează istoricul sursă.
 - Componentele verifică restaurarea cu codec-urile reale și preferințe în memorie. Restartul real de proces și focusul platformei rămân dovezi de integrare nativă.
 
 </details>
@@ -67,8 +67,8 @@ stateDiagram-v2
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [ChessGameSession.java](../chess-core/src/main/java/ro/atf/chess/ChessGameSession.java)
-- [MatchStore.java](../chess-core/src/main/java/ro/atf/chess/MatchStore.java)
+- [ChessGameSession.java](../chess-core/src/main/java/ro/atf/chess/match/ChessGameSession.java)
+- [MatchStore.java](../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java)
 
 </details>
 
@@ -87,7 +87,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — decizii și verdicturi de calitate separate</strong></summary>
 
-- [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java) și politicile YAML definesc alocațiile adversarului și analizei. Păstrați recepțiile lucrului efectiv la compararea rezultatelor.
+- [`MatchAiPolicy`](../chess-core/src/main/java/ro/atf/chess/engine/analysis/MatchAiPolicy.java) și politicile YAML definesc alocațiile adversarului și analizei. Păstrați recepțiile lucrului efectiv la compararea rezultatelor.
 - O mutare Basic sau Advanced rămâne decizia acelui profil când se observă și analiza Hard shadow sau un indiciu public.
 - Indiciul compară liniile candidate și replicile lor. Game Review evaluează partida înregistrată cu propria alocație configurată. O dovadă incompletă nu inventează un scor final sau o recomandare completată.
 - [Calitatea AI](board/ai-quality.md) deține semantica de căutare. [Statusul nativ](testing/engine/hard-status.md) distinge obiectivele acceptate, constatările oracolului independent și incertitudinea protocolului de rating.
@@ -97,8 +97,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [MatchHint.java](../chess-core/src/main/java/ro/atf/chess/MatchHint.java)
-- [GameReview.java](../chess-core/src/main/java/ro/atf/chess/GameReview.java)
+- [MatchHint.java](../chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java)
+- [GameReview.java](../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
 
 </details>
 
@@ -132,8 +132,8 @@ flowchart LR
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
 - [ExtentAudit.java](../atf-tests/src/test/java/ro/atf/chess/audit/ExtentAudit.java)
-- [ComponentQualification.java](../release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java)
-- [NativeQualification.java](../release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java)
+- [ComponentQualification.java](../release-tools/src/main/java/ro/atf/chess/release/qualification/ComponentQualification.java)
+- [NativeQualification.java](../release-tools/src/main/java/ro/atf/chess/release/qualification/NativeQualification.java)
 
 </details>
 

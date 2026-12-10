@@ -1,11 +1,16 @@
 package ro.atf.chess;
 
+import ro.atf.chess.analysis.MatchEvaluation;
+import ro.atf.chess.match.ChessMatch;
+import ro.atf.chess.position.ChessPosition;
+import ro.atf.chess.board.BoardSquare;
+import ro.atf.chess.match.presentation.MatchCaptures;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import ro.atf.chess.ChessPosition.Move;
-import ro.atf.chess.ChessPosition.Side;
-import ro.atf.chess.OpeningCatalog.Text;
+import ro.atf.chess.position.ChessPosition.Move;
+import ro.atf.chess.position.ChessPosition.Side;
+import ro.atf.chess.opening.study.OpeningCatalog.Text;
 
 /** Values shared by the board views exposed across the worker boundary. */
 public final class WebBoardState {

@@ -28,9 +28,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [HardMoveAudit](../../atf-tests/src/test/java/ro/atf/chess/HardMoveAudit.java)
-- [NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java)
-- [HardQuestTransferBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java)
+- [HardMoveAudit](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAudit.java)
+- [NativeMinimaxWindowTest](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java)
+- [HardQuestTransferBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestTransferBenchmarkTest.java)
 
 </details>
 
@@ -125,9 +125,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [PairedElo](../../atf-tests/src/test/java/ro/atf/chess/PairedElo.java)
-- [PairedEloResolvedTest](../../atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java)
-- [NativeHardPairedExchangeTest](../../atf-tests/src/test/java/ro/atf/chess/NativeHardPairedExchangeTest.java)
+- [PairedElo](../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/PairedElo.java)
+- [PairedEloResolvedTest](../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/PairedEloResolvedTest.java)
+- [NativeHardPairedExchangeTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardPairedExchangeTest.java)
 
 </details>
 
@@ -154,6 +154,6 @@ Raportează victorii, remize, înfrângeri și neterminate (W/D/L/U), ΔElo pe p
 
 ## Rezultat auditabil și decizie
 
-Publică în Extent rândurile originale așteptat, observat și verdict. Leagă dovada de sursă, rulare și istoric. Păstrează indexul studiului, PGN-urile complete și jurnalul rejucabil sub `SAH_STUDY_ROOT`, împreună cu înregistrările brute de arbitraj și analiză necesare reproducerii. [Verificarea recepțiilor de ligă](../../atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java)
+Publică în Extent rândurile originale așteptat, observat și verdict. Leagă dovada de sursă, rulare și istoric. Păstrează indexul studiului, PGN-urile complete și jurnalul rejucabil sub `SAH_STUDY_ROOT`, împreună cu înregistrările brute de arbitraj și analiză necesare reproducerii. [Verificarea recepțiilor de ligă](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java)
 
 Consemnează reperul și candidatul, schimbarea, verdictele de regresie și transfer, conversia, bilanțul W/D/L/U, ΔElo cu incertitudine sau `NOT_MEASURED`, lucrul taxat și p95. Scrie decizia și criteriul care a determinat-o. Calificarea APK aparține procesului de release.

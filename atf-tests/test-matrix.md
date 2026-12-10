@@ -164,7 +164,7 @@ flowchart LR
 <summary><strong>Referințe — executor și publicator</strong></summary>
 
 - [Ghidul Android sanity](../docs/testing/android/sanity.md)
-- [Sursa publicatorului](src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [Sursa publicatorului](src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -217,7 +217,7 @@ JUnit marchează ca omise probele bazate pe recepții dacă proprietatea de ieș
 - **Liga offline.** `AiLeagueBenchmarkTest` joacă 72 de partide cu cel mult trei workeri și verifică independent reluarea fiecăreia. Folosiți un TSV nou la `-Dchess.league` și o cale Extent nouă pentru rezultate și checkpointuri.
 - **Transfer Hard.** În `ChessBenchmarkSuite`, o probă din `HardQuestTransferBenchmarkTest` verifică fiecare problemă publică și independentă pe baza poziției și a obiectivului. Cealaltă măsoară decizia adversarului Hard doar pe baza poziției și consemnează în Extent totalurile pe capitol, ratările și plafonul. Pragul la Antrenament tactic este 39 pentru lotul înghețat de 48 de ID-uri. [Pragurile de regresie](src/test/resources/hard-quest-transfer.yaml)
 - **Căutarea pentru probleme.** Păstrați căutarea din aceeași apelare și distingeți plafonul repertoriului de cel adaptiv. Auditul folosește cazuri negative și praguri de precizie înghețate. [Contractul auditului problemelor](../docs/testing/engine/hard-audit.md#auditul-puzzle-urilor-fără-obiectiv-transmis-adversarului)
-- **CLI-ul RAG și recepțiile.** [RagCliEncodingTest](src/test/java/ro/atf/chess/RagCliEncodingTest.java) pornește JVM-uri separate și folosește PowerShell 7.4+ (`pwsh` în PATH sau `chess.pwsh`). Paginile de cod vechi pentru stdout și stderr trebuie să producă octeți UTF-8 valizi. Datele Unicode păstrează amprentele citărilor. Proiectele invalide, ancorele lipsă și intrarea coruptă duc la eșec fără o recepție de succes. Extent păstrează comanda, codul de ieșire și octeții originali.
+- **CLI-ul RAG și recepțiile.** [RagCliEncodingTest](src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java) pornește JVM-uri separate și folosește PowerShell 7.4+ (`pwsh` în PATH sau `chess.pwsh`). Paginile de cod vechi pentru stdout și stderr trebuie să producă octeți UTF-8 valizi. Datele Unicode păstrează amprentele citărilor. Proiectele invalide, ancorele lipsă și intrarea coruptă duc la eșec fără o recepție de succes. Extent păstrează comanda, codul de ieșire și octeții originali.
 
 </details>
 
@@ -258,7 +258,7 @@ flowchart LR
 <summary><strong>Referințe — pilotul și auditul executabil</strong></summary>
 
 - [Comanda auditului LangGraph](../release-tools/README.md#pilotul-langgraph)
-- [Sursa auditului](src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java)
+- [Sursa auditului](src/test/java/ro/atf/chess/release/rag/RagLangGraphPilotAudit.java)
 
 </details>
 
@@ -268,11 +268,11 @@ flowchart LR
 
 | Verificare | Ce controlează |
 |---|---|
-| [TestMatrixGovernanceTest](src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java) | Un rând pentru fiecare modul întreținut, nivelul și selectorul exacte, legătura directă către README și existența selectorului. |
-| [SuiteGovernanceTest](src/test/java/ro/atf/chess/SuiteGovernanceTest.java) | O singură suită primară pentru fiecare metodă JVM auditată, plus granițele dintre probele offline și cele activate explicit. |
-| [DocumentationGovernanceTest](src/test/java/ro/atf/chess/DocumentationGovernanceTest.java) | Fișierele și ancorele Markdown locale, inclusiv legăturile din feedback. |
-| [MarkdownDiagramGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java) | Structura Mermaid portabilă, etichetele săgeților și legendele pliate imediat sub diagrame. |
-| [DocumentationPairGovernanceTest](src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java) | Poarta pentru pereche compară inventarul documentelor versionate EN/RO, structura și destinațiile legăturilor. Revizuiți sensul traducerii în ambele ediții. |
+| [TestMatrixGovernanceTest](src/test/java/ro/atf/chess/governance/suites/TestMatrixGovernanceTest.java) | Un rând pentru fiecare modul întreținut, nivelul și selectorul exacte, legătura directă către README și existența selectorului. |
+| [SuiteGovernanceTest](src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java) | O singură suită primară pentru fiecare metodă JVM auditată, plus granițele dintre probele offline și cele activate explicit. |
+| [DocumentationGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java) | Fișierele și ancorele Markdown locale, inclusiv legăturile din feedback. |
+| [MarkdownDiagramGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownDiagramGovernanceTest.java) | Structura Mermaid portabilă, etichetele săgeților și legendele pliate imediat sub diagrame. |
+| [DocumentationPairGovernanceTest](src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java) | Poarta pentru pereche compară inventarul documentelor versionate EN/RO, structura și destinațiile legăturilor. Revizuiți sensul traducerii în ambele ediții. |
 
 Când se schimbă un modul responsabil sau un selector, verificați-l în surse și în declarațiile de build, actualizați tabelul marcat în ambele ediții și rulați suita de guvernanță. Păstrați aliniate comenzile, limitele dovezilor și legăturile către secțiuni în EN și RO. [Reguli de redactare](../docs/governance/README.md) · [Ciclul de viață al dovezilor](../docs/testing/documentation-lifecycle.md)
 

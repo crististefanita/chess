@@ -32,7 +32,7 @@ Istoricul poziției determină repetiția legală și rămâne relevant la reuti
 - **Continuarea legală.** Fie `L(s)` mutările legale ale stării `s`. Pentru ținta `q`, folosiți `R(s,q) = { m ∈ L(s) | destinație(m) = q și există o piesă capturată }`.
 - **Valoarea frontierei.** În șah, căutați ieșirile legale. În afara șahului, păstrați maximul dintre scorul static și scorurile negate ale copiilor eligibili. Rezultatele terminale păstrează scorurile proprii.
 - **Rădăcini comparabile.** Folosiți același orizont, mod de extindere și buget. Separă scorul exact de limită. Numără o rădăcină doar când comparația se încheie, iar bugetul taxează și vizitele întrerupte.
-- **Linia raportată.** Scorul și varianta provin din aceeași căutare. Orizontul nominal exclude vizitele suplimentare de frontieră. [Componente de frontieră](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java) · [Diagnostic Native](../testing/native-diagnostics.md)
+- **Linia raportată.** Scorul și varianta provin din aceeași căutare. Orizontul nominal exclude vizitele suplimentare de frontieră. [Componente de frontieră](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java) · [Diagnostic Native](../testing/native-diagnostics.md)
 
 ### Buget adaptiv în prim-plan
 
@@ -65,7 +65,7 @@ flowchart LR
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
 - [match-ai.yaml](../../chess-core/src/main/resources/match-ai.yaml)
-- [AiDocumentationBudgetTest.java](../../atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java)
+- [AiDocumentationBudgetTest.java](../../atf-tests/src/test/java/ro/atf/chess/governance/source/AiDocumentationBudgetTest.java)
 
 </details>
 
@@ -75,7 +75,7 @@ flowchart LR
 | Păstrarea lucrului | Refolosiți stiva recursivă, ordinea rădăcinilor și transpozițiile deciziei. Taxați lucrul rezervat din același buget. |
 | Acceptarea unui lider final schimbat | Cereți dovada aplicabilă de [promovare](#confirmarea-promovării-prin-schimb-închis), [replică a damei](#verificarea-replicii-damei-după-captura-de-la-rădăcină) sau [pion exterior](pawn-race.md). |
 
-[Componentele bugetului adaptiv și ale întreruperii](../../atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java)
+[Componentele bugetului adaptiv și ale întreruperii](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardAdaptivePolicyTest.java)
 
 ### Recaptura la frontiera Hard
 
@@ -83,11 +83,11 @@ Garda de la rădăcină este eligibilă când un pion și o damă pot captura le
 
 - Verificați recaptura cu turnul ori dama după capturarea pionului de pe penultima linie, sau recaptura cu un pion după schimbul a două piese ușoare.
 - Taxați replica din bugetul comun. Păstrați varianta nominală H5 și memorați separat valorile exacte ale recapturii după caseta țintă.
-- Comparați pozițiile la același orizont și apoi rădăcinile publicate de căutarea normală. [Martori executabili](../../atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java) · [Căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+- Comparați pozițiile la același orizont și apoi rădăcinile publicate de căutarea normală. [Martori executabili](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java) · [Căutarea Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
 
 ### Cache exact pentru Hard
 
-Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de la rădăcină, obiectivul și modul de extensie. Păstrați pătratul țintă când recaptura are țintă fixată. O citire din cache consumă în continuare o vizită. [Componente de recaptură și întrerupere](../../atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java)
+Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de la rădăcină, obiectivul și modul de extensie. Păstrați pătratul țintă când recaptura are țintă fixată. O citire din cache consumă în continuare o vizită. [Componente de recaptură și întrerupere](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java)
 
 | Intrare | Utilizare validă |
 |---|---|
@@ -96,7 +96,7 @@ Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de l
 | Exactă | Refolosește scorul ferestrei complete și linia legală. |
 | Întreruptă | Lasă ramura și iterația neîncheiate. |
 
-[Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+[Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
 
 ### Calibrarea Basic cu adâncime selectivă
 
@@ -120,7 +120,7 @@ Pentru rădăcini concurente, verificați schimbul de pion prin comparații înc
 2. Dacă nu există mat câștigător, căutați cu prag de mat o rădăcină omisă.
 3. Acceptați-o doar după confirmarea cu fereastră completă la același orizont, buget și context de repetiție. Altfel păstrați rezultatul încheiat.
 
-Raportați orizontul care a demonstrat matul. [Martori de buget și repetiție](../../atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java)
+Raportați orizontul care a demonstrat matul. [Martori de buget și repetiție](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java)
 
 #### Reperul calificării maturilor cu turnuri
 
@@ -128,15 +128,15 @@ Verificați prima alegere și fiecare apărare legală fără să transmiteți c
 
 ### Confirmarea promovării prin schimb închis
 
-Când iterația mai adâncă schimbă liderul, verificați schimbul de promovare pe baza rezultatelor încheiate. Comparați ambele rădăcini la aceeași adâncime și confirmați replica adversă în bugetul inițial. Păstrați liderul anterior dacă dovada rămâne incompletă. [Verificarea promovării](../../atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java)
+Când iterația mai adâncă schimbă liderul, verificați schimbul de promovare pe baza rezultatelor încheiate. Comparați ambele rădăcini la aceeași adâncime și confirmați replica adversă în bugetul inițial. Păstrați liderul anterior dacă dovada rămâne incompletă. [Verificarea promovării](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicyTest.java)
 
 ### Conversia limitată a finalurilor de pioni
 
-Derivați planurile de promovare din poziție și din replicile legale. Căutați în bugetul curent și raportați distinct dovada, remiza și întreruperea. [Algoritmul curselor de pioni](pawn-race.md) · [Proba de componentă](../../atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java)
+Derivați planurile de promovare din poziție și din replicile legale. Căutați în bugetul curent și raportați distinct dovada, remiza și întreruperea. [Algoritmul curselor de pioni](pawn-race.md) · [Proba de componentă](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnPushProofTest.java)
 
 ### Verificarea mutărilor secundare native
 
-Cu PVS activ, o mutare secundară începe cu o probă în fereastră nulă. Căutarea la lățime completă urmează când proba crește alfa în interiorul ferestrei curente. [Componente minimax independente](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+Cu PVS activ, o mutare secundară începe cu o probă în fereastră nulă. Căutarea la lățime completă urmează când proba crește alfa în interiorul ferestrei curente. [Componente minimax independente](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardPrincipalVariationTest.java)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -163,12 +163,12 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [Implementarea căutării](../../chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java)
-- [Verificări de minimax și limite](../../atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java)
+- [Implementarea căutării](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java)
+- [Verificări de minimax și limite](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardPrincipalVariationTest.java)
 
 </details>
 
-[Martori portabili](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Verificările frontierei](../../atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java)
+[Martori portabili](../../atf-tests/src/test/resources/hard-continuation-witnesses.yaml) · [Verificările frontierei](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/TacticalFrontierCheckTest.java)
 
 ### Închiderea recapturii de pion la orizontul complet
 
@@ -178,7 +178,7 @@ O captură de piesă fără mat, la orizont impar, poate lăsa o recaptură lega
 - Taxați confirmarea din același buget. Păstrați rezultatul eligibil dacă dovada se întrerupe.
 - Legați varianta evaluată și starea de mat sau remiză de comparația lor.
 
-[Componente de recaptură](../../atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java) · [Componente de cache](../../atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java) · [Fazele portabile ale oracolului](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
+[Componente de recaptură](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/FrenchRecaptureTest.java) · [Componente de cache](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/FrontierCacheTest.java) · [Fazele portabile ale oracolului](../../atf-tests/src/test/resources/french-recapture-witnesses.yaml)
 
 ### Verificarea replicii damei după captura de la rădăcină
 
@@ -186,13 +186,13 @@ O captură la rădăcină poate lăsa dama expusă la sfârșitul orizontului im
 
 - [Configurația](../../chess-core/src/main/resources/queen-reply-verification.yaml) stabilește activarea, faza minimă și fereastra de aspirație.
 - Păstrați în dovadă replicile legale, fereastra comună și recepțiile originale ale oracolului.
-- [Componenta](../../atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java) acoperă configurația, egalitățile exacte și recepțiile străine. [Dovezile verificării](../../artifacts/engine/calibration/hard-studies.md#verificarea-limitată-a-replicii-damei)
+- [Componenta](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) acoperă configurația, egalitățile exacte și recepțiile străine. [Dovezile verificării](../../artifacts/engine/calibration/hard-studies.md#verificarea-limitată-a-replicii-damei)
 
 ## Deschideri și probleme
 
 ### Dezvoltarea Nimzo verificată
 
-Folosiți repertoriul verificat pentru pozițiile exacte cu recomandare calificată. Păstrați legalitatea, culoarea la mutare și drepturile de rocadă în identitatea poziției. Auditați separat decizia adversarului și îndrumarea. [Componente Nimzo și domeniu](../../atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java)
+Folosiți repertoriul verificat pentru pozițiile exacte cu recomandare calificată. Păstrați legalitatea, culoarea la mutare și drepturile de rocadă în identitatea poziției. Auditați separat decizia adversarului și îndrumarea. [Componente Nimzo și domeniu](../../atf-tests/src/test/java/ro/atf/chess/opening/book/NimzoRepertoireTest.java)
 
 ### Controlul deschiderilor
 
@@ -237,20 +237,20 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [Analiza Stockfish](../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
-- [Verificări de componentă](../../atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java)
+- [Analiza Stockfish](../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java)
+- [Verificări de componentă](../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishCoachingComponentTest.java)
 - [Auditul indiciilor native](../testing/engine/hint-audit.md)
 
 </details>
 
-În joc, proiecția MultiPV oferă până la trei variante legale. Alternativele trebuie să fie la cel mult **60 cp** și **50 de puncte de scor WDL așteptat** sau să aibă aceeași distanță la mat. Schimbarea filei reutilizează rezultatul pentru acel context. [Proiecția](../../chess-core/src/main/java/ro/atf/chess/MatchHint.java) · [Contractul furnizorului](../../atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java)
+În joc, proiecția MultiPV oferă până la trei variante legale. Alternativele trebuie să fie la cel mult **60 cp** și **50 de puncte de scor WDL așteptat** sau să aibă aceeași distanță la mat. Schimbarea filei reutilizează rezultatul pentru acel context. [Proiecția](../../chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java) · [Contractul furnizorului](../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/ExternalEngineAnalysisTest.java)
 
 ### Verificarea schimburilor din indiciu
 
 Bugetul indiciului nativ acoperă căutarea inițială, schimburile tactice și comparația rădăcinilor. Dovada activată are propria rezervă. [Politica partidei](../../chess-core/src/main/resources/match-ai.yaml) · [Dovada dinamică](#frontiera-dinamică-de-coaching)
 
-- **Rezultat evaluat.** Păstrează poziția sursă, adâncimea încheiată, scorul și PV-ul legal. [Contractele indiciului](../../atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java)
-- **Previzualizare.** Rejoacă linia înregistrată. Estimarea statică de la rejucare este o valoare auxiliară. [Rejucare fără mutații](../../atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java)
+- **Rezultat evaluat.** Păstrează poziția sursă, adâncimea încheiată, scorul și PV-ul legal. [Contractele indiciului](../../atf-tests/src/test/java/ro/atf/chess/analysis/MatchHintTest.java)
+- **Previzualizare.** Rejoacă linia înregistrată. Estimarea statică de la rejucare este o valoare auxiliară. [Rejucare fără mutații](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPreviewTest.java)
 
 ### Comparația selectivă a indiciului și auditul mutărilor
 
@@ -262,11 +262,11 @@ Păstrează liderul inițial și cel puțin o alternativă din alt orizont înch
 | Adâncime impară `h` | `h − 1` |
 | Confirmare neîncheiată în același mod | Publică rezultatul inițial la adâncimea efectivă. |
 
-Pentru arbitraj, păstrează aceeași poziție, perspectivă, adâncime și opțiuni. Evaluează separat rădăcina, prima replică și capătul variantei. [Protocol de audit](../testing/engine/hint-audit.md) · [Contractele componentei](../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+Pentru arbitraj, păstrează aceeași poziție, perspectivă, adâncime și opțiuni. Evaluează separat rădăcina, prima replică și capătul variantei. [Protocol de audit](../testing/engine/hint-audit.md) · [Contractele componentei](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
 
 ### Corecția creditului italian și calibrarea Hard nativ
 
-Creditul dintr-un orizont anterior poate nominaliza o mutare. Retrogradați o cedare de material când scorul brut încheiat iese din fereastra admisă. Păstrați schimburile echilibrate și alternativele pentru care limitele lasă verdictul deschis. [Verificarea creditului și a sacrificiilor corecte](../../atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java)
+Creditul dintr-un orizont anterior poate nominaliza o mutare. Retrogradați o cedare de material când scorul brut încheiat iese din fereastra admisă. Păstrați schimburile echilibrate și alternativele pentru care limitele lasă verdictul deschis. [Verificarea creditului și a sacrificiilor corecte](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
 
 Calibrați adversarul prin ruta lui efectivă de joc, în ambele culori și cu configurația fixată. Păstrați partidele neterminate distincte de remize. [Protocolul ligii](../testing/hard-ab-elo.md)
 
@@ -293,7 +293,7 @@ Măsurați separat pierderea în scor așteptat pentru mutare și eroarea absolu
 | Rădăcini concurente de captură | Toate rădăcinile alese sunt capturi. Una ia un pion, iar o rădăcină care ia altă piesă permite o captură legală cu pionul și șah. |
 | Varianta candidată se termină într-un schimb deschis | La orizontul inițial sau mai adânc, captura finală permite o recaptură legală conform predicatului configurat. Recalculați întreaga comparație la activare. |
 
-Bugetul extensiei și valoarea zero vin din [politica partidei](../../chess-core/src/main/resources/match-ai.yaml). Fiecare rută aplică propriul predicat de legalitate înainte de evaluare. [Capturi concurente](../../atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java) · [Închiderea schimbului evaluat](../../atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java)
+Bugetul extensiei și valoarea zero vin din [politica partidei](../../chess-core/src/main/resources/match-ai.yaml). Fiecare rută aplică propriul predicat de legalitate înainte de evaluare. [Capturi concurente](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintRecaptureRegressionTest.java) · [Închiderea schimbului evaluat](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenPieceRecaptureTest.java)
 
 ### Continuitatea variantei evaluate
 
@@ -302,7 +302,7 @@ După comparația selectivă, publică liderul împreună cu varianta și adânc
 - Poziția exactă și modul de cache.
 - PV-ul legal, scorul, adâncimea încheiată și lucrul taxat.
 
-Analiza partidei și jocul efectiv păstrează rutele proprii. [Componente de continuitate](../../atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java) · [Dovezi și domeniu](../testing/engine/hard-hint-study.md)
+Analiza partidei și jocul efectiv păstrează rutele proprii. [Componente de continuitate](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenRecaptureTest.java) · [Dovezi și domeniu](../testing/engine/hard-hint-study.md)
 
 ### Preferința la egalitate exactă de scor
 
@@ -312,7 +312,7 @@ Aplicați preferința la egalitatea exactă a două valori de poziție, fără m
 - Apărarea este legală, iar noul apărător nu poate fi capturat imediat.
 - Dacă în spatele razei se află o damă, luați în calcul și legarea atacatorului.
 
-Publicați mutarea preferată și păstrați cealaltă rădăcină în rezultatul diagnostic. [Predicat](../../chess-core/src/main/java/ro/atf/chess/HintPinSupport.java) · [Contraexemple executabile](../../atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java)
+Publicați mutarea preferată și păstrați cealaltă rădăcină în rezultatul diagnostic. [Predicat](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/HintPinSupport.java) · [Contraexemple executabile](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPinSupportTest.java)
 
 ### Acoperirea și clasarea rădăcinilor
 
@@ -321,18 +321,18 @@ Publicați mutarea preferată și păstrați cealaltă rădăcină în rezultatu
 1. Adăugați o singură dată mutarea de teorie care lipsește.
 2. Adăugați cel mult o mutare liniștită legală a damei care atacă un pion neapărat și o piesă ușoară adversă. Ordonați după pionii atacați, piesele ușoare atacate și ordinea canonică.
 
-Toate rădăcinile alese consumă același buget și sunt clasate prin căutarea evaluată. Evaluați separat rădăcina aleasă, prima replică adversă și capătul variantei. [Politica de acoperire](../../chess-core/src/main/java/ro/atf/chess/HintCandidateCoverage.java) · [Verificări de componentă](../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java)
+Toate rădăcinile alese consumă același buget și sunt clasate prin căutarea evaluată. Evaluați separat rădăcina aleasă, prima replică adversă și capătul variantei. [Politica de acoperire](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/HintCandidateCoverage.java) · [Verificări de componentă](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintCandidateCoverageTest.java)
 
 ### Frontiera dinamică de coaching
 
-Studiul de indicii native poate activa o dovadă tactică taxată separat. O dovadă incompletă își înregistrează starea și nu publică o continuare cu scor. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/CoachingProof.java)
+Studiul de indicii native poate activa o dovadă tactică taxată separat. O dovadă incompletă își înregistrează starea și nu publică o continuare cu scor. [CoachingProof](../../chess-core/src/main/java/ro/atf/chess/engine/analysis/CoachingProof.java)
 
 | Intrare sau rezultat | Responsabil |
 |---|---|
 | Activare și rezervă | [Configurația probei](../../chess-core/src/main/resources/coaching-proof.yaml) |
-| Continuare legală și probă incompletă | [Componentele îndrumării](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java) |
-| Domeniu și stabilitate | [Domeniu](../../atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java) · [Stabilitate](../../atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java) |
-| Evaluare independentă | [Controale ale oracolului la rece](../../atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java) |
+| Continuare legală și probă incompletă | [Componentele îndrumării](../../atf-tests/src/test/java/ro/atf/chess/engine/analysis/CoachingProofTest.java) |
+| Domeniu și stabilitate | [Domeniu](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingScopeTest.java) · [Stabilitate](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingStabilityTest.java) |
+| Evaluare independentă | [Controale ale oracolului la rece](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingProofOracleTest.java) |
 
 ### Contrajoc liber după o linie scurtă cu șah
 
@@ -342,7 +342,7 @@ Când un șah liniștit eligibil conduce la o compensație materială insuficien
 - Folosiți sacrificiile confirmate și probele întrerupte ca martori.
 - Păstrați recepțiile originale când citiți formate anterioare de cache.
 
-[Componentele contrajocului](../../atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java)
+[Componentele contrajocului](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/FrenchCoachingTest.java)
 
 ### Oferte adverse liniștite în interiorul indiciului
 
@@ -352,7 +352,7 @@ Dacă o piesă oferită fără captură este luată imediat în linia propusă, 
 - Păstrați ordinea de generare, istoriile originale și ofertele confirmate.
 - Legați adâncimea, lucrul taxat și previzualizarea de linia evaluată.
 
-[Componente](../../atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java) · [Comparația independentă](../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java)
+[Componente](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyReplyTest.java) · [Comparația independentă](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java)
 
 ## Dovezi și calificare
 
@@ -419,7 +419,7 @@ Scorul așteptat este `E = V + R/2` în miimi. Compară rădăcinile forțate la
 | Hard în prim-plan | Până la H6 cu lider stabil, plus extensia condiționată la turnuri | 100.000–200.000 adaptiv |
 | Indiciu | Reper Native offline, până la H7 ordinar | 200.000 ordinare și [rezervă separată de dovadă](#frontiera-dinamică-de-coaching) |
 
-`AiLeagueBenchmarkTest` joacă Basic, Advanced și Hard din aceleași prefixe, cu culorile inversate. Raportează W/D/L/U și intervalul pe perechi. Partidele plafonate păstrează starea de neterminat. [Benchmarkul ligii](../../atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java)
+`AiLeagueBenchmarkTest` joacă Basic, Advanced și Hard din aceleași prefixe, cu culorile inversate. Raportează W/D/L/U și intervalul pe perechi. Partidele plafonate păstrează starea de neterminat. [Benchmarkul ligii](../../atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeagueBenchmarkTest.java)
 
 Testele de conversie nativă acoperă finalurile elementare de turn și damă în ambele culori. Bara din joc afișează scorul Stockfish din perspectiva albului.
 
@@ -433,7 +433,7 @@ Fixează executabilul Stockfish, forța, nodurile cerute și plafonul înainte d
 
 - **Ratingul afișat.** [Fixture-ul ancorei](../../atf-tests/src/test/resources/ai-anchor-observations.yaml) · [Modelul Elo din Analiza partidei](game-review.md)
 - **Forța candidatului.** [Protocolul de calibrare pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo)
-- **Rulare nouă la ancoră.** `AiAnchorBenchmarkTest` joacă ambele culori contra Stockfish configurat. Verifică fiecare rezultat prin rejucarea checkpointului și scrie un TSV nou împreună cu Extent. [Benchmarkul ancorei](../../atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java)
+- **Rulare nouă la ancoră.** `AiAnchorBenchmarkTest` joacă ambele culori contra Stockfish configurat. Verifică fiecare rezultat prin rejucarea checkpointului și scrie un TSV nou împreună cu Extent. [Benchmarkul ancorei](../../atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AiAnchorBenchmarkTest.java)
 
 #### Calibrarea versiunii live
 
@@ -449,6 +449,6 @@ Păstrați separat rădăcina jucată, prima replică adversă și capătul vari
 
 ### Studiul frontierei native și auditul puzzle-urilor
 
-Verificați apărările liniștite și schimburile neîncheiate la un orizont comun, cu un singur buget. Proba pe o rădăcină izolată explică linia, iar căutarea completă stabilește alegerea publicată. [Martorii executabili ai oracolului](../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java)
+Verificați apărările liniștite și schimburile neîncheiate la un orizont comun, cu un singur buget. Proba pe o rădăcină izolată explică linia, iar căutarea completă stabilește alegerea publicată. [Martorii executabili ai oracolului](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
 
 Auditați problemele cu politica efectivă a adversarului. Înregistrați mutarea, adâncimea încheiată, vizitele taxate și varianta rezultată. Verificați separat plafoanele repertoriului și căutării adaptive. [Benchmarkul de probleme](../testing/engine/puzzles/hard-puzzle-study.md)

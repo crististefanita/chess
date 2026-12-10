@@ -26,7 +26,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — selecție și dovadă</strong></summary>
 
-- [Pachete de teste](tests/README.md) · [Comparația JVM și worker](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java) · [Contracte APK–Web](parity.md#contracte-și-probe)
+- [Pachete de teste](tests/README.md) · [Comparația JVM și worker](../atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java) · [Contracte APK–Web](parity.md#contracte-și-probe)
 
 </details>
 
@@ -62,7 +62,7 @@ flowchart LR
 <summary><strong>Referințe — build, împachetare și verificarea parității</strong></summary>
 
 - [Intrarea de build](Build-ChessWeb.ps1) · [Generatorul de resurse](tools/GenerateChessResources.java) · [Dependențele compilatorului](tools/teavm-dependencies.xml)
-- [Împachetarea Web](tools/package-web.mjs) · [Testele împachetării](tests/publication/package-web.test.mjs) · [Publicatorul parității](../atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java)
+- [Împachetarea Web](tools/package-web.mjs) · [Testele împachetării](tests/publication/package-web.test.mjs) · [Publicatorul parității](../atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java)
 
 </details>
 
@@ -130,7 +130,7 @@ Urmează [ghidul analizei AI](games.md#analiza-în-partida-cu-ai) pentru traseul
 
 - **Componentă.** `ReplayBoardLayoutTest` și `ChessWebStudyShellTest#replayChromeKeepsFixedSlots` verifică pozițiile fixe și geometria invalidă. `ChessWebMatchAnalysisEvidenceTest` verifică faptul că un lot pentru poziția curentă nu poate valida scorul sau varianta din istoric.
 - **Android.** Rulează `-AnalysisOnly -CompactMatchAnalysisOnly`, cu `-Distribution -SourceCommit <sha>` pentru APK-ul semnat exact. Importă recepțiile originale cu `AndroidSanityPublication#publishCompactMatchAnalysisSanity`. [Dispozitiv și recepție](../docs/testing/android/android-replay.md#dimensiunea-sursei-și-textul-mărit)
-- **Web.** `ChessWebMatchAnalysisPublication` verifică `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` și `chess.web.match.source`. Folosește o cale nouă pentru `chess.web.match.extent`. Publicatorul rulează Node pe acel runtime imuabil și salvează loturile de referință lângă capturile originale. [Referința Stockfish](tests/match/analysis/stockfish-match-reference.mjs) · [Publicatorul JVM](../atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java)
+- **Web.** `ChessWebMatchAnalysisPublication` verifică `chess.web.match.browser`, `chess.web.match.runtime`, `chess.web.match.runId` și `chess.web.match.source`. Folosește o cale nouă pentru `chess.web.match.extent`. Publicatorul rulează Node pe acel runtime imuabil și salvează loturile de referință lângă capturile originale. [Referința Stockfish](tests/match/analysis/stockfish-match-reference.mjs) · [Publicatorul JVM](../atf-tests/src/test/java/ro/atf/chess/web/evidence/match/ChessWebMatchAnalysisPublication.java)
 
 | Checkpoint | Aserțiune |
 | --- | --- |
@@ -197,7 +197,7 @@ Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile pr
 | Rapoarte noi pentru partida activă și arhive | Rulare independentă a WASM-ului Stockfish din pachet în ordinea calculelor | Analiza proiectată exact și ambele loturi pe semimutare. [Comparația Stockfish](#compararea-analizelor-stockfish-în-extent) |
 | Analiză compactă într-o partidă cu AI | Loturi Stockfish exacte din pachet pentru pozițiile din istoric și cea curentă | Scorul localizat, bara, indiciul și redarea din semimutarea afișată. [Recepția compactă](#sanity-nativ-la-dimensiunea-sursei) |
 
-Ambele runtime-uri calculează sămânța de amestecare din aceleași câmpuri ale tablei și folosesc regula JVM originală pentru indicii din interval. Alegerile salvate păstrează ordinea istorică JVM. Proba de paritate verifică secvențele din poziția inițială și după 1.e4, inclusiv granițele ciclurilor și o alegere salvată mare. [Alegerea portabilă a deschiderii](../chess-core/src/main/java/ro/atf/chess/OpeningRepertoire.java) · [Regresia replicii determinate de alegerea salvată](../atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java)
+Ambele runtime-uri calculează sămânța de amestecare din aceleași câmpuri ale tablei și folosesc regula JVM originală pentru indicii din interval. Alegerile salvate păstrează ordinea istorică JVM. Proba de paritate verifică secvențele din poziția inițială și după 1.e4, inclusiv granițele ciclurilor și o alegere salvată mare. [Alegerea portabilă a deschiderii](../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningRepertoire.java) · [Regresia replicii determinate de alegerea salvată](../atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebBotEvidenceTest.java)
 
 ### Compararea analizelor Stockfish în Extent
 
@@ -226,8 +226,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — rularea de referință și validarea recepțiilor</strong></summary>
 
-- [Referința Stockfish în Node](tests/publication/stockfish-review-reference.mjs) · [Comparația JVM](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java) · [Testul de regresie al comparației](../atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java)
-- [Publicatorul partidei active](../atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java) · [Publicatorul arhivelor](../atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java)
+- [Referința Stockfish în Node](tests/publication/stockfish-review-reference.mjs) · [Comparația JVM](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/WebStockfishReviewReference.java) · [Testul de regresie al comparației](../atf-tests/src/test/java/ro/atf/chess/web/stockfish/WebStockfishReviewReferenceTest.java)
+- [Publicatorul partidei active](../atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebGamePublication.java) · [Publicatorul arhivelor](../atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebArchiveReviewsPublication.java)
 
 </details>
 
@@ -261,7 +261,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — revizuire și acceptare</strong></summary>
 
-- [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph) · [Implementarea LangGraph](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare)
+- [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph) · [Implementarea LangGraph](../release-tools/langgraph/pilot.mjs) · [RagLangGraphPilotAudit](../atf-tests/src/test/java/ro/atf/chess/release/rag/RagLangGraphPilotAudit.java) · [Calificarea ediției](../docs/release/README.md#calificare-și-publicare)
 
 </details>
 

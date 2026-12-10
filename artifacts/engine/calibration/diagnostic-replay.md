@@ -21,7 +21,7 @@ Partida Hard neterminată rămâne în afara scorului pentru partidele încheiat
 
 ## Rejucare
 
-[Observațiile originale](../../../atf-tests/src/test/resources/calibration/diagnostic-replay.zip) · [Testul de componentă ATF](../../../atf-tests/src/test/java/ro/atf/chess/CalibrationSampleTest.java)
+[Observațiile originale](../../../atf-tests/src/test/resources/calibration/diagnostic-replay.zip) · [Testul de componentă ATF](../../../atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java)
 
 Rulați dintr-un checkout de lucru. Scrieți Extent într-o locație externă nouă.
 

@@ -27,8 +27,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — Rating și rejucare</strong></summary>
 
-- [Calculul ratingului](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java)
-- [Cititorul de dovezi](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java)
+- [Calculul ratingului](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRating.java)
+- [Cititorul de dovezi](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidence.java)
 
 </details>
 
@@ -46,4 +46,4 @@ flowchart LR
 2. Păstrăm deciziile originale, schimburile UCI și fișierele PGN. O continuare tehnică pornește din prefixul exact și consemnează separat noua sesiune de motor.
 3. Rejucăm mutările legale și rezultatele finale, apoi recalculăm verdictele puzzle-urilor și intervalul pe familii. Culorile lipsă, duplicatele sau înregistrările străine sunt eșecuri de audit, iar o partidă neterminată nu intră în scorul partidelor încheiate.
 
-[Verificările de rating](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java) · [Cititorul de dovezi](../../../../atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java) · [Metoda celor patru profiluri](four-profile-calibration.md)
+[Verificările de rating](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRatingTest.java) · [Cititorul de dovezi](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidence.java) · [Metoda celor patru profiluri](four-profile-calibration.md)

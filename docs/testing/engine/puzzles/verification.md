@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [Rejucare puzzle](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java) · [Runnerul Android](../../../../scripts/run-android-sanity.ps1) · [Publicarea recepțiilor](../../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+- [Rejucare puzzle](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java) · [Runnerul Android](../../../../scripts/run-android-sanity.ps1) · [Publicarea recepțiilor](../../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -40,10 +40,10 @@ flowchart LR
 
 | Verificare | Ce dovedește |
 |---|---|
-| [Catalog și soluție](../../../../atf-tests/src/test/java/ro/atf/chess/TacticsCatalogTest.java) | Mutare-cheie unică, câștig material legal, ID-uri stabile și replici după linia publicată. |
-| [Câștig și încercări salvate](../../../../atf-tests/src/test/java/ro/atf/chess/QuestPayoffTest.java) | Etape intermediare, finaluri alternative și progres restaurat. |
-| [Recompense](../../../../atf-tests/src/test/java/ro/atf/chess/QuestRewardsTest.java) | Serie, plafon, acordarea punctelor o singură dată și totaluri distincte. |
-| [Studii de explicații](../../../../atf-tests/src/test/java/ro/atf/chess/QuestDefenseStudyTest.java) | Mutare-cheie, apărare legală, limbă și material. Hard primește poziția și nivelul înaintea comparației cu soluția publicată. |
+| [Catalog și soluție](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java) | Mutare-cheie unică, câștig material legal, ID-uri stabile și replici după linia publicată. |
+| [Câștig și încercări salvate](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java) | Etape intermediare, finaluri alternative și progres restaurat. |
+| [Recompense](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java) | Serie, plafon, acordarea punctelor o singură dată și totaluri distincte. |
+| [Studii de explicații](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java) | Mutare-cheie, apărare legală, limbă și material. Hard primește poziția și nivelul înaintea comparației cu soluția publicată. |
 
 Amprenta capitolului acoperă mutarea-cheie și rezultatul la trei semimutări. Verificatorul rejoacă și fiecare `payoff-line` publicată, inclusiv replicile legale după ultima mutare. Setul independent rămâne în resursele de test.
 
@@ -65,20 +65,20 @@ node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-t
 
 | Contract | Componentă |
 |---|---|
-| Păstrează apărarea salvată și cursorul în ambele direcții. | [Rejucare](../../../../atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java) |
-| Arată în ordine indiciul de piesă, mutarea și explicația. | [Etapele indiciului](../../../../atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java) |
-| Păstrează tabla pătrată, țintele de 48 dp și spațiul pentru Pericol. | [Așezarea explicației](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java) · [Dimensiunea tablei](../../../../atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java) |
-| Distinge o amenințare reală de o captură ilegală sau neutralizată. | [Pericol](../../../../atf-tests/src/test/java/ro/atf/chess/QuestDangerTest.java) |
+| Păstrează apărarea salvată și cursorul în ambele direcții. | [Rejucare](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java) |
+| Arată în ordine indiciul de piesă, mutarea și explicația. | [Etapele indiciului](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java) |
+| Păstrează tabla pătrată, țintele de 48 dp și spațiul pentru Pericol. | [Așezarea explicației](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java) · [Dimensiunea tablei](../../../../atf-tests/src/test/java/ro/atf/chess/board/BoardPanelLayoutTest.java) |
+| Distinge o amenințare reală de o captură ilegală sau neutralizată. | [Pericol](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestDangerTest.java) |
 
-La verificarea afișării, citește `replayDisplay` în recepția originală. La font 1,3×, sursa capturii poate diferi în funcție de profilul ecranului. Validează toate cele patru colțuri ale tablei în geometria raportată. [Geometria capturii](../../../../atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java)
+La verificarea afișării, citește `replayDisplay` în recepția originală. La font 1,3×, sursa capturii poate diferi în funcție de profilul ecranului. Validează toate cele patru colțuri ale tablei în geometria raportată. [Geometria capturii](../../../../atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java)
 
 La rezoluția logică 720 × 1280 și 320 dpi, proba Android 9 poate folosi cadrul complet dacă UI Automation îl decupează. La 1080 × 1920, proba poate folosi UI Automation. Ambele profiluri de referință folosesc text la 1,3×.
 
 ## Progresul problemelor
 
-- **Stare salvată.** Reia după ID când catalogul crește, reîncearcă după o scriere respinsă și acordă punctele o singură dată. Verifică seria comună și totalurile pe capitol la nivelul stocării. [Progres](../../../../atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java) · [Stocare](../../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
-- **Navigare.** Menține opțiunile, întoarcerea tablei și Back în spațiul disponibil. Verifică persistența limbii și dimensiunea comenzilor în componentele lor. [Limbă](../../../../atf-tests/src/test/java/ro/atf/chess/AppLanguagePreferenceTest.java) · [Comenzi](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java) · [Prezentare Android/Web](../../../../atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java)
-- **Catalog.** Verifică unicitatea problemelor publice și păstrează setul independent separat. Consultă testul curent pentru dimensiunea colecției. [Inventarul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/QuestCatalogTest.java)
+- **Stare salvată.** Reia după ID când catalogul crește, reîncearcă după o scriere respinsă și acordă punctele o singură dată. Verifică seria comună și totalurile pe capitol la nivelul stocării. [Progres](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java) · [Stocare](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+- **Navigare.** Menține opțiunile, întoarcerea tablei și Back în spațiul disponibil. Verifică persistența limbii și dimensiunea comenzilor în componentele lor. [Limbă](../../../../atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java) · [Comenzi](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java) · [Prezentare Android/Web](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java)
+- **Catalog.** Verifică unicitatea problemelor publice și păstrează setul independent separat. Consultă testul curent pentru dimensiunea colecției. [Inventarul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java)
 
 <details>
 <summary><strong>Alege o probă Android și publică recepția</strong></summary>
@@ -96,7 +96,7 @@ Transmite opțiunea către `scripts/run-android-sanity.ps1`. În Maven, foloseș
 - Rulează proba de navigare pentru cele șase capitole în `ro` la 720 × 1280 / 320 dpi și în `en` la 1080 × 1920 / 440 dpi, ambele cu text la 1,3×. Verifică dacă meniul și rotirea păstrează geometria tablei și dacă Back închide întâi opțiunile.
 - Folosește `puzzle_options`, `puzzle_flip_board`, `puzzle_main_menu`, `puzzle_points`, `puzzle_streak`, `quest_previous` și `quest_next` pentru a identifica comenzile în arborele de accesibilitate.
 
-Extent leagă aserțiunile și amprentele capturilor de rulare și de APK. [Condiții pentru Android](../../README.md#sanity-android) · [Publicarea recepțiilor](../../../../atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java)
+Extent leagă aserțiunile și amprentele capturilor de rulare și de APK. [Condiții pentru Android](../../README.md#sanity-android) · [Publicarea recepțiilor](../../../../atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java)
 
 </details>
 
@@ -106,9 +106,9 @@ Pentru comportamentul în browser, folosește [verificările Web](../../README.m
 
 | Dovadă | Responsabil |
 |---|---|
-| Candidați legali, scoruri exacte, revenire și bugete fixe | [Acoperirea candidaților](../../../../atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java) |
-| Origine, contoare și prefix legal complet la oracol | [Audit FEN](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java) |
-| Hard obișnuit contra tuturor apărărilor legale la mat | [Benchmarkul de mat nativ](../../../../atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java) |
-| Prima mutare, continuarea completă și recepțiile respinse | [Martor negativ pentru promovare](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java) |
+| Candidați legali, scoruri exacte, revenire și bugete fixe | [Acoperirea candidaților](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintCandidateCoverageTest.java) |
+| Origine, contoare și prefix legal complet la oracol | [Audit FEN](../../../../atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishFenAuditTest.java) |
+| Hard obișnuit contra tuturor apărărilor legale la mat | [Benchmarkul de mat nativ](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java) |
+| Prima mutare, continuarea completă și recepțiile respinse | [Martor negativ pentru promovare](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java) |
 
-Folosește [procedura de studiu](hard-puzzle-study.md) pentru înghețarea inventarului și [arhiva de învățare](learning-archive.md#admiterea-rădăcinii-și-a-liniei-complete) pentru comparațiile independente H17/H19. Benchmarkurile opționale de continuare Ruy și Scotch își consemnează propriile verdicte de calitate. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/ScotchContinuationBenchmarkTest.java)
+Folosește [procedura de studiu](hard-puzzle-study.md) pentru înghețarea inventarului și [arhiva de învățare](learning-archive.md#admiterea-rădăcinii-și-a-liniei-complete) pentru comparațiile independente H17/H19. Benchmarkurile opționale de continuare Ruy și Scotch își consemnează propriile verdicte de calitate. [Ruy](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java) · [Scotch](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/ScotchContinuationBenchmarkTest.java)

@@ -47,18 +47,18 @@ Selectează metoda JVM aferentă comportamentului și caută rândurile exacte �
 <!-- chess-pair: example -->
 ```text
 opening-lesson
-ro.atf.chess.OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply(ro.atf.chess.Checks)
+ro.atf.chess.opening.study.OpeningLessonTest#onlyTheAuthoredMoveStartsTheLessonReply(ro.atf.chess.audit.Checks)
 A legal alternative cannot advance the lesson
 The authored move commits the first position
 The authored move makes the scripted reply available
 
 lesson-hint
-ro.atf.chess.OpeningLessonTest#lessonHintCuesRevealThePieceThenTheAuthoredMove(ro.atf.chess.Checks)
+ro.atf.chess.opening.study.OpeningLessonTest#lessonHintCuesRevealThePieceThenTheAuthoredMove(ro.atf.chess.audit.Checks)
 The first lesson hint reveals only e2
 Show move reveals the e2 to e4 arrow
 
 lesson-replay
-ro.atf.chess.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(ro.atf.chess.Checks)
+ro.atf.chess.opening.study.OpeningLessonTest#reviewingPausesPendingRepliesAndReplayingStartsAtTheSelectedPosition(ro.atf.chess.audit.Checks)
 A reviewed position requires explicit replay
 A queued reply cannot fire while reviewing
 Replaying from the middle preserves the selected two-move prefix
@@ -82,7 +82,7 @@ The learner can replay Nf3 from the restored prefix
 
 ## Referințe măsurate pentru deschideri
 
-[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/OpeningReference.java) citește [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) pentru prefixul legal exact al lecției. Cele 139 de prefixe unice acoperă fiecare cadru al catalogului actual; 133 păstrează cel puțin două rădăcini apropiate, iar 122 le păstrează pe toate trei. Cheia păstrează istoricul UCI complet, culoarea la mutare și drepturile de rocadă/en passant refăcute prin redare. Cititorul istoric al referinței pornește Native pentru un prefix absent. Analiza calculată a adaptoarelor Web și Android curente folosește furnizorul extern Lite pentru istoricul exact. Producătorul invalid, liniile ilegale sau duplicate și deltele inconsistente sunt respinse la încărcare.
+[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java) citește [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) pentru prefixul legal exact al lecției. Cele 139 de prefixe unice acoperă fiecare cadru al catalogului actual; 133 păstrează cel puțin două rădăcini apropiate, iar 122 le păstrează pe toate trei. Cheia păstrează istoricul UCI complet, culoarea la mutare și drepturile de rocadă/en passant refăcute prin redare. Cititorul istoric al referinței pornește Native pentru un prefix absent. Analiza calculată a adaptoarelor Web și Android curente folosește furnizorul extern Lite pentru istoricul exact. Producătorul invalid, liniile ilegale sau duplicate și deltele inconsistente sunt respinse la încărcare.
 
 - **Sursă măsurată.** Stockfish 19, adâncime 16, un fir, hash de 16 MiB și MultiPV 3, cu partidă nouă și hash gol pentru fiecare prefix. YAML-ul consemnează amprenta binarului. Sunt evaluări de referință cu orizont limitat, fără pretenții de scor universal sau creștere a forței native.
 - **Un singur rezultat.** Bara și cel mult trei continuări legale folosesc aceeași intrare și adâncime finalizată. Se păstrează doar mutările la cel mult 40 cp de lider. Mutarea scrisă în lecție nu devine automat cea mai bună mutare măsurată. Referința nu are recepție nativă de dovadă forțată.

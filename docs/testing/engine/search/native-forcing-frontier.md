@@ -23,8 +23,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [NativeFrontierRegressionTest](../../../../atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java)
-- [HintFrontierTest](../../../../atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java)
+- [NativeFrontierRegressionTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierRegressionTest.java)
+- [HintFrontierTest](../../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
 
 </details>
 

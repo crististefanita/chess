@@ -25,15 +25,15 @@ flowchart LR
 <details>
 <summary><strong>Referințe — cod și verificări</strong></summary>
 
-- [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java)
-- [FourProfileEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java)
-- [FourProfileQualityGoalsTest](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java)
+- [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java)
+- [FourProfileEvidenceTest](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileEvidenceTest.java)
+- [FourProfileQualityGoalsTest](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileQualityGoalsTest.java)
 
 </details>
 
 Opțiunile produsului sunt **Basic**, **Advanced**, **Hard** și **Stockfish Lite**. Primele trei folosesc adversarul Java Native. Lite folosește repertoriul Hard, apoi motorul WASM fixat: 200.000 de noduri solicitate, un fir, hash 32 MiB și MultiPV 1. Identitatea STOCKFISH_LITE se păstrează separat de dificultatea istorică HARD. Analiza calculată păstrează politica MultiPV 3.
 
-Colectorul offline este [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java). [Suita de calibrare](../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) combină matematica ratingului, controalele negative, catalogul și aserțiunile Node originale importate în Extent. Nu execută Android sau randare în browser.
+Colectorul offline este [FourProfileMeasurement](../../../atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java). [Suita de calibrare](../../../atf-tests/src/test/java/ro/atf/chess/suites/FourProfileCalibrationSuite.java) combină matematica ratingului, controalele negative, catalogul și aserțiunile Node originale importate în Extent. Nu execută Android sau randare în browser.
 
 ## Plan diagnostic înghețat
 
@@ -107,7 +107,7 @@ O probă cu toate rezultatele câștigate sau pierdute nu are estimare maxim-ver
 
 ## Recalibrarea separată a ancorei
 
-[AnchorCalibration](../../../atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java) colectează Basic și Lite fără a modifica jucătorii. [Politica YAML](../../../atf-tests/src/test/resources/anchor-refresh.yaml), exclusiv pentru teste, numără fiecare încercare pilot, fallback și finală în același plafon de 100 partide. Cele două ramuri pilot sunt excluse structural din lotul final. Selecția vede numai rezultatele pilotului: minimum 75% partide încheiate și scor între 20% și 80% pe cele încheiate. Remizele sunt informație utilă în pilot; un pilot cu remize nu implică incertitudine zero în lotul final mai mare. Rezerva declarată se încearcă o singură dată; un pilot neeligibil nu poate furniza implicit ancora finală.
+[AnchorCalibration](../../../atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibration.java) colectează Basic și Lite fără a modifica jucătorii. [Politica YAML](../../../atf-tests/src/test/resources/anchor-refresh.yaml), exclusiv pentru teste, numără fiecare încercare pilot, fallback și finală în același plafon de 100 partide. Cele două ramuri pilot sunt excluse structural din lotul final. Selecția vede numai rezultatele pilotului: minimum 75% partide încheiate și scor între 20% și 80% pe cele încheiate. Remizele sunt informație utilă în pilot; un pilot cu remize nu implică incertitudine zero în lotul final mai mare. Rezerva declarată se încearcă o singură dată; un pilot neeligibil nu poate furniza implicit ancora finală.
 
 Lotul final are douăsprezece perechi Basic și douăzeci și șase Lite cu culorile inversate, selectate determinist din catalogul de deschideri. Etichetele înrudite sunt grupate după primele două semimutări efective; nu reprezintă familii independente. Plafonul de 400 semimutări se fixează înaintea colectării și nu devine remiză. Bugetul cerut mai mic al ancorei schimbă condițiile măsurării, nu forța jucătorului sau un Elo uman certificat. Păstrați și nodurile UCI raportate: motorul poate depăși cererea la încheierea unei iterații. Datele finale nu participă la selecția ancorei și nu se combină cu pilotul ori loturile vechi în alte condiții.
 
@@ -119,7 +119,7 @@ Colectorul verifică octeții JS/WASM și licențele față de manifestul produs
 <summary><strong>Actualizează reperul independent</strong></summary>
 
 ```powershell
-java -cp $classpath ro.atf.chess.AnchorCalibration $evidence $anchor $lite
+java -cp $classpath ro.atf.chess.calibration.anchor.AnchorCalibration $evidence $anchor $lite
 mvn -o -B -ntp -pl atf-tests test '-Dtest=AnchorCalibrationSuite' `
   "-Dchess.anchorRefresh=$evidence" "-Dchess.extent=$report" `
   "-DargLine=-Djava.io.tmpdir=$scratch"

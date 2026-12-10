@@ -30,9 +30,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — joc și analiză</strong></summary>
 
-- [StockfishTransport](../../../../chess-core/src/main/java/ro/atf/chess/StockfishTransport.java)
-- [StockfishCoaching](../../../../chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java)
-- [Testul modului adversar](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java)
+- [StockfishTransport](../../../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java)
+- [StockfishCoaching](../../../../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java)
+- [Testul modului adversar](../../../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishOpponentModeComponentTest.java)
 
 </details>
 
@@ -41,8 +41,8 @@ flowchart LR
 | Întrebare | Verificare potrivită |
 |---|---|
 | Poate adversarul juca atunci când scorul este încă provizoriu? | Cazuri de componentă pentru mutări legale, expirate și ilegale |
-| Pachetul Web compilat aplică același contract? | [Proba Stockfish pe Web](../../../../atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java) cu pachetul compilat |
-| Poate un proces Stockfish desktop să ofere indicii și analiză finală? | [Proba UCI nativă](../../../../atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java) cu un executabil verificat |
+| Pachetul Web compilat aplică același contract? | [Proba Stockfish pe Web](../../../../atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java) cu pachetul compilat |
+| Poate un proces Stockfish desktop să ofere indicii și analiză finală? | [Proba UCI nativă](../../../../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishNativeTransportTest.java) cu un executabil verificat |
 | Pachetul Android semnat se comportă la fel? | Verificări ale pachetului, cu dovezi separate pentru joc și analiză |
 
 ## Verificarea pachetului Android
@@ -76,8 +76,8 @@ flowchart LR
 <summary><strong>Referințe — planul de calibrare și ratingul</strong></summary>
 
 - [Politica de calibrare Lite](../../../../atf-tests/src/test/resources/lite-opponent-calibration.yaml)
-- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java)
-- [LiteLeagueEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java)
+- [LiteOpponentLeague](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java)
+- [LiteLeagueEvidenceTest](../../../../atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteLeagueEvidenceTest.java)
 
 </details>
 

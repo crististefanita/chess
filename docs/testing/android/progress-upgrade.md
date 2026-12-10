@@ -32,8 +32,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — selecție, stocare și cazuri de regresie</strong></summary>
 
-- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
-- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
 - **ID păstrat la extinderea catalogului** · `trainingExpansionRestoresAnExistingCursorAndAwardById`
 - **ID salvat retras** · `aRetiredTrainingIdFallsBackInsideItsChapter`
 - **Checkpoint vechi** · `restoresLegacyPliesAndMigratesOnlyTheSelectedQuest`
@@ -82,8 +82,8 @@ sequenceDiagram
 <details>
 <summary><strong>Referințe — starea restaurată și cazurile de regresie</strong></summary>
 
-- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/QuestProgress.java)
-- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java)
+- [QuestStore.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java) · [QuestProgress.java](../../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java)
+- [QuestStoreTest.java](../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
 
 </details>
 
