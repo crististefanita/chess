@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Alege experimentul următor din [prioritățile Hard curente](hard.md) și [procesul ordonat](../testing/hard-progress.md). Acest registru păstrează doar lipsurile de învățare. [Ghidul admiterii](../testing/engine/puzzles/learning-archive.md#studii-de-ordonare-învățată) explică verificarea și duce la studiile păstrate.
+Alege experimentul următor din [prioritățile Hard curente](hard.md) și [procesul ordonat](../testing/engine/search/hard-progress.md). Acest registru păstrează doar lipsurile de învățare. [Ghidul admiterii](../testing/engine/puzzles/learning-archive.md#studii-de-ordonare-învățată) explică verificarea și duce la studiile păstrate.
 
 | Prioritate | Lacună | Criteriu de închidere |
 |---|---|---|

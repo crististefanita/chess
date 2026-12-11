@@ -14,7 +14,7 @@
 
 - **Aleg verificarea** · [Niveluri de testare](#alegerea-nivelului) · [Suite JVM](#suite-jvm)
 - **Verific platforma** · [Android](#sanity-android) · [Web](#paritatea-web-a-motorului)
-- **Măsor forța** · [Priorități Hard](hard-progress.md) · [Transfer și Elo pe perechi](hard-ab-elo.md)
+- **Măsor forța** · [Priorități Hard](engine/search/hard-progress.md) · [Transfer și Elo pe perechi](hard-ab-elo.md)
 - **Revizuiesc o schimbare** · [Baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Guvernanța documentației](../governance/README.md)
 - **Auditez ediția** · [Extent](#raportare-extent) · [Calificare](../release/README.md#calificare-și-publicare) · [Dovezi publicate](../../release/README.md#ediția-publicată)
 

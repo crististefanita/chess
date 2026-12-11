@@ -28,7 +28,7 @@ flowchart LR
 
 </details>
 
-Acest ghid păstrează contractele auditului Native. Analiza calculată nouă aparține [contractului Stockfish Lite](../../feedback/stockfish-web.md); jurnalele vechi își păstrează furnizorul, fără redenumirea indiciilor. [Procesul ordonat](../hard-progress.md) separă corectitudinea auditului, viteza și forța de joc.
+Acest ghid păstrează contractele auditului Native. Analiza calculată nouă aparține [contractului Stockfish Lite](../../feedback/stockfish-web.md); jurnalele vechi își păstrează furnizorul, fără redenumirea indiciilor. [Procesul ordonat](search/hard-progress.md) separă corectitudinea auditului, viteza și forța de joc.
 
 - **O singură căutare pe poziție.** `ChessMatch.analyzeBot(HARD)` întoarce mutarea aleasă și raportul aceleiași decizii native. `HardAuditedGame` păstrează recepția până când o mutare legală avansează checkpoint-ul.
 - **Fiecare semimutare jucată.** Mutările de deschidere înghețate și replicile Stockfish cer și ele o analiză Hard înainte de joc. Sugestia de control rămâne separată de mutarea efectivă.

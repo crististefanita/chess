@@ -6,6 +6,7 @@ Ghidurile păstrează deciziile privind ordonarea, cache-ul, orizontul și reper
 
 | Obiectiv | Ghid |
 |---|---|
+| Alege următorul experiment Hard | [Procesul de îmbunătățire Hard](hard-progress.md) |
 | Refolosește calculul pe istorii echivalente | [Reutilizarea cache-ului](hard-cache-reuse.md) |
 | Clasifică ratările târzii din continuări | [Șase variante de continuare](hard-continuation-copies.md) |
 | Compară variante cu sursa fixată | [Variantele Hard curente](hard-current-variants.md) |

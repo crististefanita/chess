@@ -50,7 +50,7 @@ class DocumentationRoutingTest {
         check.same("A second normative document is rejected", false,
                 validStrategyRoute(index, List.of(STRATEGY_INDEX, STRATEGY_OWNER)));
         check.same("A route to an unrelated guide is rejected", false,
-                validStrategyRoute("[Strategy](hard-progress.md)", List.of(STRATEGY_OWNER)));
+                validStrategyRoute("[Strategy](engine/search/hard-progress.md)", List.of(STRATEGY_OWNER)));
     }
 
     private static boolean validStrategyRoute(String index, List<String> owners) {

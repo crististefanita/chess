@@ -1,6 +1,6 @@
 # Native Hard: studiul frontierei în șah
 
-[Priorități curente](../../../feedback/hard.md) · [Protocol A/B și Elo](../../hard-ab-elo.md) · [Proces de îmbunătățire](../../hard-progress.md)
+[Priorități curente](../../../feedback/hard.md) · [Protocol A/B și Elo](../../hard-ab-elo.md) · [Proces de îmbunătățire](hard-progress.md)
 
 ## Domeniu
 
