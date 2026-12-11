@@ -7,6 +7,7 @@ Acest index arhivează concluziile publicate pentru loturile măsurate. Fiecare 
 | Dosar | Conținut |
 |---|---|
 | [Starea dovezilor](status.md) | Rezultate verificate pentru puzzle-uri și Elo, arhive rejucabile și măsurători deschise |
+| [Lotul final al ancorei](anchor-final.md) | Pilot sigilat, partide finale pereche, verdicte Elo și rejucare |
 | [Patru profiluri](four-profile.md) | Elo relativ, puzzle-uri, verificare independentă și lotul de ancoră separat |
 | [Reperul Native](native-baseline.md) | Partide pereche pentru trei profiluri, puzzle-uri și încercări de analiză |
 | [Stockfish Lite](lite-opponent.md) | Estimarea pe grupuri de deschideri, opriri tehnice și calificare Android istorică |
@@ -15,4 +16,4 @@ Acest index arhivează concluziile publicate pentru loturile măsurate. Fiecare 
 | [Rejucarea diagnostică](diagnostic-replay.md) | Partide pereche și puzzle-uri păstrate pentru verificarea în ATF |
 | [Experimente de căutare Hard](hard-search.md) | Prototipul cu limite și experimentul A/B pentru mutări liniștite |
 
-Cuvinte precum „curent” din dosare se raportează la publicația originală. Valorile descriu loturile respective, cu sursa și setările lor. Pagina de stare indică arhivele portabile și locul observațiilor originale.
+Cuvinte precum „curent” din dosare se raportează la publicația originală. Valorile descriu loturile respective, cu sursa și setările lor. Pagina de stare prezintă rezultatele publicate. Arhivele de partide păstrează împreună planul, fișierele PGN, registrele de mutări și rezultatele calculate. Dovezile pentru puzzle-uri păstrează încercările sau verificarea apărărilor. [Eșantionul diagnostic](diagnostic-replay.md#rejucare) este păstrat cu testele de componentă.

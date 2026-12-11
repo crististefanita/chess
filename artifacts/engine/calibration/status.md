@@ -7,7 +7,7 @@
 | Poate Hard forța fiecare mat publicat împotriva oricărei replici legale? | Verificat cu Hard nativ | [Apărările în puzzle-uri de mat](#apărările-în-puzzle-uri-de-mat) |
 | Cât parcurge fiecare profil din soluțiile publicate? | Cataloage complete, măsurate și rejucate | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) · [Rularea Hard nativ](#rularea-hard-nativ) |
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |
-| Ce măsurători avem pentru ancoră și Lite? | Pilotul ancorei și lotul final Lite separat au fost verificate. | [Pilotul ancorei și lotul final Lite](#pilotul-ancorei-și-lotul-final-lite) |
+| Ce măsurători avem pentru ancoră și Lite? | Pilotul ancorei, lotul final al ancorei și lotul final Lite au fost verificate. | [Pilotul ancorei și lotul final Lite](#pilotul-ancorei-și-lotul-final-lite) |
 
 **Prima mutare** trece de pasul inițial. **Traseul complet** urmează apărările publicate până la obiectiv. La **verificarea matului**, testul parcurge fiecare replică legală și rulează din nou Hard după fiecare dintre ele.
 
@@ -56,11 +56,12 @@ Hard a jucat 24 de partide în 12 perechi cu culori inversate împotriva ancorei
 | Colecție | Rezultat consemnat | Dovadă |
 |---|---|---|
 | Pilotul ancorei pentru patru profiluri | Toate cele 16 partide planificate au fost rejucate. Pilotul a ales 256 de noduri pentru Basic și 250.000 pentru Lite. | [Arhiva pilotului](anchor-pilot-replay.zip) |
+| Lotul final al ancorei pentru Basic și Lite | Au fost rejucate 76 de partide cu setările din pilot. | [Lotul final al ancorei](anchor-final.md) |
 | Lotul final Stockfish Lite | Au fost rejucate 40 de partide finale și 12 partide din pilot și proba de rezervă. | [Arhiva lotului final Lite](lite-final-replay.zip) |
 
 Pe 2026-12-10, partida întreruptă din pilotul ancorei a continuat de la semimutarea 77 și s-a încheiat prin remiză prin repetare la semimutarea 133. În jurnalul inițial, după `isready` lipsește răspunsul `readyok`. În lotul final Lite, motorul a confirmat că era pregătit și a ajuns la 110.471 de noduri înainte să expire așteptarea pentru `bestmove`. Ambele poziții au produs mutări legale la reluarea din istoricul salvat. Colectarea offline a așteptat până la 120 de secunde pentru confirmarea de pregătire și până la 900 pentru căutarea mutării, cu aceleași bugete de noduri.
 
-Arhiva pilotului păstrează ambele culori, prefixul exact al partidei reluate, timeout-ul original și selecția recalculată. La fiecare setare aleasă, trei din patru partide s-au încheiat, cu un scor de 50% în partidele încheiate. O estimare nouă pentru recalibrarea ancorei cere lotul final separat.
+Arhiva pilotului păstrează ambele culori, prefixul exact al partidei reluate, timeout-ul original și selecția recalculată. La fiecare setare aleasă, trei din patru partide s-au încheiat, cu un scor de 50% în partidele încheiate. Lotul final separat folosește selecția sigilată și își păstrează estimarea în propriul dosar.
 
 **SHA-256 al arhivei pilotului** `608e31a4da6a268ccd745cdb35944a5d8c259dad4eaef5dd85199682c65c9871`
 
@@ -70,7 +71,7 @@ Arhiva conține cele 16 rezultate finale inițiale, cele 24 de rezultate rămase
 
 **SHA-256 al arhivei finale Lite** `45ef5e0a5c5d753fe3cfb1f499009ab082ae310ffbe6fb7892ed9c2fe6173954`
 
-Cele două arhive conțin codul de rejucare și rezultatele verificării în `receipts/`.
+Arhivele pilotului și lotului Lite păstrează codul și rezultatele verificării în `receipts/`.
 
 ## Rejucarea colecției
 

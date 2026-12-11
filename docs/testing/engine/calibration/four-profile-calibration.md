@@ -98,7 +98,7 @@ Păstrăm colecțiile într-un director separat de studiu. Arhivăm împreună i
 <details>
 <summary><strong>Rejucarea unei colecții păstrate</strong></summary>
 
-Dezarhivează [colecția portabilă de calibrare](../../../../artifacts/engine/calibration/four-profile-replay.zip) într-un director temporar și setează `$evidence` la rădăcina lui. Setează `$anchorEvidence` la colecția separată și completă de recalibrare a ancorei. Scrieți fiecare raport la o cale unică într-un director extern de lucru, de exemplu un subdirector din `$env:TEMP`.
+Dezarhivează [colecția portabilă de calibrare](../../../../artifacts/engine/calibration/four-profile-replay.zip) într-un director temporar și setează `$evidence` la rădăcina lui. Asamblează [colecția separată a ancorei](../../../../artifacts/engine/calibration/anchor-final.md#rejucare) și indică directorul de măsurare prin `$anchorEvidence`. Scrieți fiecare raport la o cale unică într-un director extern de lucru, de exemplu un subdirector din `$env:TEMP`.
 
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=FourProfileCalibrationSuite' `
