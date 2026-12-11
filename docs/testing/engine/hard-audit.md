@@ -28,7 +28,7 @@ flowchart LR
 
 </details>
 
-This guide describes the retained Native audit contracts. New calculated coaching is owned by the [Stockfish Lite contract](../../feedback/stockfish-web.md); keep the original provider on older journals rather than relabelling their hints. The [ordered improvement process](../hard-progress.md) separates audit correctness, speed and playing strength.
+This guide describes the retained Native audit contracts. New calculated coaching is owned by the [Stockfish Lite contract](../../feedback/stockfish-web.md); keep the original provider on older journals rather than relabelling their hints. The [ordered improvement process](search/hard-progress.md) separates audit correctness, speed and playing strength.
 
 - **One search per position.** `ChessMatch.analyzeBot(HARD)` returns the selected move and the report from that same native decision. `HardAuditedGame` caches its receipt until a legal move advances the checkpoint.
 - **Every played ply.** Frozen opening moves and Stockfish replies also require a Hard shadow analysis before play. The shadow suggestion stays separate from the actual move.

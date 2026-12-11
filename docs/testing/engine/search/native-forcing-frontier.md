@@ -1,6 +1,6 @@
 # Native Hard: checked-frontier study
 
-[Current priorities](../../../feedback/hard.md) · [A/B and Elo protocol](../../hard-ab-elo.md) · [Improvement process](../../hard-progress.md)
+[Current priorities](../../../feedback/hard.md) · [A/B and Elo protocol](../../hard-ab-elo.md) · [Improvement process](hard-progress.md)
 
 ## Scope
 

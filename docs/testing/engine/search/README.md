@@ -6,6 +6,7 @@ These guides retain the separate decisions about search order, cache, horizon an
 
 | Goal | Guide |
 |---|---|
+| Choose the next Hard experiment | [Hard improvement process](hard-progress.md) |
 | Reuse work across equivalent histories | [Cache reuse](hard-cache-reuse.md) |
 | Classify late continuation misses | [Six continuation variants](hard-continuation-copies.md) |
 | Compare source-pinned variants | [Current Hard variants](hard-current-variants.md) |

@@ -14,7 +14,7 @@ The [Testing strategy](ATF_TestingStrategy.md) owns level selection, acceptance 
 
 - **Choose a check** · [Test levels](#choosing-the-test-level) · [JVM suites](#jvm-suites)
 - **Observe a platform** · [Android](#android-sanity) · [Web](#web-engine-parity)
-- **Measure strength** · [Hard priorities](hard-progress.md) · [Transfer and paired Elo](hard-ab-elo.md)
+- **Measure strength** · [Hard priorities](engine/search/hard-progress.md) · [Transfer and paired Elo](hard-ab-elo.md)
 - **Review a change** · [Git baseline](#test-changes-against-a-git-baseline) · [Documentation governance](../governance/README.md)
 - **Audit a release** · [Extent](#extent-reporting) · [Qualification](../release/README.md#qualification-and-publication) · [Published evidence](../../release/README.md#published-release)
 
