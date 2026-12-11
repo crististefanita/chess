@@ -9,6 +9,7 @@
 | What relative Elo does the retained league support? | Two finite estimates and two saturated scores | [Four-profile collection](#four-profile-collection) |
 | Which anchor measurements are verified? | The Basic/Lite and Advanced/Hard cohorts have separate pilot and final records. | [Basic and Lite](#anchor-pilot-and-lite-final) · [Advanced and Hard](advanced-hard-anchor.md) |
 | Where did Native Hard lose expected score? | Actual decisions and opposite-color controls have a separate audit. | [Hard game-loss audit](hard-game-losses.md) |
+| Does resolving tied moves transfer? | Diagnostic positions and a paired match have audited evidence. | [Hard root-tie study](hard-root-ties.md) |
 
 A **first move** passes the opening step. A **complete route** follows the published defenses to the goal. The **mate defense** check branches over every legal reply and runs Hard again from each reply.
 
