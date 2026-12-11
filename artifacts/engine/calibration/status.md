@@ -7,7 +7,8 @@
 | Poate Hard forța fiecare mat publicat împotriva oricărei replici legale? | Verificat cu Hard nativ | [Apărările în puzzle-uri de mat](#apărările-în-puzzle-uri-de-mat) |
 | Cât parcurge fiecare profil din soluțiile publicate? | Cataloage complete, măsurate și rejucate | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) · [Rularea Hard nativ](#rularea-hard-nativ) |
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |
-| Ce măsurători avem pentru ancoră și Lite? | Pilotul ancorei, lotul final al ancorei și lotul final Lite au fost verificate. | [Pilotul ancorei și lotul final Lite](#pilotul-ancorei-și-lotul-final-lite) |
+| Ce măsurători avem pentru ancoră? | Loturile Basic/Lite și Advanced/Hard au pilot și final documentate separat. | [Basic și Lite](#pilotul-ancorei-și-lotul-final-lite) · [Advanced și Hard](advanced-hard-anchor.md) |
+| Unde scade scorul așteptat pentru Hard nativ? | Deciziile jucate și martorii de culoare opusă au un audit separat. | [Auditul pierderilor Hard](hard-game-losses.md) |
 
 **Prima mutare** trece de pasul inițial. **Traseul complet** urmează apărările publicate până la obiectiv. La **verificarea matului**, testul parcurge fiecare replică legală și rulează din nou Hard după fiecare dintre ele.
 

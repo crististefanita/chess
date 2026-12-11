@@ -7,6 +7,7 @@ Selectorul live este `LEGACY`. Citiți [contractul runtime-ului și al candidaț
 
 - [Martorii partidelor](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) conțin prefixele legale, apărările decisive și fazele oracolului la rece. [Procedura de diagnostic](../testing/native-diagnostics.md) descrie cum se observă următoarea decizie.
 - [Istoricul calibrării](../../artifacts/engine/calibration/README.md) păstrează măsurătorile anterioare și domeniul lor. Alegeți lucrul curent pe baza pozițiilor reverificate și a componentei responsabile.
+- [Auditul pierderilor din partide](../../artifacts/engine/calibration/hard-game-losses.md) leagă primele pierderi confirmate de istoricul legal, căutările Stockfish pornite la rece și proba cu buget fix.
 
 ## Priorități curente
 

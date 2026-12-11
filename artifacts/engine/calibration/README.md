@@ -7,6 +7,8 @@ Acest index arhivează concluziile publicate pentru loturile măsurate. Fiecare 
 | Dosar | Conținut |
 |---|---|
 | [Starea dovezilor](status.md) | Rezultate verificate pentru puzzle-uri și Elo, arhive rejucabile și măsurători deschise |
+| [Calibrarea Advanced și Hard](advanced-hard-anchor.md) | Pilot pe perechi, ancoră comună și lot final separat |
+| [Auditul pierderilor Hard](hard-game-losses.md) | Verificarea mutărilor cu Stockfish și experimentul pe buget |
 | [Lotul final al ancorei](anchor-final.md) | Pilot sigilat, partide finale pereche, verdicte Elo și rejucare |
 | [Patru profiluri](four-profile.md) | Elo relativ, puzzle-uri, verificare independentă și lotul de ancoră separat |
 | [Reperul Native](native-baseline.md) | Partide pereche pentru trei profiluri, puzzle-uri și încercări de analiză |
