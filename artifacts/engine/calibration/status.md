@@ -7,7 +7,7 @@
 | Can each published mate be forced against every legal reply? | Verified with Native Hard | [Native mate defenses](#native-mate-defenses) |
 | How far do the profiles get through the published solutions? | Full catalogs measured and replayed | [Four-profile collection](#four-profile-collection) · [Native Hard rerun](#native-hard-rerun) |
 | What relative Elo does the retained league support? | Two finite estimates and two saturated scores | [Four-profile collection](#four-profile-collection) |
-| Do we have a refreshed anchor and a new Lite estimate? | Anchor pilot verified. Lite final roster open. | [Anchor pilot and Lite final](#anchor-pilot-and-lite-final) |
+| Which anchor and Lite measurements are verified? | Anchor pilot and separate Lite final verified. | [Anchor pilot and Lite final](#anchor-pilot-and-lite-final) |
 
 A **first move** passes the opening step. A **complete route** follows the published defenses to the goal. The **mate defense** check branches over every legal reply and runs Hard again from each reply.
 
@@ -56,13 +56,21 @@ Hard played 24 games in 12 color pairs against the 1,500 anchor. 15 wins, 5 loss
 | Collection | Recorded outcome | Evidence |
 |---|---|---|
 | Four-profile anchor pilot | 16 planned games replayed. The pilot selected 256 nodes for Basic and 250,000 for Lite. | [Pilot replay archive](anchor-pilot-replay.zip) |
-| Stockfish Lite final | The interrupted collection retains 16 of 40 final results and 12 pilot and fallback results. | [Lite calibration record](lite-opponent.md) |
+| Stockfish Lite final | 40 final games and 12 pilot and fallback games replayed. | [Lite final archive](lite-final-replay.zip) |
 
-On 2026-12-10 the interrupted anchor game resumed at ply 77 and drew by repetition at ply 133. The original trace ends after `isready` without `readyok`. The Lite final trace acknowledged readiness and progressed to 110,471 nodes before the `bestmove` deadline. Both positions returned legal moves when continued from their recorded histories.
+On 2026-12-10 the interrupted anchor game resumed at ply 77 and drew by repetition at ply 133. The original trace ends after `isready` without `readyok`. The Lite final trace acknowledged readiness and progressed to 110,471 nodes before the `bestmove` deadline. Both positions returned legal moves when continued from their recorded histories. The offline collector allowed 120 seconds for readiness and 900 seconds for the opponent search, with the original node budgets.
 
 The pilot archive retains both colors, the exact resumed prefix, the original timeout and the replayed selection. The two selected settings resolved three of four games and scored 50% in the resolved games. Those are pilot outcomes. The anchor refresh still requires a separate final cohort for a new estimate.
 
 **Pilot archive SHA-256** `608e31a4da6a268ccd745cdb35944a5d8c259dad4eaef5dd85199682c65c9871`
+
+The separate Lite final finished on 2026-12-11. Its 20 color pairs produced 7 wins, 11 draws, 6 losses and 16 capped games at 240 plies. The published plan uses desktop Stockfish at nominal UCI_Elo 3190 with 4,000,000 requested nodes and Lite at 200,000. The 24 games with a board result give a relative Elo of **3204** with a descriptive 95% interval of **3027–3411** across 3 opening clusters.
+
+The archive contains the 16 original final results, all 24 remaining results, the pilot and fallback, and the original Lite timeout trace. The four started games with missing results continued from their recorded histories or planned opening when the ledger was empty. After VM restarts, games continued from the last saved move. Original prefix bytes and results were checked before the final replay. The declared 46 earlier attempts remain in the policy budget. Their original ledgers were unavailable for replay.
+
+**Lite final archive SHA-256** `45ef5e0a5c5d753fe3cfb1f499009ab082ae310ffbe6fb7892ed9c2fe6173954`
+
+The two archives include the replay source and results in `receipts/`.
 
 ## Replay the collection
 
