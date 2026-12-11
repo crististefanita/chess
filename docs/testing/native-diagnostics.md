@@ -55,6 +55,8 @@ Calificați separat căutarea fixă și cea adaptivă, cu aceeași capacitate de
 
 Pentru mutări la egalitate, recăutați fiecare mutare la aceeași adâncime, cu o fereastră completă proaspătă. Dacă egalitatea persistă, verificați adâncimea următoare în bugetul inițial. Confirmați o mutare doar când fiecare alternativă are scor exact sau o limită care dovedește că rămâne sub ea. Păstrați întreruperile și comparația ulterioară pe perechi. [Dovezile departajării](../../artifacts/engine/calibration/hard-root-ties.md)
 
+Urmăriți captura instabilă de la frontieră până la replica legală, apoi rejucați întregul catalog înainte de comparația de forță pe perechi. [Studiul frontierei în Antrenament](../../artifacts/engine/calibration/hard-training-frontier.md)
+
 Când extindeți ordonarea dincolo de predicatul legării, comparați costul aceluiași orizont înainte de a număra rădăcinile câștigate. Testați separat ordinea replicilor, ordinea rădăcinilor și rezerva de buget. Mutarea preferată oferă o informație de ordonare. Căutarea trebuie să dovedească scorul sau limita în fereastra curentă. [Selecția mutărilor în Stockfish 19](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
 
 ## Oracol independent
