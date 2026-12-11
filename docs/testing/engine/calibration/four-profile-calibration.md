@@ -98,7 +98,7 @@ Keep collections in a separate study directory. Save the source identity, rules,
 <details>
 <summary><strong>Replay a retained collection</strong></summary>
 
-Extract the [portable calibration collection](../../../../artifacts/engine/calibration/four-profile-replay.zip) to a temporary directory and point `$evidence` to its root. Set `$anchorEvidence` to a separate completed anchor collection. Write each report to a unique path in an external work directory, such as a subdirectory of `$env:TEMP`.
+Extract the [portable calibration collection](../../../../artifacts/engine/calibration/four-profile-replay.zip) to a temporary directory and point `$evidence` to its root. Assemble the [separate anchor collection](../../../../artifacts/engine/calibration/anchor-final.md#replay) and point `$anchorEvidence` to its measurement directory. Write each report to a unique path in an external work directory, such as a subdirectory of `$env:TEMP`.
 
 ```powershell
 mvn -o -B -ntp -pl atf-tests test '-Dtest=FourProfileCalibrationSuite' `
