@@ -40,34 +40,27 @@ flowchart LR
 
 Freeze the live public route and identify every experimental arm. Keep parent and candidate on the same starts, cache and budget accounting. Give a budget change its own experiment. [Runtime and candidate contract](../../../board/hard-candidates.md)
 
-<details>
-<summary><strong>Prior studies and how to reuse them</strong></summary>
-
-| Study | Reuse |
+| Need | Reference |
 |---|---|
-| [Three-profile calibration](../calibration/current-profile-calibration.md) | Interpret the relative anchor and replay scope for its frozen cohort. |
-| [Continuation copies](hard-continuation-copies.md) · [Catalog curation](../puzzles/pawn-race.md) | Check whether a missed line is an engine failure or an invalid training target. |
-| [Selective repair](hard-selective-repair.md) | Read the paired result together with its extra cost and transfer limits. |
-| [Cache reuse](hard-cache-reuse.md) | Check history, typed bounds and charged work under its own matched comparison. |
-| [Checked forcing frontier](native-forcing-frontier.md) | Keep first-move correctness separate from the verified continuation. |
-| [Candidate variants](hard-current-variants.md) | Read A3 as a search-key experiment with parity and an incomplete performance case on dense positions. |
-
-</details>
+| Establish the comparison budget and reference | [Paired-games protocol](../../hard-ab-elo.md) |
+| Trace a reply beyond the displayed line | [Search frontier verification](native-forcing-frontier.md) |
+| Check whether the catalog goal is sound | [Puzzle curation and control](../puzzles/pawn-race.md) |
+| Verify a gain in reused work | [Cache reuse](hard-cache-reuse.md) |
 
 ## Execution order
 
 | Step | Evidence to collect |
 |---|---|
-| 1 · Repair audit integrity | Verify the original fixture and digest. Omit a newly introduced receipt field only when null and preserve any observed new value. Keep the failing and corrected Extent assertions. |
+| 1 · Verify audit integrity | Verify the original fixture and digest. Omit a newly introduced receipt field only when null and preserve any observed new value. Keep the failing and corrected Extent assertions. |
 | 2 · Qualify an exact optimization | Compare legal move order, decisions, PVs, depth and charging. Alternate arm order in fresh warmed JVMs. Include both dense and sparse controls. |
 | 3 · Reproduce the first playing failure | Compare roots at a shared horizon. Record generation, order, completed roots, bounds, reply and cost. Distinguish an isolated root result from the actual full decision. |
 | 4 · Test one general mechanism | Add the nearest counterexamples and compare on frozen independent families. Keep Basic and Advanced unchanged within a Hard-only scope. Measure conversion and defense through the recorded ending. |
 | 5 · Turn verified losses into study data | Keep each source game and equivalent positions together. Use YAML for the general conditions, decisive defense, counterexample and oracle provenance. |
 | 6 · Compare playing strength | After tactical and transfer admission, run the paired comparison under the measurement protocol. Report `NOT_MEASURED` when the resolved sample is insufficient. |
 
-When a tactical guard fails, any match with that legal candidate remains diagnostic. After three failed variants of the same mechanism, revisit the evidence or choose another confirmed loss family. [Reproduction and oracle procedure](../../native-diagnostics.md)
+If a tactical check fails, revisit the original decision and its counterexamples before another paired campaign. [Reproduction and oracle procedure](../../native-diagnostics.md)
 
-## The two directions after A3
+## Repeatable checks
 
 | Direction | Question | Qualification |
 |---|---|---|
@@ -87,6 +80,4 @@ Stockfish Lite owns calculated coaching. The Native opponent owns its played mov
 
 ## Clean feedback and evidence
 
-Keep open criteria in feedback and durable mechanisms in their owning guide or executable fixture. Record the disposition of a rejected variant with its evidence. Close a criterion after its source-bound checks pass.
-
-Under the external `SAH_STUDY_ROOT`, keep a study index, Extent with original assertions, and the PGN or journal needed for replay. Keep a separate log when it adds evidence that Extent does not contain. Record imported evidence with its original run identity.
+Keep the open criterion with its executable check. Publish the evidence that supports a reference baseline, confirms a live regression or qualifies the proposed change. Store the patches and original receipts for other trials in the external work archive. [Documentation and evidence lifecycle](../../documentation-lifecycle.md#evidence-storage-and-archived-paths)

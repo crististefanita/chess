@@ -192,7 +192,7 @@ flowchart LR
 <details>
 <summary><strong>Evidence storage and pixel coordinates</strong></summary>
 
-- **Storage.** Keep the original producer source, PGN/UCI, receipts and protected signer under the external study root. Useful retained evidence lives under `.studii/retained`. [Lifecycle and archives](documentation-lifecycle.md#evidence-storage-and-archived-paths)
+- **Storage.** Keep producer identity, PGN or UCI transcripts and original receipts with the run. Store signing credentials in their protected location. [Lifecycle and archives](documentation-lifecycle.md#evidence-storage-and-archived-paths)
 - **Image mapping.** A UI Automation capture may have smaller raster dimensions than the display. Pixel checks map the actual display to bitmap coordinates. View visibility uses native window bounds.
 
 </details>

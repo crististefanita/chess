@@ -42,12 +42,7 @@ interrupted confirmation and strict YAML. [PawnRaceEvidenceTest](../../atf-tests
 retains cold Stockfish H17/H19 free/forced witnesses, rejects altered phases and preserves
 the sound supporting knight promotion against every legal reply.
 
-The [Hard rook-defense study](../../artifacts/engine/calibration/hard-studies.md#qualified-outside-pawn-race)
-retains rejected candidates, the original observed games, every pre-move maximum-hint attempt,
-postgame reviews and source-bound teacher phases. Replaying a saved position is regression
-evidence, not a new observation. A win in a composed ending is conversion evidence, not Elo.
-Keep recommendation quality, score calibration, complete canonical puzzles and game strength
-as separate verdicts. [Native study protocol](../testing/engine/puzzles/hard-puzzle-study.md)
+Use an original game and a complete ending to check conversion. Keep its replayable history, alternative defenses and independent analysis together. Rating requires its own paired-games protocol. [Native puzzle checks](../testing/engine/puzzles/hard-puzzle-study.md)
 
 [PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceScoreBenchmarkTest.java)
 keeps a separate open quality goal: the independently confirmed win-to-draw `Ke6` must not

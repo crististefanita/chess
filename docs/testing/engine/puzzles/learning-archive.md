@@ -118,4 +118,4 @@ Compare every hypothetical ply and quiet opposing defense. Write a small first-l
 
 Split by source game, transposition and color-equivalent family before fitting. Include sound and losing alternatives. Measure move order, complete decisions, defenses and conversion separately at matched budgets. [Study protocol](hard-puzzle-study.md) · [Open learning priorities](../../../feedback/hard-learning.md)
 
-Use new families on the published profile to support a strength claim and keep the comparison's identity. [Result of the retained control](../../../../artifacts/engine/calibration/hard-search.md#historical-ordering-control)
+Use new families on the published profile to support a strength claim and keep the comparison's identity.

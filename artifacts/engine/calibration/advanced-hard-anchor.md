@@ -23,4 +23,4 @@ The [replay archive](advanced-hard-replay.zip) keeps all 100 PGNs, the independe
 
 Extract the archive into a temporary directory. Compile `receipts/NativeAnchorStudy.java` against the Chess Lab test runtime and invoke `ro.atf.chess.calibration.anchor.NativeAnchorStudy replay <measurement-directory>`. The replay reconstructs the rosters and anchor selection, checks every color leg and its legal history, matches the PGN to the final checkpoint and recalculates both estimates.
 
-The [Hard game-loss audit](hard-game-losses.md) evaluates moves and an offline budget arm. A paired candidate–parent match follows the [strength protocol](../../../docs/testing/hard-ab-elo.md).
+Use the [Native diagnostic procedure](../../../docs/testing/native-diagnostics.md) for individual losses and the [strength protocol](../../../docs/testing/hard-ab-elo.md) for paired candidate comparisons.

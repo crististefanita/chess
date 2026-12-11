@@ -1,6 +1,6 @@
 # Verifying a pawn race
 
-[Tactical curriculum](../../../board/quest-curation.md) · [Original independent diagnosis](../search/hard-continuation-copies.md#genuine-regression-versus-curriculum-mismatch)
+[Tactical curriculum](../../../board/quest-curation.md) · [Source and teacher evidence](#source-and-teacher-evidence)
 
 ## Corrected behavior
 
@@ -69,5 +69,3 @@ The [API contract](https://github.com/lichess-org/lila-tablebase#http-api) disti
 - Existing solved IDs, the original award exactly once, the unsolved first-stage prefix and safe fallback from an obsolete saved finish.
 
 The full material-catalog tests continue to audit all published payoff lines with the existing +200 threshold. They also retain the independent short-horizon key proofs. No opponent search, coaching provider, global objective, scoring or collection size changes as part of this curation.
-
-Evidence root: `SAH_STUDY_ROOT`; relative collection `.studii/cache-reuse/`. `curriculum-evidence/` retains discovery and frozen teacher qualification; `curriculum-build/` retains external JVM builds, the expected baseline-red reproduction and corrected ATF Extent. APK, browser and Android qualification are outside this task.

@@ -53,9 +53,7 @@ Count each root only after its search returns a score or a valid bound. Keep tot
 
 Qualify fixed and adaptive search separately at the same cache capacity. Require both colors, independent families, rook controls and cold WDL checks for changed choices. [Executable review](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
 
-For tied moves, first re-search each move at the same depth with a fresh full window. If they still tie, test the next depth under the original allowance. Count a winner only when every tied move has an exact score or a bound that proves it cannot tie the winner. Record interrupted work and the later paired comparison. [Root-tie evidence](../../artifacts/engine/calibration/hard-root-ties.md)
-
-Trace an unstable boundary capture through the legal reply, then replay the full published catalog before comparing paired strength. [Training frontier study](../../artifacts/engine/calibration/hard-training-frontier.md)
+For tied moves, first re-search each move at the same depth with a fresh full window. If they still tie, test the next depth under the original allowance. Count a winner only when every tied move has an exact score or a bound that proves it cannot tie the winner. Record interrupted work and the later paired comparison. [Paired-game protocol](hard-ab-elo.md)
 
 When extending ordering beyond the file-pin predicate, compare the cost of the same horizon before counting additional roots. Test reply order, root order and the budget extension separately. A preferred move is an ordering observation. The search must prove its score or bound in the current window. [Stockfish 19 move selection](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
 

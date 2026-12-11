@@ -15,8 +15,8 @@ Select here for move legality, hints and measured search quality. The component 
 - [Four-profile diagnostic](../docs/testing/engine/calibration/four-profile-calibration.md) adds Stockfish Lite, current puzzle routes, exact-prefix continuations, original receipts and explicit unresolved quality goals. The [larger three-profile baseline](../docs/testing/engine/calibration/current-profile-calibration.md) retains its original 300-game scope and uncertainty.
 - [Lite opponent reliability and calibration](../docs/testing/engine/calibration/lite-opponent.md) separates legal unscored engine moves from exact coaching, replays both bound-only stops and audits the predeclared pilot/final Elo design within 100 games.
 - [Separate anchor refresh](../docs/testing/engine/calibration/four-profile-calibration.md#separate-anchor-refresh) calibrates Basic against a weaker anchor and reduces Lite censoring through a disjoint pilot, a frozen final roster, negative components and raw-game replay. Pilot and final attempts share one 100-game ceiling.
-- [Six-copy continuation study](../docs/testing/engine/search/hard-continuation-copies.md) separates budget, horizon and reuse experiments; teacher-confirmed gains, true regressions and a corrupted curriculum reference have distinct gates.
-- [Decision-local cache reuse](../docs/testing/engine/search/hard-cache-reuse.md) separates typed-cache correctness, generated work, scoped CPU cost and the corrected paired measurement; imported evidence is not another Native execution.
+- [Catalog route and payoff](../docs/testing/engine/puzzles/hard-puzzle-study.md) checks accepted moves, complete routes and independent defenses.
+- [Decision-local cache reuse](../docs/testing/engine/search/hard-cache-reuse.md) shows how to verify typed bounds, charged work and repeatable cost.
 - [Pawn race](../docs/testing/engine/puzzles/pawn-race.md) preserves source/progress while verifying the real promotion payoff, with portable raw teacher proof and negative components.
 
 </details>

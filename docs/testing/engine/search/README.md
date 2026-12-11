@@ -1,21 +1,14 @@
-# Search experiments
+# Native Hard search verification
 
 ## Overview
 
-These guides retain the separate decisions about search order, cache, horizon and teacher evidence. Reuse a result within its original budget and scope.
+Start with the behavior you want to check. The guides explain how to reproduce a decision and qualify a change on the same conditions.
 
-| Goal | Guide |
+| Question | Guide |
 |---|---|
-| Choose the next Hard experiment | [Hard improvement process](hard-progress.md) |
-| Reuse work across equivalent histories | [Cache reuse](hard-cache-reuse.md) |
-| Classify late continuation misses | [Six continuation variants](hard-continuation-copies.md) |
-| Compare source-pinned variants | [Current Hard variants](hard-current-variants.md) |
-| Check a targeted repair and its transfer | [Selective repair](hard-selective-repair.md) |
-| Isolate a technique from Stockfish | [Stockfish lessons](hard-stockfish-lessons.md) |
-| Verify forcing moves near the horizon | [Checked forcing frontier](native-forcing-frontier.md) |
+| How do we qualify a Hard change? | [Hard improvement process](hard-progress.md) |
+| Can a previously searched position be reused? | [Cache reuse](hard-cache-reuse.md) |
+| Does the line give the opponent a legal answer? | [Verification at the search frontier](native-forcing-frontier.md) |
+| How can Stockfish help verify a decision? | [Independent engine checks](hard-stockfish-lessons.md) |
 
-- For a measured player baseline, use [Hard status](../hard-status.md).
-- For a new search change, use the matching experiment below its original budget and source identity, then apply the [transfer and paired-game protocol](../../hard-ab-elo.md).
-- Keep source-pinned findings with their original experiment. Record genuinely open acceptance in [Hard feedback](../../../feedback/hard.md).
-
-[Engine verification](../README.md)
+[Live player and policy](../../../board/hard-candidates.md) · [Engine verification](../README.md) · [Paired-games protocol](../../hard-ab-elo.md)

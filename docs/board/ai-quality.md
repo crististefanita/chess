@@ -186,7 +186,7 @@ A root capture can leave an exposed queen at the end of the odd horizon. Recheck
 
 - The [configuration](../../chess-core/src/main/resources/queen-reply-verification.yaml) sets activation, minimum phase and the aspiration window.
 - Proofs retain actual legal replies, the common score window and original oracle receipts.
-- The [component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) covers configuration, exact ties and foreign receipts. [Verification evidence](../../artifacts/engine/calibration/hard-studies.md#bounded-queen-reply-verification)
+- The [component](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) covers configuration, exact ties and foreign receipts.
 
 ## Opening lessons and puzzles
 

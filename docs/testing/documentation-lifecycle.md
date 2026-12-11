@@ -1,26 +1,26 @@
 # Documentation and evidence lifecycle
 
-[Writing and navigation rules](../governance/README.md) own document shape; this guide owns the lifecycle and authority of its information.
+The guide shows how a result moves from a check into the project or the local work archive. [Writing and navigation rules](../governance/README.md)
 
 ## Purpose and authority
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: From source behavior to execution evidence
-    accDescr: An owner records the behavior. Tests verify the contract and emit evidence. RAG points to guidance.
+    accTitle: Where a verified result belongs
+    accDescr: A check verifies the owner guide. Evidence for a live decision goes into the project. Exploratory results stay in the local work archive.
     Source["Live source"] -->|defines| Owner["Owner guide"]
-    Rag["Advisory RAG"] -->|cites| Owner
     Owner -->|names| Guard["Executable check"]
-    Guard -->|records| Evidence["Original receipt"]
+    Guard -->|records| Result["Result"]
+    Result -->|supports live| Project["Project evidence"]
+    Result -->|explores| Archive["Local work archive"]
 ```
 
 <details>
-<summary><strong>Legend — who owns each claim</strong></summary>
+<summary><strong>Legend — behavior and evidence</strong></summary>
 
-- The main README owns access and downloads. Stable behavior belongs in the architecture, board or release guide.
-- Domain feedback keeps the open acceptance criterion and its owner.
-- A project fixture or edition dossier keeps the original execution, including a rejected experiment where it explains the verdict.
+- Owner guides record behavior supported by the code and its tests. Active feedback records a reproducible gap and the criterion that would close it.
+- Publish evidence for a reference baseline, an active regression or an accepted change. Keep an exploratory run whose result does not support one of those decisions in the local work archive.
 
 </details>
 
@@ -30,6 +30,8 @@ flowchart LR
 - [Documentation governance](../governance/README.md)
 - [Release procedure](../release/README.md)
 - [RAG route catalog](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagRouteCatalog.java)
+- [Test execution index](execution/README.md#overview)
+- [LangGraph evidence review](../release/README.md#langgraph-pilot)
 
 </details>
 
@@ -56,11 +58,9 @@ flowchart LR
 
 ## Evidence storage and archived paths
 
-Keep the date, source fingerprints, counts and interpretation of an execution with its evidence. The project guide explains the method and links to the [calibration evidence index](../../artifacts/engine/calibration/README.md).
+Keep dates, source fingerprints, counts and interpretation with the execution. Use the [calibration evidence index](../../artifacts/engine/calibration/README.md) for verified baselines and the [qualification procedure](../release/README.md#qualification-and-publication) for release evidence.
 
-The local laboratory stages builds and collects PGN, UCI and Extent while a result is under review. To open a live issue, commit the smallest replayable history, expected behavior, counterexample and oracle receipt or pinned project report. Any qualified release evidence follows the release catalog.
-
-Use local archives for recovery and historical comparison. A new task needs reproduction on current source. Record its executable selector in the project owner before treating the finding as an open regression.
+For an active regression, commit the smallest replayable history with the expected behavior and its executable check. Keep exploratory patches, complete logs and inconclusive comparisons in the local work archive. An archived finding returns to active feedback after fresh reproduction on the current source.
 
 ## Verification boundaries
 
