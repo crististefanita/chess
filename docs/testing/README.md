@@ -22,6 +22,7 @@
 
 ### Grupuri de ghiduri
 
+- [Execuția testelor](execution/README.md#pe-scurt) · găsește selectorul, proba pentru platformă sau criteriul de acceptare a dovezii.
 - [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · alege runnerul și localizează dovezile.
 - [Selectori executabili pe module](../../atf-tests/test-matrix.md) · consultați harta de acoperire ✅ și deschideți selectorii exacți.
 - [Verificări Android](android/README.md) deține procedurile de redare, analiză finală și upgrade.
