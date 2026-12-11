@@ -7,7 +7,8 @@
 | Can each published mate be forced against every legal reply? | Verified with Native Hard | [Native mate defenses](#native-mate-defenses) |
 | How far do the profiles get through the published solutions? | Full catalogs measured and replayed | [Four-profile collection](#four-profile-collection) · [Native Hard rerun](#native-hard-rerun) |
 | What relative Elo does the retained league support? | Two finite estimates and two saturated scores | [Four-profile collection](#four-profile-collection) |
-| Which anchor and Lite measurements are verified? | Anchor pilot, separate anchor final and Lite final verified. | [Anchor pilot and Lite final](#anchor-pilot-and-lite-final) |
+| Which anchor measurements are verified? | The Basic/Lite and Advanced/Hard cohorts have separate pilot and final records. | [Basic and Lite](#anchor-pilot-and-lite-final) · [Advanced and Hard](advanced-hard-anchor.md) |
+| Where did Native Hard lose expected score? | Actual decisions and opposite-color controls have a separate audit. | [Hard game-loss audit](hard-game-losses.md) |
 
 A **first move** passes the opening step. A **complete route** follows the published defenses to the goal. The **mate defense** check branches over every legal reply and runs Hard again from each reply.
 

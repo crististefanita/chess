@@ -7,6 +7,8 @@ This index archives the published findings for each measured collection. Each re
 | Record | Contents |
 |---|---|
 | [Evidence status](status.md) | Verified puzzle and Elo results, replay archives and open measurements |
+| [Advanced and Hard calibration](advanced-hard-anchor.md) | Paired pilot, shared anchor and separate final roster |
+| [Hard game-loss audit](hard-game-losses.md) | Stockfish root checks and a bounded search-budget experiment |
 | [Anchor final](anchor-final.md) | Sealed pilot, paired final roster, rating verdicts and replay |
 | [Four profiles](four-profile.md) | Relative Elo, puzzles, independent checks and the separate anchor cohort |
 | [Native baseline](native-baseline.md) | Paired games for three profiles, puzzles and coaching attempts |

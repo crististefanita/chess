@@ -7,6 +7,7 @@ The live selector is `LEGACY`. Read the [runtime and candidate contract](../boar
 
 - [Game witnesses](../../atf-tests/src/test/resources/native-hard-live-petroff.yaml) provide legal prefixes, decisive defenses and cold oracle phases. [The diagnostic procedure](../testing/native-diagnostics.md) describes how to observe the next decision.
 - [Calibration history](../../artifacts/engine/calibration/README.md) provides the previous measurements and their scope. Select current work using newly verified positions and the owning component.
+- [Game-loss audit](../../artifacts/engine/calibration/hard-game-losses.md) links the first confirmed losses to the full legal history, the cold Stockfish queries and the fixed-budget probe.
 
 ## Current priorities
 
