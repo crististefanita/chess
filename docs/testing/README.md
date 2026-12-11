@@ -22,6 +22,7 @@ The [Testing strategy](ATF_TestingStrategy.md) owns level selection, acceptance 
 
 ### Guide groups
 
+- [Test execution](execution/README.md#overview) · find the selector, platform probe or evidence gate.
 - [Testing guide](../../atf-tests/ATF_TestingGuide.md) · choose a runner and locate its evidence.
 - [Executable selectors by module](../../atf-tests/test-matrix.md) · scan the ✅ coverage map, then open the exact selectors.
 - [Android verification](android/README.md) owns native replay, final review and upgrade procedures.
