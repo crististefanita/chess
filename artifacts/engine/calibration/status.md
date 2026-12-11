@@ -9,6 +9,7 @@
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |
 | Ce măsurători avem pentru ancoră? | Loturile Basic/Lite și Advanced/Hard au pilot și final documentate separat. | [Basic și Lite](#pilotul-ancorei-și-lotul-final-lite) · [Advanced și Hard](advanced-hard-anchor.md) |
 | Unde scade scorul așteptat pentru Hard nativ? | Deciziile jucate și martorii de culoare opusă au un audit separat. | [Auditul pierderilor Hard](hard-game-losses.md) |
+| Se confirmă departajarea pe alte poziții? | Există dovezi pentru pozițiile de diagnostic și meciul pe perechi. | [Studiul egalităților Hard](hard-root-ties.md) |
 
 **Prima mutare** trece de pasul inițial. **Traseul complet** urmează apărările publicate până la obiectiv. La **verificarea matului**, testul parcurge fiecare replică legală și rulează din nou Hard după fiecare dintre ele.
 
