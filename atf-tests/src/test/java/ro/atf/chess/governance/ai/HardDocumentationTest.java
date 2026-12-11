@@ -81,8 +81,8 @@ class HardDocumentationTest {
         var root=ProjectRoot.locate();String feedback=Files.readString(root.resolve("docs/feedback/hard.md"));
         String process=Files.readString(root.resolve("docs/testing/engine/search/hard-progress.md"));
         check.same("Open priorities link to the ordered improvement process",true,feedback.contains("](../testing/engine/search/hard-progress.md)"));
-        check.same("The process keeps common A/B rules in their owner",true,process.contains("](hard-ab-elo.md)"));
-        check.same("Calculated coaching routes to its independent owner",true,process.contains("](../feedback/stockfish-web.md)"));
+        check.same("The process keeps common A/B rules in their owner",true,process.contains("](../../hard-ab-elo.md)"));
+        check.same("Calculated coaching routes to its independent owner",true,process.contains("](../../../feedback/stockfish-web.md)"));
     }
     @Test void bothOwnerIndexesExposeTheirExperimentalHardGuide(Checks check) throws Exception {
         var root = ProjectRoot.locate();
