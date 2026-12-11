@@ -7,7 +7,7 @@
 | Poate Hard forța fiecare mat publicat împotriva oricărei replici legale? | Verificat cu Hard nativ | [Apărările în puzzle-uri de mat](#apărările-în-puzzle-uri-de-mat) |
 | Cât parcurge fiecare profil din soluțiile publicate? | Cataloage complete, măsurate și rejucate | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) · [Rularea Hard nativ](#rularea-hard-nativ) |
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |
-| Avem o ancoră recalibrată și o estimare Lite nouă? | Pilotul ancorei a fost verificat. Lotul final Lite rămâne deschis. | [Pilotul ancorei și lotul final Lite](#pilotul-ancorei-și-lotul-final-lite) |
+| Ce măsurători avem pentru ancoră și Lite? | Pilotul ancorei și lotul final Lite separat au fost verificate. | [Pilotul ancorei și lotul final Lite](#pilotul-ancorei-și-lotul-final-lite) |
 
 **Prima mutare** trece de pasul inițial. **Traseul complet** urmează apărările publicate până la obiectiv. La **verificarea matului**, testul parcurge fiecare replică legală și rulează din nou Hard după fiecare dintre ele.
 
@@ -56,13 +56,21 @@ Hard a jucat 24 de partide în 12 perechi cu culori inversate împotriva ancorei
 | Colecție | Rezultat consemnat | Dovadă |
 |---|---|---|
 | Pilotul ancorei pentru patru profiluri | Toate cele 16 partide planificate au fost rejucate. Pilotul a ales 256 de noduri pentru Basic și 250.000 pentru Lite. | [Arhiva pilotului](anchor-pilot-replay.zip) |
-| Lotul final Stockfish Lite | Colecția întreruptă păstrează 16 din 40 de rezultate finale și 12 rezultate din pilot și proba de rezervă. | [Dosarul calibrării Lite](lite-opponent.md) |
+| Lotul final Stockfish Lite | Au fost rejucate 40 de partide finale și 12 partide din pilot și proba de rezervă. | [Arhiva lotului final Lite](lite-final-replay.zip) |
 
-Pe 2026-12-10, partida întreruptă din pilotul ancorei a continuat de la semimutarea 77 și s-a încheiat prin remiză prin repetare la semimutarea 133. În jurnalul inițial, după `isready` lipsește răspunsul `readyok`. În lotul final Lite, motorul a confirmat că era pregătit și a ajuns la 110.471 de noduri înainte să expire așteptarea pentru `bestmove`. Ambele poziții au produs mutări legale la reluarea din istoricul salvat.
+Pe 2026-12-10, partida întreruptă din pilotul ancorei a continuat de la semimutarea 77 și s-a încheiat prin remiză prin repetare la semimutarea 133. În jurnalul inițial, după `isready` lipsește răspunsul `readyok`. În lotul final Lite, motorul a confirmat că era pregătit și a ajuns la 110.471 de noduri înainte să expire așteptarea pentru `bestmove`. Ambele poziții au produs mutări legale la reluarea din istoricul salvat. Colectarea offline a așteptat până la 120 de secunde pentru confirmarea de pregătire și până la 900 pentru căutarea mutării, cu aceleași bugete de noduri.
 
 Arhiva pilotului păstrează ambele culori, prefixul exact al partidei reluate, timeout-ul original și selecția recalculată. La fiecare setare aleasă, trei din patru partide s-au încheiat, cu un scor de 50% în partidele încheiate. O estimare nouă pentru recalibrarea ancorei cere lotul final separat.
 
 **SHA-256 al arhivei pilotului** `608e31a4da6a268ccd745cdb35944a5d8c259dad4eaef5dd85199682c65c9871`
+
+Lotul final Lite separat s-a încheiat pe 2026-12-11. Cele 20 de perechi cu culori inversate au dat 7 victorii, 11 remize, 6 înfrângeri și 16 partide care au atins limita de 240 de semimutări. Planul folosește un Stockfish desktop cu UCI_Elo nominal 3190 și 4.000.000 de noduri cerute, iar Lite are 200.000. Cele 24 de partide cu rezultat pe tablă dau un Elo relativ de **3204**, cu un interval descriptiv de 95% de **3027–3411**, pe 3 grupuri de deschidere.
+
+Arhiva conține cele 16 rezultate finale inițiale, cele 24 de rezultate rămase, pilotul și proba de rezervă, precum și jurnalul timeout-ului Lite. Cele patru partide începute fără rezultat au continuat din istoricul salvat sau din deschiderea planificată, dacă registrul era gol. După repornirile VM-ului, partidele au continuat de la ultima mutare salvată. Am verificat octeții inițiali și rezultatele înainte de rejucarea finală. Politica include cele 46 de încercări anterioare declarate. Registrele lor brute nu au fost disponibile pentru rejucare.
+
+**SHA-256 al arhivei finale Lite** `45ef5e0a5c5d753fe3cfb1f499009ab082ae310ffbe6fb7892ed9c2fe6173954`
+
+Cele două arhive conțin codul de rejucare și rezultatele verificării în `receipts/`.
 
 ## Rejucarea colecției
 
