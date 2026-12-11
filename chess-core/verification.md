@@ -15,8 +15,8 @@ Aici se aleg verificările de legalitate, indicii și forță măsurată. Compon
 - [Diagnosticul celor patru profiluri](../docs/testing/engine/calibration/four-profile-calibration.md) adaugă Lite, catalogul curent, continuări tehnice și obiective nerezolvate. [Reperul mai mare al celor trei profiluri](../docs/testing/engine/calibration/current-profile-calibration.md) păstrează 300 de jocuri și incertitudinea sa.
 - [Fiabilitatea și calibrarea adversarului Lite](../docs/testing/engine/calibration/lite-opponent.md) separă decizia fără scor de coaching exact, reproduce opririle și verifică pilot/final în maximum 100 jocuri.
 - [Recalibrarea separată a ancorei](../docs/testing/engine/calibration/four-profile-calibration.md#recalibrarea-separată-a-ancorei) măsoară Basic cu o ancoră mai slabă și reduce cenzurarea Lite prin pilot separat, lot final fixat, componente negative și replay brut. Pilotul și finalul împart plafonul de 100 partide.
-- [Studiul celor șase copii](../docs/testing/engine/search/hard-continuation-copies.md) separă bugetul, orizontul și reutilizarea; câștigul, regresia și referința invalidă au porți distincte.
-- [Cache pe decizie](../docs/testing/engine/search/hard-cache-reuse.md) separă corectitudinea, nodurile, CPU și meciul corectat; importul nu este apel Native nou.
+- [Traseul și câștigul din catalog](../docs/testing/engine/puzzles/hard-puzzle-study.md) verifică mutările acceptate, soluția completă și apărările independente.
+- [Cache pe decizie](../docs/testing/engine/search/hard-cache-reuse.md) arată cum verifici limitele tipizate, lucrul taxat și costul repetabil.
 - [Cursa pionilor](../docs/testing/engine/puzzles/pawn-race.md) păstrează sursa/progresul și verifică promovările prin dovadă brută portabilă și componente negative.
 
 </details>

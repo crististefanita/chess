@@ -1,6 +1,6 @@
 # Validarea unei curse de pioni
 
-[Curriculum tactic](../../../board/quest-curation.md) · [Diagnosticul independent](../search/hard-continuation-copies.md#regresie-reală-și-referință-curriculară-nepotrivită)
+[Programa tactică](../../../board/quest-curation.md) · [Sursa și verificarea independentă](#sursa-și-profesorul)
 
 ## Comportament corectat
 
@@ -69,5 +69,3 @@ hard-lessons/training-060-final-syzygy.json fixează semantic răspunsul și con
 - ID-urile rezolvate, recompensa exact o dată, prefixul inițial nerezolvat și revenirea sigură din vechiul final salvat.
 
 Catalogul material complet verifică toate liniile cu pragul +200 existent și dovezile independente ale cheii la orizont scurt. Nu schimbă căutarea adversarului, furnizorul analizei, obiectivul global, punctajul sau numărul problemelor.
-
-Rădăcină `SAH_STUDY_ROOT`, colecție .studii/cache-reuse/. curriculum-evidence/ păstrează descoperirea/profesorul înghețat; curriculum-build/ păstrează buildurile JVM, reproducerea roșie și Extent corectat. APK, browser și Android sunt în afara acestei curări.

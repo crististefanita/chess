@@ -1,21 +1,14 @@
-# Experimente de căutare
+# Verificarea căutării Native Hard
 
 ## Pe scurt
 
-Ghidurile păstrează deciziile privind ordonarea, cache-ul, orizontul și reperul independent. Refolosiți rezultatul în bugetul și domeniul în care a fost măsurat.
+Pornește de la comportamentul pe care vrei să-l verifici. Ghidurile arată cum reproduci o decizie și cum califici o schimbare în aceleași condiții.
 
-| Obiectiv | Ghid |
+| Întrebare | Ghid |
 |---|---|
-| Alege următorul experiment Hard | [Procesul de îmbunătățire Hard](hard-progress.md) |
-| Refolosește calculul pe istorii echivalente | [Reutilizarea cache-ului](hard-cache-reuse.md) |
-| Clasifică ratările târzii din continuări | [Șase variante de continuare](hard-continuation-copies.md) |
-| Compară variante cu sursa fixată | [Variantele Hard curente](hard-current-variants.md) |
-| Verifică o corecție și transferul ei | [Corecția selectivă](hard-selective-repair.md) |
-| Izolează o tehnică din Stockfish | [Lecții din Stockfish](hard-stockfish-lessons.md) |
-| Verifică mutările forțate la orizont | [Frontiera forțată verificată](native-forcing-frontier.md) |
+| Cum calificăm o schimbare în Hard? | [Pașii de îmbunătățire pentru Hard](hard-progress.md) |
+| Putem folosi din nou rezultatul unei căutări? | [Reutilizarea cache-ului](hard-cache-reuse.md) |
+| Linia îi oferă adversarului o replică legală? | [Verificarea la limita căutării](native-forcing-frontier.md) |
+| Cum ne ajută Stockfish să verificăm o decizie? | [Verificarea cu un motor independent](hard-stockfish-lessons.md) |
 
-- Pentru reperul măsurat al motorului, folosește [Statusul Hard](../hard-status.md).
-- Pentru o schimbare nouă de căutare, alege experimentul potrivit și păstrează sursa și bugetul original, apoi aplică [protocolul de transfer și partide pereche](../../hard-ab-elo.md).
-- Păstrează constatările cu sursa fixată lângă experiment. Notează criteriile încă deschise în [Feedback Hard](../../../feedback/hard.md).
-
-[Verificările motorului](../README.md)
+[Motorul live și politica lui](../../../board/hard-candidates.md) · [Verificarea motoarelor](../README.md) · [Protocolul partidelor pe perechi](../../hard-ab-elo.md)

@@ -186,7 +186,7 @@ O captură la rădăcină poate lăsa dama expusă la sfârșitul orizontului im
 
 - [Configurația](../../chess-core/src/main/resources/queen-reply-verification.yaml) stabilește activarea, faza minimă și fereastra de aspirație.
 - Păstrați în dovadă replicile legale, fereastra comună și recepțiile originale ale oracolului.
-- [Componenta](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) acoperă configurația, egalitățile exacte și recepțiile străine. [Dovezile verificării](../../artifacts/engine/calibration/hard-studies.md#verificarea-limitată-a-replicii-damei)
+- [Componenta](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java) acoperă configurația, egalitățile exacte și recepțiile străine.
 
 ## Deschideri și probleme
 

@@ -1,26 +1,26 @@
 # Ciclul documentației și al dovezilor
 
-[Regulile de redactare și navigare](../governance/README.md) dețin forma documentelor; acest ghid deține ciclul și autoritatea informației.
+Ghidul arată cum ajunge un rezultat dintr-o verificare în proiect sau în arhiva locală de lucru. [Regulile de redactare și navigare](../governance/README.md)
 
 ## Scop și autoritate
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: De la comportamentul sursei la dovada de execuție
-    accDescr: Responsabilul descrie comportamentul. Testele verifică regula și emit dovezi. RAG indică ghidul.
+    accTitle: Unde păstrăm un rezultat verificat
+    accDescr: Un test verifică regula din ghid. Dovezile pentru o decizie live intră în proiect. Rezultatele exploratorii rămân în arhiva locală de lucru.
     Source["Sursa live"] -->|definește| Owner["Ghidul responsabil"]
-    Rag["RAG consultativ"] -->|citează| Owner
-    Owner -->|numește| Guard["Test executabil"]
-    Guard -->|înregistrează| Evidence["Recepție originală"]
+    Owner -->|indică| Guard["Test executabil"]
+    Guard -->|consemnează| Result["Rezultat"]
+    Result -->|susține live| Project["Dovadă în proiect"]
+    Result -->|explorează| Archive["Arhivă locală de lucru"]
 ```
 
 <details>
-<summary><strong>Legendă — responsabilitatea fiecărei afirmații</strong></summary>
+<summary><strong>Legendă — comportament și dovadă</strong></summary>
 
-- README-ul principal deține accesul la joc și descărcările. Comportamentul stabil aparține ghidului de arhitectură, tablă sau release.
-- Feedbackul domeniului păstrează criteriul deschis și responsabilul.
-- Un fixture al proiectului sau dosarul ediției păstrează execuția originală, inclusiv un experiment respins când explică verdictul.
+- Ghidurile descriu comportamentul susținut de cod și teste. Feedbackul activ păstrează o abatere reproductibilă și criteriul ei de închidere.
+- Publică dovezi pentru un reper de referință, o regresie activă sau o schimbare acceptată. Păstrează în arhiva locală rulările exploratorii ale căror rezultate nu susțin niciuna dintre aceste decizii.
 
 </details>
 
@@ -30,6 +30,8 @@ flowchart LR
 - [Guvernanța documentației](../governance/README.md)
 - [Procedura de release](../release/README.md)
 - [Catalogul de rute RAG](../../release-tools/src/main/java/ro/atf/chess/release/rag/RagRouteCatalog.java)
+- [Indexul de execuție a testelor](execution/README.md#pe-scurt)
+- [Revizia dovezilor cu LangGraph](../release/README.md#pilotul-langgraph)
 
 </details>
 
@@ -56,11 +58,9 @@ flowchart LR
 
 ## Stocarea dovezilor și căile arhivate
 
-Păstrați data, amprentele sursei, numărătorile și interpretarea unei execuții în dosarul ei. Ghidul proiectului explică metoda și leagă [indexul de dovezi al calibrării](../../artifacts/engine/calibration/README.md).
+Păstrează data, amprentele sursei, numărătorile și interpretarea în dosarul execuției. Folosește [indexul dovezilor de calibrare](../../artifacts/engine/calibration/README.md) pentru reperele verificate și [procedura de calificare](../release/README.md#calificare-și-publicare) pentru dovezile de release.
 
-Laboratorul local găzduiește buildurile și colectează PGN, UCI și Extent pe durata analizei. Pentru o problemă activă, comiteți cel mai mic istoric rejucabil, comportamentul așteptat, contraexemplul și recepția oracolului sau raportul din proiect fixat pe sursă. Dovezile de release calificate urmează catalogul edițiilor.
-
-Folosiți arhivele locale pentru recuperare și comparație istorică. O sarcină nouă cere reproducere pe sursa curentă. Înregistrați selectorul executabil la proprietarul din proiect înainte de a trata observația drept regresie deschisă.
+Pentru o regresie activă, include cel mai mic istoric rejucabil, comportamentul așteptat și verificarea executabilă. Păstrează patch-urile exploratorii, jurnalele complete și comparațiile neconcludente în arhiva locală de lucru. O observație arhivată revine în feedbackul activ după ce o reproduci pe sursa curentă.
 
 ## Limitele verificării
 

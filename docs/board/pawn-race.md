@@ -42,12 +42,7 @@ confirmarea întreruptă și YAML strict. [PawnRaceEvidenceTest](../../atf-tests
 păstrează martorii reci Stockfish H17/H19 liberi/forțați, respinge fazele alterate și păstrează
 subpromovarea corectă la cal împotriva fiecărei replici legale.
 
-[Studiul Hard despre apărarea cu turn](../../artifacts/engine/calibration/hard-studies.md#cursa-calificată-a-pionului-exterior)
-păstrează candidații respinși, partidele observate inițial, fiecare încercare de indiciu maxim
-înaintea mutării, analizele finale și fazele profesorului legate de sursă. Rejucarea unei poziții
-salvate este regresie, nu observație nouă. Victoria într-un final compus este conversie, nu Elo.
-Păstrează verdicte separate pentru recomandare, calibrarea scorului, catalogul complet și forța
-în partide. [Protocolul studiilor native](../testing/engine/puzzles/hard-puzzle-study.md)
+Folosește o partidă originală și un final complet pentru a verifica transformarea avantajului în victorie. Păstrează împreună istoricul rejucabil, apărările alternative și analiza independentă. Ratingul are propriul protocol pe perechi. [Verificările Native pentru puzzle-uri](../testing/engine/puzzles/hard-puzzle-study.md)
 
 [PawnRaceScoreBenchmarkTest](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceScoreBenchmarkTest.java)
 păstrează separat obiectivul deschis: `Ke6`, confirmat independent ca victorie→remiză, nu

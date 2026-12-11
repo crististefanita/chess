@@ -192,7 +192,7 @@ flowchart LR
 <details>
 <summary><strong>Stocarea dovezilor și coordonatele din capturi</strong></summary>
 
-- **Stocare.** Păstrați sursa de producție, PGN/UCI, recepțiile și semnatarul protejat în dosarul extern de studiu. Dovezile reținute se găsesc sub `.studii/retained`. [Ciclu de viață și arhive](documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate)
+- **Stocare.** Păstrează identitatea producătorului, fișierele PGN sau jurnalele UCI și recepțiile originale împreună cu execuția. Datele de semnare rămân în spațiul lor protejat. [Ciclul și arhivele](documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate)
 - **Proiecția imaginii.** Captura UI Automation poate avea dimensiuni raster mai mici decât ecranul. Comparațiile folosesc dimensiunea reală a ecranului pentru coordonatele bitmapului. Vizibilitatea elementelor se verifică în limitele native.
 
 </details>

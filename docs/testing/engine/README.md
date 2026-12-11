@@ -1,8 +1,8 @@
-# Verificări și studii ale motorului
+# Verificarea motoarelor
 
 ## Pe scurt
 
-Contractele Hard curente indică verificarea potrivită, iar studiile arată cum au fost măsurate efectele. Protocolul Elo pereche stabilește criteriile de admitere.
+Alege analiza independentă pentru o mutare, rejucarea catalogului pentru soluția completă și partidele pe perechi pentru forța de joc.
 
 | Obiectiv | Ghid |
 |---|---|
@@ -11,7 +11,7 @@ Contractele Hard curente indică verificarea potrivită, iar studiile arată cum
 | Compară jocul, indiciul și analiza | [Studiile și publicarea indiciilor Hard](hard-hint-study.md) |
 | Colectează recepțiile indiciilor native | [Colectarea offline a indiciilor](hint-audit.md) |
 | Compară forța profilurilor | [Calibrarea profilurilor](calibration/README.md) |
-| Compară variantele de căutare | [Experimente de căutare](search/README.md) |
+| Verifică o schimbare de căutare | [Verificarea căutării Native Hard](search/README.md) |
 | Verifică problemele și admiterea studiilor | [Studii de probleme și învățare](puzzles/README.md) |
 
 [Starea dovezilor pentru puzzle-uri și Elo](../../../artifacts/engine/calibration/status.md) · [Strategia de testare](../README.md) · [Protocolul Hard A/B și Elo](../hard-ab-elo.md)

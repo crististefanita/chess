@@ -40,34 +40,27 @@ flowchart LR
 
 Îngheață traseul public live și identifică fiecare braț experimental. Păstrează aceleași starturi, cache și contabilizare a bugetului pentru reper și candidat. Tratează modificarea bugetului ca experiment propriu. [Contractul motorului și al candidaților](../../../board/hard-candidates.md)
 
-<details>
-<summary><strong>Studii anterioare și ce putem reutiliza</strong></summary>
-
-| Studiu | Reutilizare |
+| Ce verifici | Referință |
 |---|---|
-| [Calibrarea celor trei profiluri](../calibration/current-profile-calibration.md) | Interpretează ancora relativă și scopul rejucării în lotul său fixat. |
-| [Copiile continuării](hard-continuation-copies.md) · [Curarea catalogului](../puzzles/pawn-race.md) | Verifică dacă o linie ratată vine din căutare sau dintr-o țintă de antrenament invalidă. |
-| [Corecția selectivă](hard-selective-repair.md) | Citește rezultatul pereche împreună cu lucrul suplimentar și limitele transferului. |
-| [Reutilizarea cache-ului](hard-cache-reuse.md) | Verifică istoricul, limitele tipizate și lucrul taxat în comparația sa dedicată. |
-| [Frontiera forțată verificată](native-forcing-frontier.md) | Verifică separat prima mutare și continuarea demonstrată. |
-| [Variantele candidatului](hard-current-variants.md) | Tratează A3 ca experiment pe cheia de căutare cu paritate și cu dovada de viteză incompletă pe poziții dense. |
-
-</details>
+| Bugetul și reperul comparației | [Protocolul partidelor pe perechi](../../hard-ab-elo.md) |
+| Replica de după linia afișată | [Verificarea la limita căutării](native-forcing-frontier.md) |
+| Obiectivul din catalog | [Curarea puzzle-urilor și martori](../puzzles/pawn-race.md) |
+| Economia prin reutilizare | [Reutilizarea cache-ului](hard-cache-reuse.md) |
 
 ## Ordinea de execuție
 
 | Pas | Dovadă de colectat |
 |---|---|
-| 1 · Repară integritatea auditului | Verifică fixture-ul și amprenta originală. Omite un câmp nou al recepției doar când este nul și păstrează orice valoare nouă observată. Reține aserțiunile Extent înainte și după corecție. |
+| 1 · Verifică integritatea auditului | Verifică fixture-ul și amprenta originală. Omite un câmp nou al recepției doar când este nul și păstrează orice valoare nouă observată. Reține aserțiunile Extent înainte și după corecție. |
 | 2 · Califică o optimizare exactă | Compară ordinea mutărilor legale, deciziile, PV-urile, adâncimea și lucrul taxat. Alternează ordinea brațelor în JVM-uri noi și încălzite. Include poziții dense și rare. |
 | 3 · Reproduce prima abatere de joc | Compară rădăcinile la același orizont. Înregistrează generarea, ordinea, rădăcinile încheiate, limitele, replica și costul. Separă scorul izolat de decizia completă efectivă. |
 | 4 · Testează un mecanism general | Adaugă contraexemple apropiate și compară pe familii independente înghețate. Păstrează Basic și Advanced identice când schimbarea privește doar Hard. Măsoară conversia și apărarea până la rezultatul consemnat. |
 | 5 · Transformă pierderile verificate în date de studiu | Ține împreună partida sursă și pozițiile echivalente. În YAML păstrează condiția generală, apărarea decisivă, contraexemplul și proveniența oracolului. |
 | 6 · Compară forța de joc | După admiterea tactică și transfer, rulează comparația pereche din protocol. Raportează `NOT_MEASURED` dacă eșantionul pe încheiate este insuficient. |
 
-Când un control tactic eșuează, duelul cu acel candidat legal rămâne diagnostic. După trei variante nereușite ale aceluiași mecanism, revizuiește dovezile sau alege altă familie de pierderi confirmate. [Procedura de reproducere și arbitraj](../../native-diagnostics.md)
+Dacă o verificare tactică eșuează, revino la decizia inițială și la contraexemple înaintea unei noi campanii pe perechi. [Procedura de reproducere și arbitraj](../../native-diagnostics.md)
 
-## Cele două direcții după A3
+## Verificări repetabile
 
 | Direcție | Întrebare | Calificare |
 |---|---|---|
@@ -87,6 +80,4 @@ Stockfish Lite furnizează analiza calculată. Adversarul Native răspunde de mu
 
 ## Feedback și dovezi curate
 
-Păstrează criteriile deschise în feedback și mecanismele durabile în ghidul sau fixture-ul executabil care le deține. Consemnează verdictul unei variante respinse împreună cu dovada sa. Închide un criteriu după ce verificările legate de sursă au trecut.
-
-Sub directorul extern `SAH_STUDY_ROOT`, păstrează indexul studiului, Extent cu aserțiunile originale și PGN-ul sau jurnalul necesar rejucării. Păstrează separat un log care aduce dovezi suplimentare. La import, consemnează identitatea rulării originale.
+Păstrează criteriul deschis împreună cu verificarea sa executabilă. Publică dovezile care susțin un reper de referință, confirmă o regresie live sau califică schimbarea propusă. Păstrează patch-urile și recepțiile originale ale celorlalte încercări în arhiva externă de lucru. [Ciclul documentației și al dovezilor](../../documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate)

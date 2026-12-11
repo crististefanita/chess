@@ -23,4 +23,4 @@ Estimarea finală folosește partidele cu rezultat pe tablă. Intervalul include
 
 Extrage arhiva într-un director temporar. Compilează `receipts/NativeAnchorStudy.java` cu dependențele testelor Chess Lab și rulează `ro.atf.chess.calibration.anchor.NativeAnchorStudy replay <directorul-measurement>`. Rejucarea reconstruiește loturile și selecția ancorei, verifică ambele culori și istoricul legal, confruntă PGN-ul cu partida finală și recalculează estimările.
 
-[Auditul pierderilor Hard](hard-game-losses.md) evaluează mutările și varianta offline de buget. Comparația pereche dintre candidat și referință urmează [protocolul de forță](../../../docs/testing/hard-ab-elo.md).
+Folosește [diagnosticul Native](../../../docs/testing/native-diagnostics.md) pentru pierderi individuale și [protocolul de forță](../../../docs/testing/hard-ab-elo.md) pentru comparația dintre candidați pe perechi.

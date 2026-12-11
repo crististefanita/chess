@@ -118,4 +118,4 @@ Compară fiecare semimutare ipotetică și apărare liniștită. Scrie un martor
 
 Împarte lotul înainte de antrenare după partida-sursă, transpoziții și familii echivalente la inversarea culorilor. Include alternative corecte și pierzătoare. Măsoară separat ordinea, deciziile complete, apărările și conversia la bugete egale. [Protocolul studiului](hard-puzzle-study.md) · [Priorități deschise](../../../feedback/hard-learning.md)
 
-Pentru o concluzie despre forță, folosiți familii noi pe profilul publicat și păstrați identitatea comparației. [Rezultatul martorului păstrat](../../../../artifacts/engine/calibration/hard-search.md#martorul-istoric-de-ordonare)
+Pentru o concluzie despre forță, folosiți familii noi pe profilul publicat și păstrați identitatea comparației.
