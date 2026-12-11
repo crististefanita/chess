@@ -8,6 +8,7 @@ This index archives the published findings for each measured collection. Each re
 |---|---|
 | [Evidence status](status.md) | Verified puzzle and Elo results, replay archives and open measurements |
 | [Advanced and Hard calibration](advanced-hard-anchor.md) | Paired pilot, shared anchor and separate final roster |
+| [Hard Training frontier study](hard-training-frontier.md) | Puzzle rerun, legal recapture controls and paired strength |
 | [Hard root-tie study](hard-root-ties.md) | Exact re-search, independent families and paired Native comparison |
 | [Hard game-loss audit](hard-game-losses.md) | Stockfish root checks and a bounded search-budget experiment |
 | [Anchor final](anchor-final.md) | Sealed pilot, paired final roster, rating verdicts and replay |
