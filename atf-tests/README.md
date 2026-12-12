@@ -46,7 +46,7 @@ flowchart LR
 
 ## Suita de guvernanță focalizată
 
-`ChessDiagramGovernanceSuite` selectează cele două clase pentru diagrame și cele douăsprezece metode originale din `ro.atf.chess.governance.documentation`. Este un subset focalizat; `ChessGovernanceSuite` rămâne proprietarul primar unic, iar `ChessJvmSuite` le descoperă prin acesta.
+[`ChessDiagramGovernanceSuite`](src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) selectează testele de diagrame din `ro.atf.chess.governance.documentation.diagram`. `ChessGovernanceSuite` este suita lor primară. `ChessJvmSuite` le descoperă prin această suită.
 
 Cazurile focalizate acoperă limitele etichetelor, legendele colapsate și referințele către surse existente. Verificarea documentației aplică aceleași controale ghidurilor întreținute.
 

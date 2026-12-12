@@ -46,7 +46,7 @@ flowchart LR
 
 ## Build și dovezi
 
-[POM-ul rădăcină](../pom.xml) centralizează versiunea selectată și instalează JAR-ul/POM-ul autonom livrat. [Manifestul](library-provenance.json) păstrează sigiliul surselor și 198 de teste executate de producător. Acest rezultat nu înlocuiește acceptanța consumatorului Chess.
+[POM-ul de la rădăcină](../pom.xml) selectează și instalează biblioteca. [Manifestul de proveniență](library-provenance.json) păstrează amprentele surselor, identitatea binarelor și rezultatele testelor producătorului. Chess își verifică propria utilizare prin controalele de mai jos.
 
 [POM-ul testelor](../atf-tests/pom.xml) selectează Governance Kit și nucleul neutru Core c6 cu scope test. [Validatorul independent de release](../release-tools/pom.xml) le folosește ca dependențe de tooling la execuție. Nu intră în codul jocului Android sau Web. Core c4 și generațiile existente Console, Mock, Reporting și Test Kit își păstrează descriptorii și identitatea originală a octeților.
 
@@ -70,9 +70,9 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PackageC
 ## Granițe locale deliberate
 
 <details>
-<summary><strong>Java specific edițiilor existent</strong></summary>
+<summary><strong>Surse Java specifice edițiilor</strong></summary>
 
-Adoptarea păstrează patru diferențe Java localizate preexistente; adaptoarele comune noi sunt identice în ambele ediții.
+Adaptoarele comune sunt identice în ambele ediții. Textele localizate și datele lor de test se află în aceste fișiere.
 
 - [Roluri și fixture-uri de documentație localizate](../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java).
 - [Fixture-uri pentru documentația release-ului](../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java).
@@ -85,5 +85,5 @@ Chess păstrează decodorul schema-1 al aserțiunilor Node: ID-urile de rulare, 
 
 Proba Android API păstrează visitorul AST deoarece setul API acceptat este specific Chess. Compilatorul și capturile surselor sunt comune. Compilatorul replay Web creează un artifact real; nu dublează motorul de analiză a surselor.
 
-Adoptarea nu introduce E2E noi, generare Atlas, emulator sau algoritmi de produs. [Strategia de acceptanță](../docs/testing/README.md)
+[Strategia de acceptanță Chess](../docs/testing/README.md)
 

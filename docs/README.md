@@ -9,6 +9,7 @@ Află cum funcționează Chess Lab, cum verifici o schimbare sau cum consulți o
 | Înțeleg aplicația | [Atlasul arhitecturii](architecture.md) |
 | Explorez partidele și puzzle-urile | [Tabla și jocul](board/README.md) |
 | Înțeleg o mutare sau o analiză | [Calitatea AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) |
+| Revizuiesc o schimbare de cod | [Calitatea codului](code-quality.md) |
 | Rulez o verificare | [Execuția testelor](testing/execution/README.md#pe-scurt) |
 | Pregătesc sau verific o ediție | [Ghidul de livrare](release/README.md#calificare-și-publicare) · [Ediții publicate](../release/README.md) |
 | Găsesc ce mai este de făcut | [Feedback](feedback/README.md) |
@@ -37,7 +38,7 @@ flowchart LR
 <summary><strong>Referințe — ghiduri înrudite</strong></summary>
 
 - [Arhitectura Chess](../README.md#arhitectura-chess) · [Motor și adaptoare](../web/README.md#motor-comun-și-adaptoare-de-platformă) · [Bibliotecile ATF](../lib/README.md)
-- [Calitatea codului](code-quality.md) · [Harta responsabililor și a testelor](architecture.md#harta-ownerilor-și-a-testelor)
+- [Harta responsabililor și a testelor](architecture.md#harta-ownerilor-și-a-testelor)
 - [Catalogul de puzzle-uri](board/quest-curation.md) · [Verificarea cu motorul nativ](testing/engine/puzzles/hard-puzzle-study.md) · [Recuperarea analizei pe APK](testing/android/apk-review.md)
 - [Alegerea nivelului de testare](testing/README.md#alegerea-nivelului) · [Rapoartele Extent](testing/README.md#raportare-extent) · [Ghidul Web](../web/README.md) · [Matricea de paritate](../web/parity.md)
 - [Revizia cu LangGraph](release/README.md#pilotul-langgraph) · [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph)
