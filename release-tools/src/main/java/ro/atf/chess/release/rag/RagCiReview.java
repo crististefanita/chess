@@ -16,6 +16,7 @@ import java.util.Set;
 /** Plans source-only Actions evidence without accepting or producing a release candidate receipt. */
 final class RagCiReview {
     private static final String SCOPE = "CI_SOURCE";
+    private static final String REUSE_PILOT = "ro.atf.chess.governance.documentation.DocumentationGovernanceTest";
 
     private RagCiReview() { }
 
@@ -43,7 +44,28 @@ final class RagCiReview {
         var state = RagEvidenceReview.review(checkout, directory, plan.source(), plan.checks(), plan.checks().suites(),
                 Map.of("commit", commit, "reviewBase", base, "runId", runId, "planSha256", hash));
         state.put("evidenceScope", SCOPE);
+        if (plan.checks().suites().contains(REUSE_PILOT)) state.put("governanceReusePilot", REUSE_PILOT);
         return state;
+    }
+
+    static Map<String,Object> reuse(Path checkout, Path planFile, Path directory, Path checkpoint) throws IOException {
+        var current = review(checkout, planFile, directory);
+        var previous = RagEvidenceReview.document(checkpoint).fields();
+        var suites = (List<?>) current.get("planChecks");
+        require(suites.contains(REUSE_PILOT), "The RAG plan did not select the governance reuse pilot");
+        require(SCOPE.equals(previous.get("evidenceScope")) && "MATCH".equals(previous.get("selection"))
+                        && ("RECEIPTS_MATCHED".equals(previous.get("status")) || "NEEDS_REVIEW".equals(previous.get("status")))
+                        && current.get("identity").equals(previous.get("identity"))
+                        && suites.equals(previous.get("planChecks")),
+                "Governance reuse needs a completed checkpoint for this source, selector and execution");
+        var observed = PromotionDocument.map(current.get("receipts"), "original observed XML");
+        var receipt = PromotionDocument.map(observed.get(REUSE_PILOT), "governance reuse receipt");
+        require(receipt.containsKey("sha256") && receipt.containsKey("cases"), "Governance reuse requires valid original XML");
+        var pins = PromotionDocument.map(previous.get("pins"), "original checkpoint pins");
+        require(receipt.get("sha256").equals(pins.get(REUSE_PILOT)), "Governance reuse receipt bytes changed");
+        return Map.of("mode", "SINGLE_CLASS_PILOT", "status", "REUSED", "identity", current.get("identity"),
+                "suite", REUSE_PILOT, "selector", String.join(",", suites.stream().map(Object::toString).toList()),
+                "receipt", receipt);
     }
 
     private static Plan plan(Path checkout, String base, String runId) throws IOException {

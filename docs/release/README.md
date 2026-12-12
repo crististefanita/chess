@@ -185,6 +185,8 @@ Use an existing external work directory and the release runtime on the pinned Go
 
 ## Bilingual Documentation
 
+**Chess documentation editions** verifies the published EN/RO pair after a push and on demand. Its artifact records the two reviewed commits and the gate verdict. [Actions workflow](../../.github/workflows/chess-documentation-editions.yml)
+
 Review the English and Romanian editions together. Translate authored headings, summaries, links and diagram legends. Preserve identifiers, commands, SAN, quotations and the original bytes of generated reports and raw receipts.
 
 - In the root README, use **Game** and **Published Release** in English and **Jocul** and **Ediția publicată** in Romanian. Put the APK and browser links in that order under the play heading. Place the GitHub notes below the architecture.

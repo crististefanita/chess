@@ -44,6 +44,17 @@ class RagRouteCatalogTest {
                 topic.checks());
     }
 
+    @Test void webAnalysisUsesTheStudyJvmProofAndKeepsTheWorkerSeparate(Checks check) {
+        var path = "web/src/main/web/analysis-study.mjs";
+        var route = RagRouteCatalog.Topic.WEB_ANALYSIS;
+        check.same("The analysis adapter has a study-specific route", true, RagRouteCatalog.ROUTES.stream()
+                .anyMatch(binding -> binding.topic() == route && binding.matches(path)));
+        check.same("The route points to the Web verification guide", "web/verification.md", route.document());
+        check.same("The original worker command remains separate from the direct JVM selector",
+                List.of("ChessWebAnalysisStudyTest",
+                        "node web/tests/study/analysis/study-analysis-worker.mjs <built-site>"), route.checks());
+    }
+
     @Test void ownersAndExecutableArgumentsComeFromTheSharedCatalog(Checks check) {
         var review = RagRouteCatalog.Topic.GAME_REVIEW;
         check.same("Game analysis keeps its testing guide owner", "docs/testing/README.md", review.document());

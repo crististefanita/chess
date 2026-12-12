@@ -163,6 +163,12 @@ final class RagEditionText {
             case WEB_OPENINGS -> new Wording(
                     "## Opening flow evidence",
                     "{}");
+            case WEB_ANALYSIS -> new Wording(
+                    "### Web Study",
+                    "{} for the JVM adapter and {} for the compiled worker");
+            case MATCH_COVERAGE -> new Wording(
+                    "## Persistence coverage",
+                    "{} checks the profile contract and {} measures the selected JVM cohort");
             case TEST_CHANGE_REVIEW -> new Wording(
                     "## Test changes against a Git baseline",
                     "{} with the explicit Git baseline and {}");

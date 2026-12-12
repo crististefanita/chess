@@ -65,6 +65,8 @@ Use a fresh report path. Running the focused subset and its primary suite is two
 
 ## Persistence coverage
 
+**Chess persistence coverage** runs this profile when storage, its selected tests or the profile inputs change. The Actions artifact retains the original results, the JaCoCo method counters and the class fingerprint. [Actions workflow](../.github/workflows/chess-persistence-coverage.yml)
+
 Run from an external source snapshot with JDK 21 and an existing external `$workRoot`. Use a fresh Extent path for every execution.
 
 <details>
