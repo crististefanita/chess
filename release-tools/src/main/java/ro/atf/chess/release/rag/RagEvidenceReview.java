@@ -109,10 +109,17 @@ final class RagEvidenceReview {
 
     private static Receipt readReceipt(BoundPlan plan, Path directory, Map<String,Object> digests,
                                        String selector, String suite) throws IOException {
+        return readReceipt(directory, Map.of("commit", plan.candidate().commit(), "runId", plan.runId(),
+                "planSha256", plan.sha256()), digests, selector, suite);
+    }
+
+    private static Receipt readReceipt(Path directory, Map<String,String> identity, Map<String,Object> digests,
+                                       String selector, String suite) throws IOException {
         byte[] bytes = read(directory.resolve(receiptName(suite)));
         String digest = sha256(bytes);
         if (!digests.isEmpty()) require(digest.equals(PromotionDocument.text(digests, suite)), "RAG receipt digest mismatch: " + suite);
-        int cases = GovernancePreflight.verifyRagReceipt(bytes, suite, plan.candidate().commit(), plan.runId(), plan.sha256(), selector);
+        int cases = GovernancePreflight.verifyRagReceipt(bytes, suite, identity.get("commit"), identity.get("runId"),
+                identity.get("planSha256"), selector);
         return new Receipt(suite, digest, cases);
     }
 
@@ -142,20 +149,27 @@ final class RagEvidenceReview {
         require(plan.generated(), "LangGraph pilot requires a schema 2 RAG plan");
         require(source.snapshot().base().equals(reviewBase) && plan.runId().equals(runId),
                 "LangGraph pilot review base or execution ID differs from the plan");
+        var selected = RagPlanChecks.select(checkout, plan.candidate().commit(), source.selection().checks());
+        return review(checkout, receiptDirectory, source, selected, plan.suites(),
+                Map.of("commit", plan.candidate().commit(), "reviewBase", reviewBase, "runId", runId,
+                        "buildSha256", plan.candidateSha256(), "planSha256", plan.sha256()));
+    }
+
+    static Map<String,Object> review(Path checkout, Path receiptDirectory, Source source, RagPlanChecks selected,
+                                     List<String> planned, Map<String,String> identity) throws IOException {
         Path directory = receiptDirectory.toRealPath();
         require(Files.isDirectory(directory) && !directory.startsWith(checkout.toRealPath()),
                 "LangGraph pilot needs an external receipt directory");
-        var selected = RagPlanChecks.select(checkout, plan.candidate().commit(), source.selection().checks());
         var observed = new LinkedHashMap<String,Object>();
         var present = receiptFiles(directory);
-        var expected = plan.suites().stream().map(RagEvidenceReview::receiptName).collect(Collectors.toSet());
-        if (selected.suites().equals(plan.suites())) {
-            String selector = String.join(",", plan.suites());
-            for (String suite : plan.suites()) {
+        var expected = planned.stream().map(RagEvidenceReview::receiptName).collect(Collectors.toSet());
+        if (selected.suites().equals(planned)) {
+            String selector = String.join(",", planned);
+            for (String suite : planned) {
                 String filename = receiptName(suite);
                 if (present.contains(filename)) {
                     try {
-                        var receipt = readReceipt(plan, directory, Map.of(), selector, suite);
+                        var receipt = readReceipt(directory, identity, Map.of(), selector, suite);
                         observed.put(suite, Map.of("sha256", receipt.sha256(), "cases", receipt.cases()));
                     } catch (IOException rejected) {
                         observed.put(suite, Map.of("error", rejected.getMessage()));
@@ -165,11 +179,10 @@ final class RagEvidenceReview {
         }
         unchanged(checkout, source);
         var snapshot = new LinkedHashMap<String,Object>();
-        snapshot.put("identity", Map.of("commit", plan.candidate().commit(), "reviewBase", reviewBase,
-                "runId", runId, "buildSha256", plan.candidateSha256(), "planSha256", plan.sha256()));
+        snapshot.put("identity", identity);
         snapshot.put("paths", source.paths());
         snapshot.put("diffChecks", selected.suites());
-        snapshot.put("planChecks", plan.suites());
+        snapshot.put("planChecks", planned);
         snapshot.put("separateChecks", selected.separateChecks());
         snapshot.put("requiredUi", PromotionQualification.requiredUi(source.paths()));
         snapshot.put("needsReview", source.selection().inventory().needsReview());
@@ -212,7 +225,7 @@ final class RagEvidenceReview {
         return new BoundPlan(candidate, candidateDocument.sha256(), source, plan.sha256(), runId, suites, generated);
     }
 
-    private record Source(GitTestChanges.Snapshot snapshot, List<String> paths, ReleaseRag.Selection selection) { }
+    record Source(GitTestChanges.Snapshot snapshot, List<String> paths, ReleaseRag.Selection selection) { }
     private record BoundPlan(ReleaseEvidence.Candidate candidate, String candidateSha256, Source source, String sha256,
                              String runId, List<String> suites, boolean generated) { }
 
@@ -220,6 +233,10 @@ final class RagEvidenceReview {
         var snapshot = GitTestChanges.read(checkout, base);
         require(snapshot.clean() && snapshot.head().equals(candidate.commit()) && !snapshot.base().equals(snapshot.head()),
                 "RAG evidence needs the clean candidate source and a distinct reviewed ancestor");
+        return source(checkout, snapshot);
+    }
+
+    static Source source(Path checkout, GitTestChanges.Snapshot snapshot) throws IOException {
         var paths = GitTestChanges.changedPaths(checkout, snapshot.base(), snapshot.head());
         return new Source(snapshot, paths, ReleaseRag.select(checkout, paths));
     }
@@ -230,12 +247,12 @@ final class RagEvidenceReview {
                 plan.sha256(), plan.runId(), receipts);
     }
 
-    private static void unchanged(Path checkout, Source source) throws IOException {
+    static void unchanged(Path checkout, Source source) throws IOException {
         require(source.snapshot().equals(GitTestChanges.read(checkout, source.snapshot().base())),
                 "Reviewed source changed during RAG evidence verification");
     }
 
-    private static Path externalOutput(Path checkout, Path output) throws IOException {
+    static Path externalOutput(Path checkout, Path output) throws IOException {
         Path absolute = output.toAbsolutePath().normalize();
         require(absolute.getParent() != null, "RAG output needs an existing external parent directory");
         Path parent = absolute.getParent().toRealPath();
@@ -246,7 +263,7 @@ final class RagEvidenceReview {
         return destination;
     }
 
-    private static void checkRunId(String runId) throws IOException {
+    static void checkRunId(String runId) throws IOException {
         require(runId.matches("[a-f0-9]{32}"), "RAG plan needs a 32-character execution ID");
     }
 
@@ -282,9 +299,9 @@ final class RagEvidenceReview {
                 PromotionDocument.text(fields, "apkSha256"));
     }
 
-    private record Document(Map<String,Object> fields, String sha256) { }
+    record Document(Map<String,Object> fields, String sha256) { }
 
-    private static Document document(Path file) throws IOException {
+    static Document document(Path file) throws IOException {
         byte[] bytes = read(file);
         String text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
         return new Document(PromotionDocument.parse(text, file.toString()), sha256(bytes));
@@ -299,7 +316,7 @@ final class RagEvidenceReview {
         }
     }
 
-    private static String sha256(byte[] bytes) {
+    static String sha256(byte[] bytes) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
         } catch (NoSuchAlgorithmException impossible) {

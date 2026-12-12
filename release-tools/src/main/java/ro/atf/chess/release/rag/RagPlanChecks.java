@@ -21,6 +21,12 @@ record RagPlanChecks(List<String> suites, List<String> separateChecks) {
     }
 
     static RagPlanChecks select(Path checkout, String commit, List<String> checks) throws IOException {
+        var checksByOwner = resolve(checkout, commit, checks);
+        require(!checksByOwner.suites().isEmpty(), "RAG diff has no directly indexable JVM checks; review path guidance");
+        return checksByOwner;
+    }
+
+    static RagPlanChecks resolve(Path checkout, String commit, List<String> checks) throws IOException {
         var tracked = GitTestChanges.fields(GitTestChanges.command(checkout,
                 "ls-tree", "-r", "--name-only", "-z", commit, "--", SOURCES));
         var suites = new ArrayList<String>();
@@ -39,7 +45,6 @@ record RagPlanChecks(List<String> suites, List<String> separateChecks) {
                     "Invalid JVM verification source: " + path);
             suites.add(suite);
         }
-        require(!suites.isEmpty(), "RAG diff has no directly indexable JVM checks; review path guidance");
         return new RagPlanChecks(suites, separate);
     }
 }

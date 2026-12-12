@@ -69,6 +69,15 @@ test('Resume rejects each changed binding even when the suite list is the same',
     }
 });
 
+test('Source-only reviews distinguish an empty selector from verified JVM evidence', async () => {
+    const source = reviewed({ evidenceScope: 'CI_SOURCE', diffChecks: [], planChecks: [] });
+    const first = await inspectPilot(source);
+    assert.equal(first.status, 'NO_JVM_CHECKS');
+    assert.deepEqual(first.pins, {});
+    assert.equal((await inspectPilot({ ...source, needsReview: ['other.md'] }, first)).status, 'NEEDS_REVIEW');
+    await assert.rejects(inspectPilot(reviewed(), first), /Invalid LangGraph checkpoint/);
+});
+
 test('Foreign, missing or replaced evidence cannot erase an original pin', async () => {
     const first = await inspectPilot(reviewed({ receipts: { [docs]: verified } }));
     for (const receipts of [{}, { [docs]: { ...verified, sha256: '0'.repeat(64) } },

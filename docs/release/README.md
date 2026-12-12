@@ -314,6 +314,10 @@ java -cp $releaseClasspath ro.atf.chess.release.rag.ReleaseRag $scratch @paths
 
 </details>
 
+### RAG în Actions
+
+Pull requesturile și actualizările celor două ediții pornesc o revizie consultativă a diferențelor Git. Deschide **Chess RAG review** pentru dovezile JVM verificate, căile fără ghid asociat și verificările care cer dovezi separate. [Workflow și dovezi](../../release-tools/README.md#rag-în-actions)
+
 ### Pilotul LangGraph
 
 LangGraph compară verificările JVM planificate cu fișierele originale de rezultate. Scrie un fișier de progres, numit checkpoint, pentru a putea relua revizia când apar alte rezultate. Păstrează fișierul într-un director extern. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)

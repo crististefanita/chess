@@ -25,7 +25,7 @@ function verifyResume({ reviewed, previous }) {
     if (!previous) return {};
     if (previous.schema !== 1 || previous.mode !== 'ADVISORY_ONLY' || previous.selection !== 'MATCH'
             || previous.identity == null || previous.pins == null || Array.isArray(previous.pins)
-            || typeof previous.pins !== 'object') {
+            || typeof previous.pins !== 'object' || previous.evidenceScope !== reviewed.evidenceScope) {
         throw new Error('Invalid LangGraph checkpoint');
     }
     for (const field of identityFields) {
@@ -60,6 +60,7 @@ function reconcileReceipts({ reviewed, previous, selection }) {
         const states = Object.values(evidence).map(receipt => receipt.status);
         if (scope.unexpected.length || states.includes('INVALID')) status = 'RECEIPTS_INVALID';
         else if (scope.needsReview.length) status = 'NEEDS_REVIEW';
+        else if (scope.evidenceScope === 'CI_SOURCE' && !scope.planChecks.length) status = 'NO_JVM_CHECKS';
         else if (states.includes('MISSING')) status = 'PENDING';
         else status = 'RECEIPTS_MATCHED';
     }
@@ -116,8 +117,8 @@ export async function runPilot({ mode, checkout, checkpoint, previous, review })
     return result;
 }
 
-function readReviewed(classpath, inputs) {
-    const raw = execFileSync('java', ['-cp', classpath, 'ro.atf.chess.release.rag.ReleaseRag', '--pilot', ...inputs],
+function readReviewed(classpath, command, inputs) {
+    const raw = execFileSync('java', ['-cp', classpath, 'ro.atf.chess.release.rag.ReleaseRag', command, ...inputs],
         { encoding: 'utf8', timeout: 240_000, maxBuffer: 8 * 1024 * 1024 });
     return parse(raw, { maxAliasCount: 16 });
 }
@@ -129,13 +130,29 @@ async function main(args) {
         throw new Error('Usage: node pilot.mjs <start|resume> <classpath> <checkout> <build> <base> <run> <plan> <receipts> <new-checkpoint> [previous-checkpoint]');
     }
     const result = await runPilot({ mode, checkout, checkpoint, previous,
-        review: () => readReviewed(classpath, [checkout, build, base, run, plan, receipts]) });
+        review: () => readReviewed(classpath, '--pilot', [checkout, build, base, run, plan, receipts]) });
+    print(result);
+}
+
+async function ci(args) {
+    const [mode, classpath, checkout, plan, receipts, checkpoint, previous] = args;
+    if ((mode === 'ci-start' && args.length !== 6) || (mode === 'ci-resume' && args.length !== 7)) {
+        throw new Error('Usage: node pilot.mjs <ci-start|ci-resume> <classpath> <checkout> <plan> <receipts> <new-checkpoint> [previous-checkpoint]');
+    }
+    const result = await runPilot({ mode: mode.slice(3), checkout, checkpoint, previous,
+        review: () => readReviewed(classpath, '--ci-review', [checkout, plan, receipts]) });
+    print(result);
+}
+
+function print(result) {
     process.stdout.write(JSON.stringify(result, null, 2) + '\n');
     if (['DIFFERENT', 'NEEDS_REVIEW', 'RECEIPTS_INVALID'].includes(result.status)) process.exitCode = 2;
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-    main(process.argv.slice(2)).catch(error => {
+    const args = process.argv.slice(2);
+    const command = args[0]?.startsWith('ci-') ? ci : main;
+    command(args).catch(error => {
         process.stderr.write('LangGraph pilot: ' + error.message + '\n');
         process.exitCode = 1;
     });

@@ -69,6 +69,38 @@ Identitatea protejată se află în modul. Inițializatorul respinge atât înre
 
 Rutele Hard citează prioritatea activă și protocolul Elo pereche înaintea ghidului general al tablei. O cale fără rută primește `NEEDS_REVIEW`. Dacă o rută cunoscută pierde ghidul sau titlul, verificarea eșuează. `HardRagGovernanceTest` și `FeedbackLifecycleTest` verifică regulile. [Feedback Hard](../docs/feedback/hard.md) · [Protocolul de comparație Hard](../docs/testing/hard-ab-elo.md) · [Ciclul documentației](../docs/testing/documentation-lifecycle.md)
 
+## RAG în Actions
+
+**Chess RAG review** rulează pentru pull requesturile și actualizările celor două ediții. Din **Run workflow** poți indica SHA-ul complet al unui commit strămoș pentru a lărgi comparația. Rezumatul arată rezultatul pentru revizia exactă.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: De la diferențele Git la dovada reviziei RAG
+    accDescr: Actions alege verificările din diferențele Git și rulează clasele JVM selectate. LangGraph verifică dovezile originale și arată ce rămâne de revizuit.
+    Diff["Diferențe Git"] -->|plan| Tests["Verificări JVM"]
+    Tests -->|XML Surefire| Graph["LangGraph"]
+    Graph -->|păstrează| Evidence["Dovezi de revizie"]
+```
+
+<details>
+<summary><strong>Legendă — cum citești rezultatul din Actions</strong></summary>
+
+- **Plan.** Pentru un pull request, comparația folosește revizia de integrare și baza lui. Pentru un push, folosește revizia anterioară. O rulare manuală fără bază folosește primul părinte.
+- **Dovezi.** LangGraph pornește înaintea testelor și reia revizia folosind planul exact și XML-urile originale Surefire. Arhiva include citările, planul, logurile și ambele checkpointuri.
+- **Rezultat.** `RECEIPTS_MATCHED` confirmă toate clasele JVM selectate. `NO_JVM_CHECKS` arată că diferențele Git nu au selectat clase JVM. `NEEDS_REVIEW` păstrează la vedere căile fără ghid asociat. Jobul eșuează la un test picat sau la o dovadă planificată lipsă ori invalidă.
+- **Ediție.** Revizia de cod afișează probele de platformă și celelalte verificări cu execuție separată. Ediția urmează în continuare procedura de calificare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — workflow și verificator</strong></summary>
+
+- [Workflow Actions](../.github/workflows/chess-rag.yml) · [Scriptul de execuție](scripts/Invoke-ChessRagCi.ps1) · [Verificatorul planului](src/main/java/ro/atf/chess/release/rag/RagCiReview.java)
+- [Calificarea ediției](../docs/release/README.md#calificare-și-publicare)
+
+</details>
+
 ## Dovezi consultative
 
 Folosește recepția de build existentă, SHA-ul complet al stării de bază revizuite în `$base` și checkout-ul curat al candidatului în `$checkout`. Rulează exemplul din rădăcina acelui checkout, cu un `$workRoot` extern nou și un director extern `$receipts` gol.

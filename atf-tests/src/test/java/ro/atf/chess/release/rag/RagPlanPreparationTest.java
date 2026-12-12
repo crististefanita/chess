@@ -207,6 +207,35 @@ class RagPlanPreparationTest {
                 PromotionDocument.text(rejected, "error").contains("another source or run"));
     }
 
+    @Test void ciPlanReconcilesOriginalXmlWithoutACandidateReceipt(Checks check) throws IOException {
+        Path plan = evidence.resolve("ci-plan.yaml");
+        String guidance = cli("--ci-plan", checkout.toString(), base, RUN, plan.toString());
+        check.same("CI uses the release catalog selector and retains unresolved paths", true,
+                guidance.contains("JVM_SELECTOR | " + String.join(",", SUITES))
+                        && guidance.contains("NEEDS_REVIEW | unclaimed.md"));
+        writeReceipts(plan, SUITES, RUN);
+        var review = RagCiReview.review(checkout, plan, evidence);
+        check.same("The source review keeps its own scope and exact original receipt", true,
+                "CI_SOURCE".equals(review.get("evidenceScope"))
+                        && !PromotionDocument.map(review.get("identity"), "CI identity").containsKey("buildSha256")
+                        && PromotionDocument.map(review.get("receipts"), "CI receipts").get(SUITES.getFirst())
+                            .equals(java.util.Map.of("sha256", ReleaseEvidence.digest(receipt(SUITES.getFirst())), "cases", 1)));
+        rejected(check, "The release verifier requires its own candidate plan", "unknown fields in RAG plan",
+                () -> RagEvidenceReview.verify(checkout, candidate, plan, evidence.resolve("index.yaml")));
+        Files.writeString(plan, Files.readString(plan).replace("  - " + SUITES.getLast() + "\n", ""));
+        rejected(check, "Omitting a planned suite invalidates the CI proof", "differs from the exact reviewed diff",
+                () -> RagCiReview.review(checkout, plan, evidence));
+    }
+
+    @Test void ciPlanAllowsAnEmptyReviewWithoutClaimingJVMExecution(Checks check) throws IOException {
+        Path plan = evidence.resolve("ci-plan.yaml");
+        var planned = RagCiReview.prepare(checkout, head, RUN, plan);
+        var review = RagCiReview.review(checkout, plan, evidence);
+        check.same("An empty comparison leaves both test and evidence lists empty", List.of(),
+                planned.checks().suites());
+        check.same("The review observes zero receipts", java.util.Map.of(), review.get("receipts"));
+    }
+
     private void writeReceipts(Path plan, List<String> suites, String run) throws IOException {
         String selector = String.join(",", suites);
         String hash = ReleaseEvidence.digest(plan);
