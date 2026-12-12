@@ -6,7 +6,7 @@
 
 - **Domeniu.** Motorul comun decide legalitatea mutărilor. Android și Web redau poziția prin adaptoarele lor. [Adaptorul Web și contractul comun](../../web/README.md)
 - **Probe.** `BoardPanelLayoutTest` verifică geometria, `QuestHintTest` verifică indiciile, iar `MatchActionsTest` verifică comenzile partidei. `ChessWebQuestStudyTest` verifică comenzile de studiu fără Android.
-- **Acces rapid.** [Probleme](#tactică-și-puncte) · [Tablă de analiză](#tablă-de-analiză) · [Partidă cu calculatorul](#partidă-cu-calculatorul).
+- **Acces rapid.** [Probleme](#tactică-și-puncte) · [Indicii](#comenzile-de-indiciu-și-explicație) · [Reia o problemă](#reia-o-problemă) · [Tablă de analiză](#tablă-de-analiză) · [Partidă cu calculatorul](#partidă-cu-calculatorul).
 
 
 | Scopul cititorului | Ghid responsabil |
@@ -21,16 +21,26 @@
 
 ## Tactică și puncte
 
-- În **Tactică**, caută mutarea care câștigă material sau deschide o combinație. Când exercițiul are o continuare jucabilă, adversarul răspunde pe tablă și joci până la ultima mutare. **Explicația** îți arată linia, piesele capturate și schimbarea de material. La exercițiile care se încheie după cheie, **Studiul apărării** poate arăta ce urmează după replica aleasă de Stockfish.
-- În **Probleme → Antrenament tactic** găsești 114 poziții, printre care combinații de turn, mutări intermediare și promovări pregătite prin sacrificiu. Progresul și punctele se păstrează când revii în capitol. [Catalog și verificare](quest-curation.md#antrenament-tactic-și-lot-de-verificare)
-- În **Probleme → Mutarea intermediară**, caută șahul sau captura de forțare înaintea recapturii. Capitolul crește în dificultate pe trei trepte. [Catalog și punctaj](quest-curation.md#mutarea-intermediară)
-- Comanda de sub tablă arată piesa cu becul, mutarea cu săgeata și explicația cu cartea. Poți atinge pictograma sau eticheta. Ținta are 48 dp, iar în timpul replicii apare **Așteaptă**.
-- Prima rezolvare a fiecărei probleme acordă 10 puncte. O serie fără greșeli sau indicii adaugă câte 2 puncte la fiecare problemă, începând de la a doua, până la 20 de puncte pe problemă. Flacăra arată lungimea seriei și funcționează între capitole.
-- O greșeală sau cererea unui indiciu întrerupe seria. Rezolvarea acelei probleme rămâne eligibilă pentru cele 10 puncte de bază. Revizitarea și reluarea păstrează punctele deja acordate. Problemele rezolvate înainte de această schimbare primesc creditul de bază.
+Alege un capitol din **Probleme**. Capitolele de mat cer să forțezi matul. În **Tactică** și **Antrenament tactic**, du combinația de material până la finalul cerut. În **Mutarea intermediară**, caută mutarea de forțare înaintea recapturii.
 
-- Sistemul de puncte și bonusul de la a doua rezolvare urmează modelul Puzzle Points. În Chess Lab, flacăra reprezintă problemele consecutive rezolvate fără ajutor. [Chess.com Puzzle Points](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
+[Folosește un indiciu](#comenzile-de-indiciu-și-explicație) · [Reia o problemă](#reia-o-problemă) · [Salvarea progresului și punctelor](#salvarea-progresului-și-a-punctelor)
+
+<details>
+<summary><strong>Obiectivele capitolelor și punctajul</strong></summary>
+
+- **Tactică.** Un exercițiu jucabil continuă cu răspunsurile adversarului. Când exercițiul cere doar mutarea-cheie, **Studiul apărării** poate arăta replica aleasă de Stockfish. **Explicația** arată linia, capturile și schimbarea de material.
+- **Antrenament tactic.** Caută combinații de turn, mutări intermediare și promovări pregătite prin sacrificiu. [Catalog și verificare](quest-curation.md#antrenament-tactic-și-lot-de-verificare)
+- **Mutarea intermediară.** Un șah sau o captură de forțare poate veni înaintea recapturii așteptate. Capitolul crește în dificultate pe trei trepte. [Catalog și punctaj](quest-curation.md#mutarea-intermediară)
+- **Puncte.** Prima rezolvare valorează 10 puncte. O serie fără ajutor adaugă câte 2 puncte de la a doua rezolvare, până la 20 pe problemă. Flacăra urmărește seria între capitole. O greșeală sau un indiciu încheie seria, iar prima rezolvare primește punctele de bază. [Modelul Puzzle Points](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
+
+</details>
 
 ## Tablă și indicii
+
+Atinge o piesă ca să vezi destinațiile legale, apoi alege destinația. La promovare, aplicația îți cere să alegi piesa. **Întoarce tabla** schimbă orientarea, iar marcajul arată cine mută.
+
+<details>
+<summary><strong>Afișare, accesibilitate și așteptarea replicii</strong></summary>
 
 - Pătratele verzi și crem încadrează piesele Staunton. Crestătura deschisă și
   silueta mai înaltă deosebesc nebunul de pion. Coordonatele stau pe margine,
@@ -38,20 +48,54 @@
 - La intrarea în capitol, orientarea pornește cu partea care trebuie să rezolve problema jos. **Precedentă** și **Următoarea** păstrează orientarea și coordonatele. Marcajul „la mutare” urmărește culoarea activă. Folosește **Întoarce tabla** pentru a schimba orientarea.
 - Etichetele și mesajele au loc rezervat. La aceeași dimensiune de fereastră și același font, tabla își păstrează poziția și dimensiunea când se schimbă problema, mutarea din istoric sau analiza. Pe ferestre scunde, tabla rămâne pătrată și se micșorează pentru a păstra locul comenzilor.
 - În probleme și în **Explică**, tabla folosește toată lățimea disponibilă când încape pe înălțime. Mesajul și progresul sunt sub tablă. Dacă spațiul este scurt, zona de detalii se poate derula, iar comenzile rămân la vedere.
-- Atingerea unei piese active arată numai destinațiile legale. O a doua atingere alege destinația. Promovarea cere o alegere explicită.
 - Fiecare pătrat poate primi focus și anunță coordonata, piesa și destinația legală când există. Bara de stare anunță cine mută și rezultatul detectat de motor.
 - O încercare greșită păstrează poziția. Dacă mutarea dă șah, aplicația arată replica adversarului și următorul răspuns, plus câștigul net de material sau finalul când linia se termină în mat ori pat. Când mai multe replici au același scor, mesajul arată câte sunt și indică o alternativă. Atinge mesajul pentru a-l citi integral. Patul direct are un mesaj propriu.
 - În Mat în 2 și Mat în 3, mutarea corectă se vede imediat. Apărarea de referință urmează după 650 ms cât timp tabla e în prim-plan. În pauză se vede culoarea adversarului la mutare, iar tabla și indiciile așteaptă răspunsul. Apoi marcajul revine la jucător și ultima mutare scoate în evidență apărarea.
 
+</details>
+
 ### Comenzile de indiciu și explicație
 
-- **Indiciu** marchează discret cu turcoaz pătratul piesei și îi anunță numele și coordonata. **Arată mutarea** adaugă o săgeată subțire și textul „Mutare sugerată”, cu piesa necesară la promovare. Celulele anunță textual marcajele, iar săgeata urmează coordonatele la întoarcerea tablei. După apărare, indiciul pornește de la noua poziție.
+Folosește butonul de sub tablă. Întâi afli piesa, apoi mutarea. Alege **Explică** pentru a vedea cum funcționează linia.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: De la indiciul de piesă la explicație
+    accDescr: Butonul marchează întâi piesa, apoi desenează mutarea. Următoarea apăsare explică linia. O problemă rezolvată deschide direct explicația.
+    Piece["Arată piesa"] -->|apoi| Move["Arată mutarea"]
+    Move -->|apoi| Explain["Explică"]
+    Solved["Problemă rezolvată"] -->|deschide| Explain
+```
+
+<details>
+<summary><strong>Legendă — ce arată fiecare apăsare</strong></summary>
+
+- **Arată piesa** marchează și anunță pătratul de plecare. **Arată mutarea** adaugă destinația, săgeata și, la promovare, piesa necesară.
+- Cât timp răspunde adversarul, butonul arată **Așteaptă**. Din poziția următoare, indiciul începe iar cu piesa. Cererea unui indiciu la o problemă neterminată încheie seria.
+- **Explică** deschide o redare separată. Pentru o problemă rezolvată, redarea arată finalul jucat dacă acesta a fost salvat. Închide redarea ca să revii la problemă cu progresul păstrat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — indiciu și redare</strong></summary>
+
+- [Comenzile de indiciu](../../chess-core/src/main/java/ro/atf/chess/puzzle/QuestHint.java) · [Testele indiciilor](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java)
+- [Redarea problemei](../../chess-core/src/main/java/ro/atf/chess/puzzle/QuestReplay.java) · [Testele de redare](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java)
+
+</details>
+
+<details>
+<summary><strong>Redare, geometria săgeții și accesibilitate</strong></summary>
+
 - Vârful geometric al săgeții se oprește la 12% din latura pătratului înaintea centrului destinației, pe direcția mutării. Originea, dimensiunea capului și grosimea păstrează aceleași proporții pe APK și Web. Android folosește centrele măsurate ale celulelor prin [`HintArrow`](../../chess-core/src/main/java/ro/atf/chess/board/HintArrow.java), inclusiv când rotunjirea la pixeli întregi produce lățimi ușor diferite pentru celulele vecine.
 - Cititorul de ecran anunță culoarea și piesa la **Indiciu**, apoi include destinația la **Arată mutarea**. La atingerea unui prag, confirmarea matului include și pragul. Bara de progres păstrează pragul vizibil la revenire.
 - În **Mat în 1**, **Explică** deschide poziția de mat pe o tablă separată. În **Mat în 2** și **Mat în 3**, săgețile parcurg linia câte o semimutare. În timpul rezolvării, linia pornește de la poziția curentă. După rezolvare pornește de la început și arată finalul jucat, inclusiv un mat alternativ acceptat. La ultimul pas apar explicația șahului și câmpurile de fugă.
 - În explicație, mutarea curentă apare prima sub tabla fixă, deasupra motivului derulabil. **Pericol**, între săgeți, conturează regele aflat în mat sau câmpul piesei capturate și anunță motivul. Pentru o captură, calculează câștigul minim de material rămas după orice replică legală. Recaptura care șterge câștigul, matul advers și patul opresc marcajul. Săgețile îl sting la fiecare schimbare de poziție. Butonul **OK** din antet revine la problemă cu progresul și punctele păstrate.
 
 - Modelul de ajutor în două trepte pornește de la Daily Puzzle. Explicația rămâne o acțiune separată, la fel ca dezvăluirea explicită a soluției în antrenamentul Lichess. [Chess.com Daily Puzzle](https://support.chess.com/en/articles/8708990-how-does-the-daily-puzzle-work) · [Lichess Puzzle Training](https://lichess.org/training/daily)
+
+</details>
 
 ### Dovezi pentru fluxul problemelor
 
@@ -454,15 +498,81 @@ Reopening with a new store restores the exact branch and step
 
 ## Dificultate și progres
 
+Fiecare capitol reține ce problemă ai deschis. Bara de progres arată câte probleme ai rezolvat în capitolul curent.
+
+### Reia o problemă
+
+Deschide din nou același capitol din **Probleme**. Aplicația reface ultima problemă deschisă și poziția la care ai ajuns.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum redeschizi problema salvată dintr-un capitol
+    accDescr: Capitolul reface problema și etapa salvată. Dacă replica adversarului era în așteptare, aplicația o joacă o singură dată înainte să îți vină rândul.
+    Chapter["Redeschide capitolul"] -->|reface| Saved["Poziție salvată"]
+    Saved -->|verifică| Pending{"Replică în așteptare?"}
+    Pending -->|da| Reply["Joacă replica"]
+    Pending -->|nu| Board["Revino la tablă"]
+    Reply -->|o singură dată| Board
+```
+
+<details>
+<summary><strong>Legendă — ce revine la redeschidere</strong></summary>
+
+- **Aceeași problemă.** ID-ul salvat identifică problema chiar dacă i se schimbă numărul. Dacă a fost retrasă, capitolul alege prima problemă nerezolvată sau prima din capitol dacă toate sunt rezolvate.
+- **Aceeași etapă.** O problemă neterminată revine la ultima poziție salvată. Dacă replica adversarului era în așteptare, pauza reîncepe când tabla e în prim-plan, iar replica se aplică o singură dată.
+- **Același final.** O problemă rezolvată arată mutarea finală salvată. Rezolvările mai vechi sau incompatibile folosesc linia de referință. La redeschiderea unei probleme neterminate, indiciul pornește din nou de la piesă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — identitatea și restaurarea problemei</strong></summary>
+
+- [Stocarea problemelor](../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java) · [Restaurarea etapei](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestStepTest.java)
+- [ID-urile stabile ale problemelor](../../chess-core/src/main/resources/quest-retired.yaml) · [Testele de restaurare](../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+
+</details>
+
+### Salvarea progresului și a punctelor
+
+Progresul se salvează pe măsură ce joci. O mutare intermediară corectă salvează etapa. La rezolvare, aplicația salvează împreună finalul și punctele.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Când se salvează progresul și punctele
+    accDescr: O mutare intermediară corectă salvează etapa. La rezolvare se salvează împreună finalul și punctele. Următoarea problemă se deblochează după o salvare reușită dacă mai este disponibilă în capitol.
+    Move["Mutare acceptată"] -->|nu| Finished{"Obiectiv atins?"}
+    Finished -->|încă nu| Stage["Salvează etapa"]
+    Finished -->|da| Save["Rezolvare și puncte"]
+    Save -->|deblochează| Next["Următoarea problemă"]
+```
+
+<details>
+<summary><strong>Legendă — ce se păstrează în stocare</strong></summary>
+
+- Aplicația reține ID-ul și ultima etapă acceptată pentru fiecare problemă, precum și selecția din capitol. Dacă scrierea nu reușește, ultima poziție salvată rămâne disponibilă.
+- Prima rezolvare salvează împreună finalul jucat, ID-ul rezolvat și punctele. Redarea sau redeschiderea soluției păstrează recompensa originală.
+- Bara numără ID-urile rezolvate din catalogul curent. Pragurile sunt 5, 15, 30, 50 și 75, când se aplică, plus finalul capitolului. **Următoarea** rămâne în același capitol când mai este disponibilă o problemă.
+
+</details>
+
+<details>
+<summary><strong>Referințe — progres și punctaj</strong></summary>
+
+- [Progres și praguri](../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java) · [Regulile punctajului](../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestRewards.java)
+- [Verificarea problemelor](../testing/engine/puzzles/verification.md#progresul-problemelor)
+
+</details>
+
+<details>
+<summary><strong>Ordinea din catalog și pragurile</strong></summary>
+
 - Mat în 1 începe cu matul nebunului și continuă în ordinea strict crescătoare a scorului intern. Profilul YAML stabilește ponderile pentru numărul de mutări legale, șahurile înșelătoare, apărările unice, mutările speciale și matul pornit din șah. Ordinea derivată se încarcă din `quest-order.yaml`. Mat în 2 și Mat în 3 urmează ratingurile din cataloage, iar Tactică urmează câmpul `difficulty`. [Profil YAML](../../chess-core/src/main/resources/quest-difficulty.yaml) · [Cum se întrețin cataloagele](quest-curation.md#configurarea-capitolelor)
-
-- Aplicația salvează ID-ul problemei curente, etapa atinsă și ID-urile rezolvate. Pentru problemele de mat, salvează și mutarea finală efectivă, astfel încât tabla și explicația să redea matul jucat. Rezolvările mai vechi fără mutare finală salvată afișează linia de referință. Reordonarea schimbă numărul afișat, iar identitatea salvată stabilește ce problemă se redeschide. Dacă problema curentă a fost retrasă, aplicația deschide prima problemă nerezolvată din același capitol. Rezolvările retrase rămân în salvare ca istoric, în afara totalului activ. ID-urile retrase rămân rezervate. [Registrul de ID-uri](../../chess-core/src/main/resources/quest-retired.yaml)
-
-- La prima pornire se deschide meniul. După alegere, redeschiderea revine în același capitol și reia poziția unei probleme în curs. Dacă răspunsul era în așteptare, pauza începe din nou în prim-plan și apărarea se aplică o singură dată. Butonul **Meniu** revine la selecție, păstrând progresul fiecărui capitol. **Următoarea** se activează după rezolvarea problemei și rămâne în același capitol.
-
-- Bara arată progresul în capitolul deschis. Pragurile 5, 15, 30, 50, 75 și finalul capitolului se recalculează din ID-urile rezolvate. La atingerea unui prag, ecranul confirmă realizarea și afișează următoarea țintă. Bara și textul pornesc de la același total după reluare. Ideea țintelor vizibile vine din Puzzle Journey. [Chess.com Puzzle Points](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
-
+- O rezolvare dintr-o salvare mai veche primește punctele de bază dacă recompensa inițială lipsește. Totalul activ numără ID-urile care sunt încă în catalog. ID-urile retrase rămân în istoricul salvării.
 - [Regulile de șah și poziția inițială](https://handbook.fide.com/chapter/e012023)
+
+</details>
 
 ## Antet și navigare
 

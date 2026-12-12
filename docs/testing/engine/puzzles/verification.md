@@ -2,10 +2,13 @@
 
 ## Pe scurt
 
-Alege testul cel mai mic care poate observa comportamentul. Folosește poziții legale fixe pentru reguli și starea salvată, iar pentru afișarea Android folosește recepții native.
+Alege din ghidul jucătorului acțiunea de reprodus. Verifică separat identitatea problemei, poziția și punctele salvate, apoi afișarea și navigarea pe dispozitiv. [Ghidul jucătorului](../../../board/README.md#dificultate-și-progres)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Alege verificarea pentru o schimbare la probleme
+    accDescr: Verificările JVM observă regulile și progresul salvat. Proba Android observă aplicația instalată și furnizează recepția pentru Extent.
     A["Comportament puzzle"] -->|selectează| B["Reguli și stare"]
     B -->|verifică| C["Teste JVM"]
     A -->|selectează| D["Afișare Android"]
@@ -70,15 +73,22 @@ node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-t
 | Păstrează tabla pătrată, țintele de 48 dp și spațiul pentru Pericol. | [Așezarea explicației](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java) · [Dimensiunea tablei](../../../../atf-tests/src/test/java/ro/atf/chess/board/BoardPanelLayoutTest.java) |
 | Distinge o amenințare reală de o captură ilegală sau neutralizată. | [Pericol](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestDangerTest.java) |
 
-La verificarea afișării, citește `replayDisplay` în recepția originală. La font 1,3×, sursa capturii poate diferi în funcție de profilul ecranului. Validează toate cele patru colțuri ale tablei în geometria raportată. [Geometria capturii](../../../../atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java)
+<details>
+<summary><strong>Verifică afișarea explicației</strong></summary>
 
-La rezoluția logică 720 × 1280 și 320 dpi, proba Android 9 poate folosi cadrul complet dacă UI Automation îl decupează. La 1080 × 1920, proba poate folosi UI Automation. Ambele profiluri de referință folosesc text la 1,3×.
+Pentru afișarea explicației, citește recepția originală `replayDisplay` și verifică toate cele patru colțuri ale tablei. La text mărit 1,3×, proba nativă poate folosi cadrul complet când UI Automation decupează profilul logic 720 × 1280. Profilul 1080 × 1920 poate folosi UI Automation. [Geometria capturii](../../../../atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java)
+
+</details>
 
 ## Progresul problemelor
+
+[Reluarea după ID](../../../board/README.md#reia-o-problemă) și [salvarea progresului și punctelor](../../../board/README.md#salvarea-progresului-și-a-punctelor) descriu fluxul jucătorului. Folosește același ID și compară poziția, starea de rezolvare și punctele după redeschidere.
 
 - **Stare salvată.** Reia după ID când catalogul crește, reîncearcă după o scriere respinsă și acordă punctele o singură dată. Verifică seria comună și totalurile pe capitol la nivelul stocării. [Progres](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java) · [Stocare](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
 - **Navigare.** Menține opțiunile, întoarcerea tablei și Back în spațiul disponibil. Verifică persistența limbii și dimensiunea comenzilor în componentele lor. [Limbă](../../../../atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java) · [Comenzi](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java) · [Prezentare Android/Web](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java)
 - **Catalog.** Verifică unicitatea problemelor publice și păstrează setul independent separat. Consultă testul curent pentru dimensiunea colecției. [Inventarul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java)
+
+[Dovezile publicate pentru persistență](../../../../artifacts/puzzles/progress-verification.md)
 
 <details>
 <summary><strong>Alege o probă Android și publică recepția</strong></summary>
