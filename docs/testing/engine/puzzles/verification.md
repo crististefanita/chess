@@ -2,10 +2,13 @@
 
 ## Overview
 
-Start with the smallest check that can observe the behavior. Use fixed legal positions for rules and saved state, and native receipts for rendered Android behavior.
+Use the feature guide to choose the action to reproduce. Verify the saved puzzle identity, position and points separately from layout and device navigation. [Player guide](../../../board/README.md#difficulty-and-progress)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Choose the proof for a puzzle change
+    accDescr: JVM checks observe rules and saved progress. The Android probe observes the packaged app and supplies a receipt for Extent.
     A["Puzzle behavior"] -->|selects| B["Rules and state"]
     B -->|checks| C["JVM checks"]
     A -->|selects| D["Rendered Android"]
@@ -70,15 +73,22 @@ node scripts/verify-tactics.cjs $chessJs atf-tests/src/test/resources/tactical-t
 | Keep the board square, 48 dp targets and space for Danger. | [Explanation layout](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java) · [Board size](../../../../atf-tests/src/test/java/ro/atf/chess/board/BoardPanelLayoutTest.java) |
 | Distinguish a real threat from an illegal or neutralized capture. | [Danger](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestDangerTest.java) |
 
-For a rendered replay, read `replayDisplay` in the original receipt. At 1.3× text the capture source can differ by display profile. Validate all four board corners against the reported geometry. [Capture geometry](../../../../atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java)
+<details>
+<summary><strong>Verify the rendered explanation</strong></summary>
 
-At 720 × 1280 logical resolution and 320 dpi, the Android 9 probe may need the full device frame when UI Automation crops it. At 1080 × 1920 the probe can use UI Automation. Both reference profiles use 1.3× text.
+For the rendered explanation, inspect the original `replayDisplay` receipt and all four board corners. At 1.3× text scale, the native runner may use a complete frame when UI Automation crops the logical 720 × 1280 profile. The 1080 × 1920 profile can use UI Automation. [Capture geometry](../../../../atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java)
+
+</details>
 
 ## Puzzle progress
+
+[Resume by puzzle ID](../../../board/README.md#resume-a-puzzle) and [save progress and points](../../../board/README.md#save-progress-and-points) describe the player flow. Use the same ID and compare the saved position, solved status and points after reopening.
 
 - **Saved state.** Resume by ID after catalog growth, retry a rejected write, and award a solved exercise once. Check shared streak and chapter totals at the storage boundary. [Progress](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java) · [Store](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
 - **Navigation.** Keep options, flip and Back consistent with the allocated board area. Check locale persistence and footer targets with their component owners. [Language](../../../../atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java) · [Chrome](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java) · [Android/Web presentation](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java)
 - **Catalog.** Check public uniqueness and keep the independent holdout separate. Consult the current test for counts. [Catalog inventory](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java)
+
+[Published persistence evidence](../../../../artifacts/puzzles/progress-verification.md)
 
 <details>
 <summary><strong>Select an Android probe and publish its receipt</strong></summary>

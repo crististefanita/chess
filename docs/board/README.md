@@ -6,7 +6,7 @@ The [analysis source map](analysis-sources.md) identifies stored opening referen
 
 - **Scope.** The shared engine owns move legality. Android and Web render that position through their own adapters. [Web adapter and shared contract](../../web/README.md)
 - **Checks.** `BoardPanelLayoutTest` checks geometry, `QuestHintTest` checks hints, and `MatchActionsTest` checks game commands. `ChessWebQuestStudyTest` checks the study controls without Android.
-- **Start here.** [Puzzles](#tactics-and-points) · [Analysis board](#analysis-board) · [Game against the computer](#game-against-the-computer).
+- **Start here.** [Puzzles](#tactics-and-points) · [Hints](#hint-and-explanation-controls) · [Resume a puzzle](#resume-a-puzzle) · [Analysis board](#analysis-board) · [Game against the computer](#game-against-the-computer).
 
 
 | Reader goal | Owner guide |
@@ -21,16 +21,26 @@ The [analysis source map](analysis-sources.md) identifies stored opening referen
 
 ## Tactics and points
 
-- In **Tactics**, look for the move that wins material or starts a combination. When the exercise has a playable continuation, the opponent replies on the board and you play through to the last move. **Tactic explained** shows the line, captured pieces, and material change. In exercises that end after the key move, **Defense study** can show what follows the reply chosen by Stockfish.
-- In **Puzzles → Tactical training** you will find 114 positions, including rook combinations, intermediate moves, and promotions prepared by a sacrifice. Progress and points are kept when you return to the chapter. [Catalog and verification](quest-curation.md#tactical-training-and-verification-set)
-- In **Puzzles → In-between move**, look for the forcing check or capture before recapturing. The chapter increases in difficulty in three tiers. [Catalog and scoring](quest-curation.md#intermediate-move)
-- The control below the board shows the piece with a lightbulb, the move with an arrow, and the explanation with a book. You can tap the icon or the label. The target is 48 dp, and **Waiting** appears while the opponent replies.
-- The first solution to each puzzle awards 10 points. A streak without mistakes or hints adds 2 points for each puzzle, starting with the second, up to 20 points per puzzle. The flame shows the streak length and carries across chapters.
-- A mistake or a request for a hint ends the streak. Solving that puzzle still qualifies for the 10 base points. Revisiting and resuming preserve points already awarded. Puzzles solved before this change receive the base credit.
+Choose a chapter under **Puzzles**. Mate chapters ask you to force checkmate. In **Tactics** and **Tactical training**, follow the material combination through to its required finish. In **In-between move**, look for the forcing move before recapturing.
 
-- The point system and the bonus from the second solution follow the Puzzle Points model. In Chess Lab, the flame represents consecutive puzzles solved without help. [Chess.com Puzzle Points](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
+[Use a hint](#hint-and-explanation-controls) · [Resume a puzzle](#resume-a-puzzle) · [Save progress and points](#save-progress-and-points)
+
+<details>
+<summary><strong>Chapter goals and scoring</strong></summary>
+
+- **Tactics.** A playable exercise continues through the opponent’s replies. A key-only exercise can offer **Defense study**, which shows a reply selected by Stockfish. **Tactic explained** shows the line, captures and material change.
+- **Tactical training.** Look for combinations such as rook play, intermediate moves and promotions prepared by a sacrifice. [Catalog and verification](quest-curation.md#tactical-training-and-verification-set)
+- **In-between move.** A forcing check or capture may come before the expected recapture. The chapter increases in difficulty in three tiers. [Catalog and scoring](quest-curation.md#intermediate-move)
+- **Points.** The first solution earns 10 points. An unassisted streak adds 2 points per puzzle from the second solution, up to 20 per puzzle. The flame follows the streak across chapters. A mistake or hint ends it, while the first solution still earns base points. [Puzzle Points model](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
+
+</details>
 
 ## Board and hints
+
+Tap a piece to see its legal destinations, then tap a destination. Promotion asks you to choose the piece. **Flip board** changes the view and the turn marker follows the side to move.
+
+<details>
+<summary><strong>Board layout, access and waiting for a reply</strong></summary>
 
 - Green and cream squares frame the Staunton pieces. The open notch and
   taller silhouette distinguish the bishop from the pawn. Coordinates sit on
@@ -38,20 +48,54 @@ The [analysis source map](analysis-sources.md) identifies stored opening referen
 - When you enter a chapter, the side solving the puzzle starts at the bottom. **Previous** and **Next** keep the orientation and coordinates. The side-to-move marker follows the active color. Use **Flip board** to change orientation.
 - Labels and messages have reserved space. At the same window size and font scale, the board keeps its position and size when the puzzle, history move, or analysis changes. In short windows, the board stays square and shrinks to leave room for the controls.
 - In puzzles and **Explain**, the board uses all available width when it fits vertically. The message and progress are below the board. If space is short, the details area can scroll while the controls stay visible.
-- Tapping an active piece shows only legal destinations. A second tap selects the destination. Promotion requires an explicit choice.
 - Each square can receive focus and announces its coordinate, piece, and legal destination when available. The status bar announces whose turn it is and the result detected by the engine.
 - A wrong attempt preserves the position. If the move gives check, the app shows the opponent's reply and the following response, plus the net material gain or the result when the line ends in checkmate or stalemate. When several replies have the same score, the message shows how many there are and identifies an alternative. Tap the message to read it in full. An immediate stalemate has its own message.
 - In Mate in 2 and Mate in 3, the correct move appears immediately. The reference defense follows after 650 ms while the board is in the foreground. During the pause, the marker shows the opposing color to move, and the board and hints wait for the reply. The marker then returns to the player and the last move highlights the defense.
 
+</details>
+
 ### Hint and explanation controls
 
-- **Hint** marks the piece's square with a subtle turquoise outline and announces its name and coordinate. **Show move** adds a thin arrow and the text “Suggested move,” including the required piece for promotion. The cells announce the cues in text, and the arrow follows the coordinates when the board is flipped. After the defense, the hint starts from the new position.
+Use the button below the board. First reveal the piece, then the move. Choose **Explain** to see how the line works.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From a piece hint to the explanation
+    accDescr: The hint button first marks the piece, then draws the move. The next press explains the line. A solved puzzle opens the explanation directly.
+    Piece["Show piece"] -->|then| Move["Show move"]
+    Move -->|then| Explain["Explain"]
+    Solved["Solved puzzle"] -->|opens| Explain
+```
+
+<details>
+<summary><strong>Legend — what each press reveals</strong></summary>
+
+- **Show piece** marks and announces the square to move from. **Show move** adds the destination, the arrow and the promotion piece when needed.
+- While the opponent is replying, the button shows **Waiting**. The next position starts again with the piece hint. Asking for an unfinished puzzle’s hint ends the streak.
+- **Explain** opens a separate replay. A solved puzzle shows the finish you played when it was saved. Close the replay to return to the puzzle with its progress intact.
+
+</details>
+
+<details>
+<summary><strong>References — hint and replay</strong></summary>
+
+- [Hint controls](../../chess-core/src/main/java/ro/atf/chess/puzzle/QuestHint.java) · [Hint tests](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java)
+- [Puzzle replay](../../chess-core/src/main/java/ro/atf/chess/puzzle/QuestReplay.java) · [Replay tests](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java)
+
+</details>
+
+<details>
+<summary><strong>Replay, arrow geometry and accessibility</strong></summary>
+
 - The arrow's geometric tip ends 12% of the square's side length before the destination's center, along the move's direction. The origin, head size and width keep the same proportions on APK and Web. Android uses the measured cell centers through [`HintArrow`](../../chess-core/src/main/java/ro/atf/chess/board/HintArrow.java), including when integer pixel rounding gives adjacent cells slightly different widths.
 - The screen reader announces the color and piece for **Hint**, then includes the destination for **Show move**. When you reach a milestone, the checkmate confirmation also announces it. The progress bar keeps the milestone visible when you return.
 - In **Mate in 1**, **Explain** opens the checkmate position on a separate board. In **Mate in 2** and **Mate in 3**, the arrows navigate the line one ply at a time. While solving, the line starts at the current position. After solving, it starts from the beginning and shows the played finish, including an accepted alternative mate. The last step explains the check and the escape squares.
 - In the explanation, the current move appears first below the fixed board, above the scrollable reason. **Danger**, between the arrows, outlines the mated king or the captured piece's square and announces the reason. For a capture, it calculates the minimum material gain that remains after any legal reply. A recapture that removes the gain, an opposing checkmate, and stalemate suppress the marker. The arrows clear it whenever the position changes. The Back arrow beside the title returns to the puzzle with progress and points preserved.
 
 - The two-step hint model follows Daily Puzzle. The explanation remains a separate action, as does explicitly revealing the solution in Lichess Training. [Chess.com Daily Puzzle](https://support.chess.com/en/articles/8708990-how-does-the-daily-puzzle-work) · [Lichess Puzzle Training](https://lichess.org/training/daily)
+
+</details>
 
 ### Puzzle flow evidence
 
@@ -455,15 +499,81 @@ Reopening with a new store restores the exact branch and step
 
 ## Difficulty and progress
 
+Every chapter remembers which puzzle you opened. The progress bar shows how many puzzles in the current chapter are solved.
+
+### Resume a puzzle
+
+Open the same chapter in **Puzzles**. The app restores the puzzle you last opened and the position you reached.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: How a chapter reopens its saved puzzle
+    accDescr: The chapter restores the saved puzzle and stage. If an opposing reply was pending, the app applies it once before you play again.
+    Chapter["Reopen chapter"] -->|restores| Saved["Saved position"]
+    Saved -->|checks| Pending{"Reply pending?"}
+    Pending -->|yes| Reply["Play the reply"]
+    Pending -->|no| Board["Return to board"]
+    Reply -->|once| Board
+```
+
+<details>
+<summary><strong>Legend — what reopening restores</strong></summary>
+
+- **Same puzzle.** The stored ID identifies the puzzle even when its number changes. If a puzzle was retired, the chapter tries its first unsolved puzzle, then the first puzzle if all are solved.
+- **Same stage.** An unfinished puzzle returns to its last saved position. If the opponent's reply was pending, the delay starts again in the foreground and the reply is applied once.
+- **Same finish.** A solved puzzle shows the finishing move stored for that attempt. Older or incompatible finishes use the reference line. The hint button resets to the first tier for an unfinished puzzle when it reopens.
+
+</details>
+
+<details>
+<summary><strong>References — puzzle identity and restoration</strong></summary>
+
+- [Saved puzzle store](../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java) · [Stage restoration](../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestStepTest.java)
+- [Stable puzzle IDs](../../chess-core/src/main/resources/quest-retired.yaml) · [Restoration tests](../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+
+</details>
+
+### Save progress and points
+
+Progress saves as you play. A correct intermediate move saves the stage. Completing the puzzle saves the finished position and its award together.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: When a puzzle saves progress and points
+    accDescr: A correct intermediate move commits the stage. A completed solution records the finish and points together. The next puzzle becomes available after a successful save if the chapter has one.
+    Move["Accepted move"] -->|no| Finished{"Goal reached?"}
+    Finished -->|not yet| Stage["Save stage"]
+    Finished -->|yes| Save["Save solve and points"]
+    Save -->|unlocks| Next["Next puzzle"]
+```
+
+<details>
+<summary><strong>Legend — what is written to storage</strong></summary>
+
+- The app keeps each puzzle’s ID and latest accepted stage, plus the chapter selection. A refused write leaves the previous saved position available.
+- The first successful finish saves the played ending, solved ID and points together. Reviewing or reopening the solution preserves the original award.
+- The chapter bar counts solved IDs in the current catalog. It shows goals at 5, 15, 30, 50 and 75 where applicable, plus chapter completion. **Next** stays in the same chapter when another puzzle is available.
+
+</details>
+
+<details>
+<summary><strong>References — progress and rewards</strong></summary>
+
+- [Progress and goals](../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java) · [Reward rules](../../chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestRewards.java)
+- [Puzzle verification](../testing/engine/puzzles/verification.md#puzzle-progress)
+
+</details>
+
+<details>
+<summary><strong>Catalog order and milestones</strong></summary>
+
 - Mate in 1 starts with the bishop checkmate and continues in strictly increasing internal score order. The YAML profile sets weights for the number of legal moves, deceptive checks, unique defenses, special moves, and mate starting from check. The derived order is loaded from `quest-order.yaml`. Mate in 2 and Mate in 3 follow the ratings in their catalogs, and Tactics follows the `difficulty` field. [YAML profile](../../chess-core/src/main/resources/quest-difficulty.yaml) · [Catalog maintenance](quest-curation.md#configuring-the-chapters)
-
-- The app saves the current puzzle ID, the stage reached, and the solved IDs. For mate puzzles, it also saves the actual finishing move so the board and explanation can replay the mate that was played. Older solutions without a saved finishing move display the reference line. Reordering changes the displayed number, and the saved identity determines which puzzle reopens. If the current puzzle was retired, the app opens the first unsolved puzzle in the same chapter. Retired solutions stay in the save as history outside the active total. Retired IDs remain reserved. [ID registry](../../chess-core/src/main/resources/quest-retired.yaml)
-
-- On first launch, the menu opens. After you choose a chapter, reopening returns to it and restores the position of any puzzle in progress. If a reply was pending, the pause starts again in the foreground and the defense is applied once. **Menu** returns to chapter selection while preserving the progress for each chapter. **Next** becomes enabled after solving the puzzle and stays in the same chapter.
-
-- The bar shows progress in the open chapter. The milestones at 5, 15, 30, 50, 75, and the end of the chapter are recalculated from the solved IDs. When you reach a milestone, the screen confirms the achievement and shows the next target. The bar and text use the same total after resuming. The idea of visible targets comes from Puzzle Journey. [Chess.com Puzzle Points](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
-
+- A solved ID from an older save still contributes its base points when the original award is unavailable. The active chapter total counts IDs that are still in the catalog. Retired IDs remain in save history.
 - [Chess rules and starting position](https://handbook.fide.com/chapter/e012023)
+
+</details>
 
 ## Header and navigation
 
