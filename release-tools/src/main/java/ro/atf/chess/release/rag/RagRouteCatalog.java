@@ -244,6 +244,8 @@ public final class RagRouteCatalog {
                             "atf-tests/src/test/java/ro/atf/chess/release/rag/RagEvidenceReviewTest.java"),
                     bind(Topic.PAIRED_CONTENT,
                             ".github/workflows/chess-documentation-editions.yml",
+                            "docs/testing/execution/README.md",
+                            "web/verification.md",
                             "release-tools/src/main/java/ro/atf/chess/release/documentation/MarkdownOutline.java",
                             "release-tools/src/main/java/ro/atf/chess/release/documentation/PairedMarkdownContent.java",
                             "release-tools/src/main/java/ro/atf/chess/release/documentation/DocumentationPair.java",

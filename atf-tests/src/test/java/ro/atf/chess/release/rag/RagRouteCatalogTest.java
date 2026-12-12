@@ -44,6 +44,16 @@ class RagRouteCatalogTest {
                 topic.checks());
     }
 
+    @Test void executionAndWebGuidesReachThePairedDocumentationChecks(Checks check) {
+        var route = RagRouteCatalog.Topic.PAIRED_CONTENT;
+        for (String guide : List.of("docs/testing/execution/README.md", "web/verification.md")) {
+            check.same(guide + " reaches the paired documentation route", true, RagRouteCatalog.ROUTES.stream()
+                    .anyMatch(binding -> binding.topic() == route && binding.matches(guide)));
+        }
+        check.same("The guides select the paired content and edition checks",
+                List.of("PairedMarkdownContentTest", "DocumentationPairGovernanceTest"), route.checks());
+    }
+
     @Test void webAnalysisUsesTheStudyJvmProofAndKeepsTheWorkerSeparate(Checks check) {
         var path = "web/src/main/web/analysis-study.mjs";
         var route = RagRouteCatalog.Topic.WEB_ANALYSIS;
