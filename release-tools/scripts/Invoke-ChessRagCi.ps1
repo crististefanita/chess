@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string]$SourceCommit,
     [string]$ReviewBase,
     [Parameter(Mandatory)][string]$WorkRoot,
-    [string[]]$CacheRepository = @()
+    [string[]]$CacheRepository = @(),
+    [switch]$SharedGovernance
 )
 
 $ErrorActionPreference = 'Stop'
@@ -93,8 +94,10 @@ try {
             "-Dchess.preflight.commit=$head", "-Dchess.preflight.runId=$run", "-Dchess.rag.planSha256=$planHash",
             "-Dchess.extent=$proof/components.html"
         )
+        $clock = [Diagnostics.Stopwatch]::StartNew()
         & mvn @maven -B -ntp -pl atf-tests -am clean test @probeArgs *> (Join-Path $proof 'components.log')
         $testExit = $LASTEXITCODE
+        $record.ragJvmMilliseconds = $clock.ElapsedMilliseconds
         $reports = Join-Path $checkout 'atf-tests/target/surefire-reports'
         if (Test-Path -LiteralPath $reports -PathType Container) {
             Get-ChildItem -LiteralPath $reports -Filter 'TEST-*.xml' -File | Copy-Item -Destination $receipts
@@ -112,6 +115,26 @@ try {
         & java -cp $classpath ro.atf.chess.release.rag.ReleaseRag --ci-reuse $checkout $plan $receipts $finish > (Join-Path $proof 'governance-reuse.yaml') 2> (Join-Path $proof 'governance-reuse-error.log')
         Assert-Exit $LASTEXITCODE 'Governance receipt reuse pilot'
         $record.governanceReuse = $review.governanceReusePilot
+    }
+    if ($SharedGovernance) {
+        if (!$record.governanceReuse) { throw 'The shared governance run needs its authenticated documentation receipt.' }
+        $supplement = Join-Path $proof 'governance-supplement'
+        $null = New-Item -ItemType Directory -Path $supplement
+        $identity = @("-Dchess.ci.commit=$head", "-Dchess.extent=$supplement/extent.html",
+            ('-DargLine=-Djava.io.tmpdir="{0}"' -f $probeTemp))
+        $clock = [Diagnostics.Stopwatch]::StartNew()
+        & mvn @maven -B -ntp -pl atf-tests -am clean test '-Dtest=ChessGovernanceAfterRagSuite' `
+            '-Dsurefire.failIfNoSpecifiedTests=false' @identity *> "$supplement/maven.log"
+        Assert-Exit $LASTEXITCODE 'Governance supplement'
+        $record.governanceSupplementMilliseconds = $clock.ElapsedMilliseconds
+        $native = @(Get-ChildItem (Join-Path $checkout 'atf-tests/target/surefire-reports/TEST-*.xml') -File)
+        if (!$native.Count -or ($native.Name -contains "TEST-$($record.governanceReuse).xml") -or
+                !(Test-Path -LiteralPath "$supplement/extent.html" -PathType Leaf)) {
+            throw 'The governance supplement must run all other governed tests and produce its own evidence.'
+        }
+        $native | Copy-Item -Destination $supplement
+        $record.governanceSharedInvocations = 1
+        Write-Output "Shared governance passed with one execution of $($record.governanceReuse)."
     }
 } finally {
     if ($record) {

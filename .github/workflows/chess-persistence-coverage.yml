@@ -12,6 +12,8 @@ on:
       - 'atf-tests/src/test/java/ro/atf/chess/match/storage/**'
       - 'atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java'
       - 'atf-tests/src/test/java/ro/atf/chess/engine/stockfish/ExternalEngineAnalysisTest.java'
+      - 'atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewJournalComponentTest.java'
+      - 'atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewIncrementalPersistenceComponentTest.java'
   push:
     branches: [main, main_RO]
     paths:
@@ -23,6 +25,8 @@ on:
       - 'atf-tests/src/test/java/ro/atf/chess/match/storage/**'
       - 'atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java'
       - 'atf-tests/src/test/java/ro/atf/chess/engine/stockfish/ExternalEngineAnalysisTest.java'
+      - 'atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewJournalComponentTest.java'
+      - 'atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewIncrementalPersistenceComponentTest.java'
   workflow_dispatch:
 
 permissions:

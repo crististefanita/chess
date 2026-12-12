@@ -89,7 +89,7 @@ flowchart LR
 - **Plan.** A pull request uses its merge revision and base. A push compares against its previous revision. A manual run without a base uses the first parent.
 - **Evidence.** LangGraph starts before the tests and resumes against the exact plan and original Surefire XML. The artifact includes citations, plan, logs and both checkpoints.
 - **Result.** `RECEIPTS_MATCHED` confirms all selected JVM classes. `NO_JVM_CHECKS` means the diff selected none. `NEEDS_REVIEW` keeps unmapped paths visible. A failed test or invalid or missing planned evidence fails the job.
-- **Reuse pilot.** When selected, the original `DocumentationGovernanceTest` report is read again against its commit, full selector, run identity and pinned bytes. See `governance-reuse.yaml` in the artifact. The full governance suite continues to verify its own selection.
+- **Reuse pilot.** With `shared_governance` selected at dispatch, the same native documentation report supplies the RAG review and the governance run. The supplemental suite executes the remaining governance inventory. When selected, the original `DocumentationGovernanceTest` report is read again against its commit, full selector, run identity and pinned bytes. See `governance-reuse.yaml` in the artifact. The full governance suite continues to verify its own selection.
 - **Release.** The source review lists platform checks and other separately executed checks. An edition still follows the release qualification flow.
 
 </details>

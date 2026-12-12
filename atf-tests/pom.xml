@@ -94,7 +94,7 @@
             <properties>
                 <argLine></argLine>
                 <chess.coverage.agent></chess.coverage.agent>
-                <chess.coverage.tests>MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest,StockfishReviewPersistenceComponentTest,ExternalEngineAnalysisTest#explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure</chess.coverage.tests>
+                <chess.coverage.tests>MatchStoreTest,MatchLedgerReviewTest,MatchStoreRecoveryTest,StockfishReviewPersistenceComponentTest,ExternalEngineAnalysisTest#explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure,ReviewJournalComponentTest,ReviewIncrementalPersistenceComponentTest</chess.coverage.tests>
                 <chess.coverage.subject>MatchStore</chess.coverage.subject>
                 <chess.coverage.data>${project.build.directory}/coverage/jacoco.exec</chess.coverage.data>
                 <chess.coverage.report>${project.build.directory}/coverage/report</chess.coverage.report>

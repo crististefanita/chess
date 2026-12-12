@@ -175,7 +175,7 @@ Android uses `-MatchMenusOnly` and `-GameReviewOnly` for its own receipts. [Nati
 
 ### Web Study
 
-For a change to the Analysis board adapter, RAG selects `ChessWebAnalysisStudyTest` and lists the separate `study-analysis-worker.mjs` probe against the built site. [Compiled study probes](study.md#study-verification)
+For a change to the Analysis board adapter, RAG selects `ChessWebAnalysisStudyTest` and lists the separate `study-analysis-worker.mjs` probe against the built site. [Compiled study probes](study.md#study-verification) · [Compiled Analysis job](../.github/workflows/chess-web-analysis.yml)
 
 For the affected surface, select `ChessWebQuestStudyTest`, `ChessWebOpeningStudyTest` or `ChessWebAnalysisStudyTest`. `ChessWebStudyShellTest` also runs the worker with `chess.study.bundle`. [Study profiles, commands and captures](study.md#study-verification)
 

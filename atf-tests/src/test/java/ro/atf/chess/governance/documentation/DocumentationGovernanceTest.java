@@ -40,6 +40,7 @@ import static atf.governance.documentation.DocumentationGovernanceSupport.violat
 
 @AtfComponentTest
 @Tag("governance")
+@Tag("rag-shared-documentation")
 @ExtendWith(ExtentAudit.class)
 class DocumentationGovernanceTest {
     private static final int MAX_DOCUMENTATION_ENTRIES = 8;

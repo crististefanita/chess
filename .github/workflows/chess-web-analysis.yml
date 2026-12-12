@@ -1,0 +1,75 @@
+name: Chess compiled Analysis board
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+    paths:
+      - '.github/workflows/chess-web-analysis.yml'
+      - 'web/Build-ChessWeb.ps1'
+      - 'web/tools/**'
+      - 'web/src/main/java/**'
+      - 'web/src/main/web/analysis-study.mjs'
+      - 'web/tests/study/analysis/study-analysis-worker.mjs'
+      - 'chess-core/src/main/**'
+  push:
+    branches: [main, main_RO]
+    paths:
+      - '.github/workflows/chess-web-analysis.yml'
+      - 'web/Build-ChessWeb.ps1'
+      - 'web/tools/**'
+      - 'web/src/main/java/**'
+      - 'web/src/main/web/analysis-study.mjs'
+      - 'web/tests/study/analysis/study-analysis-worker.mjs'
+      - 'chess-core/src/main/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chess-compiled-analysis-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build and verify the TeaVM Analysis worker
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $work = Join-Path $env:RUNNER_TEMP 'chess-web-analysis'
+          $null = New-Item -ItemType Directory -Path "$work/evidence"
+          $commit = git rev-parse HEAD
+          if ($LASTEXITCODE -or $commit -cne $env:GITHUB_SHA) { throw 'Unexpected source commit.' }
+          $site = ./web/Build-ChessWeb.ps1 -WorkRoot $work
+          $worker = @(Get-ChildItem -LiteralPath $site -Recurse -File -Filter 'chess-engine.mjs')
+          if ($worker.Count -ne 1) { throw 'Expected one compiled engine worker.' }
+          $engine = (Get-FileHash -LiteralPath $worker[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          @{sourceCommit=$commit; compiledEngineSha256=$engine} | ConvertTo-Json |
+              Set-Content -LiteralPath "$work/evidence/execution.json" -Encoding utf8
+          node web/tests/study/analysis/study-analysis-worker.mjs $site *> "$work/evidence/worker.log"
+          $code = $LASTEXITCODE
+          Get-Content -LiteralPath "$work/evidence/worker.log"
+          exit $code
+      - name: Retain the compiled worker evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chess-compiled-analysis-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/chess-web-analysis/evidence/
+            ${{ runner.temp }}/chess-web-analysis/chess-web-*/*.log
+          if-no-files-found: warn
