@@ -145,7 +145,7 @@ public class SuiteGovernanceTest {
         defaultMethods.addAll(selection(ChessGovernanceSuite.class));
         check.same("The default Maven suite contains ordinary components and governance only",
                 List.copyOf(defaultMethods), selection(ChessJvmSuite.class));
-        var sharedGovernance = selection(ro.atf.chess.suites.ChessGovernanceAfterRagSuite.class);
+        var sharedGovernance = selection(ro.atf.chess.suites.rag.ChessGovernanceAfterRagSuite.class);
         var fullGovernance = selection(ChessGovernanceSuite.class);
         var sharedClass = "ro.atf.chess.governance.documentation.DocumentationGovernanceTest#";
         var standaloneMethods = fullGovernance.stream().filter(name -> name.startsWith(sharedClass)).toList();
