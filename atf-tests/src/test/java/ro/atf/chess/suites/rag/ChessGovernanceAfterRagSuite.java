@@ -1,4 +1,4 @@
-package ro.atf.chess.suites;
+package ro.atf.chess.suites.rag;
 
 import atf.testkit.scope.TestRunScope;
 import org.junit.platform.suite.api.ConfigurationParameter;
