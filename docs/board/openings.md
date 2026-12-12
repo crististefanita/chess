@@ -2,12 +2,43 @@
 
 ## Pe scurt
 
-Vezi [sursele analizei și liniile selectabile](analysis-sources.md) pentru scorul de referință Stockfish, estimarea nativă a redării și contractul selectorului cu trei linii.
+Deschide **Studiu → Deschideri** ca să exersezi o lecție cu explicații. Pentru o poziție proprie sau pentru a compara continuări, folosește Tabla de analiză.
 
-- **Domeniu.** Exersează o linie adnotată din catalog cu oricare culoare. Tabla de analiză poate afișa și continuările documentate pentru poziția exactă.
-- **Probe.** `OpeningCatalogTest` verifică datele și mutările legale, `OpeningLessonTest` verifică jocul și reluarea, iar `OpeningTheoryTest` verifică găsirea teoriei. `ChessWebOpeningStudyTest` verifică comenzile Web.
+[Alege o lecție](#alege-o-lecție) · [Consultă istoricul lecției](#consultă-istoricul-lecției) · [Urmărește o variantă pe tabla de analiză](README.md#urmărește-o-variantă-și-revino)
 
-- Din meniul principal, intră în **Deschideri**, alege o linie și joacă cu albele sau cu negrele. Tabla se orientează cu piesele tale jos. Aplicația redă replicile din lecție și explică ideea fiecărei mutări. O mutare legală din altă variantă lasă lecția la pasul curent.
+## Alege o lecție
+
+Alege lecția și culoarea cu care vrei să joci. Culoarea aleasă stă jos, iar aplicația joacă replicile din lecție.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: De la catalogul deschiderilor la lecție
+    accDescr: Alege o linie și joacă cu albele sau cu negrele. Joacă mutarea din lecție și urmărește replica pe tablă.
+    Openings["Deschideri"] -->|alege| Lesson["Alege lecția"]
+    Lesson -->|alege culoarea| Side["Albele sau negrele"]
+    Side -->|începe| Play["Joacă lecția"]
+```
+
+<details>
+<summary><strong>Legendă — cum joci lecția</strong></summary>
+
+- Titlul arată deschiderea și varianta. Textul de sub tablă explică mutarea și planul pe care îl pregătește.
+- Joacă pe tablă mutarea predată pentru a primi replica din catalog. O mutare legală din altă variantă păstrează pasul curent. Săgeata înainte poate juca următoarea mutare din lecție. Dacă replica e în pauză, apasă din nou săgeata sau alege **Continuă lecția**.
+- **Indiciu lecție** marchează piesa. **Arată mutarea** adaugă săgeata și explică mutarea predată. Atinge destinația marcată ca să joci mutarea.
+
+</details>
+
+<details>
+<summary><strong>Referințe — lecție și sursă</strong></summary>
+
+- [Starea lecției](../../chess-core/src/main/java/ro/atf/chess/opening/study/OpeningLesson.java) · [Testele lecției](../../atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningLessonTest.java)
+- [Comenzile lecției Web](../../web/src/main/web/study-openings.mjs)
+
+</details>
+
+<details>
+<summary><strong>Lecțiile și planurile lor</strong></summary>
 
 | Lecție | Poziția studiată | Ideea urmărită |
 |---|---|---|
@@ -26,23 +57,55 @@ Vezi [sursele analizei și liniile selectabile](analysis-sources.md) pentru scor
 | Siciliana Alapin | Apărarea Barmen, linia modernă, B22 | Albul pregătește d4 prin c3, iar negrul răspunde din timp cu d5. [Linia Barmen în Lichess](https://github.com/lichess-org/chess-openings/blob/3ba6b20d31b2e6125cb0e6a2e792f400717d9d39/b.tsv#L451) |
 | Apărarea est-indiană | Aronin–Taimanov, E97 | Centrul larg al albului, contraatacul cu e5 și poziția închisă după d5. [Linia Aronin–Taimanov în Lichess](https://github.com/lichess-org/chess-openings/blob/master/e.tsv#L358) |
 
-- Săgețile deasupra tablei parcurg câte o semimutare. În istoric vezi poziția și explicația mutării alese. Atinge progresul pentru a sări la o poziție jucată. **Rejoacă de aici** reia lecția de la poziția afișată. Comanda sistemului **Înapoi** revine din istoric la poziția curentă.
+</details>
 
-- La poziția curentă, săgeata înainte aplică exact următoarea mutare din lecție. Când replica din catalog rămâne în așteptare, mai apasă o dată săgeata sau folosește **Continuă lecția**. Dacă joci cu piesele pe tablă, replica vine automat. La final poți reveni la orice pas sau exersa din nou.
+## Consultă istoricul lecției
+
+Folosește săgețile de deasupra tablei sau atinge bara de progres pentru a reveni la o poziție jucată. **Înapoi** te readuce la pasul curent al lecției. Alege **Rejoacă de aici** ca să exersezi din nou de la poziția anterioară.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Revino la o poziție jucată și alege cum continui
+    accDescr: Istoricul arată poziția anterioară și pune în pauză replica în așteptare. Înapoi revine la poziția curentă. Rejoacă de aici reia exercițiul din poziția afișată.
+    Lesson["Lecție în curs"] -->|consultă| History["Poziție jucată"]
+    History -->|Înapoi| Current["Pasul curent"]
+    History -->|reia lecția| Restart["Rejoacă de aici"]
+```
+
+<details>
+<summary><strong>Legendă — două moduri de revenire</strong></summary>
+
+- Poziția aleasă în istoric arată mutarea și explicația ei. Cât timp consulți o poziție anterioară, replica în așteptare stă în pauză și tabla rămâne pentru consultare.
+- **Înapoi** revine la pasul curent și păstrează mutările jucate. **Rejoacă de aici** păstrează mutările până la poziția afișată și te lasă să exersezi de acolo.
+- La final poți parcurge linia cu săgețile sau poți exersa din nou lecția.
+
+</details>
+
+<details>
+<summary><strong>Referințe — istoricul lecției</strong></summary>
+
+- [Starea lecției](../../chess-core/src/main/java/ro/atf/chess/opening/study/OpeningLesson.java) · [Verificările de istoric și reluare](../../atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningLessonTest.java)
+
+</details>
+
+<details>
+<summary><strong>Comenzile lecției și analiza calculată</strong></summary>
 
 - Pe aceeași fereastră, tabla păstrează poziția și dimensiunea când parcurgi mutările. Progresul și butoanele își rezervă înălțimea, iar **Indiciu lecție**, **Continuă lecția** și **Rejoacă de aici** folosesc același loc.
 
-- **Indiciu lecție** evidențiază întâi piesa. **Arată mutarea** selectează piesa, trasează săgeata și afișează coordonatele și ideea. Atinge destinația marcată ca să joci mutarea.
-
 - **Analiză AI** evaluează poziția afișată, inclusiv în istoric și la finalul lecției. Scorul, bara și prima recomandare apar împreună dintr-o singură analiză încheiată. Becul monocrom folosește aceeași nuanță verde activă ca jocul AI și parcurge continuările disponibile fără o nouă căutare. Ascunderea și reafișarea AI în aceeași poziție reutilizează rezultatul; schimbarea poziției îl șterge, iar un răspuns întârziat nu poate înlocui cadrul nou. Indiciul lecției își păstrează propria mutare evidențiată. Când sugestia AI coincide cu mutarea ta din lecție, o poți juca atingând destinația. O sugestie diferită apare etichetată drept variantă AI. [Politica indiciilor AI](ai-quality.md)
+
+</details>
 
 ## Dovezi pentru fluxul deschiderilor
 
-- **Deschideri.** O mutare legală din altă variantă lasă lecția neschimbată. Mutarea din lecție înregistrează prima poziție și permite replica din catalog.
-- **Indiciu lecție.** Prima dezvăluire marchează caseta de plecare. **Arată mutarea** adaugă destinația mutării din lecție.
-- **Rejoacă de aici.** Consultarea istoricului suspendă replica în așteptare și blochează mutările. Reluarea explicită din istoric păstrează mutările până la poziția aleasă și permite rejucarea următoarei mutări.
+Folosește aceeași lecție, culoare și poziție din istoric când compari JVM și Web. Verifică aserțiunile originale din Extent pentru comanda afectată. [Calificarea pe platforme](../testing/android/ui-promotion.md)
 
-Selectează metoda JVM aferentă comportamentului și caută rândurile exacte în **TEST BODY → Assertions** din raportul Extent original. Datele de test conțin patru semimutări din lecție, dintre care se verifică cel mult trei. Pentru randare și ciclul de viață, vezi [calificarea pe platforme](../testing/android/ui-promotion.md).
+[Dovezile pentru deschideri și tablă de analiză](../../artifacts/study/openings-analysis-verification.md)
+
+<details>
+<summary><strong>Selectori JUnit și comparații Extent</strong></summary>
 
 <!-- chess-pair: example -->
 ```text
@@ -65,6 +128,8 @@ Replaying from the middle preserves the selected two-move prefix
 The learner can replay Nf3 from the restored prefix
 ```
 
+</details>
+
 ## Configurarea lecțiilor
 
 - **Ordine și identitate.** Ordinea din `openings.yaml` stabilește ordinea din meniu. Fiecare lecție are ID stabil, cod ECO, sursă HTTPS, titlu, variantă și plan în română și engleză.
@@ -75,14 +140,24 @@ The learner can replay Nf3 from the restored prefix
 
 ## Indicii de teorie pe tabla de analiză
 
-- **Poziția.** Pe [Tabla de analiză](README.md#tablă-de-analiză), indiciile caută traseele din poziția exactă, inclusiv rocada și en passant. După fiecare mutare aplicația caută noua poziție în întregul catalog, inclusiv după o mutare care nu apărea în sugestiile anterioare.
-- **Traseele din catalog.** Lecțiile YAML oferă până la trei trasee în ordinea din catalog. Numărul afișat urmează disponibilitatea din poziția respectivă. Traseele cu aceeași primă mutare rămân distincte când continuă diferit și păstrează toate semimutările și explicațiile rămase.
-- **Redare.** Eticheta de sub tablă deschide redarea pe tot ecranul. Schimbarea traseului sau a pasului păstrează tabla și săgețile fixe. Fiecare traseu își păstrează pasul cât timp fereastra este deschisă, iar Înapoi revine la aceeași poziție. [Redarea în Game Review](game-review.md#navigarea-în-review-și-variantele-recomandate)
-- **Rezervă.** Fără lecție YAML aplicabilă, aplicația folosește continuări complete din indexul ECO. Traseele ECO nu au adnotările lecțiilor. Fără continuare documentată, becul revine la analiza motorului.
+Becul de pe [Tabla de analiză](README.md#tablă-de-analiză) caută continuări pentru poziția exactă, inclusiv drepturile de rocadă și en passant. Căutarea se repetă după mutări și când revii la o poziție anterioară.
+
+| Când poziția are… | Becul oferă |
+|---|---|
+| Lecții aplicabile din catalog | Până la trei linii explicate, în ordinea catalogului. Liniile cu aceeași primă mutare își păstrează continuările distincte. |
+| Acoperire doar în ECO | Continuări complete din ECO, fără explicațiile lecțiilor. |
+| Nicio linie documentată | O variantă calculată de motor. |
+
+Atinge eticheta de sub tablă ca să deschizi redarea. Alege o variantă și folosește săgețile ei. **Înapoi** reface poziția de studiu. [Urmărește o variantă și revino](README.md#urmărește-o-variantă-și-revino) · [Redarea în Game Review](game-review.md#navigarea-în-review-și-variantele-recomandate)
 
 ## Referințe măsurate pentru deschideri
 
-[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java) citește [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) pentru prefixul legal exact al lecției. Cele 139 de prefixe unice acoperă fiecare cadru al catalogului actual; 133 păstrează cel puțin două rădăcini apropiate, iar 122 le păstrează pe toate trei. Cheia păstrează istoricul UCI complet, culoarea la mutare și drepturile de rocadă/en passant refăcute prin redare. Cititorul istoric al referinței pornește Native pentru un prefix absent. Analiza calculată a adaptoarelor Web și Android curente folosește furnizorul extern Lite pentru istoricul exact. Producătorul invalid, liniile ilegale sau duplicate și deltele inconsistente sunt respinse la încărcare.
+[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java) citește [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) pentru prefixul legal al lecției. Căutarea păstrează istoricul UCI complet, culoarea la mutare și drepturile speciale. Fiecare scor salvat indică producătorul și adâncimea finalizată.
+
+<details>
+<summary><strong>Setările referinței, scorurile și regenerarea</strong></summary>
+
+Cititorul respinge producătorii invalizi, liniile ilegale sau duplicate și deltele inconsistente. Cititorul istoric poate calcula local pentru un prefix absent. Îndrumarea calculată curentă folosește Stockfish Lite pe Android și Web. [Sursele analizei](analysis-sources.md)
 
 - **Sursă măsurată.** Stockfish 19, adâncime 16, un fir, hash de 16 MiB și MultiPV 3, cu partidă nouă și hash gol pentru fiecare prefix. YAML-ul consemnează amprenta binarului. Sunt evaluări de referință cu orizont limitat, fără pretenții de scor universal sau creștere a forței native.
 - **Un singur rezultat.** Bara și cel mult trei continuări legale folosesc aceeași intrare și adâncime finalizată. Se păstrează doar mutările la cel mult 40 cp de lider. Mutarea scrisă în lecție nu devine automat cea mai bună mutare măsurată. Referința nu are recepție nativă de dovadă forțată.
@@ -91,7 +166,14 @@ The learner can replay Nf3 from the restored prefix
 - **Delta.** Scorurile sunt din perspectiva albului: cp curent minus cp al prefixului precedent; delta inițială este zero. Rotirea tablei sau alegerea negrului nu inversează convenția. Referința Web memorată afișează **Ref. Δ** și indică producătorul și adâncimea în redare. Estimarea statică nativă are o etichetă proprie și urmează culoarea la mutare în poziția sursă. Redarea calculată pe Android afișează observația Stockfish Lite.
 - **Regenerare.** Exportă prefixele catalogului cu [ExportOpeningReferenceInputs](../../scripts/ExportOpeningReferenceInputs.java), apoi rulează [generate-opening-reference.cjs](../../scripts/generate-opening-reference.cjs) cu fișierul de prefixe, binarul Stockfish 19, YAML-ul rezultat și jurnalul UCI brut. Păstrează jurnalele în afara checkout-ului. [Dovezi de componentă](../testing/README.md#componente-pentru-reutilizarea-analizei)
 
+</details>
+
 ## Dimensiunea ferestrei de redare
+
+Redarea recomandării pornește de la dimensiunea măsurată a tablei sursă. Schimbarea variantei sau a pasului păstrează pătratul fix în limitele ferestrei. La închidere, focusul revine la recomandare.
+
+<details>
+<summary><strong>Verificarea dimensiunii și revenirea focusului</strong></summary>
 
 În lecțiile Web cu spațiu suficient, explicația și recomandarea împart un rând. Indiciul lecției, analiza AI și becul păstrează un rând de 48 px. La 1280 × 720, compară tabla și semimutarea înainte de redare, după revenirea cu tastatura și după reload. Comenzile încap fără derularea paginii. Focusul revine la recomandare când se închide dialogul. [Geometrie Web](../../web/verification.md#geometria-comună-a-tablei)
 
@@ -100,3 +182,5 @@ Dialogul recomandării preia lățimea tablei sursă înainte de deschidere, pri
 Când sunt disponibile două sau trei opțiuni de indiciu, butoanele împart lățimea redării pe un singur rând. Textul rămâne pe un singur rând și se poate trunchia doar dacă fereastra este mai îngustă decât eticheta; controlul păstrează înălțimea minimă de 48 px. Regula este limitată la redare și nu schimbă împachetarea celorlalte grupuri de linii. Acțiunea de comparație apare sub tablă doar pentru o mutare și o semimutare verificate într-o variantă disponibilă. Liniile live fără dovadă tactică păstrează navigarea și tabul selectat.
 
 Regula se aplică numai redării recomandării. Selecția lecției, istoricul și explicațiile își păstrează limitele existente. Ferestrele înguste ori scunde pot limita pătratul sau derula dialogul când conținutul lizibil complet nu încape. [Componente](../testing/README.md#componente-pentru-reutilizarea-analizei) · [Adaptorul de dimensiune](../../web/src/main/web/study-board-size.mjs)
+
+</details>

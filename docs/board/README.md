@@ -6,7 +6,7 @@
 
 - **Domeniu.** Motorul comun decide legalitatea mutărilor. Android și Web redau poziția prin adaptoarele lor. [Adaptorul Web și contractul comun](../../web/README.md)
 - **Probe.** `BoardPanelLayoutTest` verifică geometria, `QuestHintTest` verifică indiciile, iar `MatchActionsTest` verifică comenzile partidei. `ChessWebQuestStudyTest` verifică comenzile de studiu fără Android.
-- **Acces rapid.** [Probleme](#tactică-și-puncte) · [Indicii](#comenzile-de-indiciu-și-explicație) · [Reia o problemă](#reia-o-problemă) · [Tablă de analiză](#tablă-de-analiză) · [Partidă cu calculatorul](#partidă-cu-calculatorul).
+- **Acces rapid.** [Probleme](#tactică-și-puncte) · [Indicii](#comenzile-de-indiciu-și-explicație) · [Reia o problemă](#reia-o-problemă) · [Deschideri](openings.md#alege-o-lecție) · [Tablă de analiză](#tablă-de-analiză) · [Partidă cu calculatorul](#partidă-cu-calculatorul).
 
 
 | Scopul cititorului | Ghid responsabil |
@@ -236,12 +236,52 @@ flowchart LR
 
 ## Tablă de analiză
 
+Deschide **Studiu → Tablă de analiză** ca să joci ambele culori. Dintr-o partidă, lupa de lângă istoric deschide poziția afișată și păstrează mutările partidei disponibile pentru navigare.
+
+O tablă nouă pornește de la poziția inițială. Pe Web, tabla independentă poate redeschide propriul studiu salvat. Studiul deschis dintr-o partidă păstrează separat partida sursă.
+
+### Urmărește o variantă și revino
+
+Cu **Analiză AI** activă, atinge becul. Deschide eticheta liniei de sub tablă, alege o variantă și folosește săgețile de redare. Alege **Înapoi** din redare ca să revii la poziția de studiu.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum revii din redare la aceeași poziție de studiu
+    accDescr: Redarea începe din poziția de studiu selectată. Fiecare variantă își păstrează pasul de redare. Înapoi revine la poziția și selecția din istoric de la care ai pornit.
+    Position["Poziție de studiu"] -->|deschide| Replay["Redarea variantei"]
+    Replay -->|alege| Cursor["Variantă și pas"]
+    Cursor -->|Înapoi| Restored["Aceeași poziție"]
+```
+
+<details>
+<summary><strong>Legendă — poziția de studiu și pasul de redare</strong></summary>
+
+- Mutarea selectată în studiu rămâne fixă cât timp parcurgi redarea. Fiecare variantă disponibilă își amintește pasul propriu până închizi fereastra.
+- Teoria poate oferi până la trei variante. Eticheta arată dacă linia vine din teorie sau din analiza calculată. Ghidul Deschiderilor explică ce sursă furnizează linia.
+- **Înapoi** revine la aceeași poziție de studiu și la mutarea selectată în istoric. Ca să joci indiciul, revino la tablă și atinge destinația marcată, inclusiv dacă mutarea indică o promovare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — variante și revenire</strong></summary>
+
+- [Teorie și variante de rezervă](openings.md#indicii-de-teorie-pe-tabla-de-analiză) · [Sursele analizei](analysis-sources.md#linii-selectabile)
+- [Verificarea stării redării](../../atf-tests/src/test/java/ro/atf/chess/match/storage/ReplayCheckpointTest.java) · [Revenirea din studiul Web](../../web/tests/study/analysis/analysis-study.test.mjs)
+
+</details>
+
+| Acțiune | Ce obții |
+|---|---|
+| **Înapoi** din redare | Poziția și mutarea selectată de la care ai deschis varianta. |
+| **Resetează linia** | Poziția și continuarea de la intrarea pe tablă. |
+| Joacă altă mutare din istoric | O continuare nouă de studiu de la poziția aleasă. |
+
+<details>
+<summary><strong>Mutări manuale, analiză și salvarea studiului</strong></summary>
+
 - Rândurile imediat deasupra și dedesubtul tablei arată piesele capturate și avantajul material în poziția selectată. Folosesc același proprietar, aceleași siluete și același spațiu fix ca partida cu AI. Navigarea, întoarcerea tablei și restaurarea recalculează rândurile din linia de studiu; redarea separată a unui indiciu le ascunde până la revenirea la poziția studiului.
 
-- Din meniul principal pornești de la poziția inițială. Dintr-o partidă, lupa de lângă istoric deschide exact poziția afișată și păstrează mutările partidei disponibile pentru navigare.
-- Joci manual pentru alb și negru. Evaluarea se actualizează local după fiecare poziție, iar becul arată o continuare. Săgețile și mutările din bandă selectează poziții. O mutare diferită înlocuiește continuarea din tablă, iar **Resetează linia** readuce poziția și continuarea de la intrare.
-- Cât timp poziția are continuări de teorie, becul alege între cel mult trei trasee complete. Sub tablă vezi **Teorie**, numărul traseului și numele deschiderii. Atinge eticheta pentru redarea pe tot ecranul. Săgețile parcurg mutările ambelor culori, tabla își păstrează poziția, iar explicația fiecărui pas se poate derula separat. Două trasee pot începe prin aceeași mutare. Lecțiile YAML au prioritate, iar indexul ECO oferă continuări când lecțiile nu acoperă poziția. La o poziție fără continuări documentate, becul revine la analiza motorului. O transpoziție sau revenirea în istoric poate readuce teoria.
-- După ce afișezi o variantă, atinge direct destinația din săgeată pentru a juca prima mutare, inclusiv promovarea indicată. Dacă selectezi o piesă după afișarea indiciului, alegi mutarea în mod obișnuit. Pe o poziție istorică jucabilă, mutarea se aplică liniei de studiu.
 - După abandon sau remiză prin acord, ultima poziție rămâne jucabilă în analiză. Matul și finalurile automate rămân finale. Poți explora de la o poziție anterioară.
 - În **Opțiunile tablei de analiză**, bifa **Analiză AI** controlează bara, becul și **Analizează toate mutările**. Raportul parcurge întreaga linie curentă, chiar dacă săgețile te-au dus la o poziție anterioară. Compară albul și negrul prin grafic, categorii și precizie. Din detaliul oricărei mutări poți reveni pe tablă sau porni din poziția de dinaintea mutării.
 - Când linia păstrează mutările unei partide încheiate, aceeași comandă deschide **Analiza partidei** cu jucătorul, AI-ul, graficul, toate mutările și estimările Elo disponibile. Dacă partida are loc în arhivă, raportul se salvează acolo. O ramură editată sau o linie jucată manual rămâne un studiu pe culori, cu precizie și categorii.
@@ -249,9 +289,13 @@ flowchart LR
 
 - Navigarea și mutările manuale pentru ambele culori urmează fluxul de analiză individuală. [Tabla de analiză Chess.com](https://support.chess.com/en/articles/8583825-how-do-i-use-the-analysis-board)
 
+</details>
+
 ### Dovezi pentru tabla de analiză
 
 Rulați aceste componente pentru istoric, legalitate în poziții terminale, capacitatea de salvare și revenirea pe Web. Adaptorul Web include aserțiunile Node originale pentru răspunsuri întârziate, marcaje separate, revenirea focusului și stocarea indisponibilă. Verificați randarea sau focusul nativ când se schimbă acea limită.
+
+[Dovezile pentru deschideri și tablă de analiză](../../artifacts/study/openings-analysis-verification.md)
 
 <details>
 <summary><strong>Selectori și comparații Extent</strong></summary>
