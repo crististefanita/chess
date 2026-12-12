@@ -175,7 +175,7 @@ Android folosește `-MatchMenusOnly` și `-GameReviewOnly` pentru recepțiile pr
 
 ### Studiu Web
 
-Pentru o schimbare la adaptorul tablei de analiză, RAG selectează `ChessWebAnalysisStudyTest` și indică proba separată `study-analysis-worker.mjs` pe site-ul compilat. [Probele de studiu pe motorul compilat](study.md#verificarea-studiului)
+Pentru o schimbare la adaptorul tablei de analiză, RAG selectează `ChessWebAnalysisStudyTest` și indică proba separată `study-analysis-worker.mjs` pe site-ul compilat. [Probele de studiu pe motorul compilat](study.md#verificarea-studiului) · [Verificarea tablei de analiză compilate](../.github/workflows/chess-web-analysis.yml)
 
 În funcție de suprafața afectată, selectează `ChessWebQuestStudyTest`, `ChessWebOpeningStudyTest` sau `ChessWebAnalysisStudyTest`. `ChessWebStudyShellTest` rulează și workerul cu `chess.study.bundle`. [Profiluri, comenzi și capturi Studiu](study.md#verificarea-studiului)
 

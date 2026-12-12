@@ -118,6 +118,39 @@ class ReviewJournalComponentTest {
         check.same("A destroyed screen receives no late failure callback", 0, errors.get());
     }
 
+    @Test void savingAShorterValidJournalPreservesTheBytesAlreadyAccepted(Checks check) {
+        var disk = new MemoryPreferences();
+        var store = new MatchStore(disk, Clock.systemUTC());
+        var match = game("e2e4 e7e5");
+        check.same("Start the source game that owns the journal", true, store.startMatch(1, match, false, false, false));
+        var id = store.archivedId(1);
+        store.prepareReview(id, match, false, ignored -> { });
+        var complete = store.readReviewWork(id, match).encode();
+        check.same("The stale writer is harmless", true, store.saveReviewWork(id, match, new ReviewJournal(match)));
+        var reopened = new MatchStore(disk, Clock.systemUTC()).readReviewWork(id, match);
+        check.same("Reopening retains both plies and the original evidence", List.of(2, complete),
+                List.of(reopened.completed(), reopened.encode()));
+    }
+
+    @Test void replacingTheSourceDuringPreparationCannotWriteToTheNewGame(Checks check) {
+        var disk = new MemoryPreferences();
+        var store = new MatchStore(disk, Clock.systemUTC());
+        var original = game("e2e4 e7e5");
+        var replacement = game("d2d4");
+        check.same("Start the original game", true, store.startMatch(1, original, false, false, false));
+        var id = store.archivedId(1);
+        check.rejects("The next analyzed ply cannot persist after game ownership changes",
+                java.util.concurrent.CancellationException.class,
+                () -> store.prepareReview(id, original, false, ply -> {
+                    if (ply == 1) check.same("Replace the active source", true,
+                            store.startMatch(1, replacement, false, false, false));
+                }));
+        var reopened = new MatchStore(disk, Clock.systemUTC());
+        check.same("The replacement opens with its own moves", replacement.moveHistory(), reopened.readMatch(1).moveHistory());
+        check.same("The canceled writer leaves the replacement journal empty", 0,
+                reopened.readReviewWork(reopened.archivedId(1), replacement).completed());
+    }
+
     private static ChessMatch game(String moves) { return ChessMatch.restore("3|WHITE|BASIC|0|" + moves); }
     private static boolean missing(Runnable action) { try { action.run(); return false; } catch (IllegalStateException expected) { return true; } }
     private static boolean invalid(Runnable action) { try { action.run(); return false; } catch (IllegalArgumentException expected) { return true; } }

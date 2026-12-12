@@ -49,7 +49,8 @@ class MatchStoreCoverageGovernanceTest {
         check.same("The persistence audit includes only the explicit reanalysis test from the engine contract suite",
                 String.join(",", "MatchStoreTest", "MatchLedgerReviewTest", "MatchStoreRecoveryTest",
                         "StockfishReviewPersistenceComponentTest",
-                        "ExternalEngineAnalysisTest#explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure"),
+                        "ExternalEngineAnalysisTest#explicitReanalysisPreservesTheArchiveAndRollsBackOnFailure",
+                        "ReviewJournalComponentTest", "ReviewIncrementalPersistenceComponentTest"),
                 xpath.evaluate(profile + "/m:properties/m:chess.coverage.tests", pom));
         check.same("Agent and report share one class selection while the gate is pinned to MatchStore",
                 List.of("MatchStore", "ro.atf.chess.*.${chess.coverage.subject}",

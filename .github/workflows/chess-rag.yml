@@ -11,6 +11,10 @@ on:
         description: Full ancestor SHA (defaults to the first parent)
         type: string
         required: false
+      shared_governance:
+        description: Run governance with the authenticated documentation receipt from this RAG execution
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,7 +27,7 @@ jobs:
   review:
     name: RAG source review
     runs-on: windows-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Check out the selected revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -44,6 +48,7 @@ jobs:
         shell: pwsh
         env:
           RAG_REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before || inputs.review_base }}
+          RAG_SHARED_GOVERNANCE: ${{ inputs.shared_governance }}
         run: |
           $cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
           $cacheArguments = @{}
@@ -51,7 +56,8 @@ jobs:
               $cacheArguments.CacheRepository = $cache
           }
           ./release-tools/scripts/Invoke-ChessRagCi.ps1 -SourceCommit $env:GITHUB_SHA -ReviewBase $env:RAG_REVIEW_BASE `
-              -WorkRoot (Join-Path $env:RUNNER_TEMP "chess-rag-$env:GITHUB_RUN_ATTEMPT") @cacheArguments
+              -WorkRoot (Join-Path $env:RUNNER_TEMP "chess-rag-$env:GITHUB_RUN_ATTEMPT") `
+              -SharedGovernance:($env:RAG_SHARED_GOVERNANCE -ceq 'true') @cacheArguments
       - name: Retain the review and original receipts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

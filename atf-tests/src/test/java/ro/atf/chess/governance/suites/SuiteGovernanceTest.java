@@ -145,6 +145,13 @@ public class SuiteGovernanceTest {
         defaultMethods.addAll(selection(ChessGovernanceSuite.class));
         check.same("The default Maven suite contains ordinary components and governance only",
                 List.copyOf(defaultMethods), selection(ChessJvmSuite.class));
+        var sharedGovernance = selection(ro.atf.chess.suites.ChessGovernanceAfterRagSuite.class);
+        var fullGovernance = selection(ChessGovernanceSuite.class);
+        var sharedClass = "ro.atf.chess.governance.documentation.DocumentationGovernanceTest#";
+        var standaloneMethods = fullGovernance.stream().filter(name -> name.startsWith(sharedClass)).toList();
+        check.same("The reuse pilot has one nonempty native test class", true, !standaloneMethods.isEmpty());
+        check.same("The pilot supplement excludes exactly the shared class from ordinary governance",
+                fullGovernance.stream().filter(name -> !name.startsWith(sharedClass)).toList(), sharedGovernance);
         var focused = selection(ro.atf.chess.suites.ChessDiagramGovernanceSuite.class);
         check.same("The focused diagram suite is a subset of its sole primary governance suite", focused,
                 selection(ChessGovernanceSuite.class).stream().filter(focused::contains).toList());
