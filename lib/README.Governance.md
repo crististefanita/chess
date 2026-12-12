@@ -46,7 +46,7 @@ flowchart LR
 
 ## Build and evidence
 
-The [root POM](../pom.xml) centralizes the selected version and installs the delivered standalone JAR/POM. The [manifest](library-provenance.json) carries its source-input seal and 198 executed producer tests. That result does not replace Chess consumer acceptance.
+The [root POM](../pom.xml) selects and installs the library. The [provenance manifest](library-provenance.json) records the source seal, binary identity and producer test results. Chess verifies its own use through the consumer checks below.
 
 The [test POM](../atf-tests/pom.xml) selects Governance Kit and neutral Core c6 in test scope. The independent [release validator](../release-tools/pom.xml) uses them as runtime tooling dependencies. They do not enter Android or Web game code. Core c4 and the existing Console, Mock, Reporting and Test Kit generations retain their original descriptor and byte identities.
 
@@ -70,9 +70,9 @@ mvn -B -ntp -pl atf-tests -am test '-Dtest=SharedGovernanceAdoptionTest,PackageC
 ## Deliberate local boundaries
 
 <details>
-<summary><strong>Existing edition-specific Java</strong></summary>
+<summary><strong>Edition-specific Java</strong></summary>
 
-The adoption preserves four pre-existing localized Java deltas; the new shared adapters are identical in both editions.
+The shared adapters are identical in both editions. Localized text and its fixtures live in these files.
 
 - [Documentation roles and localized fixtures](../atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java).
 - [Release documentation fixtures](../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java).
@@ -85,5 +85,5 @@ Chess retains its schema-1 Node assertion decoder: run IDs, row indices and esca
 
 The Android API probe retains its AST visitor because the accepted API set is Chess-specific. Its compiler and source snapshots are common. The Web replay compiler creates a real artifact; it is not a duplicate source-analysis engine.
 
-No new E2E scenario, Atlas generation, emulator or product algorithm is introduced by this adoption. [Acceptance strategy](../docs/testing/README.md)
+[Chess acceptance strategy](../docs/testing/README.md)
 

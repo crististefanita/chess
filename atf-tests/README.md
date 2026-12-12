@@ -46,7 +46,7 @@ flowchart LR
 
 ## Focused governance suite
 
-`ChessDiagramGovernanceSuite` selects the two diagram test classes and their twelve original methods in `ro.atf.chess.governance.documentation`. It is a focused subset; `ChessGovernanceSuite` remains their sole primary owner, and `ChessJvmSuite` discovers them through that owner.
+[`ChessDiagramGovernanceSuite`](src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java) selects diagram tests in `ro.atf.chess.governance.documentation.diagram`. `ChessGovernanceSuite` is their primary suite. `ChessJvmSuite` discovers them through that suite.
 
 The focused cases exercise label budgets, collapsed legends and references to existing sources. The main documentation scan applies the same controls to the maintained guides.
 
