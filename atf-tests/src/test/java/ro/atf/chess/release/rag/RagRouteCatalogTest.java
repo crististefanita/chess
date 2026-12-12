@@ -44,6 +44,27 @@ class RagRouteCatalogTest {
                 topic.checks());
     }
 
+    @Test void puzzleAndHintGuidesSelectTheirEvidenceOwners(Checks check) {
+        var pawn = RagRouteCatalog.Topic.PAWN_RACE_EVIDENCE;
+        for (String path : List.of("docs/testing/engine/puzzles/pawn-race.md", "artifacts/puzzles/pawn-race-verification.md")) {
+            check.same(path + " reaches the lesson evidence", true, RagRouteCatalog.ROUTES.stream()
+                    .anyMatch(route -> route.topic() == pawn && route.matches(path)));
+        }
+        check.same("The lesson selects the payoff and exact final-position checks",
+                List.of("Training060PayoffTest", "Training060TablebaseTest"), pawn.checks());
+
+        var hint = RagRouteCatalog.Topic.HINT_AUDIT;
+        check.same("The hint audit selects the session reader and regression control", true, RagRouteCatalog.ROUTES.stream()
+                .anyMatch(route -> route.topic() == hint && route.matches("docs/testing/engine/hint-audit.md")));
+        check.same("Hint checks do not claim independent engine or platform execution",
+                List.of("HintAuditSessionTest", "HintCreditRegressionTest"), hint.checks());
+
+        for (String path : List.of("docs/testing/android/progress-upgrade.md", "artifacts/puzzles/progress-verification.md")) {
+            check.same(path + " reaches progress verification", true, RagRouteCatalog.ROUTES.stream()
+                    .anyMatch(route -> route.topic() == RagRouteCatalog.Topic.PUZZLE_PROGRESS && route.matches(path)));
+        }
+    }
+
     @Test void executionAndWebGuidesReachThePairedDocumentationChecks(Checks check) {
         var route = RagRouteCatalog.Topic.PAIRED_CONTENT;
         for (String guide : List.of("docs/testing/execution/README.md", "web/verification.md")) {

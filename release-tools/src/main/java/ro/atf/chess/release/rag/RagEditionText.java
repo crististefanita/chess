@@ -127,6 +127,12 @@ final class RagEditionText {
             case TACTIC_REWARDS -> new Wording(
                     "## Tactică și punctaj",
                     "{} și {}");
+            case PAWN_RACE_EVIDENCE -> new Wording(
+                    "## Comportament corectat",
+                    "{} verifică finalul lecției, iar {} verifică poziția finală");
+            case HINT_AUDIT -> new Wording(
+                    "## Verificarea independentă a calității",
+                    "{} verifică sesiunea păstrată, iar {} protejează recomandarea");
             case PUZZLE_PROGRESS -> new Wording(
                     "## Progresul problemelor",
                     "{}, {} și {} după repornire");

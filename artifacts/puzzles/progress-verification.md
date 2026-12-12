@@ -26,3 +26,15 @@ Rulările observă componentele JVM, probele Web cu date controlate și motorul 
 [Arhiva dovezilor](progress-receipts.zip) · [Verificarea problemelor](../../docs/testing/engine/puzzles/verification.md#progresul-problemelor) · [Execuția testelor](../../docs/testing/execution/README.md#pe-scurt)
 
 **SHA-256** `90e36f792490a30008fa178fd003fe117338fd295fc624d4ac5336f9d841bd6c`
+
+## Observații istorice pe Android
+
+Ghidul inițial consemnează instalarea APK-ului 0.10.0 peste 0.9.0 pe API 28. Fiecare observație privește instalarea și catalogul de atunci. [Notele originale de upgrade (EN)](https://github.com/crististefanita/chess/blob/bf9eb9067d2aeb36640845c4e59920d4057df634/docs/testing/android/progress-upgrade.md#historical-upgrade-notes)
+
+| Verificare | Observație din ghidul inițial |
+| --- | --- |
+| ID-ul problemei și rangul în catalog | `mate-008` s-a redeschis la `23/500`, cu două rezolvări și 20 de puncte. În catalogul vechi era a treia. |
+| Progresul și apărarea în așteptare | Profilul a păstrat 105 ID-uri rezolvate, 1.072 de puncte, seria de trei, încercarea asistată și mutarea finală. La deschiderea capitolului Mat în 3 s-a jucat apărarea restantă, iar **Următoarea** a rămas blocată până la mat. |
+| Capitol completat | Mat în 1 s-a deschis la `500/500` cu `102/500` rezolvate. **Următoarea** era dezactivată, iar **Precedentă** a deschis `499/500`. |
+
+[Protocolul curent de upgrade semnat](../../docs/testing/android/progress-upgrade.md#proba-de-upgrade-semnat)

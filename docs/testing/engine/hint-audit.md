@@ -129,7 +129,16 @@ ale partidelor nu devin etichete automate de învățare, iar interdicțiile FEN
 runtime nu pot înlocui căutarea.
 [Contracte de transfer înghețate](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintTransferRegressionTest.java)
 
-Cele trei probe italiene inițiale au fost respinse. Corecția ulterioară păstrează dovezile brute H4 și demovează numai oferta materială susținută de credit, dar infirmată de acele dovezi. La S5 recomandă `…Qg6` și nu mai oferă `…Bxf2+` sau `…Nge7` ca echivalente. Dintre 44 de cereri pereche, numai acel lider se schimbă; patru istorice noi își păstrează liderii. Schimbul echilibrat sicilian și sacrificiul Traxler `…Bxf2+` rămân valide. Comparațiile diagnostice rămân distincte de sugestiile publice, iar scorurile de revenire exclud creditul istoric. Ordinea de preferință poate include dovezi de la orizonturi anterioare și nu promite sortare numerică după scorurile brute. [Regresii și contraexemple](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
+<details>
+<summary><strong>Controale de regresie — creditul material și ordinea recomandărilor</strong></summary>
+
+- Verifică istoricul exact din Italiană, unde dovezile brute de la o adâncime anterioară infirmă oferta cu nebunul. Cazul Traxler păstrează oferta în poziția în care este corectă.
+- Compară recomandările afișate cu mutările analizate în diagnostic. Păstrează captura susținută de dovezi și verifică scorurile de revenire după excluderea creditului istoric.
+- Dovezile de la o adâncime anterioară pot influența ordinea recomandărilor. Scorul afișat aparține evaluării raportate.
+
+[Cazuri de regresie și contraexemple](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
+
+</details>
 
 Hard nativ și indiciul rămân API-uri distincte. [Auditul fiecărei mutări și Elo](hard-audit.md) măsoară separat partidele reale.
 
