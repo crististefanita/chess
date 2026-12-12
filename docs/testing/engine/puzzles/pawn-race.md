@@ -1,71 +1,53 @@
 # Verifying a pawn race
 
-[Tactical curriculum](../../../board/quest-curation.md) · [Source and teacher evidence](#source-and-teacher-evidence)
+## Overview
+
+In this lesson both sides promote. Play through the queen ending until Black has gained material that White cannot recover on the next move.
+
+[Tactical curriculum](../../../board/quest-curation.md) · [Retained evidence](../../../../artifacts/puzzles/pawn-race-verification.md)
 
 ## Corrected behavior
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    A["Original lesson"] -->|extends| B
-    B["Reviewed extension"] -->|audits| C
-    C["H17/H19 replay"] -->|confirms| D
-    D["Final Syzygy result"] -->|protects| E["Upgrade checks"]
+    accTitle: Finish the pawn race after both promotions
+    accDescr: Start with the original Lichess line, play through both promotions and earn the solve when the material gain survives the next legal reply.
+    Lesson["Source"] -->|play| Queens["Both promote"]
+    Queens -->|gain holds| Solved["Solve"]
 ```
 
 <details>
-<summary><strong>Legend — Curation evidence</strong></summary>
+<summary><strong>Legend — when the lesson awards the solve</strong></summary>
 
-- The original prefix, ID and key stay with the lesson.
-- Stockfish grades the authored extension step by step.
-- The exact Syzygy result covers the final six-piece position.
+- `training-060` keeps its starting position, `Kxf2` key, difficulty slot and saved rewards. The lesson begins with the original Lichess line. Chess Lab authors and verifies the continuation.
+- The first promotion changes the material temporarily. The lesson continues for both queens and awards the solve at `…Kg3`, when Black's two-pawn material gain survives every immediate legal White reply and the position is still playable.
+- Each correct move before the finish schedules the defense and keeps **Next** locked. The explanation follows the actual moves and material through to the finish.
 
 </details>
 
 <details>
-<summary><strong>References — code and checks</strong></summary>
+<summary><strong>References — lesson and checks</strong></summary>
 
 - [Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060PayoffTest.java)
 - [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060TablebaseTest.java)
 
 </details>
 
-`training-060` keeps its ID, original source FEN, `Kxf2` key, difficulty slot and saved awards. The former three-ply payoff ended with greedy `Kxg2`, which loses according to the retained unrestricted Stockfish H17/H19 comparisons. The correction uses the original seven-ply Lichess solution, `Kxf2 b5 e4 b6 e3 b7 e2`, followed by a separately reviewed twenty-ply extension. That extension is Chess Lab curation; it is not attributed to Lichess.
-
-Both queens promote before the lesson finishes. White's promotion temporarily reverses the visible material count; Black's promotion restores only a one-pawn surplus. The playable lesson therefore continues through the queen ending to `...Kg3`, where Black has an actual **+200 centipawn material gain**. That gain survives every immediate legal White reply, and those replies still leave a playable position. The general closed-material objective remains unchanged.
-
-The line has 27 plies / 14 solver decisions. Each correct intermediate move schedules the retained legal defense and keeps Next locked. The promotion at solver stage five cannot award an early completion. The final explanation replays the real promotions and resulting material rather than suggesting that the temporary queen alone proves the gain.
-
 ## Source and teacher evidence
 
-The [original Lichess 0470w response](https://lichess.org/api/puzzle/0470w), its full source PGN and independently replayed UCI history remain pinned in test resources. Replaying all 71 source plies reaches the unchanged catalog FEN, including its clocks. The seven original puzzle moves remain an exact prefix.
-
-The new extension was discovered with unrestricted Stockfish 19. After freezing it, an independent repeat audited **all 27 actual moves at H17 and H19**, each against free legal replies at the same horizon. All **54 comparisons** retain the free teacher WDL; **58 actual raw phases** cover the free roots plus separate forced roots when needed. Every requested horizon completed. The Black choices retain the teacher-estimated win; White's defenses retain the same estimated result as the free choice. These are completed-horizon engine estimates, not a tablebase proof or a Native Elo improvement.
-
-The portable `hard-lessons/training-060-payoff-proof.json` retains the plan, engine identity, actual histories/clocks, free/forced root roles, exact score/WDL, full PVs, raw UCI, per-phase digests and native completion. Its pin uses parsed JSON semantics so Git LF/CRLF transport preserves the evidence; altered facts remain rejected. Original raw-byte digests stay bound to the external actual receipts. The original losing-reference witness remains immutable; its historical failure is not relabelled as a current accepted answer.
+Replay the original source game through the catalog position, including its move counters. Check that the source solution is the exact prefix of the authored line. For the extension, compare each authored move with a free Stockfish search at the same completed horizon. Keep both searches and their original scores. [Source and search receipts](../../../../artifacts/puzzles/pawn-race-verification.md#source-and-search)
 
 ## Exact final-position confirmation
 
-Syzygy confirms the outcome of the six-piece endpoint across all legal defenses. DTZ describes progress toward resetting the move counter.
-
-<details>
-<summary><strong>Exact endpoint and verified continuation</strong></summary>
-
-Independent replay reaches the six-piece FEN `8/8/8/K3p3/4q2p/6k1/3Q4/8 w - - 4 50`. A separate request to the authoritative [Lichess Syzygy API](https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2FK3p3%2F4q2p%2F6k1%2F3Q4%2F8%20w%20-%20-%204%2050) returns **loss for side-to-move White**, `dtz=-8`, `precise_dtz=-8` and `dtm=-58`. All 25 legal White moves appear in the response and lead to a side-to-move Black win. The first DTZ-optimal defense is `Qc3+`. The quiet clock is four plies, leaving ample room for the next zeroing event; this is a win/loss result rather than a blessed loss.
-
-The [API contract](https://github.com/lichess-org/lila-tablebase#http-api) distinguishes DTZ from distance to mate. Its separate DTZ mainline independently replays 22 legal plies to Black checkmate, with the first zeroing at ply eight and maximum quiet clock eleven. That is a verified DTZ-selected line, not a claim of forced mate in 22 against mate-distance-optimal defense.
-
-`hard-lessons/training-060-final-syzygy.json` pins the actual response and request context by JSON meaning. [Training060TablebaseTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060TablebaseTest.java) adds two offline components for the complete FEN/clocks, legal reply inventory, exact category and DTZ, LF/CRLF transport and changed-FEN/category/distance negatives. This confirms only the final six-piece position; the earlier high-material race and its free replies retain their distinct H17/H19 teacher scope. No initial-position tablebase proof or Native Elo gain is inferred.
-
-</details>
+A tablebase gives the exact result for the final six-piece position and its legal replies. The earlier moves use the teacher comparison. [Final-position receipt](../../../../artifacts/puzzles/pawn-race-verification.md#final-position)
 
 ## Component and upgrade contracts
 
-[Training060PayoffTest](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060PayoffTest.java) checks:
+| Verify | Expected observation |
+| --- | --- |
+| Solve, interrupt and reopen | The pending defense resumes from the exact board. Both promotions stay in the explanation. The reward is granted at the finish. |
+| Restore existing progress | The solved ID and original award persist. An obsolete finish reopens safely from a supported position. |
+| Admit the evidence | A changed position, missing search horizon or inconsistent reply is rejected. Equivalent LF and CRLF preserve the same JSON facts. |
 
-- Stable ID/FEN/key/order and the authentic seven-ply prefix before the labelled extension.
-- A legal hint at every solver stage, pending-defense restart and exact next-board alignment.
-- Both promotions, no premature solve, the final +200 board and every immediate legal defense.
-- Rejection of the former `Kxg2` finish, foreign runs, substituted positions/clocks/moves, missing horizons and invented WDL; equivalent LF/CRLF JSON remains portable.
-- Existing solved IDs, the original award exactly once, the unsolved first-stage prefix and safe fallback from an obsolete saved finish.
-
-The full material-catalog tests continue to audit all published payoff lines with the existing +200 threshold. They also retain the independent short-horizon key proofs. No opponent search, coaching provider, global objective, scoring or collection size changes as part of this curation.
+[Payoff and persistence tests](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060PayoffTest.java) · [Signed Android upgrade](../../android/progress-upgrade.md#signed-upgrade-probe)

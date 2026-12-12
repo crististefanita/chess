@@ -237,24 +237,29 @@ Run the [active-game probe](games.md#local-match-and-fresh-analysis) and the [ar
 
 ## Review the evidence with LangGraph
 
-The pilot consumes the verified Java review input for the exact JVM plan and its original Surefire XML. Browser and Android receipts enter qualification through their platform publishers. ReleaseGate applies admission.
+Use LangGraph to check that the original JVM results belong to the reviewed change. Actions starts from a source diff. The release pilot also binds the build receipt. Browser and Android publishers supply their own observations to ReleaseGate.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"sequence":{"actorMargin":32,"width":104,"messageMargin":24,"diagramMarginX":8,"diagramMarginY":8}}}%%
+sequenceDiagram
     accTitle: Follow the LangGraph review from Java input to checkpoint
-    accDescr: Java reads the plan, diff and XML. LangGraph verifies resume identity, compares the plan in order and resolves the receipt status.
-    Input["Java review input"] -->|review evidence| Resume["Verify resume"]
-    Resume -->|identity valid| Select["Compare selection"]
-    Resume -->|identity changed| Abort["Abort review"]
-    Select -->|ordered verdict| Receipts["Reconcile receipts"]
-    Receipts -->|write result| Output["New checkpoint"]
+    accDescr: LangGraph checks identity before comparing the plan and the original XML. A mismatched identity stops the review.
+    participant Input as Review
+    participant Graph as LangGraph
+    Input->>Graph: Start or resume
+    alt Valid identity
+        Graph->>Graph: Compare plan and XML
+        Graph-->>Input: New checkpoint
+    else Changed identity
+        Graph-->>Input: Stop with error
+    end
 ```
 
 <details>
 <summary><strong>Legend — identity, order and receipt pins</strong></summary>
 
-- `verifyResume` accepts a new observation or verifies a prior matching checkpoint against commit, review base, run ID and plan and build digests. A resume failure aborts before writing a new checkpoint.
+- **Inputs.** Actions compares the source and its review base. The release pilot adds the build receipt digest. [Actions workflow and evidence](../release-tools/README.md#rag-in-actions)
+- **Resume.** `verifyResume` checks the same review scope, commit, base, run ID and plan digest. For a release review it also checks the build receipt digest. A changed identity stops the review before a checkpoint is written.
 - `compareSelection` compares the lists in order. `reconcileReceipts` runs for either comparison result and applies the first matching row below. A pinned XML must retain its admitted hash. A received original is pinned, and an unchanged pin is revalidated.
 - Each result is written to a new file outside the checkout with mode `ADVISORY_ONLY`. Existing checkpoint bytes are preserved. The CLI reports a distinct exit code for a negative review result and for an execution error.
 
@@ -272,5 +277,6 @@ flowchart LR
 | The diff selection and exact plan differ, including their order. | `DIFFERENT` |
 | An unexpected or invalid receipt exists, or an admitted XML changed or disappeared. | `RECEIPTS_INVALID` |
 | A reviewed path still requires manual review. | `NEEDS_REVIEW` |
+| The source review selected zero direct JVM classes. | `NO_JVM_CHECKS` |
 | A planned receipt has yet to arrive. | `PENDING` |
 | Every planned receipt matches and the preceding conditions are absent. | `RECEIPTS_MATCHED` |

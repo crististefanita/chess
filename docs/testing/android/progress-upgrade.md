@@ -89,15 +89,4 @@ sequenceDiagram
 
 ## Historical upgrade notes
 
-<details>
-<summary><strong>0.9.0 to 0.10.0 evidence described by the original guide</strong></summary>
-
-- On the upgrade from 0.9.0 to 0.10.0, `mate-008` reopened at `23/500`, with two solves and 20 points. It was ranked third in the old catalog.
-- The Android phase for a restart on the same version checks rank 3 for the data prepared in that version. An upgrade probe verifies the stored ID and its rank in the new YAML.
-
-On API 28, a test profile saved by 0.9.0 kept 105 solved IDs, 1,072 points, the three-solve streak, the assisted attempt, and the saved final move after upgrading. On first opening, Mate in 3 played the second pending defense and kept **Next** disabled until mate.
-
-- Also verify a previously completed mate chapter. `mate-129`, `mate2-024nn`, and `mate3-02YEp` remain last in their chapters, and every new position in these chapters appears before them.
-- In the published 0.10.0 APK, Mate in 1 displayed `500/500` with `102/500` solved and **Next** disabled. **Previous** opened the puzzle at `499/500`.
-
-</details>
+[Historical Android observations](../../../artifacts/puzzles/progress-verification.md#historical-android-observations) record the old install-over. Use the signed upgrade probe above to qualify a current pair of APKs.

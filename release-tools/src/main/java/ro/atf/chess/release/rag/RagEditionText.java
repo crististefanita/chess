@@ -127,6 +127,12 @@ final class RagEditionText {
             case TACTIC_REWARDS -> new Wording(
                     "## Tactics and scoring",
                     "{} and {}");
+            case PAWN_RACE_EVIDENCE -> new Wording(
+                    "## Corrected behavior",
+                    "{} verifies the authored payoff and {} verifies the final position");
+            case HINT_AUDIT -> new Wording(
+                    "## Independent quality checks",
+                    "{} verifies the retained session and {} protects the recommendation");
             case PUZZLE_PROGRESS -> new Wording(
                     "## Puzzle progress",
                     "{}, {} and {} after restart");

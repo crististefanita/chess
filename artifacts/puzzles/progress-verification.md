@@ -26,3 +26,15 @@ These runs observe the JVM components, controlled Web fixtures and the compiled 
 [Receipt archive](progress-receipts.zip) · [Puzzle verification](../../docs/testing/engine/puzzles/verification.md#puzzle-progress) · [Test execution](../../docs/testing/execution/README.md#overview)
 
 **SHA-256** `90e36f792490a30008fa178fd003fe117338fd295fc624d4ac5336f9d841bd6c`
+
+## Historical Android observations
+
+The original guide records an install-over from APK 0.9.0 to 0.10.0 on API 28. Each observation applies to that installation and catalog. [Original upgrade notes](https://github.com/crististefanita/chess/blob/bf9eb9067d2aeb36640845c4e59920d4057df634/docs/testing/android/progress-upgrade.md#historical-upgrade-notes)
+
+| Check | Observation in the original guide |
+| --- | --- |
+| Puzzle ID and catalog rank | `mate-008` reopened at `23/500` with two solves and 20 points. It was third in the old catalog. |
+| Progress and pending defense | The saved profile retained 105 solved IDs, 1,072 points, a three-solve streak, the assisted attempt and the final move. The pending defense played on opening Mate in 3 and **Next** stayed locked until mate. |
+| Completed chapter | Mate in 1 opened at `500/500` with `102/500` solved. **Next** was disabled and **Previous** opened `499/500`. |
+
+[Current signed upgrade protocol](../../docs/testing/android/progress-upgrade.md#signed-upgrade-probe)

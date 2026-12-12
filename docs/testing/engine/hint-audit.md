@@ -128,7 +128,16 @@ cases are no longer an untouched transfer set. Raw game outcomes do not become
 automatic learning labels, and runtime FEN bans cannot stand in for search.
 [Frozen transfer contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintTransferRegressionTest.java)
 
-The three initial Italian probes were rejected. The subsequent correction retains raw H4 evidence and demotes only a credit-backed material offer contradicted by that evidence. S5 recommends `…Qg6` and no longer offers `…Bxf2+` or `…Nge7` as equivalent. Among 44 matched requests, only that leader changes; four new histories keep their leaders. The balanced Sicilian exchange and Traxler `…Bxf2+` sacrifice remain valid. Diagnostic comparisons stay distinct from public suggestions, and fallback scores exclude historical credit. Preference order may include earlier-horizon support and does not promise numeric sorting by those raw scores. [Regressions and counterexamples](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
+<details>
+<summary><strong>Regression controls — material credit and recommendation order</strong></summary>
+
+- Check the exact Italian history where raw earlier-depth evidence contradicts the bishop offer. The paired Traxler case protects the offer in its sound context.
+- Compare the public recommendations with the diagnostic roots. Preserve the supported capture and check fallback scores against the original evidence with historical credit excluded.
+- Earlier-depth support can affect recommendation order. The displayed score belongs to the reported evaluation.
+
+[Regression cases and counterexamples](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java)
+
+</details>
 
 Native Hard and the hint remain distinct APIs. [Per-move game audit and Elo](hard-audit.md) measure actual games separately.
 
