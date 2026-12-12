@@ -105,17 +105,27 @@ Catalogul trimite la `reports/README.md` al fiecărei ediții. Păstrează câte
 2. Rulează verificarea offline a dosarului pe ambele ramuri. Verifică acoperirea indexului, linkurile și fișierele HTML duplicate, amprentele arhivelor și CRC-urile. Reconciliază fiecare caz JVM cu XML-ul Surefire original și reia toate cele trei faze Android Game Review, inclusiv restartul, în raport cu rularea calificată și totalul publicat de aserțiuni. [Verificări executabile](../../atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java)
 3. Verifică paritatea commiturilor EN/RO. Pentru reluarea livrării folosește `local-delivery` cu APK-ul arhivat exact. Verificarea dosarului citește cele două ediții calificate din catalog și folosește checkout-ul Git și classpath-ul release-tools.
 
+<details>
+<summary><strong>Verifică dosarul de release din Git</strong></summary>
+
 ```powershell
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier release
 ```
+
+</details>
 
 RAG selectează `ReleaseDossierTest` pentru schimbări în `reports/` al unei ediții. Auditul dosarului este independent de promovarea APK-ului.
 
 Pentru reluarea dovezilor native, obține APK-ul exact, extrage arhivele originale de componente și Android și indică directoarele suitei și analizei partidei, alături de rapoartele Extent originale. Citește versiunea și commitul producător din recepția de calificare a ediției. [Catalogul edițiilor](../../release/README.md)
 
+<details>
+<summary><strong>Verifică dovezile originale de componentă și native</strong></summary>
+
 ```powershell
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate verify-evidence $version $producer $apk $componentXml $componentExtent $gameReviewReceipts $gameReviewExtent
 ```
+
+</details>
 
 `VERIFIED_EVIDENCE_ONLY` confirmă reconcilierea offline a observațiilor originale.
 
