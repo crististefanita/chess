@@ -30,7 +30,7 @@ flowchart LR
 
 - **Scop.** Urmărim o partidă scurtă decizie cu decizie, păstrăm fiecare indiciu oferit și replicile adverse și comparăm bugetele din poziții identice. Colecția este diagnostică, fără estimare Elo.
 - **Responsabilitate.** `HintAuditPolicy` și `HintAuditSession` din teste consumă motorul real printr-un singur apel plafonat pentru fiecare decizie. Nu antrenează și nu configurează adversarul live.
-- **Verificări.** `HintAuditSessionTest` acoperă integritatea recepțiilor cu mock-uri. Metoda sa cu etichetă separată de benchmark creează colecția reală și raportul Extent auditabil. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracte](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java)
+- **Verificări.** `HintCreditRegressionTest` protejează recomandările în CI prin RAG. `HintAuditSessionTest` verifică integritatea dovezilor cu simulări și oferă o metodă de colectare la cerere cu motorul real. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracte](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java)
 
 ## Rularea unei colecții reale
 

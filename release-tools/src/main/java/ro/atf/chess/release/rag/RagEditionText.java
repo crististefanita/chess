@@ -132,7 +132,7 @@ final class RagEditionText {
                     "{} verifică finalul lecției, iar {} verifică poziția finală");
             case HINT_AUDIT -> new Wording(
                     "## Verificarea independentă a calității",
-                    "{} verifică sesiunea păstrată, iar {} protejează recomandarea");
+                    "recomandarea în CI cu {}. Rulează separat {} pentru a colecta dovezi de la motorul real");
             case PUZZLE_PROGRESS -> new Wording(
                     "## Progresul problemelor",
                     "{}, {} și {} după repornire");
