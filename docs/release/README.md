@@ -185,6 +185,8 @@ Folosiți un director extern existent și mediul de rulare al porților cu versi
 
 ## Documentație bilingvă
 
+**Chess documentation editions** verifică perechea publicată EN/RO după push și la cerere. Arhiva Actions consemnează cele două commituri verificate și verdictul porții. [Workflow Actions](../../.github/workflows/chess-documentation-editions.yml)
+
 Revizuiți împreună edițiile în engleză și română. Traduceți titlurile, rezumatele, linkurile și legendele diagramelor. Păstrați exact identificatorii, comenzile, SAN, formulările citate și octeții originali ai rapoartelor și recepțiilor.
 
 - În README-ul principal folosiți **Game** și **Published Release** în EN, respectiv **Jocul** și **Ediția publicată** în RO. Puneți întâi APK-ul și apoi linkul de joc în browser în secțiunea de joc. Puneți notele GitHub sub arhitectură.

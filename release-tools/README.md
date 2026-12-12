@@ -89,6 +89,7 @@ flowchart LR
 - **Plan.** Pentru un pull request, comparația folosește revizia de integrare și baza lui. Pentru un push, folosește revizia anterioară. O rulare manuală fără bază folosește primul părinte.
 - **Dovezi.** LangGraph pornește înaintea testelor și reia revizia folosind planul exact și XML-urile originale Surefire. Arhiva include citările, planul, logurile și ambele checkpointuri.
 - **Rezultat.** `RECEIPTS_MATCHED` confirmă toate clasele JVM selectate. `NO_JVM_CHECKS` arată că diferențele Git nu au selectat clase JVM. `NEEDS_REVIEW` păstrează la vedere căile fără ghid asociat. Jobul eșuează la un test picat sau la o dovadă planificată lipsă ori invalidă.
+- **Pilot de reutilizare.** Când planul selectează `DocumentationGovernanceTest`, o a doua citire verifică raportul original după commit, selectorul complet, identitatea rulării și amprenta fișierului. Rezultatul este în `governance-reuse.yaml`. Suita de guvernanță își verifică în continuare selecția proprie.
 - **Ediție.** Revizia de cod afișează probele de platformă și celelalte verificări cu execuție separată. Ediția urmează în continuare procedura de calificare.
 
 </details>

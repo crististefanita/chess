@@ -163,6 +163,12 @@ final class RagEditionText {
             case WEB_OPENINGS -> new Wording(
                     "## Dovezi pentru fluxul deschiderilor",
                     "{}");
+            case WEB_ANALYSIS -> new Wording(
+                    "### Studiu Web",
+                    "{} pentru adaptorul JVM și {} pentru motorul Web compilat");
+            case MATCH_COVERAGE -> new Wording(
+                    "## Acoperirea persistenței",
+                    "{} verifică profilul, iar {} măsoară lotul JVM selectat");
             case TEST_CHANGE_REVIEW -> new Wording(
                     "## Schimbarea testelor față de o bază Git",
                     "{} cu baza Git explicită și {}");

@@ -108,6 +108,11 @@ try {
     if ($unverified.Count -ne 0 -or $review.status -cnotin @('RECEIPTS_MATCHED', 'NO_JVM_CHECKS', 'NEEDS_REVIEW')) {
         throw 'LangGraph did not verify all planned receipts.'
     }
+    if ($review.governanceReusePilot) {
+        & java -cp $classpath ro.atf.chess.release.rag.ReleaseRag --ci-reuse $checkout $plan $receipts $finish > (Join-Path $proof 'governance-reuse.yaml') 2> (Join-Path $proof 'governance-reuse-error.log')
+        Assert-Exit $LASTEXITCODE 'Governance receipt reuse pilot'
+        $record.governanceReuse = $review.governanceReusePilot
+    }
 } finally {
     if ($record) {
         $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $proof 'execution.json') -Encoding utf8
@@ -122,6 +127,7 @@ try {
                 ('- Unmapped paths — ' + @($review.needsReview | Where-Object { $_ }).Count),
                 ('- Separate checks — ' + @($review.separateChecks | Where-Object { $_ }).Count),
                 ('- Platform checks — ' + @($review.requiredUi | Where-Object { $_ }).Count),
+                ('- Governance reuse pilot — ' + ($record.governanceReuse ?? 'not selected')),
                 '',
                 'The run artifact contains the citations, exact plan, native reports and both checkpoints. Release qualification has its own gate.'
             ) | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8

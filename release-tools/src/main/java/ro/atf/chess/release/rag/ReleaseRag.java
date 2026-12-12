@@ -123,6 +123,13 @@ public final class ReleaseRag {
             output.flush();
             return;
         }
+        if (mode.equals("--ci-reuse")) {
+            if (args.length != 5) throw new IllegalArgumentException(
+                    "ReleaseRag --ci-reuse <source-root> <plan> <receipt-directory> <final-checkpoint>");
+            output.print(new Yaml().dump(RagCiReview.reuse(sourceRoot(args[1]), Path.of(args[2]), Path.of(args[3]), Path.of(args[4]))));
+            output.flush();
+            return;
+        }
         if (mode.equals("--pilot")) {
             if (args.length != 7) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
                     + "ReleaseRag --pilot <source-root> <build-receipt> <review-base> <run-id> <plan> <receipt-directory>");

@@ -65,6 +65,8 @@ Folosiți o cale de raport nouă. Rularea subsetului și a suitei primare însea
 
 ## Acoperirea persistenței
 
+**Chess persistence coverage** rulează profilul când se schimbă persistența, testele selectate sau intrările profilului. Arhiva Actions păstrează rezultatele originale, contoarele JaCoCo pe metode și amprenta clasei. [Workflow Actions](../.github/workflows/chess-persistence-coverage.yml)
+
 Rulați dintr-un snapshot extern al sursei, cu JDK 21 și un `$workRoot` extern deja creat. Alegeți o cale Extent nouă pentru fiecare execuție.
 
 <details>

@@ -13,6 +13,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import org.yaml.snakeyaml.Yaml;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -234,6 +236,27 @@ class RagPlanPreparationTest {
         check.same("An empty comparison leaves both test and evidence lists empty", List.of(),
                 planned.checks().suites());
         check.same("The review observes zero receipts", java.util.Map.of(), review.get("receipts"));
+    }
+
+    @Test void ciGovernancePilotReusesTheOriginalAndRejectsAnotherSelector(Checks check) throws IOException {
+        Path plan = evidence.resolve("ci-plan.yaml");
+        Path checkpoint = evidence.resolve("langgraph-final.json");
+        RagCiReview.prepare(checkout, base, RUN, plan);
+        writeReceipts(plan, SUITES, RUN);
+        var review = RagCiReview.review(checkout, plan, evidence);
+        String suite = SUITES.get(1);
+        String original = ReleaseEvidence.digest(receipt(suite));
+        var state = Map.of("evidenceScope", "CI_SOURCE", "selection", "MATCH", "status", "NEEDS_REVIEW",
+                "identity", review.get("identity"), "planChecks", SUITES, "pins", Map.of(suite, original));
+        write(checkpoint, new Yaml().dump(state));
+        var reused = RagCiReview.reuse(checkout, plan, evidence, checkpoint);
+        check.same("The second reader accepts the exact original for one class", Map.of("sha256", original, "cases", 1),
+                reused.get("receipt"));
+        check.same("The evidence keeps the complete original selector", String.join(",", SUITES), reused.get("selector"));
+        Files.writeString(receipt(suite), Files.readString(receipt(suite)).replace(
+                "value=\"" + String.join(",", SUITES) + "\"", "value=\"ChessGovernanceSuite\""));
+        rejected(check, "The same class from the governance suite has a different execution selector",
+                "requires valid original XML", () -> RagCiReview.reuse(checkout, plan, evidence, checkpoint));
     }
 
     private void writeReceipts(Path plan, List<String> suites, String run) throws IOException {
