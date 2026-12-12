@@ -105,17 +105,27 @@ The catalog links each edition's `reports/README.md`. Keep one direct link per e
 2. Run the offline dossier check on both branches. It verifies index coverage, duplicate links and HTML, ZIP fingerprints and CRCs. It reconciles each JVM case with the original Surefire XML and replays all three Android Game Review phases, including restart, against the qualified run and the published assertion total. [Executable checks](../../atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java)
 3. Check committed EN/RO parity. Use `local-delivery` with the exact archived APK for delivery replay. The dossier check reads the two qualified editions in the catalog and needs only the Git checkout and the release-tools classpath.
 
+<details>
+<summary><strong>Verify the committed release dossier</strong></summary>
+
 ```powershell
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier release
 ```
+
+</details>
 
 RAG selects `ReleaseDossierTest` for changes under a versioned `reports/`. The report audit remains independent of APK promotion.
 
 For native replay, obtain the exact APK, unpack the original component and native archives, and pass their suite and Game Review directories with the original Extent files. Find the version and producer commit in the edition's qualification receipt. [Release catalog](../../release/README.md)
 
+<details>
+<summary><strong>Verify the original component and native evidence</strong></summary>
+
 ```powershell
 java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate verify-evidence $version $producer $apk $componentXml $componentExtent $gameReviewReceipts $gameReviewExtent
 ```
+
+</details>
 
 `VERIFIED_EVIDENCE_ONLY` means the original observations were reconciled offline.
 
