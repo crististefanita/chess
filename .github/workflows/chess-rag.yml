@@ -1,0 +1,61 @@
+name: Chess RAG review
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+  push:
+    branches: [main, main_RO]
+  workflow_dispatch:
+    inputs:
+      review_base:
+        description: Full ancestor SHA (defaults to the first parent)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chess-rag-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: RAG source review
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Plan, execute and reconcile the review
+        shell: pwsh
+        env:
+          RAG_REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before || inputs.review_base }}
+        run: |
+          $cache = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.m2/repository'
+          $cacheArguments = @{}
+          if (Test-Path -LiteralPath $cache -PathType Container) {
+              $cacheArguments.CacheRepository = $cache
+          }
+          ./release-tools/scripts/Invoke-ChessRagCi.ps1 -SourceCommit $env:GITHUB_SHA -ReviewBase $env:RAG_REVIEW_BASE `
+              -WorkRoot (Join-Path $env:RUNNER_TEMP "chess-rag-$env:GITHUB_RUN_ATTEMPT") @cacheArguments
+      - name: Retain the review and original receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chess-rag-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/chess-rag-${{ github.run_attempt }}/artifacts/
+          if-no-files-found: error

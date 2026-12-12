@@ -105,6 +105,24 @@ public final class ReleaseRag {
 
     static void print(String[] args, PrintWriter output) throws IOException {
         String mode = args.length == 0 ? "" : args[0];
+        if (mode.equals("--ci-plan")) {
+            if (args.length != 5) throw new IllegalArgumentException(
+                    "ReleaseRag --ci-plan <source-root> <review-base> <run-id> <plan>");
+            Path root = sourceRoot(args[1]);
+            var planned = RagCiReview.prepare(root, args[2], args[3], Path.of(args[4]));
+            printInventory(root, planned.source().selection().inventory(), output);
+            output.println("JVM_SELECTOR | " + String.join(",", planned.checks().suites()));
+            planned.checks().separateChecks().forEach(check -> output.println("SEPARATE_CHECK | " + check));
+            output.println("OTHER_GUIDANCE | NOT_OBSERVED");
+            return;
+        }
+        if (mode.equals("--ci-review")) {
+            if (args.length != 4) throw new IllegalArgumentException(
+                    "ReleaseRag --ci-review <source-root> <plan> <receipt-directory>");
+            output.print(new Yaml().dump(RagCiReview.review(sourceRoot(args[1]), Path.of(args[2]), Path.of(args[3]))));
+            output.flush();
+            return;
+        }
         if (mode.equals("--pilot")) {
             if (args.length != 7) throw new IllegalArgumentException(RagEditionText.REQUIRE_ARGS
                     + "ReleaseRag --pilot <source-root> <build-receipt> <review-base> <run-id> <plan> <receipt-directory>");

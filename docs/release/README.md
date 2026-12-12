@@ -314,6 +314,10 @@ java -cp $releaseClasspath ro.atf.chess.release.rag.ReleaseRag $scratch @paths
 
 </details>
 
+### RAG in Actions
+
+Pull requests and pushes to either edition run an advisory review of the Git diff. Open **Chess RAG review** to see verified JVM evidence, unmapped paths and checks that need separate evidence. [Workflow and artifacts](../../release-tools/README.md#rag-in-actions)
+
 ### LangGraph pilot
 
 LangGraph compares the planned JVM checks with the original test result files. It writes a progress file, called a checkpoint, so the review can continue when more results arrive. Keep that file in an external work directory. [Inputs and commands](../../release-tools/README.md#langgraph-pilot)

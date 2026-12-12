@@ -69,6 +69,38 @@ The protected identity lives in the module. The initializer rejects partial reco
 
 Hard routes cite the active priority and paired Elo protocol before general board guidance. An unresolved path yields `NEEDS_REVIEW`. A missing owner or heading in a known route fails. `HardRagGovernanceTest` and `FeedbackLifecycleTest` verify the rules. [Hard feedback](../docs/feedback/hard.md) · [Hard comparison protocol](../docs/testing/hard-ab-elo.md) · [Documentation lifecycle](../docs/testing/documentation-lifecycle.md)
 
+## RAG in Actions
+
+**Chess RAG review** runs for pull requests and pushes to either edition. **Run workflow** also accepts a full ancestor SHA for a wider review. The job summary shows the result for the exact revision.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From the Git diff to the RAG review artifact
+    accDescr: Actions plans the checks from the diff, runs eligible JVM classes and uses LangGraph to verify original receipts and list gaps.
+    Diff["Git diff"] -->|plan| Tests["Selected JVM checks"]
+    Tests -->|Surefire XML| Graph["LangGraph"]
+    Graph -->|retain| Evidence["Review artifact"]
+```
+
+<details>
+<summary><strong>Legend — read the Actions result</strong></summary>
+
+- **Plan.** A pull request uses its merge revision and base. A push compares against its previous revision. A manual run without a base uses the first parent.
+- **Evidence.** LangGraph starts before the tests and resumes against the exact plan and original Surefire XML. The artifact includes citations, plan, logs and both checkpoints.
+- **Result.** `RECEIPTS_MATCHED` confirms all selected JVM classes. `NO_JVM_CHECKS` means the diff selected none. `NEEDS_REVIEW` keeps unmapped paths visible. A failed test or invalid or missing planned evidence fails the job.
+- **Release.** The source review lists platform checks and other separately executed checks. An edition still follows the release qualification flow.
+
+</details>
+
+<details>
+<summary><strong>References — workflow and verifier</strong></summary>
+
+- [Actions workflow](../.github/workflows/chess-rag.yml) · [Runner](scripts/Invoke-ChessRagCi.ps1) · [Source plan verifier](src/main/java/ro/atf/chess/release/rag/RagCiReview.java)
+- [Release qualification](../docs/release/README.md#qualification-and-publication)
+
+</details>
+
 ## Advisory evidence
 
 Use an existing build receipt, the full reviewed ancestor in `$base` and a clean candidate checkout in `$checkout`. Run the example from that checkout root with a fresh external `$workRoot` and an empty external `$receipts` directory.
