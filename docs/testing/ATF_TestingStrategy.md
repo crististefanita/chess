@@ -6,7 +6,7 @@
 
 Choose the smallest check that can observe the behavior at risk. Add a platform probe when packaging, rendering or lifecycle is part of the contract. [Testing guide](../../atf-tests/ATF_TestingGuide.md) · [Testing index and executable selections](README.md).
 
-Keep dates, results and interpretations of individual executions in the release artifacts for the build they describe. The strategy records the expected behavior and how to verify it. [Release catalog](../../release/README.md) · [LangGraph evidence review](../release/README.md#langgraph-pilot)
+Keep dates and figures with the original execution. Publish evidence for a reference result, an active regression or an accepted change. [Evidence lifecycle](documentation-lifecycle.md#evidence-storage-and-archived-paths) · [Review with LangGraph](../release/README.md#langgraph-pilot)
 
 ## From change to evidence
 
@@ -52,16 +52,19 @@ Use a fixed position, one state transition or a controlled adapter input. Reserv
 | E2E or platform sanity | Packaging, real restart, rendering and accessibility | An original receipt and the matching capture. [UI qualification](android/ui-promotion.md) |
 | Benchmark | Transfer, paired Elo and timing | Fixed budget, independent reference and measured scope. [A/B and Elo](hard-ab-elo.md) |
 
-The Android coaching component runs through Maven/JUnit, while the installed-app analysis runs through instrumentation. The Web Stockfish E2E serves the prepared bundle on loopback. Compare the [runner and evidence guide](../../atf-tests/ATF_TestingGuide.md#test-matrix) before choosing a platform probe.
+- **Choose the runner.** Use Maven/JUnit for the Android recommendation component and instrumentation for review in the installed app. The Web Stockfish end-to-end check serves the prepared bundle through loopback. [Runner and evidence guide](../../atf-tests/ATF_TestingGuide.md#test-matrix)
+- **Identify what ran.** For Android, record the installed APK and device profile. For Web, record the browser and served build. Keep the original receipts and any captures required by the claim. [Published evidence](../../release/README.md#published-release)
+- **Find the actual assertions.** The feature guides own the method and Extent assertion labels. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
-For native E2E, identify the installed APK and device profile. For Web, record the browser and the served build. Keep the original receipts and only the captures needed for the claim. [Published evidence](../../release/README.md#published-release)
-
-Use the exact method and Extent assertion labels in the feature guide. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
+<details>
+<summary><strong>Game Review and saved-session examples</strong></summary>
 
 - **Game Review on JVM** · Check archive identity, bookmark fallback and recovery after a refused write. Exercise legacy import and explicit external reanalysis at the storage boundary. [Game Review coverage](../../atf-tests/README.md#game-review-bookmark-coverage)
 - **Opening the archive** · Exercise missing IDs, malformed storage keys and unreadable results. Check that viewing the list preserves the saved data and that the next completed save writes the result and recovered order together. [Finished-game recovery](../board/README.md#recovering-the-finished-game-list)
 - **Session restoration** · Verify what reopens after a restart or a refused selection. Use controlled storage and engine responses for journal ownership. Compare JaCoCo method counters with identical class bytes and test selection. [Persistence coverage](../../atf-tests/README.md#persistence-coverage)
 - **Game Review on Android** · Observe the displayed position after an app process restart. [Android qualification](android/apk-review.md#android-game-review-qualification)
+
+</details>
 
 <details>
 <summary><strong>Three examples of selecting by risk</strong></summary>

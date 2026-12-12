@@ -1,46 +1,47 @@
-# Chess Lab Documentation
+# Chess Lab documentation
 
 ## Overview
 
-Start with the guide that answers your question. Verify claims about behavior against the project's sources and tests.
+Find out how Chess Lab works, how to verify a change or how to review a published edition.
 
-| Question | Guide |
-|---|---|
-| How do the engine, app, and tests fit together? | [Chess architecture](../README.md#chess-architecture) · [Context atlas](architecture.md) · [Engine and adapters](../web/README.md#shared-engine-and-platform-adapters) · [ATF libraries](../lib/README.md) |
-| How do I keep code ownership and dependencies clear? | [Code quality contract](code-quality.md) · [Owner and test map](architecture.md#owner-and-test-map) |
-| How do I play and configure puzzles? | [Board and gameplay](board/README.md) · [Catalog](board/quest-curation.md) |
-| How are AI opponents measured and game reviews interpreted? | [AI protocol](board/ai-quality.md#checks-for-every-change) · [Game Review](board/game-review.md) · [APK review recovery](testing/android/apk-review.md) |
-| What needs checking before a change? | [Choosing a test level](testing/README.md#choosing-the-test-level) · [Extent reporting](testing/README.md#extent-reporting) |
-| How do I verify a feature on Web and APK? | [Web guide](../web/README.md) · [Parity matrix](../web/parity.md) |
-| How do I orient a release review or run its tools? | [Release process](release/README.md#qualification-and-publication) · [Release tools and LangGraph](../release-tools/README.md#langgraph-pilot) · [Published releases](../release/README.md) |
-| Which assumptions still need evidence? | [Feedback](feedback/README.md) |
+| I want to… | Start here |
+| --- | --- |
+| Understand the app | [Architecture atlas](architecture.md) |
+| Explore games and puzzles | [Board and gameplay](board/README.md) |
+| Understand a move or a review | [AI quality](board/ai-quality.md#checks-for-every-change) · [Game Review](board/game-review.md) |
+| Run a check | [Test execution](testing/execution/README.md#overview) |
+| Prepare or review an edition | [Release guide](release/README.md#qualification-and-publication) · [Published editions](../release/README.md) |
+| Find open work | [Feedback](feedback/README.md) |
 
-Ordinary Hard and puzzle-goal solvers have separate evidence: [native puzzle studies](testing/engine/puzzles/hard-puzzle-study.md).
+When behavior changes, update the guide that owns it and link the check that verifies it.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Change["Change"] -->|finds| Guide["Owner guide"]
-    Guide -->|cites| Source["Source"]
-    Source -->|selects| Check["Check"]
-    Check -->|updates| Guide
-    Check -->|opens| Gap["Feedback"]
+    accTitle: How documentation follows a change
+    accDescr: A change leads to its owner guide. The guide links a check, and an unresolved result goes to feedback.
+    Change["Change"] -->|finds| Owner["Owner guide"]
+    Owner -->|links| Check["Executable check"]
+    Check -->|opens| Gap["Open feedback"]
 ```
 
 <details>
-<summary><strong>Legend — find the owner before choosing evidence</strong></summary>
+<summary><strong>Legend — from a change to its owner</strong></summary>
 
-- This is a reading and maintenance map, not a build dependency graph.
-- The owner guide connects a claim to current code and the test layer that observes it; unresolved acceptance stays in feedback.
-- The module, architecture, testing and release links above lead to the detailed contracts.
+- The architecture and board guides explain who owns the behavior.
+- Tests support the guide's claims. An unresolved result goes to feedback with a reproducible case.
 
 </details>
 
 <details>
-<summary><strong>References — source and checks</strong></summary>
+<summary><strong>References — related guides</strong></summary>
 
-- [docs/governance](governance/README.md)
-- [documentation-lifecycle.md](testing/documentation-lifecycle.md)
+- [Chess architecture](../README.md#chess-architecture) · [Engine and adapters](../web/README.md#shared-engine-and-platform-adapters) · [ATF libraries](../lib/README.md)
+- [Code quality](code-quality.md) · [Owner and test map](architecture.md#owner-and-test-map)
+- [Puzzle catalog](board/quest-curation.md) · [Native puzzle checks](testing/engine/puzzles/hard-puzzle-study.md) · [APK review recovery](testing/android/apk-review.md)
+- [Choosing a test level](testing/README.md#choosing-the-test-level) · [Extent reporting](testing/README.md#extent-reporting) · [Web guide](../web/README.md) · [Parity matrix](../web/parity.md)
+- [Review with LangGraph](release/README.md#langgraph-pilot) · [Pilot commands](../release-tools/README.md#langgraph-pilot)
+- [Documentation governance](governance/README.md) · [Evidence lifecycle](testing/documentation-lifecycle.md)
 
 </details>
 

@@ -2,11 +2,13 @@
 
 ## Overview
 
-Use this guide to select the checks for a change and follow the evidence to publication. The release catalog identifies the available APK and its original reports. [Release catalog](../../release/README.md)
+Use this guide to decide what to check, when the edition can ship and where to find the proof. [Published editions](../../release/README.md) · [Test execution](../testing/execution/README.md#overview) · [Review with LangGraph](#langgraph-pilot)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Choose the release route
+    accDescr: A reviewed change may call for a bilingual document check, a signed APK qualification or verification of the static site.
     Diff["Reviewed change"] -->|reviews| Docs["EN/RO docs"]
     Diff -->|qualifies| Apk["Signed APK"]
     Diff -->|checks| Site["Static site"]
@@ -45,33 +47,25 @@ Enable external AI probes for the affected contract and record their inputs. For
 
 ## Qualification and Publication
 
-Read the current version from `origin/main`. Prepare and verify the candidate from that source in a clean external checkout, with a work directory under `$env:TEMP` or another external workspace. Use the synchronization checkout for the final delivery step.
-
-1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
-2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
-3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
-4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
-5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
-6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
-7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
-8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
-9. Sync the published edition to the `release/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
+Start from the published version on `origin/main`. Prepare the candidate in a clean external checkout and use a separate work directory, such as a subdirectory of `$env:TEMP`. Use the synchronization checkout for the final delivery step.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Candidate["Candidate"] -->|identifies| Preflight["Preflight"]
-    Preflight -->|precedes| Proof["APK and receipts"]
-    Proof -->|binds| Gate["ReleaseGate"]
-    Gate -->|admits| Delivery["Verified delivery"]
+    accTitle: From reviewed source to verified download
+    accDescr: Preflight fixes the source, qualification checks the signed APK, publication verifies the download, and the final check verifies the synchronized copy.
+    Source["Reviewed source"] -->|pins| Preflight["Preflight"]
+    Preflight -->|prepares| Proof["Signed APK proof"]
+    Proof -->|qualifies| Download["Verified download"]
+    Download -->|then syncs| Local["Local copy"]
 ```
 
 <details>
 <summary><strong>Legend — release evidence</strong></summary>
 
-- Preflight checks the source, the reviewed ancestor and the original governance receipts.
-- Qualification binds the signed APK to one run with component and Android evidence, plus the compact scopes required by the diff.
-- Publication checks the download and local-delivery checks the developer’s copy.
+- **Preflight** records the source, its review base and the governance results.
+- **Qualification** binds component checks, Android Game Review and any additional UI probes to the signed APK.
+- **Delivery** verifies the public download and then the copy in the synchronization checkout.
 
 </details>
 
@@ -83,10 +77,25 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Publication checklist</strong></summary>
+
+1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
+3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
+4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
+5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
+7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
+8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
+9. Sync the published edition to the `release/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
+
 - The catalog uses `currentVersion` for the published edition and keeps the current and previous comparison editions in `versions`. Stage the candidate separately.
 - Keep the tag on the qualified producer commit and check the release metadata’s `targetCommit`. Resolve the canonical asset route after the draft is published. The upload response can carry an interim route.
 - The publication gate checks the channel, actual HTTP status, complete bytes, SHA-256 and ZIP CRC. Keep report and receipt paths inside the edition and preserve generated Extent bytes in Git.
 - Send the release notes as UTF-8. Read back the body by tag, verify the evidence link and apply retention after complete download verification.
+
+</details>
 
 ## Report layout
 
@@ -307,26 +316,26 @@ java -cp $releaseClasspath ro.atf.chess.release.rag.ReleaseRag $scratch @paths
 
 ### LangGraph pilot
 
-Use the pilot to review which JVM checks ran and which receipts are available for the candidate release. Keep its progress file, called a checkpoint, in an external work directory such as a subdirectory of `$env:TEMP`. It lets a reviewer resume after more receipts arrive. [Pilot inputs and commands](../../release-tools/README.md#langgraph-pilot)
+LangGraph compares the planned JVM checks with the original test result files. It writes a progress file, called a checkpoint, so the review can continue when more results arrive. Keep that file in an external work directory. [Inputs and commands](../../release-tools/README.md#langgraph-pilot)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Review release evidence with LangGraph
-    accDescr: The pilot checks the identity for a resumed review, compares the order of JVM checks and reconciles their receipts. It saves an advisory checkpoint.
-    Java["Java review"] -->|supplies| Resume["Check identity"]
-    Prior["Prior checkpoint"] -->|on resume| Resume
+    accTitle: From planned checks to a LangGraph verdict
+    accDescr: Java supplies the plan and findings. An existing checkpoint is checked on resume. The pilot compares the order, reviews the result files and records the outcome.
+    Plan["Plan and results"] -->|supplies| Resume["Verify identity"]
+    Prior["Earlier checkpoint"] -->|on resume| Resume
     Resume -->|continues| Order["Compare order"]
-    Order -->|classifies| Receipts["Reconcile receipts"]
-    Receipts -->|writes| Result["Advisory checkpoint"]
+    Order -->|then checks| Receipts["Check result files"]
+    Receipts -->|records| Result["Save checkpoint"]
 ```
 
 <details>
-<summary><strong>Legend — identity and verdict</strong></summary>
+<summary><strong>Legend — how to read the review</strong></summary>
 
-- Java rebuilds the JVM selection from Git and reads the native receipts. Resume checks the commit, ancestor, run ID and the digests of the build receipt and plan.
-- The graph compares order and marks missing, invalid, observed or revalidated receipts. A changed or missing pinned receipt is invalid.
-- `RECEIPTS_MATCHED` is advisory. ReleaseGate owns qualification and publication, and separate platform probes keep their own evidence.
+- **Starting or resuming.** Resume requires the same source, run and plan. A previously recorded result becomes invalid if its original file is missing or changed.
+- **Reading the verdict.** `PENDING` means a planned file is still missing. `RECEIPTS_MATCHED` means the planned JVM result files were verified. The command guide explains the remaining outcomes and exit codes.
+- **Publication.** ReleaseGate decides qualification and publication. Android and Web checks supply their own evidence.
 
 </details>
 
@@ -337,6 +346,7 @@ flowchart LR
 - [pilot.mjs](../../release-tools/langgraph/pilot.mjs)
 
 </details>
+
 
 ## Separate application and instrumentation revisions
 

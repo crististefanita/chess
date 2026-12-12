@@ -2,32 +2,30 @@
 
 ## Overview
 
-The [Testing strategy](ATF_TestingStrategy.md) owns level selection, acceptance and evidence. Use this index for product journeys, suite selectors and platform procedures.
+Choose a check by the behavior you want to observe. The [testing strategy](ATF_TestingStrategy.md) explains the test levels and what counts as evidence.
 
 ### From change to evidence
 
 [From change to evidence](ATF_TestingStrategy.md#from-change-to-evidence)
 
-
-<details>
-<summary><strong>Where to go next</strong></summary>
-
-- **Choose a check** · [Test levels](#choosing-the-test-level) · [JVM suites](#jvm-suites)
-- **Observe a platform** · [Android](#android-sanity) · [Web](#web-engine-parity)
-- **Measure strength** · [Hard priorities](engine/search/hard-progress.md) · [Transfer and paired Elo](hard-ab-elo.md)
-- **Review a change** · [Git baseline](#test-changes-against-a-git-baseline) · [Documentation governance](../governance/README.md)
-- **Audit a release** · [Extent](#extent-reporting) · [Qualification](../release/README.md#qualification-and-publication) · [Published evidence](../../release/README.md#published-release)
-
-</details>
-
 ### Guide groups
 
-- [Test execution](execution/README.md#overview) · find the selector, platform probe or evidence gate.
-- [Testing guide](../../atf-tests/ATF_TestingGuide.md) · choose a runner and locate its evidence.
-- [Executable selectors by module](../../atf-tests/test-matrix.md) · scan the ✅ coverage map, then open the exact selectors.
-- [Android verification](android/README.md) owns native replay, final review and upgrade procedures.
-- [Engine verification and studies](engine/README.md) links current Hard evidence, calibration, search experiments and puzzle curation.
-- [UI qualification](android/ui-promotion.md) and [documentation lifecycle](documentation-lifecycle.md) own admission and evidence retention.
+| I want to… | Go to |
+|---|---|
+| Find the right command or platform probe | [Test execution](execution/README.md#overview) |
+| Check a feature changed by this work | [Coverage by product journey](#coverage-by-product-journey) |
+| Read a test report or review a release | [Extent reporting](#extent-reporting) · [Qualification](../release/README.md#qualification-and-publication) |
+| Measure a playing-strength change | [Engine verification](engine/README.md) · [Paired Elo](hard-ab-elo.md) |
+
+<details>
+<summary><strong>Selector and evidence guides</strong></summary>
+
+- [Testing guide](../../atf-tests/ATF_TestingGuide.md) · [Executable matrix](../../atf-tests/test-matrix.md)
+- [Android verification](android/README.md) · [UI qualification](android/ui-promotion.md)
+- [Test changes against Git](#test-changes-against-a-git-baseline) · [Documentation governance](../governance/README.md)
+- [Published evidence](../../release/README.md#published-release) · [Evidence lifecycle](documentation-lifecycle.md)
+
+</details>
 
 ## Choosing the Test Level
 
