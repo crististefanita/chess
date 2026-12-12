@@ -2,12 +2,43 @@
 
 ## Overview
 
-See [analysis sources and selectable lines](analysis-sources.md) for the Stockfish reference score, native replay estimate and three-line selector contract.
+Open **Study → Openings** to practice an annotated lesson. To explore your own position or compare continuations, use the Analysis board.
 
-- **Scope.** Practice an annotated catalog line from either side. The Analysis board can also show documented continuations for the exact position.
-- **Checks.** `OpeningCatalogTest` checks the data and legal moves, `OpeningLessonTest` checks play and resumption, and `OpeningTheoryTest` checks the theory lookup. `ChessWebOpeningStudyTest` checks the Web controls.
+[Choose a lesson](#choose-a-lesson) · [Browse lesson history](#browse-lesson-history) · [Follow a line on the Analysis board](README.md#follow-a-line-and-return)
 
-- From the main menu, open **Openings**, choose a line, and play as White or Black. The board is oriented with your pieces at the bottom. The app plays the replies from the lesson and explains the idea behind each move. A legal move from another variation leaves the lesson on the current step.
+## Choose a lesson
+
+Choose a lesson and the side you want to play. The chosen color sits at the bottom, and the app plays the replies from the lesson.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: From the opening catalog to the lesson
+    accDescr: Choose a line and play as White or Black. Play the move shown in the lesson and follow the reply on the board.
+    Openings["Openings"] -->|choose| Lesson["Choose lesson"]
+    Lesson -->|pick a side| Side["White or Black"]
+    Side -->|start| Play["Play the lesson"]
+```
+
+<details>
+<summary><strong>Legend — play the lesson</strong></summary>
+
+- The heading gives the opening and variation. The text below the board explains the move and the plan it serves.
+- Play the taught move on the board to get the catalog reply. A legal move from another variation keeps the current step. The forward arrow can play the next lesson move. If the reply is paused, use the arrow again or choose **Resume lesson**.
+- **Lesson hint** marks the piece. **Show move** adds the arrow and explains the taught move. Tap the marked destination to play it.
+
+</details>
+
+<details>
+<summary><strong>References — lesson and source</strong></summary>
+
+- [Lesson state](../../chess-core/src/main/java/ro/atf/chess/opening/study/OpeningLesson.java) · [Opening lesson tests](../../atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningLessonTest.java)
+- [Web lesson controls](../../web/src/main/web/study-openings.mjs)
+
+</details>
+
+<details>
+<summary><strong>Lessons and their plans</strong></summary>
 
 | Lesson | Position studied | Key idea |
 |---|---|---|
@@ -26,23 +57,55 @@ See [analysis sources and selectable lines](analysis-sources.md) for the Stockfi
 | Alapin Sicilian | Barmen Defense, Modern Line, B22 | White prepares d4 with c3, and Black replies early with d5. [Barmen line in Lichess](https://github.com/lichess-org/chess-openings/blob/3ba6b20d31b2e6125cb0e6a2e792f400717d9d39/b.tsv#L451) |
 | King's Indian Defense | Aronin–Taimanov Variation, E97 | Study White's broad center, Black's e5 counterattack, and the closed position after d5. [Aronin–Taimanov line in Lichess](https://github.com/lichess-org/chess-openings/blob/master/e.tsv#L358) |
 
-- The arrows above the board move one ply at a time. History shows the position and explanation for the selected move. Tap the progress indicator to jump to a played position. **Play from here** restarts the lesson from the displayed position. The system **Back** action returns from history to the current position.
+</details>
 
-- At the current position, the forward arrow plays the exact next move in the lesson. If the catalog reply is pending, tap the arrow again or use **Resume lesson**. If you move a piece on the board, the reply comes automatically. At the end, you can revisit any step or practice again.
+## Browse lesson history
+
+Use the arrows above the board or tap the progress indicator to revisit a played position. Use **Back** to return to the current lesson step. Choose **Play from here** when you want to practice again from the earlier position.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Review a played position and choose where to continue
+    accDescr: History shows an earlier position and freezes the pending reply. Back returns to the current lesson position. Play from here restarts practice from the selected position.
+    Lesson["Lesson in progress"] -->|browse| History["Played position"]
+    History -->|Back| Current["Current lesson step"]
+    History -->|play from here| Restart["Practice from here"]
+```
+
+<details>
+<summary><strong>Legend — two ways to return</strong></summary>
+
+- The history cursor shows one ply and its explanation. An earlier position pauses the pending reply and prevents live play while you browse.
+- **Back** returns to the current lesson position and preserves the moves already played. **Play from here** keeps the moves through the displayed position and lets you practice from there.
+- At the end, revisit the line with the arrows or start the lesson again.
+
+</details>
+
+<details>
+<summary><strong>References — lesson history</strong></summary>
+
+- [Opening lesson state](../../chess-core/src/main/java/ro/atf/chess/opening/study/OpeningLesson.java) · [History and replay checks](../../atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningLessonTest.java)
+
+</details>
+
+<details>
+<summary><strong>Lesson controls and calculated analysis</strong></summary>
 
 - Within the same window, the board keeps its position and size as you step through moves. The progress indicator and buttons reserve their height, and **Lesson hint**, **Resume lesson**, and **Play from here** share the same space.
 
-- **Lesson hint** highlights the piece first. **Show move** selects the piece, draws the arrow, and shows the coordinates and the idea. Tap the marked destination to play the move.
-
 - **AI analysis** evaluates the displayed position, including positions in history and at the end of the lesson. The score, bar and first recommendation appear together from one completed analysis. The monochrome lightbulb uses the AI game’s active green tint and cycles through its available continuations without starting another search. Hiding and showing AI at the same position reuses that result; changing position clears it, and a late result cannot replace the new frame. Lesson guidance keeps its own highlighted move. When the AI suggestion matches your lesson move, you can play it by tapping the destination. A different suggestion is labeled as an AI variation. [AI hint policy](ai-quality.md)
+
+</details>
 
 ## Opening flow evidence
 
-- **Openings.** A legal move from another line leaves the lesson unchanged. The authored move records the first position and enables the scripted reply.
-- **Lesson hint.** The first reveal marks the source square. **Show move** adds the destination for the authored move.
-- **Play from here.** Browsing freezes the pending reply and prevents live play. Explicit replay from history preserves the selected prefix and lets the learner play its next move again.
+Use the same lesson, color and history step when comparing the JVM and Web flows. Check the original Extent assertion rows for the affected control. [Platform qualification](../testing/android/ui-promotion.md)
 
-Select the JVM method for the affected behavior and find its exact rows under **TEST BODY → Assertions** in the original Extent report. The focused fixture uses four authored plies and checks at most three. For rendered controls and lifecycle evidence, see [platform qualification](../testing/android/ui-promotion.md).
+[Published opening and study evidence](../../artifacts/study/openings-analysis-verification.md)
+
+<details>
+<summary><strong>JUnit selectors and Extent comparisons</strong></summary>
 
 <!-- chess-pair: example -->
 ```text
@@ -65,6 +128,8 @@ Replaying from the middle preserves the selected two-move prefix
 The learner can replay Nf3 from the restored prefix
 ```
 
+</details>
+
 ## Lesson configuration
 
 - **Order and identity.** The order in `openings.yaml` sets menu order. Each lesson has a stable ID, an ECO code, an HTTPS source, and a title, a variation, and a plan in Romanian and English.
@@ -75,14 +140,24 @@ The learner can replay Nf3 from the restored prefix
 
 ## Opening theory hints on the analysis board
 
-- **Position.** On the [Analysis Board](README.md#analysis-board), hints look for lines from the exact position, including castling and en passant. After every move the app searches the entire catalog for the new position, including after a move outside the previous suggestions.
-- **Catalog lines.** The YAML lessons provide up to three lines in catalog order. The count follows availability at that position. Lines with the same first move remain distinct when they continue differently, and each retains all remaining plies and explanations.
-- **Replay.** The label below the board opens full-screen replay. Changing the line or step keeps the board and arrows fixed. Each line keeps its own step while the window remains open, and Back returns to the same position. [Game Review replay](game-review.md#review-navigation-and-recommended-lines)
-- **Fallback.** Without an applicable YAML lesson, the app uses complete continuations from the ECO index. ECO lines lack the lesson annotations. Without a documented continuation, the lightbulb returns to engine analysis.
+The lightbulb on the [Analysis board](README.md#analysis-board) looks up continuations for the exact position, including castling and en passant rights. It checks again after moves and when you return to an earlier position.
+
+| When the position has… | The lightbulb offers |
+|---|---|
+| Matching catalog lessons | Up to three annotated lines in catalog order. Lines sharing a first move keep their different continuations. |
+| Only ECO coverage | Complete ECO continuations without lesson annotations. |
+| No documented line | A calculated engine variation. |
+
+Tap the label below the board to open the replay. Choose a line and use its arrows. **Back** restores the study position. [Follow a line and return](README.md#follow-a-line-and-return) · [Game Review replay](game-review.md#review-navigation-and-recommended-lines)
 
 ## Measured opening references
 
-[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java) reads [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) for the exact legal lesson prefix. The current 139 unique prefixes cover every catalog frame; 133 retain at least two close roots and 122 retain all three. The key retains the full UCI history, side to move and replayed castling/en-passant rights. The legacy reference reader starts Native analysis for a missing prefix. Calculated coaching in the current Web and Android adapters instead uses the external Lite owner for that exact history. Invalid producer fields, illegal or duplicate lines and inconsistent deltas are rejected during loading.
+[OpeningReference](../../chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java) reads [opening-reference.yaml](../../chess-core/src/main/resources/opening-reference.yaml) for a legal lesson prefix. The lookup preserves the full UCI history, side to move and special rights. Each stored score identifies its producer and completed depth.
+
+<details>
+<summary><strong>Reference settings, scores and regeneration</strong></summary>
+
+The reference loader rejects invalid producer fields, illegal or duplicate lines and inconsistent deltas. The legacy reader can calculate locally for a missing prefix. Current calculated coaching uses Stockfish Lite on Android and Web. [Analysis sources](analysis-sources.md)
 
 - **Measured source.** Stockfish 19, depth 16, one thread, 16 MiB hash and MultiPV 3, with a fresh game and cleared hash for every prefix. The YAML records the engine binary digest. These are bounded reference evaluations, not universal scores or a native strength claim.
 - **One result.** The bar and up to three legal continuations use the same record and completed depth. Keep only roots within 40 cp of the best. An authored lesson move is not automatically the measured best move. The reference has no native forcing-proof receipt.
@@ -90,7 +165,14 @@ The learner can replay Nf3 from the restored prefix
 - **Delta.** Store scores from White's perspective: current cp minus the preceding prefix cp; the initial delta is zero. Flipping the board or choosing Black does not reverse this convention. The cached Web reference uses **Ref. Δ** and names the producer and depth in replay. The native static estimate has its own caption and follows the side to move at the replay source. Android calculated replay displays its Stockfish Lite observation.
 - **Regeneration.** Export actual catalog prefixes with [ExportOpeningReferenceInputs](../../scripts/ExportOpeningReferenceInputs.java), then run [generate-opening-reference.cjs](../../scripts/generate-opening-reference.cjs) with the prefix file, Stockfish 19 binary, output YAML and raw UCI log paths. Retain raw logs outside the checkout. [Component evidence](../testing/README.md#analysis-reuse-components)
 
+</details>
+
 ## Replay window sizing
+
+The recommendation replay starts from the measured source board. Changing the line or step keeps that square fixed within the available window. Closing returns focus to the recommendation.
+
+<details>
+<summary><strong>Sizing and focus checks</strong></summary>
 
 Wide Web lessons share a row for the explanation and recommendation. Lesson hint, AI and best-move controls keep their own 48 px row. At 1280 × 720, compare the square and lesson ply before replay, after returning by keyboard and after reload. The controls fit without page scrolling. Focus returns to the recommendation when the dialog closes. [Web geometry](../../web/verification.md#shared-board-geometry)
 
@@ -99,3 +181,5 @@ The recommendation dialog captures the source board width before opening, throug
 When two or three hint choices are available, their buttons share one row and divide the replay width evenly. The text stays on one line and may truncate only when the viewport is narrower than the label; the control remains at least 48 px high. This replay-only rule does not change wrapping in other line collections. A comparison action appears below the board only for a verified move and ply in an available branch. Live lines without tactical evidence still keep their navigation and selected tab.
 
 This scope applies only to the recommendation replay. Lesson selection, history and explanation dialogs retain their existing bounds. Narrow or short windows may constrain the square or scroll the dialog when its full readable content cannot fit. [Component checks](../testing/README.md#analysis-reuse-components) · [Sizing adapter](../../web/src/main/web/study-board-size.mjs)
+
+</details>

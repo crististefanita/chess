@@ -6,7 +6,7 @@ The [analysis source map](analysis-sources.md) identifies stored opening referen
 
 - **Scope.** The shared engine owns move legality. Android and Web render that position through their own adapters. [Web adapter and shared contract](../../web/README.md)
 - **Checks.** `BoardPanelLayoutTest` checks geometry, `QuestHintTest` checks hints, and `MatchActionsTest` checks game commands. `ChessWebQuestStudyTest` checks the study controls without Android.
-- **Start here.** [Puzzles](#tactics-and-points) · [Hints](#hint-and-explanation-controls) · [Resume a puzzle](#resume-a-puzzle) · [Analysis board](#analysis-board) · [Game against the computer](#game-against-the-computer).
+- **Start here.** [Puzzles](#tactics-and-points) · [Hints](#hint-and-explanation-controls) · [Resume a puzzle](#resume-a-puzzle) · [Openings](openings.md#choose-a-lesson) · [Analysis board](#analysis-board) · [Game against the computer](#game-against-the-computer).
 
 
 | Reader goal | Owner guide |
@@ -236,12 +236,52 @@ flowchart LR
 
 ## Analysis board
 
+Open **Study → Analysis board** to explore both colors. Use the magnifier next to a game’s history to study the position currently displayed, with that game’s moves available for navigation.
+
+A fresh board starts from the initial position. On Web, reopening the standalone board can restore its own saved study. A study opened from a game keeps the source game separate.
+
+### Follow a line and return
+
+With **AI analysis** enabled, tap the lightbulb. Open the line label below the board, choose a variation and use the replay arrows. Use **Back** from the replay to return to the study position.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Return from a replay to the same study position
+    accDescr: The preview starts at the selected study position. Each line keeps its own replay step. Back returns to the position and history selection that opened the preview.
+    Position["Study position"] -->|open| Replay["Open line replay"]
+    Replay -->|choose| Cursor["Line and step"]
+    Cursor -->|Back| Restored["Same study position"]
+```
+
+<details>
+<summary><strong>Legend — the study position and the replay step</strong></summary>
+
+- The selected study move stays fixed while you walk through a replay. Each available line remembers its own step for as long as that replay is open.
+- Opening theory can offer up to three lines. The label identifies theory or a calculated variation. The theory guide explains which source supplies the line.
+- **Back** returns to the same study position and selected history move. To apply a hint, return to the board and tap the marked destination, including for the indicated promotion.
+
+</details>
+
+<details>
+<summary><strong>References — lines and return</strong></summary>
+
+- [Theory and fallback](openings.md#opening-theory-hints-on-the-analysis-board) · [Analysis sources](analysis-sources.md#selectable-lines)
+- [Replay state checks](../../atf-tests/src/test/java/ro/atf/chess/match/storage/ReplayCheckpointTest.java) · [Web study return](../../web/tests/study/analysis/analysis-study.test.mjs)
+
+</details>
+
+| Action | What you get |
+|---|---|
+| **Back** from a replay | The position and selected move that opened it. |
+| **Reset line** | The position and continuation from when you entered the board. |
+| Play a different move from history | A new study continuation from the selected position. |
+
+<details>
+<summary><strong>Manual moves, review and saving a study</strong></summary>
+
 - The rows immediately above and below the square show the selected position's captured pieces and material advantage. They use the same owner, silhouettes and fixed space as the AI game. Seeking, flipping and restoring recalculate the rows from the study line; a different hint replay hides them until returning to the study position.
 
-- From the main menu you start from the initial position. In a game, the magnifier next to history opens the exact displayed position and keeps the game's moves available for navigation.
-- You play both White and Black manually. Evaluation updates locally for each position, and the lightbulb shows a continuation. The arrows and moves in the strip select positions. A different move replaces the board's continuation, while **Reset line** restores the position and continuation from entry.
-- While the position has theory continuations, the lightbulb offers up to three complete lines. Below the board you can see **Theory**, the line number, and the opening name. Tap the label for full-screen replay. The arrows navigate moves by both colors, the board keeps its position, and each step's explanation scrolls separately. Two lines can start with the same move. The YAML lessons take priority, and the ECO index supplies continuations when the lessons do not cover the position. When a position has no documented continuations, the lightbulb returns to engine analysis. A transposition or going back in history may bring theory back.
-- After showing a variation, tap the arrow's destination directly to play its first move, including the indicated promotion. If you select a piece after showing the hint, you choose the move as usual. From a playable historical position, the move applies to the study line.
 - After resignation or a draw by agreement, the final position remains playable in analysis. Checkmate and automatic endings remain terminal. You can explore from an earlier position.
 - In **Analysis board options**, the **AI analysis** checkbox controls the bar, the lightbulb, and **Review all moves**. The report traverses the entire current line, even if the arrows have taken you to an earlier position. It compares White and Black using the graph, move categories, and accuracy. From any move's details you can return to the board or start from the position before the move.
 - When the line preserves the moves of a finished game, the same command opens **Game review**, with the player, AI, graph, every move, and the available Elo estimates. If the game has a place in the archive, the report is saved there. An edited branch or a manually played line remains a study by color, with accuracy and categories.
@@ -249,9 +289,13 @@ flowchart LR
 
 - Navigation and manual play for both colors follow the individual analysis flow. [Chess.com Analysis Board](https://support.chess.com/en/articles/8583825-how-do-i-use-the-analysis-board)
 
+</details>
+
 ### Analysis board evidence
 
 Run these components to check history, terminal legality, study capacity and Web return. The Web adapter reports the original Node assertions for stale replies, isolated bookmarks, focus return and unavailable storage. Check real rendering or native focus only when that boundary changes.
+
+[Published opening and study evidence](../../artifacts/study/openings-analysis-verification.md)
 
 <details>
 <summary><strong>Selectors and Extent comparisons</strong></summary>
