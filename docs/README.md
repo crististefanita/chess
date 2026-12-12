@@ -2,45 +2,46 @@
 
 ## Pe scurt
 
-Porniți de la ghidul care răspunde întrebării. Verificați afirmațiile despre comportament în surse și în testele proiectului.
+Află cum funcționează Chess Lab, cum verifici o schimbare sau cum consulți o ediție publicată.
 
-| Întrebare | Ghid |
-|---|---|
-| Cum se leagă motorul, aplicația și testele? | [Arhitectura Chess](../README.md#arhitectura-chess) · [Atlas de context](architecture.md) · [Motor și adaptoare](../web/README.md#motor-comun-și-adaptoare-de-platformă) · [Bibliotecile ATF](../lib/README.md) |
-| Cum păstrez clare responsabilitățile și dependențele codului? | [Contractul de calitate a codului](code-quality.md) · [Harta ownerilor și testelor](architecture.md#harta-ownerilor-și-a-testelor) |
-| Cum se joacă și cum se configurează problemele? | [Tabla și jocul](board/README.md) · [Catalogul](board/quest-curation.md) |
-| Cum se măsoară adversarii AI și cum se interpretează analiza unei partide? | [Protocolul AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) · [Recuperarea analizei APK](testing/android/apk-review.md) |
-| Ce trebuie verificat înaintea unei schimbări? | [Alegerea nivelului de testare](testing/README.md#alegerea-nivelului) · [Raportare Extent](testing/README.md#raportare-extent) |
-| Cum se verifică o funcție pe Web și APK? | [Ghidul Web](../web/README.md) · [Matricea de paritate](../web/parity.md) |
-| Cum pregătesc revizuirea unei ediții sau rulez instrumentele? | [Procesul de livrare](release/README.md#calificare-și-publicare) · [Instrumentele de release și LangGraph](../release-tools/README.md#pilotul-langgraph) · [Ediții publicate](../release/README.md) |
-| Ce ipoteze mai cer dovezi? | [Feedback](feedback/README.md) |
+| Vreau să… | Încep aici |
+| --- | --- |
+| Înțeleg aplicația | [Atlasul arhitecturii](architecture.md) |
+| Explorez partidele și puzzle-urile | [Tabla și jocul](board/README.md) |
+| Înțeleg o mutare sau o analiză | [Calitatea AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) |
+| Rulez o verificare | [Execuția testelor](testing/execution/README.md#pe-scurt) |
+| Pregătesc sau verific o ediție | [Ghidul de livrare](release/README.md#calificare-și-publicare) · [Ediții publicate](../release/README.md) |
+| Găsesc ce mai este de făcut | [Feedback](feedback/README.md) |
 
-Adversarul Hard și solverele cu obiectiv de puzzle au dovezi distincte: [studiu puzzle nativ](testing/engine/puzzles/hard-puzzle-study.md).
+Când se schimbă un comportament, actualizează ghidul care îl descrie și indică verificarea care îl confirmă.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Change["Schimbare"] -->|arată| Guide["Ghid responsabil"]
-    Guide -->|citează| Source["Sursă"]
-    Source -->|indică| Check["Verificare"]
-    Check -->|actualizează| Guide
-    Check -->|deschide| Gap["Feedback"]
+    accTitle: Cum ajunge o schimbare în documentație
+    accDescr: Schimbarea duce la ghidul responsabil. Ghidul indică testul, iar un rezultat nerezolvat ajunge în feedback.
+    Change["Schimbare"] -->|indică| Owner["Ghid responsabil"]
+    Owner -->|trimite la| Check["Test executabil"]
+    Check -->|deschide| Gap["Feedback deschis"]
 ```
 
 <details>
-<summary><strong>Legendă — identifică responsabilul înaintea alegerii dovezilor</strong></summary>
+<summary><strong>Legendă — de la schimbare la responsabil</strong></summary>
 
-- Aceasta este o hartă de lectură și întreținere, fără a reprezenta dependențe de build.
-- Ghidul responsabil leagă afirmația de codul actual și de nivelul de test care o observă; acceptanța nerezolvată rămâne în feedback.
-- Linkurile de mai sus către module, arhitectură, testare și livrare conduc la contractele detaliate.
+- Ghidurile de arhitectură și de joc arată cine răspunde de comportament.
+- Testele susțin afirmațiile din ghid. Un rezultat nerezolvat merge în feedback împreună cu un caz reproductibil.
 
 </details>
 
 <details>
-<summary><strong>Referințe — surse și verificări</strong></summary>
+<summary><strong>Referințe — ghiduri înrudite</strong></summary>
 
-- [docs/governance](governance/README.md)
-- [documentation-lifecycle.md](testing/documentation-lifecycle.md)
+- [Arhitectura Chess](../README.md#arhitectura-chess) · [Motor și adaptoare](../web/README.md#motor-comun-și-adaptoare-de-platformă) · [Bibliotecile ATF](../lib/README.md)
+- [Calitatea codului](code-quality.md) · [Harta responsabililor și a testelor](architecture.md#harta-ownerilor-și-a-testelor)
+- [Catalogul de puzzle-uri](board/quest-curation.md) · [Verificarea cu motorul nativ](testing/engine/puzzles/hard-puzzle-study.md) · [Recuperarea analizei pe APK](testing/android/apk-review.md)
+- [Alegerea nivelului de testare](testing/README.md#alegerea-nivelului) · [Rapoartele Extent](testing/README.md#raportare-extent) · [Ghidul Web](../web/README.md) · [Matricea de paritate](../web/parity.md)
+- [Revizia cu LangGraph](release/README.md#pilotul-langgraph) · [Comenzile pilotului](../release-tools/README.md#pilotul-langgraph)
+- [Guvernanța documentației](governance/README.md) · [Ciclul dovezilor](testing/documentation-lifecycle.md)
 
 </details>
 

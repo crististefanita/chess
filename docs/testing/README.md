@@ -2,32 +2,30 @@
 
 ## Pe scurt
 
-[Strategia de testare](ATF_TestingStrategy.md) stabilește nivelul, acceptanța și dovezile. Folosește indexul pentru fluxurile funcționale, selecțiile suitelor și probele pe platformă.
+Alege verificarea după comportamentul pe care vrei să-l observi. [Strategia de testare](ATF_TestingStrategy.md) explică nivelurile și ce dovezi acceptăm.
 
 ### De la schimbare la dovadă
 
 [De la schimbare la dovadă](ATF_TestingStrategy.md#de-la-schimbare-la-dovadă)
 
-
-<details>
-<summary><strong>Unde continui</strong></summary>
-
-- **Aleg verificarea** · [Niveluri de testare](#alegerea-nivelului) · [Suite JVM](#suite-jvm)
-- **Verific platforma** · [Android](#sanity-android) · [Web](#paritatea-web-a-motorului)
-- **Măsor forța** · [Priorități Hard](engine/search/hard-progress.md) · [Transfer și Elo pe perechi](hard-ab-elo.md)
-- **Revizuiesc o schimbare** · [Baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Guvernanța documentației](../governance/README.md)
-- **Auditez ediția** · [Extent](#raportare-extent) · [Calificare](../release/README.md#calificare-și-publicare) · [Dovezi publicate](../../release/README.md#ediția-publicată)
-
-</details>
-
 ### Grupuri de ghiduri
 
-- [Execuția testelor](execution/README.md#pe-scurt) · găsește selectorul, proba pentru platformă sau criteriul de acceptare a dovezii.
-- [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · alege runnerul și localizează dovezile.
-- [Selectori executabili pe module](../../atf-tests/test-matrix.md) · consultați harta de acoperire ✅ și deschideți selectorii exacți.
-- [Verificări Android](android/README.md) deține procedurile de redare, analiză finală și upgrade.
-- [Verificări și studii ale motorului](engine/README.md) leagă dovezile Hard curente, calibrarea, experimentele de căutare și curarea problemelor.
-- [Calificarea UI](android/ui-promotion.md) și [ciclul documentației](documentation-lifecycle.md) dețin admiterea și păstrarea dovezilor.
+| Vreau să… | Merg la |
+|---|---|
+| Găsesc comanda sau proba pe platformă | [Execuția testelor](execution/README.md#pe-scurt) |
+| Verific o funcție schimbată | [Acoperirea pe flux funcțional](#acoperire-pe-flux-funcțional) |
+| Citesc un raport sau verific o ediție | [Raportarea Extent](#raportare-extent) · [Calificare](../release/README.md#calificare-și-publicare) |
+| Măsor o schimbare de forță de joc | [Verificarea motoarelor](engine/README.md) · [Elo pe perechi](hard-ab-elo.md) |
+
+<details>
+<summary><strong>Ghiduri pentru selectori și dovezi</strong></summary>
+
+- [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · [Matricea executabilă](../../atf-tests/test-matrix.md)
+- [Verificarea Android](android/README.md) · [Calificarea UI](android/ui-promotion.md)
+- [Schimbarea testelor față de baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Guvernanța documentației](../governance/README.md)
+- [Dovezi publicate](../../release/README.md#ediția-publicată) · [Ciclul dovezilor](documentation-lifecycle.md)
+
+</details>
 
 ## Alegerea nivelului
 

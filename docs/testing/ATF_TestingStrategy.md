@@ -6,7 +6,7 @@
 
 Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o probă pe platformă când contractul depinde de împachetare, randare sau ciclul de viață. [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · [Indexul testării și selecțiile executabile](README.md).
 
-Păstrați datele, rezultatele și interpretările rulărilor individuale în artefactele de release ale buildului la care se referă. Strategia descrie comportamentul așteptat și cum se verifică. [Catalogul edițiilor](../../release/README.md) · [Revizuirea dovezilor cu LangGraph](../release/README.md#pilotul-langgraph)
+Păstrează datele și cifrele cu execuția originală. Publică dovezi pentru un reper de referință, o regresie activă sau o schimbare acceptată. [Ciclul dovezilor](documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate) · [Revizia cu LangGraph](../release/README.md#pilotul-langgraph)
 
 ## De la schimbare la dovadă
 
@@ -52,16 +52,19 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 | E2E sau sanity pe platformă | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](android/ui-promotion.md) |
 | Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
 
-Componenta de recomandări Android rulează prin Maven/JUnit, iar analiza în aplicația instalată rulează prin instrumentare. Testul E2E Stockfish Web servește pachetul pregătit prin loopback. Consultați [ghidul executorilor și al dovezilor](../../atf-tests/ATF_TestingGuide.md#matricea-de-testare) înainte de a alege proba de platformă.
+- **Alege executorul.** Folosește Maven/JUnit pentru componenta de recomandări Android și instrumentarea pentru analiza din aplicația instalată. Proba Stockfish Web servește pachetul pregătit pe adresa locală a executorului. [Ghidul executorilor și al dovezilor](../../atf-tests/ATF_TestingGuide.md#matricea-de-testare)
+- **Identifică ce a rulat.** Pentru Android, notează APK-ul instalat și profilul dispozitivului. Pentru Web, notează browserul și buildul servit. Păstrează recepțiile originale și capturile necesare afirmației. [Dovezi publicate](../../release/README.md#ediția-publicată)
+- **Găsește aserțiunile folosite.** Ghidul funcționalității descrie metoda și etichetele aserțiunilor Extent. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Puzzle-uri](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
-Pentru E2E nativ, identifică APK-ul instalat și profilul dispozitivului. Pentru Web, consemnează browserul și buildul servit. Păstrează recepțiile originale și capturile necesare afirmației. [Dovezi publicate](../../release/README.md#ediția-publicată)
-
-Metoda exactă și etichetele aserțiunilor Extent sunt în ghidul funcționalității. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Probleme](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
+<details>
+<summary><strong>Exemple pentru analiza partidei și sesiunea salvată</strong></summary>
 
 - **Game Review pe JVM** · Verificați legarea de partida arhivată, revenirea când marcajul nu se poate folosi și recuperarea după o scriere refuzată. Verificați migrarea și reanaliza externă explicită în componenta de stocare. [Acoperire Game Review](../../atf-tests/README.md#acoperirea-marcajului-game-review)
 - **Deschiderea arhivei** · Verificați ID-urile lipsă, cheile invalide și rezultatele ilizibile. Confirmați că deschiderea listei păstrează datele și că următoarea finalizare salvată scrie rezultatul și ordinea refăcută împreună. [Recuperarea listei](../board/README.md#recuperarea-listei-de-partide-încheiate)
 - **Restaurarea sesiunii** · Verificați ce se redeschide după un restart sau o selectare refuzată. Folosiți stocare și răspunsuri controlate ale motorului pentru legarea jurnalului de partidă. Comparați contoarele JaCoCo pe metodă cu octeți identici ai clasei și aceeași selecție de teste. [Acoperirea persistenței](../../atf-tests/README.md#acoperirea-persistenței)
 - **Game Review pe Android** · Observați poziția afișată după restartul real al aplicației. [Calificarea Android](android/apk-review.md#calificarea-android-a-analizei-partidei)
+
+</details>
 
 <details>
 <summary><strong>Trei exemple de selecție după risc</strong></summary>

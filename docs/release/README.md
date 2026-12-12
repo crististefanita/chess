@@ -2,11 +2,13 @@
 
 ## Pe scurt
 
-Folosiți ghidul pentru a alege verificările și a urmări dovezile până la publicare. Catalogul indică APK-ul disponibil și rapoartele lui originale. [Catalogul edițiilor](../../release/README.md)
+Aici alegi ce verifici, când poți publica ediția și unde găsești dovezile. [Ediții publicate](../../release/README.md) · [Execuția testelor](../testing/execution/README.md#pe-scurt) · [Revizia cu LangGraph](#pilotul-langgraph)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Alege traseul de publicare
+    accDescr: O schimbare revizuită poate cere verificarea documentelor EN/RO, calificarea APK-ului semnat sau verificarea site-ului static.
     Diff["Schimbare revizuită"] -->|verifică| Docs["Documente EN/RO"]
     Diff -->|califică| Apk["APK semnat"]
     Diff -->|verifică| Site["Site static"]
@@ -45,33 +47,25 @@ Activați probele AI externe pentru contractul afectat și consemnați intrăril
 
 ## Calificare și publicare
 
-Citiți versiunea curentă din `origin/main`. Pregătiți și verificați candidatul din acea sursă într-un checkout extern curat, cu un director de lucru sub `$env:TEMP` sau într-un alt spațiu extern. Folosiți checkout-ul de sincronizare pentru livrarea finală.
-
-1. Fixați SHA-ul complet al strămoșului revizuit și al candidatului. [Alegeți verificările](#verificări-selectate-din-diff-ul-revizuit)
-2. Alegeți o versiune `0.x`. Creșteți patch-ul pentru o corecție sau minorul pentru o funcție nouă ori un contract schimbat. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. [Catalogul edițiilor](../../release/README.md)
-3. Actualizați notele și ghidurile afectate în EN și RO. Mutați feedbackul confirmat în ghidul responsabil. [Documentație bilingvă](#documentație-bilingvă) · [Publicarea Web](../../web/parity.md#publicarea-linkului)
-4. Comiteți candidatul revizuit în worktree-ul extern. Rulați `DocumentationGovernanceTest`, `ReleaseGovernanceTest` și `ExtentGovernanceTest` prin `ChessGovernanceSuite`. Rulați `TestChangeReview` pentru același candidat și strămoș și păstrați recepțiile preflight originale. [Comenzile preflight](#identitatea-de-semnare-și-instalare-curată)
-5. Încărcați identitatea protejată și construiți APK-ul distribuibil și testele Android prin Gradle. Verificați certificatul, versiunea și modul de instalare. [Semnare și instalare curată](#identitatea-de-semnare-și-instalare-curată)
-6. Rulați `ChessComponentSuite`, Analiza partidei pe APK semnat și domeniile compacte selectate. Legați recepțiile originale, Extent și capturile de un singur APK, commit și ID de calificare. [Calificare](../testing/android/ui-promotion.md#comenzi) · [Probe de reluare](../testing/android/android-replay.md#proba-compactă-de-release)
-7. După calificare, publicați tagul candidatului și asset-ul GitHub. Recitiți ediția publicată după tag și ID-ul asset-ului, apoi treceți ruta canonică în ambele README-uri și promovați catalogul. [Publicare și retenție](#documentație-bilingvă)
-8. Descărcați APK-ul din README-ul EN de pe GitHub și rulați `ReleaseGate publication`. Păstrați recepțiile publice și autentificate, publicați commitul cu rapoarte și repetați descărcarea completă din README-ul final.
-9. Sincronizați ediția publicată în directorul `release/` al checkout-ului de sincronizare și păstrați ieșirea `ReleaseGate local-delivery` pentru acea cale. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
+Pornește de la versiunea publicată în `origin/main`. Pregătește candidatul într-un checkout extern curat și folosește un director separat pentru lucru, de exemplu un subdirector din `$env:TEMP`. Folosește checkout-ul de sincronizare pentru livrarea finală.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Candidate["Candidat"] -->|identifică| Preflight["Preflight"]
-    Preflight -->|precedă| Proof["APK și recepții"]
-    Proof -->|leagă| Gate["ReleaseGate"]
-    Gate -->|admite| Delivery["Livrare verificată"]
+    accTitle: De la sursa revizuită la descărcarea verificată
+    accDescr: Preflight fixează sursa, calificarea verifică APK-ul semnat, publicarea verifică descărcarea, iar ultimul pas verifică exemplarul sincronizat.
+    Source["Sursă revizuită"] -->|fixează| Preflight["Preflight"]
+    Preflight -->|pregătește| Proof["Dovada APK-ului semnat"]
+    Proof -->|califică| Download["Descărcare verificată"]
+    Download -->|sincronizează| Local["Copie locală"]
 ```
 
 <details>
 <summary><strong>Legendă — dovezile ediției</strong></summary>
 
-- Preflight verifică sursa, strămoșul revizuit și recepțiile originale de guvernanță.
-- Calificarea leagă APK-ul semnat de o singură rulare cu dovezi de componentă și Android, plus domeniile compacte cerute de diff.
-- Publicarea verifică descărcarea, iar poarta de livrare locală verifică ediția din checkout-ul dezvoltatorului.
+- **Preflight** consemnează sursa, baza revizuită și rezultatele guvernanței.
+- **Calificarea** leagă testele de componentă, analiza partidei pe Android și probele UI suplimentare de APK-ul semnat.
+- **Livrarea** verifică descărcarea publică și apoi copia din checkout-ul de sincronizare.
 
 </details>
 
@@ -83,10 +77,25 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Lista de verificare pentru publicare</strong></summary>
+
+1. Fixați SHA-ul complet al strămoșului revizuit și al candidatului. [Alegeți verificările](#verificări-selectate-din-diff-ul-revizuit)
+2. Alegeți o versiune `0.x`. Creșteți patch-ul pentru o corecție sau minorul pentru o funcție nouă ori un contract schimbat. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. [Catalogul edițiilor](../../release/README.md)
+3. Actualizați notele și ghidurile afectate în EN și RO. Mutați feedbackul confirmat în ghidul responsabil. [Documentație bilingvă](#documentație-bilingvă) · [Publicarea Web](../../web/parity.md#publicarea-linkului)
+4. Comiteți candidatul revizuit în worktree-ul extern. Rulați `DocumentationGovernanceTest`, `ReleaseGovernanceTest` și `ExtentGovernanceTest` prin `ChessGovernanceSuite`. Rulați `TestChangeReview` pentru același candidat și strămoș și păstrați recepțiile preflight originale. [Comenzile preflight](#identitatea-de-semnare-și-instalare-curată)
+5. Încărcați identitatea protejată și construiți APK-ul distribuibil și testele Android prin Gradle. Verificați certificatul, versiunea și modul de instalare. [Semnare și instalare curată](#identitatea-de-semnare-și-instalare-curată)
+6. Rulați `ChessComponentSuite`, Analiza partidei pe APK semnat și domeniile compacte selectate. Legați recepțiile originale, Extent și capturile de un singur APK, commit și ID de calificare. [Calificare](../testing/android/ui-promotion.md#comenzi) · [Probe de reluare](../testing/android/android-replay.md#proba-compactă-de-release)
+7. După calificare, publicați tagul candidatului și asset-ul GitHub. Recitiți ediția publicată după tag și ID-ul asset-ului, apoi treceți ruta canonică în ambele README-uri și promovați catalogul. [Publicare și retenție](#documentație-bilingvă)
+8. Descărcați APK-ul din README-ul EN de pe GitHub și rulați `ReleaseGate publication`. Păstrați recepțiile publice și autentificate, publicați commitul cu rapoarte și repetați descărcarea completă din README-ul final.
+9. Sincronizați ediția publicată în directorul `release/` al checkout-ului de sincronizare și păstrați ieșirea `ReleaseGate local-delivery` pentru acea cale. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
+
 - Catalogul folosește `currentVersion` pentru ediția publicată și păstrează în `versions` ediția curentă și pe cea anterioară pentru comparație. Pregătiți candidatul separat.
 - Fixați tagul pe sursa calificată și verificați `targetCommit` în metadatele ediției. Luați ruta canonică după publicarea draftului. Răspunsul la upload poate conține o rută provizorie.
 - Poarta de publicare verifică canalul, statusul HTTP observat, octeții compleți, SHA-256 și CRC-ul ZIP. Păstrați căile rapoartelor și recepțiilor în dosarul ediției și octeții Extent generați identic în Git.
 - Trimiteți notele în UTF-8. Recitiți corpul publicat după tag, verificați linkul către dovezi și aplicați retenția după verificarea descărcării complete.
+
+</details>
 
 ## Organizarea rapoartelor
 
@@ -307,26 +316,26 @@ java -cp $releaseClasspath ro.atf.chess.release.rag.ReleaseRag $scratch @paths
 
 ### Pilotul LangGraph
 
-Pilotul arată ce verificări JVM au rulat și ce recepții sunt disponibile pentru candidatul de release. Păstrați fișierul de progres, numit checkpoint, într-un director extern, de exemplu un subdirector din `$env:TEMP`. Revizuirea poate fi reluată când sosesc alte recepții. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)
+LangGraph compară verificările JVM planificate cu fișierele originale de rezultate. Scrie un fișier de progres, numit checkpoint, pentru a putea relua revizia când apar alte rezultate. Păstrează fișierul într-un director extern. [Intrările și comenzile pilotului](../../release-tools/README.md#pilotul-langgraph)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Revizuirea dovezilor de release cu LangGraph
-    accDescr: La reluare, pilotul verifică identitatea, compară ordinea verificărilor JVM și reconciliază recepțiile. Salvează un checkpoint consultativ.
-    Java["Revizuire Java"] -->|furnizează| Resume["Verifică identitatea"]
+    accTitle: De la plan la verdictul LangGraph
+    accDescr: Java furnizează planul și constatările. Reluarea verifică checkpoint-ul anterior. Pilotul compară ordinea, verifică fișierele de rezultate și salvează verdictul.
+    Plan["Plan și rezultate"] -->|furnizează| Resume["Verifică identitatea"]
     Prior["Checkpoint anterior"] -->|la reluare| Resume
     Resume -->|continuă| Order["Compară ordinea"]
-    Order -->|clasifică| Receipts["Reconciliază recepții"]
-    Receipts -->|scrie| Result["Checkpoint consultativ"]
+    Order -->|apoi verifică| Receipts["Verifică rezultatele"]
+    Receipts -->|consemnează| Result["Salvează checkpointul"]
 ```
 
 <details>
-<summary><strong>Legendă — identitate și verdict</strong></summary>
+<summary><strong>Legendă — cum citești revizia</strong></summary>
 
-- Java reface selecția JVM din Git și citește recepțiile native. Reluarea verifică sursa, strămoșul, ID-ul rulării și amprentele recepției de build și ale planului.
-- Graful compară ordinea și marchează recepțiile ca lipsă, invalide, observate sau reverificate. O recepție fixată anterior devine invalidă dacă lipsește ori s-a schimbat.
-- `RECEIPTS_MATCHED` este consultativ. ReleaseGate decide calificarea și publicarea, iar probele de platformă păstrează propriile dovezi.
+- **Pornire sau reluare.** Reluarea cere aceeași sursă, aceeași rulare și același plan. Un rezultat consemnat anterior devine invalid dacă fișierul original lipsește ori s-a schimbat.
+- **Citirea verdictului.** `PENDING` arată că lipsește un fișier planificat. `RECEIPTS_MATCHED` confirmă verificarea fișierelor de rezultate JVM planificate. Ghidul comenzilor explică celelalte rezultate și coduri de ieșire.
+- **Publicare.** ReleaseGate decide calificarea și publicarea. Probele Android și Web furnizează dovezi proprii.
 
 </details>
 
@@ -337,6 +346,7 @@ flowchart LR
 - [pilot.mjs](../../release-tools/langgraph/pilot.mjs)
 
 </details>
+
 
 ## Revizii distincte pentru aplicație și instrumentare
 
