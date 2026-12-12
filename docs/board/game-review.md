@@ -2,34 +2,43 @@
 
 ## Overview
 
-The [Stockfish Lite provider contract](../../web/stockfish.md) covers complete and interim review, the evaluation bar and the selected-move graph on Web and Android. Compare free and played roots from the same provider at the same completed depth. Platform qualification records durable Android journals, in-memory reuse and completed archives separately.
+Game Review shows what was played, what the engine recommends and how the evaluation changed. Android and Web retain the game, its report and its review position in their local storage.
 
-Game Review aggregates complete provider-bound Stockfish Lite comparisons on Web and Android. Older reviews retain their original source. Stored opening references and the replay static delta have separate provenance: [analysis source map](analysis-sources.md) · [Saved analyses and journals](../../web/stockfish.md#saved-analyses).
+| I want to… | Start here |
+|---|---|
+| Review a finished game | Open it in **Finished games**, then choose its analysis. [Reopen a saved report](#saving-and-verification) |
+| Continue a calculation after closing or restarting | Open Game Review for the same game. [Resume the calculation](#persistent-per-move-work) |
+| Revisit a moment in an ongoing game or study | Enable **AI analysis** for a game with moves, or choose **Review all moves** on the study board. [Navigate the review](#review-navigation-and-recommended-lines) |
 
-- **Scope.** `GameReview` calculates grades, accuracy, and the replay of the played and recommended lines. Elo requires an eligible finished match. [Calculation](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
-- **Checks.** `GameReviewTest` checks the calculations, `GameReviewTimelineTest` checks legal replay, and `GameReviewGraphParityTest` checks navigation across surfaces.
+<details>
+<summary><strong>References — calculations and provenance</strong></summary>
 
-- **Game review** is available after a final result, including a draw or resignation. With **AI analysis** enabled, the menu can also analyze the moves recorded so far. **Review all moves** on the study board applies the same search to the explored line. In manual study, the table and accuracy are displayed for White and Black. The interim report and study use positional results, and Elo is calculated for an eligible finished match.
+- [Stockfish Lite provider](../../web/stockfish.md) owns comparison provenance, the evaluation bar and the selected-move graph. Legacy reports retain the source that produced them.
+- [Analysis sources](analysis-sources.md) explains the separate opening references and static replay evaluation. [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java) owns grades, accuracy and the two lines. Eligible finished matches can include Elo.
+
+</details>
 
 ## From match to report
+
+The report uses a completed comparison between the best and played moves at each position. The archive can store the completed report beside the result.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Move["Saved move"] -->|queues| Work["Compare roots"]
-    Final["Game Review"] -->|joins| Work
-    Work -->|commits| Journal["Ply journal"]
-    Journal -->|feeds| Report["Review"]
-    Report -->|archives| Archive["Finished game"]
+    accTitle: From a game to its review
+    accDescr: Review prepares comparisons from the recorded moves. Complete comparisons feed the report, which can be saved against the exact finished game.
+    Move["Recorded moves"] -->|provides| Work["Compare choices"]
+    Work -->|collects| Pairs["Complete comparisons"]
+    Pairs -->|builds| Report["Review report"]
+    Report -->|attaches| Archive["Finished game"]
 ```
 
 <details>
-<summary><strong>Legend — when the report is calculated and saved</strong></summary>
+<summary><strong>Legend — what becomes a report</strong></summary>
 
-- An active match and study require enabled analysis and at least one move.
-- Each complete comparison is committed to its provider-bound journal. The final review aggregates those observations and saves them with the finished game.
-- The report calculates grades and accuracy. An eligible finished match adds
-  Elo, and saving requires an existing archive entry.
+- A game in progress or a study can be reviewed after one recorded move. An active game uses **AI analysis**.
+- Every complete comparison ties the played and recommended moves to the same history, engine and completed depth.
+- The report calculates grades and accuracy. An eligible finished match adds Elo. The archive saves the report only for its matching finished game.
 
 </details>
 
@@ -151,24 +160,44 @@ estimate = reference Elo + Elo difference
 
 ## Saving and verification
 
-- The finished review is stored alongside the archived match. The cache has a version and the SHA-256 hash of the exact save, including the result and configuration. A missing, truncated, or incompatible review is recalculated on reopening.
-- The archived report includes the scores and calculated lines for each move. The bookmark preserves the ply, line, step, and **Why?** window state across reopening or restart. Explicitly closing the window leaves the move selected in history. The archive ID and save hash bind the bookmark to the exact match. The first opening starts at the end. An unavailable line or step returns the board to the played position.
-- Closing the window during calculation stops the search. The archive keeps the ten most recent results and removes the report and bookmark with the oldest entry. Continuing from the archive creates a separate match.
-- `GameReviewTest` verifies evaluation, grading, Elo estimation, and table reconciliation. `GameReviewGovernanceTest` checks thresholds, reference ratings, and the ECO catalog. `MatchArchiveTest` verifies restoration of the full report and rejection of incompatible caches. [Test strategy](../testing/README.md#game-and-history)
-
-## Review navigation and recommended lines
-
-- Game Review measures usable window space after accounting for the header and system areas. In portrait, the board is the largest square that leaves room for the controls and the start of the scrollable report. In a wide window, the report moves to the side when it stays readable and the board can grow. The cursor, hint, and opening name may change without moving the board.
-
-- The arrows move by one ply, and **Next key moment** jumps to the next marked position. The list and graph support direct selection. The board, notation, grade, scores, and graph marker follow the same cursor. The arrows are disabled at the endpoints. The toolbar uses 48 dp targets and accessible labels in Romanian and English. In very narrow windows, the toolbar scrolls horizontally. Score details, graph, accuracy, Elo, comparison, and the move list scroll together.
-
-- Plotted points and touches use the same horizontal projection, including the graph insets. Tapping selects the nearest ply and synchronizes the marker, board, and highlight in the move list. The starting position has no list row. A tap in the margins selects the starting or ending position. The accessibility action for a row scrolls directly to the requested move, including in a long match.
-
-- The identified opening name appears when the review opens. The first navigation action or line activation removes it from the report. **Opening details** in the actions menu shows the name and ECO code on demand.
+Open the same game from **Finished games**. A usable report opens at the saved selection. If the report is missing or incompatible, Game Review prepares it from the archived moves.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Reopen the analysis of a finished game
+    accDescr: The archive opens either the saved compatible report or prepares a report using the original game. A valid bookmark restores the selected move and line step.
+    Game["Finished game"] -->|checks| Report{"Usable report?"}
+    Report -->|yes| Bookmark["Restore selection"]
+    Report -->|no| Prepare["Prepare report"]
+```
+
+<details>
+<summary><strong>Legend — report and bookmark</strong></summary>
+
+- **Report.** The archived report contains scores and lines for the exact saved game. A damaged or incompatible report is prepared again from that game's moves.
+- **Bookmark.** The last successful save remembers the selected move, line, step and whether **Why?** was open. A missing or unreadable bookmark opens at the final position. A saved line or step the report can no longer show falls back to the played position.
+- **Back from Why?** Closing the explanation retains the selected move. Starting a new game from an archived move keeps the original game and report.
+
+</details>
+
+<details>
+<summary><strong>References — archive and bookmark</strong></summary>
+
+- [Match archive](../../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) · [Web archive controller](../../web/src/main/web/game-review.mjs)
+- [Archive tests](../../atf-tests/src/test/java/ro/atf/chess/match/storage/MatchArchiveTest.java) · [Bookmark tests](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java) · [Game and history checks](../testing/README.md#game-and-history)
+
+</details>
+
+## Review navigation and recommended lines
+
+Choose a move from the list, graph or arrows. **Why?** shows the played and recommended lines from the same starting position. **Back** returns to the selected move.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Navigate a reviewed move and its lines
+    accDescr: One selected move drives the board and report. Opening a line preserves the selected move and remembers the replay step.
     Controls["List, graph, arrows"] -->|select| Cursor["Review cursor"]
     Cursor -->|synchronizes| View["Board and report"]
     Cursor -->|opens| Replay["Compared lines"]
@@ -192,6 +221,17 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Display, controls and explanation details</strong></summary>
+
+- Game Review measures usable window space after accounting for the header and system areas. In portrait, the board is the largest square that leaves room for the controls and the start of the scrollable report. In a wide window, the report moves to the side when it stays readable and the board can grow. The cursor, hint, and opening name may change without moving the board.
+
+- The arrows move by one ply, and **Next key moment** jumps to the next marked position. The list and graph support direct selection. The board, notation, grade, scores, and graph marker follow the same cursor. The arrows are disabled at the endpoints. The toolbar uses 48 dp targets and accessible labels in Romanian and English. In very narrow windows, the toolbar scrolls horizontally. Score details, graph, accuracy, Elo, comparison, and the move list scroll together.
+
+- Plotted points and touches use the same horizontal projection, including the graph insets. Tapping selects the nearest ply and synchronizes the marker, board, and highlight in the move list. The starting position has no list row. A tap in the margins selects the starting or ending position. The accessibility action for a row scrolls directly to the requested move, including in a long match.
+
+- The identified opening name appears when the review opens. The first navigation action or line activation removes it from the report. **Opening details** in the actions menu shows the name and ECO code on demand.
+
 - The lightbulb opens the recommended line directly in Game Review. For a move that loses score, **Why?** opens the same full-screen window as Opening Theory. The board and arrows remain fixed, and the explanation scrolls separately. **After move** and **Recommended** both start at the position before the selected move. The first move in **After move** is the one played in the match, and the continuation includes the calculated replies. **Back** restores the selected move and returns the graph and list to their previous positions. [Opening theory on the analysis board](openings.md#opening-theory-hints-on-the-analysis-board)
 
 - For a move that loses score, the explanation uses lines validated against the rules and position history. In the `g4` example, the played line shows `…Qh4#`. For mate by promotion, the explanation names the piece that reached the last rank. For material, it compares branches at the same step count and names the capture that causes the greatest loss still present at the end of the comparison. The net deficit describes the whole comparison. When the recommended branch proves a missed material gain at the same horizon, the explanation names the capture and the value that remains after the defense. When tactical proof is unavailable, the explanation shows the played evaluation, the recommended evaluation, and their common depth from the side-to-move perspective. An illegal cached line remains unavailable. [Move check](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewTimelineTest.java)
@@ -200,25 +240,51 @@ flowchart LR
 
 - `GameReviewTimeline` validates each move and side against the source. `GameReviewLayout` chooses the geometry from measured dimensions. Component checks and the Android flow verify synchronization, line navigation, and preservation of the match. [Sanity and Extent](../testing/README.md#game-and-history)
 
-## Measured review limitations
+</details>
 
-The paired 18 November study runs actual `GameReview.analyzeLine` on three capped opening games. It preserves all 60 moves, legal played and recommended PVs, and the absence of study Elo. The played roots have independent Stockfish H17/H19 evidence. Nine disagreements persist at both horizons: three native-positive labels accompany a loss of at least 150‰, and six native severe labels accompany less than 10‰ loss. This does not grade every review alternative independently.
+<a id="measured-review-limitations"></a>
+## Limits of the review
 
-Caro–Kann `6.e6` is BEST with White accuracy 100 while the played root loses 533‰ / 581.5‰. Sicilian `5.Nc3` is BLUNDER with 0‰ / 0‰ loss. These are full-history regression witnesses for comparison and grading, not navigation or archive failures. Local logistic loss points and oracle WDL are distinct models; a legal replay does not certify the classification. [Paired evidence and interpretation](../testing/engine/hard-hint-study.md) · [Open correction criteria](../feedback/README.md)
-
-## Review after the hint correction
-
-The targeted Caro–Kann hint correction leaves actual `GameReview.analyzeLine` byte-equivalent after JSON projection on all sixty replayed moves. The previous nine H17/H19 classification disagreements remain open. `6.e6` is still labeled BEST and Sicilian `5.Nc3` is still labeled BLUNDER. Preserved history and the corrected live hint must not be presented as a correction to the review comparison. No study Elo is emitted. [Extension eligibility](ai-quality.md#extension-eligibility)
-
-The subsequent Italian queen-recapture hint correction also preserves the same sixty-move Game Review JSON exactly. The two fresh sixteen-ply studies retain all moves and no rating; they do not close the nine matched classification gaps. [Scored line continuity](ai-quality.md#scored-line-continuity)
-
-The subsequent Sicilian exact-tie hint preference also preserves the sixty matched Game Review results exactly. It changes hint selection, not the review classification model; the nine stable disagreements remain open. [Preference on exact score ties](ai-quality.md#preference-on-exact-score-ties)
+A legal replay verifies the moves in the displayed line. Classification also depends on the scores and policy used by that report. A change to a hint and a change to review grading require separate checks. [Review comparisons](../testing/engine/hard-hint-study.md) · [Analysis sources](analysis-sources.md)
 
 ## Persistent per-move work
 
-[ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java) retains legacy native comparisons. Web Stockfish and Android's [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java) keep separate durable external observations. Android commits each complete free/played pair before advancing progress. A new process restores the validated prefix, searches only missing pairs and aggregates completed work without UCI searches. The RAM hint cache and diagnostic UCI receipts remain separate. Completed reports retain the versioned archive codec. [APK parity and recovery checks](../testing/android/apk-review.md)
+If the calculation stops, reopen Game Review for that game. The engine starts with the comparisons it can verify from the saved journal and searches only the missing moves.
 
-- **Evidence before grades.** Persist best/played observations, common depth, both complete legal lines and source-specific work. Native samples retain any actual sacrifice and forcing receipt; Stockfish samples retain build/source/options, CP/mate, WDL and reported work without a fabricated native proof. Final assembly derives grades and accuracy from those samples. Existing rating eligibility belongs to the finished game and its native opponent policy; replacing the analyzer does not measure a new opponent Elo or candidate ΔElo. Opening-reference scores and gameplay hint values are never substituted.
-- **Restart and branches.** Bind work to stable game ID, original setup and exact move history. Reload keeps the common prefix; taking back or branching discards the changed suffix. Replacing or evicting a game prevents late writes. Native work fingerprints its rules/search/evaluation YAML. External work instead binds raw evidence to the actual engine build, source and options; classification is derived with the current policy. A modified or foreign external journal is rejected and recollected, never graded as stored evidence.
-- **Persistence.** Android uses MatchStore preference transactions and a separate `stockfish-work` field; Web external work has its own Lite namespace beside the game ledger. An older collector cannot shorten a longer compatible prefix. Slot replacement and archive eviction remove their associated external work. Retain old Native archives with their original provider; explicit Stockfish reanalysis replaces analysis atomically while preserving the game ID and played history. Write failures stay visible and cannot mark a partial report complete.
-- **Scheduling.** One background collector coalesces rapid checkpoints. A final request joins the work already in flight. A destroyed native screen cancels collection without late notifications. If the user finishes faster than analysis, the final screen waits only for missing work. The independent study-board review remains on demand. [Tests](../testing/README.md#analysis-reuse-components)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Resume an interrupted Game Review calculation
+    accDescr: Restore the compatible saved comparisons. Search and save the missing ones. Build the report when all comparisons are available. An already complete journal skips the search.
+    Game["Same game and engine"] -->|checks| Journal["Verified journal"]
+    Journal -->|has gaps| Missing["Missing comparisons"]
+    Journal -->|all ready| Report["Complete report"]
+    Missing -->|saves all| Report
+```
+
+<details>
+<summary><strong>Legend — what survives an interruption</strong></summary>
+
+- The journal keeps complete best/played comparisons in order. It checks the original position, move history, engine version and options. A branch keeps the common part of the history and recalculates the changed moves.
+- The app reports progress after the write succeeds. A refused write leaves the last saved work available for retry. A worker from a replaced game cannot attach results to the replacement.
+- When all comparisons are ready, the report uses them without new searches. The bookmark from the archived report controls where reading resumes.
+
+</details>
+
+<details>
+<summary><strong>References — recovery and replay</strong></summary>
+
+- [Android journal and restart checks](../testing/android/apk-review.md#incremental-work) · [Web review journal](../../web/game-review.md#resuming-an-archived-match-review)
+- [Stockfish persistence test](../../atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java) · [Web progress tests](../../web/tests/review/review-progress.test.mjs)
+- [Published persistence evidence](../../artifacts/game-review/persistence-verification.md)
+
+</details>
+
+<details>
+<summary><strong>Storage, engine identity and scheduling</strong></summary>
+
+- **Storage.** Android writes `stockfish-work` through MatchStore. Web uses a separate Lite journal beside the game ledger. The most complete compatible journal stays saved. Archive eviction removes the game and its stored work. [ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java) · [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java)
+- **Evidence.** Each comparison retains the legal lines, common depth and source-specific work. Native retains actual proof and policies, while Stockfish retains its build, options, score and reported work. Explicit Stockfish reanalysis replaces the report and resets its bookmark under the same game ID and history.
+- **Scheduling.** The background collector combines quick updates. The final request joins work already in progress. Closing the Android review stops its calculation. The separate study-board review runs on demand. [Reuse checks](../testing/README.md#analysis-reuse-components)
+
+</details>

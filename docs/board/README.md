@@ -15,6 +15,7 @@ The [analysis source map](analysis-sources.md) identifies stored opening referen
 | Interpret AI choices and evidence limits | [AI evaluation](ai-quality.md) |
 | Inspect the experimental Hard A search and its gates | [Hard A contract](hard-candidates.md) |
 | Follow review state and navigation | [Game Review](game-review.md) |
+| Save or reopen a game | [Saved and finished games](#browse-saved-and-finished-games) |
 | Understand how the finished-game list recovers | [Archive recovery](#recovering-the-finished-game-list) |
 | Choose component or platform proof | [Test strategy](../testing/README.md) |
 
@@ -243,22 +244,25 @@ The script covers session recovery, localized feedback and Analysis board contro
 
 ### Browse saved and finished games
 
+Games are saved as you play. Open **Saved games** to continue playing, or **Finished games** to revisit a result and its analysis.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: From a saved or finished match to play
-    accDescr: Saved games resume in their slot. A choice from the archive opens review or a new continuation.
-    Saved["Saved games"] -->|resumes| Active["Active slot"]
-    Finished["Finished games"] -->|opens| Review["Game Review"]
-    Review -->|continues| Copy["Separate match"]
+    accTitle: Where your game goes
+    accDescr: Each accepted move saves the game. A game in progress reopens from its latest position. After the result is saved, the archive opens the board and history.
+    Move["Move played"] -->|saves| Saved["Saved game"]
+    Saved -->|reopens| Resume["Resume play"]
+    Saved -->|finish| Finished["Finished games"]
+    Finished -->|opens| History["Board and history"]
 ```
 
 <details>
-<summary><strong>Legend — match lists and continuation</strong></summary>
+<summary><strong>Legend — save, reopen and continue</strong></summary>
 
-- A finished game moves from saved to finished in the same save.
-- Each list keeps up to ten entries. The active list follows game creation order, newest first. The finished list normally shows the most recently completed results first.
-- Continuing an archived position uses an available slot and preserves the original result.
+- The app saves the moves, side to play, game settings and board orientation together. Reopening restores the last successful save.
+- Finishing the game records the result and moves it to **Finished games** in the same save. Saved games follow creation order. The archive normally lists the newest finishes first.
+- Each list holds up to ten games. Continuing from an archived position uses a free slot and preserves the original game and its review.
 
 </details>
 
@@ -271,16 +275,15 @@ flowchart LR
 
 </details>
 
-| Screen | What you see | What opens |
+| To do this | Open | What returns |
 |---|---|---|
-| Saved games | Game number, opponent, moves, status and local start time | Active match |
-| Finished games | Opponent, moves, result and local finish time | Board and history, or **📊 Game review** when saved |
+| Keep playing | **Games → Saved games** | The latest saved position and the turn. |
+| Revisit a result | **Games → Finished games** | The result, board and moves. |
+| Read or finish the analysis | Game Review for that game | The saved selection or the remaining analysis work. [How Game Review resumes](game-review.md#saving-and-verification) |
 
-The row counts each move by either color. Older entries without a date keep the title and move count.
-
-- **New game.** Use the first empty slot, then an archived slot. When all slots are active, setup announces replacement of the oldest saved match. Resuming preserves its position in the list.
-- **Archive limit.** The eleventh completion evicts the oldest result and its analysis.
-- **Recovery.** Saved games fall back to slot order if their saved order cannot be read.
+- **New game.** The app uses the first empty slot, then an archived slot. If they are all active, setup announces replacement of the oldest saved game.
+- **Archive limit.** The eleventh completion evicts the oldest result and its review, bookmark and work journal.
+- **Recovery.** Saved games fall back to slot order if their saved order cannot be read. Older entries without a date retain their title and move count.
 
 ### Recovering the finished-game list
 
@@ -380,7 +383,7 @@ Reopening with a new store restores the exact branch and step
 
 - In **New game**, choose White, Black, or Random and the AI level. The game resolves a random choice once and puts the player's color at the bottom. When you play Black, the computer opens as White. Alex plays at Basic, Mira at Advanced, and Atlas at Hard. Basic searches two plies in ordinary positions and three in elementary rook or queen endgames against a king; Advanced searches four. Normal Hard attempts six, starting with 100,000 additional nodes and an adaptive reserve up to 200,000. Explicit repertoire paths retain their configured allowance. A changed final-depth leader retains the previous complete result unless the new result proves a winning mate. In rook endgames Hard can extend by one ply, up to seven, using repetition history and the same active allowance. On equal scores, the engine favors less-visited positions and moves that develop pieces or occupy the center. The reply appears after at least 650 ms. [Policy and Stockfish validation](ai-quality.md)
 
-- The game saves the history before showing each move. Choosing a game from **Saved games** and reopening it directly restore the position, color, level, analysis, and orientation. If the engine is to move, the pause starts again and a single reply follows. Earlier saves restore with White and Basic.
+- Reopen from **Saved games** or let the app resume the active game. If an automatic computer reply is due, it starts again from the saved turn and plays once. Earlier saves restore with White and Basic.
 
 - In an AI game on mobile, the board has the largest side that fits around
   the system bars, player rows, and controls. When analysis is enabled, the
