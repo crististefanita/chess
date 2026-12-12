@@ -132,7 +132,7 @@ final class RagEditionText {
                     "{} verifies the authored payoff and {} verifies the final position");
             case HINT_AUDIT -> new Wording(
                     "## Independent quality checks",
-                    "{} verifies the retained session and {} protects the recommendation");
+                    "the recommendation in CI with {}. Run {} separately to collect real engine evidence");
             case PUZZLE_PROGRESS -> new Wording(
                     "## Puzzle progress",
                     "{}, {} and {} after restart");

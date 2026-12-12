@@ -54,10 +54,11 @@ class RagRouteCatalogTest {
                 List.of("Training060PayoffTest", "Training060TablebaseTest"), pawn.checks());
 
         var hint = RagRouteCatalog.Topic.HINT_AUDIT;
-        check.same("The hint audit selects the session reader and regression control", true, RagRouteCatalog.ROUTES.stream()
+        check.same("The hint audit guide reaches its regression and collection route", true, RagRouteCatalog.ROUTES.stream()
                 .anyMatch(route -> route.topic() == hint && route.matches("docs/testing/engine/hint-audit.md")));
-        check.same("Hint checks do not claim independent engine or platform execution",
-                List.of("HintAuditSessionTest", "HintCreditRegressionTest"), hint.checks());
+        check.same("The regression is directly selectable and the opt-in collection is a separate method",
+                List.of("HintCreditRegressionTest",
+                        "HintAuditSessionTest#collectsShortRankedPathsAndAnIdenticalPositionBudgetGrid"), hint.checks());
 
         for (String path : List.of("docs/testing/android/progress-upgrade.md", "artifacts/puzzles/progress-verification.md")) {
             check.same(path + " reaches progress verification", true, RagRouteCatalog.ROUTES.stream()

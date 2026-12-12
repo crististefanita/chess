@@ -30,7 +30,7 @@ flowchart LR
 
 - **Purpose.** Follow a short game one decision at a time, retain every offered hint and its opposing replies, and compare node budgets from identical positions. This is a diagnostic collection, with no Elo claim.
 - **Owner.** The test-side `HintAuditPolicy` and `HintAuditSession` consume the real engine through a single bounded call per decision. They do not train or configure the live opponent.
-- **Checks.** `HintAuditSessionTest` covers receipt integrity with mocks. Its separately tagged benchmark method creates an actual collection and an auditable Extent report. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java)
+- **Checks.** `HintCreditRegressionTest` protects the recommendations in RAG CI. `HintAuditSessionTest` verifies receipt integrity with mocks and provides an opt-in collection method for real engine evidence. [Plan](../../../atf-tests/src/test/resources/hint-audit.yaml) · [Contracts](../../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java)
 
 ## Run an actual collection
 
