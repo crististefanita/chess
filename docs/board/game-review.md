@@ -2,34 +2,43 @@
 
 ## Pe scurt
 
-[Contractul furnizorului Stockfish Lite](../../web/stockfish.md) descrie analiza completă și intermediară, bara de evaluare și graficul mutării selectate pe Web și Android. Compară varianta liberă cu cea jucată la aceeași adâncime finalizată, folosind același furnizor. Calificarea pe platforme consemnează separat jurnalele Android persistente, reutilizarea din memorie și arhivele complete.
+Analiza partidei arată ce ai jucat, ce recomandă motorul și cum s-a schimbat evaluarea. Android și Web păstrează local partida, raportul și poziția la care ai rămas în analiză.
 
-Analiza partidei agregă comparații complete Stockfish Lite pe Web și Android. Arhivele vechi păstrează sursa. Referințele deschiderilor și delta statică a redării au proveniență separată: [harta surselor](analysis-sources.md) · [Analize salvate și jurnale](../../web/stockfish.md#analize-salvate).
+| Vreau să… | Încep aici |
+|---|---|
+| Revăd o partidă încheiată | O deschid din **Partide încheiate**, apoi aleg analiza. [Redeschid raportul salvat](#salvare-și-verificare) |
+| Continui calculul după închidere sau restart | Deschid analiza aceleiași partide. [Reiau calculul](#lucru-persistent-pe-fiecare-mutare) |
+| Revăd un moment dintr-o partidă în curs sau din studiu | Activez **Analiză AI** într-o partidă cu mutări sau aleg **Analizează toate mutările** pe tabla de studiu. [Navighez în analiză](#navigarea-în-review-și-variantele-recomandate) |
 
-- **Domeniu.** `GameReview` calculează categoriile, precizia și variantele jucate și recomandate pentru redare. Elo cere o partidă încheiată eligibilă. [Calculul](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java)
-- **Probe.** `GameReviewTest` verifică formulele, `GameReviewTimelineTest` verifică legalitatea redării, iar `GameReviewGraphParityTest` verifică navigarea între interfețe.
+<details>
+<summary><strong>Referințe — calcul și proveniență</strong></summary>
 
-- **Analiza partidei** este disponibilă după un rezultat final, inclusiv după remiză sau renunțare. Cu **Analiză AI** bifată, meniul poate porni și analiza mutărilor înregistrate până atunci. **Analizează toate mutările** din tabla de studiu aplică aceeași căutare liniei explorate. În studiul manual, tabelul și precizia se afișează pe alb și negru. Raportul provizoriu și studiul folosesc rezultatele poziționale, iar Elo se calculează pentru o partidă încheiată eligibilă.
+- [Furnizorul Stockfish Lite](../../web/stockfish.md) stabilește proveniența comparațiilor, bara de evaluare și graficul mutării selectate. Rapoartele vechi păstrează sursa care le-a produs.
+- [Sursele analizei](analysis-sources.md) explică referințele de deschidere și evaluarea statică a redării. [GameReview.java](../../chess-core/src/main/java/ro/atf/chess/review/GameReview.java) calculează categoriile, precizia și cele două linii. Partidele încheiate eligibile pot include Elo.
+
+</details>
 
 ## De la partidă la raport
+
+Raportul folosește comparația completă dintre mutarea recomandată și cea jucată, în fiecare poziție. Arhiva poate păstra raportul complet lângă rezultat.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Move["Mutare salvată"] -->|planifică| Work["Compară rădăcini"]
-    Final["Analiza partidei"] -->|se alătură| Work
-    Work -->|salvează| Journal["Jurnal pe mutare"]
-    Journal -->|alimentează| Report["Raport"]
-    Report -->|arhivează| Archive["Partidă încheiată"]
+    accTitle: De la partidă la raportul de analiză
+    accDescr: Analiza pregătește comparațiile din mutările jucate. Comparațiile complete alcătuiesc raportul, care se poate salva lângă partida încheiată corespunzătoare.
+    Move["Mutări jucate"] -->|furnizează| Work["Compară mutările"]
+    Work -->|adună| Pairs["Comparații complete"]
+    Pairs -->|alcătuiește| Report["Raport de analiză"]
+    Report -->|atașează| Archive["Partidă încheiată"]
 ```
 
 <details>
-<summary><strong>Legendă — când se calculează și se salvează raportul</strong></summary>
+<summary><strong>Legendă — din ce se compune raportul</strong></summary>
 
-- Partida în curs și studiul cer analiza activă și cel puțin o mutare.
-- Fiecare comparație completă intră în jurnalul furnizorului. Analiza finală agregă observațiile și le salvează cu partida încheiată.
-- Raportul calculează categoriile și precizia. Elo se adaugă pentru partida
-  încheiată eligibilă, iar salvarea cere o intrare prezentă în arhivă.
+- Poți analiza o partidă în curs sau o linie de studiu după prima mutare. În partida activă folosești **Analiză AI**.
+- Fiecare comparație completă folosește același istoric, motor și adâncime pentru mutarea jucată și cea recomandată.
+- Raportul calculează categoriile și precizia. O partidă încheiată eligibilă include și Elo. Raportul se salvează în arhivă doar pentru partida încheiată corespunzătoare.
 
 </details>
 
@@ -151,24 +160,44 @@ estimare = Elo de referință + diferență Elo
 
 ## Salvare și verificare
 
-- Analiza terminată se păstrează lângă partida din arhivă. Cache-ul are versiune și amprenta SHA-256 a salvării exacte, inclusiv rezultatul și configurația. O analiză absentă, trunchiată sau incompatibilă se recalculează la redeschidere.
-- Raportul din arhivă include scorurile și liniile calculate pentru fiecare mutare. Marcajul păstrează semimutarea, linia, pasul și starea ferestrei **De ce?** după redeschidere sau restart. Închiderea explicită lasă mutarea selectată în istoric. ID-ul arhivei și amprenta salvării leagă marcajul de partida exactă. Prima deschidere pornește la final. O linie sau un pas indisponibil readuce tabla la poziția jucată.
-- Închiderea ferestrei în timpul calculului oprește căutarea. Arhiva reține ultimele zece rezultate și elimină raportul și marcajul odată cu intrarea veche. Continuarea din arhivă creează o partidă separată.
-- `GameReviewTest` verifică evaluarea, clasificarea, estimarea Elo și reconcilierea tabelului. `GameReviewGovernanceTest` verifică pragurile, reperele și catalogul ECO. `MatchArchiveTest` verifică refacerea raportului complet și respingerea cache-urilor incompatibile. [Strategia de testare](../testing/README.md#partidă-și-istoric)
-
-## Navigarea în review și variantele recomandate
-
-- Review-ul măsoară spațiul util al ferestrei după antet și zonele de sistem. În portret, tabla este cel mai mare pătrat care lasă loc barei de comenzi și începutului raportului derulabil. Într-o fereastră lată, raportul trece lateral când rămâne lizibil și tabla poate crește. Cursorul, indiciul și numele deschiderii se pot schimba fără să deplaseze tabla.
-
-- Săgețile schimbă câte o semimutare, iar comanda **Moment-cheie următor** sare la următoarea poziție marcată. Lista și graficul permit selecția directă. Tabla, notația, categoria, scorurile și markerul graficului urmăresc același cursor. Săgețile se dezactivează la capete. Bara are ținte de 48 dp și etichete accesibile în română și engleză. În ferestre foarte înguste, bara derulează orizontal. Detaliile de scor, graficul, precizia, Elo, comparația și lista mutărilor se derulează împreună.
-
-- Punctele desenate și atingerea folosesc aceeași proiecție orizontală, inclusiv marginile graficului. Atingerea alege semimutarea cea mai apropiată și sincronizează markerul, tabla și evidențierea mutării din listă. Poziția inițială nu are rând în listă. Atingerea în margini selectează poziția inițială sau finală. Comanda de accesibilitate pentru un rând derulează direct până la mutarea cerută, inclusiv într-o partidă lungă.
-
-- Numele deschiderii identificate apare la intrare. Prima navigare sau activarea variantei îl retrage din raport. **Detalii despre deschidere** din meniul de acțiuni afișează la cerere numele și codul ECO.
+Deschide aceeași partidă din **Partide încheiate**. Un raport utilizabil revine la selecția salvată. Dacă lipsește ori e incompatibil, analiza se pregătește din mutările arhivate.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Cum redeschizi analiza unei partide încheiate
+    accDescr: Arhiva deschide raportul compatibil sau îl pregătește din partida originală. Un marcaj valid readuce mutarea și pasul ales.
+    Game["Partidă încheiată"] -->|verifică| Report{"Raport utilizabil?"}
+    Report -->|da| Bookmark["Reia selecția"]
+    Report -->|nu| Prepare["Pregătește raportul"]
+```
+
+<details>
+<summary><strong>Legendă — raportul și marcajul</strong></summary>
+
+- **Raportul.** Arhiva păstrează scorurile și liniile partidei salvate. Dacă raportul e deteriorat sau incompatibil, analiza se pregătește din mutările acelei partide.
+- **Marcajul.** Ultima salvare reușită reține mutarea, linia, pasul și starea ferestrei **De ce?**. Un marcaj absent sau ilizibil deschide poziția finală. Dacă linia sau pasul salvat nu mai este disponibil, revii la poziția jucată.
+- **Înapoi din De ce?** Închiderea explicației păstrează mutarea selectată. Pornirea unei partide noi de la o mutare din arhivă păstrează partida inițială și raportul ei.
+
+</details>
+
+<details>
+<summary><strong>Referințe — arhivă și marcaj</strong></summary>
+
+- [Arhiva partidelor](../../chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java) · [Controlul arhivei Web](../../web/src/main/web/game-review.mjs)
+- [Testele arhivei](../../atf-tests/src/test/java/ro/atf/chess/match/storage/MatchArchiveTest.java) · [Testele marcajului](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java) · [Verificările pentru partidă și istoric](../testing/README.md#partidă-și-istoric)
+
+</details>
+
+## Navigarea în review și variantele recomandate
+
+Alege o mutare din listă, grafic sau cu săgețile. **De ce?** arată linia jucată și cea recomandată din aceeași poziție. **Înapoi** te readuce la mutarea selectată.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Navighează la mutarea analizată și la liniile ei
+    accDescr: Mutarea selectată controlează tabla și raportul. Deschiderea unei linii păstrează mutarea selectată și reține pasul de redare.
     Controls["Listă, grafic, săgeți"] -->|selectează| Cursor["Cursorul analizei"]
     Cursor -->|sincronizează| View["Tablă și raport"]
     Cursor -->|deschide| Replay["Linii comparate"]
@@ -192,6 +221,17 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Detalii despre afișare, comenzi și explicații</strong></summary>
+
+- Review-ul măsoară spațiul util al ferestrei după antet și zonele de sistem. În portret, tabla este cel mai mare pătrat care lasă loc barei de comenzi și începutului raportului derulabil. Într-o fereastră lată, raportul trece lateral când rămâne lizibil și tabla poate crește. Cursorul, indiciul și numele deschiderii se pot schimba fără să deplaseze tabla.
+
+- Săgețile schimbă câte o semimutare, iar comanda **Moment-cheie următor** sare la următoarea poziție marcată. Lista și graficul permit selecția directă. Tabla, notația, categoria, scorurile și markerul graficului urmăresc același cursor. Săgețile se dezactivează la capete. Bara are ținte de 48 dp și etichete accesibile în română și engleză. În ferestre foarte înguste, bara derulează orizontal. Detaliile de scor, graficul, precizia, Elo, comparația și lista mutărilor se derulează împreună.
+
+- Punctele desenate și atingerea folosesc aceeași proiecție orizontală, inclusiv marginile graficului. Atingerea alege semimutarea cea mai apropiată și sincronizează markerul, tabla și evidențierea mutării din listă. Poziția inițială nu are rând în listă. Atingerea în margini selectează poziția inițială sau finală. Comanda de accesibilitate pentru un rând derulează direct până la mutarea cerută, inclusiv într-o partidă lungă.
+
+- Numele deschiderii identificate apare la intrare. Prima navigare sau activarea variantei îl retrage din raport. **Detalii despre deschidere** din meniul de acțiuni afișează la cerere numele și codul ECO.
+
 - Becul deschide linia recomandată direct în review. La o mutare care pierde scor, **De ce?** deschide aceeași fereastră pe tot ecranul ca Teoria deschiderilor. Tabla și săgețile rămân fixe, iar explicația se derulează separat. **După mutare** și **Recomandată** pornesc din poziția anterioară mutării selectate. Prima mutare din **După mutare** este cea din partidă, iar continuarea conține replicile calculate. **Înapoi** revine la mutarea selectată, cu graficul și lista în locul în care erau. [Teoria pe tabla de analiză](openings.md#indicii-de-teorie-pe-tabla-de-analiză)
 
 - Pentru o mutare cu pierdere de scor, explicația folosește liniile validate cu regulile și istoricul poziției. În exemplul `g4`, linia jucată arată `…Qh4#`. La mat prin promovare, explicația numește piesa ajunsă pe ultima linie. La material, compară ramurile la același număr de pași și numește captura care produce cea mai mare pierdere ce persistă până la finalul comparației. Deficitul net descrie întreaga comparație. Când ramura recomandată dovedește un câștig material ratat la același orizont, explicația numește captura și valoarea care rămâne după apărare. Când dovada tactică lipsește, explicația arată evaluarea mutării jucate, evaluarea recomandării și adâncimea comună, din perspectiva culorii care mută. O linie ilegală din cache rămâne indisponibilă. [Proba mutării](../../atf-tests/src/test/java/ro/atf/chess/review/GameReviewTimelineTest.java)
@@ -200,25 +240,51 @@ flowchart LR
 
 - `GameReviewTimeline` validează fiecare mutare și culoare față de sursă. `GameReviewLayout` alege geometria din dimensiunile măsurate. Verificările componentelor și parcursul Android urmăresc sincronizarea, navigarea variantei și păstrarea partidei. [Sanity și Extent](../testing/README.md#partidă-și-istoric)
 
-## Limitările măsurate ale analizei
+</details>
 
-Studiul pereche din 18 noiembrie rulează efectiv `GameReview.analyzeLine` pe trei partide de deschidere limitate. Păstrează toate cele 60 de mutări, PV-urile jucate și recomandate legale și absența Elo pentru studiu. Rădăcinile jucate au dovezi independente Stockfish H17/H19. Nouă neconcordanțe persistă la ambele orizonturi: trei etichete native pozitive însoțesc o pierdere de cel puțin 150‰, iar șase etichete native severe însoțesc sub 10‰ pierdere. Aceasta nu evaluează independent fiecare alternativă a analizei.
+<a id="limitările-măsurate-ale-analizei"></a>
+## Limitele analizei
 
-`6.e6` din Caro–Kann este BEST cu precizia albului 100, deși rădăcina jucată pierde 533‰ / 581,5‰. `5.Nc3` din Siciliană este BLUNDER cu 0‰ / 0‰ pierdere. Sunt martori de regresie cu istoric complet pentru comparație și clasificare, nu eșecuri de navigare sau arhivare. Punctele logistice locale și WDL ale oracolului sunt modele distincte; redarea legală nu certifică eticheta. [Dovezi pereche și interpretare](../testing/engine/hard-hint-study.md) · [Criterii deschise de corecție](../feedback/README.md)
-
-## Analiza după corecția indiciului
-
-Corecția țintită a indiciului Caro–Kann păstrează rezultatul efectiv `GameReview.analyzeLine` identic după proiecția JSON pe toate cele șaizeci de mutări rejucate. Cele nouă neconcordanțe anterioare H17/H19 de clasificare rămân deschise. `6.e6` este încă etichetată BEST, iar `5.Nc3` din Siciliană BLUNDER. Istoricul păstrat și indiciul live corectat nu trebuie prezentate drept corectare a comparației din analiză. Nu se emite Elo pentru studiu. [Eligibilitatea extensiei](ai-quality.md#eligibilitatea-extensiei)
-
-Corecția italiană ulterioară a indiciului cu recaptura damei păstrează de asemenea exact JSON-ul Game Review pe aceleași șaizeci de mutări. Cele două studii noi de șaisprezece semimutări păstrează toate mutările și lipsa ratingului; nu închid cele nouă lacune de clasificare pereche. [Continuitatea variantei evaluate](ai-quality.md#continuitatea-variantei-evaluate)
-
-Preferința siciliană ulterioară pentru indiciile cu scor exact egal păstrează de asemenea exact cele șaizeci de rezultate Game Review pereche. Schimbă selecția indiciului, nu modelul de clasificare al analizei; cele nouă neconcordanțe stabile rămân deschise. [Preferința la egalitate exactă](ai-quality.md#preferința-la-egalitate-exactă-de-scor)
+Redarea legală verifică mutările din linia afișată. Categoria depinde și de scorurile și politica folosite de raport. O schimbare la indicii și o schimbare de clasificare în analiză cer verificări proprii. [Comparațiile de analiză](../testing/engine/hard-hint-study.md) · [Sursele analizei](analysis-sources.md)
 
 ## Lucru persistent pe fiecare mutare
 
-[ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java) păstrează comparațiile Native istorice. Stockfish Web și [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java) din Android păstrează observațiile externe separat. Android confirmă fiecare pereche completă liber/jucat înaintea progresului. Procesul nou restaurează prefixul validat, calculează doar perechile lipsă și agregă lucrul complet fără căutări UCI. Cache-ul RAM de indicii și recepțiile UCI de diagnostic rămân separate. Rapoartele complete păstrează codec-ul versionat de arhivă. [Paritate și recuperare APK](../testing/android/apk-review.md)
+Dacă analiza se întrerupe, redeschide-o pentru aceeași partidă. Motorul pornește de la comparațiile pe care le validează din jurnal și caută doar pentru mutările rămase.
 
-- **Dovezi înainte de categorii.** Se persistă observațiile recomandat/jucat, adâncimea comună, liniile legale complete și costul specific sursei. Native păstrează sacrificiul și eventuala dovadă forțată reală; Stockfish păstrează build/sursă/opțiuni, CP/mat, WDL și costul raportat, fără dovadă nativă inventată. Categoriile și precizia derivă din aceste date. Eligibilitatea Elo aparține partidei terminate și politicii adversarului Native; schimbarea analizorului nu măsoară un nou Elo sau ΔElo. Scorurile deschiderilor și indiciile nu substituie comparațiile.
-- **Restart și ramificare.** Jurnalul este legat de ID, configurația inițială și istoricul exact. Reîncărcarea păstrează prefixul comun; întoarcerea sau ramificarea elimină sufixul schimbat. Înlocuirea ori evacuarea refuză scrierile întârziate. Native amprentează YAML-urile regulilor/căutării/evaluării. Lucrul extern leagă dovezile brute de buildul, sursa și opțiunile motorului; clasificarea folosește politica actuală. Jurnalul modificat sau străin este respins și recalculat, nu clasificat ca dovadă salvată.
-- **Persistență.** Android folosește tranzacțiile MatchStore și câmpul separat `stockfish-work`; Web are spațiul Lite propriu lângă registrul partidelor. Colectorul vechi nu poate scurta un prefix compatibil mai lung. Înlocuirea slotului și evacuarea arhivei elimină lucrul extern asociat. Arhivele Native vechi își păstrează furnizorul; reanalizarea Stockfish explicită înlocuiește atomic analiza, păstrând ID-ul și istoricul. Scrierea eșuată rămâne vizibilă și nu poate marca un raport parțial drept complet.
-- **Planificare.** Un singur colector din fundal reunește checkpoint-urile rapide. Cererea finală așteaptă lucrul deja pornit. Ecranul nativ distrus oprește colectarea fără notificări întârziate. Dacă jucătorul termină mai repede decât analiza, ecranul final așteaptă doar lucrul lipsă. Analiza tablei independente de studiu rămâne la cerere. [Teste](../testing/README.md#componente-pentru-reutilizarea-analizei)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum reiei calculul analizei după o întrerupere
+    accDescr: Recuperează comparațiile compatibile din jurnal. Calculează și salvează ce lipsește. Alcătuiește raportul când toate sunt disponibile. Un jurnal complet sare etapa de căutare.
+    Game["Partidă și motor"] -->|verifică| Journal["Jurnal verificat"]
+    Journal -->|are goluri| Missing["Comparații lipsă"]
+    Journal -->|toate gata| Report["Raport complet"]
+    Missing -->|salvează tot| Report
+```
+
+<details>
+<summary><strong>Legendă — ce rămâne după o întrerupere</strong></summary>
+
+- Jurnalul păstrează în ordine comparațiile complete dintre mutarea recomandată și cea jucată. Verifică poziția inițială, istoricul, versiunea și opțiunile motorului. O ramificare păstrează partea comună a istoricului și recalculează mutările schimbate.
+- Aplicația afișează progresul după salvarea reușită. O scriere refuzată lasă ultima salvare disponibilă pentru reîncercare. Un calcul pornit pentru o partidă înlocuită nu poate scrie în noua partidă.
+- Când toate comparațiile sunt disponibile, raportul le folosește fără căutări noi. Marcajul din raportul arhivat stabilește de unde reiei citirea.
+
+</details>
+
+<details>
+<summary><strong>Referințe — recuperare și rejucare</strong></summary>
+
+- [Jurnalul Android și verificarea restartului](../testing/android/apk-review.md#lucru-incremental) · [Jurnalul Web](../../web/game-review.md#reluarea-analizei-unei-partide-arhivate)
+- [Testul de persistență Stockfish](../../atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java) · [Testele de progres Web](../../web/tests/review/review-progress.test.mjs)
+- [Dovezile publicate pentru persistență](../../artifacts/game-review/persistence-verification.md)
+
+</details>
+
+<details>
+<summary><strong>Stocare, identitatea motorului și programarea analizei</strong></summary>
+
+- **Stocare.** Android scrie `stockfish-work` prin MatchStore. Web folosește un jurnal Lite separat, lângă registrul partidelor. Rămâne salvat jurnalul compatibil cel mai complet. Eliminarea din arhivă șterge partida și lucrul ei salvat. [ReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java) · [StockfishReviewJournal](../../chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java)
+- **Dovezi.** Fiecare comparație păstrează liniile legale, adâncimea comună și lucrul specific sursei. Native păstrează demonstrația efectivă și politicile ei, iar Stockfish păstrează buildul, opțiunile, scorul și lucrul raportat. Reanalizarea explicită cu Stockfish înlocuiește raportul și resetează marcajul, cu același ID și istoric al partidei.
+- **Programare.** Colectorul din fundal reunește actualizările rapide. Cererea de analiză finală se alătură lucrului pornit. Închiderea analizei Android oprește calculul ei. Pe tabla de studiu analiza se face la cerere. [Verificarea reutilizării](../testing/README.md#componente-pentru-reutilizarea-analizei)
+
+</details>

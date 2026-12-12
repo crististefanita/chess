@@ -15,6 +15,7 @@
 | Interpretează alegerile AI și limitele dovezilor | [Evaluarea AI](ai-quality.md) |
 | Înțelegerea căutării experimentale Hard A și a porților sale | [Contractul Hard A](hard-candidates.md) |
 | Urmărește starea și navigarea analizei | [Game Review](game-review.md) |
+| Salvează sau redeschide o partidă | [Partide salvate și încheiate](#partide-salvate-și-încheiate) |
 | Înțelege recuperarea listei de partide încheiate | [Recuperarea arhivei](#recuperarea-listei-de-partide-încheiate) |
 | Alege proba de componentă sau de platformă | [Strategia de testare](../testing/README.md) |
 
@@ -243,22 +244,25 @@ The script covers session recovery, localized feedback and Analysis board contro
 
 ### Partide salvate și încheiate
 
+Partida se salvează pe măsură ce joci. Deschide **Partide salvate** ca să continui jocul sau **Partide încheiate** ca să revezi rezultatul și analiza.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: De la partide salvate sau încheiate la joc
-    accDescr: O partidă salvată revine în locul ei. Din arhivă poți deschide analiza sau o continuare separată.
-    Saved["Partide salvate"] -->|reia| Active["Loc activ"]
-    Finished["Partide încheiate"] -->|deschide| Review["Analiza partidei"]
-    Review -->|continuă| Copy["Partidă separată"]
+    accTitle: Unde ajunge partida ta
+    accDescr: Fiecare mutare acceptată salvează partida. O partidă în curs se redeschide la ultima poziție. După salvarea rezultatului, arhiva deschide tabla și istoricul.
+    Move["Mutare jucată"] -->|salvează| Saved["Partidă salvată"]
+    Saved -->|redeschide| Resume["Reia jocul"]
+    Saved -->|la final| Finished["Partide încheiate"]
+    Finished -->|deschide| History["Tablă și istoric"]
 ```
 
 <details>
-<summary><strong>Legendă — liste și continuare</strong></summary>
+<summary><strong>Legendă — salvare, redeschidere și continuare</strong></summary>
 
-- O partidă încheiată trece din salvate în încheiate în aceeași salvare.
-- Fiecare listă păstrează cel mult zece intrări. Lista activă urmează ordinea în care au fost create partidele, cu cele mai noi primele. Arhiva afișează de obicei primele rezultatele încheiate cel mai recent.
-- Continuarea din arhivă folosește un loc disponibil și păstrează rezultatul original.
+- Aplicația salvează împreună mutările, culoarea la mutare, setările partidei și orientarea tablei. Redeschiderea restabilește ultima salvare reușită.
+- La final, aceeași salvare înregistrează rezultatul și mută partida în **Partide încheiate**. Partidele salvate urmează ordinea creării. Arhiva afișează de obicei primele rezultatele cele mai recente.
+- Fiecare listă păstrează până la zece partide. Continuarea dintr-o poziție arhivată folosește un loc liber și păstrează partida inițială și analiza ei.
 
 </details>
 
@@ -271,16 +275,15 @@ flowchart LR
 
 </details>
 
-| Ecran | Ce vezi | Ce deschizi |
+| Ce vrei să faci | Ce deschizi | Ce revine |
 |---|---|---|
-| Partide salvate | Număr de partidă, adversar, mutări, stare și ora locală de start | Partida activă |
-| Partide încheiate | Adversar, mutări, rezultat și ora locală de final | Tabla și istoricul sau **📊 Analiza partidei** dacă este salvată |
+| Continui jocul | **Partide → Partide salvate** | Ultima poziție salvată și culoarea la mutare. |
+| Revezi rezultatul | **Partide → Partide încheiate** | Rezultatul, tabla și mutările. |
+| Citești sau termini analiza | Analiza partidei respective | Selecția salvată sau calculele rămase. [Cum reiei analiza](game-review.md#salvare-și-verificare) |
 
-Rândul numără fiecare mutare a oricărei culori. Intrările vechi fără dată păstrează titlul și numărul mutărilor.
-
-- **Partidă nouă.** Se folosește primul loc gol, apoi un loc arhivat. Dacă toate locurile sunt active, configurarea anunță înlocuirea celei mai vechi partide salvate. Reluarea îi păstrează poziția în listă.
-- **Limita arhivei.** Al unsprezecelea rezultat elimină cel mai vechi rezultat și analiza lui.
-- **Recuperare.** Partidele salvate revin la ordinea locurilor când ordinea memorată nu poate fi citită.
+- **Partidă nouă.** Aplicația folosește primul loc gol, apoi un loc arhivat. Dacă toate sunt active, configurarea anunță înlocuirea celei mai vechi partide salvate.
+- **Limita arhivei.** Al unsprezecelea rezultat elimină cel mai vechi rezultat și analiza, marcajul și jurnalul lui.
+- **Recuperare.** Dacă ordinea salvată nu poate fi citită, lista partidelor salvate folosește ordinea locurilor. Intrările vechi fără dată păstrează titlul și numărul mutărilor.
 
 ### Recuperarea listei de partide încheiate
 
@@ -380,7 +383,7 @@ Reopening with a new store restores the exact branch and step
 
 - În **Partidă nouă**, alege culoarea Alb, Negru sau Aleatoriu și nivelul AI. Jocul rezolvă alegerea aleatorie o singură dată și așază culoarea jucătorului jos. Când joci cu negrul, calculatorul deschide cu albele. Alex joacă la Basic, Mira la Advanced și Atlas la Hard. Basic caută două semimutări în pozițiile obișnuite și trei în finalurile elementare de turn sau damă contra regelui; Advanced caută patru. Hard obișnuit încearcă șase, pornind de la 100.000 de noduri suplimentare și cu o rezervă adaptivă până la 200.000. Căile explicite din repertoriu își păstrează alocația configurată. Schimbarea liderului la adâncimea finală păstrează rezultatul complet anterior, cu excepția unui rezultat nou care dovedește matul câștigător. În finalurile de turnuri Hard poate extinde cu încă o semimutare, până la șapte, folosind istoricul repetițiilor și aceeași alocație activă. La egalitate, motorul preferă pozițiile vizitate mai rar și mutările care dezvoltă piesele sau ocupă centrul. Replica apare după cel puțin 650 ms. [Politica și validarea Stockfish](ai-quality.md)
 
-- Jocul salvează istoricul înainte de a afișa fiecare mutare. Alegerea unei partide din **Partide salvate** și redeschiderea directă refac poziția, culoarea, nivelul, analiza și orientarea. Dacă motorul are mutarea, pauza reîncepe și urmează o singură replică. Salvările anterioare revin cu Alb și Basic.
+- Redeschide partida din **Partide salvate** sau lasă aplicația să reia partida activă. Dacă urmează o replică automată a calculatorului, aceasta pornește din nou de la poziția salvată și se joacă o singură dată. Salvările mai vechi revin cu Alb și nivelul Basic.
 
 - Într-o partidă cu AI, pe mobil, tabla are latura maximă care încape după
   barele sistemului, rândurile jucătorilor și comenzi. Când analiza este
