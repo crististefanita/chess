@@ -22,7 +22,7 @@
         <dependency>
             <groupId>atf.api</groupId>
             <artifactId>atf-reporting</artifactId>
-            <version>1.0.0-j25</version>
+            <version>1.0.0-j34</version>
             <scope>test</scope>
         </dependency>
         <dependency>
