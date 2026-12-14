@@ -43,6 +43,7 @@ jobs:
         shell: pwsh
         env:
           CHESS_SUITE: ${{ matrix.suite }}
+          ATF_REPORT_ROOT: artifacts/runs
         run: |
           $ErrorActionPreference = 'Stop'
           $source = (git rev-parse --verify HEAD).Trim()
@@ -51,6 +52,8 @@ jobs:
           }
 
           $workRoot = Join-Path $env:RUNNER_TEMP "chess-$env:CHESS_SUITE"
+          $reportRoot = Join-Path (Join-Path $env:GITHUB_WORKSPACE $env:ATF_REPORT_ROOT) "chess-$env:CHESS_SUITE-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $reportRoot | Out-Null
           New-Item -ItemType Directory -Path $workRoot | Out-Null
           $env:TEMP = $workRoot
           $env:TMP = $workRoot
@@ -62,13 +65,19 @@ jobs:
           $maven = @(./release-tools/scripts/New-ChessMavenArguments.ps1 @repoArgs)
 
           @("source=$source", "suite=$env:CHESS_SUITE", "run=$env:GITHUB_RUN_ID/$env:GITHUB_RUN_ATTEMPT") |
-              Set-Content -LiteralPath (Join-Path $workRoot 'execution.txt') -Encoding utf8
-          $extent = Join-Path $workRoot 'extent.html'
+              Set-Content -LiteralPath (Join-Path $reportRoot 'execution.txt') -Encoding utf8
+          $extent = Join-Path $reportRoot 'extent.html'
           mvn @maven -B -ntp -pl atf-tests -am clean test "-Dtest=$env:CHESS_SUITE" '-Dsurefire.failIfNoSpecifiedTests=false' `
               "-Dchess.ci.commit=$source" "-DargLine=-Djava.io.tmpdir=$workRoot" "-Dchess.extent=$extent"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (!(Test-Path -LiteralPath $extent -PathType Leaf) -or
-              !(Get-ChildItem -LiteralPath 'atf-tests/target/surefire-reports' -Filter 'TEST-*.xml' -File -ErrorAction SilentlyContinue)) {
+          $testExit = $LASTEXITCODE
+          $native = @(Get-ChildItem -LiteralPath 'atf-tests/target/surefire-reports' -Filter 'TEST-*.xml' -File -ErrorAction SilentlyContinue)
+          if ($native.Count) {
+              $junit = Join-Path $reportRoot 'junit'
+              New-Item -ItemType Directory -Path $junit | Out-Null
+              foreach ($file in $native) { Copy-Item -LiteralPath $file.FullName -Destination $junit }
+          }
+          if ($testExit -ne 0) { exit $testExit }
+          if (!(Test-Path -LiteralPath $extent -PathType Leaf) -or !$native.Count) {
               throw 'A passing suite must produce Extent and native Surefire XML.'
           }
 
@@ -77,7 +86,4 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: chess-${{ matrix.suite }}-${{ github.run_attempt }}-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/chess-${{ matrix.suite }}/execution.txt
-            ${{ runner.temp }}/chess-${{ matrix.suite }}/extent.html
-            atf-tests/target/surefire-reports/TEST-*.xml
+          path: artifacts/runs/chess-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
