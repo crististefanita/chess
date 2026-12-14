@@ -52,8 +52,8 @@
                         <phase>initialize</phase>
                         <goals><goal>install-file</goal></goals>
                         <configuration>
-                            <file>${project.basedir}/lib/atf-reporting-1.0.0-j25.jar</file>
-                            <pomFile>${project.basedir}/lib/atf-reporting-1.0.0-j25.pom</pomFile>
+                            <file>${project.basedir}/lib/atf-reporting-1.0.0-j34.jar</file>
+                            <pomFile>${project.basedir}/lib/atf-reporting-1.0.0-j34.pom</pomFile>
                         </configuration>
                     </execution>
                     <execution>
