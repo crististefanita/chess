@@ -10,7 +10,7 @@ function Get-ChessReleaseWorkspace {
         if ((Test-Path -LiteralPath (Join-Path $root 'pom.xml') -PathType Leaf) -and
             (Test-Path -LiteralPath (Join-Path $root 'release-tools/pom.xml') -PathType Leaf) -and
             (Test-Path -LiteralPath (Join-Path $root 'chess-core') -PathType Container) -and
-            (Test-Path -LiteralPath (Join-Path $root 'release/index.json') -PathType Leaf)) {
+            (Test-Path -LiteralPath (Join-Path $root 'artifacts/releases/index.json') -PathType Leaf)) {
             return [pscustomobject]@{
                 ProjectRoot = $root
                 ModuleRoot = Join-Path $root 'release-tools'

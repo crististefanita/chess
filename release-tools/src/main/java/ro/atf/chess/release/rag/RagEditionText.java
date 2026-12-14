@@ -251,7 +251,7 @@ final class RagEditionText {
                     "{}");
             case RELEASE_ARCHIVE -> new Wording(
                     "## Local published release",
-                    "{} and {}. Close delivery with ReleaseGate local-delivery on C:\\work\\1\\atf_j7\\release.");
+                    "{} and {}. Close delivery with ReleaseGate local-delivery on artifacts/published.");
             case RELEASE_DOSSIER -> new Wording(
                     "## Report layout",
                     "the retained report indexes, receipt ZIPs and Extent with {} and {}");

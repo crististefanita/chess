@@ -39,7 +39,7 @@ flowchart LR
 
 Use `ReplayBoardLayoutTest` and `ReplayCheckpointTest` for the JVM checks.
 
-For a release, the [UI scope policy](ui-promotion.md) decides which receipts are required. The [edition catalog](../../../release/README.md#published-release) identifies the actual archived report.
+For a release, the [UI scope policy](ui-promotion.md) decides which receipts are required. The [edition catalog](../../../artifacts/releases/README.md#published-release) identifies the actual archived report.
 
 ## Compact release probe
 

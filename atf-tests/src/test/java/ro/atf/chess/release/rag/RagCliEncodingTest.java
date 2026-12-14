@@ -132,11 +132,11 @@ class RagCliEncodingTest {
         Path root = Files.createTempDirectory(folder, "Sah · é â î-");
         Files.createDirectories(root.resolve("release-tools"));
         Files.createDirectories(root.resolve("chess-core"));
-        Files.createDirectories(root.resolve("release"));
+        Files.createDirectories(root.resolve("artifacts/releases"));
         Files.createDirectories(root.resolve("docs/feedback"));
         Files.writeString(root.resolve("pom.xml"), "<project/>", StandardCharsets.UTF_8);
         Files.writeString(root.resolve("release-tools/pom.xml"), "<project/>", StandardCharsets.UTF_8);
-        Files.writeString(root.resolve("release/index.json"), "{}", StandardCharsets.UTF_8);
+        Files.writeString(root.resolve("artifacts/releases/index.json"), "{}", StandardCharsets.UTF_8);
         Files.writeString(root.resolve("docs/code-quality.md"), DOCUMENT, StandardCharsets.UTF_8);
         Files.writeString(root.resolve("docs/feedback/README.md"), "# Feedback · Chess Lab\n" + UNICODE + "\n", StandardCharsets.UTF_8);
         return root;

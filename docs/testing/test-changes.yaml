@@ -7386,3 +7386,291 @@ testChanges:
     test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
     contract: "Verify the current source ownership with the strict J0 package and directory rule."
     allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-DOC-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.DocumentationGovernanceTest#publishedEditionIndexesEveryRetainedEvidenceFile
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-PAIR-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-IDENTITY-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java
+    test: ro.atf.chess.governance.documentation.navigation.ProjectDocumentationIdentityTest#legacyRoutesAreRejectedWhileTechnicalIdentifiersAndEvidenceKeepTheirMeaning
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-ARCHIVE-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/archives/PublishedReleaseArchiveTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/archives/PublishedReleaseArchiveTest.java
+    test: ro.atf.chess.release.archives.PublishedReleaseArchiveTest#copiesOnlyThePublishedEditionAndPreservesExperimentalSources
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-POLICY-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-LAYOUT-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-VERSION-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-DOSSIER-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java
+    test: ro.atf.chess.release.qualification.ReleaseDossierTest#retainedEditionsReplayFromTheCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-CLI-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java
+    test: ro.atf.chess.release.rag.RagCliEncodingTest#redirectedStdoutPreservesUnicodeAndCitationHashesUnderLegacyCodepages
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-EVIDENCE-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagEvidenceReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagEvidenceReviewTest.java
+    test: ro.atf.chess.release.rag.RagEvidenceReviewTest#cliBindsActualReceiptsAndRemainsAdvisory
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-PLAN-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagPlanPreparationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagPlanPreparationTest.java
+    test: ro.atf.chess.release.rag.RagPlanPreparationTest#ciPlanReconcilesOriginalXmlWithoutACandidateReceipt
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-ROOT-POM-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-TESTS-POM-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-TOOLS-POM-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-ANDROID-VERSION-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-SIGNING-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: release-tools/scripts/Initialize-J7Signing.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-CONTINUITY-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: release-tools/scripts/verify-signing-continuity.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-WORKSPACE-EN
+    base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
+    from: release-tools/scripts/ReleaseWorkspace.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-DOC-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.DocumentationGovernanceTest#publishedEditionIndexesEveryRetainedEvidenceFile
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-PAIR-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.DocumentationPairGovernanceTest#pairedGateRejectsInventoryStructureLinksAndEvidenceDrift
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-IDENTITY-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java
+    test: ro.atf.chess.governance.documentation.navigation.ProjectDocumentationIdentityTest#legacyRoutesAreRejectedWhileTechnicalIdentifiersAndEvidenceKeepTheirMeaning
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-ARCHIVE-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/archives/PublishedReleaseArchiveTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/archives/PublishedReleaseArchiveTest.java
+    test: ro.atf.chess.release.archives.PublishedReleaseArchiveTest#copiesOnlyThePublishedEditionAndPreservesExperimentalSources
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-POLICY-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-LAYOUT-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-VERSION-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-DOSSIER-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java
+    test: ro.atf.chess.release.qualification.ReleaseDossierTest#retainedEditionsReplayFromTheCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-CLI-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java
+    test: ro.atf.chess.release.rag.RagCliEncodingTest#redirectedStdoutPreservesUnicodeAndCitationHashesUnderLegacyCodepages
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-EVIDENCE-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagEvidenceReviewTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagEvidenceReviewTest.java
+    test: ro.atf.chess.release.rag.RagEvidenceReviewTest#cliBindsActualReceiptsAndRemainsAdvisory
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-PLAN-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagPlanPreparationTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagPlanPreparationTest.java
+    test: ro.atf.chess.release.rag.RagPlanPreparationTest#ciPlanReconcilesOriginalXmlWithoutACandidateReceipt
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-ROOT-POM-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-TESTS-POM-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: atf-tests/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-TOOLS-POM-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: release-tools/pom.xml
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-ANDROID-VERSION-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: android/app/build.gradle
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+    test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-SIGNING-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: release-tools/scripts/Initialize-J7Signing.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-CONTINUITY-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: release-tools/scripts/verify-signing-continuity.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-ARTIFACT-CATALOG-WORKSPACE-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: release-tools/scripts/ReleaseWorkspace.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false

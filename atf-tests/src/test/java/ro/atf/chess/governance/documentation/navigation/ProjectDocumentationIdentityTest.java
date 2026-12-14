@@ -48,7 +48,7 @@ class ProjectDocumentationIdentityTest {
         check.same("Current routes and the existing signing protocol remain valid", false,
                 LEGACY_NAME.matcher("chess J7_SIGNING_STORE Initialize-J7Signing.ps1").find());
         check.same("Historical release evidence is excluded from editorial rewriting", false,
-                activeGuide("release/0.16.0/reports/README.md"));
+                activeGuide("artifacts/releases/0.16.0/reports/README.md"));
     }
 
     @Test void historicalLinksPointAtCommitsThatActuallyContainTheEvidence(Checks check) throws Exception {

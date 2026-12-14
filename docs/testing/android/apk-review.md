@@ -93,7 +93,7 @@ flowchart LR
 
 Publish `android-game-review.html` from `game-review.txt` with `-Dtest=AndroidSanityPublication#publishGameReviewSanity` and `-Dchess.android.receipt=$receipt`. Keep all three raw receipts, execution metadata and captures together. The publisher checks their run ID, the PID change between Why and restore, APK and device identity, and capture fingerprints.
 
-Use the same candidate and run identity for the promotion request. Keep the results, device settings and original receipts with the published APK. [Promotion request](ui-promotion.md#receipt-contract) · [Published release evidence](../../../release/README.md#published-release)
+Use the same candidate and run identity for the promotion request. Keep the results, device settings and original receipts with the published APK. [Promotion request](ui-promotion.md#receipt-contract) · [Published release evidence](../../../artifacts/releases/README.md#published-release)
 
 ## Choosing evidence for recovery
 

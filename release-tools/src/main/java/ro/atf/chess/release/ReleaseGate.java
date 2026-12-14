@@ -27,7 +27,7 @@ public final class ReleaseGate {
             return;
         }
         if (args.length > 0 && "local-delivery".equals(args[0])) {
-            if (args.length != 5) throw new IllegalArgumentException("Expected local-delivery <Git source> <publication SHA> <destination release> <verified APK>");
+            if (args.length != 5) throw new IllegalArgumentException("Expected local-delivery <Git source> <publication SHA> <artifacts/published> <verified APK>");
             var result = PublishedReleaseArchive.verify(Path.of(args[1]), args[2], Path.of(args[3]), Path.of(args[4]));
             System.out.printf("PASS local-delivery version=%s publication=%s files=%d%n", result.version(), result.sourceCommit(), result.files());
             return;

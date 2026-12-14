@@ -1,13 +1,13 @@
-release/*/reports/*.html -text
+artifacts/releases/*/reports/*.html -text
 # Keep the receipt bytes bound by qualification.json across checkout settings.
-release/*/reports/test-change-review-execution.json -text
-release/*/reports/hint-analysis-execution.json -text
+artifacts/releases/*/reports/test-change-review-execution.json -text
+artifacts/releases/*/reports/hint-analysis-execution.json -text
 
 # Published POM bytes must match their producer hash and the copy inside the JAR.
 lib/*.pom -text
-release/*/reports/analysis-compact-execution.json -text
+artifacts/releases/*/reports/analysis-compact-execution.json -text
 
-release/*/reports/documentation-pair.txt -text
+artifacts/releases/*/reports/documentation-pair.txt -text
 
 # Preserve the independently pinned Stockfish loader, WASM and licence bytes.
 web/src/main/web/stockfish/** -text whitespace=cr-at-eol
@@ -18,8 +18,8 @@ android/app/src/main/assets/stockfish/** -text whitespace=cr-at-eol
 android/app/src/main/assets/stockfish/source/*.patch -whitespace
 # The build guard compares this recipe byte-for-byte with its packaged copy.
 android/tools/Build-Stockfish.ps1 -text
-release/** -linguist-detectable
+artifacts/releases/** -linguist-detectable
 
 # Preserve original generated verification receipts, including their line endings.
-release/*/reports/** -text -whitespace
-release/*/reports/README.md text whitespace=trailing-space,space-before-tab
+artifacts/releases/*/reports/** -text -whitespace
+artifacts/releases/*/reports/README.md text whitespace=trailing-space,space-before-tab

@@ -11,6 +11,6 @@
 - The Web study lesson and Game Review checks cover the position, the review selected from history, and the Stockfish comparison batches shown to the player.
 - The component suite checks the exact replies from the published 0.18.3 source. GitHub Actions also checks components and governance on both branches.
 
-[Opening references and opponent moves](../../docs/board/analysis-sources.md)
+[Opening references and opponent moves](../../../docs/board/analysis-sources.md)
 
 [Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.3](../0.18.3/README.md)

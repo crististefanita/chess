@@ -70,6 +70,6 @@ Unfiltered Maven uses `ChessJvmSuite`. It includes component and governance case
 
 1. **Check the selection.** Verify the source revision, exact suite or method, inputs, and platform profile when applicable.
 2. **Check the observation.** Use expected and actual values in Extent with the corresponding Surefire result, native receipt or browser capture. For an imported receipt, retain the original run identity and its verdict.
-3. **Check the scope.** Record the boundary actually exercised and any check still needed. The optional [LangGraph review](test-matrix.md#langgraph-review) reconciles JVM plans and original receipts. [Published evidence](../release/README.md) goes through release qualification.
+3. **Check the scope.** Record the boundary actually exercised and any check still needed. The optional [LangGraph review](test-matrix.md#langgraph-review) reconciles JVM plans and original receipts. [Published evidence](../artifacts/releases/README.md) goes through release qualification.
 
 If a failure needs another run, use a fresh report and keep the original failure available for comparison. [Testing index](../docs/testing/README.md) · [Evidence lifecycle](../docs/testing/documentation-lifecycle.md)

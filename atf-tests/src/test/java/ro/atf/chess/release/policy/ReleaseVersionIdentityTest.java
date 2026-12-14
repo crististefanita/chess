@@ -26,11 +26,11 @@ class ReleaseVersionIdentityTest {
         String gradle = Files.readString(root.resolve("android/app/build.gradle"));
         String name = field(gradle, "versionName\\s+'([^']+)'");
         int code = Integer.parseInt(field(gradle, "versionCode\\s+(\\d+)"));
-        var published = new ObjectMapper().readTree(root.resolve("release/index.json").toFile());
+        var published = new ObjectMapper().readTree(root.resolve("artifacts/releases/index.json").toFile());
         String current = published.path("currentVersion").asText();
         int previousCode = published.path("versionCode").asInt();
         if (!current.equals(name)) {
-            Path reports = root.resolve("release/" + current + "/reports");
+            Path reports = root.resolve("artifacts/releases/" + current + "/reports");
             Path record = Files.isRegularFile(reports.resolve("qualification.json")) ? reports.resolve("qualification.json") : reports.resolve("build-artifact.json");
             previousCode = new ObjectMapper().readTree(record.toFile()).path("versionCode").asInt();
         }

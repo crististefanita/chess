@@ -53,7 +53,7 @@ Use a fixed position, one state transition or a controlled adapter input. Reserv
 | Benchmark | Transfer, paired Elo and timing | Fixed budget, independent reference and measured scope. [A/B and Elo](hard-ab-elo.md) |
 
 - **Choose the runner.** Use Maven/JUnit for the Android recommendation component and instrumentation for review in the installed app. The Web Stockfish end-to-end check serves the prepared bundle through loopback. [Runner and evidence guide](../../atf-tests/ATF_TestingGuide.md#test-matrix)
-- **Identify what ran.** For Android, record the installed APK and device profile. For Web, record the browser and served build. Keep the original receipts and any captures required by the claim. [Published evidence](../../release/README.md#published-release)
+- **Identify what ran.** For Android, record the installed APK and device profile. For Web, record the browser and served build. Keep the original receipts and any captures required by the claim. [Published evidence](../../artifacts/releases/README.md#published-release)
 - **Find the actual assertions.** The feature guides own the method and Extent assertion labels. [Game flow](../board/README.md#game-flow-evidence) · [Puzzles](../board/README.md#puzzle-flow-evidence) · [Openings](../board/openings.md#opening-flow-evidence)
 
 <details>

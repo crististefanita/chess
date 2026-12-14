@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use this guide to decide what to check, when the edition can ship and where to find the proof. [Published editions](../../release/README.md) · [Test execution](../testing/execution/README.md#overview) · [Review with LangGraph](#langgraph-pilot)
+Use this guide to decide what to check, when the edition can ship and where to find the proof. [Published editions](../../artifacts/releases/README.md) · [Test execution](../testing/execution/README.md#overview) · [Review with LangGraph](#langgraph-pilot)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -73,7 +73,7 @@ flowchart LR
 <summary><strong>References — qualification and evidence</strong></summary>
 
 - [Promotion commands](../testing/android/ui-promotion.md#commands)
-- [Published catalog](../../release/README.md)
+- [Published catalog](../../artifacts/releases/README.md)
 
 </details>
 
@@ -81,14 +81,14 @@ flowchart LR
 <summary><strong>Publication checklist</strong></summary>
 
 1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
-2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../release/README.md)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../artifacts/releases/README.md)
 3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
 4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
 5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
 6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
 7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
 8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
-9. Sync the published edition to the `release/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
+9. Sync the published edition to the `artifacts/published/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
 
 - The catalog uses `currentVersion` for the published edition and keeps the current and previous comparison editions in `versions`. Stage the candidate separately.
 - Keep the tag on the qualified producer commit and check the release metadata’s `targetCommit`. Resolve the canonical asset route after the draft is published. The upload response can carry an interim route.
@@ -109,14 +109,14 @@ The catalog links each edition's `reports/README.md`. Keep one direct link per e
 <summary><strong>Verify the committed release dossier</strong></summary>
 
 ```powershell
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier release
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier artifacts/releases
 ```
 
 </details>
 
 RAG selects `ReleaseDossierTest` for changes under a versioned `reports/`. The report audit remains independent of APK promotion.
 
-For native replay, obtain the exact APK, unpack the original component and native archives, and pass their suite and Game Review directories with the original Extent files. Find the version and producer commit in the edition's qualification receipt. [Release catalog](../../release/README.md)
+For native replay, obtain the exact APK, unpack the original component and native archives, and pass their suite and Game Review directories with the original Extent files. Find the version and producer commit in the edition's qualification receipt. [Release catalog](../../artifacts/releases/README.md)
 
 <details>
 <summary><strong>Verify the original component and native evidence</strong></summary>
@@ -161,7 +161,7 @@ flowchart LR
 
 </details>
 
-- Deliver the published edition to `release/` in the synchronization checkout after the publication checks. Keep staging files and the `ReleaseGate local-delivery` receipt in an external work directory.
+- Deliver the published edition to `artifacts/published/` in the synchronization checkout after the publication checks. Keep staging files and the `ReleaseGate local-delivery` receipt in an external work directory.
 - Stage outside both checkouts. Preserve the previous projection for recovery and record the absolute destination and the gate output with the RAG evidence.
 - The local `PUBLISHED_RELEASE_CHECKOUT` index contains the current edition, exact APK, Extent, receipts and edition README. The tracked catalog owns the previous comparison edition.
 - Run `ReleaseGate local-delivery` to check every delivered file. `local-sync.yaml` binds the publication commit, qualified producer and inventory. Keep the local APK and receipt outside Git. Repeating an identical delivery returns `UNCHANGED`.
@@ -177,7 +177,7 @@ git -C $workCheckout fetch --tags $releaseRemote $publicationRef
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $publication = git -C $workCheckout rev-parse --verify FETCH_HEAD
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-$destination = Join-Path $syncCheckout 'release'
+$destination = Join-Path $syncCheckout 'artifacts/published'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('chess-release-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
 & (Join-Path $workCheckout 'release-tools/scripts/sync-published-release.ps1') -PublicationCommit $publication -Destination $destination `
@@ -235,7 +235,7 @@ Use this exception when publication has explicit approval, the signer changed, a
 
 ## Signing Identity and Clean Installation
 
-- Read the current certificate from the [release catalog](../../release/README.md). Strict releases identify it in the qualification receipt. Exception releases identify it in the build receipt.
+- Read the current certificate from the [release catalog](../../artifacts/releases/README.md). Strict releases identify it in the qualification receipt. Exception releases identify it in the build receipt.
 - `Initialize-J7Signing.ps1` checks the complete signing record in `infrastructure/signing` under `-DataRoot`, outside the source and TMP. The project record in [`.atf-signing`](../../release-tools/.atf-signing/README.md) loads automatically when present. Its PKCS12 password is DPAPI-protected for the original Windows account. Recover the identity separately on a different account.
 - Load `J7_SIGNING_STORE` and `J7_SIGNING_PASSWORD` by dot-sourcing the signing script in the build session. An authorized replacement uses `-StartNewIdentity`, with `-ProjectIdentity` for the project record. Initialization uses the catalog for current certificate evidence; the continuity script can use an explicit baseline.
 - `signing-continuity` requires the same certificate in `UPGRADE`. A changed certificate needs `CLEAN_INSTALL`. Android does not migrate local saves across different signers. Signed distribution sanity checks the installed APK bytes and requires a device without the game package. [Certificate controls](../../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java)
@@ -284,7 +284,7 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
 
 Build the Web bundle from the same commit and supply it through both `chess.study.bundle` and `chess.web.bundle`. Archive the component Surefire directory before the Android publisher writes additional XML. The Stockfish Web probe uses the same bundle. Set $hostStockfish to the Stockfish 19 executable and $hostReceipts to the external directory for UCI receipts. [Web build](../../web/README.md#build-and-verification)
 
-Prepare one schema-1 promotion request and reuse it for qualification and publication. Use the exact APK, original receipts, Extent and affected captures. [Receipt contract](../testing/android/ui-promotion.md#receipt-contract) · [Android selectors and receipts](../testing/android/ui-promotion.md#android-selectors-and-receipts) · [Edition evidence](../../release/README.md#published-release)
+Prepare one schema-1 promotion request and reuse it for qualification and publication. Use the exact APK, original receipts, Extent and affected captures. [Receipt contract](../testing/android/ui-promotion.md#receipt-contract) · [Android selectors and receipts](../testing/android/ui-promotion.md#android-selectors-and-receipts) · [Edition evidence](../../artifacts/releases/README.md#published-release)
 
 For private access, read the English README with an authenticated account, match the tagged asset’s `browser_download_url` and verify the complete download through the API. Use Git Credential Manager and a fresh external output directory. Review historical releases with the verifier from their qualified producer commit. [GitHub assets API](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
 

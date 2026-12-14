@@ -23,7 +23,7 @@ Choose a check by the behavior you want to observe. The [testing strategy](ATF_T
 - [Testing guide](../../atf-tests/ATF_TestingGuide.md) · [Executable matrix](../../atf-tests/test-matrix.md)
 - [Android verification](android/README.md) · [UI qualification](android/ui-promotion.md)
 - [Test changes against Git](#test-changes-against-a-git-baseline) · [Documentation governance](../governance/README.md)
-- [Published evidence](../../release/README.md#published-release) · [Evidence lifecycle](documentation-lifecycle.md)
+- [Published evidence](../../artifacts/releases/README.md#published-release) · [Evidence lifecycle](documentation-lifecycle.md)
 
 </details>
 

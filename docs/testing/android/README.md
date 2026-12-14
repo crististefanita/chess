@@ -44,4 +44,4 @@ flowchart LR
 | 🔄 [Signed upgrade](progress-upgrade.md) | Both APK identities and state before and after the install-over. |
 | 🛡️ [UI evidence policy](ui-promotion.md) | Scopes selected by the Git diff and matching run identities for promotion. |
 
-Use the [executable matrix](../../../atf-tests/test-matrix.md) for a JVM selector, the [testing strategy](../ATF_TestingStrategy.md) for the observation level and [published evidence](../../../release/README.md) for retained release results.
+Use the [executable matrix](../../../atf-tests/test-matrix.md) for a JVM selector, the [testing strategy](../ATF_TestingStrategy.md) for the observation level and [published evidence](../../../artifacts/releases/README.md) for retained release results.

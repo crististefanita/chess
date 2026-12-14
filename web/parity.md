@@ -84,7 +84,7 @@ flowchart LR
 
 - [Pages workflow](../.github/workflows/chess-pages.yml) · [Request validator](scripts/validate-publication-request.mjs) · [Deploy policy](scripts/deploy-pages.mjs)
 - [Workflow component](../atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java) · [Deployment policy tests](tests/publication/pages-deployment.test.mjs)
-- [Web upgrade checks](verification.md#updating-the-web-bundle) · [Release process](../docs/release/README.md) · [Published APK](../release/README.md)
+- [Web upgrade checks](verification.md#updating-the-web-bundle) · [Release process](../docs/release/README.md) · [Published APK](../artifacts/releases/README.md)
 
 </details>
 

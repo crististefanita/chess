@@ -195,7 +195,7 @@ sequenceDiagram
 | Mate in two and three | A saturated queue, all three MultiPV roots, the depth and signed mate distance, and the complete legal principal variation for each position. |
 | Close while full | The reader exits and the canceled search publishes no hint. |
 
-The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Release catalog](../release/README.md)
+The probe supplies deterministic UCI bursts through the Java process boundary. The published reports retain separate component and signed Android receipts. [Process burst test](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java) · [Native transport](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Release catalog](../artifacts/releases/README.md)
 
 ### Rendered Stockfish probe
 

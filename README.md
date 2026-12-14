@@ -223,5 +223,5 @@ flowchart LR
 | How are rules, puzzles and learning state defined? | [Board and learning](docs/board/README.md) |
 | Which checks and receipts establish acceptance? | [Testing strategy](docs/testing/README.md) · [Web build and parity](web/README.md) |
 | How are artifacts qualified and published? | [Release process](docs/release/README.md) |
-| Which artifacts are published and where can I audit them? | [Current edition and Extent reports](release/README.md) |
+| Which artifacts are published and where can I audit them? | [Current edition and Extent reports](artifacts/releases/README.md) |
 | Where are standards and open gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |

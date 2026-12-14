@@ -63,7 +63,7 @@ java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag . release-tools/pom.xml
 
 ## Identity and migration
 
-The protected identity lives in the module. The initializer rejects partial records and a legacy root record. Recover the existing key when it is missing. Signing reports and generated certificates use an external `-WorkRoot`. Authenticated downloads use a fresh external directory. [Signing record](.atf-signing/README.md) · [Published editions](../release/README.md)
+The protected identity lives in the module. The initializer rejects partial records and a legacy root record. Recover the existing key when it is missing. Signing reports and generated certificates use an external `-WorkRoot`. Authenticated downloads use a fresh external directory. [Signing record](.atf-signing/README.md) · [Published editions](../artifacts/releases/README.md)
 
 ## Hard and feedback planning
 

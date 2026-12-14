@@ -20,4 +20,4 @@ The reports identify the signed APK, its source, and the original JVM, Android a
 ## Offline replay
 
 - [Archive inventory](receipt-archives.json) · [Components](component-receipts.zip) · [Android](native-receipts.zip) · [Preflight](governance/preflight-receipts.zip) · [Browser](web/compact-receipts.zip)
-- [Edition and signed APK](../README.md) · [Release procedure](../../../docs/release/README.md)
+- [Edition and signed APK](../README.md) · [Release procedure](../../../../docs/release/README.md)

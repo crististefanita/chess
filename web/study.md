@@ -205,4 +205,4 @@ Switch URLs between all three Study destinations and use the browser's Back and 
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebStudyPublication' "-Dchess.web.study.browser=$browserReceipts" "-Dchess.web.study.native=$nativeReferences" "-Dchess.web.study.source=$sourceCommit" "-Dchess.web.study.extent=$report"
 ```
 
-[Parity matrix](parity.md#contracts-and-checks) · [Published release evidence](../release/README.md)
+[Parity matrix](parity.md#contracts-and-checks) · [Published release evidence](../artifacts/releases/README.md)

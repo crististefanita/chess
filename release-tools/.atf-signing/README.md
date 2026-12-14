@@ -17,5 +17,5 @@ protected with Windows DPAPI. No plaintext password belongs in the repository.
   does not provide a usable password. Preserve the account's recovery material
   separately; do not turn the password into a committed text file.
 - Keep build logs, APKs and qualification reports outside this directory.
-  Signing logs use the explicit external `-WorkRoot` under `C:\work\sah`.
+  Signing logs use the external `-WorkRoot`.
   [Release protocol](../../docs/release/README.md#qualification-and-publication).

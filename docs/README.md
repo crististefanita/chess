@@ -11,7 +11,7 @@ Find out how Chess Lab works, how to verify a change or how to review a publishe
 | Understand a move or a review | [AI quality](board/ai-quality.md#checks-for-every-change) · [Game Review](board/game-review.md) |
 | Review a code change | [Code quality](code-quality.md) |
 | Run a check | [Test execution](testing/execution/README.md#overview) |
-| Prepare or review an edition | [Release guide](release/README.md#qualification-and-publication) · [Published editions](../release/README.md) |
+| Prepare or review an edition | [Release guide](release/README.md#qualification-and-publication) · [Published editions](../artifacts/releases/README.md) |
 | Find open work | [Feedback](feedback/README.md) |
 
 When behavior changes, update the guide that owns it and link the check that verifies it.

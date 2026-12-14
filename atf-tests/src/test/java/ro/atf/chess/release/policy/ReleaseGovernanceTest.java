@@ -66,9 +66,9 @@ public class ReleaseGovernanceTest {
     @Test void committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering(Checks check) throws Exception {
         Path root = ProjectRoot.locate();
         var mapper = new ObjectMapper();
-        var catalog = mapper.readTree(root.resolve("release/index.json").toFile());
+        var catalog = mapper.readTree(root.resolve("artifacts/releases/index.json").toFile());
         String version = catalog.path("currentVersion").asText();
-        Path reports = root.resolve("release").resolve(version).resolve("reports");
+        Path reports = root.resolve("artifacts/releases").resolve(version).resolve("reports");
         Path published = Files.isRegularFile(reports.resolve("qualification.json"))
                 ? reports.resolve("qualification.json") : reports.resolve("build-artifact.json");
         var identity = mapper.readTree(root.resolve("release-tools/.atf-signing/identity.json").toFile());
@@ -464,7 +464,7 @@ public class ReleaseGovernanceTest {
                 initializer.contains("password.dpapi") && initializer.contains("ConvertFrom-SecureString")
                         && initializer.contains("SetAccessRuleProtection"));
         check.same("A missing published key cannot rotate silently", true,
-                initializer.contains("release/index.json")
+                initializer.contains("artifacts/releases/index.json")
                         && initializer.contains("qualification.json") && initializer.contains("build-artifact.json")
                         && initializer.contains("Published signing evidence is missing")
                         && initializer.contains("-StartNewIdentity")
@@ -534,7 +534,7 @@ public class ReleaseGovernanceTest {
         String name = version.group(1);
         String base = ChessPublicationRoutes.RELEASES;
         List<String> links = ReleaseEvidence.gameLinks(Files.readString(root.resolve("README.md")));
-        Path publication = root.resolve("release").resolve(name).resolve("reports/distribution-verification.json");
+        Path publication = root.resolve("artifacts/releases").resolve(name).resolve("reports/distribution-verification.json");
         boolean candidatePublished = Files.isRegularFile(publication)
                 && Files.readString(publication).contains("\"status\": \"PASS\"");
         if (candidatePublished) {

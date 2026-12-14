@@ -25,6 +25,6 @@ The catalog identifies the available release and where to verify its evidence.
 
 Qualify the candidate and publish the asset before updating
 `currentVersion` and the README links. Verification from the published README
-closes the process. [Order of operations](../docs/release/README.md#qualification-and-publication)
+closes the process. [Order of operations](../../docs/release/README.md#qualification-and-publication)
 
-[Release process](../docs/release/README.md) · [Previous comparison reports](0.18.3/reports/README.md)
+[Release process](../../docs/release/README.md) · [Previous comparison reports](0.18.3/reports/README.md)

@@ -20,7 +20,7 @@ Each row links to a check or the guide that owns its procedure. [Select checks a
 | Browser MCP · Study captures | [Study publisher](../atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebStudyPublication.java) | Original capture digests, profile and revision. |
 | Published Pages bundle | [Workflow test](../atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java) · [Pages delivery](parity.md#publishing-the-link) | Component verdict, Actions run and HTTPS byte comparison. |
 
-[Build recipe](verification.md#web-engine-parity) · [Test packages](tests/README.md) · [Published release evidence](../release/README.md)
+[Build recipe](verification.md#web-engine-parity) · [Test packages](tests/README.md) · [Published release evidence](../artifacts/releases/README.md)
 
 ### Web bundle identity
 

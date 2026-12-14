@@ -21,4 +21,4 @@ These reports identify the signed APK, its source and the original test executio
 ## Offline replay
 
 - [Archive inventory](receipt-archives.json) · [Components](component-receipts.zip) · [Android](native-receipts.zip) · [Preflight](governance/preflight-receipts.zip) · [RAG](governance/rag-receipts.zip)
-- [Edition and signed APK](../README.md) · [Release procedure](../../../docs/release/README.md)
+- [Edition and signed APK](../README.md) · [Release procedure](../../../../docs/release/README.md)
