@@ -7510,7 +7510,7 @@ testChanges:
   - id: CHESS-ARTIFACT-CATALOG-SIGNING-EN
     base: "8272704b4e1c594b28d9c1d98b149fb197056c7e"
     from: release-tools/scripts/Initialize-J7Signing.ps1
-    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
     contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
     allowDelete: false
@@ -7654,7 +7654,7 @@ testChanges:
   - id: CHESS-ARTIFACT-CATALOG-SIGNING-RO
     base: "a225debd83f07e98de5c2a686a9204f357438206"
     from: release-tools/scripts/Initialize-J7Signing.ps1
-    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
     test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact
     contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
     allowDelete: false

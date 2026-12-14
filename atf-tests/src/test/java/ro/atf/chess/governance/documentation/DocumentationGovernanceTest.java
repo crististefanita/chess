@@ -499,7 +499,8 @@ class DocumentationGovernanceTest {
                 prose(root.resolve("README.md")).stream().anyMatch(line -> line.contains("](docs/README.md)")));
         var index = prose(root.resolve("docs/README.md"));
         var targets = new ArrayList<>(List.of("board/README.md", "board/quest-curation.md", "testing/README.md#choosing-the-test-level",
-                "testing/README.md#extent-reporting", "artifacts/releases/README.md#qualification-and-publication", "feedback/README.md"));
+                "testing/README.md#extent-reporting", "release/README.md#qualification-and-publication",
+                "../artifacts/releases/README.md", "feedback/README.md"));
         WEB_GUIDES.forEach(guide -> targets.add("../" + guide));
         check.same("The index routes readers to each local owner", List.of(), targets.stream()
                 .filter(target -> index.stream().noneMatch(line -> line.contains("](" + target + ")"))).toList());
