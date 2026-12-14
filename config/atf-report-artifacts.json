@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "outputs": [
+    {
+      "source": ".github/workflows/chess-components.yml",
+      "key": "ATF_REPORT_ROOT"
+    }
+  ],
+  "nativeSources": [
+    {
+      "directory": "atf-tests/target/surefire-reports",
+      "kind": "test-results"
+    },
+    {
+      "directory": "chess-core/target/surefire-reports",
+      "kind": "test-results"
+    }
+  ]
+}
