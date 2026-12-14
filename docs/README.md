@@ -11,7 +11,7 @@ Află cum funcționează Chess Lab, cum verifici o schimbare sau cum consulți o
 | Înțeleg o mutare sau o analiză | [Calitatea AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) |
 | Revizuiesc o schimbare de cod | [Calitatea codului](code-quality.md) |
 | Rulez o verificare | [Execuția testelor](testing/execution/README.md#pe-scurt) |
-| Pregătesc sau verific o ediție | [Ghidul de livrare](release/README.md#calificare-și-publicare) · [Ediții publicate](../release/README.md) |
+| Pregătesc sau verific o ediție | [Ghidul de livrare](release/README.md#calificare-și-publicare) · [Ediții publicate](../artifacts/releases/README.md) |
 | Găsesc ce mai este de făcut | [Feedback](feedback/README.md) |
 
 Când se schimbă un comportament, actualizează ghidul care îl descrie și indică verificarea care îl confirmă.

@@ -195,7 +195,7 @@ sequenceDiagram
 | Mat în două și trei mutări | Coada plină, toate cele trei rădăcini MultiPV, adâncimea și distanța cu semn până la mat, plus varianta principală legală completă pentru fiecare poziție. |
 | Închidere cu coada plină | Cititorul se oprește, iar căutarea anulată nu publică niciun indiciu. |
 
-Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Catalogul de release](../release/README.md)
+Proba furnizează rafale UCI deterministe prin interfața Java a procesului. Rapoartele publicate păstrează separat recepțiile de componentă și cele pentru APK-ul semnat. [Proba rafalei UCI](../atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java) · [Transportul nativ](../chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java) · [Catalogul de release](../artifacts/releases/README.md)
 
 ### Proba Stockfish randată
 

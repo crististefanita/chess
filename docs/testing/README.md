@@ -23,7 +23,7 @@ Alege verificarea după comportamentul pe care vrei să-l observi. [Strategia de
 - [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · [Matricea executabilă](../../atf-tests/test-matrix.md)
 - [Verificarea Android](android/README.md) · [Calificarea UI](android/ui-promotion.md)
 - [Schimbarea testelor față de baza Git](#schimbarea-testelor-față-de-o-bază-git) · [Guvernanța documentației](../governance/README.md)
-- [Dovezi publicate](../../release/README.md#ediția-publicată) · [Ciclul dovezilor](documentation-lifecycle.md)
+- [Dovezi publicate](../../artifacts/releases/README.md#ediția-publicată) · [Ciclul dovezilor](documentation-lifecycle.md)
 
 </details>
 

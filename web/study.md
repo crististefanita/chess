@@ -205,4 +205,4 @@ Verifică schimbarea adreselor între cele trei destinații și comenzile Înapo
 mvn -B -ntp -pl atf-tests test '-Dtest=ChessWebStudyPublication' "-Dchess.web.study.browser=$browserReceipts" "-Dchess.web.study.native=$nativeReferences" "-Dchess.web.study.source=$sourceCommit" "-Dchess.web.study.extent=$report"
 ```
 
-[Matricea de paritate](parity.md#contracte-și-probe) · [Dovezile edițiilor publicate](../release/README.md)
+[Matricea de paritate](parity.md#contracte-și-probe) · [Dovezile edițiilor publicate](../artifacts/releases/README.md)

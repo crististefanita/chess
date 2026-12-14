@@ -17,5 +17,5 @@ protejată prin Windows DPAPI. Parola în clar nu se păstrează în repository.
   o parolă utilizabilă. Păstrați separat materialul de recuperare al contului;
   nu transformați parola într-un fișier text comis.
 - Păstrați logurile, APK-urile și rapoartele de calificare în afara directorului.
-  Logurile semnării folosesc `-WorkRoot` extern, sub `C:\work\sah`.
+  Logurile semnării folosesc `-WorkRoot` extern,.
   [Protocolul ediției](../../docs/release/README.md#calificare-și-publicare).

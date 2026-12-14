@@ -251,7 +251,7 @@ final class RagEditionText {
                     "{}");
             case RELEASE_ARCHIVE -> new Wording(
                     "## Ediția publicată în checkout-ul local",
-                    "{} și {}. Încheiați livrarea cu ReleaseGate local-delivery pe C:\\work\\1\\atf_j7\\release.");
+                    "{} și {}. Încheiați livrarea cu ReleaseGate local-delivery pe artifacts/published.");
             case RELEASE_DOSSIER -> new Wording(
                     "## Organizarea rapoartelor",
                     "offline indexurile edițiilor păstrate, arhivele de recepții și Extent cu {} și {}");

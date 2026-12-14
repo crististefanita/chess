@@ -53,7 +53,7 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 | Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
 
 - **Alege executorul.** Folosește Maven/JUnit pentru componenta de recomandări Android și instrumentarea pentru analiza din aplicația instalată. Proba Stockfish Web servește pachetul pregătit pe adresa locală a executorului. [Ghidul executorilor și al dovezilor](../../atf-tests/ATF_TestingGuide.md#matricea-de-testare)
-- **Identifică ce a rulat.** Pentru Android, notează APK-ul instalat și profilul dispozitivului. Pentru Web, notează browserul și buildul servit. Păstrează recepțiile originale și capturile necesare afirmației. [Dovezi publicate](../../release/README.md#ediția-publicată)
+- **Identifică ce a rulat.** Pentru Android, notează APK-ul instalat și profilul dispozitivului. Pentru Web, notează browserul și buildul servit. Păstrează recepțiile originale și capturile necesare afirmației. [Dovezi publicate](../../artifacts/releases/README.md#ediția-publicată)
 - **Găsește aserțiunile folosite.** Ghidul funcționalității descrie metoda și etichetele aserțiunilor Extent. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Puzzle-uri](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
 <details>

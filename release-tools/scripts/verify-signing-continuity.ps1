@@ -17,8 +17,8 @@ $baselinePath = if ($BaselineQualification) {
     if ([IO.Path]::IsPathRooted($BaselineQualification)) { $BaselineQualification }
     else { Join-Path $projectRoot $BaselineQualification }
 } else {
-    $catalog = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'release/index.json') | ConvertFrom-Json
-    $reports = Join-Path $projectRoot "release/$($catalog.currentVersion)/reports"
+    $catalog = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'artifacts/releases/index.json') | ConvertFrom-Json
+    $reports = Join-Path $projectRoot "artifacts/releases/$($catalog.currentVersion)/reports"
     $qualified = Join-Path $reports 'qualification.json'
     if (Test-Path -LiteralPath $qualified -PathType Leaf) { $qualified }
     else { Join-Path $reports 'build-artifact.json' }

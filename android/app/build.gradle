@@ -12,8 +12,8 @@ android {
         applicationId 'ro.atf.chess.android'
         minSdk 26
         targetSdk 36
-        versionCode 46
-        versionName '0.18.4'
+        versionCode 47
+        versionName '0.18.5'
         testInstrumentationRunner 'ro.atf.chess.android.BoardSanity'
         ndk { abiFilters 'arm64-v8a', 'x86_64', 'armeabi-v7a' }
     }

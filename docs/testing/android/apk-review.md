@@ -93,7 +93,7 @@ flowchart LR
 
 Publicați `android-game-review.html` din `game-review.txt` cu `-Dtest=AndroidSanityPublication#publishGameReviewSanity` și `-Dchess.android.receipt=$receipt`. Păstrați împreună cele trei recepții originale, metadatele execuției și capturile. Publicatorul verifică ID-ul rulării, schimbarea PID-ului între De ce și reluare, identitatea APK-ului și a dispozitivului și amprentele capturilor.
 
-Folosiți același candidat și ID de rulare în cererea de promovare. Păstrați rezultatele, setările dispozitivului și recepțiile originale alături de APK-ul publicat. [Cererea de promovare](ui-promotion.md#contractul-recepțiilor) · [Dovezile edițiilor publicate](../../../release/README.md#ediția-publicată)
+Folosiți același candidat și ID de rulare în cererea de promovare. Păstrați rezultatele, setările dispozitivului și recepțiile originale alături de APK-ul publicat. [Cererea de promovare](ui-promotion.md#contractul-recepțiilor) · [Dovezile edițiilor publicate](../../../artifacts/releases/README.md#ediția-publicată)
 
 ## Alegerea dovezilor pentru recuperare
 

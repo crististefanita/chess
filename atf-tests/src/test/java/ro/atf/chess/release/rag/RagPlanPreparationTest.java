@@ -42,7 +42,7 @@ class RagPlanPreparationTest {
     @BeforeAll static void reviewedDiff() throws IOException {
         write(checkout.resolve("pom.xml"), "<project/>");
         write(checkout.resolve("release-tools/pom.xml"), "<project/>");
-        write(checkout.resolve("release/index.json"), "{}");
+        write(checkout.resolve("artifacts/releases/index.json"), "{}");
         write(checkout.resolve("chess-core/.keep"), "");
         String workflow = RagEditionText.wording(RagRouteCatalog.Topic.RELEASE_WORKFLOW).heading();
         write(checkout.resolve("docs/release/README.md"), "# Release\n\n" + workflow + "\n\n1. Review evidence.\n");

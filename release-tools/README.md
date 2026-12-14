@@ -63,7 +63,7 @@ java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag . release-tools/pom.xml
 
 ## Identitate și migrare
 
-Identitatea protejată se află în modul. Inițializatorul respinge atât înregistrările incomplete, cât și identitatea veche rămasă în rădăcină. Recuperează cheia existentă dacă lipsește. Rapoartele de semnare și certificatele generate folosesc un `-WorkRoot` extern. Pentru descărcarea autentificată, folosește un director extern nou. [Identitatea de semnare](.atf-signing/README.md) · [Ediții publicate](../release/README.md)
+Identitatea protejată se află în modul. Inițializatorul respinge atât înregistrările incomplete, cât și identitatea veche rămasă în rădăcină. Recuperează cheia existentă dacă lipsește. Rapoartele de semnare și certificatele generate folosesc un `-WorkRoot` extern. Pentru descărcarea autentificată, folosește un director extern nou. [Identitatea de semnare](.atf-signing/README.md) · [Ediții publicate](../artifacts/releases/README.md)
 
 ## Planificarea Hard și feedback
 

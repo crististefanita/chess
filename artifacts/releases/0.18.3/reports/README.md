@@ -21,4 +21,4 @@ Rapoartele identifică APK-ul semnat, sursa și execuțiile originale. Deschide�
 ## Reluare offline
 
 - [Inventarul arhivelor](receipt-archives.json) · [Componente](component-receipts.zip) · [Android](native-receipts.zip) · [Preflight](governance/preflight-receipts.zip) · [RAG](governance/rag-receipts.zip)
-- [Ediția și APK-ul semnat](../README.md) · [Procesul de release](../../../docs/release/README.md)
+- [Ediția și APK-ul semnat](../README.md) · [Procesul de release](../../../../docs/release/README.md)

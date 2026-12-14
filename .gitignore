@@ -7,7 +7,7 @@ local.properties
 *.keystore
 *.p12
 *.dpapi
-release/local-sync.yaml
+/artifacts/published/
 
 # Test report output
 /artifacts/runs/

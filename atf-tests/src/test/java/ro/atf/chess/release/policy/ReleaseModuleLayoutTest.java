@@ -42,8 +42,8 @@ class ReleaseModuleLayoutTest {
                 Files.exists(root.resolve("atf-tests/target/classes/ro/atf/chess/release")));
         check.same("Legacy root signing is absent", false, Files.exists(root.resolve(".atf-signing")));
         String signing = Files.readString(root.resolve("release-tools/scripts/Initialize-J7Signing.ps1"));
-        check.same("Generated signing work uses the aggregated study root", true,
-                signing.contains("$WorkRoot = 'C:\\work\\sah\\.studii\\signing'"));
+        check.same("Generated signing work defaults to the system temporary directory", true,
+                signing.contains("[IO.Path]::Combine([IO.Path]::GetTempPath(), \"chess-signing\")"));
         check.same("The signer does not recreate the retired studies root", false,
                 signing.contains("C:\\work\\sah\\studii\\"));
         for (String name : List.of("Initialize-J7Signing.ps1", "verify-signing-continuity.ps1",
@@ -93,8 +93,8 @@ class ReleaseModuleLayoutTest {
         Path original = ProjectRoot.locate().resolve("release-tools/scripts/Initialize-J7Signing.ps1");
         Files.copy(original, scripts.resolve(original.getFileName()));
         Files.copy(helper(), scripts.resolve("ReleaseWorkspace.ps1"));
-        Files.writeString(root.resolve("release/index.json"), "{\"currentVersion\":\"0.17.1\"}");
-        Path reports = Files.createDirectories(root.resolve("release/0.17.1/reports"));
+        Files.writeString(root.resolve("artifacts/releases/index.json"), "{\"currentVersion\":\"0.17.1\"}");
+        Path reports = Files.createDirectories(root.resolve("artifacts/releases/0.17.1/reports"));
         Files.writeString(reports.resolve("qualification.json"), "{\"version\":\"0.17.1\",\"signingCertificateSha256\":\"" + "1".repeat(64) + "\"}");
         String command = ". " + quote(scripts.resolve("Initialize-J7Signing.ps1")) + " -ProjectIdentity -WorkRoot " + quote(folder.resolve("private logs"));
         var missing = powershell(command);
@@ -199,10 +199,10 @@ class ReleaseModuleLayoutTest {
         Path root = Files.createTempDirectory(folder, "checkout with spaces-");
         Files.createDirectories(root.resolve("release-tools/scripts"));
         Files.createDirectories(root.resolve("chess-core"));
-        Files.createDirectories(root.resolve("release"));
+        Files.createDirectories(root.resolve("artifacts/releases"));
         Files.writeString(root.resolve("pom.xml"), "<project/>");
         Files.writeString(root.resolve("release-tools/pom.xml"), "<project/>");
-        Files.writeString(root.resolve("release/index.json"), "{}");
+        Files.writeString(root.resolve("artifacts/releases/index.json"), "{}");
         return root;
     }
 

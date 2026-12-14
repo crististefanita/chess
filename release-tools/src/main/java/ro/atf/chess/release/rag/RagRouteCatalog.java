@@ -196,8 +196,8 @@ public final class RagRouteCatalog {
     public record Route(String selector, Topic topic) {
         public boolean matches(String path) {
             if (topic == Topic.ENGINE && hardFamily(path)) return false;
-            if (topic == Topic.RELEASE_DOSSIER && selector.equals("release/")) {
-                return path.matches("release/0\\.\\d+\\.\\d+/reports/.+");
+            if (topic == Topic.RELEASE_DOSSIER && selector.endsWith("/")) {
+                return path.startsWith(selector) && path.substring(selector.length()).matches("0\\.\\d+\\.\\d+/reports/.+");
             }
             return selector.endsWith("/") ? path.startsWith(selector) : path.equals(selector);
         }
@@ -499,6 +499,13 @@ public final class RagRouteCatalog {
                             "docs/README.md"),
                     bind(Topic.DOCUMENTATION_RULES,
                             "docs/governance/",
+                            "artifacts/README.md",
+                            "docs/testing/android/README.md",
+                            "docs/testing/android/android-replay.md",
+                            "docs/testing/android/apk-review.md",
+                            "web/README.md",
+                            "web/parity.md",
+                            "web/study.md",
                             "atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java",
                             "atf-tests/README.md",
                             "atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownVisualContract.java",
@@ -520,16 +527,19 @@ public final class RagRouteCatalog {
                     bind(Topic.FEEDBACK,
                             "docs/feedback/"),
                     bind(Topic.LIBRARY_PROVENANCE,
-                            "lib/"),
+                            "lib/",
+                            "artifacts/reporting-j34/"),
                     bind(Topic.LIBRARY_BINARY,
                             ".gitattributes",
                             "lib/library-provenance.json"),
                     bind(Topic.RELEASE_ARCHIVE,
+                            "artifacts/releases/",
                             "release/",
                             RELEASE_GUIDE,
                             "release-tools/scripts/sync-published-release.ps1",
                             "release-tools/src/main/java/ro/atf/chess/release/PublishedReleaseArchive.java"),
                     bind(Topic.RELEASE_DOSSIER,
+                            "artifacts/releases/",
                             "release/",
                             "release-tools/src/main/java/ro/atf/chess/release/qualification/ReleaseDossier.java",
                             "release-tools/src/main/java/ro/atf/chess/release/qualification/ComponentQualification.java",
@@ -542,7 +552,9 @@ public final class RagRouteCatalog {
                             "release-tools/.atf-signing/"),
                     bind(Topic.RELEASE_WORKFLOW,
                             "docs/release/",
+                            "artifacts/releases/",
                             "release/",
+                            ".gitignore",
                             "scripts/"),
                     bind(Topic.SIGNING_CHECKS,
                             "release-tools/scripts/Initialize-J7Signing.ps1",

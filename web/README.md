@@ -20,7 +20,7 @@ Fiecare rând trimite la o probă sau la ghidul care conține procedura. [Selec�
 | Browser MCP · capturi Studiu | [Publicatorul capturilor](../atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebStudyPublication.java) | Amprentele capturilor originale, profilul și revizia. |
 | Pachet publicat în Pages | [Testul fluxului](../atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java) · [Livrarea Pages](parity.md#publicarea-linkului) | Verdictul componentei, rularea Actions și comparația octeților prin HTTPS. |
 
-[Rețeta de build](verification.md#paritatea-web-a-motorului) · [Pachete de teste](tests/README.md) · [Dovezile edițiilor publicate](../release/README.md)
+[Rețeta de build](verification.md#paritatea-web-a-motorului) · [Pachete de teste](tests/README.md) · [Dovezile edițiilor publicate](../artifacts/releases/README.md)
 
 ### Identitatea pachetului Web
 

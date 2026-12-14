@@ -11,6 +11,6 @@
 - Verificările lecțiilor de Studiu și ale Analizei partidei pe Web acoperă poziția, analiza aleasă din istoric și comparațiile Stockfish afișate jucătorului.
 - Suita de componente verifică răspunsurile exacte din sursa publicată în 0.18.3. GitHub Actions verifică și componentele și guvernanța pe ambele ramuri.
 
-[Referințele deschiderilor și mutările adversarului](../../docs/board/analysis-sources.md)
+[Referințele deschiderilor și mutările adversarului](../../../docs/board/analysis-sources.md)
 
 [Dovezile calificării și livrării](reports/README.md) · [Ediția de comparație 0.18.3](../0.18.3/README.md)

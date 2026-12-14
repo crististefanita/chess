@@ -139,7 +139,7 @@ public final class DocumentationPair {
         for (String path : paths) {
             if (hasLocalizedContents(path) || (!splitRag && path.equals(RAG_RETRIEVER))) continue;
             Entry first = en.files().get(path);
-            String boundary = path.startsWith("release/") ? "Release evidence" : "Shared file";
+            String boundary = (path.startsWith("artifacts/releases/") || path.startsWith("release/")) ? "Release evidence" : "Shared file";
             require(first != null && first.equals(ro.files().get(path)), boundary + " differs between branches: " + path);
         }
     }

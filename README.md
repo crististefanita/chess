@@ -223,5 +223,5 @@ flowchart LR
 | Cum sunt definite regulile, problemele și starea învățării? | [Tabla și învățarea](docs/board/README.md) |
 | Ce verificări și recepții demonstrează acceptanța? | [Strategia de testare](docs/testing/README.md) · [Build Web și paritate](web/README.md) |
 | Cum sunt calificate și publicate artefactele? | [Proces de livrare](docs/release/README.md) |
-| Ce artefacte sunt publicate și unde le pot audita? | [Ediția curentă și rapoartele Extent](release/README.md) |
+| Ce artefacte sunt publicate și unde le pot audita? | [Ediția curentă și rapoartele Extent](artifacts/releases/README.md) |
 | Unde sunt standardele și lacunele deschise? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |

@@ -28,7 +28,7 @@ class ReleaseDossierTest {
     @TempDir Path temp;
 
     @Test void retainedEditionsReplayFromTheCheckout(Checks check) throws IOException {
-        var editions = ReleaseDossier.verify(Path.of("release"));
+        var editions = ReleaseDossier.verify(Path.of("artifacts/releases"));
         check.same("The catalog replays its current and comparison editions", 2, editions.size());
         for (var edition : editions) {
             check.same(edition.version() + " replays original archives and a nonempty Extent suite",
@@ -37,9 +37,9 @@ class ReleaseDossierTest {
     }
 
     @Test void gameReviewSummaryMustReconcileAllOriginalPhases(Checks check) throws IOException {
-        var catalog = PromotionDocument.read(Path.of("release/index.json"));
+        var catalog = PromotionDocument.read(Path.of("artifacts/releases/index.json"));
         String version = PromotionDocument.text(catalog, "currentVersion");
-        Path reports = Path.of("release", version, "reports");
+        Path reports = Path.of("artifacts/releases", version, "reports");
         var qualified = PromotionDocument.read(reports.resolve("qualification.json"));
         var candidate = new ReleaseEvidence.Candidate(version, PromotionDocument.text(qualified, "sourceCommit"),
                 ((Number) qualified.get("apkBytes")).longValue(), PromotionDocument.text(qualified, "apkSha256"));
@@ -132,12 +132,12 @@ class ReleaseDossierTest {
         var topic = RagRouteCatalog.Topic.RELEASE_DOSSIER;
         var routes = RagRouteCatalog.ROUTES.stream().filter(route -> route.topic() == topic).toList();
         check.same("HTML and report indexes select the dossier checks", true,
-                routes.stream().anyMatch(route -> route.matches("release/0.18.2/reports/web/compact.html"))
-                        && routes.stream().anyMatch(route -> route.matches("release/0.18.1/reports/README.md")));
+                routes.stream().anyMatch(route -> route.matches("artifacts/releases/0.18.2/reports/web/compact.html"))
+                        && routes.stream().anyMatch(route -> route.matches("artifacts/releases/0.18.1/reports/README.md")));
         check.same("The route identifies an auditable JVM test and a replay command", List.of("ReleaseDossierTest", "ReleaseGate report-dossier"),
                 topic.checks());
         check.same("A version note alone does not require the report audit", false,
-                routes.stream().anyMatch(route -> route.matches("release/0.18.2/README.md")));
+                routes.stream().anyMatch(route -> route.matches("artifacts/releases/0.18.2/README.md")));
     }
 
     private void index(String body) throws IOException {

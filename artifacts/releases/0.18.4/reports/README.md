@@ -20,4 +20,4 @@ Rapoartele identifică APK-ul semnat, sursa lui și rulările originale din JVM,
 ## Reluare offline
 
 - [Inventarul arhivelor](receipt-archives.json) · [Componente](component-receipts.zip) · [Android](native-receipts.zip) · [Preflight](governance/preflight-receipts.zip) · [Browser](web/compact-receipts.zip)
-- [Ediția și APK-ul semnat](../README.md) · [Procedura de publicare](../../../docs/release/README.md)
+- [Ediția și APK-ul semnat](../README.md) · [Procedura de publicare](../../../../docs/release/README.md)

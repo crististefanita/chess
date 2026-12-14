@@ -84,7 +84,7 @@ flowchart LR
 
 - [Fluxul Pages](../.github/workflows/chess-pages.yml) · [Validarea cererii](scripts/validate-publication-request.mjs) · [Politica de deploy](scripts/deploy-pages.mjs)
 - [Componenta workflow](../atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java) · [Testele de deploy](tests/publication/pages-deployment.test.mjs)
-- [Verificarea upgrade-ului Web](verification.md#actualizarea-pachetului-web) · [Procesul de release](../docs/release/README.md) · [APK publicat](../release/README.md)
+- [Verificarea upgrade-ului Web](verification.md#actualizarea-pachetului-web) · [Procesul de release](../docs/release/README.md) · [APK publicat](../artifacts/releases/README.md)
 
 </details>
 

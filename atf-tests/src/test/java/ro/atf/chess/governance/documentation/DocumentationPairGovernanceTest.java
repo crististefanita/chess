@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 @ExtendWith(ExtentAudit.class)
 class DocumentationPairGovernanceTest {
     private static final String RELEASE = "docs/release/README.md";
-    private static final String RECEIPT = "release/0.15.3/reports/public-download.json";
+    private static final String RECEIPT = "artifacts/releases/0.15.3/reports/public-download.json";
     private static final String GUIDE = "guide.md";
     private static final String SHARED_SOURCE = "chess-core/src/main/java/example/Shared.java";
     private static final String LOCALIZED_SOURCE = "release-tools/src/main/java/ro/atf/chess/release/rag/RagEditionText.java";

@@ -34,7 +34,7 @@ class RagEvidenceReviewTest {
     @BeforeAll static void reviewedSource() throws IOException {
         write(checkout.resolve("pom.xml"), "<project/>");
         write(checkout.resolve("release-tools/pom.xml"), "<project/>");
-        write(checkout.resolve("release/index.json"), "{}");
+        write(checkout.resolve("artifacts/releases/index.json"), "{}");
         Files.createDirectory(checkout.resolve("chess-core"));
         String heading = RagEditionText.wording(RagRouteCatalog.Topic.RELEASE_WORKFLOW).heading();
         write(checkout.resolve("docs/release/README.md"), "# Release\n\n" + heading + "\n\n1. Review evidence.\n");

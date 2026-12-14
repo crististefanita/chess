@@ -39,7 +39,7 @@ flowchart LR
 
 Folosiți `ReplayBoardLayoutTest` și `ReplayCheckpointTest` pentru verificările JVM.
 
-La publicare, [politica domeniilor UI](ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../../release/README.md#ediția-publicată) indică raportul arhivat.
+La publicare, [politica domeniilor UI](ui-promotion.md) stabilește recepțiile obligatorii. [Catalogul edițiilor](../../../artifacts/releases/README.md#ediția-publicată) indică raportul arhivat.
 
 ## Proba compactă de release
 

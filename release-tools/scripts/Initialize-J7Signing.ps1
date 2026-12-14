@@ -3,7 +3,7 @@
 param(
     [string]$DataRoot = 'C:\work\chess_back',
     [string]$JavaHome = 'C:\tools\Java21\jdk-21.0.12.1+1',
-    [string]$WorkRoot = 'C:\work\sah\.studii\signing',
+    [string]$WorkRoot = ([IO.Path]::Combine([IO.Path]::GetTempPath(), "chess-signing")),
     [switch]$ProjectIdentity,
     [switch]$StartNewIdentity
 )
@@ -44,9 +44,9 @@ if ($present.Count -gt 0 -and $present.Count -ne $files.Count) {
 }
 
 if ($present.Count -eq 0) {
-    $catalog = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'release/index.json') | ConvertFrom-Json
+    $catalog = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'artifacts/releases/index.json') | ConvertFrom-Json
     if ($catalog.currentVersion -cnotmatch '^\d+\.\d+\.\d+$') { throw 'Published release version is missing or invalid.' }
-    $reports = Join-Path $projectRoot "release/$($catalog.currentVersion)/reports"
+    $reports = Join-Path $projectRoot "artifacts/releases/$($catalog.currentVersion)/reports"
     $qualification = Join-Path $reports 'qualification.json'
     $publishedIdentity = if (Test-Path -LiteralPath $qualification -PathType Leaf) {
         $qualification

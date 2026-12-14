@@ -44,4 +44,4 @@ flowchart LR
 | 🔄 [Upgrade semnat](progress-upgrade.md) | Identitatea ambelor APK-uri și starea înainte și după instalarea peste versiunea existentă. |
 | 🛡️ [Politica dovezilor UI](ui-promotion.md) | Domeniile selectate prin diff-ul Git și identitățile de rulare pentru promovare. |
 
-Folosiți [matricea executabilă](../../../atf-tests/test-matrix.md) pentru selectorul JVM, [strategia de testare](../ATF_TestingStrategy.md) pentru nivelul de observare și [dovezile publicate](../../../release/README.md) pentru rezultatele păstrate.
+Folosiți [matricea executabilă](../../../atf-tests/test-matrix.md) pentru selectorul JVM, [strategia de testare](../ATF_TestingStrategy.md) pentru nivelul de observare și [dovezile publicate](../../../artifacts/releases/README.md) pentru rezultatele păstrate.

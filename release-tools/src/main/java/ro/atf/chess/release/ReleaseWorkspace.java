@@ -19,7 +19,7 @@ public final class ReleaseWorkspace {
         if (Files.isRegularFile(directory)) directory = directory.getParent();
         for (Path root = directory; root != null; root = root.getParent()) {
             if (Files.isRegularFile(root.resolve("pom.xml")) && Files.isRegularFile(root.resolve(MODULE + "/pom.xml"))
-                    && Files.isDirectory(root.resolve("chess-core")) && Files.isRegularFile(root.resolve("release/index.json"))) {
+                    && Files.isDirectory(root.resolve("chess-core")) && Files.isRegularFile(root.resolve("artifacts/releases/index.json"))) {
                 return new Layout(root, root.resolve(MODULE), root.resolve(SCRIPTS), root.resolve(SIGNING));
             }
         }

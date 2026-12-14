@@ -70,6 +70,6 @@ Maven fără filtru folosește `ChessJvmSuite`. Aceasta include cazurile de comp
 
 1. **Verificați selecția.** Confirmați revizia sursei, suita sau metoda exactă, intrările și profilul platformei, când se aplică.
 2. **Verificați observația.** Citiți valorile așteptate și efective din Extent cu rezultatul Surefire, recepția nativă sau captura de browser corespunzătoare. La importul unei recepții, păstrați identitatea rulării originale și verdictul acesteia.
-3. **Verificați aria.** Menționați granița exercitată și verificările încă necesare. [Revizuirea opțională cu LangGraph](test-matrix.md#revizuirea-cu-langgraph) reconciliază planurile JVM cu recepțiile originale. [Dovezile publicate](../release/README.md) trec prin calificarea release-ului.
+3. **Verificați aria.** Menționați granița exercitată și verificările încă necesare. [Revizuirea opțională cu LangGraph](test-matrix.md#revizuirea-cu-langgraph) reconciliază planurile JVM cu recepțiile originale. [Dovezile publicate](../artifacts/releases/README.md) trec prin calificarea release-ului.
 
 Dacă un eșec cere o nouă rulare, folosiți un raport nou și păstrați eșecul original pentru comparație. [Indexul testării](../docs/testing/README.md) · [Ciclul de viață al dovezilor](../docs/testing/documentation-lifecycle.md)

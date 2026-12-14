@@ -21,6 +21,9 @@ public final class PublishedReleaseArchive {
     public record Result(String status, String version, String sourceCommit, int files, Path destination, Path backup) { }
     private record Snapshot(String version, String commit, Map<String, byte[]> files) { }
 
+    private static final String CATALOG_PREFIX = "artifacts/releases/";
+    private static final Path DELIVERY_DIRECTORY = Path.of("artifacts", "published");
+
     private PublishedReleaseArchive() { }
 
     public static Result synchronize(Path repository, String commit, Path destination, Path workspace, Path apk) throws IOException {
@@ -34,7 +37,7 @@ public final class PublishedReleaseArchive {
         Map<String, String> expected = fingerprints(snapshot.files());
         if (before.equals(expected)) return result("UNCHANGED", snapshot, target, null);
         Path stage = Files.createTempDirectory(work, "published-release-");
-        Path next = Files.createDirectory(stage.resolve("release"));
+        Path next = Files.createDirectory(stage.resolve("published"));
         for (var file : snapshot.files().entrySet()) {
             Path path = next.resolve(file.getKey());
             Files.createDirectories(path.getParent());
@@ -74,7 +77,7 @@ public final class PublishedReleaseArchive {
 
     private static Path target(Path source, Path destination) throws IOException {
         Path target = destination.toAbsolutePath().normalize();
-        require(target.getFileName().toString().equals("release"), "Destination must be a release directory");
+        require(target.endsWith(DELIVERY_DIRECTORY), "Destination must be artifacts/published");
         require(!target.startsWith(source) && !source.startsWith(target), "Destination overlaps the source checkout");
         Path cursor = target;
         while (cursor != null) {
@@ -90,14 +93,19 @@ public final class PublishedReleaseArchive {
     private static Snapshot snapshot(Path source, String commit, Path apk) throws IOException {
         require(commit.matches("[a-f0-9]{40}"), "Pin an immutable publication commit");
         var files = new TreeMap<String, byte[]>();
-        String tree = GitTestChanges.line(GitTestChanges.command(source, "ls-tree", "-rz", commit, "--", "release/"));
+        String prefix = CATALOG_PREFIX;
+        String tree = archiveTree(source, commit, prefix);
+        if (tree.isEmpty()) {
+            prefix = "release/"; // Immutable publications produced before the artifact migration.
+            tree = archiveTree(source, commit, prefix);
+        }
         for (String entry : tree.split("\0")) {
             if (entry.isEmpty()) continue;
             String[] fields = entry.split("\t", 2);
             require(fields.length == 2 && fields[0].startsWith("100644 blob "), "Release contains non-regular Git entries");
-            String name = fields[1].substring("release/".length());
+            String name = fields[1].substring(prefix.length());
             require(!name.contains("\\") && !List.of(name.split("/")).contains(".."), "Invalid release path");
-            files.put(name, GitTestChanges.command(source, new byte[0], "show", commit + ":release/" + name));
+            files.put(name, GitTestChanges.command(source, new byte[0], "show", commit + ":" + prefix + name));
         }
         Map<String, Object> catalog = document(files, "index.json");
         String version = text(catalog, "currentVersion");
@@ -112,13 +120,17 @@ public final class PublishedReleaseArchive {
         for (String retained : List.of(version, previous)) {
             require(files.containsKey(retained + "/README.md") && files.containsKey(retained + "/reports/README.md"), "Missing retained release documentation");
         }
-        String prefix = version + "/reports/";
-        Map<String, Object> qualified = document(files, prefix + "qualification.json");
+        String reports = version + "/reports/";
+        Map<String, Object> qualified = document(files, reports + "qualification.json");
         String producer = text(qualified, "sourceCommit");
         String hash = text(qualified, "apkSha256");
         long bytes = number(qualified, "apkBytes");
         require("PASS".equals(qualified.get("qualificationGate")) && version.equals(qualified.get("version")), "Release is not qualified");
-        return completed(source, commit, apk, files, version, prefix, qualified, producer, hash, bytes);
+        return completed(source, commit, apk, files, version, reports, qualified, producer, hash, bytes);
+    }
+
+    private static String archiveTree(Path source, String commit, String prefix) throws IOException {
+        return GitTestChanges.line(GitTestChanges.command(source, "ls-tree", "-rz", commit, "--", prefix));
     }
 
     private static Snapshot completed(Path source, String commit, Path apk, Map<String, byte[]> files, String version, String prefix,
@@ -227,7 +239,7 @@ public final class PublishedReleaseArchive {
 
     public static void main(String[] args) throws IOException {
         if (args.length != 6 || !List.of("sync", "verify").contains(args[0])) {
-            throw new IllegalArgumentException("Expected sync|verify <Git source> <publication SHA> <destination release> <external workspace> <verified APK>");
+            throw new IllegalArgumentException("Expected sync|verify <Git source> <publication SHA> <artifacts/published> <external workspace> <verified APK>");
         }
         Result result = args[0].equals("sync")
                 ? synchronize(Path.of(args[1]), args[2], Path.of(args[3]), Path.of(args[4]), Path.of(args[5]))

@@ -55,7 +55,7 @@ class DocumentationGovernanceTest {
     @Test void currentDocumentationResolvesEveryLocalTargetAndHeading(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
         Path readme = root.resolve("README.md");
-        var documents = new ArrayList<>(List.of(readme, root.resolve("atf-tests/README.md"), root.resolve("release/README.md"), root.resolve("release-tools/README.md"),
+        var documents = new ArrayList<>(List.of(readme, root.resolve("atf-tests/README.md"), root.resolve("artifacts/releases/README.md"), root.resolve("release-tools/README.md"),
                 root.resolve("release-tools/.atf-signing/README.md")));
         WEB_GUIDES.stream().map(root::resolve).forEach(documents::add);
         try (var libraries = Files.newDirectoryStream(root.resolve("lib"), "README*.md")) {
@@ -63,10 +63,10 @@ class DocumentationGovernanceTest {
         }
         String tag = ReleaseEvidence.gameLinks(Files.readString(readme)).getFirst();
         String current = tag.substring(tag.lastIndexOf('/') + 2);
-        String previous = jsonValue(Files.readString(root.resolve("release/index.json")), "previousVersion");
+        String previous = jsonValue(Files.readString(root.resolve("artifacts/releases/index.json")), "previousVersion");
         for (String version : List.of(current, previous)) {
             if (!version.matches("[0-9]+\\.[0-9]+\\.[0-9]+")) continue;
-            Path release = root.resolve("release").resolve(version);
+            Path release = root.resolve("artifacts/releases").resolve(version);
             documents.add(release.resolve("README.md"));
             documents.add(release.resolve("reports/README.md"));
         }
@@ -218,7 +218,7 @@ class DocumentationGovernanceTest {
         String releaseUrl = links.getFirst();
         String assetUrl = links.getLast();
         String tag = releaseUrl.substring(releaseUrl.lastIndexOf("/tag/") + 5);
-        Path reports = root.resolve("release").resolve(tag.substring(1)).resolve("reports");
+        Path reports = root.resolve("artifacts/releases").resolve(tag.substring(1)).resolve("reports");
         Path githubRelease = reports.resolve("github-release.json");
         Path publicDownload = reports.resolve("public-download.json");
         Path authenticatedDownload = reports.resolve("distribution-verification.json");
@@ -375,12 +375,12 @@ class DocumentationGovernanceTest {
 
     @Test void theComparisonEditionKeepsReadableArchivedQualification(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
-        String version = jsonValue(Files.readString(root.resolve("release/index.json")), "previousVersion");
+        String version = jsonValue(Files.readString(root.resolve("artifacts/releases/index.json")), "previousVersion");
         if (!version.matches("[0-9]+\\.[0-9]+\\.[0-9]+")) {
             check.same("The comparison edition must have a valid version", true, false);
             return;
         }
-        Path reports = root.resolve("release").resolve(version).resolve("reports");
+        Path reports = root.resolve("artifacts/releases").resolve(version).resolve("reports");
         if (Files.isRegularFile(reports.resolve("qualification.json"))) {
             check.same("The retained comparison edition passes offline archive verification", version,
                     ArchivedReleaseEvidence.verify(reports, version).version());
@@ -393,7 +393,7 @@ class DocumentationGovernanceTest {
 
     @Test void releaseCatalogKeepsTheCurrentAndOneComparisonVersion(Checks check) throws IOException {
         Path root = ProjectRoot.locate();
-        String catalog = Files.readString(root.resolve("release/index.json"));
+        String catalog = Files.readString(root.resolve("artifacts/releases/index.json"));
         List<String> links = ReleaseEvidence.gameLinks(Files.readString(root.resolve("README.md")));
         String current = jsonValue(catalog, "currentVersion");
         String linkedTag = links.getFirst().substring(links.getFirst().lastIndexOf("/tag/") + 5);
@@ -411,7 +411,7 @@ class DocumentationGovernanceTest {
         String previous = jsonValue(catalog, "previousVersion");
         boolean candidate = !catalogVersion.isBlank() && !catalogVersion.equals(current);
         List<String> expectedVersions = List.of(current, previous);
-        var releaseIndex = prose(root.resolve("release/README.md"));
+        var releaseIndex = prose(root.resolve("artifacts/releases/README.md"));
         boolean releaseReadmeMatches = releaseIndex.stream().anyMatch(line -> line.startsWith("| Curentă | " + current + " |")
                 && line.contains("(" + current + "/README.md)"))
                 && releaseIndex.stream().anyMatch(line -> line.startsWith("| Precedentă | " + previous + " |")
@@ -425,7 +425,7 @@ class DocumentationGovernanceTest {
                 && jsonValue(catalog, "repository").equals(ChessPublicationRoutes.REPOSITORY);
         check.same("The root points only to the current APK while the catalog retains at most one immediate comparison release", true, aligned);
         if (aligned) {
-            try (var directories = Files.list(root.resolve("release"))) {
+            try (var directories = Files.list(root.resolve("artifacts/releases"))) {
                 List<String> local = directories.filter(Files::isDirectory).map(path -> path.getFileName().toString())
                         .filter(name -> name.matches("[0-9]+\\.[0-9]+\\.[0-9]+"))
                         .toList();
@@ -440,7 +440,8 @@ class DocumentationGovernanceTest {
 
     @Test void publishedEditionIndexesEveryRetainedEvidenceFile(Checks check) throws IOException {
         var root = ProjectRoot.locate();
-        var catalog = root.resolve("release/index.json");
+        check.same("The old root release directory stays absent", true, Files.notExists(root.resolve("release")));
+        var catalog = root.resolve("artifacts/releases/index.json");
         String current = new ObjectMapper().readTree(catalog.toFile()).path("currentVersion").asText();
         if (!current.matches("[0-9]+\\.[0-9]+\\.[0-9]+")) throw new IOException("Invalid published edition: " + current);
 
@@ -498,7 +499,7 @@ class DocumentationGovernanceTest {
                 prose(root.resolve("README.md")).stream().anyMatch(line -> line.contains("](docs/README.md)")));
         var index = prose(root.resolve("docs/README.md"));
         var targets = new ArrayList<>(List.of("board/README.md", "board/quest-curation.md", "testing/README.md#alegerea-nivelului",
-                "testing/README.md#raportare-extent", "release/README.md#calificare-și-publicare", "feedback/README.md"));
+                "testing/README.md#raportare-extent", "artifacts/releases/README.md#calificare-și-publicare", "feedback/README.md"));
         WEB_GUIDES.forEach(guide -> targets.add("../" + guide));
         check.same("The index routes readers to each local owner", List.of(), targets.stream()
                 .filter(target -> index.stream().noneMatch(line -> line.contains("](" + target + ")"))).toList());

@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Aici alegi ce verifici, când poți publica ediția și unde găsești dovezile. [Ediții publicate](../../release/README.md) · [Execuția testelor](../testing/execution/README.md#pe-scurt) · [Revizia cu LangGraph](#pilotul-langgraph)
+Aici alegi ce verifici, când poți publica ediția și unde găsești dovezile. [Ediții publicate](../../artifacts/releases/README.md) · [Execuția testelor](../testing/execution/README.md#pe-scurt) · [Revizia cu LangGraph](#pilotul-langgraph)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -73,7 +73,7 @@ flowchart LR
 <summary><strong>Referințe — calificare și dovezi</strong></summary>
 
 - [Comenzile de promovare](../testing/android/ui-promotion.md#comenzi)
-- [Catalogul edițiilor](../../release/README.md)
+- [Catalogul edițiilor](../../artifacts/releases/README.md)
 
 </details>
 
@@ -81,14 +81,14 @@ flowchart LR
 <summary><strong>Lista de verificare pentru publicare</strong></summary>
 
 1. Fixați SHA-ul complet al strămoșului revizuit și al candidatului. [Alegeți verificările](#verificări-selectate-din-diff-ul-revizuit)
-2. Alegeți o versiune `0.x`. Creșteți patch-ul pentru o corecție sau minorul pentru o funcție nouă ori un contract schimbat. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. [Catalogul edițiilor](../../release/README.md)
+2. Alegeți o versiune `0.x`. Creșteți patch-ul pentru o corecție sau minorul pentru o funcție nouă ori un contract schimbat. Aliniați `versionName`, `versionCode`, versiunea Maven și numele APK-ului. [Catalogul edițiilor](../../artifacts/releases/README.md)
 3. Actualizați notele și ghidurile afectate în EN și RO. Mutați feedbackul confirmat în ghidul responsabil. [Documentație bilingvă](#documentație-bilingvă) · [Publicarea Web](../../web/parity.md#publicarea-linkului)
 4. Comiteți candidatul revizuit în worktree-ul extern. Rulați `DocumentationGovernanceTest`, `ReleaseGovernanceTest` și `ExtentGovernanceTest` prin `ChessGovernanceSuite`. Rulați `TestChangeReview` pentru același candidat și strămoș și păstrați recepțiile preflight originale. [Comenzile preflight](#identitatea-de-semnare-și-instalare-curată)
 5. Încărcați identitatea protejată și construiți APK-ul distribuibil și testele Android prin Gradle. Verificați certificatul, versiunea și modul de instalare. [Semnare și instalare curată](#identitatea-de-semnare-și-instalare-curată)
 6. Rulați `ChessComponentSuite`, Analiza partidei pe APK semnat și domeniile compacte selectate. Legați recepțiile originale, Extent și capturile de un singur APK, commit și ID de calificare. [Calificare](../testing/android/ui-promotion.md#comenzi) · [Probe de reluare](../testing/android/android-replay.md#proba-compactă-de-release)
 7. După calificare, publicați tagul candidatului și asset-ul GitHub. Recitiți ediția publicată după tag și ID-ul asset-ului, apoi treceți ruta canonică în ambele README-uri și promovați catalogul. [Publicare și retenție](#documentație-bilingvă)
 8. Descărcați APK-ul din README-ul EN de pe GitHub și rulați `ReleaseGate publication`. Păstrați recepțiile publice și autentificate, publicați commitul cu rapoarte și repetați descărcarea completă din README-ul final.
-9. Sincronizați ediția publicată în directorul `release/` al checkout-ului de sincronizare și păstrați ieșirea `ReleaseGate local-delivery` pentru acea cale. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
+9. Sincronizați ediția publicată în directorul `artifacts/published/` al checkout-ului de sincronizare și păstrați ieșirea `ReleaseGate local-delivery` pentru acea cale. [Ediția publicată în checkout-ul local](#ediția-publicată-în-checkout-ul-local)
 
 - Catalogul folosește `currentVersion` pentru ediția publicată și păstrează în `versions` ediția curentă și pe cea anterioară pentru comparație. Pregătiți candidatul separat.
 - Fixați tagul pe sursa calificată și verificați `targetCommit` în metadatele ediției. Luați ruta canonică după publicarea draftului. Răspunsul la upload poate conține o rută provizorie.
@@ -109,14 +109,14 @@ Catalogul trimite la `reports/README.md` al fiecărei ediții. Păstrează câte
 <summary><strong>Verifică dosarul de release din Git</strong></summary>
 
 ```powershell
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier release
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate report-dossier artifacts/releases
 ```
 
 </details>
 
 RAG selectează `ReleaseDossierTest` pentru schimbări în `reports/` al unei ediții. Auditul dosarului este independent de promovarea APK-ului.
 
-Pentru reluarea dovezilor native, obține APK-ul exact, extrage arhivele originale de componente și Android și indică directoarele suitei și analizei partidei, alături de rapoartele Extent originale. Citește versiunea și commitul producător din recepția de calificare a ediției. [Catalogul edițiilor](../../release/README.md)
+Pentru reluarea dovezilor native, obține APK-ul exact, extrage arhivele originale de componente și Android și indică directoarele suitei și analizei partidei, alături de rapoartele Extent originale. Citește versiunea și commitul producător din recepția de calificare a ediției. [Catalogul edițiilor](../../artifacts/releases/README.md)
 
 <details>
 <summary><strong>Verifică dovezile originale de componentă și native</strong></summary>
@@ -161,7 +161,7 @@ flowchart LR
 
 </details>
 
-- Livrați ediția publicată în `release/` din checkout-ul de sincronizare după verificările de publicare. Păstrați fișierele de pregătire și recepția `ReleaseGate local-delivery` într-un director extern de lucru.
+- Livrați ediția publicată în `artifacts/published/` din checkout-ul de sincronizare după verificările de publicare. Păstrați fișierele de pregătire și recepția `ReleaseGate local-delivery` într-un director extern de lucru.
 - Pregătiți copia în afara ambelor checkout-uri. Păstrați proiecția anterioară pentru recuperare și înregistrați destinația absolută și verdictul porții în dovezile RAG.
 - Indexul local `PUBLISHED_RELEASE_CHECKOUT` conține ediția curentă, APK-ul exact, Extent, recepțiile și README-ul ediției. Ediția anterioară pentru comparație aparține catalogului urmărit în Git.
 - Rulați `ReleaseGate local-delivery` pe directorul livrat pentru a verifica întregul inventar. `local-sync.yaml` leagă commitul publicat, producătorul calificat și inventarul. Păstrați APK-ul local și recepția în afara Git. O livrare identică repetată întoarce `UNCHANGED`.
@@ -177,7 +177,7 @@ git -C $workCheckout fetch --tags $releaseRemote $publicationRef
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $publication = git -C $workCheckout rev-parse --verify FETCH_HEAD
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-$destination = Join-Path $syncCheckout 'release'
+$destination = Join-Path $syncCheckout 'artifacts/published'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('chess-release-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
 & (Join-Path $workCheckout 'release-tools/scripts/sync-published-release.ps1') -PublicationCommit $publication -Destination $destination `
@@ -235,7 +235,7 @@ Aplicați excepția când publicarea are aprobare explicită, semnatarul s-a sch
 
 ## Identitatea de semnare și instalare curată
 
-- Citiți certificatul curent din [catalogul edițiilor](../../release/README.md). Edițiile stricte îl identifică în recepția de calificare. Edițiile cu excepție îl identifică în recepția de build.
+- Citiți certificatul curent din [catalogul edițiilor](../../artifacts/releases/README.md). Edițiile stricte îl identifică în recepția de calificare. Edițiile cu excepție îl identifică în recepția de build.
 - `Initialize-J7Signing.ps1` verifică înregistrarea completă de semnare din `infrastructure/signing` sub `-DataRoot`, în afara surselor și a TMP. Înregistrarea [`.atf-signing`](../../release-tools/.atf-signing/README.md) din proiect se încarcă automat dacă există. Parola PKCS12 este protejată cu DPAPI pentru contul Windows original. Recuperați identitatea separat pe alt cont.
 - Încărcați `J7_SIGNING_STORE` și `J7_SIGNING_PASSWORD` prin dot-sourcing în sesiunea de build. O înlocuire autorizată folosește `-StartNewIdentity`, cu `-ProjectIdentity` pentru înregistrarea proiectului. Inițializarea citește certificatul curent din catalog. Scriptul de continuitate acceptă și o bază explicită.
 - `signing-continuity` cere același certificat în modul `UPGRADE`. Un certificat schimbat cere `CLEAN_INSTALL`. Android nu migrează salvările între semnatari diferiți. Proba semnată compară octeții APK-ului instalat și cere un emulator fără jocul instalat. [Controale ale certificatului](../../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java)
@@ -284,7 +284,7 @@ mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.f
 
 Construiți pachetul Web din același commit și furnizați-l prin `chess.study.bundle` și `chess.web.bundle`. Arhivați directorul Surefire al componentelor înainte de XML-urile publicate ulterior din Android. Proba Web Stockfish folosește același pachet. Alegeți executabilul Stockfish 19 în $hostStockfish și directorul extern al recepțiilor UCI în $hostReceipts. [Build Web](../../web/README.md#build-și-verificare)
 
-Pregătiți o cerere de promovare cu schema 1 și folosiți-o la calificare și la publicare. Furnizați APK-ul exact, recepțiile originale, Extent și capturile afectate. [Contractul recepțiilor](../testing/android/ui-promotion.md#contractul-recepțiilor) · [Selectori și recepții Android](../testing/android/ui-promotion.md#selectori-și-recepții-android) · [Dovezile ediției](../../release/README.md#ediția-publicată)
+Pregătiți o cerere de promovare cu schema 1 și folosiți-o la calificare și la publicare. Furnizați APK-ul exact, recepțiile originale, Extent și capturile afectate. [Contractul recepțiilor](../testing/android/ui-promotion.md#contractul-recepțiilor) · [Selectori și recepții Android](../testing/android/ui-promotion.md#selectori-și-recepții-android) · [Dovezile ediției](../../artifacts/releases/README.md#ediția-publicată)
 
 Pentru acces privat, citiți README-ul EN cu un cont autentificat, comparați `browser_download_url` al asset-ului de pe tag și verificați descărcarea completă prin API. Folosiți Git Credential Manager și un director extern nou. Verificați edițiile istorice cu instrumentul din commitul producătorului calificat. [API-ul GitHub pentru asset-uri](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
 

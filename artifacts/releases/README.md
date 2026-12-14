@@ -25,6 +25,6 @@ Catalogul indică ediția disponibilă și locul unde pot fi verificate dovezile
 
 Calificați candidatul și publicați asset-ul înainte de a actualiza
 `currentVersion` și linkurile din README. Proba din README-ul publicat
-închide procesul. [Ordinea operațiilor](../docs/release/README.md#calificare-și-publicare)
+închide procesul. [Ordinea operațiilor](../../docs/release/README.md#calificare-și-publicare)
 
-[Procesul de release](../docs/release/README.md) · [Rapoartele ediției de comparație](0.18.3/reports/README.md)
+[Procesul de release](../../docs/release/README.md) · [Rapoartele ediției de comparație](0.18.3/reports/README.md)
