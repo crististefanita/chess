@@ -2,7 +2,7 @@
 
 ## Scope
 
-Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g19`.
+Chess consumes the qualified J0 publication `atf.api:atf-governance-kit:1.0.0-g20`.
 The library owns reusable mechanisms. Chess owns admitted inputs, module policy and evidence decisions.
 
 ```mermaid
