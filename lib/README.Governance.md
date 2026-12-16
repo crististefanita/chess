@@ -2,7 +2,7 @@
 
 ## Domeniu
 
-Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g19`.
+Chess folosește publicația J0 calificată `atf.api:atf-governance-kit:1.0.0-g20`.
 Biblioteca deține mecanismele reutilizabile. Chess deține intrările admise, politica modulelor și deciziile asupra dovezilor.
 
 ```mermaid
