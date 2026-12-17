@@ -233,7 +233,7 @@ public final class TacticalAnalysis {
                 || leaders.stream().anyMatch(line -> line.ending() != Ending.HORIZON)) return ordinary;
 
         var position = root.position();
-        var defence = BishopCornerDefence.preventCornerExchange(position, moves, leaders.getFirst().move());
+        var defence = BishopCornerDefence.preventCornerExchange(position, moves, leaders.get(0).move());
         if (defence == null || root.repetitionOffers().contains(defence)
                 || history.stream().anyMatch(position.playGenerated(defence)::sameForRepetition)) return ordinary;
         for (var leader : leaders.subList(1, leaders.size())) {
