@@ -68,11 +68,59 @@ function verifyPayoff(id, fen, solution, payoff, lesson) {
   }
 }
 
-const source = fs.readFileSync(catalog, 'utf8').replaceAll('\r\n', '\n');
-const rows = [...source.matchAll(/^  - id: ((?:tactic|training|holdout|root|intermezzo|reply|challenge|newcase|pvcase|attack|pressure|promotion|drillcheck)-[0-9]{3})\n    fen: "([^"\n]+)"\n    solution: ([a-h][1-8][a-h][1-8][qrbn]?)\n    difficulty: [1-9][0-9]*(?:\n    payoff-line: ([^\n]+))?(?:\n    lesson: ([^\n]+))?(?!\n {4}\S)$/gm)];
+function verifyContinuations(id, fen, solution, payoff, continuations) {
+  if (!continuations) return;
+  const reference = (payoff ?? solution).split(' ');
+  const goal = new Chess(fen);
+  const side = goal.turn();
+  const opening = material(goal, side);
+  for (const move of reference) goal.move(move);
+  const target = material(goal, side);
+  const ids = new Set();
+  const entries = new Set();
+  for (const route of continuations.slice(1).split(/\n(?=      - id: )/)) {
+    const [label, from, marker, ...lines] = route.split('\n');
+    const name = /^      - id: ([a-z][a-z0-9-]*)$/.exec(label)?.[1];
+    const stage = Number(/^        from-stage: ([1-9][0-9]*)$/.exec(from)?.[1]) - 1;
+    if (!name || ids.has(name) || !Number.isInteger(stage) || stage * 2 >= reference.length || marker !== '        moves: >-'
+        || !lines.every(line => /^ {10}[a-h][1-8][a-h][1-8][qrbn]?(?: [a-h][1-8][a-h][1-8][qrbn]?)*$/.test(line))) {
+      throw Error(id + ' has an invalid continuation');
+    }
+    const moves = lines.map(line => line.trim()).join(' ').split(' ');
+    const entry = `${stage}:${moves[0]}`;
+    if (moves.length < 3 || moves.length % 2 === 0 || moves[0] === reference[stage * 2] || entries.has(entry)) {
+      throw Error(id + ' has an invalid or repeated continuation entry');
+    }
+    ids.add(name);
+    entries.add(entry);
+    const board = new Chess(fen);
+    for (const move of [...reference.slice(0, stage * 2), ...moves]) board.move(move);
+    const replies = board._moves();
+    if (target <= opening || material(board, side) < target || !replies.length
+        || !replies.every(reply => after(board, reply, () => holdsGain(board, side, target)))) {
+      throw Error(id + ' does not secure the material payoff on continuation ' + name);
+    }
+  }
+}
+
+function holdsGain(board, side, target) {
+  const moves = board._moves();
+  if (material(board, side) >= target && moves.length) return true;
+  return moves.some(move => after(board, move, () => {
+    const replies = board._moves();
+    return material(board, side) >= target && replies.length && replies.every(reply =>
+      after(board, reply, () => material(board, side) >= target && board._moves().length));
+  }));
+}
+
+const source = fs.readFileSync(catalog, 'utf8').replaceAll('\r\n', '\n').replace(/^[ \t]*#[^\n]*(?:\n|$)/gm, '');
+const rows = [...source.matchAll(/^  - id: ((?:tactic|training|holdout|root|intermezzo|reply|challenge|newcase|pvcase|attack|pressure|promotion|drillcheck)-[0-9]{3})\n    fen: "([^"\n]+)"\n    solution: ([a-h][1-8][a-h][1-8][qrbn]?)\n    difficulty: [1-9][0-9]*(?:\n    payoff-line: ([^\n]+))?(?:\n    lesson: ([^\n]+))?(?:\n    continuations:((?:\n {6,}\S[^\n]*)+))?(?!\n {4}\S)$/gm)];
 if (!rows.length || rows.length !== (source.match(/^  - id:/gm) || []).length) throw Error('Malformed tactics catalog');
 rows.sort(([, a], [, b]) => a.localeCompare(b));
-for (const [, id, fen, solution, payoff, lesson] of rows) verifyPayoff(id, fen, solution, payoff, lesson);
+for (const [, id, fen, solution, payoff, lesson, continuations] of rows) {
+  verifyPayoff(id, fen, solution, payoff, lesson);
+  verifyContinuations(id, fen, solution, payoff, continuations);
+}
 const hash = createHash('sha256').update(rows.map(([, id, fen, solution]) => verify(id, fen, solution)).join('')).digest('hex');
 if (proof && fs.readFileSync(proof, 'utf8').trim() !== hash) throw Error('Tactics proof fingerprint changed');
 console.log('Verified payoff lines: ' + rows.filter(row => row[4]).length);
