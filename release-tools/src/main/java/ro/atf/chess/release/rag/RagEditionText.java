@@ -120,7 +120,7 @@ final class RagEditionText {
                     "{} and {}");
             case PUZZLE_CATALOG -> new Wording(
                     "## Tactical Training and verification set",
-                    "{}");
+                    "{} for catalog integrity, {} for early captures and {} for forced payoffs");
             case TACTIC_SCORING -> new Wording(
                     "## Tactics and scoring",
                     "{} and {}");
