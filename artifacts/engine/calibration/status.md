@@ -4,6 +4,7 @@
 
 | Question | Status | Evidence |
 |---|---|---|
+| How far does the revised native Hard profile get in Training? | 113 of 114 exercises | [Training conversion and paired Elo](hard-training-conversion.md) |
 | Can each published mate be forced against every legal reply? | Verified with Native Hard | [Native mate defenses](#native-mate-defenses) |
 | How far do the profiles get through the published solutions? | Full catalogs measured and replayed | [Four-profile collection](#four-profile-collection) · [Native Hard rerun](#native-hard-rerun) |
 | What relative Elo does the retained league support? | Two finite estimates and two saturated scores | [Four-profile collection](#four-profile-collection) |

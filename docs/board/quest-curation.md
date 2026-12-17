@@ -72,6 +72,18 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 
 ## Tactical Training and verification set
 
+```mermaid
+flowchart LR
+    accTitle: Equivalent finish in Tactical Training
+    accDescr: The exercise saves an alternate finish when all legal replies preserve the required material gain.
+    Play["Play an early capture or a different promotion"] --> Replies["Check every legal reply"]
+    Replies --> Gain{"Same guaranteed material gain?"}
+    Gain -->|Proved| Saved["Save the move played"]
+    Gain -->|Unproved| Open["Keep the exercise open"]
+```
+
+A different promotion must reach the reference position after the critical recapture. [Finish and restore checks](../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java)
+
 - At stage 6 of `training-069`, `Qxb2` completes the exercise by immediately capturing the rook. The +5 units describe the position immediately after the capture. Black still has the reply `…Qxd1+`. In the study line `Rd8+ Kg7 Qxb2 Qxc4 Rd2`, the check postpones the gain until the next move. Tap the message after `Rd8+` for the explanation and replay the line on the board. The lightbulb also opens the exercise replay. The position and points are retained during study.
 
 - [Final-move studies](../../chess-core/src/main/resources/quest-finish-studies.yaml) define the position, key, and continuation in UCI. The consumer verifies the stage, key, and position before showing the explanation. The study line remains distinct from the credited catalog line.

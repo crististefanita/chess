@@ -15,6 +15,7 @@ Use this index for verified profile measurements and replay controls. Each recor
 | [Mate puzzle defenses](mate-defense.md) | Hard verification against every legal reply |
 | [Hard bishop fortress](hard-bishop-fortress.md) | Drawing pawn exchange, reflected positions and a fresh Lite replay |
 | [Training material payoff](training-material-finish.md) | Early captures verified against every legal reply |
+| [Hard Training conversion](hard-training-conversion.md) | Catalog outcomes, Stockfish Lite replays, and paired Elo |
 | [Diagnostic replay](diagnostic-replay.md) | Archived paired games and puzzles for ATF verification |
 
 Keep results with the source and settings of their collection. Game archives include plans, PGNs, move ledgers and derived results. Puzzle records include catalog attempts or the all-defense proof. The small [diagnostic fixture](diagnostic-replay.md#replay) stays with the component tests.
