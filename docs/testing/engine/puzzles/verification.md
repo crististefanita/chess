@@ -45,10 +45,11 @@ flowchart LR
 |---|---|
 | [Catalog and solution](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java) | Unique key, legal payoff, stable IDs and replies after the published line. |
 | [Payoff and saved attempts](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java) | Intermediate stages, alternative endings and restored progress. |
+| [Verified continuation](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java) | Hard enters a reviewed route from the shared position and reaches the material payoff through the catalog replies. |
 | [Awards](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java) | Streak, cap, duplicate-award prevention and separate totals. |
 | [Explanation studies](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java) | Key, legal defense, locale and material. Hard receives the board and level before the authored answer is used for comparison. |
 
-The chapter fingerprint covers the key and result at three plies. The verifier also replays each published `payoff-line`, including legal replies after its final move. The independent set stays in test resources.
+The chapter fingerprint covers the key and result at three plies. The independent verifier replays the reference line and each reviewed continuation. It checks every legal reply at the finish and allows one move to recover the required gain on a continuation. The independent set stays in test resources.
 
 <details>
 <summary><strong>Verify the affected catalog or holdout</strong></summary>
@@ -85,6 +86,7 @@ For the rendered explanation, inspect the original `replayDisplay` receipt and a
 [Resume by puzzle ID](../../../board/README.md#resume-a-puzzle) and [save progress and points](../../../board/README.md#save-progress-and-points) describe the player flow. Use the same ID and compare the saved position, solved status and points after reopening.
 
 - **Saved state.** Resume by ID after catalog growth, retry a rejected write, and award a solved exercise once. Check shared streak and chapter totals at the storage boundary. [Progress](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java) · [Store](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+- **Alternate routes.** Reopen with the defense still pending, verify the move and position, and finish the route once. Check the same flow in the compiled browser worker. [Store](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java) · [Web worker](../../../../web/tests/study/lessons/study-quests-worker.test.mjs)
 - **Navigation.** Keep options, flip and Back consistent with the allocated board area. Check locale persistence and footer targets with their component owners. [Language](../../../../atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java) · [Chrome](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java) · [Android/Web presentation](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java)
 - **Catalog.** Check public uniqueness and keep the independent holdout separate. Consult the current test for counts. [Catalog inventory](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java)
 

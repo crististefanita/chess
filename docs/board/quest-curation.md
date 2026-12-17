@@ -97,6 +97,8 @@ flowchart LR
 
 </details>
 
+A reviewed continuation can offer a second move before the payoff. The saved position remembers which route you chose and whether the reply is due. The exercise awards points on the first solve. [Progress and restore checks](../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+
 - At stage 6 of `training-069`, `Qxb2` completes the exercise by immediately capturing the rook. The +5 units describe the position immediately after the capture. Black still has the reply `…Qxd1+`. In the study line `Rd8+ Kg7 Qxb2 Qxc4 Rd2`, the check postpones the gain until the next move. Tap the message after `Rd8+` for the explanation and replay the line on the board. The lightbulb also opens the exercise replay. The position and points are retained during study.
 
 - [Final-move studies](../../chess-core/src/main/resources/quest-finish-studies.yaml) define the position, key, and continuation in UCI. The consumer verifies the stage, key, and position before showing the explanation. The study line remains distinct from the credited catalog line.
