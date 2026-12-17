@@ -21,7 +21,7 @@ import ro.atf.chess.position.ChessPosition.Move;
 public final class QuestCatalog {
     private static final int MATE_IN_TWO_COUNT = 300;
     private static final int MATE_IN_THREE_COUNT = 200;
-    private static final Set<String> MATERIAL_FIELDS = Set.of("id", "fen", "solution", "difficulty", "payoff-line", "lesson");
+    private static final Set<String> MATERIAL_FIELDS = Set.of("id", "fen", "solution", "difficulty", "payoff-line", "lesson", "continuations");
     public enum Objective { MATE, MATERIAL }
     public enum MatePattern { DIRECT, DISCOVERED, CASTLING, EN_PASSANT, PROMOTION }
     public enum Lesson {
@@ -32,13 +32,26 @@ public final class QuestCatalog {
     public record Guidance(ChessPosition.Piece piece, Move move, MatePattern pattern) { }
 
     public record Attempt(ChessPosition position, ChessPosition.Outcome outcome, Move defense, boolean continues,
-                          boolean solved, TacticalAnalysis.Result replyAnalysis) { }
+                          boolean solved, TacticalAnalysis.Result replyAnalysis, String route) {
+        public Attempt(ChessPosition position, ChessPosition.Outcome outcome, Move defense, boolean continues,
+                       boolean solved, TacticalAnalysis.Result replyAnalysis) {
+            this(position, outcome, defense, continues, solved, replyAnalysis, null);
+        }
+    }
+
+    public record Continuation(String id, int stage, Quest quest) { }
 
     public record Quest(String id, String fen, String theme, ChessPosition position, List<Move> line,
-                        Objective objective, Lesson lesson, List<Move> payoffWitness) {
+                        Objective objective, Lesson lesson, List<Move> payoffWitness, List<Continuation> continuations) {
         public Quest {
             line = List.copyOf(line);
             payoffWitness = List.copyOf(payoffWitness);
+            continuations = List.copyOf(continuations);
+        }
+
+        public Quest(String id, String fen, String theme, ChessPosition position, List<Move> line,
+                     Objective objective, Lesson lesson, List<Move> payoffWitness) {
+            this(id, fen, theme, position, line, objective, lesson, payoffWitness, List.of());
         }
 
         public Quest(String id, String fen, String theme, ChessPosition position, List<Move> line,
@@ -76,7 +89,7 @@ public final class QuestCatalog {
         public boolean solves(Move attempt) {
             var after = position.play(attempt);
             return objective == Objective.MATERIAL
-                    ? solution().equals(attempt) || materialFinish(0, attempt, after) != null
+                    ? solution().equals(attempt) || continuation(0, attempt) != null || materialFinish(0, attempt, after) != null
                     : after.isCheckmate();
         }
 
@@ -85,6 +98,12 @@ public final class QuestCatalog {
         public Attempt assess(Move move, int stage) {
             if (stage < playerMoves() - 1 && playerMove(stage).equals(move)) {
                 return new Attempt(positionAt(stage + 1), ChessPosition.Outcome.PLAYING, defenseAfter(stage), true, false, null);
+            }
+            var route = continuation(stage, move);
+            if (route != null) {
+                var next = route.quest();
+                return new Attempt(next.positionAt(stage + 1), ChessPosition.Outcome.PLAYING,
+                        next.defenseAfter(stage), true, false, null, route.id());
             }
             var after = positionAt(stage).play(move);
             if (objective == Objective.MATERIAL) {
@@ -98,6 +117,20 @@ public final class QuestCatalog {
             if (replies.isEmpty()) return new Attempt(after, ChessPosition.Outcome.CHECKMATE, null, false, true, null);
             var analysis = TacticalAnalysis.checkingReplies(after, replies);
             return new Attempt(after, ChessPosition.Outcome.CHECK, analysis.best().get(0).move(), false, false, analysis);
+        }
+
+        private Continuation continuation(int stage, Move move) {
+            for (var option : continuations) {
+                if (option.stage() == stage && option.quest().playerMove(stage).equals(move)) return option;
+            }
+            return null;
+        }
+
+        public Quest onRoute(String route) {
+            for (var option : continuations) {
+                if (option.id().equals(route)) return option.quest();
+            }
+            return this;
         }
 
         public Move finishingMove() { return playerMove(playerMoves() - 1); }
@@ -295,12 +328,49 @@ public final class QuestCatalog {
             var lesson = row.containsKey("lesson") ? Lesson.valueOf(ChessYaml.string(row, "lesson")) : null;
             var quest = new Quest(id, fen, "MATERIAL", ChessPosition.fromFen(fen), line, Objective.MATERIAL, lesson);
             if (quest.solvedPosition().isCheckmate()) throw new IllegalArgumentException("Unexpected mate in " + id);
-            quests.add(quest);
+            quests.add(row.containsKey("continuations") ? withContinuations(quest, ChessYaml.list(row, "continuations")) : quest);
             difficulty.put(id, rank);
         }
         if (quests.isEmpty()) throw new IllegalArgumentException("Empty tactics catalog");
         quests.sort(Comparator.comparingInt(quest -> difficulty.get(quest.id())));
         return Collections.unmodifiableList(quests);
+    }
+
+    private static Quest withContinuations(Quest quest, List<?> rows) {
+        var routes = new ArrayList<Continuation>();
+        var ids = new HashSet<String>();
+        var entries = new HashSet<String>();
+        var side = quest.position().turn();
+        int floor = QuestPayoff.balance(quest.solvedPosition(), side);
+        for (Object item : rows) {
+            if (!(item instanceof Map<?, ?> row) || !row.keySet().equals(Set.of("id", "from-stage", "moves"))) {
+                throw new IllegalArgumentException("Invalid continuation in " + quest.id());
+            }
+            String id = ChessYaml.string(row, "id");
+            int stage = ChessYaml.number(row, "from-stage") - 1;
+            var moves = ChessYaml.string(row, "moves").trim().split("\\s+");
+            if (!id.matches("[a-z][a-z0-9-]*") || !ids.add(id) || stage < 0 || stage >= quest.playerMoves()
+                    || moves.length < 3 || moves.length % 2 == 0 || quest.playerMove(stage).uci().equals(moves[0])
+                    || !entries.add(stage + ":" + moves[0])) {
+                throw new IllegalArgumentException("Invalid or repeated continuation " + id + " in " + quest.id());
+            }
+            var line = new ArrayList<>(quest.line().subList(0, stage * 2));
+            var board = quest.positionAt(stage);
+            for (String token : moves) {
+                var move = Move.fromUci(token);
+                board = board.play(move);
+                line.add(move);
+            }
+            var witness = QuestPayoffProof.afterMove(board, side, floor, 1);
+            if (quest.materialChange() <= 0 || QuestPayoff.balance(board, side) < floor || witness == null) {
+                throw new IllegalArgumentException("Continuation does not secure the material payoff in " + quest.id());
+            }
+            var alternate = new Quest(quest.id(), quest.fen(), quest.theme(), quest.position(), line,
+                    quest.objective(), quest.lesson(), witness);
+            routes.add(new Continuation(id, stage, alternate));
+        }
+        return new Quest(quest.id(), quest.fen(), quest.theme(), quest.position(), quest.line(), quest.objective(),
+                quest.lesson(), quest.payoffWitness(), routes);
     }
 
     private static List<Move> readPayoffLine(Map<?, ?> row, Move solution, String id) {

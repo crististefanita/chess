@@ -17,6 +17,35 @@ import ro.atf.chess.puzzle.QuestStep;
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class NativeHardMaterialFinishTest {
+    @Test void completesTheVerifiedKingEscapeContinuationWithNativeDecisions(Checks check) {
+        var training = QuestCatalog.loadTraining().stream()
+                .filter(row -> row.id().equals("training-060")).findFirst().orElseThrow();
+        var active = training;
+        var start = training.position();
+        var game = ChessMatch.fromPosition(start, new MatchSetup(start.turn().other(), MatchSetup.Level.HARD, false));
+        for (int stage = 0; stage < active.playerMoves(); stage++) {
+            var decision = game.analyzeBot(MatchSetup.Level.HARD);
+            HardQuestAudit.validate(game, decision);
+            var move = decision.decision().move();
+            var attempt = active.assess(move, stage);
+            check.same("Hard's move should be accepted at step " + (stage + 1), true, attempt.continues() || attempt.solved());
+            if (attempt.route() != null) active = training.onRoute(attempt.route());
+            if (attempt.solved()) {
+                check.same("The alternate route completes only at its material payoff", List.of(17, Move.fromUci("h2h3")),
+                        List.of(stage + 1, move));
+                var explanation = QuestPayoff.forExplanation(active);
+                check.same("The queen recapture restores the material floor in the replay", Move.fromUci("b3e3"),
+                        explanation.last().move());
+                check.same("The replay reaches the published material gain", true,
+                        explanation.last().materialChange() >= training.materialChange());
+                return;
+            }
+            game = game.play(move).play(attempt.defense());
+            check.same("The reply reaches the active route position", attempt.position().searchKey(), game.position().searchKey());
+        }
+        check.same("The final native move must earn the material payoff", true, false);
+    }
+
     @Test void verifiesKingEvasionsAgainstTheQueenBlockInBothColors(Checks check) {
         var training = QuestCatalog.loadTraining().stream()
                 .filter(row -> row.id().equals("training-060")).findFirst().orElseThrow();

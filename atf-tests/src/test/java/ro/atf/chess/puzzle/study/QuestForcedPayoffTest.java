@@ -1,6 +1,9 @@
 package ro.atf.chess.puzzle.study;
 
 import atf.testkit.AtfComponentTest;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import ro.atf.chess.audit.Checks;
@@ -12,10 +15,27 @@ import ro.atf.chess.position.ChessPosition.Move;
 import ro.atf.chess.puzzle.QuestCatalog;
 import ro.atf.chess.puzzle.QuestPayoff;
 import ro.atf.chess.puzzle.QuestStep;
+import ro.atf.chess.resources.ChessYaml;
 
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class QuestForcedPayoffTest {
+    @Test void refusesAReviewLineThatStopsBeforeThePublishedMaterialGain(Checks check) {
+        var training = ChessYaml.resource("training.yaml");
+        var original = ChessYaml.list(training, "quests").stream().filter(Map.class::isInstance)
+                .map(item -> (Map<?, ?>) item).filter(row -> "training-060".equals(row.get("id")))
+                .findFirst().orElseThrow();
+        var continuation = (Map<?, ?>) ChessYaml.list(original, "continuations").getFirst();
+        String moves = ChessYaml.string(continuation, "moves").trim();
+        String premature = moves.substring(0, moves.lastIndexOf(' ')) + " h2h1";
+        var invalid = Map.of("id", "unchecked-finish", "from-stage", 6, "moves", premature);
+        var changed = new HashMap<Object, Object>(original);
+        changed.put("continuations", List.of(invalid));
+        check.rejects("The alternate finish must secure the original gain even after the opponent replies",
+                IllegalArgumentException.class,
+                () -> QuestCatalog.readMaterial(Map.of("schema", 2, "objective", "WIN_MATERIAL", "quests", List.of(changed)), "training"));
+    }
+
     @Test void replaysTheForcedPayoffSeparatelyFromTheSavedCapture(Checks check) {
         var quest = training("training-052");
         var start = quest.position();

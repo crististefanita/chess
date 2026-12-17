@@ -4,6 +4,8 @@ import ro.atf.chess.audit.Checks;
 import ro.atf.chess.audit.ExtentAudit;
 import ro.atf.chess.match.storage.MatchStore;
 import ro.atf.chess.puzzle.QuestCatalog;
+import ro.atf.chess.puzzle.QuestStep;
+import ro.atf.chess.position.ChessPosition.Move;
 import atf.testkit.AtfComponentTest;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +17,48 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class QuestStoreTest {
+    @Test void restoresTheSelectedContinuationWithItsPendingReplyAndAward(Checks check) {
+        var authored = QuestCatalog.loadTraining().stream().filter(quest -> quest.id().equals("training-060"))
+                .findFirst().orElseThrow();
+        var order = List.of(authored.id(), "training-063");
+        var disk = new MemoryPreferences();
+        var store = new QuestStore(disk);
+        var progress = store.read(order);
+        var rewards = store.readRewards();
+        check.same("A legacy cursor uses the authored position", authored, store.activeQuest(authored));
+        check.same("Save the cursor immediately before the divergence", true, store.save(progress, rewards, 10));
+        var alternate = Move.fromUci("f2f1");
+        var attempt = authored.assess(alternate, 5);
+        check.same("The alternate king move continues play without awarding points", List.of(true, false),
+                List.of(attempt.continues(), attempt.solved()));
+        disk.rejectCommit = true;
+        check.same("A rejected write publishes neither the route nor the pending reply", false,
+                store.saveStep(progress, rewards, 11, attempt.route()));
+        check.same("Both stored fields still describe the authored cursor", List.of(authored, 10),
+                List.of(store.activeQuest(authored), store.ply(authored.id())));
+        disk.rejectCommit = false;
+        check.same("Commit the route and pending reply together", true, store.saveStep(progress, rewards, 11, attempt.route()));
+        check.same("Switching puzzles keeps that pending reply", true, store.save(progress.select(order.get(1)), rewards));
+
+        var reopened = new QuestStore(disk);
+        var selected = reopened.activeQuest(authored);
+        var step = QuestStep.restore(reopened.ply(authored.id()), selected);
+        check.same("After restarting, the route reconstructs the king move and the pending reply",
+                List.of(alternate, true, attempt.defense()),
+                List.of(step.lastMove(selected), step.defensePending(), selected.defenseAfter(step.stage())));
+        check.same("The reply is played from the actual board", attempt.position().searchKey(),
+                step.position(selected).play(attempt.defense()).searchKey());
+        check.same("Saving the automatic reply keeps the route", true, reopened.save(progress, rewards, step.advance().ply()));
+        int finalStage = selected.playerMoves() - 1;
+        var award = rewards.complete(progress);
+        var finish = new QuestStep(finalStage * 2).finishCheckpoint(selected.finishingMove());
+        check.same("The completed route and first reward are retained", true, reopened.saveFinish(progress.solveCurrent(), award.rewards(), finish));
+        var solved = new QuestStore(disk);
+        var replay = solved.activeQuest(authored).restoreFinish(solved.finish(authored.id()));
+        check.same("Restoring a solved branch preserves the actual finish and witness", selected, replay);
+        check.same("The shared puzzle ID is scored once", 0, solved.readRewards().complete(solved.read(order)).amount());
+    }
+
     @Test void restoresIndependentCursorsAndSharedRewardsAcrossChapterSwitches(Checks check) {
         var tactics = QuestCatalog.loadTactics().stream().map(QuestCatalog.Quest::id).toList();
         var training = QuestCatalog.loadTraining().stream().map(QuestCatalog.Quest::id).toList();

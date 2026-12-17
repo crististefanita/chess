@@ -10,6 +10,8 @@ on:
       - 'web/src/main/java/**'
       - 'web/src/main/web/analysis-study.mjs'
       - 'web/tests/study/analysis/study-analysis-worker.mjs'
+      - 'web/tests/study/lessons/study-quests-worker.test.mjs'
+      - 'web/tests/study/lessons/material-progress-previous.json'
       - 'chess-core/src/main/**'
   push:
     branches: [main, main_RO]
@@ -20,6 +22,8 @@ on:
       - 'web/src/main/java/**'
       - 'web/src/main/web/analysis-study.mjs'
       - 'web/tests/study/analysis/study-analysis-worker.mjs'
+      - 'web/tests/study/lessons/study-quests-worker.test.mjs'
+      - 'web/tests/study/lessons/material-progress-previous.json'
       - 'chess-core/src/main/**'
   workflow_dispatch:
 
@@ -63,6 +67,11 @@ jobs:
           node web/tests/study/analysis/study-analysis-worker.mjs $site *> "$work/evidence/worker.log"
           $code = $LASTEXITCODE
           Get-Content -LiteralPath "$work/evidence/worker.log"
+          if ($code -ne 0) { exit $code }
+          $env:J7_STUDY_WEB_SITE = $site
+          node --test web/tests/study/lessons/study-quests-worker.test.mjs *> "$work/evidence/quests.log"
+          $code = $LASTEXITCODE
+          Get-Content -LiteralPath "$work/evidence/quests.log"
           exit $code
       - name: Retain the compiled worker evidence
         if: ${{ !cancelled() }}
