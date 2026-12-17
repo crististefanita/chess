@@ -72,6 +72,18 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 
 ## Antrenament tactic și lot de verificare
 
+```mermaid
+flowchart LR
+    accTitle: Final echivalent în Antrenament tactic
+    accDescr: Exercițiul salvează finalul alternativ când toate replicile legale păstrează câștigul de material cerut.
+    Play["Capturezi mai devreme sau promovezi la altă piesă"] --> Replies["Se verifică toate replicile legale"]
+    Replies --> Gain{"Același câștig de material garantat?"}
+    Gain -->|Demonstrat| Saved["Se salvează mutarea jucată"]
+    Gain -->|Nedemonstrat| Open["Exercițiul rămâne deschis"]
+```
+
+Promovarea la altă piesă trebuie să ducă la poziția din catalog după recaptura decisivă. [Verificarea finalului și restaurării](../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java)
+
 - La etapa 6 din `training-069`, `Qxb2` încheie exercițiul prin captura imediată a turnului. Cele +5 unități descriu poziția chiar după captură. Negrul mai are replica `…Qxd1+`. În linia de studiu `Rd8+ Kg7 Qxb2 Qxc4 Rd2`, șahul amână câștigul până la mutarea următoare. Atingeți mesajul după `Rd8+` pentru explicație și parcurgeți linia de pe tablă. Din bec puteți deschide și reluarea exercițiului. Poziția și punctele se păstrează în timpul studiului.
 
 - [Studiile ultimei mutări](../../chess-core/src/main/resources/quest-finish-studies.yaml) fixează poziția, cheia și continuarea în UCI. Consumatorul verifică etapa, cheia și poziția înainte să afișeze explicația. Linia de studiu rămâne distinctă de linia creditată din catalog.
