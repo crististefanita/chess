@@ -76,7 +76,7 @@ public final class QuestCatalog {
         public boolean solves(Move attempt) {
             var after = position.play(attempt);
             return objective == Objective.MATERIAL
-                    ? solution().equals(attempt) || acceptsMaterialFinish(0, attempt, after)
+                    ? solution().equals(attempt) || materialFinish(0, attempt, after) != null
                     : after.isCheckmate();
         }
 
@@ -126,15 +126,11 @@ public final class QuestCatalog {
         }
 
         private boolean preservesPayoff(ChessPosition after) {
-            if (line.size() == 1 || terminal(after.outcome())) return false;
+            if (line.size() == 1) return false;
             var side = position.turn();
             int floor = QuestPayoff.balance(solvedPosition(), side);
-            if (floor <= QuestPayoff.balance(position, side) || QuestPayoff.balance(after, side) < floor) return false;
-            for (var reply : after.legalMoves()) {
-                var next = after.play(reply);
-                if (terminal(next.outcome()) || QuestPayoff.balance(next, side) < floor) return false;
-            }
-            return true;
+            Integer secured = materialFloor(after, side);
+            return floor > QuestPayoff.balance(position, side) && secured != null && secured >= floor;
         }
 
         private boolean acceptsMaterialFinish(int stage, Move move, ChessPosition after) {
@@ -153,12 +149,61 @@ public final class QuestCatalog {
 
         private List<Move> materialFinish(int stage, Move move, ChessPosition after) {
             if (acceptsMaterialFinish(stage, move, after)) return List.of();
-            if (stage == 0 || stage != playerMoves() - 1 || materialChange() <= 0
-                    || move.promotion() != null) return null;
+            int finalStage = playerMoves() - 1;
             var before = positionAt(stage);
-            if (MatchMaterial.victim(before, move) == null) return null;
+            if (equivalentMaterialFinish(stage, move, before, after)) return List.of();
+            if (stage == 0 || stage < finalStage - 1 || materialChange() <= 0 || move.promotion() != null) return null;
+            boolean capture = MatchMaterial.victim(before, move) != null;
+            if (!capture && (stage != finalStage || !after.isCheck() || after.legalMoves().size() > 2)) return null;
             var side = before.turn();
-            return QuestPayoffProof.afterCapture(after, side, QuestPayoff.balance(solvedPosition(), side));
+            int moves = capture && stage == finalStage ? 2 : 1;
+            return QuestPayoffProof.afterMove(after, side, QuestPayoff.balance(solvedPosition(), side), moves);
+        }
+
+        private boolean equivalentMaterialFinish(int stage, Move move, ChessPosition before, ChessPosition after) {
+            int finalStage = playerMoves() - 1;
+            var reference = finishingMove();
+            boolean earlyCapture = stage == finalStage - 1 && move.equals(reference);
+            boolean exchangedPromotion = stage == finalStage && move.promotion() != null && reference.promotion() != null
+                    && move.from() == reference.from() && move.to() == reference.to();
+            if (!earlyCapture && !exchangedPromotion) return false;
+
+            var side = before.turn();
+            var referenceBefore = positionAt(finalStage);
+            if (earlyCapture) {
+                var victim = MatchMaterial.victim(before, move);
+                if (victim == null || !victim.equals(MatchMaterial.victim(referenceBefore, reference))) return false;
+            }
+            var referenceAfter = referenceBefore.play(reference);
+            Integer expectedFloor = materialFloor(referenceAfter, side);
+            Integer alternateFloor = materialFloor(after, side);
+            if (expectedFloor == null || alternateFloor == null || expectedFloor <= QuestPayoff.balance(position, side)
+                    || alternateFloor < expectedFloor) return false;
+            if (earlyCapture) return true;
+
+            // The alternate promotion must leave the same position after each critical recapture.
+            boolean exchanged = false;
+            var referenceReplies = referenceAfter.legalMoves();
+            for (Move reply : after.legalMoves()) {
+                var defended = after.playGenerated(reply);
+                if (QuestPayoff.balance(defended, side) > alternateFloor) continue;
+                if (reply.to() != move.to() || !referenceReplies.contains(reply)
+                        || !referenceAfter.playGenerated(reply).sameForRepetition(defended)) return false;
+                exchanged = true;
+            }
+            return exchanged;
+        }
+
+        private static Integer materialFloor(ChessPosition board, ChessPosition.Side side) {
+            var replies = board.legalMoves();
+            if (replies.isEmpty()) return null;
+            int floor = QuestPayoff.balance(board, side);
+            for (Move reply : replies) {
+                var next = board.playGenerated(reply);
+                if (terminal(next.outcome())) return null;
+                floor = Math.min(floor, QuestPayoff.balance(next, side));
+            }
+            return floor;
         }
 
         private static boolean terminal(ChessPosition.Outcome outcome) {
