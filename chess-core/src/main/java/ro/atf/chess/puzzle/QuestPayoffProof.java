@@ -6,9 +6,8 @@ import ro.atf.chess.position.ChessPosition;
 import ro.atf.chess.position.ChessPosition.Move;
 import ro.atf.chess.position.ChessPosition.Side;
 
-/** Proves a short material continuation after all legal replies to a capture. */
+/** Proves a short material continuation against every legal reply. */
 final class QuestPayoffProof {
-    private static final int MAX_SOLVER_MOVES = 2;
     private static final int MAX_VISITS = 2_000;
 
     private final Side solver;
@@ -20,9 +19,9 @@ final class QuestPayoffProof {
         this.floor = floor;
     }
 
-    static List<Move> afterCapture(ChessPosition position, Side solver, int floor) {
+    static List<Move> afterMove(ChessPosition position, Side solver, int floor, int moves) {
         try {
-            return new QuestPayoffProof(solver, floor).coverReplies(position, MAX_SOLVER_MOVES);
+            return new QuestPayoffProof(solver, floor).coverReplies(position, moves);
         } catch (BudgetExhausted unfinished) {
             return null;
         }

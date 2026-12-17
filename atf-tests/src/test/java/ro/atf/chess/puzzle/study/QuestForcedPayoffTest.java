@@ -17,8 +17,7 @@ import ro.atf.chess.puzzle.QuestStep;
 @ExtendWith(ExtentAudit.class)
 class QuestForcedPayoffTest {
     @Test void replaysTheForcedPayoffSeparatelyFromTheSavedCapture(Checks check) {
-        var quest = QuestCatalog.loadTraining().stream()
-                .filter(row -> row.id().equals("training-052")).findFirst().orElseThrow();
+        var quest = training("training-052");
         var start = quest.position();
         var setup = new MatchSetup(start.turn().other(), MatchSetup.Level.HARD, false);
         var game = ChessMatch.fromPosition(start, setup);
@@ -41,5 +40,43 @@ class QuestForcedPayoffTest {
         check.same("The replay shows two further exchanges", 4, explanation.plies() - restored.line().size());
         check.same("The replay reaches the required material gain", true,
                 explanation.last().materialChange() >= quest.materialChange());
+    }
+
+    @Test void keepsTheUnderpromotionWhenTheCriticalRecaptureTransposes(Checks check) {
+        var quest = training("training-081");
+        int stage = quest.playerMoves() - 1;
+        var before = quest.positionAt(stage);
+        var chosen = Move.fromUci("f2e1b");
+        var recapture = Move.fromUci("a1e1");
+        var authored = before.play(quest.finishingMove());
+        var actual = before.play(chosen);
+        check.same("The nominal value of the two promotions differs", true,
+                QuestPayoff.balance(authored, before.turn()) > QuestPayoff.balance(actual, before.turn()));
+        check.same("The critical recapture produces the same legal position", authored.play(recapture).searchKey(),
+                actual.play(recapture).searchKey());
+        check.same("The bishop promotion secures the same material", true, quest.assess(chosen, stage).solved());
+        check.same("Restoring the puzzle keeps the bishop promotion", chosen,
+                quest.restoreFinish(new QuestStep(stage * 2).finishCheckpoint(chosen)).finishingMove());
+    }
+
+    @Test void acceptsTheSameQueenCaptureOneMoveEarlier(Checks check) {
+        var quest = training("training-084");
+        int stage = quest.playerMoves() - 2;
+        var capture = Move.fromUci("b3c4");
+        var recapture = Move.fromUci("b5c4");
+        var before = quest.positionAt(stage);
+        var authored = quest.solvedPosition().play(recapture);
+        var verdict = quest.assess(capture, stage);
+        check.same("The early queen capture matches the catalog's secured gain",
+                QuestPayoff.balance(authored, before.turn()), QuestPayoff.balance(verdict.position().play(recapture), before.turn()));
+        check.same("The early queen capture completes the puzzle", true, verdict.solved());
+        check.same("The saved puzzle finishes at the early capture", verdict.position().searchKey(),
+                quest.restoreFinish(new QuestStep(stage * 2).finishCheckpoint(capture)).solvedPosition().searchKey());
+        check.same("The catalog check still continues the published line", true,
+                quest.assess(quest.playerMove(stage), stage).continues());
+    }
+
+    private static QuestCatalog.Quest training(String id) {
+        return QuestCatalog.loadTraining().stream().filter(row -> row.id().equals(id)).findFirst().orElseThrow();
     }
 }
