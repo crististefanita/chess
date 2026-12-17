@@ -2,6 +2,7 @@ package ro.atf.chess.engine.analysis;
 
 import ro.atf.chess.analysis.MatchPositionEvaluation;
 import ro.atf.chess.engine.hard.HardAdaptivePolicy;
+import ro.atf.chess.engine.tactics.bishop.BishopCornerDefence;
 import ro.atf.chess.engine.tactics.pawn.PawnBlockadePolicy;
 import ro.atf.chess.engine.tactics.pawn.PawnPushPolicy;
 import ro.atf.chess.engine.tactics.pawn.PawnPushProof;
@@ -217,8 +218,57 @@ public final class TacticalAnalysis {
             return rookEndgameSearch(root, searchPolicy,
                     Math.max(gap, policy.candidateGapCp()), base, repetitionHistory, policy, adaptive);
         }
-        return matchSearch(root, searchPolicy, gap, 0, hard && repertoire == null,
+        var ordinary = matchSearch(root, searchPolicy, gap, 0, hard && repertoire == null,
                 hard && repertoire == null, base, adaptive,repetitionHistory,quietPlies);
+        return adaptive != null && gap == 0
+                ? verifyBishopCornerDefence(root, moves, ordinary, searchPolicy, repetitionHistory)
+                : ordinary;
+    }
+
+    private static SearchReport verifyBishopCornerDefence(RootSearch root, List<Move> moves, SearchReport ordinary,
+                                                         MatchAiPolicy.Search policy, List<ChessPosition> history) {
+        int available = Math.min(32_000, policy.extraNodes() - ordinary.extraNodes());
+        var leaders = ordinary.result().best();
+        if (available < 12_000 || ordinary.pawnProof() != null || leaders.isEmpty() || leaders.size() > 3
+                || leaders.stream().anyMatch(line -> line.ending() != Ending.HORIZON)) return ordinary;
+
+        var position = root.position();
+        var defence = BishopCornerDefence.preventCornerExchange(position, moves, leaders.getFirst().move());
+        if (defence == null || root.repetitionOffers().contains(defence)
+                || history.stream().anyMatch(position.playGenerated(defence)::sameForRepetition)) return ordinary;
+        for (var leader : leaders.subList(1, leaders.size())) {
+            if (!defence.equals(BishopCornerDefence.preventCornerExchange(position, moves, leader.move()))) return ordinary;
+        }
+
+        int depth = MatchAiPolicy.BASE_PLIES + 3;
+        int balance = material(position);
+        var proof = new SearchBudget(available, 3, MatchAiPolicy.CURRENT.hardTranspositions.entryLimit(available));
+        proof.principalVariationSearch = true;
+        proof.checkOrderBonus = MatchAiPolicy.CURRENT.hardOrdering.checkBonus();
+        proof.quietMoveOrdering = new QuietMoveOrdering();
+        proof.reuseFrontierWork();
+        try {
+            var candidate = root.lineWindow(defence, depth, -LIMIT, LIMIT, proof, balance);
+            boolean better = candidate.exact() && candidate.ending() == Ending.HORIZON;
+            for (var leader : leaders) {
+                var previous = root.lineWindow(leader.move(), depth, -LIMIT, LIMIT, proof, balance);
+                if (!previous.exact() || previous.ending() != Ending.HORIZON || candidate.score() <= previous.score()) {
+                    better = false;
+                    break;
+                }
+            }
+            if (better) {
+                var line = candidate.moves().subList(0, Math.min(depth, candidate.moves().size()));
+                var end = position;
+                for (Move move : line) end = end.playGenerated(move);
+                var variation = new Variation(line, candidate.score(), material(end) - balance, candidate.ending());
+                return new SearchReport(new Result(List.of(variation)), depth, ordinary.extraNodes() + available - proof.remaining);
+            }
+        } catch (BudgetExhausted unfinished) {
+            // A partial comparison cannot change the completed decision.
+        }
+        return new SearchReport(ordinary.result(), ordinary.depth(), ordinary.extraNodes() + available - proof.remaining,
+                ordinary.horizonLeaders(), ordinary.scoreCredits(), ordinary.excludedRoots(), ordinary.nonEquivalentRoots(), ordinary.pawnProof());
     }
 
     private static boolean bareKingMateEndgame(ChessPosition position) {
