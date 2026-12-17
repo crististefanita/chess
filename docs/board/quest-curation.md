@@ -76,13 +76,26 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 flowchart LR
     accTitle: Final echivalent în Antrenament tactic
     accDescr: Exercițiul salvează finalul alternativ când toate replicile legale păstrează câștigul de material cerut.
-    Play["Capturezi mai devreme sau promovezi la altă piesă"] --> Replies["Se verifică toate replicile legale"]
-    Replies --> Gain{"Același câștig de material garantat?"}
-    Gain -->|Demonstrat| Saved["Se salvează mutarea jucată"]
-    Gain -->|Nedemonstrat| Open["Exercițiul rămâne deschis"]
+    Play["Final alternativ"] -->|Verifică| Replies["Toate replicile legale"]
+    Replies -->|Compară| Gain{"Același câștig?"}
+    Gain -->|Demonstrat| Saved["Salvează mutarea"]
+    Gain -->|Nedemonstrat| Open["Exercițiu deschis"]
 ```
 
-Promovarea la altă piesă trebuie să ducă la poziția din catalog după recaptura decisivă. [Verificarea finalului și restaurării](../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java)
+<details>
+<summary><strong>Legendă — finaluri alternative</strong></summary>
+
+- **Captură mai devreme.** Capturarea aceleiași piese cu o mutare mai devreme trebuie să păstreze câștigul garantat.
+- **Promovare la altă piesă.** Recaptura decisivă trebuie să ducă la poziția din catalog.
+
+</details>
+
+<details>
+<summary><strong>Referințe</strong></summary>
+
+- [Verificarea finalului și restaurării](../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java)
+
+</details>
 
 - La etapa 6 din `training-069`, `Qxb2` încheie exercițiul prin captura imediată a turnului. Cele +5 unități descriu poziția chiar după captură. Negrul mai are replica `…Qxd1+`. În linia de studiu `Rd8+ Kg7 Qxb2 Qxc4 Rd2`, șahul amână câștigul până la mutarea următoare. Atingeți mesajul după `Rd8+` pentru explicație și parcurgeți linia de pe tablă. Din bec puteți deschide și reluarea exercițiului. Poziția și punctele se păstrează în timpul studiului.
 
