@@ -13,6 +13,8 @@ Indexul reunește măsurătorile verificate pentru profiluri și probele de reju
 | [Reperul Native](native-baseline.md) | Partide pereche pentru trei profiluri, puzzle-uri și încercări de analiză |
 | [Stockfish Lite](lite-opponent.md) | Estimarea pe grupuri de deschideri, opriri tehnice și calificare Android istorică |
 | [Apărările în puzzle-uri de mat](mate-defense.md) | Verificarea tuturor replicilor legale cu Hard |
+| [Hard evită fortăreața din colț](hard-bishop-fortress.md) | Schimbul de pioni, pozițiile oglindite și rejucarea proaspătă contra Lite |
+| [Câștigul de material în Antrenament](training-material-finish.md) | Capturi timpurii verificate după fiecare răspuns legal |
 | [Rejucarea diagnostică](diagnostic-replay.md) | Partide pereche și puzzle-uri păstrate pentru verificarea în ATF |
 
 Citește rezultatele cu sursa și setările lotului. Arhivele de partide păstrează planurile, fișierele PGN, registrele mutărilor și rezultatele calculate. Dovezile de puzzle conțin încercările din catalog sau verificarea tuturor apărărilor. [Eșantionul diagnostic](diagnostic-replay.md#rejucare) este păstrat cu testele de componentă.
