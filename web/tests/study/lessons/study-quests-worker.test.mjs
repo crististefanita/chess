@@ -9,6 +9,45 @@ const site = process.env.J7_STUDY_WEB_SITE;
 const runtime = site ? await runtimeDirectory(site) : null;
 const engine = runtime ? pathToFileURL(join(runtime, 'chess-engine.mjs')) : null;
 
+test('Training restores the alternate king escape and displays its proved material gain', { skip: !site }, async () => {
+    const { studyCommand } = await import(engine);
+    // Legacy bookmark for Training 060, saved before it had a route or a ply.
+    let saved = 'AAAAAQAAAAMAAAAKY3VycmVudC1pZAEAAAAMdHJhaW5pbmctMDYwAAAADWxhc3QtdHJhaW5pbmcBAAAADHRyYWluaW5nLTA2MAAAAA5yZXN1bWUtY2hhcHRlcgIB';
+    const run = (action, value = '', index = 0) => {
+        const response = JSON.parse(studyCommand('quests', action, value, index, saved, ''));
+        saved = response.saved ?? saved;
+        return response.data ?? response;
+    };
+    const id = 'training-060';
+    let puzzle = run('open', 'training');
+    assert.equal(puzzle.id, id);
+    for (const move of ['e2f2', 'e5e4', 'e4e3', 'e3e2', 'e2e1q']) {
+        puzzle = run('play', move);
+        assert.equal(puzzle.pending, true);
+        puzzle = run('defense', id, puzzle.ply);
+    }
+    const pending = run('play', 'f2f1');
+    assert.deepEqual([pending.lastMove, pending.ply, pending.pending, pending.solved], ['f2f1', 11, true, false]);
+    run('leave');
+    puzzle = run('open', 'training');
+    assert.deepEqual([puzzle.board, puzzle.lastMove, puzzle.pending], [pending.board, 'f2f1', true]);
+    puzzle = run('defense', id, pending.ply);
+    assert.equal(puzzle.lastMove, 'b2g7');
+    for (const move of ['e6e5', 'e1d2', 'd2a2', 'a2d2', 'd2b4', 'b4b3', 'e5e4', 'e4e3', 'f1g2', 'g2h2']) {
+        puzzle = run('play', move);
+        assert.equal(puzzle.pending, true);
+        puzzle = run('defense', id, puzzle.ply);
+    }
+    puzzle = run('play', 'h2h3');
+    assert.deepEqual([puzzle.solved, puzzle.earned, puzzle.material], [true, 10, 200]);
+    assert.equal(run('view').board, puzzle.board);
+    assert.equal(run('play', 'h2h3').earned, 0);
+    const replay = run('explain');
+    assert.equal(replay.frames[11].lastMove, 'f2f1');
+    assert.equal(replay.frames.at(-1).lastMove, 'b3e3');
+    assert.ok(replay.frames.at(-1).material >= 200);
+});
+
 test('Material progress from the published Web package retains solved boards and the pending exercise', { skip: !site }, async () => {
     const { studyCommand } = await import(engine);
     const old = JSON.parse(await readFile(new URL('./material-progress-previous.json', import.meta.url), 'utf8'));

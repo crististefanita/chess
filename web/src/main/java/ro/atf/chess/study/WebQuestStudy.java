@@ -56,7 +56,7 @@ public final class WebQuestStudy {
             return result(preferences, menu(progress, rewards, null));
         }
         var hint = option == null || option.isEmpty() ? QuestHint.NONE : QuestHint.valueOf(option);
-        var quest = chapter.quests().get(chapter.ids().indexOf(progress.currentId()));
+        var quest = store.activeQuest(chapter.quests().get(chapter.ids().indexOf(progress.currentId())));
         var step = QuestStep.restore(progress.currentSolved() ? 0 : store.ply(quest.id()), quest);
         boolean pending = step.defensePending();
         QuestCatalog.Attempt attempt = null;
@@ -106,7 +106,7 @@ public final class WebQuestStudy {
                         requireSaved(store.saveFinish(progress, rewards, step.finishCheckpoint(requested)));
                         hint = QuestHint.NONE;
                     } else if (attempt.continues()) {
-                        requireSaved(store.save(progress, rewards, step.advance().ply()));
+                        requireSaved(store.saveStep(progress, rewards, step.advance().ply(), attempt.route()));
                         hint = QuestHint.NONE;
                     } else {
                         rejected = requested;
@@ -144,7 +144,7 @@ public final class WebQuestStudy {
     private static String position(Chapter chapter, QuestStore store, QuestProgress progress, QuestRewards rewards,
                                    QuestHint hint, int award, QuestCatalog.Attempt attempt, Move rejected) {
         int current = chapter.ids().indexOf(progress.currentId());
-        var authored = chapter.quests().get(current);
+        var authored = store.activeQuest(chapter.quests().get(current));
         boolean solved = progress.currentSolved();
         var quest = solved ? authored.restoreFinish(store.finish(authored.id())) : authored;
         var step = QuestStep.restore(solved ? 0 : store.ply(authored.id()), authored);

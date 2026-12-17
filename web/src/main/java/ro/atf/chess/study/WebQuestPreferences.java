@@ -56,7 +56,9 @@ final class WebQuestPreferences implements QuestStore.Preferences {
 
     @Override public QuestStore.Editor edit() { return new Transaction(ledger.edit()); }
 
-    private static boolean positionKey(String key) { return key.startsWith("quest-ply-") || key.startsWith("quest-finish-"); }
+    private static boolean positionKey(String key) {
+        return key.startsWith("quest-ply-") || key.startsWith("quest-finish-") || key.startsWith("quest-route-");
+    }
 
     private final class Transaction implements QuestStore.Editor {
         private final MatchStore.Editor editor;

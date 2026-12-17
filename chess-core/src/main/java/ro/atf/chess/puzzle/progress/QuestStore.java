@@ -1,6 +1,7 @@
 package ro.atf.chess.puzzle.progress;
 
 import ro.atf.chess.match.storage.MatchStore;
+import ro.atf.chess.puzzle.QuestCatalog.Quest;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -63,6 +64,11 @@ public final class QuestStore {
 
     public String finish(String id) { return preferences.getString("quest-finish-" + id, null); }
 
+    public Quest activeQuest(Quest authored) {
+        if (authored.continuations().isEmpty()) return authored;
+        return authored.onRoute(preferences.getString("quest-route-" + authored.id(), null));
+    }
+
     public int ply(String id) {
         String saved = "quest-ply-" + id;
         if (preferences.contains(saved)) return preferences.getInt(saved, 0);
@@ -78,14 +84,18 @@ public final class QuestStore {
     }
 
     public boolean save(QuestProgress progress, QuestRewards rewards, int ply) {
-        return save(progress, rewards, ply, null);
+        return saveStep(progress, rewards, ply, null);
+    }
+
+    public boolean saveStep(QuestProgress progress, QuestRewards rewards, int ply, String route) {
+        return save(progress, rewards, ply, null, route);
     }
 
     public boolean saveFinish(QuestProgress progress, QuestRewards rewards, String finish) {
-        return save(progress, rewards, 0, finish);
+        return save(progress, rewards, 0, finish, null);
     }
 
-    private boolean save(QuestProgress progress, QuestRewards rewards, int ply, String finish) {
+    private boolean save(QuestProgress progress, QuestRewards rewards, int ply, String finish, String route) {
         String id = progress.currentId();
         String previous = preferences.getString(CURRENT, null);
         var edit = preferences.edit();
@@ -95,6 +105,7 @@ public final class QuestStore {
         if (id.equals(preferences.getString(key + "-stage-id", null))) edit.remove(key + "-stage-id").remove(key + "-stage").remove(key + "-ply");
         if (ply == 0) edit.remove("quest-ply-" + id);
         else edit.putInt("quest-ply-" + id, ply);
+        if (route != null) edit.putString("quest-route-" + id, route);
         if (finish != null) edit.putString("quest-finish-" + id, finish);
         return edit.putString(key, id).putBoolean(MatchStore.RESUME_CHAPTER, true).remove(MatchStore.RESUME_MATCH)
                 .putString(CURRENT, id).putStringSet(SOLVED, progress.solvedIds())

@@ -517,7 +517,7 @@ public final class ChessActivity extends BackNavigableActivity {
         questDetails.scrollTo(0, 0);
         var action = hint.nextAction(completedQuest != null, step.defensePending());
         if (action == QuestHint.Action.WAIT) return;
-        var quest = quests.get(questIndex);
+        var quest = currentQuest();
         if (action == QuestHint.Action.EXPLAIN) {
             showSolution(quest);
             return;
@@ -650,7 +650,7 @@ public final class ChessActivity extends BackNavigableActivity {
 
     private void loadQuest(int index) {
         questIndex = index;
-        var quest = quests.get(index);
+        var quest = currentQuest();
         completedQuest = progress.currentSolved() ? quest.restoreFinish(store.quests().finish(quest.id())) : null;
         earned = 0;
         announceMilestone = false;
@@ -662,6 +662,10 @@ public final class ChessActivity extends BackNavigableActivity {
         last = completedQuest == null ? step.lastMove(quest) : completedQuest.finishingMove();
         position = completedQuest == null ? step.position(quest) : completedQuest.solvedPosition();
         options = Collections.emptyList();
+    }
+
+    private QuestCatalog.Quest currentQuest() {
+        return store.quests().activeQuest(quests.get(questIndex));
     }
 
     private TextView playerLabel() {
@@ -732,7 +736,7 @@ public final class ChessActivity extends BackNavigableActivity {
             return;
         }
         if (chapterIndex < 0 || completedQuest != null || step.defensePending()) return;
-        var quest = quests.get(questIndex);
+        var quest = currentQuest();
         int stage = step.stage();
         int remaining = quest.playerMoves() - stage;
         var result = quest.assess(move, stage);
@@ -746,7 +750,7 @@ public final class ChessActivity extends BackNavigableActivity {
             last = move;
             announceMilestone = progress.milestone(order).reached();
         } else if (result.continues()) {
-            if (!saveStep(step.advance())) return;
+            if (!saveStep(step.advance(), result.route())) return;
         } else if (!save(progress, rewards.interrupt(quest.id()))) {
             return;
         }
@@ -1065,15 +1069,15 @@ public final class ChessActivity extends BackNavigableActivity {
 
     private void playDefense() {
         if (!resumed || chapterIndex < 0 || !step.defensePending()) return;
-        if (saveStep(step.advance())) render();
+        if (saveStep(step.advance(), null)) render();
     }
 
-    private boolean saveStep(QuestStep next) {
-        if (!store.quests().save(progress, rewards, next.ply())) {
+    private boolean saveStep(QuestStep next, String route) {
+        if (!store.quests().saveStep(progress, rewards, next.ply(), route)) {
             showSaveError();
             return false;
         }
-        var quest = quests.get(questIndex);
+        var quest = currentQuest();
         step = next;
         position = step.position(quest);
         last = step.lastMove(quest);
@@ -1115,7 +1119,7 @@ public final class ChessActivity extends BackNavigableActivity {
         int nextIndex = progress.nextIndex(questIndex, order);
         next.setContentDescription(getString(nextIndex >= 0 && nextIndex < questIndex ? R.string.first_unsolved_quest : R.string.next_quest));
         next.setEnabled(!pending && nextIndex >= 0);
-        var quest = quests.get(questIndex);
+        var quest = currentQuest();
         int explanation = quest.objective() == QuestCatalog.Objective.MATE ? R.string.why_mate : R.string.why_tactic;
         var action = hint.nextAction(solved, pending);
         guidance.setEnabled(action != QuestHint.Action.WAIT);
@@ -1322,7 +1326,7 @@ public final class ChessActivity extends BackNavigableActivity {
         String mate = suspendedMate;
         if (!inMatch && chapterIndex >= 0 && board != null) ro.atf.chess.match.storage.ReplayCheckpoint.decode(mate).ifPresent(restored -> board.post(() -> {
             if (resumed && !inMatch && chapterIndex >= 0 && restored.source().equals(matingSource())) {
-                showSolution(quests.get(questIndex), restored);
+                showSolution(currentQuest(), restored);
                 suspendedMate = null;
             }
         }));

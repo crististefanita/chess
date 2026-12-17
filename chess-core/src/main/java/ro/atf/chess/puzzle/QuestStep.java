@@ -3,7 +3,7 @@ package ro.atf.chess.puzzle;
 import ro.atf.chess.position.ChessPosition;
 import ro.atf.chess.position.ChessPosition.Move;
 
-/** A resumable point on the reference line, before the player's final move. */
+/** A resumable point on the selected line, before the player's final move. */
 public record QuestStep(int ply) {
     public static QuestStep restore(int ply, QuestCatalog.Quest quest) {
         return new QuestStep(Math.max(0, Math.min(ply, (quest.playerMoves() - 1) * 2)));
