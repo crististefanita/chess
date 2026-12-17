@@ -88,9 +88,11 @@ try {
 
     $testExit = 0
     if ($selector) {
+        # Source review runs receipt validators with local fixtures. Publication requires its own bundle.
         $probeArgs = @(
             ('-DargLine=-Djava.io.tmpdir="{0}"' -f $probeTemp),
             "-Dtest=$selector", '-Dsurefire.failIfNoSpecifiedTests=false',
+            '-DexcludedGroups=external-receipt',
             "-Dchess.preflight.commit=$head", "-Dchess.preflight.runId=$run", "-Dchess.rag.planSha256=$planHash",
             "-Dchess.extent=$proof/components.html"
         )

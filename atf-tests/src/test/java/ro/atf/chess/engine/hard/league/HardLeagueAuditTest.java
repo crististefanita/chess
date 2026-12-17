@@ -66,7 +66,8 @@ public class HardLeagueAuditTest {
         check.rejects("Rewriting the received manifest cannot replace the external trust anchor",IllegalArgumentException.class,()->HardLeagueAudit.trustedManifest(folder,trusted,"1".repeat(40)));
     }
 
-    @Test @Tag("benchmark") @EnabledIfSystemProperty(named="chess.hardLeague.output",matches=".+")
+    @Test @Tag("benchmark") @Tag("external-receipt")
+    @EnabledIfSystemProperty(named="chess.hardLeague.output",matches=".+")
     void publishesEveryNativeMoveAndThePairedHardRating(Checks check) throws Exception {
         String location=System.getProperty("chess.hardLeague.output","");
         check.same("Actual native calibration needs an explicit external bundle",true,!location.isBlank());
