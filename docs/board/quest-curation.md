@@ -97,6 +97,8 @@ flowchart LR
 
 </details>
 
+O continuare verificată poate oferi o a doua mutare înaintea câștigului. Poziția salvată reține traseul ales și dacă replica mai este de jucat. Exercițiul acordă puncte la prima rezolvare. [Verificarea progresului și restaurării](../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+
 - La etapa 6 din `training-069`, `Qxb2` încheie exercițiul prin captura imediată a turnului. Cele +5 unități descriu poziția chiar după captură. Negrul mai are replica `…Qxd1+`. În linia de studiu `Rd8+ Kg7 Qxb2 Qxc4 Rd2`, șahul amână câștigul până la mutarea următoare. Atingeți mesajul după `Rd8+` pentru explicație și parcurgeți linia de pe tablă. Din bec puteți deschide și reluarea exercițiului. Poziția și punctele se păstrează în timpul studiului.
 
 - [Studiile ultimei mutări](../../chess-core/src/main/resources/quest-finish-studies.yaml) fixează poziția, cheia și continuarea în UCI. Consumatorul verifică etapa, cheia și poziția înainte să afișeze explicația. Linia de studiu rămâne distinctă de linia creditată din catalog.

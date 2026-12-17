@@ -45,10 +45,11 @@ flowchart LR
 |---|---|
 | [Catalog și soluție](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java) | Mutare-cheie unică, câștig material legal, ID-uri stabile și replici după linia publicată. |
 | [Câștig și încercări salvate](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java) | Etape intermediare, finaluri alternative și progres restaurat. |
+| [Continuare verificată](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java) | Hard alege un traseu verificat din poziția comună și obține câștigul de material contra replicilor din catalog. |
 | [Recompense](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java) | Serie, plafon, acordarea punctelor o singură dată și totaluri distincte. |
 | [Studii de explicații](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java) | Mutare-cheie, apărare legală, limbă și material. Hard primește poziția și nivelul înaintea comparației cu soluția publicată. |
 
-Amprenta capitolului acoperă mutarea-cheie și rezultatul la trei semimutări. Verificatorul rejoacă și fiecare `payoff-line` publicată, inclusiv replicile legale după ultima mutare. Setul independent rămâne în resursele de test.
+Amprenta capitolului acoperă mutarea-cheie și rezultatul la trei semimutări. Verificatorul independent rejoacă linia de referință și fiecare continuare verificată. Controlează toate replicile legale la final și permite o mutare pentru a recupera câștigul cerut pe o continuare. Setul independent rămâne în resursele de test.
 
 <details>
 <summary><strong>Verifică setul de date afectat</strong></summary>
@@ -85,6 +86,7 @@ Pentru afișarea explicației, citește recepția originală `replayDisplay` și
 [Reluarea după ID](../../../board/README.md#reia-o-problemă) și [salvarea progresului și punctelor](../../../board/README.md#salvarea-progresului-și-a-punctelor) descriu fluxul jucătorului. Folosește același ID și compară poziția, starea de rezolvare și punctele după redeschidere.
 
 - **Stare salvată.** Reia după ID când catalogul crește, reîncearcă după o scriere respinsă și acordă punctele o singură dată. Verifică seria comună și totalurile pe capitol la nivelul stocării. [Progres](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java) · [Stocare](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java)
+- **Trasee alternative.** Redeschide exercițiul cu replica în așteptare, verifică mutarea și poziția, apoi confirmă că punctele se acordă o singură dată. Verifică același flux în motorul Web compilat. [Stocare](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java) · [Motor Web](../../../../web/tests/study/lessons/study-quests-worker.test.mjs)
 - **Navigare.** Menține opțiunile, întoarcerea tablei și Back în spațiul disponibil. Verifică persistența limbii și dimensiunea comenzilor în componentele lor. [Limbă](../../../../atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java) · [Comenzi](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java) · [Prezentare Android/Web](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java)
 - **Catalog.** Verifică unicitatea problemelor publice și păstrează setul independent separat. Consultă testul curent pentru dimensiunea colecției. [Inventarul catalogului](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java)
 

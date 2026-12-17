@@ -4,7 +4,7 @@
 
 | Întrebare | Stare | Dovadă |
 |---|---|---|
-| Câte exerciții rezolvă profilul Hard nativ revizuit în Antrenament? | 113 din 114 | [Conversii în Antrenament și Elo pe perechi](hard-training-conversion.md) |
+| Câte exerciții rezolvă Hard nativ în Antrenament? | 114 din 114 | [Catalogul parcurs complet](training-060-continuation.md) · [Calibrarea anterioară și Elo pe perechi](hard-training-conversion.md) |
 | Poate Hard forța fiecare mat publicat împotriva oricărei replici legale? | Verificat cu Hard nativ | [Apărările în puzzle-uri de mat](#apărările-în-puzzle-uri-de-mat) |
 | Cât parcurge fiecare profil din soluțiile publicate? | Cataloage complete, măsurate și rejucate | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) · [Rularea Hard nativ](#rularea-hard-nativ) |
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |

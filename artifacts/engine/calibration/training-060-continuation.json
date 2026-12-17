@@ -1,0 +1,221 @@
+{
+  "source": "404f96f6b8c35219715c0e7189925452f32821d8",
+  "catalog": {
+    "chapter": "training",
+    "solved": 114,
+    "total": 114,
+    "unchangedOutsideExercise": 113,
+    "previouslySolved": 113,
+    "ledgerSha256": "0177e983397129c5f05237d39d9fb39a68f17def12713ad2b8d9482b633f610d"
+  },
+  "exercise": {
+    "id": "training-060",
+    "solved": true,
+    "fen": "8/6p1/4p3/2K1p3/1P5p/7P/4kPP1/8 b - - 2 36",
+    "steps": [
+      {
+        "stage": 1,
+        "route": "reference",
+        "continues": true,
+        "reference": "e2f2",
+        "nodes": 11371,
+        "defense": "b4b5",
+        "depth": 6,
+        "move": "e2f2",
+        "solved": false
+      },
+      {
+        "stage": 2,
+        "route": "reference",
+        "continues": true,
+        "reference": "e5e4",
+        "nodes": 13532,
+        "defense": "b5b6",
+        "depth": 6,
+        "move": "e5e4",
+        "solved": false
+      },
+      {
+        "stage": 3,
+        "route": "reference",
+        "continues": true,
+        "reference": "e4e3",
+        "nodes": 5540,
+        "defense": "b6b7",
+        "depth": 6,
+        "move": "e4e3",
+        "solved": false
+      },
+      {
+        "stage": 4,
+        "route": "reference",
+        "continues": true,
+        "reference": "e3e2",
+        "nodes": 4431,
+        "defense": "b7b8q",
+        "depth": 6,
+        "move": "e3e2",
+        "solved": false
+      },
+      {
+        "stage": 5,
+        "route": "reference",
+        "continues": true,
+        "reference": "e2e1q",
+        "nodes": 7812,
+        "defense": "b8b2",
+        "depth": 6,
+        "move": "e2e1q",
+        "solved": false
+      },
+      {
+        "stage": 6,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "f2g1",
+        "nodes": 60839,
+        "defense": "b2g7",
+        "depth": 6,
+        "move": "f2f1",
+        "solved": false
+      },
+      {
+        "stage": 7,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "e6e5",
+        "nodes": 36110,
+        "defense": "c5d5",
+        "depth": 5,
+        "move": "e6e5",
+        "solved": false
+      },
+      {
+        "stage": 8,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "e1d2",
+        "nodes": 38251,
+        "defense": "d5e6",
+        "depth": 5,
+        "move": "e1d2",
+        "solved": false
+      },
+      {
+        "stage": 9,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "d2a2",
+        "nodes": 63330,
+        "defense": "e6d6",
+        "depth": 5,
+        "move": "d2a2",
+        "solved": false
+      },
+      {
+        "stage": 10,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "a2d2",
+        "nodes": 45579,
+        "defense": "d6e7",
+        "depth": 5,
+        "move": "a2d2",
+        "solved": false
+      },
+      {
+        "stage": 11,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "d2b4",
+        "nodes": 29547,
+        "defense": "e7e6",
+        "depth": 5,
+        "move": "d2b4",
+        "solved": false
+      },
+      {
+        "stage": 12,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "b4b3",
+        "nodes": 33631,
+        "defense": "e6f6",
+        "depth": 5,
+        "move": "b4b3",
+        "solved": false
+      },
+      {
+        "stage": 13,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "e5e4",
+        "nodes": 109029,
+        "defense": "f6f5",
+        "depth": 5,
+        "move": "e5e4",
+        "solved": false
+      },
+      {
+        "stage": 14,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "e4e3",
+        "nodes": 74079,
+        "defense": "g7a1",
+        "depth": 6,
+        "move": "e4e3",
+        "solved": false
+      },
+      {
+        "stage": 15,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "f1g2",
+        "nodes": 27027,
+        "defense": "a1g7",
+        "depth": 6,
+        "move": "f1g2",
+        "solved": false
+      },
+      {
+        "stage": 16,
+        "route": "king-to-f1",
+        "continues": true,
+        "reference": "g2h2",
+        "nodes": 31282,
+        "defense": "g7e5",
+        "depth": 6,
+        "move": "g2h2",
+        "solved": false
+      },
+      {
+        "stage": 17,
+        "route": "king-to-f1",
+        "continues": false,
+        "reference": "h2h3",
+        "nodes": 12077,
+        "defense": "",
+        "depth": 6,
+        "move": "h2h3",
+        "solved": true
+      }
+    ]
+  },
+  "payoff": {
+    "minimum": 200,
+    "finish": "h2h3",
+    "criticalReply": "e5e3",
+    "answer": "b3e3"
+  },
+  "calibratedReplay": {
+    "opponent": [
+      "id name Stockfish 19 Lite WASM",
+      "id author the Stockfish developers (see AUTHORS file)"
+    ],
+    "nodesPerReply": 250000,
+    "result": "BLACK_WINS",
+    "fullPlies": 55,
+    "matchingPrefixPlies": 23
+  }
+}
