@@ -25,6 +25,11 @@ public record QuestPayoff(List<Frame> frames, QuestCatalog.Lesson lesson, QuestD
     }
 
     public static QuestPayoff forExplanation(QuestCatalog.Quest quest) {
+        if (!quest.payoffWitness().isEmpty()) {
+            var explained = new ArrayList<>(quest.line());
+            explained.addAll(quest.payoffWitness());
+            return replay(quest, explained, null);
+        }
         var study = QuestDefenseStudy.forId(quest.id());
         if (study == null || quest.line().size() > 1) return forQuest(quest);
         if (!study.line().get(0).equals(quest.solution())) {

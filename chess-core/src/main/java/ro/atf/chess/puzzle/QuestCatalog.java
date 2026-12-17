@@ -34,8 +34,17 @@ public final class QuestCatalog {
     public record Attempt(ChessPosition position, ChessPosition.Outcome outcome, Move defense, boolean continues,
                           boolean solved, TacticalAnalysis.Result replyAnalysis) { }
 
-    public record Quest(String id, String fen, String theme, ChessPosition position, List<Move> line, Objective objective, Lesson lesson) {
-        public Quest { line = List.copyOf(line); }
+    public record Quest(String id, String fen, String theme, ChessPosition position, List<Move> line,
+                        Objective objective, Lesson lesson, List<Move> payoffWitness) {
+        public Quest {
+            line = List.copyOf(line);
+            payoffWitness = List.copyOf(payoffWitness);
+        }
+
+        public Quest(String id, String fen, String theme, ChessPosition position, List<Move> line,
+                     Objective objective, Lesson lesson) {
+            this(id, fen, theme, position, line, objective, lesson, List.of());
+        }
 
         public Quest(String id, String fen, String theme, ChessPosition position, List<Move> line, Objective objective) {
             this(id, fen, theme, position, line, objective, null);
@@ -81,7 +90,7 @@ public final class QuestCatalog {
             if (objective == Objective.MATERIAL) {
                 // Accept a different move only when it already secures the catalogued material floor
                 // against every legal reply. This prevents rejecting a sound, stronger engine line.
-                boolean solved = acceptsMaterialFinish(stage, move, after);
+                boolean solved = materialFinish(stage, move, after) != null;
                 return new Attempt(after, after.outcome(), null, false, solved, null);
             }
             if (!after.isCheck()) return new Attempt(after, after.outcome(), null, false, false, null);
@@ -105,12 +114,12 @@ public final class QuestCatalog {
                 Move move = Move.fromUci(checkpoint.substring(separator + 1));
                 if (stage == playerMoves() - 1 && move.equals(finishingMove())) return this;
                 var after = positionAt(stage).play(move);
-                boolean accepted = objective == Objective.MATE ? after.isCheckmate()
-                        : acceptsMaterialFinish(stage, move, after);
-                if (!accepted) return this;
+                var witness = objective == Objective.MATE ? (after.isCheckmate() ? List.<Move>of() : null)
+                        : materialFinish(stage, move, after);
+                if (witness == null) return this;
                 var completedLine = new ArrayList<>(line.subList(0, stage * 2));
                 completedLine.add(move);
-                return new Quest(id, fen, theme, position, completedLine, objective);
+                return new Quest(id, fen, theme, position, completedLine, objective, null, witness);
             } catch (IllegalArgumentException invalid) {
                 return this;
             }
@@ -140,6 +149,16 @@ public final class QuestCatalog {
                 if (!canFinishEarly || targetGain <= 0 || immediateGain < targetGain) return false;
             }
             return preservesPayoff(after);
+        }
+
+        private List<Move> materialFinish(int stage, Move move, ChessPosition after) {
+            if (acceptsMaterialFinish(stage, move, after)) return List.of();
+            if (stage == 0 || stage != playerMoves() - 1 || materialChange() <= 0
+                    || move.promotion() != null) return null;
+            var before = positionAt(stage);
+            if (MatchMaterial.victim(before, move) == null) return null;
+            var side = before.turn();
+            return QuestPayoffProof.afterCapture(after, side, QuestPayoff.balance(solvedPosition(), side));
         }
 
         private static boolean terminal(ChessPosition.Outcome outcome) {
