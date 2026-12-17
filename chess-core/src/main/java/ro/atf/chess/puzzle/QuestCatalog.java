@@ -1,5 +1,6 @@
 package ro.atf.chess.puzzle;
 
+import ro.atf.chess.engine.analysis.MatchMaterial;
 import ro.atf.chess.engine.analysis.TacticalAnalysis;
 import ro.atf.chess.position.ChessPosition;
 import ro.atf.chess.puzzle.study.QuestDifficulty;
@@ -132,9 +133,12 @@ public final class QuestCatalog {
             var before = positionAt(stage);
             int immediateGain = QuestPayoff.balance(after, before.turn())
                     - QuestPayoff.balance(before, before.turn());
-            if (stage < playerMoves() - 1
-                    && !(stage == 0 && materialChange() > 0
-                    && immediateGain >= materialChange())) return false;
+            if (stage < playerMoves() - 1) {
+                boolean canFinishEarly = stage == 0
+                        || move.promotion() == null && MatchMaterial.victim(before, move) != null;
+                int targetGain = materialChange();
+                if (!canFinishEarly || targetGain <= 0 || immediateGain < targetGain) return false;
+            }
             return preservesPayoff(after);
         }
 
