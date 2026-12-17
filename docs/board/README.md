@@ -30,6 +30,7 @@ Alege un capitol din **Probleme**. Capitolele de mat cer să forțezi matul. În
 
 - **Tactică.** Un exercițiu jucabil continuă cu răspunsurile adversarului. Când exercițiul cere doar mutarea-cheie, **Studiul apărării** poate arăta replica aleasă de Stockfish. **Explicația** arată linia, capturile și schimbarea de material.
 - **Antrenament tactic.** Caută combinații de turn, mutări intermediare și promovări pregătite prin sacrificiu. O captură poate încheia exercițiul mai devreme dacă întregul câștig de material se păstrează după orice răspuns legal. [Catalog și verificare](quest-curation.md#antrenament-tactic-și-lot-de-verificare)
+- **Câștig forțat.** Captura finală poate încheia exercițiul și când o continuare scurtă asigură câștigul după orice răspuns legal. Deschide **Explică** pentru a urmări continuarea.
 - **Mutarea intermediară.** Un șah sau o captură de forțare poate veni înaintea recapturii așteptate. Capitolul crește în dificultate pe trei trepte. [Catalog și punctaj](quest-curation.md#mutarea-intermediară)
 - **Puncte.** Prima rezolvare valorează 10 puncte. O serie fără ajutor adaugă câte 2 puncte de la a doua rezolvare, până la 20 pe problemă. Flacăra urmărește seria între capitole. O greșeală sau un indiciu încheie seria, iar prima rezolvare primește punctele de bază. [Modelul Puzzle Points](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
 

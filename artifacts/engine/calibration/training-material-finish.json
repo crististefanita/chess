@@ -1,20 +1,116 @@
 {
   "baseline": "b7e02dc7a32403ca54ce3980194127d761de176c",
   "protocol": "Native Hard decisions with authored replies until a material finish is accepted or a move is rejected.",
-  "acceptance": "The early capture gains at least the full catalogued material difference and every immediate legal reply preserves the material floor.",
+  "acceptance": "An early capture gains the full catalogued material difference against every legal reply. The alternate final capture in Training 052 secures the required gain within two further solver moves.",
   "roster": {
     "total": 114,
     "before": 76,
-    "after": 79,
+    "after": 80,
     "changedChoices": 0,
-    "solvedGains": 3,
+    "solvedGains": 4,
     "solvedLosses": 0
   },
   "sha256": {
     "before": "0736195e72a3fbe1d891336b2e0db12bdf4850be8e4d15159d956ec9cc51ad79",
-    "after": "d104db52e333e20c2554bbce8f12d025ea21d4619edc028255308a6f0b7ec384"
+    "after": "ce37fddbec0274f652bd68719faeebc8a4564584a3f937fc6b13a3d023e95eed"
   },
   "changes": [
+    {
+      "before": {
+        "solved": false,
+        "fen": "4Qn1k/6p1/7p/8/1b1P2N1/2q1B2P/6P1/6K1 b - - 1 31",
+        "steps": [
+          {
+            "authored": "c3e1",
+            "stage": 1,
+            "move": "c3e1",
+            "prefix": "",
+            "nodes": 62023,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          },
+          {
+            "authored": "b4d6",
+            "stage": 2,
+            "move": "b4d6",
+            "prefix": "c3e1 g1h2",
+            "nodes": 41427,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          },
+          {
+            "authored": "e1e3",
+            "stage": 3,
+            "move": "e1e3",
+            "prefix": "c3e1 g1h2 b4d6 g4e5",
+            "nodes": 26015,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          },
+          {
+            "authored": "d6e5",
+            "stage": 4,
+            "move": "e3d4",
+            "prefix": "c3e1 g1h2 b4d6 g4e5 e1e3 e8d8",
+            "nodes": 29101,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": false
+          }
+        ],
+        "id": "training-052"
+      },
+      "after": {
+        "solved": true,
+        "fen": "4Qn1k/6p1/7p/8/1b1P2N1/2q1B2P/6P1/6K1 b - - 1 31",
+        "steps": [
+          {
+            "authored": "c3e1",
+            "stage": 1,
+            "move": "c3e1",
+            "prefix": "",
+            "nodes": 62023,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          },
+          {
+            "authored": "b4d6",
+            "stage": 2,
+            "move": "b4d6",
+            "prefix": "c3e1 g1h2",
+            "nodes": 41427,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          },
+          {
+            "authored": "e1e3",
+            "stage": 3,
+            "move": "e1e3",
+            "prefix": "c3e1 g1h2 b4d6 g4e5",
+            "nodes": 26015,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          },
+          {
+            "authored": "d6e5",
+            "stage": 4,
+            "move": "e3d4",
+            "prefix": "c3e1 g1h2 b4d6 g4e5 e1e3 e8d8",
+            "nodes": 29101,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
+          }
+        ],
+        "id": "training-052"
+      }
+    },
     {
       "before": {
         "solved": false,
@@ -44,31 +140,31 @@
         "id": "training-059"
       },
       "after": {
-        "id": "training-059",
+        "solved": true,
+        "fen": "3qk2r/1p1bbppp/4pn2/1BPp1n2/3P4/4PN2/4QPPP/BN2K2R b Kk - 2 15",
         "steps": [
           {
-            "accepted": true,
-            "accounting": "LEGACY_EXTRA",
-            "depth": 6,
-            "nodes": 31130,
-            "prefix": "",
-            "move": "d8a5",
+            "authored": "d8a5",
             "stage": 1,
-            "authored": "d8a5"
+            "move": "d8a5",
+            "prefix": "",
+            "nodes": 31130,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
           },
           {
-            "accepted": true,
-            "accounting": "LEGACY_EXTRA",
-            "depth": 5,
-            "nodes": 63005,
-            "prefix": "d8a5 e2d2",
-            "move": "a5b5",
+            "authored": "a5d2",
             "stage": 2,
-            "authored": "a5d2"
+            "move": "a5b5",
+            "prefix": "d8a5 e2d2",
+            "nodes": 63005,
+            "depth": 5,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
           }
         ],
-        "fen": "3qk2r/1p1bbppp/4pn2/1BPp1n2/3P4/4PN2/4QPPP/BN2K2R b Kk - 2 15",
-        "solved": true
+        "id": "training-059"
       }
     },
     {
@@ -100,31 +196,31 @@
         "id": "training-038"
       },
       "after": {
-        "id": "training-038",
+        "solved": true,
+        "fen": "r3q1r1/pppb1p1k/3p1B1p/7Q/3PP3/3P1R2/PP4PP/4R1K1 b - - 4 18",
         "steps": [
           {
-            "accepted": true,
-            "accounting": "LEGACY_EXTRA",
-            "depth": 5,
-            "nodes": 100000,
-            "prefix": "",
-            "move": "d7g4",
+            "authored": "d7g4",
             "stage": 1,
-            "authored": "d7g4"
+            "move": "d7g4",
+            "prefix": "",
+            "nodes": 100000,
+            "depth": 5,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
           },
           {
-            "accepted": true,
-            "accounting": "LEGACY_EXTRA",
-            "depth": 5,
-            "nodes": 100000,
-            "prefix": "d7g4 h5d5",
-            "move": "g4f3",
+            "authored": "c7c6",
             "stage": 2,
-            "authored": "c7c6"
+            "move": "g4f3",
+            "prefix": "d7g4 h5d5",
+            "nodes": 100000,
+            "depth": 5,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
           }
         ],
-        "fen": "r3q1r1/pppb1p1k/3p1B1p/7Q/3PP3/3P1R2/PP4PP/4R1K1 b - - 4 18",
-        "solved": true
+        "id": "training-038"
       }
     },
     {
@@ -156,31 +252,31 @@
         "id": "training-114"
       },
       "after": {
-        "id": "training-114",
+        "solved": true,
+        "fen": "5Bk1/pppq1r2/2n5/4p1p1/P5Bb/2P1PN2/3P2K1/R2Q1R2 b - - 0 22",
         "steps": [
           {
-            "accepted": true,
-            "accounting": "LEGACY_EXTRA",
-            "depth": 6,
-            "nodes": 44292,
-            "prefix": "",
-            "move": "d7g4",
+            "authored": "d7g4",
             "stage": 1,
-            "authored": "d7g4"
+            "move": "d7g4",
+            "prefix": "",
+            "nodes": 44292,
+            "depth": 6,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
           },
           {
-            "accepted": true,
-            "accounting": "LEGACY_EXTRA",
-            "depth": 5,
-            "nodes": 100000,
-            "prefix": "d7g4 g2h1",
-            "move": "g8f8",
+            "authored": "h4g3",
             "stage": 2,
-            "authored": "h4g3"
+            "move": "g8f8",
+            "prefix": "d7g4 g2h1",
+            "nodes": 100000,
+            "depth": 5,
+            "accounting": "LEGACY_EXTRA",
+            "accepted": true
           }
         ],
-        "fen": "5Bk1/pppq1r2/2n5/4p1p1/P5Bb/2P1PN2/3P2K1/R2Q1R2 b - - 0 22",
-        "solved": true
+        "id": "training-114"
       }
     }
   ]
