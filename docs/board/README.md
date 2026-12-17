@@ -29,7 +29,7 @@ Choose a chapter under **Puzzles**. Mate chapters ask you to force checkmate. In
 <summary><strong>Chapter goals and scoring</strong></summary>
 
 - **Tactics.** A playable exercise continues through the opponent’s replies. A key-only exercise can offer **Defense study**, which shows a reply selected by Stockfish. **Tactic explained** shows the line, captures and material change.
-- **Tactical training.** Look for combinations such as rook play, intermediate moves and promotions prepared by a sacrifice. [Catalog and verification](quest-curation.md#tactical-training-and-verification-set)
+- **Tactical training.** Look for combinations such as rook play, intermediate moves and promotions prepared by a sacrifice. A capture can finish the exercise early when the full material gain survives every legal reply. [Catalog and verification](quest-curation.md#tactical-training-and-verification-set)
 - **In-between move.** A forcing check or capture may come before the expected recapture. The chapter increases in difficulty in three tiers. [Catalog and scoring](quest-curation.md#intermediate-move)
 - **Points.** The first solution earns 10 points. An unassisted streak adds 2 points per puzzle from the second solution, up to 20 per puzzle. The flame follows the streak across chapters. A mistake or hint ends it, while the first solution still earns base points. [Puzzle Points model](https://support.chess.com/en/articles/9681952-what-are-puzzle-points-on-chess-com)
 
