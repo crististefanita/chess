@@ -76,13 +76,26 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 flowchart LR
     accTitle: Equivalent finish in Tactical Training
     accDescr: The exercise saves an alternate finish when all legal replies preserve the required material gain.
-    Play["Play an early capture or a different promotion"] --> Replies["Check every legal reply"]
-    Replies --> Gain{"Same guaranteed material gain?"}
-    Gain -->|Proved| Saved["Save the move played"]
-    Gain -->|Unproved| Open["Keep the exercise open"]
+    Play["Alternate finish"] -->|Check| Replies["All legal replies"]
+    Replies -->|Compare| Gain{"Same material gain?"}
+    Gain -->|Proved| Saved["Save the played move"]
+    Gain -->|Unproved| Open["Keep exercise open"]
 ```
 
-A different promotion must reach the reference position after the critical recapture. [Finish and restore checks](../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java)
+<details>
+<summary><strong>Legend — alternate finishes</strong></summary>
+
+- **Early capture.** Taking the same piece one turn earlier must preserve the guaranteed material gain.
+- **Alternate promotion.** The decisive recapture must reach the reference position.
+
+</details>
+
+<details>
+<summary><strong>References</strong></summary>
+
+- [Finish and restore checks](../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java)
+
+</details>
 
 - At stage 6 of `training-069`, `Qxb2` completes the exercise by immediately capturing the rook. The +5 units describe the position immediately after the capture. Black still has the reply `…Qxd1+`. In the study line `Rd8+ Kg7 Qxb2 Qxc4 Rd2`, the check postpones the gain until the next move. Tap the message after `Rd8+` for the explanation and replay the line on the board. The lightbulb also opens the exercise replay. The position and points are retained during study.
 
