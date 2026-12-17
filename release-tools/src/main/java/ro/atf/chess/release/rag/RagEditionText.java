@@ -120,7 +120,7 @@ final class RagEditionText {
                     "{} și {}");
             case PUZZLE_CATALOG -> new Wording(
                     "## Antrenament tactic și lot de verificare",
-                    "{}");
+                    "{} pentru integritatea catalogului, {} pentru capturile timpurii și {} pentru câștigurile forțate");
             case TACTIC_SCORING -> new Wording(
                     "## Tactică și punctaj",
                     "{} și {}");
