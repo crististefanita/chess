@@ -181,8 +181,11 @@ public final class QuestCatalog {
         }
 
         private List<Move> materialFinish(int stage, Move move, ChessPosition after) {
-            if (acceptsMaterialFinish(stage, move, after)) return List.of();
             int finalStage = playerMoves() - 1;
+            // A material shortcut cannot skip the promotions this lesson teaches.
+            if (stage < finalStage && lesson == Lesson.PROMOTION
+                    && line.subList(stage * 2, line.size()).stream().anyMatch(step -> step.promotion() != null)) return null;
+            if (acceptsMaterialFinish(stage, move, after)) return List.of();
             var before = positionAt(stage);
             var equivalent = equivalentMaterialFinish(stage, move, before, after);
             if (equivalent != null) return equivalent;
