@@ -1,0 +1,10 @@
+{
+  "builtAtCommit": "d623c052c4fa9c34f75ce0c1f01f41584d081187",
+  "sourceCommit": "85c91ff3f008764696011103c5b32762b60b6816",
+  "verifiedInputs": [
+    "web",
+    "chess-core",
+    "atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParity.java"
+  ],
+  "gitDiffPaths": []
+}

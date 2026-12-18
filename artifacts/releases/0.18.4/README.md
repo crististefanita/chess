@@ -13,4 +13,4 @@
 
 [Referințele deschiderilor și mutările adversarului](../../../docs/board/analysis-sources.md)
 
-[Dovezile calificării și livrării](reports/README.md) · [Ediția de comparație 0.18.3](../0.18.3/README.md)
+[Dovezile calificării și livrării](reports/README.md) · [Ediția de comparație 0.18.3](../../archived-releases/0.18.3/README.md)

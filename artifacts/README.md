@@ -9,3 +9,5 @@
 - [Edițiile publicate](releases/README.md) păstrează catalogul și dosarele de calificare pe versiuni.
 - [Dovezile bibliotecii Reporting](reporting-j34/README.md) păstrează verificarea de acceptare în Chess.
 - Copia locală verificată folosește `artifacts/published`. Inventarul și APK-ul aparțin checkoutului de sincronizare.
+
+- [Ediția arhivată 0.18.3](archived-releases/0.18.3/README.md)

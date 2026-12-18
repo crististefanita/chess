@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "previousVersion": "0.18.4",
+  "previousCertificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "candidateVersion": "0.18.5",
+  "candidateCertificateSha256": "e49cc581c12594496e0b2b911aba9a09d04893c661f1ad5316d00377dc8a7772",
+  "installMode": "UPGRADE",
+  "result": "UPGRADE_COMPATIBLE",
+  "apkSha256": "618cce3585f80607eb1021151dc77a7480f5eff3a668d9399d11b5dae8eae76e",
+  "observedUtc": "2026-12-18T10:50:20.8010302Z"
+}

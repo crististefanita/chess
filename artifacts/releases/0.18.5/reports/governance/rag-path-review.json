@@ -1,0 +1,127 @@
+{
+  "sourceCommit": "85c91ff3f008764696011103c5b32762b60b6816",
+  "reviewBase": "18325975ad5083a4dc586061ae06ff4626ce6070",
+  "automaticVerdict": "NEEDS_REVIEW",
+  "review": {
+    "APK proof workflow": {
+      "check": "GitHub Actions JVM and RAG proof jobs for the exact APK producer",
+      "paths": [
+        ".github/workflows/chess-apk-proof.yml"
+      ]
+    },
+    "Library and report policy": {
+      "check": "Library layout on the migration pair, plus PlatformLibraryProvenanceTest and Test report artifacts on the exact producer",
+      "paths": [
+        ".github/workflows/library-layout.yml",
+        ".github/workflows/report-artifacts.yml",
+        "config/atf-report-artifacts.json"
+      ]
+    },
+    "Retired Java paths for Hard": {
+      "check": "Exact Git review and native Hard component checks, with the original independently validated catalog evidence",
+      "paths": [
+        "chess-core/src/main/java/ro/atf/chess/HardAdaptivePolicy.java",
+        "chess-core/src/main/java/ro/atf/chess/HardCandidateEvaluation.java",
+        "chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java",
+        "chess-core/src/main/java/ro/atf/chess/HardCollections.java",
+        "chess-core/src/main/java/ro/atf/chess/HardMaster.java",
+        "chess-core/src/main/java/ro/atf/chess/HardMasterPolicy.java",
+        "chess-core/src/main/java/ro/atf/chess/HardMateCertificate.java",
+        "chess-core/src/main/java/ro/atf/chess/HardQuestSolver.java",
+        "chess-core/src/main/java/ro/atf/chess/HardSearchExperiment.java"
+      ]
+    },
+    "Web product paths": {
+      "check": "Compiled Analysis worker and Web puzzle integration from verified bundle inputs, plus compact browser verification in both locales",
+      "paths": [
+        "web/src/main/java/ro/atf/chess/ChessResourceLoader.java",
+        "web/src/main/java/ro/atf/chess/ChessWebEngine.java",
+        "web/src/main/java/ro/atf/chess/WebAnalysisStudy.java",
+        "web/src/main/java/ro/atf/chess/WebBoardState.java",
+        "web/src/main/java/ro/atf/chess/WebChessGame.java",
+        "web/src/main/java/ro/atf/chess/WebExternalAnalysis.java",
+        "web/src/main/java/ro/atf/chess/WebGameReview.java",
+        "web/src/main/java/ro/atf/chess/WebHintReplay.java",
+        "web/src/main/java/ro/atf/chess/WebMatchAnalysis.java",
+        "web/src/main/java/ro/atf/chess/WebOpeningStudy.java",
+        "web/src/main/java/ro/atf/chess/WebQuestPreferences.java",
+        "web/src/main/java/ro/atf/chess/WebQuestStudy.java",
+        "web/src/main/java/ro/atf/chess/resources/ChessResourceLoader.java",
+        "web/src/main/java/ro/atf/chess/study/WebAnalysisStudy.java",
+        "web/src/main/java/ro/atf/chess/study/WebOpeningStudy.java",
+        "web/src/main/java/ro/atf/chess/study/WebQuestPreferences.java",
+        "web/src/main/java/ro/atf/chess/study/WebQuestStudy.java",
+        "web/tools/GenerateChessResources.java"
+      ]
+    },
+    "Project documentation": {
+      "check": "Documentation governance and the exact EN/RO producer pair",
+      "paths": [
+        "docs/testing/android/sanity.md",
+        "docs/testing/android/ui-promotion.md",
+        "docs/testing/engine/README.md",
+        "docs/testing/engine/calibration/README.md",
+        "docs/testing/engine/calibration/current-profile-calibration.md",
+        "docs/testing/engine/calibration/four-profile-calibration.md",
+        "docs/testing/engine/calibration/lite-opponent.md",
+        "docs/testing/engine/hard-audit.md",
+        "docs/testing/engine/hard-hint-study.md",
+        "docs/testing/engine/hard-status.md",
+        "docs/testing/engine/puzzles/hard-puzzle-study.md",
+        "docs/testing/engine/puzzles/learning-archive.md",
+        "docs/testing/engine/puzzles/verification.md",
+        "docs/testing/engine/search/README.md",
+        "docs/testing/engine/search/hard-cache-reuse.md",
+        "docs/testing/engine/search/hard-continuation-copies.md",
+        "docs/testing/engine/search/hard-current-variants.md",
+        "docs/testing/engine/search/hard-progress.md",
+        "docs/testing/engine/search/hard-selective-repair.md",
+        "docs/testing/engine/search/hard-stockfish-lessons.md",
+        "docs/testing/engine/search/native-forcing-frontier.md",
+        "docs/testing/hard-ab-elo.md",
+        "docs/testing/hard-progress.md",
+        "docs/testing/native-diagnostics.md",
+        "web/game-review.md",
+        "web/games.md"
+      ]
+    },
+    "Retained evidence": {
+      "check": "Original engine, review, puzzle and study evidence under artifacts, preserved on the release producer",
+      "paths": [
+        "artifacts/engine/calibration/README.md",
+        "artifacts/engine/calibration/advanced-hard-anchor.md",
+        "artifacts/engine/calibration/advanced-hard-replay.zip",
+        "artifacts/engine/calibration/anchor-final-replay.zip",
+        "artifacts/engine/calibration/anchor-final.md",
+        "artifacts/engine/calibration/anchor-pilot-replay.zip",
+        "artifacts/engine/calibration/diagnostic-replay.md",
+        "artifacts/engine/calibration/diagnostic-verification.zip",
+        "artifacts/engine/calibration/four-profile-replay.zip",
+        "artifacts/engine/calibration/four-profile.md",
+        "artifacts/engine/calibration/hard-bishop-fortress.json",
+        "artifacts/engine/calibration/hard-bishop-fortress.md",
+        "artifacts/engine/calibration/hard-material-chapters.json",
+        "artifacts/engine/calibration/hard-material-chapters.md",
+        "artifacts/engine/calibration/hard-replay.zip",
+        "artifacts/engine/calibration/hard-training-conversion.json",
+        "artifacts/engine/calibration/hard-training-conversion.md",
+        "artifacts/engine/calibration/lite-final-replay.zip",
+        "artifacts/engine/calibration/lite-opponent.md",
+        "artifacts/engine/calibration/mate-defense.md",
+        "artifacts/engine/calibration/mate-defense.zip",
+        "artifacts/engine/calibration/native-baseline.md",
+        "artifacts/engine/calibration/status.md",
+        "artifacts/engine/calibration/training-060-continuation.json",
+        "artifacts/engine/calibration/training-060-continuation.md",
+        "artifacts/engine/calibration/training-material-finish.json",
+        "artifacts/engine/calibration/training-material-finish.md",
+        "artifacts/game-review/persistence-receipts.zip",
+        "artifacts/game-review/persistence-verification.md",
+        "artifacts/governance/package-cohesion.md",
+        "artifacts/puzzles/progress-receipts.zip",
+        "artifacts/study/openings-analysis-receipts.zip",
+        "artifacts/study/openings-analysis-verification.md"
+      ]
+    }
+  }
+}

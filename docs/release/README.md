@@ -49,6 +49,8 @@ Activați probele AI externe pentru contractul afectat și consemnați intrăril
 
 Pornește de la versiunea publicată în `origin/main`. Pregătește candidatul într-un checkout extern curat și folosește un director separat pentru lucru, de exemplu un subdirector din `$env:TEMP`. Folosește checkout-ul de sincronizare pentru livrarea finală.
 
+[Fluxul de dovezi APK](../../.github/workflows/chess-apk-proof.yml) rulează suita JVM și revizia RAG legată de APK pentru commitul producător. Folosește același ID de calificare ca în probele Android pe APK-ul semnat.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR

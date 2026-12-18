@@ -1,0 +1,37 @@
+{
+  "purpose": "Original receipts for independent offline replay",
+  "files": {
+    "component-receipts.zip": {
+      "bytes": 743869,
+      "sha256": "a73c60caafff2525e95779909dd7b0cca3531465a7781906139ca078a072bd82"
+    },
+    "native-receipts.zip": {
+      "bytes": 4845397,
+      "sha256": "6af2188553334e8767a90f4dacee0a52bca70c6facb6d676bd05066fea11aa03"
+    },
+    "android/analysis-compact-receipts.zip": {
+      "bytes": 5064611,
+      "sha256": "ed20ee71fc700d937b852298a339b98041473418d9573249c899258d4df93abe"
+    },
+    "android/replay-compact-receipts.zip": {
+      "bytes": 3640584,
+      "sha256": "9a5f37254ceec9cf1fe9ca5af6da28310bc3097381135b9403ca9e203e68c2ed"
+    },
+    "governance/preflight-receipts.zip": {
+      "bytes": 15668,
+      "sha256": "b2a91579f30dd87e6fd752d32a01cffd9c38841f55fea33d4471fc455d956f33"
+    },
+    "web/compact-receipts.zip": {
+      "bytes": 259565,
+      "sha256": "4d224ebedd6c8108dc81634ddb206561d930d103b70d42b9fe5e2d148705fa7a"
+    },
+    "governance/rag-receipts.zip": {
+      "bytes": 1652496,
+      "sha256": "71ba2976e48ece9573dcb28b6e735f6d6927b34dfaa3508c43a59c737422ad27"
+    },
+    "web/stockfish-receipts.zip": {
+      "bytes": 11995,
+      "sha256": "5dc21b640ba96de57222cb1230669efab0dfaf7ab1f99a237188ecf51a44a801"
+    }
+  }
+}

@@ -1,0 +1,1643 @@
+ADVISORY_ONLY | Qualification and publication are NOT_RUN by this command.
+DOC_PAIR | main EN / main_RO RO. See docs/release/README.md (Bilingual Documentation / Documentație bilingvă).
+  Run ReleaseGate documentation-pair <Git root> <EN ref> <RO ref> on the paired candidates, then review translated meaning.
+COVERED | .gitattributes
+COVERED | .github/workflows/chess-components.yml
+COVERED | .github/workflows/chess-documentation-editions.yml
+COVERED | .github/workflows/chess-persistence-coverage.yml
+COVERED | .github/workflows/chess-rag.yml
+COVERED | .github/workflows/chess-web-analysis.yml
+COVERED | .gitignore
+COVERED | README.md
+COVERED | android/app/README.md
+COVERED | android/app/build.gradle
+COVERED | android/app/src/androidTest/java/ro/atf/chess/android/BoardSanity.java
+COVERED | android/app/src/androidTest/java/ro/atf/chess/android/ReviewParityProbe.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/AnalysisActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/AnalysisReplayDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/AndroidGamePreferences.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/AndroidStockfish.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/BoardCaption.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/BoardDetails.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/BoardPanel.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/BoardView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/CenteredControls.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/ChessActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/ChessHeader.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/ChessProgressStore.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/CoachingPresentation.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/EvaluationBar.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/GameReviewDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/GameReviewWorkspace.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/HintPreviewDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/LocalizedActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchAnalysisView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchCapturesView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchHistoryView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchLabels.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/MatchListActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/OpeningActivity.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/OpeningWorkspace.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/PieceArt.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/PlayerNameEditor.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/PuzzleChrome.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/QuestPayoffDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/ReviewNavigation.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/SettingsDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/BoardCaption.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/BoardDetails.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/BoardPanel.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/BoardView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/CenteredControls.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/ChessHeader.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/EvaluationBar.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/board/PieceArt.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/match/CoachingPresentation.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/match/MatchCapturesView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/match/MatchHistoryView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/match/MatchLabels.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/opening/OpeningWorkspace.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/puzzle/PuzzleChrome.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/puzzle/QuestPayoffDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/review/AnalysisReplayDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/review/GameReviewDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/review/GameReviewWorkspace.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/review/HintPreviewDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/review/MatchAnalysisView.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/review/ReviewNavigation.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/settings/PlayerNameEditor.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/settings/SettingsDialog.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/storage/AndroidGamePreferences.java
+COVERED | android/app/src/main/java/ro/atf/chess/android/storage/ChessProgressStore.java
+COVERED | artifacts/README.md
+COVERED | artifacts/puzzles/pawn-race-verification.md
+COVERED | artifacts/puzzles/progress-verification.md
+COVERED | artifacts/releases/0.18.3/README.md
+COVERED | artifacts/releases/0.18.3/reports/README.md
+COVERED | artifacts/releases/0.18.3/reports/android-game-review.html
+COVERED | artifacts/releases/0.18.3/reports/android/apksigner.txt
+COVERED | artifacts/releases/0.18.3/reports/android/lint.html
+COVERED | artifacts/releases/0.18.3/reports/android/signing-continuity.json
+COVERED | artifacts/releases/0.18.3/reports/android/transition-settings.txt
+COVERED | artifacts/releases/0.18.3/reports/build-artifact.json
+COVERED | artifacts/releases/0.18.3/reports/component-receipts.zip
+COVERED | artifacts/releases/0.18.3/reports/components.html
+COVERED | artifacts/releases/0.18.3/reports/distribution-verification.json
+COVERED | artifacts/releases/0.18.3/reports/game-review-execution.json
+COVERED | artifacts/releases/0.18.3/reports/github-release.json
+COVERED | artifacts/releases/0.18.3/reports/governance/component-execution.json
+COVERED | artifacts/releases/0.18.3/reports/governance/documentation-pair.txt
+COVERED | artifacts/releases/0.18.3/reports/governance/preflight-receipts.zip
+COVERED | artifacts/releases/0.18.3/reports/governance/preflight.txt
+COVERED | artifacts/releases/0.18.3/reports/governance/rag-candidate.json
+COVERED | artifacts/releases/0.18.3/reports/governance/rag-evidence.txt
+COVERED | artifacts/releases/0.18.3/reports/governance/rag-plan.yaml
+COVERED | artifacts/releases/0.18.3/reports/governance/rag-receipts.zip
+COVERED | artifacts/releases/0.18.3/reports/governance/test-changes-proof.html
+COVERED | artifacts/releases/0.18.3/reports/governance/test-changes.html
+COVERED | artifacts/releases/0.18.3/reports/native-receipts.zip
+COVERED | artifacts/releases/0.18.3/reports/public-download.json
+COVERED | artifacts/releases/0.18.3/reports/publication/readme-routes.json
+COVERED | artifacts/releases/0.18.3/reports/qualification-gate.txt
+COVERED | artifacts/releases/0.18.3/reports/qualification.json
+COVERED | artifacts/releases/0.18.3/reports/rag.txt
+COVERED | artifacts/releases/0.18.3/reports/receipt-archives.json
+COVERED | artifacts/releases/0.18.4/README.md
+COVERED | artifacts/releases/0.18.4/reports/README.md
+COVERED | artifacts/releases/0.18.4/reports/android-game-review.html
+COVERED | artifacts/releases/0.18.4/reports/android/apksigner.txt
+COVERED | artifacts/releases/0.18.4/reports/android/lint.html
+COVERED | artifacts/releases/0.18.4/reports/android/transition-settings.txt
+COVERED | artifacts/releases/0.18.4/reports/build-artifact.json
+COVERED | artifacts/releases/0.18.4/reports/component-receipts.zip
+COVERED | artifacts/releases/0.18.4/reports/components.html
+COVERED | artifacts/releases/0.18.4/reports/distribution-verification.json
+COVERED | artifacts/releases/0.18.4/reports/game-review-execution.json
+COVERED | artifacts/releases/0.18.4/reports/github-release.json
+COVERED | artifacts/releases/0.18.4/reports/governance/component-execution.json
+COVERED | artifacts/releases/0.18.4/reports/governance/documentation-pair.txt
+COVERED | artifacts/releases/0.18.4/reports/governance/preflight-receipts.zip
+COVERED | artifacts/releases/0.18.4/reports/governance/preflight.txt
+COVERED | artifacts/releases/0.18.4/reports/governance/test-changes-proof.html
+COVERED | artifacts/releases/0.18.4/reports/governance/test-changes.html
+COVERED | artifacts/releases/0.18.4/reports/native-receipts.zip
+COVERED | artifacts/releases/0.18.4/reports/public-download.json
+COVERED | artifacts/releases/0.18.4/reports/publication/readme-routes.json
+COVERED | artifacts/releases/0.18.4/reports/qualification-gate.txt
+COVERED | artifacts/releases/0.18.4/reports/qualification.json
+COVERED | artifacts/releases/0.18.4/reports/rag.txt
+COVERED | artifacts/releases/0.18.4/reports/receipt-archives.json
+COVERED | artifacts/releases/0.18.4/reports/web/compact-receipts.zip
+COVERED | artifacts/releases/0.18.4/reports/web/compact.html
+COVERED | artifacts/releases/0.18.5/README.md
+COVERED | artifacts/releases/README.md
+COVERED | artifacts/releases/index.json
+COVERED | artifacts/reporting-j34/README.md
+COVERED | artifacts/reporting-j34/verification.json
+COVERED | atf-tests/ATF_TestingGuide.md
+COVERED | atf-tests/README.md
+COVERED | atf-tests/pom.xml
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiAnchorBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiAnchorEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservation.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiCalibrationObservationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiDocumentationBudgetTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiLeagueBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiLeagueComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiOpeningRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileRating.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiProfileRatingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AiQualityGuideGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AnalysisCaptureParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AnalysisLineTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AnchorCalibration.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationPolicy.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AnchorCalibrationPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidAdapterApiTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidNativeRunIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidOpponentEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidReviewParityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidSanityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidSourceReplayReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidStockfishCoachingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AndroidStockfishSanityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AppLanguagePreferenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ArchivedReleaseEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ArchivedReviewContinuationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/AuditBoundaryGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/BoardPanelLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/BoardSizingGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CalibrationSuiteSelectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Checks.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessDocumentationOwners.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessGameBotSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessGameSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessMatchTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessPublicationRoutes.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebAnalysisStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveContinuationPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebArchiveReviewsPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebBoardSizingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebBotEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebBotPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebGamePublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebLedgerPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebMatchAnalysisPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPresentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningLandscapePlaywrightE2e.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebOpeningStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebOptionsMenuTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebParity.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebQuestStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebReviewAccessibilityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebReviewFocusPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebReviewGraphPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPresentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebReviewPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebRulesComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebShellTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishPlaywrightE2e.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebStockfishTransportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebStudyEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebStudyPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ChessWebStudyShellTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CoachingLineEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CoachingProofOracleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CoachingProofTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CoachingScopeTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CoachingStabilityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/CompactUiProofPublisher.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/DocumentationAutonomyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/DocumentationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/DocumentationPairGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/DocumentationRoutingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/EvaluationBarScaleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ExtentAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ExtentGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ExternalEngineAnalysisTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycle.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FeedbackLifecycleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FourProfileEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FourProfileMeasurement.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FourProfileQualityGoalsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FramebufferProjectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FrenchCoachingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FrenchRecaptureTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/FrontierCacheTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameFlowDocumentationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewGraphFixture.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewGraphLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewGraphParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewSpeechEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GameReviewTimelineTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GeometryRagGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/GitTestChangesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Hard078ContinuationStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardAdaptivePolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardAndroidApiTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardAuditedGame.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardAuditedGameTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateCheckExtensionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateCutoffOrderingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateMoveHintTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidatePinnedAttackerTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidatePinnedQueenBatteryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidatePvsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateQuietCheckTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateQuietQueenPinTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateRootPvTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateSearchTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardCandidateTwoQuietChecksTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardConfirmationCoverageTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardConfirmationLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardConfirmationStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardContinuationWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardDefeatBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardDefeatWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardDocumentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGame.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardHintAuditedGameTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardHintStudyBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardKingPressurePinTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLateContinuationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLateContinuationWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLeagueAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLeagueAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLearningWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardLearningWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMasterCertificateTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMasterEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMasterObservedDecisionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMasterPublicationStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMasterRemoteCompatibilityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMoveAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardMoveAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardNextPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardPinnedQueenPatternTransferTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardPrincipalVariationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardPuzzleStudyBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardQueenPinFrontierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardQueenReplyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardQuestAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardQuestAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardQuestTransferBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardQuietTacticsPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HardRagGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintArrowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintAuditPolicy.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintAuditSession.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintAuditSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintCandidateCoverageTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintComparisonTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintCreditRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintFrontierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintPinSupportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintPreviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintQueenPieceRecaptureTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintQueenRecaptureTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintRecaptureRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintReplayPresentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintSelectableLinesComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/HintTransferRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/KingsIndianHintBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/KingsIndianWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningArchiveBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningGameAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningGameAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningGameCollector.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningPostgameBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningReviewAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningReviewAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LearningReviewCollector.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LegalityReferencePosition.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LegalityReferenceRules.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteCalibrationPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteLeagueEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteOpponentLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/LiteOpponentRating.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MainMenuLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchActionsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchAiBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchAiGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchAnalysisCacheComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchAnalysisParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchArchiveTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchCapturesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchControlsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchEvaluationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchHintTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchHistorySelectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchLedgerPreferencesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchLedgerReviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchLedgerTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchListEntryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchListsProjectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchMaterialTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchSeatParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchSetupTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchSlotsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchStoreCoverageGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchStoreRecoveryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchStoreTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchToolbarResourcesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MatchViewportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MateExplanationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MateInThreeCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MateInTwoCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MaterialAlternativeAcceptanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MaterialRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/MemoryPreferences.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ModuleReadmeGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollector.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeCatalogCollectorTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeContinuationRouteTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeDutchFrontierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeFrontierRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeFrontierWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardDiagnosticTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardFilePinTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardHorizonReplyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardLiveGameTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardPairedExchangeTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardQueenFileTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHardRecaptureTransferTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeHorizonGuardTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeMateAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeMateDefenseBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeMinimaxWindowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeModelAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeModelAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeOpeningReceipt.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeSelectedWindowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NativeUnpinnedOrderingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NavigationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NimzoHintBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NimzoRepertoireTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/NimzoWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpenReplayRotationReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningLessonTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningNavigationLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningPlayTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningReferenceComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningTheoryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/OpeningVarietyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PagesWorkflowComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PairedElo.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PairedEloResolvedTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PawnBlockadeTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PawnPushProofTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PawnRaceEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PawnRaceScoreBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PlatformLibraryProvenanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PlayerProfileTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PortableSha256Test.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ProjectDocumentationIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ProjectRoot.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PromotionExchangePolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PublishedReleaseArchiveTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PuzzleChromeLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PuzzleChromePresentationComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PuzzleChromeResourcesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/PuzzleExplainLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QueenReplyWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestDangerTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestDefenseStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestHintTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestPayoffTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestProgressTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestReplayTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestRewardsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestStepTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/QuestStoreTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RagCliEncodingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RagLangGraphPilotAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RagLocaleGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RayOccupancyComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReadmeStackGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseModuleLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReleaseVersionIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReplayBoardLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReplayCheckpointTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReviewControlsLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReviewIncrementalPersistenceComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReviewJournalComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ReviewProgressWebComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RookEndgameHistoryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RookRootReentryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RuyComparisonBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/RuyReplyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ScotchContinuationBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ScotchPromotionEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ScotchReviewClassificationBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ScotchWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/ScreenCaptureGeometryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SearchKeyPackingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SharedGovernanceAdoptionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SignedSourceReplayReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SourceBoundaryGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishCoachingComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishFenAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishNativeTransportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishOpponentModeComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishProcessBurstTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishReviewPersistenceComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishStudyAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishStudyAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StockfishUci.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StudyFen.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/StudyFenContractTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/SuiteGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TacticalAnalysisTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TacticalFrontierCheckTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TacticsCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TalkBackPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TeaVmPortabilityGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestChangePolicy.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestChangePolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestChangeProof.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestChangeProofTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestChangeReview.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/TestMatrixGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Training060PayoffTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/Training060TablebaseTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/UiChromeParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/UiPromotionGateTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/VirtualLegalityComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebEvidencePublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebHintReplayComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebPublicationRequestTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReference.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebStockfishReviewReferenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebTestPackagesGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/WebUiParityGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/analysis/AnalysisCaptureParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/analysis/AnalysisLineTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/analysis/MatchAnalysisCacheComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/analysis/MatchAnalysisParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/analysis/MatchEvaluationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/analysis/MatchHintTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidNativeRunIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidOpponentEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidOpponentEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/AndroidSanityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/TalkBackPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/replay/AndroidSourceReplayReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/replay/NativeOpeningReceipt.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/replay/OpenReplayRotationReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/replay/SignedSourceReplayReceiptTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/review/AndroidReviewParityEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/review/AndroidReviewParityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/review/GameReviewSpeechEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/review/GameReviewSpeechEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/stockfish/AndroidStockfishSanityEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/stockfish/AndroidStockfishSanityEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/evidence/stockfish/AndroidStockfishSanityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/stockfish/AndroidStockfishCoachingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishNativeTransportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishOpponentModeComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/android/stockfish/StockfishProcessBurstTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/BoardPanelLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/EvaluationBarScaleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/FramebufferProjectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/HintArrowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/MatchViewportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/ReplayBoardLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/board/ScreenCaptureGeometryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationGameReplay.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSampleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/CalibrationSuiteSelectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileMeasurement.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/FourProfileQualityGoalsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AiAnchorBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AiAnchorEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibration.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibrationEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibrationPolicy.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/anchor/AnchorCalibrationPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeagueBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeagueComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteCalibrationPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteLeagueEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/league/LiteOpponentRating.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiCalibrationObservation.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiCalibrationObservationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/observations/AiProfileEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRating.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/rating/AiProfileRatingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/rating/PairedElo.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/calibration/rating/PairedEloResolvedTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/analysis/CoachingProofTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/analysis/MatchAiBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/analysis/MatchMaterialTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/analysis/TacticalAnalysisTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingProofOracleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingScopeTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/CoachingStabilityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintCandidateCoverageTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintComparisonTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPinSupportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/HintPreviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/CoachingLineEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintAuditedGame.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintAuditedGameTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HardHintStudyBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditPolicy.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSession.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/evidence/HintAuditSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/KingsIndianHintBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/KingsIndianWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/NimzoHintBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/NimzoWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyComparisonBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/RuyReplyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/ScotchContinuationBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/opening/ScotchWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/FrenchCoachingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/FrenchRecaptureTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintCreditRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenPieceRecaptureTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintQueenRecaptureTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintRecaptureRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintTransferRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/replay/HintReplayPresentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/replay/HintSelectableLinesComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/coaching/replay/WebHintReplayComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardAdaptivePolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardCandidateSearchTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardMasterCertificateTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardMasterObservedDecisionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardMasterRemoteCompatibilityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardNextPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardPrincipalVariationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/HardQuietTacticsPolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationCoverageTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationLeague.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/confirmation/HardConfirmationStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/Hard078ContinuationStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/HardContinuationWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/HardLateContinuationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/HardLateContinuationWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/NativeContinuationRouteTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/NativeHorizonGuardTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMasterEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMasterPublicationStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/HardMoveAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/NativeHardDiagnosticTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardAuditedGame.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardAuditedGameTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardDefeatBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardDefeatWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/HardLeagueAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/league/NativeHardLiveGameTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/HardLearningWitnessBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/HardLearningWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/HardLearningWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningArchiveBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/learning/LearningGameCollector.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardPuzzleStudyBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/HardQuestTransferBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardBishopCornerDefenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeMateDefenseBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/HardCandidateCheckExtensionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/HardCandidateCutoffOrderingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/HardCandidateMoveHintTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/HardCandidatePvsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/HardCandidateRootPvTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeMinimaxWindowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeSelectedWindowTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/search/NativeUnpinnedOrderingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardCandidatePinnedAttackerTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardCandidatePinnedQueenBatteryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardCandidateQuietCheckTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardCandidateQuietQueenPinTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardCandidateTwoQuietChecksTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardKingPressurePinTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardPinnedQueenPatternTransferTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/hard/tactics/HardQueenPinFrontierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/ExternalEngineAnalysisTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishCoachingComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishFenAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishStudyAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StockfishUci.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StudyFen.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/stockfish/StudyFenContractTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/FrontierCacheTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/TacticalFrontierCheckTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/MaterialAlternativeAcceptanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/MaterialRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/material/ScotchPromotionEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnBlockadeTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnPushProofTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PawnRaceScoreBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/HardQueenReplyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardFilePinTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardHorizonReplyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardPairedExchangeTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardRecaptureTransferTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/QueenReplyWitnesses.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ai/AiQualityGuideGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ai/HardDocumentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ai/HardRagGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ai/MatchAiGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/audit/AuditBoundaryGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/audit/ExtentGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/coverage/MatchStoreCoverageGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/ChessDocumentationOwners.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContract.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/DiagramLegendContractTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationAutonomyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationPairGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationRoutingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/GameFlowDocumentationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownDiagramGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/MarkdownVisualContract.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/ModuleReadmeGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/DiagramLegendContract.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/DiagramLegendContractTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownDiagramGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/diagram/MarkdownVisualContract.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/NavigationGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/documentation/navigation/ProjectDocumentationIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/feedback/FeedbackLifecycle.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/feedback/FeedbackLifecycleTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/AiDocumentationBudgetTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/AndroidAdapterApiTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/HardAndroidApiTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/PlatformLibraryProvenanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/SharedGovernanceAdoptionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/SourceBoundaryGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/source/TeaVmPortabilityGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/structure/WebTestPackagesGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/suites/TestMatrixGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ui/BoardSizingGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ui/GameReviewGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ui/GeometryRagGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/governance/ui/WebUiParityGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/locale/AppLanguagePreferenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/locale/UiChromeParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/ChessGameBotSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/ChessGameSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/ChessMatchTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/MatchActionsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/MatchSetupTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/RookEndgameHistoryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchCapturesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchControlsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchHistorySelectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchListEntryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchListsProjectionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchSeatParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/presentation/MatchToolbarResourcesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchArchiveTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchLedgerPreferencesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchLedgerReviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchLedgerTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchSlotsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreRecoveryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/MatchStoreTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/match/storage/ReplayCheckpointTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/book/AiOpeningRegressionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/book/NimzoRepertoireTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/book/OpeningTheoryTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/book/OpeningVarietyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningLessonTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningNavigationLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningPlayTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/opening/study/OpeningReferenceComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/position/ChessComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/position/LegalityReferencePosition.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/position/LegalityReferenceRules.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/position/RayOccupancyComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/position/SearchKeyPackingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/position/VirtualLegalityComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/profile/PlayerProfileTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/QuestCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/QuestDangerTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/QuestHintTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/QuestReplayTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/QuestStepTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromePresentationComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleChromeResourcesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/layout/PuzzleExplainLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/mate/MateExplanationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/mate/MateInThreeCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/mate/MateInTwoCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/progress/MemoryPreferences.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestProgressTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestStoreTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeCatalogCollector.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeCatalogCollectorTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeModelAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/NativeModelAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060PayoffTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/puzzle/study/Training060TablebaseTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/PairedMarkdownContentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/PromotionPackagingEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/RagEvidenceReviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/RagPlanPreparationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/archives/ArchivedReleaseEvidence.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/archives/PublishedReleaseArchiveTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/changes/GitTestChangesTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicy.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangeProof.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangeProofTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangeReview.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/documentation/PairedMarkdownContentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/policy/PagesWorkflowComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/qualification/CompactUiProofPublisher.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/qualification/ReleaseDossierTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/rag/RagEvidenceReviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/rag/RagLangGraphPilotAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/rag/RagLocaleGovernanceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/rag/RagPlanPreparationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/resources/PortableSha256Test.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/ArchivedReviewContinuationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/GameReviewGraphFixture.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/GameReviewGraphParityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/GameReviewSessionTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/GameReviewTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/GameReviewTimelineTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/layout/GameReviewGraphLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/layout/GameReviewLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/layout/ReviewControlsLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/learning/LearningPostgameBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/learning/LearningReviewAudit.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/learning/LearningReviewAuditTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/learning/LearningReviewCollector.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/learning/ScotchReviewClassificationBenchmarkTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewIncrementalPersistenceComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/persistence/ReviewJournalComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/review/persistence/StockfishReviewPersistenceComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/suites/rag/ChessGovernanceAfterRagSuite.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/testsupport/ProjectRoot.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessPublicationRoutes.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebBotEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebBotPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebGamePublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/ChessWebLedgerPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/WebEvidencePublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/WebPublicationRequestTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/match/ChessWebMatchAnalysisEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/match/ChessWebMatchAnalysisPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/match/ChessWebMatchListPlaywrightE2e.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParity.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebArchiveContinuationPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebArchiveReviewsPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewAccessibilityPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewFocusPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewGraphPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/review/ChessWebReviewPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebOpeningLandscapePlaywrightE2e.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebStudyEvidenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/evidence/study/ChessWebStudyPublication.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/match/ChessWebAnalysisLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/match/ChessWebMatchListPresentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/match/ChessWebRulesComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/review/ChessWebReviewAccessibilityTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/review/ChessWebReviewPresentationTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/review/ReviewProgressWebComponentTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/shell/ChessWebBoardSizingTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/shell/ChessWebOptionsMenuTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/shell/ChessWebShellTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/shell/MainMenuLayoutTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishPlaywrightE2e.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/stockfish/ChessWebStockfishTransportTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/stockfish/WebStockfishReviewReference.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/stockfish/WebStockfishReviewReferenceTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebAnalysisStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebOpeningStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebQuestStudyTest.java
+COVERED | atf-tests/src/test/java/ro/atf/chess/web/study/ChessWebStudyShellTest.java
+COVERED | atf-tests/src/test/resources/calibration/diagnostic-replay.zip
+COVERED | atf-tests/src/test/resources/hard-lessons/bishop-corner-defence.jsonl
+COVERED | atf-tests/test-matrix.md
+COVERED | chess-core/README.md
+COVERED | chess-core/src/main/java/ro/atf/chess/AnalysisEntry.java
+COVERED | chess-core/src/main/java/ro/atf/chess/AnalysisLine.java
+COVERED | chess-core/src/main/java/ro/atf/chess/AppLanguage.java
+COVERED | chess-core/src/main/java/ro/atf/chess/AppLanguagePreference.java
+COVERED | chess-core/src/main/java/ro/atf/chess/BoardPanelLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/BoardSquare.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessGameSession.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessMatch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessPieceArtwork.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessPosition.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessResourceLoader.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessRules.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ChessYaml.java
+COVERED | chess-core/src/main/java/ro/atf/chess/CoachingProof.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ExternalEngineAnalysis.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ForcedMateSearch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReview.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewBookmark.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewCodec.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewExplanation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewGraphLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewSession.java
+COVERED | chess-core/src/main/java/ro/atf/chess/GameReviewTimeline.java
+COVERED | chess-core/src/main/java/ro/atf/chess/HintArrow.java
+COVERED | chess-core/src/main/java/ro/atf/chess/HintCandidateCoverage.java
+COVERED | chess-core/src/main/java/ro/atf/chess/HintComparison.java
+COVERED | chess-core/src/main/java/ro/atf/chess/HintPinSupport.java
+COVERED | chess-core/src/main/java/ro/atf/chess/HintPreview.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchAiPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchAnalysisCache.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchArchive.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchCaptures.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchControls.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchEvaluation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchHint.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchHistorySelection.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchLedger.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchLedgerPreferences.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchListEntry.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchMaterial.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchOpponentName.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchPositionEvaluation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchSetup.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchSlots.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchStore.java
+COVERED | chess-core/src/main/java/ro/atf/chess/MatchViewport.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningCatalog.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningIndex.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningLesson.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningLessonLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningPractice.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningReference.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningRepertoire.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningReplay.java
+COVERED | chess-core/src/main/java/ro/atf/chess/OpeningTheory.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PawnBlockadePolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PawnLeverPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PawnPushPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PawnPushProof.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PawnRace.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PlayerProfile.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PortableSha256.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PromotionExchangePolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/PuzzleChromeLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QueenCounterplay.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QueenReplyPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestCatalog.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestDanger.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestDefenseStudy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestDifficulty.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestDiversity.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestFinishStudy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestHint.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestPayoff.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestProgress.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestReplay.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestRewards.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestStep.java
+COVERED | chess-core/src/main/java/ro/atf/chess/QuestStore.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ReplayBoardLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ReplayCheckpoint.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ReviewCollector.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ReviewControlsLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/ReviewJournal.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishCoaching.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishReviewJournal.java
+COVERED | chess-core/src/main/java/ro/atf/chess/StockfishTransport.java
+COVERED | chess-core/src/main/java/ro/atf/chess/TacticalAnalysis.java
+COVERED | chess-core/src/main/java/ro/atf/chess/UiChrome.java
+COVERED | chess-core/src/main/java/ro/atf/chess/analysis/AnalysisEntry.java
+COVERED | chess-core/src/main/java/ro/atf/chess/analysis/AnalysisLine.java
+COVERED | chess-core/src/main/java/ro/atf/chess/analysis/MatchAnalysisCache.java
+COVERED | chess-core/src/main/java/ro/atf/chess/analysis/MatchEvaluation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/analysis/MatchHint.java
+COVERED | chess-core/src/main/java/ro/atf/chess/analysis/MatchPositionEvaluation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/board/BoardPanelLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/board/BoardSquare.java
+COVERED | chess-core/src/main/java/ro/atf/chess/board/ChessPieceArtwork.java
+COVERED | chess-core/src/main/java/ro/atf/chess/board/HintArrow.java
+COVERED | chess-core/src/main/java/ro/atf/chess/board/MatchViewport.java
+COVERED | chess-core/src/main/java/ro/atf/chess/board/ReplayBoardLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/CoachingProof.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/HintCandidateCoverage.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/HintComparison.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/HintPinSupport.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/HintPreview.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/MatchAiPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/MatchMaterial.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardAdaptivePolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardCandidateEvaluation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardCandidateSearch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardCollections.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardMaster.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardMasterPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardMateCertificate.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/hard/HardSearchExperiment.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/mate/ForcedMateSearch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/stockfish/ExternalEngineAnalysis.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishCoaching.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/stockfish/StockfishTransport.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/bishop/BishopCornerDefence.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/bishop/BishopPawnBlockade.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnBlockadePolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnLeverPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnPushPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnPushProof.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnRace.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/queen/PerpetualCheckSearch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/queen/QueenConversionChecks.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/queen/QueenCounterplay.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/queen/QueenReplyPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/queen/QueenSupportFork.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/rook/DefendedRookExchange.java
+COVERED | chess-core/src/main/java/ro/atf/chess/engine/tactics/rook/RookBishopActivity.java
+COVERED | chess-core/src/main/java/ro/atf/chess/locale/AppLanguage.java
+COVERED | chess-core/src/main/java/ro/atf/chess/locale/AppLanguagePreference.java
+COVERED | chess-core/src/main/java/ro/atf/chess/locale/UiChrome.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/ChessGameSession.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/ChessMatch.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/MatchOpponentName.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/MatchSetup.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/presentation/MatchCaptures.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/presentation/MatchControls.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/presentation/MatchHistorySelection.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/presentation/MatchListEntry.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/storage/MatchArchive.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/storage/MatchLedger.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/storage/MatchLedgerPreferences.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/storage/MatchSlots.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/storage/MatchStore.java
+COVERED | chess-core/src/main/java/ro/atf/chess/match/storage/ReplayCheckpoint.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/book/OpeningIndex.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/book/OpeningReference.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/book/OpeningRepertoire.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/book/OpeningTheory.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/study/OpeningCatalog.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/study/OpeningLesson.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/study/OpeningLessonLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/study/OpeningPractice.java
+COVERED | chess-core/src/main/java/ro/atf/chess/opening/study/OpeningReplay.java
+COVERED | chess-core/src/main/java/ro/atf/chess/position/ChessPosition.java
+COVERED | chess-core/src/main/java/ro/atf/chess/position/ChessRules.java
+COVERED | chess-core/src/main/java/ro/atf/chess/profile/PlayerProfile.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/HardQuestSolver.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestCatalog.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestDanger.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestHint.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestPayoff.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestPayoffProof.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestReplay.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/QuestStep.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/layout/PuzzleChromeLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestProgress.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestRewards.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/progress/QuestStore.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/study/QuestDefenseStudy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/study/QuestDifficulty.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/study/QuestDiversity.java
+COVERED | chess-core/src/main/java/ro/atf/chess/puzzle/study/QuestFinishStudy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/resources/ChessResourceLoader.java
+COVERED | chess-core/src/main/java/ro/atf/chess/resources/ChessYaml.java
+COVERED | chess-core/src/main/java/ro/atf/chess/resources/PortableSha256.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReview.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReviewBookmark.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReviewCodec.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReviewExplanation.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReviewPolicy.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReviewSession.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/GameReviewTimeline.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/ReviewCollector.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/layout/GameReviewGraphLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/layout/GameReviewLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/layout/ReviewControlsLayout.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/persistence/ReviewJournal.java
+COVERED | chess-core/src/main/java/ro/atf/chess/review/persistence/StockfishReviewJournal.java
+COVERED | chess-core/src/main/resources/tactics.yaml
+COVERED | chess-core/src/main/resources/training.yaml
+COVERED | chess-core/ui-verification.md
+COVERED | chess-core/verification.md
+COVERED | docs/README.md
+COVERED | docs/architecture.md
+COVERED | docs/board/README.md
+COVERED | docs/board/ai-quality.md
+COVERED | docs/board/analysis-sources.md
+COVERED | docs/board/game-review.md
+COVERED | docs/board/hard-candidates.md
+COVERED | docs/board/openings.md
+COVERED | docs/board/pawn-race.md
+COVERED | docs/board/quest-curation.md
+COVERED | docs/code-quality.md
+COVERED | docs/feedback/README.md
+COVERED | docs/feedback/hard-learning.md
+COVERED | docs/feedback/hard.md
+COVERED | docs/feedback/web-parity.md
+COVERED | docs/governance/ATF_Test_Changes_Baseline.md
+COVERED | docs/governance/README.md
+COVERED | docs/release/README.md
+COVERED | docs/testing/ATF_TestingStrategy.md
+COVERED | docs/testing/README.md
+COVERED | docs/testing/android/README.md
+COVERED | docs/testing/android/android-replay.md
+COVERED | docs/testing/android/apk-review.md
+COVERED | docs/testing/android/progress-upgrade.md
+COVERED | docs/testing/documentation-lifecycle.md
+COVERED | docs/testing/engine/hint-audit.md
+COVERED | docs/testing/engine/puzzles/pawn-race.md
+COVERED | docs/testing/execution/README.md
+COVERED | docs/testing/test-changes.yaml
+COVERED | lib/README.Governance.md
+COVERED | lib/README.Reporting.md
+COVERED | lib/README.md
+COVERED | lib/atf-governance-kit-1.0.0-g19.jar
+COVERED | lib/atf-governance-kit-1.0.0-g19.pom
+COVERED | lib/atf-governance-kit-1.0.0-g20.jar
+COVERED | lib/atf-governance-kit-1.0.0-g20.pom
+COVERED | lib/atf-reporting-1.0.0-j25.jar
+COVERED | lib/atf-reporting-1.0.0-j25.pom
+COVERED | lib/atf-reporting-1.0.0-j34.jar
+COVERED | lib/atf-reporting-1.0.0-j34.pom
+COVERED | lib/library-provenance.json
+COVERED | pom.xml
+COVERED | release-tools/.atf-signing/README.md
+COVERED | release-tools/README.md
+COVERED | release-tools/langgraph/pilot.mjs
+COVERED | release-tools/langgraph/pilot.test.mjs
+COVERED | release-tools/pom.xml
+COVERED | release-tools/scripts/Initialize-J7Signing.ps1
+COVERED | release-tools/scripts/Invoke-ChessApkProofCi.ps1
+COVERED | release-tools/scripts/Invoke-ChessMatchStoreCoverage.ps1
+COVERED | release-tools/scripts/Invoke-ChessRagCi.ps1
+COVERED | release-tools/scripts/ReleaseWorkspace.ps1
+COVERED | release-tools/scripts/verify-signing-continuity.ps1
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ComponentQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/DocumentationPair.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/GitTestChanges.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/GovernancePreflight.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/MarkdownOutline.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/NativeQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/PairedMarkdownContent.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/PromotionDocument.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/PromotionQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/PublishedReleaseArchive.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagEditionText.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagEvidenceReview.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagPlanChecks.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/RagRouteCatalog.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseDossier.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseEvidence.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/ReleaseWorkspace.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/TestChangeReceipt.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/UiPromotionEvidence.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/documentation/DocumentationPair.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/documentation/MarkdownOutline.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/documentation/PairedMarkdownContent.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/qualification/ComponentQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/qualification/GovernancePreflight.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/qualification/NativeQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/qualification/PromotionQualification.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/qualification/ReleaseDossier.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/qualification/UiPromotionEvidence.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/rag/RagCiReview.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/rag/RagEditionText.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/rag/RagEvidenceReview.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/rag/RagPlanChecks.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/rag/RagRouteCatalog.java
+COVERED | release-tools/src/main/java/ro/atf/chess/release/rag/ReleaseRag.java
+COVERED | release/0.18.2/README.md
+COVERED | release/0.18.2/reports/README.md
+COVERED | release/0.18.2/reports/android-game-review.html
+COVERED | release/0.18.2/reports/android/lint.html
+COVERED | release/0.18.2/reports/android/signing-continuity.json
+COVERED | release/0.18.2/reports/build-artifact.json
+COVERED | release/0.18.2/reports/component-receipts.zip
+COVERED | release/0.18.2/reports/components.html
+COVERED | release/0.18.2/reports/distribution-verification.json
+COVERED | release/0.18.2/reports/game-review-execution.json
+COVERED | release/0.18.2/reports/github-release.json
+COVERED | release/0.18.2/reports/governance/component-execution.json
+COVERED | release/0.18.2/reports/governance/documentation-en.html
+COVERED | release/0.18.2/reports/governance/documentation-pair.txt
+COVERED | release/0.18.2/reports/governance/documentation-ro.html
+COVERED | release/0.18.2/reports/governance/langgraph-resume.json
+COVERED | release/0.18.2/reports/governance/preflight-receipts.zip
+COVERED | release/0.18.2/reports/governance/preflight.txt
+COVERED | release/0.18.2/reports/governance/rag-evidence.txt
+COVERED | release/0.18.2/reports/governance/rag-plan.yaml
+COVERED | release/0.18.2/reports/governance/rag-receipts.zip
+COVERED | release/0.18.2/reports/governance/test-changes-proof.html
+COVERED | release/0.18.2/reports/governance/test-changes.html
+COVERED | release/0.18.2/reports/native-receipts.zip
+COVERED | release/0.18.2/reports/public-download.json
+COVERED | release/0.18.2/reports/publication/browser-download.json
+COVERED | release/0.18.2/reports/publication/readme-routes.json
+COVERED | release/0.18.2/reports/publication/retention.json
+COVERED | release/0.18.2/reports/qualification-gate.txt
+COVERED | release/0.18.2/reports/qualification.json
+COVERED | release/0.18.2/reports/rag.txt
+COVERED | release/0.18.2/reports/receipt-archives.json
+COVERED | release/0.18.2/reports/web/compact-receipts.zip
+COVERED | release/0.18.2/reports/web/compact.html
+COVERED | release/0.18.3/README.md
+COVERED | release/0.18.3/reports/README.md
+COVERED | release/0.18.3/reports/android-game-review.html
+COVERED | release/0.18.3/reports/android/apksigner.txt
+COVERED | release/0.18.3/reports/android/lint.html
+COVERED | release/0.18.3/reports/android/signing-continuity.json
+COVERED | release/0.18.3/reports/android/transition-settings.txt
+COVERED | release/0.18.3/reports/build-artifact.json
+COVERED | release/0.18.3/reports/component-receipts.zip
+COVERED | release/0.18.3/reports/components.html
+COVERED | release/0.18.3/reports/distribution-verification.json
+COVERED | release/0.18.3/reports/game-review-execution.json
+COVERED | release/0.18.3/reports/github-release.json
+COVERED | release/0.18.3/reports/governance/component-execution.json
+COVERED | release/0.18.3/reports/governance/documentation-pair.txt
+COVERED | release/0.18.3/reports/governance/preflight-receipts.zip
+COVERED | release/0.18.3/reports/governance/preflight.txt
+COVERED | release/0.18.3/reports/governance/rag-candidate.json
+COVERED | release/0.18.3/reports/governance/rag-evidence.txt
+COVERED | release/0.18.3/reports/governance/rag-plan.yaml
+COVERED | release/0.18.3/reports/governance/rag-receipts.zip
+COVERED | release/0.18.3/reports/governance/test-changes-proof.html
+COVERED | release/0.18.3/reports/governance/test-changes.html
+COVERED | release/0.18.3/reports/native-receipts.zip
+COVERED | release/0.18.3/reports/public-download.json
+COVERED | release/0.18.3/reports/publication/readme-routes.json
+COVERED | release/0.18.3/reports/qualification-gate.txt
+COVERED | release/0.18.3/reports/qualification.json
+COVERED | release/0.18.3/reports/rag.txt
+COVERED | release/0.18.3/reports/receipt-archives.json
+COVERED | release/0.18.4/README.md
+COVERED | release/README.md
+COVERED | release/index.json
+COVERED | scripts/update-mate-one-order.ps1
+COVERED | scripts/verify-tactics.cjs
+COVERED | web/Build-ChessWeb.ps1
+COVERED | web/README.md
+COVERED | web/parity.md
+COVERED | web/src/main/web/chrome-contract.mjs
+COVERED | web/stockfish.md
+COVERED | web/study.md
+COVERED | web/tests/README.md
+COVERED | web/tests/match/presentation/match-captures.test.mjs
+COVERED | web/tests/match/presentation/match-seats.test.mjs
+COVERED | web/tests/navigation/home-menu.test.mjs
+COVERED | web/tests/study/lessons/study-quests-worker.test.mjs
+COVERED | web/tools/GenerateUiChrome.java
+COVERED | web/verification.md
+NEEDS_REVIEW | .github/workflows/chess-apk-proof.yml
+NEEDS_REVIEW | .github/workflows/library-layout.yml
+NEEDS_REVIEW | .github/workflows/report-artifacts.yml
+NEEDS_REVIEW | artifacts/engine/calibration/README.md
+NEEDS_REVIEW | artifacts/engine/calibration/advanced-hard-anchor.md
+NEEDS_REVIEW | artifacts/engine/calibration/advanced-hard-replay.zip
+NEEDS_REVIEW | artifacts/engine/calibration/anchor-final-replay.zip
+NEEDS_REVIEW | artifacts/engine/calibration/anchor-final.md
+NEEDS_REVIEW | artifacts/engine/calibration/anchor-pilot-replay.zip
+NEEDS_REVIEW | artifacts/engine/calibration/diagnostic-replay.md
+NEEDS_REVIEW | artifacts/engine/calibration/diagnostic-verification.zip
+NEEDS_REVIEW | artifacts/engine/calibration/four-profile-replay.zip
+NEEDS_REVIEW | artifacts/engine/calibration/four-profile.md
+NEEDS_REVIEW | artifacts/engine/calibration/hard-bishop-fortress.json
+NEEDS_REVIEW | artifacts/engine/calibration/hard-bishop-fortress.md
+NEEDS_REVIEW | artifacts/engine/calibration/hard-material-chapters.json
+NEEDS_REVIEW | artifacts/engine/calibration/hard-material-chapters.md
+NEEDS_REVIEW | artifacts/engine/calibration/hard-replay.zip
+NEEDS_REVIEW | artifacts/engine/calibration/hard-training-conversion.json
+NEEDS_REVIEW | artifacts/engine/calibration/hard-training-conversion.md
+NEEDS_REVIEW | artifacts/engine/calibration/lite-final-replay.zip
+NEEDS_REVIEW | artifacts/engine/calibration/lite-opponent.md
+NEEDS_REVIEW | artifacts/engine/calibration/mate-defense.md
+NEEDS_REVIEW | artifacts/engine/calibration/mate-defense.zip
+NEEDS_REVIEW | artifacts/engine/calibration/native-baseline.md
+NEEDS_REVIEW | artifacts/engine/calibration/status.md
+NEEDS_REVIEW | artifacts/engine/calibration/training-060-continuation.json
+NEEDS_REVIEW | artifacts/engine/calibration/training-060-continuation.md
+NEEDS_REVIEW | artifacts/engine/calibration/training-material-finish.json
+NEEDS_REVIEW | artifacts/engine/calibration/training-material-finish.md
+NEEDS_REVIEW | artifacts/game-review/persistence-receipts.zip
+NEEDS_REVIEW | artifacts/game-review/persistence-verification.md
+NEEDS_REVIEW | artifacts/governance/package-cohesion.md
+NEEDS_REVIEW | artifacts/puzzles/progress-receipts.zip
+NEEDS_REVIEW | artifacts/study/openings-analysis-receipts.zip
+NEEDS_REVIEW | artifacts/study/openings-analysis-verification.md
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardAdaptivePolicy.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardCandidateEvaluation.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardCandidateSearch.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardCollections.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardMaster.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardMasterPolicy.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardMateCertificate.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardQuestSolver.java
+NEEDS_REVIEW | chess-core/src/main/java/ro/atf/chess/HardSearchExperiment.java
+NEEDS_REVIEW | config/atf-report-artifacts.json
+NEEDS_REVIEW | docs/testing/android/sanity.md
+NEEDS_REVIEW | docs/testing/android/ui-promotion.md
+NEEDS_REVIEW | docs/testing/engine/README.md
+NEEDS_REVIEW | docs/testing/engine/calibration/README.md
+NEEDS_REVIEW | docs/testing/engine/calibration/current-profile-calibration.md
+NEEDS_REVIEW | docs/testing/engine/calibration/four-profile-calibration.md
+NEEDS_REVIEW | docs/testing/engine/calibration/lite-opponent.md
+NEEDS_REVIEW | docs/testing/engine/hard-audit.md
+NEEDS_REVIEW | docs/testing/engine/hard-hint-study.md
+NEEDS_REVIEW | docs/testing/engine/hard-status.md
+NEEDS_REVIEW | docs/testing/engine/puzzles/hard-puzzle-study.md
+NEEDS_REVIEW | docs/testing/engine/puzzles/learning-archive.md
+NEEDS_REVIEW | docs/testing/engine/puzzles/verification.md
+NEEDS_REVIEW | docs/testing/engine/search/README.md
+NEEDS_REVIEW | docs/testing/engine/search/hard-cache-reuse.md
+NEEDS_REVIEW | docs/testing/engine/search/hard-continuation-copies.md
+NEEDS_REVIEW | docs/testing/engine/search/hard-current-variants.md
+NEEDS_REVIEW | docs/testing/engine/search/hard-progress.md
+NEEDS_REVIEW | docs/testing/engine/search/hard-selective-repair.md
+NEEDS_REVIEW | docs/testing/engine/search/hard-stockfish-lessons.md
+NEEDS_REVIEW | docs/testing/engine/search/native-forcing-frontier.md
+NEEDS_REVIEW | docs/testing/hard-ab-elo.md
+NEEDS_REVIEW | docs/testing/hard-progress.md
+NEEDS_REVIEW | docs/testing/native-diagnostics.md
+NEEDS_REVIEW | web/game-review.md
+NEEDS_REVIEW | web/games.md
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/ChessResourceLoader.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/ChessWebEngine.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebAnalysisStudy.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebBoardState.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebChessGame.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebExternalAnalysis.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebGameReview.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebHintReplay.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebMatchAnalysis.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebOpeningStudy.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebQuestPreferences.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/WebQuestStudy.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/resources/ChessResourceLoader.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/study/WebAnalysisStudy.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/study/WebOpeningStudy.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/study/WebQuestPreferences.java
+NEEDS_REVIEW | web/src/main/java/ro/atf/chess/study/WebQuestStudy.java
+NEEDS_REVIEW | web/tools/GenerateChessResources.java
+docs/feedback/hard.md:11 ## Current priorities
+  SHA-256 fd11a61828a952223c82f1d09bf182acf5c5db99faef7b2987aee7f834dfd2f9
+  Verify HardDocumentationTest: current runtime selector, active strength priority and independent coaching owner
+docs/testing/hard-ab-elo.md:56 ## Components before large campaigns
+  SHA-256 9491e4f8d6e6227a92fd85f10a2f200df7453baa6c7b0eefbb509b6a695040e9
+  Verify HardCandidateSearchTest, NativeHorizonGuardTest, HardQuestTransferBenchmarkTest; Basic/Advanced move, depth and work parity; excluded-family transfer
+docs/testing/hard-ab-elo.md:102 ## Paired games and Elo
+  SHA-256 9491e4f8d6e6227a92fd85f10a2f200df7453baa6c7b0eefbb509b6a695040e9
+  Verify AiLeagueBenchmarkTest, AiAnchorBenchmarkTest, HardLeagueAuditTest; paired 95% interval, unfinished sensitivity and p95; Delta Elo NOT_MEASURED until actual games
+atf-tests/README.md:11 ## Public audit API
+  SHA-256 43763c72b101b6b137b30d8d6f860522df188c425663e08729cd4ce4caaffb9f
+  Verify NodeTapReceiptTest for the original TAP envelope, ChessWebStockfishTransportTest and PagesWorkflowComponentTest for runner receipts
+release-tools/README.md:41 ## Build and commands
+  SHA-256 cff3c5280ab13aac00374df2eec2abed31709db7b676f5c3b586a4faffe7695e
+  Verify RagCliEncodingTest: separate JVM and PowerShell Unicode output, stderr and malformed-input negatives
+release-tools/README.md:105 ## Advisory evidence
+  SHA-256 cff3c5280ab13aac00374df2eec2abed31709db7b676f5c3b586a4faffe7695e
+  Verify RagEvidenceReviewTest, RagPlanPreparationTest, ReleaseRag --plan, ReleaseRag --index, ReleaseRag --evidence and RagLangGraphPilotAudit
+release-tools/README.md:105 ## Advisory evidence
+  SHA-256 cff3c5280ab13aac00374df2eec2abed31709db7b676f5c3b586a4faffe7695e
+  Verify PairedMarkdownContentTest and DocumentationPairGovernanceTest: content negatives and immutable Git pair
+web/tests/README.md:7 ### Functional packages
+  SHA-256 2d843b5b5e55bedd74c18f9aeba74292e44303b46bc4b47dc57c52616050a1af
+  Verify WebTestPackagesGovernanceTest checks ownership and executable Node paths
+web/parity.md:58 ## Publishing the link
+  SHA-256 dca7f63703e7fb11c78782c885e220388587f66918ddc2f27dddab2f96cdb40a
+  Verify PagesWorkflowComponentTest: exact upload and safe failure, timeout and cancellation details
+docs/testing/documentation-lifecycle.md:52 ## Hard and RAG authority
+  SHA-256 8c5b1ade6412b55747bbf56217c05cb6b3e2f83b176792167eb4abcddeb4d975
+  Verify RagRouteCatalogTest, DocumentationPairGovernanceTest and RagCliEncodingTest
+docs/testing/README.md:244 ## Shared screen chrome
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify UiChromeParityTest, NavigationGovernanceTest and BoardSanity -Distribution -PuzzleUxOnly
+docs/testing/README.md:89 ### Shared board geometry
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify HintArrowTest, BoardPanelLayoutTest, MatchAnalysisParityTest, ChessWebBoardSizingTest; Android and MCP compact RO/EN at 130%
+web/stockfish.md:136 ## Verification
+  SHA-256 32a44cf0c8db6393292e0ed2bcf282198a5946f73c971363a4264d0cf3214b4b
+  Verify ChessWebStockfishTransportTest, node --test web/tests/stockfish/stockfish*.test.mjs with the pinned WASM, and a separate Browser MCP rendered check
+docs/testing/README.md:85 ### Menu and hint parity
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify HintReplayPresentationTest, HintPreviewTest, GameReviewLayoutTest and Android compact RO/EN at 130%
+docs/testing/README.md:49 ## Engine and projection
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify ChessComponentTest and QuestCatalogTest
+docs/board/ai-quality.md:359 ### Checks for every change
+  SHA-256 3054603d69b8be2753532a1419e77667487c5b1026b442bfae91629ee76e1c4c
+  Verify HardQuestTransferBenchmarkTest, RookEndgameHistoryTest and ChessBenchmarkSuite: Stockfish and the offline league
+docs/testing/README.md:57 ### Adaptive Hard budget
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify HardAdaptivePolicyTest, AiOpeningRegressionTest, MatchSetupTest and RookEndgameHistoryTest
+docs/testing/README.md:220 ## Game and History
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify MatchHintTest, HintPreviewTest, HintComparisonTest, AndroidReceiptTest and BoardSanity -AnalysisOnly -IncludeManualAnalysis
+docs/board/ai-quality.md:205 ### Solving puzzles with a declared objective
+  SHA-256 3054603d69b8be2753532a1419e77667487c5b1026b442bfae91629ee76e1c4c
+  Verify TacticalAnalysisTest and HardQuestTransferBenchmarkTest
+docs/testing/README.md:220 ## Game and History
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify ChessMatchTest and BoardSanity
+docs/board/quest-curation.md:73 ## Tactical Training and verification set
+  SHA-256 2c58519aa2105104ce309574ddca0308406ae41a17ecff36121b644db9f303da
+  Verify QuestCatalogTest and verify-tactics.cjs
+docs/board/quest-curation.md:73 ## Tactical Training and verification set
+  SHA-256 2c58519aa2105104ce309574ddca0308406ae41a17ecff36121b644db9f303da
+  Verify QuestCatalogTest for catalog integrity, NativeHardMaterialFinishTest for early captures and QuestForcedPayoffTest for forced payoffs
+docs/testing/README.md:125 ## Tactics and scoring
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify TacticsCatalogTest and verify-tactics.cjs
+docs/testing/README.md:125 ## Tactics and scoring
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify QuestRewardsTest and MainMenuLayoutTest
+docs/testing/engine/puzzles/pawn-race.md:9 ## Corrected behavior
+  SHA-256 20cf46decbf932419846a2236bebd503b342278e5cf31bec285412a854adc98c
+  Verify Training060PayoffTest verifies the authored payoff and Training060TablebaseTest verifies the final position
+docs/testing/engine/hint-audit.md:111 ## Independent quality checks
+  SHA-256 7009fa62fbaa7d83ec01d1b3f0eaad038ce057aab82723da1618d13e807e8cab
+  Verify the recommendation in CI with HintCreditRegressionTest. Run HintAuditSessionTest#collectsShortRankedPathsAndAnIdenticalPositionBudgetGrid separately to collect real engine evidence
+docs/testing/README.md:133 ## Puzzle progress
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify QuestStoreTest, AndroidReceiptTest and BoardSanity after restart
+docs/testing/README.md:204 ## Android Sanity
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify BoardSanity
+docs/testing/README.md:220 ## Game and History
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify GameReviewTest, GameReviewTimelineTest, GameReviewLayoutTest, GameReviewGraphLayoutTest, GameReviewGovernanceTest, MatchStoreTest and BoardSanity -Distribution -GameReviewOnly
+web/stockfish.md:151 ### Native UCI bursts near mate
+  SHA-256 32a44cf0c8db6393292e0ed2bcf282198a5946f73c971363a4264d0cf3214b4b
+  Verify StockfishProcessBurstTest, StockfishCoachingComponentTest, StockfishReviewPersistenceComponentTest and signed native review via BoardSanity -Distribution -GameReviewOnly
+docs/testing/README.md:224 ## Analysis Board
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify OpeningTheoryTest, GameReviewLayoutTest and BoardSanity -Distribution -AnalysisOnly -IncludeManualAnalysis
+docs/testing/README.md:228 ## Shared replay on a compact screen
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify GameReviewLayoutTest and BoardSanity -Distribution -ReplayCompactOnly
+docs/testing/README.md:220 ## Game and History
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify MatchListEntryTest, MatchStoreTest, MatchStoreRecoveryTest, MatchArchiveTest, MatchSlotsTest, MainMenuLayoutTest, :app:lintRelease and BoardSanity -MatchMenusOnly
+docs/testing/README.md:224 ## Analysis Board
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify AnalysisLineTest, MainMenuLayoutTest and BoardSanity -ManualAnalysisOnly
+docs/board/ai-quality.md:413 ### Offline league
+  SHA-256 3054603d69b8be2753532a1419e77667487c5b1026b442bfae91629ee76e1c4c
+  Verify AiLeagueBenchmarkTest verifies paired games and reports unfinished outcomes separately
+docs/board/ai-quality.md:430 #### External anchor results
+  SHA-256 3054603d69b8be2753532a1419e77667487c5b1026b442bfae91629ee76e1c4c
+  Verify AiAnchorBenchmarkTest and GameReviewGovernanceTest
+docs/testing/README.md:232 ## TalkBack probe
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify QuestHintTest, BoardSanity and the TalkBack probe
+docs/testing/README.md:216 ## Openings
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify OpeningLessonTest and BoardSanity -IncludeOpenings
+docs/board/openings.md:101 ## Opening flow evidence
+  SHA-256 4902247804d3aafc6b4fdfb6ec515e2e63ae1779df0d6a51f6a4f76c3fa399ee
+  Verify ChessWebOpeningStudyTest
+web/verification.md:176 ### Web Study
+  SHA-256 228cf4dded6f233e63664510441df79f2c60b9f3943f14d67329768e7b0c07e3
+  Verify ChessWebAnalysisStudyTest for the JVM adapter and node web/tests/study/analysis/study-analysis-worker.mjs <built-site> for the compiled worker
+atf-tests/README.md:66 ## Persistence coverage
+  SHA-256 43763c72b101b6b137b30d8d6f860522df188c425663e08729cd4ce4caaffb9f
+  Verify MatchStoreCoverageGovernanceTest checks the profile contract and mvn -Pcoverage-audit clean verify measures the selected JVM cohort
+docs/testing/README.md:150 ## Test changes against a Git baseline
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify TestChangeReview with the explicit Git baseline and ReleaseGate preflight
+docs/testing/android/ui-promotion.md:7 ## Scope policy
+  SHA-256 e75a2d81707818f33a25157c83973a099da7064afe69b759a08bd019e1203094
+  Verify UiPromotionGateTest: reviewed diff, missing scopes, foreign phases and no-UI control
+docs/testing/android/ui-promotion.md:68 ## Receipt contract
+  SHA-256 e75a2d81707818f33a25157c83973a099da7064afe69b759a08bd019e1203094
+  Verify UiPromotionGateTest: strict request schema and original receipts
+docs/testing/android/ui-promotion.md:68 ## Receipt contract
+  SHA-256 e75a2d81707818f33a25157c83973a099da7064afe69b759a08bd019e1203094
+  Verify UiPromotionGateTest: raw assertions, original captures and rendered Extent
+docs/testing/android/ui-promotion.md:153 ## Commands
+  SHA-256 e75a2d81707818f33a25157c83973a099da7064afe69b759a08bd019e1203094
+  Verify UiPromotionGateTest and ReleaseGate qualification with reviewed source
+docs/testing/README.md:137 ## JVM suites
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify ChessJvmSuite and ChessGovernanceSuite
+docs/release/README.md:222 ## Strict Exception for Installing the Exact APK
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify DocumentationGovernanceTest and ReleaseGovernanceTest
+docs/release/README.md:222 ## Strict Exception for Installing the Exact APK
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify ReleaseGovernanceTest with negative cases for commit, hash, authorization, and Extent
+docs/release/README.md:222 ## Strict Exception for Installing the Exact APK
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify ReleaseGovernanceTest and DocumentationGovernanceTest
+docs/testing/README.md:154 ## Extent Reporting
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify ExtentGovernanceTest
+docs/release/README.md:48 ## Qualification and Publication
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify DocumentationGovernanceTest, ReleaseGovernanceTest and ExtentGovernanceTest
+1. Pin the full reviewed ancestor and candidate. [Select the checks](#checks-selected-from-the-reviewed-diff)
+2. Choose a `0.x` version. Increment patch for a fix or minor for a new feature or contract change. Align `versionName`, `versionCode`, Maven and the APK name. [Release catalog](../../artifacts/releases/README.md)
+3. Update the notes and the affected EN/RO guides. Move confirmed feedback into its owning guide. [Bilingual documentation](#bilingual-documentation) · [Web publication](../../web/parity.md#publishing-the-link)
+4. Commit the reviewed candidate in the external worktree. Run `DocumentationGovernanceTest`, `ReleaseGovernanceTest` and `ExtentGovernanceTest` through `ChessGovernanceSuite`. Run `TestChangeReview` on the same candidate and ancestor and keep the original preflight receipts. [Preflight commands](#signing-identity-and-clean-installation)
+5. Load the protected signing identity and build the distribution APK and Android tests with Gradle. Verify the signing certificate, version and installation mode. [Signing and clean installation](#signing-identity-and-clean-installation)
+6. Run `ChessComponentSuite`, signed Game Review and the selected compact scopes. Bind the original receipts, Extent and captures to one APK, commit and qualification run. [Qualification](../testing/android/ui-promotion.md#commands) · [Replay checks](../testing/android/android-replay.md#compact-release-probe)
+7. After qualification, publish the candidate tag and its GitHub asset. Read the published release by tag and asset ID, then set the canonical route in both READMEs and promote the catalog. [Publication and retention](#bilingual-documentation)
+8. Download from the English README on GitHub and run `ReleaseGate publication`. Retain the public and authenticated receipts, publish the reports commit and repeat the download from the final README and verify the full APK.
+9. Sync the published edition to the `artifacts/published/` directory in the synchronization checkout and retain `ReleaseGate local-delivery` output for that path. [Local published release](#local-published-release)
+docs/README.md:53 ## Documentation Checks
+  SHA-256 5d478258c4f3198dc0830a553f00a9be5ff86f4f5a733e2ba16e9de9ea268c81
+  Verify DocumentationGovernanceTest and ReleaseGovernanceTest
+docs/governance/README.md:49 ## Documentation Checks
+  SHA-256 fe361d00f52cd12470b13dcf285f582bc30b9e6c9f1f2bb3f94b1af0b8c43c3d
+  Verify DiagramLegendContractTest, MarkdownDiagramGovernanceTest, DocumentationRoutingTest and DocumentationGovernanceTest
+docs/code-quality.md:42 ## Executable governance
+  SHA-256 55eaa2e36b23d1f33c98f643525805c1a4ed2c9033067108aed386d366138592
+  Verify SourceBoundaryGovernanceTest and DocumentationGovernanceTest
+docs/testing/documentation-lifecycle.md:44 ## Feedback lifecycle
+  SHA-256 8c5b1ade6412b55747bbf56217c05cb6b3e2f83b176792167eb4abcddeb4d975
+  Verify FeedbackLifecycleTest, DocumentationGovernanceTest and DocumentationPairGovernanceTest
+docs/testing/documentation-lifecycle.md:44 ## Feedback lifecycle
+  SHA-256 8c5b1ade6412b55747bbf56217c05cb6b3e2f83b176792167eb4abcddeb4d975
+  Verify FeedbackLifecycleTest: EN/RO closed markers, source lines, open failures and literal fences
+docs/architecture.md:3 ## Overview
+  SHA-256 912acf770971c4ec670ef4507c76246999a7c9113fcb12ee57bef15604cc1e79
+  Verify DocumentationGovernanceTest, MarkdownDiagramGovernanceTest and DocumentationPairGovernanceTest
+docs/testing/README.md:49 ## Engine and projection
+  SHA-256 2d7883ec01920944f285e9ec3db6756cfce4d4add60757f2f8ea2e6530b94af1
+  Verify BoardPanelLayoutTest and QuestHintTest
+docs/feedback/README.md:1 # Feedback · Chess Lab
+  SHA-256 0816e00cac5fa3f4f555eb73b7e0568921d6aa0f44a004988522c71dddf1d1a7
+  Verify DocumentationGovernanceTest and review of open criteria
+lib/README.md:10 ## Provenance
+  SHA-256 5241dfb61f217a257fc391f4c4550d73e6f0220d1bf1b2a24806d7b19b6466e5
+  Verify ReleaseGovernanceTest
+lib/README.md:10 ## Provenance
+  SHA-256 5241dfb61f217a257fc391f4c4550d73e6f0220d1bf1b2a24806d7b19b6466e5
+  Verify PlatformLibraryProvenanceTest
+docs/release/README.md:136 ## Local published release
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify PublishedReleaseArchiveTest and PublishedReleaseArchive verify. Close delivery with ReleaseGate local-delivery on artifacts/published.
+docs/release/README.md:100 ## Report layout
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify the retained report indexes, receipt ZIPs and Extent with ReleaseDossierTest and ReleaseGate report-dossier
+release-tools/README.md:13 ## Responsibilities
+  SHA-256 cff3c5280ab13aac00374df2eec2abed31709db7b676f5c3b586a4faffe7695e
+  Verify ReleaseModuleLayoutTest and module JAR packaging
+release-tools/README.md:13 ## Responsibilities
+  SHA-256 cff3c5280ab13aac00374df2eec2abed31709db7b676f5c3b586a4faffe7695e
+  Verify ReleaseModuleLayoutTest, SignedSourceReplayReceiptTest and ReleaseGovernanceTest
+docs/release/README.md:236 ## Signing Identity and Clean Installation
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify ReleaseModuleLayoutTest and signer continuity
+docs/release/README.md:236 ## Signing Identity and Clean Installation
+  SHA-256 ad6370fdbef2c899000467b7cfb1aa7246be9b9b81e1a1c45ffde9703d9c7ce9
+  Verify ReleaseGovernanceTest and ReleaseGate signing-continuity
+docs/board/quest-curation.md:73 ## Tactical Training and verification set
+  SHA-256 2c58519aa2105104ce309574ddca0308406ae41a17ecff36121b644db9f303da
+  Verify verify-tactics.cjs and chess.js 1.4.0
+RAG_EVIDENCE | source=85c91ff3f008764696011103c5b32762b60b6816 base=18325975ad5083a4dc586061ae06ff4626ce6070 candidateReceiptSha256=3a7f0c625f6b989f2cd8b9ba6b454ce7ce41f482fb0b912607b45dbeb607e7ef apkSha256=618cce3585f80607eb1021151dc77a7480f5eff3a668d9399d11b5dae8eae76e planSha256=c273b49f4538f9dde3c07b51ddae7d0a1c8c59def703add2371828370eb9acf9 runId=3f175be239ab436a9bfa3b0d4d81116f
+RECEIPT_MATCHED | ro.atf.chess.governance.ai.HardDocumentationTest sha256=d6be032ed0100d91cc7c7b003be7f6bac7afa5433770fe05ed0a602546ee9370 cases=6
+RECEIPT_MATCHED | ro.atf.chess.engine.hard.HardCandidateSearchTest sha256=f6f262e4e118f9a1620d79d93b183f63c833d92bd41ef94db60548de24485b7f cases=9
+RECEIPT_MATCHED | ro.atf.chess.engine.hard.continuation.NativeHorizonGuardTest sha256=82a30bd315d38a7aff1daf4fbead97851da9f0a8a8b745a598fbd867c8263c62 cases=4
+RECEIPT_MATCHED | ro.atf.chess.engine.hard.league.HardLeagueAuditTest sha256=ff7fd60dfb7fe00241b75aa9544f5115dbcdd4546c2c2c5a216c11346681a1fb cases=3
+RECEIPT_MATCHED | ro.atf.chess.audit.node.NodeTapReceiptTest sha256=3c9c7e81b9b12280849756fa8dba32152713b3c059a08fef64fbe975e93be544 cases=4
+RECEIPT_MATCHED | ro.atf.chess.web.stockfish.ChessWebStockfishTransportTest sha256=3c0535f96ebd3c233a115f7b9d6c00ff8f0c1718853fc8202f0d36a6fafd59a5 cases=3
+RECEIPT_MATCHED | ro.atf.chess.release.policy.PagesWorkflowComponentTest sha256=fa4e733657bd741f6be3ae1d78e78ff40ba65fb8bb45b42e7d9d568899f87e6f cases=2
+RECEIPT_MATCHED | ro.atf.chess.release.rag.RagCliEncodingTest sha256=26274d7466cee2468f6e9d5d5a25e923802d758485f28ea8252208b290639863 cases=5
+RECEIPT_MATCHED | ro.atf.chess.release.rag.RagEvidenceReviewTest sha256=20a8737b6b19d4f765f38ef3f68339798a0ed280af69cd3e53c1d5ec44d08a5b cases=7
+RECEIPT_MATCHED | ro.atf.chess.release.rag.RagPlanPreparationTest sha256=0a704d671d93e98ea2842f8421b5d114861e9bce9c4766bb6919ef83c7601755 cases=11
+RECEIPT_MATCHED | ro.atf.chess.release.documentation.PairedMarkdownContentTest sha256=151d8aa2cf20aa4b99e75e6632bcc7d300e3cf5c5e17e68f1074568a2103642d cases=4
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.DocumentationPairGovernanceTest sha256=aba5b55a3f9779f5ebf41d2c15812a53faea2a0d700423e8713d5c8843038a55 cases=3
+RECEIPT_MATCHED | ro.atf.chess.governance.structure.WebTestPackagesGovernanceTest sha256=e2c938240af7619330a10cb6a97375992ba861a0fc9b90ca66687542d83af7ae cases=5
+RECEIPT_MATCHED | ro.atf.chess.release.rag.RagRouteCatalogTest sha256=b562a9d500174d49b9282155af357aba4cb3b1ef383750b0c6815e1630f91558 cases=7
+RECEIPT_MATCHED | ro.atf.chess.locale.UiChromeParityTest sha256=a4b96764d700f28b3c85a6664ac691a9b38bc61a866bc197179769d825b709fb cases=2
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.navigation.NavigationGovernanceTest sha256=dffd547b2dc2f0b2bad4879e9e54e7c19ca991d70f623f09d2b63980eccae5a8 cases=6
+RECEIPT_MATCHED | ro.atf.chess.board.HintArrowTest sha256=57c259d40c73fc5ce6c82c698fa114b8f186a5d2e9697ae5e8600ba1addfefed cases=4
+RECEIPT_MATCHED | ro.atf.chess.board.BoardPanelLayoutTest sha256=de0371a72fafbffb464970e13c15d923733abe75a3aac7140fd42a1ebba4b3c4 cases=4
+RECEIPT_MATCHED | ro.atf.chess.analysis.MatchAnalysisParityTest sha256=94403e8c3809ffb8ed341ae609afa90e26d9fd1f064b2f17fd0c746755ecd7b9 cases=1
+RECEIPT_MATCHED | ro.atf.chess.web.shell.ChessWebBoardSizingTest sha256=e18dd66373d02a78a4d4e0e4b38e2a9c5f2154defdf9116c22d81cbd58bacfbb cases=2
+RECEIPT_MATCHED | ro.atf.chess.engine.coaching.replay.HintReplayPresentationTest sha256=1d33b241814761abac6153dbe3be0925db2f30927560043b7d962dde596114bf cases=3
+RECEIPT_MATCHED | ro.atf.chess.engine.coaching.HintPreviewTest sha256=ecb476e435e79126517c8ba584f6b9e39f9a9adf5150996d4ddf07f863e5a863 cases=6
+RECEIPT_MATCHED | ro.atf.chess.review.layout.GameReviewLayoutTest sha256=7377caec5c62c52fc3fbc128811ab76a2046c734fbf60ee009b06d9406519227 cases=3
+RECEIPT_MATCHED | ro.atf.chess.position.ChessComponentTest sha256=b3357ee129344f354da7c6d66ad703374aff25642f9bdbe1537c8353e703b6f0 cases=7
+RECEIPT_MATCHED | ro.atf.chess.puzzle.QuestCatalogTest sha256=730da470bcdef66eda1d1ffaab37df2e4ecb1cdc253db67c03044f847e9abebe cases=13
+RECEIPT_MATCHED | ro.atf.chess.match.RookEndgameHistoryTest sha256=b70c070a49d0c3407d12537eaabc9d67d9d34ad9155e1631e3fb2ce3e72ef2eb cases=1
+RECEIPT_MATCHED | ro.atf.chess.engine.hard.HardAdaptivePolicyTest sha256=23dd981dacf67c23cb0bb2fbee5c1b01a965de7a012001ade77b5a78b6ea4c0b cases=10
+RECEIPT_MATCHED | ro.atf.chess.opening.book.AiOpeningRegressionTest sha256=dbbfe1e516a67f294ce810bebedcf62e7d448614c86b7cf993138446d9b2d7da cases=13
+RECEIPT_MATCHED | ro.atf.chess.match.MatchSetupTest sha256=a25fdf128f193905af9281dbdca32cfd11e710e9333a82e82df3f8526066b211 cases=6
+RECEIPT_MATCHED | ro.atf.chess.analysis.MatchHintTest sha256=02507d6ffbaf97ff6e448c860b6ff34867bc5ca41ba80aa744d7317579b51db8 cases=7
+RECEIPT_MATCHED | ro.atf.chess.engine.coaching.HintComparisonTest sha256=ea9463618cce0cc4c4ec32e6f56ef3e6459582995cafb962dcc4abe76e45bdb7 cases=7
+RECEIPT_MATCHED | ro.atf.chess.android.evidence.AndroidReceiptTest sha256=5a586782e64b237b01a7212b3e7db7bca6bce3de402703bcf7ba59cf936d0f83 cases=17
+RECEIPT_MATCHED | ro.atf.chess.engine.analysis.TacticalAnalysisTest sha256=a16e6bf952281435dcc9d01c438e8467c65c4e48a4ee5d2df218417f36a208b7 cases=12
+RECEIPT_MATCHED | ro.atf.chess.match.ChessMatchTest sha256=56ea508da49ff8d4968128274ef3d71a79fb425c9666e62f3f27c02e6c623d66 cases=9
+RECEIPT_MATCHED | ro.atf.chess.engine.hard.puzzle.NativeHardMaterialFinishTest sha256=4d5936b5a47fe11d724e77304ca8835f46ae9d515ea2f1879b8c040f999dcb14 cases=16
+RECEIPT_MATCHED | ro.atf.chess.puzzle.study.QuestForcedPayoffTest sha256=a8637fe1eb0f19f44447b6ff04741af7f8ffeee3b4048921ea9749b77b733a3f cases=9
+RECEIPT_MATCHED | ro.atf.chess.puzzle.TacticsCatalogTest sha256=54ba141ddc78418cf5d10e96cc759f8afb009afa5174c26a50c2f43bd0e16716 cases=7
+RECEIPT_MATCHED | ro.atf.chess.puzzle.progress.QuestRewardsTest sha256=01e8719ac26a14986d366efb6a5f78ff18382e9d7ec5d1370408422a85542ba1 cases=3
+RECEIPT_MATCHED | ro.atf.chess.web.shell.MainMenuLayoutTest sha256=b1f5b5637585375c0ff33f282c167a01f90c3bbc513e76cccac05d8c1d37f11f cases=8
+RECEIPT_MATCHED | ro.atf.chess.puzzle.study.Training060PayoffTest sha256=8bb27024fcc3c64121d954afeae0d2c4048cc5d819184d69ed2b481efbfa83c4 cases=8
+RECEIPT_MATCHED | ro.atf.chess.puzzle.study.Training060TablebaseTest sha256=798c4f3e5fcd918c0158330f403eb95093728cc590b8e5583fceeb14e5d3bc1d cases=2
+RECEIPT_MATCHED | ro.atf.chess.engine.coaching.regression.HintCreditRegressionTest sha256=131f61bd96288ad8c6af96560cb56edfb4e68bfb3e90f8f05a6a245b0daadd2f cases=5
+RECEIPT_MATCHED | ro.atf.chess.puzzle.progress.QuestStoreTest sha256=3b89ab0336b704eb8f4a0fc950bc8430dd15d4a65a96af87adeab34065c29833 cases=9
+RECEIPT_MATCHED | ro.atf.chess.review.GameReviewTest sha256=316bfb7cb5a1d2e72707a52087f9f60f57e45f218613761b9b325526c0569310 cases=9
+RECEIPT_MATCHED | ro.atf.chess.review.GameReviewTimelineTest sha256=0e237746d06e80cc726fac756a5ea8a5799e4d850b6d8ad8923fd4023bb9123a cases=12
+RECEIPT_MATCHED | ro.atf.chess.review.layout.GameReviewGraphLayoutTest sha256=21a601f77df18aaca2f4d34467932d229117667b0f002827f9685210d0116295 cases=4
+RECEIPT_MATCHED | ro.atf.chess.governance.ui.GameReviewGovernanceTest sha256=f13ef7b336b7b423b4c5d44cce868895460ec93c15a5683e8ffe3974116c3cfc cases=3
+RECEIPT_MATCHED | ro.atf.chess.match.storage.MatchStoreTest sha256=9bb395cd5b13785cc7bd2895db0b43804c6b688d6798c7e91a23c404fec0f5cd cases=12
+RECEIPT_MATCHED | ro.atf.chess.android.stockfish.StockfishProcessBurstTest sha256=efb77a6aded566ca89b12044f23d4e656ec63c49b4c33de0bb3c98ab72dae918 cases=3
+RECEIPT_MATCHED | ro.atf.chess.engine.stockfish.StockfishCoachingComponentTest sha256=aafac4820bd2079c4dc1801b400ef992fd61d9f6514fa7ec86d2fdb6e65df84b cases=13
+RECEIPT_MATCHED | ro.atf.chess.review.persistence.StockfishReviewPersistenceComponentTest sha256=06162ca33e55d7990ff872c770c5b2cb630d0473db6a327f06d2adec159fe418 cases=13
+RECEIPT_MATCHED | ro.atf.chess.opening.book.OpeningTheoryTest sha256=f6ce1eddae9bb26e0da4326b08cea95e66796ad2733e363abf1a1202a8f56d8b cases=8
+RECEIPT_MATCHED | ro.atf.chess.match.presentation.MatchListEntryTest sha256=e2792932c0a2a3c2efb523c52bcc654b70eccba970755fe71585afd98eb8bda9 cases=2
+RECEIPT_MATCHED | ro.atf.chess.match.storage.MatchStoreRecoveryTest sha256=7d481658c2bc8f8d96e8180837c8356cd796505db7fdbbf48a551d78db78cba1 cases=12
+RECEIPT_MATCHED | ro.atf.chess.match.storage.MatchArchiveTest sha256=b986925624307f9762f9bb08ec961411af97a378e4b203f46e00c012616f42be cases=3
+RECEIPT_MATCHED | ro.atf.chess.match.storage.MatchSlotsTest sha256=7941506fc407c2a80165fa09976b35e38242500197c90a3b65cb3462c719f8e4 cases=4
+RECEIPT_MATCHED | ro.atf.chess.analysis.AnalysisLineTest sha256=a4b9463ed7da15d3913c140aae9748f0abfcd0c81a6f79e800fb2092d3d91a6a cases=7
+RECEIPT_MATCHED | ro.atf.chess.puzzle.QuestHintTest sha256=bb522e972bf119f2975a231972e75ce9eaab8a6de53899fe8679f8af2b7fa4bd cases=4
+RECEIPT_MATCHED | ro.atf.chess.opening.study.OpeningLessonTest sha256=ea0e8afaee7be68814e99d4e2db8edd50aa242be280b69598ab8eff6f1dd3e71 cases=5
+RECEIPT_MATCHED | ro.atf.chess.web.study.ChessWebOpeningStudyTest sha256=5afc3b322e9770286263a5e5c0bd9fb07cb1ce641172eda497949540f01ed866 cases=1
+RECEIPT_MATCHED | ro.atf.chess.web.study.ChessWebAnalysisStudyTest sha256=5aa6d66da77205ba6de3ec9568274aedb71625502b25f4818646364fed25c01a cases=1
+RECEIPT_MATCHED | ro.atf.chess.governance.coverage.MatchStoreCoverageGovernanceTest sha256=5019dfde546c4222b97218ca52f2952805132d2a691d96558884fdd39a6c058a cases=1
+RECEIPT_MATCHED | ro.atf.chess.release.qualification.UiPromotionGateTest sha256=aba74bbc677a1f08f008a6e22856e620e25db9100d4f5b24b0bd7d72b8c226a6 cases=19
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.DocumentationGovernanceTest sha256=1a2a4e9df13e275cd049726b9c1e7cf6c7a8c9b9c91c88b225b0e3dbf38905dc cases=23
+RECEIPT_MATCHED | ro.atf.chess.release.policy.ReleaseGovernanceTest sha256=a7f548139ac3bcf5f78361c65452d7b9818976622c6ad922f5289f61c3c46935 cases=32
+RECEIPT_MATCHED | ro.atf.chess.governance.audit.ExtentGovernanceTest sha256=d52411b5889cf391b833e33be895e3dc8b7764daf351ea8b7e1bc958381afdb4 cases=8
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.diagram.DiagramLegendContractTest sha256=7d414d03534db3129ace55dee1ab40564afab9f3d786edda0721881129853995 cases=8
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.diagram.MarkdownDiagramGovernanceTest sha256=f033670a709401a742b0b0352b865f30ec14ef75d0f6fa84608c34e17149c6d7 cases=4
+RECEIPT_MATCHED | ro.atf.chess.governance.documentation.DocumentationRoutingTest sha256=f7b8e94967f14f16bc9a0144565d7bb32ad427995f1954491363cadd33a0ae0b cases=5
+RECEIPT_MATCHED | ro.atf.chess.governance.source.SourceBoundaryGovernanceTest sha256=7b016c7fb83835f62496556951985ee830db92049f613aae1264e95ef535d35f cases=3
+RECEIPT_MATCHED | ro.atf.chess.governance.feedback.FeedbackLifecycleTest sha256=cfce6ad8499174b6fef112f87fadf61a7404e739ad9b8d8efb12f770f85f334f cases=4
+RECEIPT_MATCHED | ro.atf.chess.governance.source.PlatformLibraryProvenanceTest sha256=7da117d58cb242bd0d5883f48da917e2f15a7751767e938d73c50117923e8673 cases=2
+RECEIPT_MATCHED | ro.atf.chess.release.archives.PublishedReleaseArchiveTest sha256=e867681d7dad2d72448dcb07ee9e8ad5a7d2320ef6de8c217504a3b7582a68bb cases=8
+RECEIPT_MATCHED | ro.atf.chess.release.qualification.ReleaseDossierTest sha256=2eee89a25a2732073f84351555be5262bd666dcc6ffe41c34d7cdbd958cd5814 cases=6
+RECEIPT_MATCHED | ro.atf.chess.release.policy.ReleaseModuleLayoutTest sha256=5eab31d2d05acb7ddd47178adae8bdd689dd9cc388a2afa556b90f8888d854cf cases=7
+RECEIPT_MATCHED | ro.atf.chess.android.evidence.replay.SignedSourceReplayReceiptTest sha256=c60076ab404efd379767059bfd82f73067a57b5cbf1b8697a52fe46ec710ef02 cases=4
+OTHER_GUIDANCE | NOT_OBSERVED

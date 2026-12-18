@@ -23,3 +23,5 @@ artifacts/releases/** -linguist-detectable
 # Preserve original generated verification receipts, including their line endings.
 artifacts/releases/*/reports/** -text -whitespace
 artifacts/releases/*/reports/README.md text whitespace=trailing-space,space-before-tab
+artifacts/archived-releases/*/reports/** -text -whitespace
+artifacts/archived-releases/*/reports/README.md text whitespace=trailing-space,space-before-tab
