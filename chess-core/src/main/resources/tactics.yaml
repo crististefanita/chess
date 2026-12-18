@@ -603,3 +603,8 @@ quests:
     solution: d2h6
     difficulty: 100
     payoff-line: d2h6 b7e4 g3h3 f6h4 h6h4 f7f5 h4d8
+    continuations:
+      - id: rook-deflection
+        from-stage: 3
+        moves: >-
+          h3h4 f7f5 h6h8 g8f7 h8h5 f7g8 h4e4 f5e4 h5e5

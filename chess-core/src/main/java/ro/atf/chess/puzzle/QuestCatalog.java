@@ -184,35 +184,62 @@ public final class QuestCatalog {
             if (acceptsMaterialFinish(stage, move, after)) return List.of();
             int finalStage = playerMoves() - 1;
             var before = positionAt(stage);
-            if (equivalentMaterialFinish(stage, move, before, after)) return List.of();
-            if (stage == 0 || stage < finalStage - 1 || materialChange() <= 0 || move.promotion() != null) return null;
+            var equivalent = equivalentMaterialFinish(stage, move, before, after);
+            if (equivalent != null) return equivalent;
+            if (materialChange() <= 0 || move.promotion() != null) return null;
             boolean capture = MatchMaterial.victim(before, move) != null;
-            if (!capture && (stage != finalStage || !after.isCheck() || after.legalMoves().size() > 2)) return null;
+            if (stage == 0 && finalStage == 0) return null;
             var side = before.turn();
-            int moves = capture && stage == finalStage ? 2 : 1;
-            return QuestPayoffProof.afterMove(after, side, QuestPayoff.balance(solvedPosition(), side), moves);
+            if (capture || stage == finalStage && after.isCheck() && after.legalMoves().size() <= 2) {
+                int moves = capture && stage == finalStage ? 2 : 1;
+                var proof = QuestPayoffProof.afterMove(after, side, QuestPayoff.balance(solvedPosition(), side), moves);
+                if (proof != null) return proof;
+            }
+            if (stage == 0 || stage == finalStage || !capture && !addressesMaterialThreat(before, move, after)) return null;
+            Integer floor = materialFloor(solvedPosition(), side);
+            if (floor == null || floor <= QuestPayoff.balance(position, side) || QuestPayoff.balance(after, side) < floor) return null;
+            return QuestPayoffProof.afterEarlyFinish(after, side, floor);
         }
 
-        private boolean equivalentMaterialFinish(int stage, Move move, ChessPosition before, ChessPosition after) {
+        private static boolean addressesMaterialThreat(ChessPosition before, Move move, ChessPosition after) {
+            if (before.isCheck()) return true;
+            var mover = before.pieceAt(move.from());
+            if (mover.kind() == Kind.KING || mover.kind() == Kind.PAWN) return false;
+            for (int square = 0; square < 64; square++) {
+                var enemy = before.pieceAt(square);
+                if (enemy == null || enemy.side() == mover.side()) continue;
+                if (before.attacksFrom(square, move.from())) return true;
+                if (enemy.kind() != Kind.KING && after.attacksFrom(move.to(), square)
+                        && !before.attacksFrom(move.from(), square)) return true;
+            }
+            return false;
+        }
+
+        private List<Move> equivalentMaterialFinish(int stage, Move move, ChessPosition before, ChessPosition after) {
             int finalStage = playerMoves() - 1;
             var reference = finishingMove();
-            boolean earlyCapture = stage == finalStage - 1 && move.equals(reference);
+            boolean earlyCapture = stage < finalStage && move.equals(reference) && move.promotion() == null;
             boolean exchangedPromotion = stage == finalStage && move.promotion() != null && reference.promotion() != null
                     && move.from() == reference.from() && move.to() == reference.to();
-            if (!earlyCapture && !exchangedPromotion) return false;
+            boolean quietFinish = stage == finalStage && finalStage > 0 && move.promotion() == null && reference.promotion() == null
+                    && MatchMaterial.victim(before, move) == null && MatchMaterial.victim(before, reference) == null;
+            if (!earlyCapture && !exchangedPromotion && !quietFinish) return null;
 
             var side = before.turn();
             var referenceBefore = positionAt(finalStage);
             if (earlyCapture) {
                 var victim = MatchMaterial.victim(before, move);
-                if (victim == null || !victim.equals(MatchMaterial.victim(referenceBefore, reference))) return false;
+                if (victim == null || !victim.equals(MatchMaterial.victim(referenceBefore, reference))) return null;
             }
             var referenceAfter = referenceBefore.play(reference);
             Integer expectedFloor = materialFloor(referenceAfter, side);
             Integer alternateFloor = materialFloor(after, side);
-            if (expectedFloor == null || alternateFloor == null || expectedFloor <= QuestPayoff.balance(position, side)
-                    || alternateFloor < expectedFloor) return false;
-            if (earlyCapture) return true;
+            if (expectedFloor == null || alternateFloor == null || expectedFloor <= QuestPayoff.balance(position, side)) return null;
+            if (earlyCapture && alternateFloor < expectedFloor && QuestPayoff.balance(after, side) >= expectedFloor) {
+                return QuestPayoffProof.afterMove(after, side, expectedFloor, 2);
+            }
+            if (alternateFloor < expectedFloor) return null;
+            if (earlyCapture || quietFinish) return List.of();
 
             // The alternate promotion must leave the same position after each critical recapture.
             boolean exchanged = false;
@@ -221,10 +248,10 @@ public final class QuestCatalog {
                 var defended = after.playGenerated(reply);
                 if (QuestPayoff.balance(defended, side) > alternateFloor) continue;
                 if (reply.to() != move.to() || !referenceReplies.contains(reply)
-                        || !referenceAfter.playGenerated(reply).sameForRepetition(defended)) return false;
+                        || !referenceAfter.playGenerated(reply).sameForRepetition(defended)) return null;
                 exchanged = true;
             }
-            return exchanged;
+            return exchanged ? List.of() : null;
         }
 
         private static Integer materialFloor(ChessPosition board, ChessPosition.Side side) {

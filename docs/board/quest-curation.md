@@ -74,10 +74,10 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 
 ```mermaid
 flowchart LR
-    accTitle: Equivalent finish in Tactical Training
-    accDescr: The exercise saves an alternate finish when all legal replies preserve the required material gain.
+    accTitle: Equivalent finish in a material puzzle
+    accDescr: The exercise saves an alternate finish when the player can secure the required gain against every legal reply.
     Play["Alternate finish"] -->|Check| Replies["All legal replies"]
-    Replies -->|Compare| Gain{"Same material gain?"}
+    Replies -->|Compare| Gain{"Reference gain secured?"}
     Gain -->|Proved| Saved["Save the played move"]
     Gain -->|Unproved| Open["Keep exercise open"]
 ```
@@ -85,7 +85,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — alternate finishes</strong></summary>
 
-- **Early capture.** Taking the same piece one turn earlier must preserve the guaranteed material gain.
+- **Early tactical finish.** A capture, escape from check or move that addresses a material threat can finish earlier. The player must be able to secure the reference gain against every reply. The explanation can replay a short recovery.
+- **Quiet finish.** A move without a capture can finish a multi-move puzzle when every reply leaves at least the gain guaranteed by the reference finish.
 - **Alternate promotion.** The decisive recapture must reach the reference position.
 
 </details>

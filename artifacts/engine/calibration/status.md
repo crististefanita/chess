@@ -5,6 +5,8 @@
 | Question | Status | Evidence |
 |---|---|---|
 | How far does native Hard get in Training? | 114 of 114 exercises | [Completed Training run](training-060-continuation.md) · [Earlier calibration and paired Elo](hard-training-conversion.md) |
+| How far does the native Hard candidate get in Tactics and Intermezzo? | 100 of 100 in Tactics and 24 of 24 in Intermezzo | [Three-chapter replay and paired Elo](hard-material-chapters.md) |
+| Can Hard finish the game after the queen capture in `tactic-097`? | Checkmate against Stockfish Lite at 250,000 and 500,000 nodes per reply | [Native conversion replay](hard-material-chapters.md#native-conversion-after-the-queen-capture) |
 | Can each published mate be forced against every legal reply? | Verified with Native Hard | [Native mate defenses](#native-mate-defenses) |
 | How far do the profiles get through the published solutions? | Full catalogs measured and replayed | [Four-profile collection](#four-profile-collection) · [Native Hard rerun](#native-hard-rerun) |
 | What relative Elo does the retained league support? | Two finite estimates and two saturated scores | [Four-profile collection](#four-profile-collection) |

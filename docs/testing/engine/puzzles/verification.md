@@ -45,7 +45,8 @@ flowchart LR
 |---|---|
 | [Catalog and solution](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java) | Unique key, legal payoff, stable IDs and replies after the published line. |
 | [Payoff and saved attempts](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java) | Intermediate stages, alternative endings and restored progress. |
-| [Verified continuation](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java) | Hard enters a reviewed route from the shared position and reaches the material payoff through the catalog replies. |
+| [Native Hard decision and conversion](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java) | Compare alternatives within the node budget. Replay the endgame against multiple defenses and verify checkmate. |
+| [Equivalent finish](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java) | Prove the material against every legal defense and restore the move actually played. |
 | [Awards](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java) | Streak, cap, duplicate-award prevention and separate totals. |
 | [Explanation studies](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java) | Key, legal defense, locale and material. Hard receives the board and level before the authored answer is used for comparison. |
 
