@@ -1807,7 +1807,7 @@ public final class TacticalAnalysis {
         var position = root.position();
         var best = ordinary.result().best();
         if (available < 20_000 || position.isCheck() || history.size() < 4 || ordinary.pawnProof() != null || best.size() != 1) return ordinary;
-        var incumbent = best.getFirst();
+        var incumbent = best.get(0);
         if (incumbent.ending() != Ending.HORIZON || position.pieceAt(incumbent.move().from()).kind() != Kind.QUEEN) return ordinary;
         var after = position.playGenerated(incumbent.move());
         if (!after.isCheckedFrom(incumbent.move().to()) || history.stream().noneMatch(after::sameForRepetition)) return ordinary;
@@ -2041,7 +2041,7 @@ public final class TacticalAnalysis {
         var position = root.position();
         var best = ordinary.result().best();
         if (available < 75_000 || position.isCheck() || ordinary.pawnProof() != null || best.size() != 1) return ordinary;
-        var leader = best.getFirst();
+        var leader = best.get(0);
         var incumbent = leader.move();
         if (leader.ending() != Ending.HORIZON || position.pieceAt(incumbent.from()).kind() != Kind.QUEEN) return ordinary;
         var victim = MatchMaterial.victim(position, incumbent);
@@ -2071,7 +2071,7 @@ public final class TacticalAnalysis {
         var position = root.position();
         var best = ordinary.result().best();
         if (position.isCheck() || ordinary.pawnProof() != null || best.isEmpty()) return ordinary;
-        var leader = best.getFirst();
+        var leader = best.get(0);
         if (leader.ending() != Ending.HORIZON) return ordinary;
         if (best.size() > 1) {
             int score = ordinary.rawLine(leader).score();
