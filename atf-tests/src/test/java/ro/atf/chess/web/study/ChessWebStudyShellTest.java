@@ -71,6 +71,7 @@ class ChessWebStudyShellTest {
                 "study review retains the selected ply and leaves the ordinary review independent",
                 "study continuation preserves orientation and a full game ledger"));
         verify(check, "web/tests/study/lessons/study-quests-worker.test.mjs", List.of("--test", "--test-reporter=tap"), List.of(), "ok ", List.of(
+                "Training restores the alternate king escape and displays its proved material gain",
                 "Material progress from the published Web package retains solved boards and the pending exercise",
                 "Built Web engine accepts APK puzzle stages, restores a pending defense and awards a solution once",
                 "Built Web engine opens all material chapters with the authored replay and no solved credit",
