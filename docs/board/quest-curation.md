@@ -77,7 +77,7 @@ flowchart LR
     accTitle: Final echivalent într-o problemă de câștig de material
     accDescr: Exercițiul salvează finalul alternativ când jucătorul poate obține câștigul cerut contra oricărei replici legale.
     Play["Final alternativ"] -->|Verifică| Replies["Toate replicile legale"]
-    Replies -->|Compară| Gain{"Câștig de referință asigurat?"}
+    Replies -->|Compară| Gain{"Câștig asigurat?"}
     Gain -->|Demonstrat| Saved["Salvează mutarea"]
     Gain -->|Nedemonstrat| Open["Exercițiu deschis"]
 ```
