@@ -37,3 +37,4 @@
 | [Authenticated download verification](distribution-verification.json) |
 | [Archive inventory and fingerprints](receipt-archives.json) |
 | [Original Stockfish results](web/stockfish-receipts.zip) |
+| [Published README downloads](publication/readme-routes.json) |
