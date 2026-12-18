@@ -49,6 +49,8 @@ Enable external AI probes for the affected contract and record their inputs. For
 
 Start from the published version on `origin/main`. Prepare the candidate in a clean external checkout and use a separate work directory, such as a subdirectory of `$env:TEMP`. Use the synchronization checkout for the final delivery step.
 
+The [APK proof workflow](../../.github/workflows/chess-apk-proof.yml) runs the JVM suite and the APK-bound RAG review for the selected producer. Supply the same qualification ID used by the signed Android probes.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR

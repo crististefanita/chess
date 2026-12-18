@@ -9,7 +9,7 @@ Native Basic, Advanced and Hard use the built-in search. Stockfish Lite provides
 
 ## Game
 
-- [Download Chess Lab 0.18.4 APK](https://github.com/crististefanita/chess/releases/download/v0.18.4/ChessLab-0.18.4.apk)
+- [Download Chess Lab 0.18.5 APK](https://github.com/crististefanita/chess/releases/download/v0.18.5/ChessLab-0.18.5.apk)
 - [Play in browser](https://crististefanita.github.io/chess/)
 
 ## At a glance
@@ -210,7 +210,7 @@ flowchart LR
 
 ## Published Release
 
-- [Chess Lab 0.18.4 · release notes](https://github.com/crististefanita/chess/releases/tag/v0.18.4)
+- [Chess Lab 0.18.5 · release notes](https://github.com/crististefanita/chess/releases/tag/v0.18.5)
 
 ## Entry Points
 

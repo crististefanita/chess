@@ -13,4 +13,4 @@
 
 [Opening references and opponent moves](../../../docs/board/analysis-sources.md)
 
-[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.3](../0.18.3/README.md)
+[Qualification and delivery evidence](reports/README.md) · [Comparison edition 0.18.3](../../archived-releases/0.18.3/README.md)

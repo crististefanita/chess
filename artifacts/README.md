@@ -9,3 +9,5 @@ The [shared report storage check](../.github/workflows/report-artifacts.yml) ver
 - [Published editions](releases/README.md) keep the catalog and versioned qualification dossiers.
 - [Reporting library evidence](reporting-j34/README.md) keeps the consumer acceptance record.
 - The local verified delivery uses `artifacts/published`. Its inventory and APK belong to the synchronization checkout.
+
+- [Archived edition 0.18.3](archived-releases/0.18.3/README.md)

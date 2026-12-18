@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "85c91ff3f008764696011103c5b32762b60b6816",
+  "runId": "3f175be239ab436a9bfa3b0d4d81116f",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "scope": "components",
+      "id": 17219596713,
+      "sha256": "10b36f185dbd5cf7c38f2cd7ce68b194f6b7f3b0c6518bcaa1321fd6da33de76",
+      "size": 2246597,
+      "githubRunId": 50279827616,
+      "githubRunUrl": "https://github.com/crististefanita/chess/actions/runs/50279827616",
+      "workflowCommit": "85c91ff3f008764696011103c5b32762b60b6816",
+      "jobId": 155082998514
+    },
+    {
+      "scope": "rag",
+      "id": 17219014872,
+      "sha256": "5873687c826b4efe4c928b4214cb9a1cc9d116adff2a42d4d0cbe0a619fc16e5",
+      "size": 1662679,
+      "githubRunId": 50279827616,
+      "githubRunUrl": "https://github.com/crististefanita/chess/actions/runs/50279827616",
+      "workflowCommit": "85c91ff3f008764696011103c5b32762b60b6816",
+      "jobId": 155082998754
+    }
+  ]
+}
