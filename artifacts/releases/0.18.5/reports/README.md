@@ -37,3 +37,4 @@
 | [Verificarea descărcării autentificate](distribution-verification.json) |
 | [Inventarul și amprentele arhivelor](receipt-archives.json) |
 | [Rezultatele Stockfish originale](web/stockfish-receipts.zip) |
+| [Descărcări din README-urile publicate](publication/readme-routes.json) |
