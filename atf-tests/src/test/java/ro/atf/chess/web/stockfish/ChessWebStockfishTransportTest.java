@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -48,6 +49,7 @@ class ChessWebStockfishTransportTest {
     }
 
     @Test
+    @Tag("external-receipt")
     @EnabledIfSystemProperty(named = "chess.stockfish.bundle", matches = ".+")
     void compiledPortsRunTheRealShippedEngine(Checks c) throws Exception {
         String run = UUID.randomUUID().toString(); Path log = output.resolve("compiled-stockfish.tap");

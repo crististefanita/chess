@@ -1675,7 +1675,7 @@ public final class TacticalAnalysis {
         }
         var leverDefence = BishopCornerDefence.preventCornerExchange(position, moves, incumbent);
         if (leverDefence == null) return ordinary;
-        var alternatives = leaders.stream().map(Variation::move).toList();
+        var alternatives = leaders.stream().map(Variation::move).collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
         if (alternatives.size() > 1) {
             for (Move alternative : alternatives.subList(1, alternatives.size())) {
                 if (!leverDefence.equals(BishopCornerDefence.preventCornerExchange(position, moves, alternative))) return ordinary;
@@ -2075,7 +2075,7 @@ public final class TacticalAnalysis {
         if (leader.ending() != Ending.HORIZON) return ordinary;
         if (best.size() > 1) {
             int score = ordinary.rawLine(leader).score();
-            var tied = best.stream().filter(line -> ordinary.rawLine(line).score() == score).map(Variation::move).toList();
+            var tied = best.stream().filter(line -> ordinary.rawLine(line).score() == score).map(Variation::move).collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
             var blocker = QueenConversionChecks.retainsPawnBlock(position, tied);
             if (blocker == null || root.repetitionOffers().contains(blocker)) return ordinary;
             var defend = best.stream().filter(line -> line.move().equals(blocker)).findFirst().orElseThrow();
@@ -2639,7 +2639,7 @@ public final class TacticalAnalysis {
         var verification = frontierVerification(ordinary, available, cacheLimit, tacticalPlies);
         int balance = material(root.position());
         try {
-            for (Move candidate : candidates.stream().limit(2).toList()) {
+            for (Move candidate : candidates.subList(0, Math.min(2, candidates.size()))) {
                 int halfPawn = POLICY.values[Kind.PAWN.ordinal()] / 2;
                 // A position that has swung from near equality warrants a full look at the contender.
                 int alpha = incumbent.score() < 0 && incumbent.score() >= -halfPawn ? -LIMIT : -1;
@@ -2676,7 +2676,7 @@ public final class TacticalAnalysis {
                     var position = root.position().playGenerated(move);
                     // The existing tactical frontier verifies checks with a single legal evasion.
                     return position.isCheck() && position.legalMoves().size() == 2;
-                }).toList();
+                }).collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
     }
 
     private static Variation verifyQuietKing(RootSearch root, Variation incumbent, Variation alternative,
@@ -3030,8 +3030,9 @@ public final class TacticalAnalysis {
         try {
             var scout = deepen(root, candidates, MatchAiPolicy.BASE_PLIES + 1, verification, pawn, Map.of());
             Move reserve = null;
-            Move quietLeader = scout.ranked().get(0).move();
-            for (var option : scout.ranked().stream().limit(4).toList()) {
+            var ranked = scout.ranked();
+            Move quietLeader = ranked.get(0).move();
+            for (var option : ranked.subList(0, Math.min(4, ranked.size()))) {
                 var test = root.lineWindow(option.move(), depth - 1, -1, 0, verification, balance);
                 if (test.score() < 0) {
                     // A marginal fail-low can nominate the shallow leader. The deeper comparison supplies the proof.

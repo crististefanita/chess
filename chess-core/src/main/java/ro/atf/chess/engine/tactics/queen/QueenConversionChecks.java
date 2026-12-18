@@ -1,7 +1,9 @@
 package ro.atf.chess.engine.tactics.queen;
 
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 import ro.atf.chess.engine.tactics.pawn.PawnRace;
 import ro.atf.chess.position.ChessPosition;
 import ro.atf.chess.position.ChessPosition.Kind;
@@ -236,7 +238,7 @@ public final class QueenConversionChecks {
                     if (canCapture(after, move.to())) return false;
                     if (move.to() == incumbent.to()) return after.attacksFrom(move.to(), pawn);
                     return after.isCheckedFrom(move.to()) && !canCapture(after, pawn);
-                }).toList();
+                }).collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
     }
 
 
@@ -564,6 +566,6 @@ public final class QueenConversionChecks {
         int king = position.kingSquare(side);
         return moves.stream().filter(move -> move.from() == king)
                 .sorted(Comparator.comparingInt(move -> QueenCounterplay.distance(move.to(), incumbent.from())))
-                .toList();
+                .collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
     }
 }
