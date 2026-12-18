@@ -110,6 +110,7 @@ try {
         throw 'Some selected RAG receipts were not verified.'
     }
     Write-Output "APK RAG proof: $($state.status)"
+    exit 0
 } finally {
     Pop-Location
 }

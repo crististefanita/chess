@@ -15,6 +15,11 @@ on:
         description: Full reviewed ancestor SHA
         required: true
         type: string
+      proof_lane:
+        description: Evidence lane to run
+        type: choice
+        default: both
+        options: [both, components, rag]
 
 permissions:
   contents: read
@@ -27,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        evidence: [components, rag]
+        evidence: ${{ fromJSON(inputs.proof_lane == 'rag' && '["rag"]' || inputs.proof_lane == 'components' && '["components"]' || '["components","rag"]') }}
     steps:
       - name: Check out publication tools
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
