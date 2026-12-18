@@ -1833,7 +1833,7 @@ public final class BoardSanity extends Instrumentation {
             // Accessibility focus/speech acceptance belongs to its separate TalkBack probe.
             tap(activity.findViewById(R.id.match_actions));
             clickMenuItem(activity.getString(R.string.match_game_review));
-        } else clickReviewIcon(R.id.match_status);
+        } else tap(activity.findViewById(R.id.match_status));
         if (reviewNode(R.id.game_review_board, 4500) == null) throw new AssertionError("The archived review did not open");
         return activity;
     }
