@@ -45,7 +45,8 @@ flowchart LR
 |---|---|
 | [Catalog și soluție](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/TacticsCatalogTest.java) | Mutare-cheie unică, câștig material legal, ID-uri stabile și replici după linia publicată. |
 | [Câștig și încercări salvate](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/QuestPayoffTest.java) | Etape intermediare, finaluri alternative și progres restaurat. |
-| [Continuare verificată](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java) | Hard alege un traseu verificat din poziția comună și obține câștigul de material contra replicilor din catalog. |
+| [Decizia și conversia Hard nativ](../../../../atf-tests/src/test/java/ro/atf/chess/engine/hard/puzzle/NativeHardMaterialFinishTest.java) | Compară alternativele în bugetul de noduri. Reia finalul împotriva mai multor apărări și verifică matul. |
+| [Final echivalent](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestForcedPayoffTest.java) | Verifică materialul câștigat contra oricărei apărări legale și restaurează mutarea jucată. |
 | [Recompense](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/progress/QuestRewardsTest.java) | Serie, plafon, acordarea punctelor o singură dată și totaluri distincte. |
 | [Studii de explicații](../../../../atf-tests/src/test/java/ro/atf/chess/puzzle/study/QuestDefenseStudyTest.java) | Mutare-cheie, apărare legală, limbă și material. Hard primește poziția și nivelul înaintea comparației cu soluția publicată. |
 

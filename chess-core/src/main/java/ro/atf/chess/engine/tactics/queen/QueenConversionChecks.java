@@ -12,6 +12,163 @@ import ro.atf.chess.position.ChessPosition.Side;
 public final class QueenConversionChecks {
     private QueenConversionChecks() { }
 
+    /** In queen and rook against two rooks, retain control of the pawn before giving it a free advance. */
+    public static Move retainsPawnBlock(ChessPosition position, List<Move> tied) {
+        int queen = queenAndRookAgainstTwoRooks(position);
+        if (queen < 0) return null;
+
+        int runner = -1;
+        for (Move move : tied) {
+            if (position.pieceAt(move.from()).kind() != Kind.PAWN || position.pieceAt(move.to()) != null) continue;
+            var moved = position.playGenerated(move);
+            for (Move reply : moved.legalMoves()) {
+                if (moved.pieceAt(reply.from()).kind() != Kind.PAWN || moved.pieceAt(reply.to()) != null
+                        || !position.attacksFrom(move.from(), reply.to()) || PawnRace.isPassedPawn(position, reply.from())
+                        || !PawnRace.isPassedPawn(moved.playGenerated(reply), reply.to())) continue;
+                if (runner >= 0 && runner != reply.from()) return null;
+                runner = reply.from();
+            }
+        }
+        if (runner < 0) return null;
+
+        Move candidate = null;
+        for (Move move : tied) {
+            if (move.from() != queen || position.pieceAt(move.to()) != null
+                    || !position.playGenerated(move).attacksFrom(move.to(), runner)) continue;
+            if (candidate != null) return null;
+            candidate = move;
+        }
+        return candidate;
+    }
+
+    /** In this material balance an open file beside the king gives the two rooks counterplay. */
+    public static Move pressuresPasserNearKing(ChessPosition position, List<Move> moves, Move incumbent) {
+        int queen = queenAndRookAgainstTwoRooks(position);
+        if (queen < 0 || incumbent.from() != queen || position.pieceAt(incumbent.to()) != null) return null;
+        var after = position.playGenerated(incumbent);
+        if (after.isCheck()) return null;
+        Side us = position.turn();
+        int kingFile = position.kingSquare(us) % 8;
+        int forward = us == Side.WHITE ? -8 : 8;
+        int passer = -1;
+        for (int square = 16; square < 48; square++) {
+            var piece = position.pieceAt(square);
+            int rank = us == Side.WHITE ? 7 - square / 8 : square / 8;
+            if (rank < 4 || piece == null || piece.side() == us || piece.kind() != Kind.PAWN
+                    || Math.abs(square % 8 - kingFile) > 1 || position.pieceAt(square + forward) != null
+                    || !PawnRace.isPassedPawn(position, square) || position.attacksFrom(queen, square)
+                    || after.attacksFrom(incumbent.to(), square)) continue;
+            if (passer >= 0) return null;
+            passer = square;
+        }
+        if (passer < 0) return null;
+
+        Move candidate = null;
+        for (Move move : moves) {
+            if (move.from() != queen || position.pieceAt(move.to()) != null
+                    || QueenCounterplay.distance(move.to(), passer) != 1) continue;
+            var pressure = position.playGenerated(move);
+            if (pressure.isCheck() || !pressure.attacksFrom(move.to(), passer) || canCapture(pressure, move.to())) continue;
+            if (candidate != null) return null;
+            candidate = move;
+        }
+        return candidate;
+    }
+
+    private static int queenAndRookAgainstTwoRooks(ChessPosition position) {
+        Side side = position.turn();
+        int ownRooks = 0;
+        int enemyRooks = 0;
+        int queen = -1;
+        for (int square = 0; square < 64; square++) {
+            var piece = position.pieceAt(square);
+            if (piece == null || piece.kind() == Kind.KING || piece.kind() == Kind.PAWN) continue;
+            if (piece.kind() == Kind.ROOK && piece.side() == side) ownRooks++;
+            else if (piece.kind() == Kind.ROOK) enemyRooks++;
+            else if (piece.kind() == Kind.QUEEN && piece.side() == side && queen < 0) queen = square;
+            else return -1;
+        }
+        return ownRooks == 1 && enemyRooks == 2 ? queen : -1;
+    }
+
+    /** A rook backed by its king can contest the rank before the opposing rooks double. */
+    public static Move contestsRookEntry(ChessPosition position, List<Move> moves, Move incumbent) {
+        if (position.pieceAt(incumbent.from()).kind() != Kind.QUEEN || position.pieceAt(incumbent.to()) != null
+                || position.playGenerated(incumbent).isCheck()) return null;
+        Side side = position.turn();
+        int king = position.kingSquare(side);
+        int backRank = side == Side.WHITE ? 0 : 7;
+        int forward = side == Side.WHITE ? 8 : -8;
+        if (king / 8 != backRank) return null;
+        int entryRank = (king + forward) / 8;
+        int lead = -1;
+        int rear = -1;
+        int ownRook = -1;
+        for (int square = 0; square < 64; square++) {
+            var piece = position.pieceAt(square);
+            if (piece == null || piece.kind() == Kind.KING || piece.kind() == Kind.PAWN || square == incumbent.from()) continue;
+            if (piece.kind() != Kind.ROOK) return null;
+            if (piece.side() == side && ownRook < 0 && square / 8 == backRank) ownRook = square;
+            else if (piece.side() != side && lead < 0 && square / 8 == entryRank) lead = square;
+            else if (piece.side() != side && rear < 0 && square / 8 == entryRank + Integer.signum(forward)) rear = square;
+            else return null;
+        }
+        if (ownRook < 0 || lead < 0 || rear < 0 || position.attacksFrom(rear, lead)) return null;
+        int entry = rear - forward;
+        if (position.pieceAt(entry) != null || !position.attacksFrom(rear, entry)) return null;
+
+        Move candidate = null;
+        for (Move move : moves) {
+            if (move.from() != ownRook || move.to() / 8 != entryRank || position.pieceAt(move.to()) != null
+                    || !position.attacksFrom(king, move.to())) continue;
+            var contested = position.playGenerated(move);
+            if (!contested.attacksFrom(move.to(), lead) || !contested.attacksFrom(move.to(), entry)) continue;
+            if (candidate != null) return null;
+            candidate = move;
+        }
+        return candidate;
+    }
+
+    /** A queen promotion can liquidate the last rook even when it is offered as a sacrifice. */
+    public static Move guardedPromotionAgainstRook(ChessPosition position, List<Move> moves, Move incumbent) {
+        if (position.pieceAt(incumbent.from()).kind() != Kind.QUEEN || position.pieceAt(incumbent.to()) != null) return null;
+        int rook = -1;
+        for (int square = 0; square < 64; square++) {
+            var piece = position.pieceAt(square);
+            if (piece == null || piece.kind() == Kind.KING || piece.kind() == Kind.PAWN || square == incumbent.from()) continue;
+            if (piece.side() == position.turn() || piece.kind() != Kind.ROOK || rook >= 0) return null;
+            rook = square;
+        }
+        if (rook < 0) return null;
+
+        Move candidate = null;
+        for (Move move : moves) {
+            if (move.promotion() != Kind.QUEEN || position.pieceAt(move.to()) != null
+                    || !position.attacksFrom(rook, move.to()) || !securesPromotion(position, move, incumbent.from(), rook)) continue;
+            if (candidate != null) return null;
+            candidate = move;
+        }
+        return candidate;
+    }
+
+    private static boolean securesPromotion(ChessPosition position, Move move, int queen, int rook) {
+        var promoted = position.playGenerated(move);
+        boolean exchange = false;
+        for (Move reply : promoted.legalMoves()) {
+            if (reply.to() == queen || reply.promotion() != null) return false;
+            var next = promoted.playGenerated(reply);
+            if (!next.hasLegalMove()) return false;
+            if (reply.to() != move.to()) continue;
+            if (reply.from() != rook) return false;
+            var recapture = new Move(queen, move.to(), null);
+            if (!next.legalCapturesAndPromotions().contains(recapture)) return false;
+            var exchanged = next.playGenerated(recapture);
+            if (canCapture(exchanged, move.to()) || exchanged.outcome() == ChessPosition.Outcome.STALEMATE) return false;
+            exchange = true;
+        }
+        return exchange;
+    }
+
     public static Move checksWithKingSupport(ChessPosition position, List<Move> moves, Move incumbent) {
         Side side = position.turn();
         int king = position.kingSquare(side);

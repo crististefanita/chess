@@ -232,7 +232,8 @@ public final class TacticalAnalysis {
         var ordinary = matchSearch(root, searchPolicy, gap, 0, hard && repertoire == null,
                 hard && repertoire == null, base, adaptive,repetitionHistory,quietPlies);
         if (adaptive == null || gap != 0) return ordinary;
-        var evasion = verifyQueenCheckEvasion(root, moves, ordinary, searchPolicy, adaptive.maxNodes());
+        var pressure = verifyCounterPressure(root, moves, ordinary, searchPolicy, adaptive.maxNodes());
+        var evasion = verifyQueenCheckEvasion(root, moves, pressure, searchPolicy, adaptive.maxNodes());
         var checked = verifyMaintainedQueenThreat(root, moves, evasion, searchPolicy);
         var verified = verifyQueenConversionCheck(root, moves, checked, searchPolicy);
         var progressed = verifyProtectedPawnProgress(root, moves, verified, searchPolicy, repetitionHistory);
@@ -246,7 +247,10 @@ public final class TacticalAnalysis {
         var guarded = verifyQuietPromotionGuard(root, moves, blockade, searchPolicy, repetitionHistory);
         var blockaded = verifyBishopPawnEnding(root, moves, guarded, searchPolicy, repetitionHistory);
         var unpinned = verifyPinnedKnightKingEscape(root, moves, blockaded, searchPolicy, repetitionHistory);
-        return verifyKnightRetreatAheadOfQueenExchange(root, moves, unpinned, searchPolicy, repetitionHistory);
+        var retreated = verifyKnightRetreatAheadOfQueenExchange(root, moves, unpinned, searchPolicy, repetitionHistory);
+        var deflection = verifyDeflectionBeforeRepeatingCheck(root, moves, retreated, searchPolicy, repetitionHistory);
+        var invasion = verifySupportedRookInvasion(root, moves, deflection, searchPolicy);
+        return verifyQueenRookConversion(root, moves, invasion, searchPolicy, repetitionHistory);
     }
 
     private static boolean bareKingMateEndgame(ChessPosition position) {
@@ -834,6 +838,10 @@ public final class TacticalAnalysis {
                         }
                     }
                     if (prioritizeChecks && adaptive != null && gap == 0 && depth == MatchAiPolicy.BASE_PLIES + 3) {
+                        var attack = verifyQuietRookAttack(root, moves, best.ranked().get(0), completed, budget, transpositionLimit);
+                        if (attack != null) {
+                            return new SearchReport(new Result(List.of(attack)), completed, policy.extraNodes() - budget.remaining);
+                        }
                         var support = verifyPinnedKnightRookShelter(root, moves, best.ranked().get(0), depth,
                                 budget, transpositionLimit, history);
                         if (support != null) {
@@ -1793,6 +1801,53 @@ public final class TacticalAnalysis {
         return false;
     }
 
+    private static SearchReport verifyDeflectionBeforeRepeatingCheck(RootSearch root, List<Move> moves, SearchReport ordinary,
+                                                                      MatchAiPolicy.Search policy, List<ChessPosition> history) {
+        int available = Math.min(35_000, policy.extraNodes() - ordinary.extraNodes());
+        var position = root.position();
+        var best = ordinary.result().best();
+        if (available < 20_000 || position.isCheck() || history.size() < 4 || ordinary.pawnProof() != null || best.size() != 1) return ordinary;
+        var incumbent = best.getFirst();
+        if (incumbent.ending() != Ending.HORIZON || position.pieceAt(incumbent.move().from()).kind() != Kind.QUEEN) return ordinary;
+        var after = position.playGenerated(incumbent.move());
+        if (!after.isCheckedFrom(incumbent.move().to()) || history.stream().noneMatch(after::sameForRepetition)) return ordinary;
+
+        Move candidate = null;
+        for (Move move : moves) {
+            if (position.pieceAt(move.from()).kind() != Kind.ROOK || MatchMaterial.victim(position, move) == null
+                    || root.repetitionOffers().contains(move)) continue;
+            var capture = position.playGenerated(move);
+            if (capture.isCheck() || !deflectsPawnFromQueen(capture, move.to(), incumbent.move().from())) continue;
+            if (candidate != null) return ordinary;
+            candidate = move;
+        }
+        if (candidate == null) return ordinary;
+
+        int depth = MatchAiPolicy.BASE_PLIES + 2;
+        int pawn = POLICY.values[Kind.PAWN.ordinal()];
+        var ordering = new SearchBudget(available, 0);
+        ordering.checkOrderBonus = MatchAiPolicy.CURRENT.hardOrdering.checkBonus();
+        var proof = tacticalVerification(ordering, available, MatchAiPolicy.CURRENT.hardTranspositions.entryLimit(available), 2);
+        var verified = compareTacticalPressure(root, incumbent.move(), candidate, depth, pawn, pawn / 2, proof);
+        int spent = ordinary.extraNodes() + available - proof.remaining;
+        return verified == null
+                ? new SearchReport(ordinary.result(), ordinary.depth(), spent, ordinary.horizonLeaders(), ordinary.scoreCredits(),
+                        ordinary.excludedRoots(), ordinary.nonEquivalentRoots(), null)
+                : new SearchReport(new Result(List.of(verified)), depth, spent);
+    }
+
+    private static boolean deflectsPawnFromQueen(ChessPosition capture, int target, int queen) {
+        for (Move reply : capture.legalCapturesAndPromotions()) {
+            if (reply.to() != target || capture.pieceAt(reply.from()).kind() != Kind.PAWN) continue;
+            var deflected = capture.playGenerated(reply);
+            for (Move next : deflected.legalCapturesAndPromotions()) {
+                var victim = MatchMaterial.victim(deflected, next);
+                if (next.from() == queen && victim != null && victim.kind() == Kind.QUEEN && !capture.attacksFrom(queen, next.to())) return true;
+            }
+        }
+        return false;
+    }
+
     private static SearchReport verifyQueenInterposition(RootSearch root, List<Move> moves, SearchReport ordinary,
                                                         MatchAiPolicy.Search policy, List<ChessPosition> history) {
         int remaining = policy.extraNodes() - ordinary.extraNodes();
@@ -1933,6 +1988,146 @@ public final class TacticalAnalysis {
         }
         return new SearchReport(ordinary.result(), ordinary.depth(), ordinary.extraNodes() + available - proof.remaining,
                 ordinary.horizonLeaders(), ordinary.scoreCredits(), ordinary.excludedRoots(), ordinary.nonEquivalentRoots(), ordinary.pawnProof());
+    }
+
+    private static SearchReport verifyCounterPressure(RootSearch root, List<Move> moves, SearchReport ordinary,
+                                                       MatchAiPolicy.Search policy, int cap) {
+        int available = Math.min(60_000, Math.min(cap, policy.extraNodes()) - ordinary.extraNodes());
+        var position = root.position();
+        var best = ordinary.result().best();
+        if (available < 20_000 || position.isCheck() || ordinary.pawnProof() != null || best.size() != 1) return ordinary;
+        var leader = best.get(0);
+        if (leader.ending() != Ending.HORIZON) return ordinary;
+
+        int pawn = POLICY.values[Kind.PAWN.ordinal()];
+        var incumbent = leader.move();
+        if (position.pieceAt(incumbent.from()).kind() != Kind.PAWN || MatchMaterial.victim(position, incumbent) != null
+                || leader.score() > -pawn) return ordinary;
+        var challenger = QueenSupportFork.checkingQueenFork(position, moves);
+        if (challenger == null || root.repetitionOffers().contains(challenger)) return ordinary;
+
+        int depth = Math.max(ordinary.depth(), MatchAiPolicy.BASE_PLIES + 3);
+        var ordering = new SearchBudget(available, 0);
+        ordering.checkOrderBonus = MatchAiPolicy.CURRENT.hardOrdering.checkBonus();
+        var proof = tacticalVerification(ordering, available, MatchAiPolicy.CURRENT.hardTranspositions.entryLimit(cap), 2);
+        var checked = compareTacticalPressure(root, incumbent, challenger, depth, -2 * pawn, pawn, proof);
+        int spent = ordinary.extraNodes() + available - proof.remaining;
+        return checked == null
+                ? new SearchReport(ordinary.result(), ordinary.depth(), spent, ordinary.horizonLeaders(), ordinary.scoreCredits(),
+                        ordinary.excludedRoots(), ordinary.nonEquivalentRoots(), null)
+                : new SearchReport(new Result(List.of(checked)), depth, spent);
+    }
+
+    private static Variation verifyQuietRookAttack(RootSearch root, List<Move> moves, Variation leader,
+                                                   int depth, SearchBudget ordinary, int cache) {
+        var position = root.position();
+        var incumbent = leader.move();
+        if (position.isCheck() || leader.ending() != Ending.HORIZON || position.pieceAt(incumbent.from()).kind() != Kind.ROOK
+                || MatchMaterial.victim(position, incumbent) != null || position.playGenerated(incumbent).isCheck()) return null;
+        var threat = QueenSupportFork.supportedRookAttack(position, moves);
+        if (threat == null || threat.from() != incumbent.from() || threat.equals(incumbent)
+                || root.repetitionOffers().contains(threat) || cache == 0) return null;
+        int available = Math.min(35_000, ordinary.remaining);
+        if (available < 20_000) return null;
+        var proof = tacticalVerification(ordinary, available, cache, 2);
+        var result = compareTacticalPressure(root, incumbent, threat, depth, 0, POLICY.values[Kind.PAWN.ordinal()] / 2, proof);
+        ordinary.remaining -= available - proof.remaining;
+        return result;
+    }
+
+    private static SearchReport verifySupportedRookInvasion(RootSearch root, List<Move> moves, SearchReport ordinary,
+                                                            MatchAiPolicy.Search policy) {
+        int available = Math.min(125_000, policy.extraNodes() - ordinary.extraNodes());
+        var position = root.position();
+        var best = ordinary.result().best();
+        if (available < 75_000 || position.isCheck() || ordinary.pawnProof() != null || best.size() != 1) return ordinary;
+        var leader = best.getFirst();
+        var incumbent = leader.move();
+        if (leader.ending() != Ending.HORIZON || position.pieceAt(incumbent.from()).kind() != Kind.QUEEN) return ordinary;
+        var victim = MatchMaterial.victim(position, incumbent);
+        if (victim == null || victim.kind() != Kind.PAWN || !position.playGenerated(incumbent).isCheck()) return ordinary;
+
+        var challenger = QueenSupportFork.supportedRookAttack(position, moves);
+        int invasionRank = position.turn() == Side.WHITE ? 6 : 1;
+        if (challenger == null || challenger.to() / 8 != invasionRank || root.repetitionOffers().contains(challenger)) return ordinary;
+
+        int depth = MatchAiPolicy.MAX_PLIES;
+        int pawn = POLICY.values[Kind.PAWN.ordinal()];
+        var ordering = new SearchBudget(available, 0);
+        ordering.checkOrderBonus = MatchAiPolicy.CURRENT.hardOrdering.checkBonus();
+        var proof = tacticalVerification(ordering, available, MatchAiPolicy.CURRENT.hardTranspositions.entryLimit(available), 2);
+        proof.extendOnlyEvasion = true;
+        var verified = compareTacticalPressure(root, incumbent, challenger, depth, pawn, pawn / 2, proof);
+        int spent = ordinary.extraNodes() + available - proof.remaining;
+        return verified == null
+                ? new SearchReport(ordinary.result(), ordinary.depth(), spent, ordinary.horizonLeaders(), ordinary.scoreCredits(),
+                        ordinary.excludedRoots(), ordinary.nonEquivalentRoots(), null)
+                : new SearchReport(new Result(List.of(verified)), depth, spent);
+    }
+
+    private static SearchReport verifyQueenRookConversion(RootSearch root, List<Move> moves, SearchReport ordinary,
+                                                          MatchAiPolicy.Search policy, List<ChessPosition> history) {
+        int available = Math.min(60_000, policy.extraNodes() - ordinary.extraNodes());
+        var position = root.position();
+        var best = ordinary.result().best();
+        if (position.isCheck() || ordinary.pawnProof() != null || best.isEmpty()) return ordinary;
+        var leader = best.getFirst();
+        if (leader.ending() != Ending.HORIZON) return ordinary;
+        if (best.size() > 1) {
+            int score = ordinary.rawLine(leader).score();
+            var tied = best.stream().filter(line -> ordinary.rawLine(line).score() == score).map(Variation::move).toList();
+            var blocker = QueenConversionChecks.retainsPawnBlock(position, tied);
+            if (blocker == null || root.repetitionOffers().contains(blocker)) return ordinary;
+            var defend = best.stream().filter(line -> line.move().equals(blocker)).findFirst().orElseThrow();
+            return new SearchReport(new Result(List.of(defend)), ordinary.depth(), ordinary.extraNodes());
+        }
+        if (available < 30_000) return ordinary;
+        var incumbent = leader.move();
+        if (position.pieceAt(incumbent.from()).kind() != Kind.QUEEN) return ordinary;
+
+        Move alternative = QueenConversionChecks.contestsRookEntry(position, moves, incumbent);
+        if (alternative == null && !history.isEmpty()) {
+            var repeated = position.playGenerated(incumbent);
+            if (history.stream().anyMatch(repeated::sameForRepetition)) {
+                alternative = QueenConversionChecks.guardedPromotionAgainstRook(position, moves, incumbent);
+            }
+        }
+        boolean pressuresPasser = alternative == null;
+        if (pressuresPasser) alternative = QueenConversionChecks.pressuresPasserNearKing(position, moves, incumbent);
+        if (alternative == null || root.repetitionOffers().contains(alternative)) return ordinary;
+
+        int depth = MatchAiPolicy.BASE_PLIES + 3;
+        int pawn = POLICY.values[Kind.PAWN.ordinal()];
+        boolean promotion = alternative.promotion() != null;
+        var ordering = new SearchBudget(available, 0);
+        ordering.checkOrderBonus = MatchAiPolicy.CURRENT.hardOrdering.checkBonus();
+        var proof = tacticalVerification(ordering, available, MatchAiPolicy.CURRENT.hardTranspositions.entryLimit(available),
+                pressuresPasser ? 1 : 2);
+        proof.extendOnlyEvasion = pressuresPasser;
+        int margin = promotion ? -pawn / 2 : -pawn / 4;
+        if (pressuresPasser) margin = pawn / 8;
+        var verified = compareTacticalPressure(root, incumbent, alternative, depth, (promotion ? 5 : 3) * pawn, margin, proof);
+        int spent = ordinary.extraNodes() + available - proof.remaining;
+        return verified == null
+                ? new SearchReport(ordinary.result(), ordinary.depth(), spent, ordinary.horizonLeaders(), ordinary.scoreCredits(),
+                        ordinary.excludedRoots(), ordinary.nonEquivalentRoots(), null)
+                : new SearchReport(new Result(List.of(verified)), depth, spent);
+    }
+
+    private static Variation compareTacticalPressure(RootSearch root, Move incumbent, Move challenger,
+                                                      int depth, int minimum, int margin, SearchBudget proof) {
+        int balance = material(root.position());
+        try {
+            var alternative = root.lineWindow(challenger, depth, -LIMIT, LIMIT, proof, balance);
+            if (!alternative.exact() || alternative.ending() != Ending.HORIZON || alternative.score() < minimum) return null;
+            int ceiling = alternative.score() - margin;
+            var original = root.lineWindow(incumbent, depth, ceiling, ceiling + 1, proof, balance);
+            if (original.ending() != Ending.HORIZON || original.score() > ceiling) return null;
+            return alternative.moves().size() > depth ? nominalVariation(root, alternative, depth, balance)
+                    : new Variation(alternative.moves(), alternative.score(), alternative.balance() - balance, alternative.ending());
+        } catch (BudgetExhausted unfinished) {
+            return null;
+        }
     }
 
     private static SearchReport verifyQueenCheckEvasion(RootSearch root, List<Move> moves, SearchReport ordinary,
@@ -3914,22 +4109,26 @@ public final class TacticalAnalysis {
         int initialAlpha = alpha;
         Line best = null;
         boolean cutoff = false;
+        int childDepth = left - 1;
+        // Compare both root choices with the same extension when a check has only one answer.
+        if (budget != null && budget.extendOnlyEvasion && distance + left < MatchAiPolicy.MAX_PLIES + 2
+                && moves.size() == 1 && position.isCheck()) childDepth = left;
         for (Move move : moves) {
             var next = position.playGenerated(move);
             // A legal recapture can change the value of an exchange at the nominal horizon.
-            int recaptureSquare = left == 1 && budget != null && budget.verifyFilePinRecapture
+            int recaptureSquare = childDepth == 0 && budget != null && budget.verifyFilePinRecapture
                     ? frontierRecaptureSquare(position, move, next, left + distance, budget.verifyAdvancedPawnExchange) : -1;
             Line child;
             // A secondary move first proves whether it can improve alpha. An in-window
             // improvement is searched again at full width before it supplies the PV.
             if (budget != null && budget.principalVariationSearch && best != null && beta - alpha > 1) {
-                child = searchChild(next, left - 1, distance + 1, -alpha - 1, -alpha, budget, objective, recaptureSquare);
+                child = searchChild(next, childDepth, distance + 1, -alpha - 1, -alpha, budget, objective, recaptureSquare);
                 int probe = -child.score();
                 if (probe > alpha && probe < beta) {
-                    child = searchChild(next, left - 1, distance + 1, -beta, -alpha, budget, objective, recaptureSquare);
+                    child = searchChild(next, childDepth, distance + 1, -beta, -alpha, budget, objective, recaptureSquare);
                 }
             } else {
-                child = searchChild(next, left - 1, distance + 1, -beta, -alpha, budget, objective, recaptureSquare);
+                child = searchChild(next, childDepth, distance + 1, -beta, -alpha, budget, objective, recaptureSquare);
             }
             int score = -child.score();
             if (best == null || score > best.score()) best = child.prepend(move);
@@ -4581,6 +4780,7 @@ public final class TacticalAnalysis {
         private boolean verifyQueenPressure;
         private boolean orderNativeReplies;
         private boolean reuseFrontierWork;
+        private boolean extendOnlyEvasion;
         private RookSearchBudget.RookRepetitionContext repetitions;
         private final int allocated;
         private HardAdaptivePolicy.Budget adaptive;

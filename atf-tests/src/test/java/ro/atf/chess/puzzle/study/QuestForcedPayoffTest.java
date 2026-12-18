@@ -20,6 +20,85 @@ import ro.atf.chess.resources.ChessYaml;
 @AtfComponentTest
 @ExtendWith(ExtentAudit.class)
 class QuestForcedPayoffTest {
+    @Test void creditsAProofAfterTheEarlyCaptureAndReplaysWhatWasPlayed(Checks check) {
+        var quest = QuestCatalog.loadTactics().stream().filter(row -> row.id().equals("tactic-011")).findFirst().orElseThrow();
+        var capture = Move.fromUci("d4e6");
+        var result = quest.assess(capture);
+        check.same("The root capture earns the full reviewed payoff in a short proof", List.of(true, false),
+                List.of(result.solved(), result.continues()));
+        check.same("A quiet move without the proved gain leaves the exercise open", false, quest.assess(Move.fromUci("f1d1")).solved());
+        var replay = quest.restoreFinish(new QuestStep(0).finishCheckpoint(capture));
+        check.same("The saved capture remains the actual finish", capture, replay.finishingMove());
+        var explained = QuestPayoff.forExplanation(replay);
+        check.same("The explanation includes the defensive reply and the recovery", 3, explained.plies());
+        check.same("The witness reaches the original material objective", true, explained.last().materialChange() >= quest.materialChange());
+    }
+
+    @Test void takesTheSameRookEarlyWhenTheOpponentCannotReduceThePayoff(Checks check) {
+        var quest = QuestCatalog.loadIntermezzo().stream().filter(row -> row.id().equals("intermezzo-007")).findFirst().orElseThrow();
+        int stage = 2;
+        var capture = Move.fromUci("f1f6");
+        var recapture = Move.fromUci("g7f6");
+        check.same("The earlier choice takes the rook from the reference finish", quest.finishingMove(), capture);
+        var result = quest.assess(capture, stage);
+        check.same("The early capture completes the exercise", true, result.solved());
+        check.same("The pawn recapture leaves the same balance as on the published line",
+                QuestPayoff.balance(quest.solvedPosition().play(recapture), quest.position().turn()),
+                QuestPayoff.balance(result.position().play(recapture), quest.position().turn()));
+        check.same("The reference move still schedules its normal defense", true, quest.assess(quest.playerMove(stage), stage).continues());
+    }
+
+    @Test void creditsAQuietFinishOnlyWhenTheMaterialSurvivesEveryReply(Checks check) {
+        var quest = QuestCatalog.loadTactics().stream().filter(row -> row.id().equals("tactic-084")).findFirst().orElseThrow();
+        int stage = quest.playerMoves() - 1;
+        var move = Move.fromUci("e7e2");
+        var side = quest.position().turn();
+        var reference = quest.solvedPosition();
+        int floor = reference.legalMoves().stream().mapToInt(reply -> QuestPayoff.balance(reference.play(reply), side)).min().orElseThrow();
+
+        var result = quest.assess(move, stage);
+        check.same("The quiet rook move earns the same guaranteed gain", true, result.solved());
+        check.same("All immediate replies preserve the reference material floor", true,
+                result.position().legalMoves().stream().allMatch(reply -> QuestPayoff.balance(result.position().play(reply), side) >= floor));
+        check.same("The checkpoint reopens at the quiet finish", move,
+                quest.restoreFinish(new QuestStep(stage * 2).finishCheckpoint(move)).finishingMove());
+    }
+
+    @Test void acceptsEarlyFinalsThatSecureTheReferencePayoff(Checks check) {
+        assertEarlyFinish(check, "tactic-049", 2, "c5c4");
+        assertEarlyFinish(check, "tactic-059", 2, "c6c8");
+        assertEarlyFinish(check, "tactic-065", 1, "d6c5");
+        assertEarlyFinish(check, "tactic-088", 2, "b7a6");
+    }
+
+    @Test void leavesTheExerciseOpenWhenAnEarlyCaptureCannotSecureTheReferencePayoff(Checks check) {
+        check.same("A pawn check alone leaves the queen combination unresolved", false,
+                tactic("tactic-097").assess(Move.fromUci("b2d4"), 2).solved());
+        check.same("Capturing the bishop with the rook leaves the full payoff unresolved", false,
+                tactic("tactic-051").assess(Move.fromUci("h3h4"), 2).solved());
+    }
+
+    private static void assertEarlyFinish(Checks check, String id, int stage, String uci) {
+        var quest = tactic(id);
+        var move = Move.fromUci(uci);
+        var side = quest.position().turn();
+        var finish = quest.solvedPosition();
+        int floor = finish.legalMoves().stream().mapToInt(reply -> QuestPayoff.balance(finish.play(reply), side)).min().orElseThrow();
+
+        var result = quest.assess(move, stage);
+        check.same(id + " earns the guaranteed payoff before the final stage", true, result.solved());
+        check.same(id + " can still continue the reference line", true, quest.assess(quest.playerMove(stage), stage).continues());
+        var restored = quest.restoreFinish(new QuestStep(stage * 2).finishCheckpoint(move));
+        check.same(id + " keeps the played move and board on reopen", List.of(move, result.position().searchKey()),
+                List.of(restored.finishingMove(), restored.solvedPosition().searchKey()));
+        var witness = QuestPayoff.forExplanation(restored).last().position();
+        check.same(id + " replays to the guaranteed material", true, QuestPayoff.balance(witness, side) >= floor);
+    }
+
+    private static QuestCatalog.Quest tactic(String id) {
+        return QuestCatalog.loadTactics().stream().filter(quest -> quest.id().equals(id)).findFirst().orElseThrow();
+    }
+
     @Test void refusesAReviewLineThatStopsBeforeThePublishedMaterialGain(Checks check) {
         var training = ChessYaml.resource("training.yaml");
         var original = ChessYaml.list(training, "quests").stream().filter(Map.class::isInstance)

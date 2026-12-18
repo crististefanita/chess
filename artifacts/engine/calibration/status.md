@@ -5,6 +5,8 @@
 | Întrebare | Stare | Dovadă |
 |---|---|---|
 | Câte exerciții rezolvă Hard nativ în Antrenament? | 114 din 114 | [Catalogul parcurs complet](training-060-continuation.md) · [Calibrarea anterioară și Elo pe perechi](hard-training-conversion.md) |
+| Câte exerciții rezolvă candidatul Hard nativ în Tactică și Intermezzo? | 100 din 100 la Tactică și 24 din 24 la Intermezzo | [Rejucarea celor trei capitole și Elo pe perechi](hard-material-chapters.md) |
+| Poate Hard câștiga partida după captura damei în `tactic-097`? | Mat contra Stockfish Lite la 250.000 și 500.000 de noduri per replică | [Rejucarea conversiei native](hard-material-chapters.md#conversia-nativă-după-captura-damei) |
 | Poate Hard forța fiecare mat publicat împotriva oricărei replici legale? | Verificat cu Hard nativ | [Apărările în puzzle-uri de mat](#apărările-în-puzzle-uri-de-mat) |
 | Cât parcurge fiecare profil din soluțiile publicate? | Cataloage complete, măsurate și rejucate | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) · [Rularea Hard nativ](#rularea-hard-nativ) |
 | Ce Elo relativ susține liga păstrată? | Două estimări finite și două scoruri la limită | [Colecția celor patru profiluri](#colecția-celor-patru-profiluri) |

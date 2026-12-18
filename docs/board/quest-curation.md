@@ -74,10 +74,10 @@ node scripts/verify-mate-in-two.cjs <cale-catre-chess.js> --import <pagini-TMP> 
 
 ```mermaid
 flowchart LR
-    accTitle: Final echivalent în Antrenament tactic
-    accDescr: Exercițiul salvează finalul alternativ când toate replicile legale păstrează câștigul de material cerut.
+    accTitle: Final echivalent într-o problemă de câștig de material
+    accDescr: Exercițiul salvează finalul alternativ când jucătorul poate obține câștigul cerut contra oricărei replici legale.
     Play["Final alternativ"] -->|Verifică| Replies["Toate replicile legale"]
-    Replies -->|Compară| Gain{"Același câștig?"}
+    Replies -->|Compară| Gain{"Câștig de referință asigurat?"}
     Gain -->|Demonstrat| Saved["Salvează mutarea"]
     Gain -->|Nedemonstrat| Open["Exercițiu deschis"]
 ```
@@ -85,7 +85,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — finaluri alternative</strong></summary>
 
-- **Captură mai devreme.** Capturarea aceleiași piese cu o mutare mai devreme trebuie să păstreze câștigul garantat.
+- **Final tactic mai devreme.** O captură, o ieșire din șah sau o mutare care răspunde unei amenințări de material poate încheia problema mai devreme. Jucătorul trebuie să poată obține câștigul de referință după orice replică. Explicația poate reda o scurtă recuperare.
+- **Final liniștit.** O mutare fără captură poate încheia o problemă cu mai multe mutări dacă orice replică lasă cel puțin câștigul garantat de finalul de referință.
 - **Promovare la altă piesă.** Recaptura decisivă trebuie să ducă la poziția din catalog.
 
 </details>
