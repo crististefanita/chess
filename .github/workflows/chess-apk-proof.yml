@@ -1,0 +1,68 @@
+name: Chess APK proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_receipt:
+        description: Build receipt JSON for the signed APK
+        required: true
+        type: string
+      qualification_run:
+        description: Qualification run ID shared with native Android evidence
+        required: true
+        type: string
+      review_base:
+        description: Full reviewed ancestor SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.evidence }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        evidence: [components, rag]
+    steps:
+      - name: Check out publication tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the APK producer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ fromJSON(inputs.build_receipt).sourceCommit }}
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae5a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify the bound evidence
+        shell: pwsh
+        env:
+          CHESS_BUILD_RECEIPT: ${{ inputs.build_receipt }}
+          CHESS_QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+          CHESS_REVIEW_BASE: ${{ inputs.review_base }}
+          CHESS_EVIDENCE: ${{ matrix.evidence }}
+        run: ./release-tools/scripts/Invoke-ChessApkProofCi.ps1 -WorkRoot (Join-Path $env:RUNNER_TEMP 'chess-apk-proof')
+      - name: Retain verified native receipts
+        if: ${{ success() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chess-apk-${{ matrix.evidence }}-${{ inputs.qualification_run }}
+          path: ${{ runner.temp }}/chess-apk-proof/evidence/
+          if-no-files-found: error
