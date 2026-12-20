@@ -26,7 +26,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 class ReadmeStackGovernanceTest {
     private static final Map<String, List<String>> AUTOMATION_DECLARATIONS = Map.of(
             "GitHub Actions / GitHub Pages", List.of(".github/workflows/chess-pages.yml", "web/publication.request"),
-            "PowerShell", List.of("web/Build-ChessWeb.ps1", "release-tools/scripts/ReleaseWorkspace.ps1"),
+            "PowerShell", List.of("web/tools/Build-ChessWeb.ps1", "release-tools/scripts/ReleaseWorkspace.ps1"),
             "Git / GitHub Releases", List.of("docs/release/README.md", "release-tools/scripts/verify-authenticated-download.ps1"));
 
     @Test void rootStackAndOwnerMapAgreeWithTheActualBuildDeclarations(Checks c) throws IOException {
@@ -102,7 +102,7 @@ class ReadmeStackGovernanceTest {
         }
         return new Facts(value(pom, "<maven.compiler.release>([0-9]+)</maven.compiler.release>"),
                 value(android, "sourceCompatibility JavaVersion.VERSION_([0-9]+)"),
-                value(Files.readString(root.resolve("web/Build-ChessWeb.ps1")), "javac --release ([0-9]+)"),
+                value(Files.readString(root.resolve("web/tools/Build-ChessWeb.ps1")), "javac --release ([0-9]+)"),
                 value(android, "minSdk ([0-9]+)"), value(android, "targetSdk ([0-9]+)"), modules, tests,
                 reportingVersion, Files.readString(root.resolve("lib/atf-reporting-" + reportingVersion + ".pom")), automationFiles);
     }

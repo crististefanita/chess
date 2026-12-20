@@ -75,49 +75,49 @@ node scripts/render-test-change-register.cjs --check
 <!-- test-change-register:start -->
 
 <details>
-<summary><strong>CHESS-STRICT-J0-RO-373</strong></summary>
+<summary><strong>CHESS-MAIN-RO-WEB-BUILD-PACKAGING</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-STRICT-J0-RO-373
-    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
-    from: atf-tests/src/test/java/ro/atf/chess/suites/ChessDiagramGovernanceSuite.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/structure/PackageCohesionGovernanceTest.java
-    test: ro.atf.chess.governance.structure.PackageCohesionGovernanceTest#declaredPackagesAndSourceDirectoriesStayCohesive
-    contract: "Verifică proprietatea surselor prin regula strictă J0 pentru pachete și directoare."
+  - id: CHESS-MAIN-RO-WEB-BUILD-PACKAGING
+    base: "738536abbd7ddc8daafa717e0c0043e12a57d7c3"
+    from: atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java
+    test: ro.atf.chess.release.qualification.PromotionPackagingEvidenceTest#routesPackagingAndAutomationToTheirEvidenceOwners
+    contract: "Route the relocated Web build and historical diff to the UI promotion evidence owner without changing JVM automation."
     allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-STRICT-J0-RO-372</strong></summary>
+<summary><strong>CHESS-MAIN-RO-WEB-BUILD-STACK</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-STRICT-J0-RO-372
-    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
-    from: atf-tests/src/test/java/ro/atf/chess/release/ReleaseDossierTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
-    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
-    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
-    allowDelete: true
+  - id: CHESS-MAIN-RO-WEB-BUILD-STACK
+    base: "738536abbd7ddc8daafa717e0c0043e12a57d7c3"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.ReadmeStackGovernanceTest#rootStackAndOwnerMapAgreeWithTheActualBuildDeclarations
+    contract: "Keep the README technology declarations linked to the Web build entrypoint in web/tools and preserve its Java target."
+    allowDelete: false
 ```
 
 </details>
 
 <details>
-<summary><strong>CHESS-STRICT-J0-RO-371</strong></summary>
+<summary><strong>CHESS-ARTIFACT-CATALOG-WORKSPACE-RO</strong></summary>
 
 ```yaml
 testChanges:
-  - id: CHESS-STRICT-J0-RO-371
-    base: "1fcba5cfe94e76e244a5e0dbbb85820199e98214"
-    from: atf-tests/src/test/java/ro/atf/chess/release/RagRouteCatalogTest.java
-    replacement: atf-tests/src/test/java/ro/atf/chess/governance/suites/SuiteGovernanceTest.java
-    test: ro.atf.chess.governance.suites.SuiteGovernanceTest#everyJvmTestHasExactlyOnePrimarySuiteAndAnExtentAudit
-    contract: "Verifică inventarul testelor JVM mutate, apartenența unică la suită și auditul Extent."
-    allowDelete: true
+  - id: CHESS-ARTIFACT-CATALOG-WORKSPACE-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: release-tools/scripts/ReleaseWorkspace.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
 ```
 
 </details>

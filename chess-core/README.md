@@ -18,4 +18,4 @@ Păstrează ID-urile problemelor când editezi catalogul, deoarece progresul sal
 
 ## Build și verificare
 
-[Modulul de teste JVM](../atf-tests/pom.xml), [aplicația Android](../android/app/build.gradle) și [buildul TeaVM](../web/Build-ChessWeb.ps1) folosesc aceste surse și resurse. Folosește suita JVM de componente pentru reguli și cataloage. Pentru afirmații despre forța de joc, folosește protocolul offline pereche, iar pentru randare sau ciclu de viață, dovezile platformei. [Suite JVM](../docs/testing/README.md#suite-jvm) · [Protocolul Elo pereche](../docs/testing/hard-ab-elo.md)
+[Modulul de teste JVM](../atf-tests/pom.xml), [aplicația Android](../android/app/build.gradle) și [buildul TeaVM](../web/tools/Build-ChessWeb.ps1) folosesc aceste surse și resurse. Folosește suita JVM de componente pentru reguli și cataloage. Pentru afirmații despre forța de joc, folosește protocolul offline pereche, iar pentru randare sau ciclu de viață, dovezile platformei. [Suite JVM](../docs/testing/README.md#suite-jvm) · [Protocolul Elo pereche](../docs/testing/hard-ab-elo.md)

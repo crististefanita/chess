@@ -51,7 +51,7 @@ flowchart LR
 - Generatorul Web citește aceleași YAML-uri în timpul buildului. TeaVM
   compilează motorul și adaptorul Java într-un modul ES, iar browserul
   îl execută în worker. Interfața convertește intrările în comenzi și
-  salvează starea pe originea Web. [Build](Build-ChessWeb.ps1) · [Worker](src/main/web/engine-worker.mjs)
+  salvează starea pe originea Web. [Build](tools/Build-ChessWeb.ps1) · [Worker](src/main/web/engine-worker.mjs)
 - Cazurile portabile compară rezultatele pe JVM și în workerul împachetat.
   Testele adaptoarelor măsoară poziția, comenzile și accesibilitatea pentru
   fiecare interfață. [Contracte și probe](parity.md#contracte-și-probe)
@@ -61,7 +61,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse și verificări</strong></summary>
 
-- [Build-ChessWeb.ps1](Build-ChessWeb.ps1)
+- [Build-ChessWeb.ps1](tools/Build-ChessWeb.ps1)
 - [engine-worker.mjs](src/main/web/engine-worker.mjs)
 - [build.gradle](../android/app/build.gradle)
 

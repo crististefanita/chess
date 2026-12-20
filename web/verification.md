@@ -61,7 +61,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — build, împachetare și verificarea parității</strong></summary>
 
-- [Intrarea de build](Build-ChessWeb.ps1) · [Generatorul de resurse](tools/GenerateChessResources.java) · [Dependențele compilatorului](tools/teavm-dependencies.xml)
+- [Intrarea de build](tools/Build-ChessWeb.ps1) · [Generatorul de resurse](tools/GenerateChessResources.java) · [Dependențele compilatorului](tools/teavm-dependencies.xml)
 - [Împachetarea Web](tools/package-web.mjs) · [Testele împachetării](tests/publication/package-web.test.mjs) · [Publicatorul parității](../atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java)
 
 </details>
@@ -73,7 +73,7 @@ Rulați din rădăcina checkout-ului cu PowerShell 7, JDK 21, Maven și Node.js.
 
 <!-- chess-pair: example -->
 ```powershell
-$site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
+$site = ./web/tools/Build-ChessWeb.ps1 -WorkRoot $workRoot
 $report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
 mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
 ```

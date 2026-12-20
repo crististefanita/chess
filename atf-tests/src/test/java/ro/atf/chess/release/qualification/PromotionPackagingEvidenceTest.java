@@ -16,6 +16,8 @@ class PromotionPackagingEvidenceTest {
     @Test
     void requiresEvidenceFromThePlatformWhosePackagingChanged(Checks check) {
         check.same("The Web build entry point requires a browser receipt", List.of("web-compact"),
+                PromotionQualification.requiredUi(List.of("web/tools/Build-ChessWeb.ps1")));
+        check.same("A diff removing the previous build entry still requires a browser receipt", List.of("web-compact"),
                 PromotionQualification.requiredUi(List.of("web/Build-ChessWeb.ps1")));
         check.same("The Android manifest requires analysis and replay receipts",
                 List.of("analysis-compact", "replay-compact"),
@@ -24,7 +26,8 @@ class PromotionPackagingEvidenceTest {
 
     @Test
     void routesPackagingAndAutomationToTheirEvidenceOwners(Checks check) {
-        for (String path : List.of("web/Build-ChessWeb.ps1", "android/app/src/main/AndroidManifest.xml")) {
+        for (String path : List.of("web/tools/Build-ChessWeb.ps1", "web/Build-ChessWeb.ps1",
+                "android/app/src/main/AndroidManifest.xml")) {
             check.same("The packaging input reaches the UI promotion guide: " + path, true,
                     RagRouteCatalog.ROUTES.stream().anyMatch(route -> route.topic() == RagRouteCatalog.Topic.PROMOTION_SCOPE
                             && route.matches(path)));
