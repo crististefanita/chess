@@ -7667,14 +7667,6 @@ testChanges:
     contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
     allowDelete: false
 
-  - id: CHESS-ARTIFACT-CATALOG-WORKSPACE-RO
-    base: "a225debd83f07e98de5c2a686a9204f357438206"
-    from: release-tools/scripts/ReleaseWorkspace.ps1
-    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
-    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
-    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
-    allowDelete: false
-
   # Android 0.18.5 cumulative review from the previous APK producer.
   # Reuse the audited owners and contracts from the intervening changes.
   - {id: CHESS-0185-ARTIFACT-CATALOG-ANDROID-VERSION-RO, base: "18325975ad5083a4dc586061ae06ff4626ce6070", from: android/app/build.gradle, replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseVersionIdentityTest.java, test: ro.atf.chess.release.policy.ReleaseVersionIdentityTest#candidateMetadataAgreesAcrossTheReactorAndAndroid, contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts.", allowDelete: false}
@@ -8055,3 +8047,27 @@ testChanges:
   - {id: CHESS-0185-ARTIFACT-CATALOG-SIGNING-RO, base: "18325975ad5083a4dc586061ae06ff4626ce6070", from: release-tools/scripts/Initialize-J7Signing.ps1, replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java, test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#reactorConsumesOneIndependentReleaseArtifact, contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts.", allowDelete: false}
   - {id: CHESS-0185-ARTIFACT-CATALOG-WORKSPACE-RO, base: "18325975ad5083a4dc586061ae06ff4626ce6070", from: release-tools/scripts/ReleaseWorkspace.ps1, replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java, test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout, contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts.", allowDelete: false}
   - {id: CHESS-0185-ARTIFACT-CATALOG-CONTINUITY-RO, base: "18325975ad5083a4dc586061ae06ff4626ce6070", from: release-tools/scripts/verify-signing-continuity.ps1, replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java, test: ro.atf.chess.release.policy.ReleaseGovernanceTest#committedProjectCertificateMatchesPublishedIdentityAndRejectsTampering, contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts.", allowDelete: false}
+
+  - id: CHESS-ARTIFACT-CATALOG-WORKSPACE-RO
+    base: "a225debd83f07e98de5c2a686a9204f357438206"
+    from: release-tools/scripts/ReleaseWorkspace.ps1
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#javaAndPowerShellLocateTheSameRelocatedCheckout
+    contract: "Keep release qualification and original evidence verifiable after moving the catalog beneath artifacts."
+    allowDelete: false
+
+  - id: CHESS-MAIN-WEB-BUILD-STACK
+    base: "3c8e1d04a79a2388bbb9edc7018e894fb4d256cb"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/ReadmeStackGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.ReadmeStackGovernanceTest#rootStackAndOwnerMapAgreeWithTheActualBuildDeclarations
+    contract: "Keep the README technology declarations linked to the Web build entrypoint in web/tools and preserve its Java target."
+    allowDelete: false
+
+  - id: CHESS-MAIN-WEB-BUILD-PACKAGING
+    base: "3c8e1d04a79a2388bbb9edc7018e894fb4d256cb"
+    from: atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/qualification/PromotionPackagingEvidenceTest.java
+    test: ro.atf.chess.release.qualification.PromotionPackagingEvidenceTest#routesPackagingAndAutomationToTheirEvidenceOwners
+    contract: "Route the relocated Web build and historical diff to the UI promotion evidence owner without changing JVM automation."
+    allowDelete: false

@@ -45,7 +45,7 @@ try {
         "-DargLine=-Djava.io.tmpdir=$probe")
 
     if ($mode -ceq 'components') {
-        $site = @(./web/Build-ChessWeb.ps1 -WorkRoot (Join-Path $WorkRoot 'web'))[-1]
+        $site = @(./web/tools/Build-ChessWeb.ps1 -WorkRoot (Join-Path $WorkRoot 'web'))[-1]
         if (!(Test-Path -LiteralPath $site -PathType Container)) { throw 'The Web build did not return a bundle.' }
         $archive = Join-Path $WorkRoot 'stockfish-windows-x86-64-universal.zip'
         Invoke-WebRequest 'https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip' -OutFile $archive

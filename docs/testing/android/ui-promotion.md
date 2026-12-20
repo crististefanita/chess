@@ -39,7 +39,7 @@ flowchart LR
 | Changed owner | Mandatory supplemental scopes |
 |---|---|
 | Android production UI Java, resources or `android/app/src/main/AndroidManifest.xml`. `AndroidStockfish.java` and `ChessProgressStore.java` are excluded from this owner rule. | `analysis-compact`, `replay-compact` |
-| Web production Java, static Web sources, `web/tools/` or `web/Build-ChessWeb.ps1` | `web-compact` |
+| Web production Java, static Web sources or `web/tools/`. Historical diffs also recognize the previous `web/Build-ChessWeb.ps1` path | `web-compact` |
 | Shared layout, viewport, chrome, artwork, hint presentation, match controls or opening lesson, theory or catalog | All three scopes |
 | Documentation, general tooling, tests or engine-only code outside these selectors | No supplemental UI scope. The component and Game Review baseline still applies. |
 

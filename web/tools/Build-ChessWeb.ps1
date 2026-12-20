@@ -7,7 +7,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$web = Split-Path -Parent $PSScriptRoot
+$project = Split-Path -Parent $web
 $root = [IO.Path]::GetFullPath($WorkRoot)
 $relative = [IO.Path]::GetRelativePath($project, $root)
 $parent = '..' + [IO.Path]::DirectorySeparatorChar
@@ -22,9 +23,8 @@ $compiled = Join-Path $run 'compiled'
 $site = Join-Path $run 'site'
 $null = New-Item -ItemType Directory -Path $generatedPackage, $classes, $compiled -Force
 
-$toolchain = Join-Path $PSScriptRoot 'tools'
 $classpathFile = Join-Path $run 'toolchain.classpath'
-$mavenArgs = @('-B', '-ntp', '-f', (Join-Path $toolchain 'teavm-dependencies.xml'))
+$mavenArgs = @('-B', '-ntp', '-f', (Join-Path $PSScriptRoot 'teavm-dependencies.xml'))
 if ($Offline) { $mavenArgs += '-o' }
 if ($MavenRepository) { $mavenArgs += "-Dmaven.repo.local=$([IO.Path]::GetFullPath($MavenRepository))" }
 
@@ -34,7 +34,7 @@ if ($LASTEXITCODE -ne 0) { throw "Could not resolve the Web compiler dependencie
 $classpath = (Get-Content -LiteralPath $classpathFile -Raw).Trim()
 
 $core = Join-Path $project 'chess-core/src/main'
-$generator = Join-Path $toolchain 'GenerateChessResources.java'
+$generator = Join-Path $PSScriptRoot 'GenerateChessResources.java'
 $log = Join-Path $run 'generate-resources.log'
 & java "-Djava.io.tmpdir=$run" -cp $classpath $generator (Join-Path $core 'resources') $generatedPackage *> $log
 if ($LASTEXITCODE -ne 0) { throw "Could not generate the portable chess data. See $log" }
@@ -42,7 +42,7 @@ if ($LASTEXITCODE -ne 0) { throw "Could not generate the portable chess data. Se
 $coreLoader = Join-Path $core 'java/ro/atf/chess/resources/ChessResourceLoader.java'
 $sources = @(Get-ChildItem -LiteralPath (Join-Path $core 'java') -Recurse -File -Filter '*.java' |
     Where-Object FullName -ne $coreLoader | Sort-Object FullName | ForEach-Object FullName)
-$sources += @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src/main/java'), $generatedPackage -Recurse -File -Filter '*.java' |
+$sources += @(Get-ChildItem -LiteralPath (Join-Path $web 'src/main/java'), $generatedPackage -Recurse -File -Filter '*.java' |
     Sort-Object FullName | ForEach-Object FullName)
 $sources += Join-Path $project 'atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParity.java'
 
@@ -53,14 +53,14 @@ $log = Join-Path $run 'javac.log'
 & javac --release 17 -encoding UTF-8 -cp $webClasspath -d $classes @sources *> $log
 if ($LASTEXITCODE -ne 0) { throw "Could not compile the chess sources and Web adapter. See $log" }
 
-$compiler = Join-Path $toolchain 'CompileChessWeb.java'
+$compiler = Join-Path $PSScriptRoot 'CompileChessWeb.java'
 $compilerClasspath = @($classes, $webClasspath) -join [IO.Path]::PathSeparator
 $log = Join-Path $run 'teavm.log'
 & java "-Djava.io.tmpdir=$run" '-XX:ActiveProcessorCount=3' '-Xmx1g' -cp $compilerClasspath $compiler $compiled *> $log
 if ($LASTEXITCODE -ne 0) { throw "Could not compile the TeaVM chess engine. See $log" }
 
 $log = Join-Path $run 'package.log'
-$packager = Join-Path $toolchain 'package-web.mjs'
-& node $packager (Join-Path $PSScriptRoot 'src/main/web') (Join-Path $compiled 'chess-engine.mjs') $site *> $log
+$packager = Join-Path $PSScriptRoot 'package-web.mjs'
+& node $packager (Join-Path $web 'src/main/web') (Join-Path $compiled 'chess-engine.mjs') $site *> $log
 if ($LASTEXITCODE -ne 0) { throw "Could not package the Web runtime. See $log" }
 $site

@@ -273,7 +273,7 @@ Preflight checks the exact candidate and reviewed ancestor. Three original suite
 ```powershell
 $runId = [guid]::NewGuid().ToString('N')
 $commit = git rev-parse HEAD
-$site = ./web/Build-ChessWeb.ps1 -WorkRoot (Join-Path $workRoot "chess-web-qualification-$runId")
+$site = ./web/tools/Build-ChessWeb.ps1 -WorkRoot (Join-Path $workRoot "chess-web-qualification-$runId")
 mvn @mavenRepo -pl atf-tests -am test "-Dtest=ChessComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" `
   "-Dchess.study.bundle=$site" "-Dchess.web.bundle=$site" "-Dchess.stockfish.bundle=$site" `
   "-Dchess.stockfish.executable=$hostStockfish" "-Dchess.stockfish.receipts=$hostReceipts" `

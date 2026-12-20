@@ -18,4 +18,4 @@ Keep stable puzzle IDs when editing catalogs because saved progress references t
 
 ## Build and verification
 
-The [JVM test module](../atf-tests/pom.xml), [Android app](../android/app/build.gradle) and [TeaVM build](../web/Build-ChessWeb.ps1) consume these sources and resources. Use the JVM component suite for rules and catalog changes. Use the paired offline protocol for claims about playing strength, and platform evidence for rendering or lifecycle changes. [JVM suites](../docs/testing/README.md#jvm-suites) · [Paired Elo protocol](../docs/testing/hard-ab-elo.md)
+The [JVM test module](../atf-tests/pom.xml), [Android app](../android/app/build.gradle) and [TeaVM build](../web/tools/Build-ChessWeb.ps1) consume these sources and resources. Use the JVM component suite for rules and catalog changes. Use the paired offline protocol for claims about playing strength, and platform evidence for rendering or lifecycle changes. [JVM suites](../docs/testing/README.md#jvm-suites) · [Paired Elo protocol](../docs/testing/hard-ab-elo.md)

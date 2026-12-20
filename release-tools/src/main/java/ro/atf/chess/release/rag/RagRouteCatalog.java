@@ -460,6 +460,7 @@ public final class RagRouteCatalog {
                             "release-tools/src/main/java/ro/atf/chess/release/ReleaseGate.java"),
                     bind(Topic.PROMOTION_SCOPE,
                             "release-tools/src/main/java/ro/atf/chess/release/qualification/PromotionQualification.java",
+                            "web/tools/Build-ChessWeb.ps1",
                             "web/Build-ChessWeb.ps1",
                             "android/app/src/main/AndroidManifest.xml"),
                     bind(Topic.PROMOTION_REQUEST,

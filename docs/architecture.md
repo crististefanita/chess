@@ -32,7 +32,7 @@ flowchart LR
 <summary><strong>References — source and checks</strong></summary>
 
 - [build.gradle](../android/app/build.gradle)
-- [Build-ChessWeb.ps1](../web/Build-ChessWeb.ps1)
+- [Build-ChessWeb.ps1](../web/tools/Build-ChessWeb.ps1)
 - [engine-worker.mjs](../web/src/main/web/engine-worker.mjs)
 
 </details>

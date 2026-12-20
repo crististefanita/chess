@@ -51,7 +51,7 @@ flowchart LR
 - The Web generator reads the same YAML files at build time. TeaVM compiles
   the engine and Java adapter into an ES module, and the browser runs it
   in the worker. The UI converts input to commands and saves state for the
-  Web origin. [Build](Build-ChessWeb.ps1) · [Worker](src/main/web/engine-worker.mjs)
+  Web origin. [Build](tools/Build-ChessWeb.ps1) · [Worker](src/main/web/engine-worker.mjs)
 - Portable cases compare results on the JVM and in the bundled worker.
   Adapter tests measure position, controls, and accessibility for each
   UI. [Contracts and checks](parity.md#contracts-and-checks)
@@ -61,7 +61,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and checks</strong></summary>
 
-- [Build-ChessWeb.ps1](Build-ChessWeb.ps1)
+- [Build-ChessWeb.ps1](tools/Build-ChessWeb.ps1)
 - [engine-worker.mjs](src/main/web/engine-worker.mjs)
 - [build.gradle](../android/app/build.gradle)
 

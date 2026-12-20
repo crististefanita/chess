@@ -61,7 +61,7 @@ flowchart LR
 <details>
 <summary><strong>References — build, packager and parity checks</strong></summary>
 
-- [Build entry point](Build-ChessWeb.ps1) · [Resource generator](tools/GenerateChessResources.java) · [Compiler dependencies](tools/teavm-dependencies.xml)
+- [Build entry point](tools/Build-ChessWeb.ps1) · [Resource generator](tools/GenerateChessResources.java) · [Compiler dependencies](tools/teavm-dependencies.xml)
 - [Web packager](tools/package-web.mjs) · [Packager tests](tests/publication/package-web.test.mjs) · [Parity publisher](../atf-tests/src/test/java/ro/atf/chess/web/evidence/parity/ChessWebParityPublication.java)
 
 </details>
@@ -73,7 +73,7 @@ Run from the checkout root with PowerShell 7, JDK 21, Maven and Node.js. Choose 
 
 <!-- chess-pair: example -->
 ```powershell
-$site = ./web/Build-ChessWeb.ps1 -WorkRoot $workRoot
+$site = ./web/tools/Build-ChessWeb.ps1 -WorkRoot $workRoot
 $report = Join-Path (Split-Path -Parent $site) 'web-parity.html'
 mvn @mavenRepo -pl atf-tests -am test '-Dtest=ChessWebRulesComponentTest,ChessWebParityPublication,SuiteGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dchess.web.bundle=$site" "-Dchess.extent=$report"
 ```
