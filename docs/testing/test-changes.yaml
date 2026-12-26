@@ -7958,3 +7958,11 @@ testChanges:
     test: ro.atf.chess.release.qualification.PromotionPackagingEvidenceTest#routesPackagingAndAutomationToTheirEvidenceOwners
     contract: "Route the relocated Web build and historical diff to the UI promotion evidence owner without changing JVM automation."
     allowDelete: false
+
+  - id: CHESS-J7-60-HISTORICAL-FORCING-CHECK
+    base: "ea3fa7e9d5b2ee5763104534d0a6b1b322255995"
+    from: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheOpenCheckAtTheHistoricalTwelvePlyBoundary
+    contract: "Replay all twelve legal captures through the historical checking move and confirm both legal king evasions at that boundary."
+    allowDelete: false

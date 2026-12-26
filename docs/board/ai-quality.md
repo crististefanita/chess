@@ -784,10 +784,11 @@ Auditați problemele cu politica efectivă a adversarului. Înregistrați mutare
 | Schimb pe pătratul urmărit | Continuă recapturile directe. La en passant identifică piesa capturată pe pătratul ei și mută urmărirea la destinația pionului care capturează. | Schimbul complet și en passant |
 | Poziție liniștită fără captură directă | Încheie evaluarea. Patul se tratează ca stare terminală. | Orizontul liniștit fără consum |
 | 12 semimutări forțate și încă o captură legală, cu noduri disponibile | Motorul studiului oprește ramura la limita continuării forțate. | [Rejucarea celor 12 capturi și a celei de-a 13-a](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java) |
+| 12 semimutări forțate, șah și o evaziune legală, cu noduri disponibile | Motorul studiului oprește ramura înainte de a cerceta evaziunea. | [Rejucarea șahului după `Qxd4+`](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L30) |
 | Buget de noduri epuizat în timpul schimbului | Motorul studiului oprește ramura la buget și refuză scorul parțial. | Schimbul neterminat și orizontul static refuzat |
 
 **Legendă**
 
 - Bugetul aparține aceleiași decizii. Cele 12 semimutări limitează continuarea forțată din studiul Native istoric.
-- Ambele întreruperi ridică `BudgetExhausted` în motorul studiului. Rejucarea publicată verifică legalitatea prefixului și captura rămasă la limită.
+- Limita continuării și epuizarea bugetului ridică `BudgetExhausted` în motorul studiului. Rejucările publicate verifică separat captura și evaziunile rămase la limită.
 - Nota de calificare a studiului consemnează 53/53 teste de componentă. Rezultatul este local protocolului istoric și păstrează separat comparațiile Stockfish.
