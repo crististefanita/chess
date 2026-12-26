@@ -771,3 +771,21 @@ Păstrați separat rădăcina jucată, prima replică adversă și capătul vari
 Verificați apărările liniștite și schimburile neîncheiate la un orizont comun, cu un singur buget. Proba pe o rădăcină izolată explică linia, iar căutarea completă stabilește alegerea publicată. [Martorii executabili ai oracolului](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
 
 Auditați problemele cu politica efectivă a adversarului. Înregistrați mutarea, adâncimea încheiată, vizitele taxate și varianta rezultată. Verificați separat plafoanele repertoriului și căutării adaptive. [Benchmarkul de probleme](../testing/engine/puzzles/hard-puzzle-study.md)
+
+### Regula forcing comună pentru Hint și Game Review
+
+- **Reper Native istoric · 22 noiembrie 2026.** Matricea sintetizează calificarea mecanismului comun al indiciilor și [analizei Native](game-review.md#evaluarea-unei-semimutări).
+- **Politica ediției.** [Frontiera dinamică de coaching](#frontiera-dinamică-de-coaching) și [martorii Native ai ediției](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java) descriu verificările curente. Limita istorică aparține rulării de mai jos.
+
+| Situație la orizont | Decizia motorului | Martor istoric |
+| --- | --- | --- |
+| Șah | Explorează răspunsurile legale la șah înaintea evaluării. Fără replică legală, returnează matul. | Evaziunea la orizont |
+| Piesă mutată și lăsată atacată | Urmărește captura directă, inclusiv după o mutare liniștită. | Oferta liniștită a nebunului |
+| Schimb pe pătratul urmărit | Continuă recapturile directe. La en passant identifică piesa capturată pe pătratul ei și mută urmărirea la destinația pionului care capturează. | Schimbul complet și en passant |
+| Poziție liniștită fără captură directă | Încheie evaluarea. Patul se tratează ca stare terminală. | Orizontul liniștit fără consum |
+| Buget epuizat sau 12 semimutări forțate atinse, cu continuare rămasă | Ridică `BudgetExhausted` și refuză scorul parțial. | Schimbul neterminat și orizontul static refuzat |
+
+**Legendă**
+
+- Bugetul aparține aceleiași decizii. Cele 12 semimutări limitează continuarea forțată din studiul Native istoric.
+- Nota de calificare a studiului consemnează 53/53 teste de componentă. Rezultatul este local protocolului istoric și păstrează separat comparațiile Stockfish.
