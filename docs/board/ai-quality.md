@@ -84,6 +84,47 @@ flowchart LR
 - **Turnuri.** Martorul istoric testează locul în care rezerva este taxată. [Bugetul și repetiția în era curentă](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java) au propriul contract.
 - **Duel.** Cele 16 perechi A/B au avut trasee identice până la rezultat sau plafon. Intervalul diferenței de latență a inclus zero. [Comparația pe perechi](../testing/hard-ab-elo.md#partide-pereche-și-elo)
 
+#### Matricea Hard cu bugete extinse · 21 noiembrie 2026
+
+- **Studiu istoric.** Cinci poziții, cache fix de 22.000 de intrări și patru trepte suplimentare, 44.000, 88.000, 200.000 și 300.000. [Politica nativă a ediției](#buget-adaptiv-în-prim-plan) identifică separat profilul activ.
+
+| Orizont măsurat | Rezultat |
+| --- | --- |
+| H7 exploratoriu | Niciuna dintre cele cinci poziții nu termină toate rădăcinile la 300.000. În Rotlewi, 200.000 termină H6 și găsește `Rd2`, mat în 11 confirmat la H17/H19. |
+| H5 în calea de joc din studiu | La 200.000 și 300.000 se termină toate rădăcinile H5. Mutările și costurile coincid între cele două trepte. |
+
+**Cum verificăm acoperirea orizontului?**
+
+Urma păstrează rădăcinile așteptate și pe cele efectiv terminate.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Acoperirea orizontului
+    accDescr: Comparația terminării rădăcinilor distinge o iterație încheiată de una parțială.
+    Budget["Treaptă de buget"] -->|înregistrează| Trace["Urma rădăcinilor"]
+    Trace -->|compară| Gate{"Toate terminate?"}
+    Gate -->|confirmă| Complete["Orizont complet"]
+    Gate -->|marchează| Partial["Orizont parțial"]
+```
+
+<details>
+<summary><strong>Legendă — buget, urmă și verdict</strong></summary>
+
+- Acoperirea cere `rootsCompleted == rootsExpected`. Păstrați scorul și tipul de limită din comparația încheiată.
+- La Byrne–Fischer, H6 complet a ales `Qc5`, iar Stockfish a preferat `Be6`. Aprecierea mutării și ΔElo cer probe distincte.
+
+</details>
+
+<details>
+<summary><strong>Referințe — diagnostic și politică</strong></summary>
+
+- [Diagnostic Native](../testing/native-diagnostics.md)
+- [Proba contorizării Native](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/evidence/NativeHardDiagnosticTest.java)
+- [Politica adaptivă a ediției](../../chess-core/src/main/resources/hard-adaptive.yaml)
+
+</details>
+
 ### Recaptura la frontiera Hard
 
 Garda de la rădăcină este eligibilă când un pion și o damă pot captura legal **același pion advers** de pe linia a șasea relativă. Dacă `P(s)` și `Q(s)` sunt casetele țintă ale acelor capturi legale, condiția este `P(s) ∩ Q(s) ≠ ∅`.
@@ -191,9 +232,15 @@ Basic caută două semimutări în poziții obișnuite. Contra unui rege singur,
 
 Auditul frontierei păstrează separat orizontul ordinar și bugetul recapturii legale. Păstrați scorurile acceptate pe capitole și verificați familii noi înaintea calificării. [Diagnostice Native](../testing/native-diagnostics.md) · [Pragurile problemelor](../testing/engine/puzzles/hard-puzzle-study.md)
 
+- **Studiu istoric.** Recaptura selectivă a păstrat 2,4‰ pierdere în lotul fix, însă în cele 24 de poziții independente a urcat de la 53,0‰ la 68,0‰. Prima probă încălcase și pragul Intermezzo pe `intermezzo-012`.
+- **Duel pereche.** Estimarea a fost +73 Elo, cu intervalul −137…+307. Statutul din studiu a rămas experimental. [Protocolul pe perechi](../testing/hard-ab-elo.md#partide-pereche-și-elo)
+
 ### Captura imediată de pion în căutarea Hard
 
 Un orizont par poate păstra captura imediată dacă următorul orizont impar complet amână captura aceluiași pion. Pionul rămâne pe aceeași casetă, iar linia capturii imediate păstrează cel puțin echilibrul material. Matul demonstrat are prioritate. [Configurația orizontului](../../chess-core/src/main/resources/match-ai.yaml)
+
+- **Martori istorici.** Cele patru poziții din Siciliana cu pion expus au trecut de la `Nc3` la `Nxe5`. Martorii cu pion apărat sau damă pe c7 au păstrat dezvoltarea.
+- **Limita rezultatului.** Poarta fixă a rămas la 10/10, iar cele 12 trasee de pe deschiderile neutre au coincis. [Martorii de frontieră ai ediției](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeDutchFrontierTest.java) își păstrează propriul contract.
 
 ### Verificarea schimburilor după o captură de pion
 
