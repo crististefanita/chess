@@ -84,6 +84,22 @@ flowchart LR
 - **Turnuri.** Martorul istoric testează locul în care rezerva este taxată. [Bugetul și repetiția în era curentă](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java) au propriul contract.
 - **Duel.** Cele 16 perechi A/B au avut trasee identice până la rezultat sau plafon. Intervalul diferenței de latență a inclus zero. [Comparația pe perechi](../testing/hard-ab-elo.md#partide-pereche-și-elo)
 
+#### Cinci decizii Hard în trei partide istorice
+
+| Poziție | Hard · H, noduri | Stockfish H17/H19 |
+| --- | --- | --- |
+| Lasker–Bauer, adăpost | `13...a6` · H4 · 44.000 | `13...g6` +6/+10 cp. `13...a6` −219/−236 cp. |
+| Lasker–Bauer, după `14...Nxh5` | `Qxh5+` · H4 · 44.000 | `15.Bxh7+` +676/+667 cp. `Qxh5+` 0/+9 cp. |
+| Rotlewi–Rubinstein, deflecție | `Qxh2+` · H4 · 47.000 | `...Rxc3` +740/+795 cp. `...Qe7` câștigă și ea cu +450/+445 cp. |
+| Rotlewi–Rubinstein, după `...Rxc3 gxh4` | `...Re3` · H4 · 47.000 | `...Rd2` +1319 cp și mat în 10. `...Re3` +14/0 cp. |
+| Byrne–Fischer, atacul asupra damei | `Nd1` · H5 · 29.752 | `...Be6` +291/+285 cp. Mutarea Hard −434/−460 cp. |
+
+- **Domeniu.** Verdictul H17/H19 este comparația Stockfish observată pentru fiecare poziție. Matricea următoare măsoară separat rădăcinile Hard la cache fix.
+
+- [Lasker–Bauer, Amsterdam 1889](https://classicchess.com/games/lasker-emanuel-vs-bauer-johann-hermann-1889-1/) arată atât condiția de adăpost a regelui (`13...g6` față de `13...a6`), cât și continuarea sacrificiului de nebun.
+- [Rotlewi–Rubinstein, Łódź 1907](https://classicchess.com/annotated/edward-lasker-chess-strategy-1921/rotlewi-georg-vs-rubinstein-akiba-1907/) leagă deflecția `...Rxc3` de pătratul e4 și de precizia `...Rd2` după acceptarea sacrificiului.
+- [Byrne–Fischer, 1956](https://www.chesshistory.com/winter/extra/byrnefischer.html) arată când `...Be6` poate lăsa atacul asupra damei pentru a câștiga tempo cu șah.
+
 #### Matricea Hard cu bugete extinse · 21 noiembrie 2026
 
 - **Studiu istoric.** Cinci poziții, cache fix de 22.000 de intrări și patru trepte suplimentare, 44.000, 88.000, 200.000 și 300.000. [Politica nativă a ediției](#buget-adaptiv-în-prim-plan) identifică separat profilul activ.
@@ -177,6 +193,38 @@ flowchart LR
 | Întreruptă | Lasă ramura și iterația neîncheiate. |
 
 [Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
+
+### Intrarea turnului după Rd4
+
+- **Martor istoric.** În [0IeST](https://lichess.org/training/0IeST), Hard a găsit Rd4 la 40.712 noduri. La …Qe8 urmează Rd8, cu Rxe8+ după interpunerea turnului.
+- **Apărarea critică.** …Rb8 oprește intrarea. Stockfish favorizează e5 (+468 cp) față de Rd7 (+7 cp). [Continuarea studiului](#pârghia-e5e6-după-apărarea-turnului)
+
+**Ce separă intrarea de pârghie?**
+
+```mermaid
+flowchart LR
+    accTitle: Apărările la intrarea turnului
+    accDescr: Apărarea aleasă după Rd4 determină continuarea studiată.
+    Move["Rd4"] -->|amenință| Reply{"Apărarea?"}
+    Reply -->|permite| Entry["Qe8 și Rd8"]
+    Reply -->|oprește| Lever["Rb8 și pârghia e5"]
+```
+
+<details>
+<summary><strong>Legendă — amenințare și apărare</strong></summary>
+
+- …Qe8 păstrează traseul turnului. …Rb8 cere compararea unei alte continuări din aceeași poziție.
+- Studiul măsoară răspunsuri la o poziție istorică. Profilul ediției urmează politica bugetului adaptiv.
+
+</details>
+
+<details>
+<summary><strong>Referințe — poziție și politică</strong></summary>
+
+- [Detectorul pârghiei](../../chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnLeverPolicy.java)
+- [Studiul frontierei Hard](../testing/engine/puzzles/hard-puzzle-study.md)
+
+</details>
 
 ### Pârghia e5–e6 după apărarea turnului
 
@@ -308,6 +356,9 @@ flowchart LR
 
 - **Catalogul studiului.** Prima alegere acceptată a urcat de la 1.209/1.238 la 1.214/1.238. Liniile materiale complete au rămas la 142/185.
 - **Forță.** Pe 12 starturi pereche, diferența a fost −17 Elo, cu intervalul [−206, +152]. Cele cinci partide neterminate ale candidatului limitează estimarea. [Protocol pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo)
+
+- **Limită de interpretare.** Cele 1.000 de poziții de mat au fost rezolvate la H5. Maximul observat a fost 7.660 de vizite și 86.835 de poziții generate.
+- **Întrerupere.** Păstrați starea bugetului și rezultatul distinct pentru mat, pat și repetiție. [Căutarea care produce dovada](../../chess-core/src/main/java/ro/atf/chess/engine/mate/ForcedMateSearch.java)
 
 ### Învățarea tiparelor tactice
 
