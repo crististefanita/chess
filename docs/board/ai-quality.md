@@ -192,6 +192,19 @@ Un orizont par poate păstra captura imediată dacă următorul orizont impar co
 
 Pentru rădăcini concurente, verificați schimbul de pion prin comparații încheiate la același orizont. Admiteți captura când câștigă comparația și demonstrează avantajul material în rezerva configurată. [Configurația orizontului](../../chess-core/src/main/resources/match-ai.yaml)
 
+### Conversia după Nxc6 și bugetul studiului
+
+Comparațiile istorice de mai jos folosesc Hard la 44.000 de noduri suplimentare. [Bugetul nativ curent](#buget-adaptiv-în-prim-plan) are propriul contract.
+
+| Poziție din studiu | `d3` | `e5` |
+| --- | ---: | ---: |
+| Siciliana cu `…h6`, după `…dxc6` | +250 cp | +100 cp |
+| Martorul cu `…bxc6`, `…Nf6` și `h3` | +175 cp | +248 cp |
+
+- Stockfish 19 la adâncimea 20 a comparat rădăcinile forțate. După `…dxc6`, `d3` a depășit `e5` în 10 din 10 poziții, iar căutarea liberă a ales `d3` în 8.
+- Bugetul fix de 60.000 a păstrat `e5` în poziția de referință. Ambele plafoane au produs 1.185/1.220 linii complete pe catalog, cu rezultate diferite pe două ID-uri.
+- Pentru o schimbare a bugetului, păstrați aceleași familii, cache și contabilizare. [Diagnosticul Native](../testing/native-diagnostics.md) · [Dovada pereche și intervalul](../testing/hard-ab-elo.md#partide-pereche-și-elo)
+
 ### Readmiterea calificată a rădăcinilor pentru mat
 
 1. Încheiați orizontul configurat pentru turnuri.
@@ -203,6 +216,41 @@ Raportați orizontul care a demonstrat matul. [Martori de buget și repetiție](
 #### Reperul calificării maturilor cu turnuri
 
 Verificați prima alegere și fiecare apărare legală fără să transmiteți cheia problemei motorului nativ. Evaluați separat etapele de material nerezolvate și legați prima pierdere WDL confirmată independent de prefixul legal. [Benchmarkul exhaustiv de mat](../testing/engine/puzzles/hard-puzzle-study.md)
+
+### Învățarea tiparelor tactice
+
+- **Martori istorici.** `training-078` verifică recaptura după șahul de turn. `training-107` verifică promovarea contra unui singur turn, inclusiv cazul în care recaptura lipsește.
+- **Controale ale ediției curente.** Frontiera, promovarea și transferul au selecții proprii. [Studiul frontierei native](#studiul-frontierei-native-și-auditul-puzzle-urilor)
+
+**Când poate dovada unui tipar schimba liderul?**
+
+Comparați candidații la același orizont în bugetul de decizie.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Proba tiparului
+    accDescr: Comparați candidații la același orizont în bugetul de decizie.
+    Rule["Tipar eligibil"] -->|compară| Proof{"Dovadă completă?"}
+    Proof -->|admite| Changed["Mutare confirmată"]
+    Proof -->|păstrează| Completed["Ultima completă"]
+```
+
+<details>
+<summary><strong>Legendă — proba tiparului</strong></summary>
+
+- Geometria selectează proba. Dovada verifică rădăcinile și răspunsul advers.
+- Întreruperea păstrează ultimul rezultat eligibil. Transferul se măsoară separat pe familii independente.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Martorii frontierei](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/NativeFrontierWitnessTest.java)
+- [Verificarea promovării](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/pawn/PromotionExchangePolicyTest.java)
+
+</details>
 
 ### Confirmarea promovării prin schimb închis
 
@@ -487,6 +535,16 @@ mvn @mavenRepo -pl atf-tests -am test '-Dtest=MatchAiBenchmarkTest' `
 </details>
 
 Scorul așteptat este `E = V + R/2` în miimi. Compară rădăcinile forțate la o adâncime comună încheiată. Păstrează scorul UCI brut și tipul de mat când WDL saturează. [Stockfish UCI](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html)
+
+### Urmărirea progresului Hard
+
+| Afirmație | Dovadă necesară |
+| --- | --- |
+| Corecția unei decizii | Poziție, rădăcină, replică adversă și același orizont. [Diagnostic Native](../testing/native-diagnostics.md) |
+| Transfer la poziții noi | Păstrați martorii pe ID și separați familiile de reglaj. [Auditul problemelor](#studiul-frontierei-native-și-auditul-puzzle-urilor) |
+| Schimbarea forței | Starturi pereche cu culori inversate, interval și partide neterminate. [Liga offline](#liga-offline) |
+
+- Fixați revizia, istoricul și politica efectivă. Raportați separat vizitele și latența. [Dovezi și calificare](#dovezi-și-calificare)
 
 ### Liga offline
 
