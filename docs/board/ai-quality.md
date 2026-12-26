@@ -89,6 +89,38 @@ Garda de la rădăcină este eligibilă când un pion și o damă pot captura le
 
 Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de la rădăcină, obiectivul și modul de extensie. Păstrați pătratul țintă când recaptura are țintă fixată. O citire din cache consumă în continuare o vizită. [Componente de recaptură și întrerupere](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/queen/NativeHardQueenFileTest.java)
 
+**Când poate căutarea Hard reutiliza un rezultat?**
+
+Fereastra, adâncimea și contextul poziției determină dacă o valoare poate fi folosită.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cache exact și limite în căutarea Hard
+    accDescr: Cheia fixează contextul. Intrarea exactă furnizează linia, iar o limită taie numai în fereastra compatibilă.
+    Found["Intrare găsită"] -->|compară| Kind{"Valoare exactă?"}
+    Kind -->|reia| Line["Scor și linie"]
+    Kind -->|verifică| Limit{"Atinge limita?"}
+    Limit -->|taie| Cut["Tăiere validă"]
+    Limit -->|caută| Search["Căutare normală"]
+```
+
+<details>
+<summary><strong>Legendă — cheie, valoare și fereastră</strong></summary>
+
+- Recaptura cu țintă fixată păstrează și caseta țintă în cheie.
+- O limită inferioară are nevoie de beta, iar o limită superioară de alfa.
+- O intrare întreruptă lasă rezultatul neîncheiat. Citirea contabilizează o vizită.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
+
+</details>
+
 | Intrare | Utilizare validă |
 |---|---|
 | Limită inferioară | Tăiere la beta sau peste beta. |
@@ -97,6 +129,52 @@ Memorați o linie exactă folosind poziția, adâncimea rămasă, distanța de l
 | Întreruptă | Lasă ramura și iterația neîncheiate. |
 
 [Componentele frontierei](../../atf-tests/src/test/java/ro/atf/chess/engine/coaching/regression/HintFrontierTest.java)
+
+### Pârghia e5–e6 după apărarea turnului
+
+- **Studiu istoric.** Comparația a folosit Hard cu 44.000 de noduri și o rezervă de 12.000 pentru pârghie. [Bugetul nativ curent](#buget-adaptiv-în-prim-plan) are propria politică.
+- **Responsabil.** [Detectorul pârghiei](../../chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnLeverPolicy.java) definește geometria. [Parametrii pârghiei](../../chess-core/src/main/resources/hard-pawn-lever.yaml) fixează pragurile.
+
+**Când acceptă studiul pârghia în locul liderului?**
+
+Comparația caută ambele alternative la același orizont din poziția măsurată.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Admiterea pârghiei în studiul Hard
+    accDescr: Rezerva verifică o alternativă legală unică. O probă incompletă păstrează liderul și resursele rămase.
+    Gate{"Geometrie validă?"} -->|rezervă| Pair{"Comparație completă?"}
+    Gate -->|continuă| Search["Căutare normală"]
+    Pair -->|respinge| Search
+    Pair -->|confirmă| Lever["Acceptă pârghia"]
+```
+
+<details>
+<summary><strong>Legendă — alternativă, rezervă și rezultat</strong></summary>
+
+- Căutarea cere un avantaj de cel puțin 1 cp fără pierdere de material la orizont.
+- Corecția reia căutarea din același punct după refuz și taxează vizitele deja folosite.
+- Regresiile se verifică pe ID. Succesul pe poziții este distinct de estimarea pe partide.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Detectorul pârghiei](../../chess-core/src/main/java/ro/atf/chess/engine/tactics/pawn/PawnLeverPolicy.java)
+- [Parametrii pârghiei](../../chess-core/src/main/resources/hard-pawn-lever.yaml)
+
+</details>
+
+| Lot istoric la 44.000 | Referință | Politică inițială | Corecție |
+|---|---:|---:|---:|
+| Catalog și lot intern, linii complete | 1.206/1.244 | 1.206/1.244 | 1.206/1.244 |
+| Lot public de regresie, prima mutare | 195/293 | 194/293 | 201/293 |
+| Lot public prospectiv, prima mutare | 5/30 | 6/30 | 6/30 |
+
+- **Refuzuri reproduse.** `…Qxc5` în `WUeGv` și `…Qf2` în `jo8oy` infirmă pârghiile propuse.
+- **Transfer observat.** Corecția recuperează șapte ID-uri pierdute și păstrează cele șase câștiguri. În cele 16 partide ulterioare, traseele UCI au coincis. [Date Lichess CC0](https://database.lichess.org/#puzzles) · [Dovezi pe poziții și partide](#dovezi-și-calificare)
 
 ### Calibrarea Basic cu adâncime selectivă
 
@@ -422,6 +500,38 @@ Scorul așteptat este `E = V + R/2` în miimi. Compară rădăcinile forțate la
 `AiLeagueBenchmarkTest` joacă Basic, Advanced și Hard din aceleași prefixe, cu culorile inversate. Raportează W/D/L/U și intervalul pe perechi. Partidele plafonate păstrează starea de neterminat. [Benchmarkul ligii](../../atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeagueBenchmarkTest.java)
 
 Testele de conversie nativă acoperă finalurile elementare de turn și damă în ambele culori. Bara din joc afișează scorul Stockfish din perspectiva albului.
+
+**Când ajunge candidatul Hard la comparația pe partide?**
+
+Verificarea pe poziții precedă estimarea separat raportată pe partide pereche.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Admiterea și estimarea în liga offline
+    accDescr: Dovada pe poziții decide admiterea. Culorile inversate și partidele neterminate rămân în estimare.
+    Fixture["Poziții fixate"] -->|rulează| Gate{"Transfer trecut?"}
+    Gate -->|admite| Pairs["Duel pereche"]
+    Gate -->|oprește| Hold["Elo nemăsurat"]
+    Pairs -->|estimează| Result["Elo cu interval"]
+```
+
+<details>
+<summary><strong>Legendă — admitere, pereche și incertitudine</strong></summary>
+
+- Identificați revizia, orizontul și bugetul înainte de evaluare.
+- O deschidere furnizează ambele culori. Partidele plafonate rămân neterminate.
+- Raportați W/D/L/U și intervalul pe perechi. Ancorele de produs au dovada lor.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Benchmarkul ligii](../../atf-tests/src/test/java/ro/atf/chess/calibration/league/AiLeagueBenchmarkTest.java)
+- [Protocolul pe perechi](../testing/hard-ab-elo.md#partide-pereche-și-elo)
+
+</details>
 
 #### Diagnosticul deciziei
 
