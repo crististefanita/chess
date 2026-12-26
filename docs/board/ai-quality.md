@@ -77,6 +77,13 @@ flowchart LR
 
 [Componentele bugetului adaptiv și ale întreruperii](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/HardAdaptivePolicyTest.java)
 
+#### Calificarea istorică a bugetului de 47.000
+
+- **Perimetru.** Studiul compară 44.000 de noduri cu un candidat care adaugă până la 3.000 pentru dovada de mat. [Bugetul nativ curent](#buget-adaptiv-în-prim-plan) identifică separat profilul ediției.
+- **Transfer.** Din 52 de poziții Lichess fixate înaintea rulării, matul în trei a trecut de la 12/14 la 14/14, iar liniile complete de la 28/52 la 30/52. Rezultatul material a rămas 16/38.
+- **Turnuri.** Martorul istoric testează locul în care rezerva este taxată. [Bugetul și repetiția în era curentă](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java) au propriul contract.
+- **Duel.** Cele 16 perechi A/B au avut trasee identice până la rezultat sau plafon. Intervalul diferenței de latență a inclus zero. [Comparația pe perechi](../testing/hard-ab-elo.md#partide-pereche-și-elo)
+
 ### Recaptura la frontiera Hard
 
 Garda de la rădăcină este eligibilă când un pion și o damă pot captura legal **același pion advers** de pe linia a șasea relativă. Dacă `P(s)` și `Q(s)` sunt casetele țintă ale acelor capturi legale, condiția este `P(s) ∩ Q(s) ≠ ∅`.
@@ -217,6 +224,44 @@ Raportați orizontul care a demonstrat matul. [Martori de buget și repetiție](
 
 Verificați prima alegere și fiecare apărare legală fără să transmiteți cheia problemei motorului nativ. Evaluați separat etapele de material nerezolvate și legați prima pierdere WDL confirmată independent de prefixul legal. [Benchmarkul exhaustiv de mat](../testing/engine/puzzles/hard-puzzle-study.md)
 
+### Dovada generică de mat · reper din 21 noiembrie 2026
+
+**Când se acceptă linia din dovada de mat?**
+
+Studiul istoric pornește din poziție și admite linia după rejucarea legală.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Admiterea dovezii istorice de mat
+    accDescr: Căutarea certifică linia și o rejucă legal. Dacă proba rămâne deschisă, Hard păstrează căutarea ordinară.
+    Root["Poziție"] -->|selectează| Trigger{"Două șahuri?"}
+    Trigger -->|caută| Replay{"Mat la replay?"}
+    Trigger -->|continuă| Normal["Căutare Hard"]
+    Replay -->|admite| Mate["Linie dovedită"]
+    Replay -->|revine| Normal
+```
+
+<details>
+<summary><strong>Legendă — eligibilitate, rejucare și consum</strong></summary>
+
+- Regula istorică cere cel puțin două șahuri legale. Rezerva are cel mult 3.000 de vizite și cinci semimutări.
+- Admiteți linia completă după verificarea legalității, matului și câștigătorului. O întrerupere duce la căutarea obișnuită.
+
+</details>
+
+<details>
+<summary><strong>Referințe — certificat și martori</strong></summary>
+
+- [Certificatul de mat din ediția curentă](../../chess-core/src/main/java/ro/atf/chess/engine/hard/HardMateCertificate.java)
+- [Buget și reluare în finalul de turnuri](../../atf-tests/src/test/java/ro/atf/chess/engine/hard/continuation/RookRootReentryTest.java)
+- [Benchmarkul exhaustiv](../testing/engine/puzzles/hard-puzzle-study.md)
+
+</details>
+
+- **Catalogul studiului.** Prima alegere acceptată a urcat de la 1.209/1.238 la 1.214/1.238. Liniile materiale complete au rămas la 142/185.
+- **Forță.** Pe 12 starturi pereche, diferența a fost −17 Elo, cu intervalul [−206, +152]. Cele cinci partide neterminate ale candidatului limitează estimarea. [Protocol pereche](../testing/hard-ab-elo.md#partide-pereche-și-elo)
+
 ### Învățarea tiparelor tactice
 
 - **Martori istorici.** `training-078` verifică recaptura după șahul de turn. `training-107` verifică promovarea contra unui singur turn, inclusiv cazul în care recaptura lipsește.
@@ -327,6 +372,14 @@ Rejucați secvențele UCI predate și verificați poziția rezultată și culoar
 ### Costul mutărilor legale și repertoriul Hard
 
 Verificați generarea legală prin teste diferențiale și păstrați mutarea, adâncimea și nodurile când comparați timpii. Repertoriul folosește poziții legale exacte și contextul recent. [Invariante de poziție](../testing/README.md#invariantele-legalității-poziției) · [Repertoriul YAML](../../chess-core/src/main/resources/ai-repertoire.yaml)
+
+| Întrebare | Dovadă din comparația istorică |
+| --- | --- |
+| Arborele legal coincide? | La patru semimutări, cele patru poziții au dat 197.281, 4.085.603, 43.238 și 2.103.487 de continuări, aceleași ca în Stockfish 19. |
+| Costul s-a schimbat? | Patru rulări alternante pe 48 de poziții locale au păstrat mutarea, adâncimea și nodurile. Medianele JVM au trecut de la 879 și 934 ms la 281 și 478 ms. |
+| Noile intrări au fost întâlnite? | Duelul tematic a exercitat cele șase intrări. Ambele rulări de calibrare pe deschiderile standard au avut zero întâlniri cu ele la mutarea lui Hard. |
+
+- Citați ruta pe care ați exercitat-o. [Invariante de poziție](../testing/README.md#invariantele-legalității-poziției) · [Diagnostic Native](../testing/native-diagnostics.md) · [Protocolul ancorei](#rezultatele-ancorei-externe)
 
 ### Rezolvarea quest-urilor cu obiectiv declarat
 
