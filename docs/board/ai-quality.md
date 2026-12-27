@@ -786,6 +786,7 @@ Auditați problemele cu politica efectivă a adversarului. Înregistrați mutare
 | 12 semimutări forțate și încă o captură legală, cu noduri disponibile | Motorul studiului oprește ramura la limita continuării forțate. | [Rejucarea celor 12 capturi și a celei de-a 13-a](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java) |
 | 12 semimutări forțate, șah și o evaziune legală, cu noduri disponibile | Motorul studiului oprește ramura înainte de a cerceta evaziunea. | [Rejucarea șahului după `Qxd4+`](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L30) |
 | Mat la a 12-a semimutare forțată | Motorul studiului acceptă rezultatul terminal înainte de controlul limitei. | [Rejucarea matului la limită](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L37) |
+| Pat la a 12-a semimutare forțată | Motorul studiului acceptă rezultatul terminal cu scor zero înainte de controlul limitei. | [Rejucarea patului după `Rxd4`](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L43) |
 | Buget de noduri epuizat în timpul schimbului | Motorul studiului oprește ramura la buget și refuză scorul parțial. | Schimbul neterminat și orizontul static refuzat |
 
 **Legendă**
