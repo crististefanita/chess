@@ -22,10 +22,10 @@ class HistoricalForcingTailReplayTest {
         var lastCapture = Move.fromUci("h4d4");
         check.same("The historical open exchange reaches a position out of check", false, position.isCheck());
         check.same("Only the thirteenth capture continues the exchange on d4", List.of(lastCapture),
-                position.legalCapturesAndPromotions().stream().filter(move -> move.to() == EXCHANGE_SQUARE).toList());
+                recapturesOnD4(position));
         var completed = position.play(lastCapture);
-        check.same("The thirteenth capture completes the exchange on d4", false,
-                completed.legalCapturesAndPromotions().stream().anyMatch(move -> move.to() == EXCHANGE_SQUARE));
+        check.same("The thirteenth capture completes the exchange on d4", List.of(),
+                recapturesOnD4(completed));
     }
 
     @Test void replaysTheOpenCheckAtTheHistoricalTwelvePlyBoundary(Checks check) {
@@ -52,8 +52,8 @@ class HistoricalForcingTailReplayTest {
         check.same("The side to move is out of check after twelve captures", false, position.isCheck());
         check.same("All three king moves are legal after the closed exchange", List.of("h8g7", "h8g8", "h8h7"),
                 position.legalMoves().stream().map(Move::uci).sorted().toList());
-        check.same("No legal capture on d4 continues the exchange", false,
-                position.legalCapturesAndPromotions().stream().anyMatch(move -> move.to() == EXCHANGE_SQUARE));
+        check.same("No legal capture on d4 continues the exchange", List.of(),
+                recapturesOnD4(position));
     }
 
     @Test void replaysTheOpenExchangeAtElevenHistoricalPlies(Checks check) {
@@ -61,9 +61,15 @@ class HistoricalForcingTailReplayTest {
         var next = Move.fromUci("d7d4");
         check.same("The eleventh capture leaves the king out of check", false, position.isCheck());
         check.same("The exchange still has one legal recapture on d4", List.of(next),
-                position.legalCapturesAndPromotions().stream().filter(move -> move.to() == EXCHANGE_SQUARE).toList());
-        check.same("The reply after the twelfth capture still includes h4d4", true,
-                position.play(next).legalCapturesAndPromotions().contains(Move.fromUci("h4d4")));
+                recapturesOnD4(position));
+        var atLimit = position.play(next);
+        check.same("The twelfth capture leaves the king out of check", false, atLimit.isCheck());
+        check.same("The exchange is still open at twelve with h4d4 as the only recapture", List.of(Move.fromUci("h4d4")),
+                recapturesOnD4(atLimit));
+    }
+
+    private static List<Move> recapturesOnD4(ChessPosition position) {
+        return position.legalCapturesAndPromotions().stream().filter(move -> move.to() == EXCHANGE_SQUARE).toList();
     }
 
     private static final String OPEN_EXCHANGE_FEN = "7k/3R4/3r4/3R4/rRrRRrRr/3r4/3R2K1/3r4 b - - 0 1";
