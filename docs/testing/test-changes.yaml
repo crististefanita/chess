@@ -7990,3 +7990,11 @@ testChanges:
     test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary
     contract: "Replay twelve legal captures on d4 and confirm that the exchange is closed, with the king out of check and legal moves available."
     allowDelete: false
+
+  - id: CHESS-J7-67-HISTORICAL-OPEN-STAND-PAT-POSITION
+    base: "a7af6d8c8beb5746d7e362bda0947a5721d52c53"
+    from: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtTheHistoricalTwelvePlyBoundary
+    contract: "Replay twelve legal captures to an unchecked position, with exactly one legal recapture still on d4."
+    allowDelete: false

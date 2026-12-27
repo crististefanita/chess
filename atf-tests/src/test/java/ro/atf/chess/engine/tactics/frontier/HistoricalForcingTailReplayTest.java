@@ -20,8 +20,9 @@ class HistoricalForcingTailReplayTest {
     @Test void replaysTheOpenExchangeAtTheHistoricalTwelvePlyBoundary(Checks check) {
         var position = replay("7k/3R4/3r4/3R4/rRrRRrRr/3r4/3R2K1/3r4 b - - 0 1", check);
         var lastCapture = Move.fromUci("h4d4");
-        check.same("A thirteenth capture is still legal at the historical boundary", true,
-                position.legalCapturesAndPromotions().contains(lastCapture));
+        check.same("The historical open exchange reaches a position out of check", false, position.isCheck());
+        check.same("Only the thirteenth capture continues the exchange on d4", List.of(lastCapture),
+                position.legalCapturesAndPromotions().stream().filter(move -> move.to() == EXCHANGE_SQUARE).toList());
         var completed = position.play(lastCapture);
         check.same("The thirteenth capture completes the exchange on d4", false,
                 completed.legalCapturesAndPromotions().stream().anyMatch(move -> move.to() == EXCHANGE_SQUARE));
