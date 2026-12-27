@@ -7982,3 +7982,11 @@ testChanges:
     test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysStalemateAtTheHistoricalTwelvePlyBoundary
     contract: "Replay twelve legal captures through the stalemating move and verify the side to move is out of check and has no legal reply."
     allowDelete: false
+
+  - id: CHESS-J7-66-HISTORICAL-FORCING-CLOSED-EXCHANGE
+    base: "8dd4fa1547bcc20abd5eba26e07f4a0860d74a23"
+    from: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary
+    contract: "Replay twelve legal captures on d4 and confirm that the exchange is closed, with the king out of check and legal moves available."
+    allowDelete: false

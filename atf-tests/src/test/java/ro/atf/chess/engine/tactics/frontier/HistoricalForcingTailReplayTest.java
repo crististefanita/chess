@@ -46,6 +46,15 @@ class HistoricalForcingTailReplayTest {
         check.same("The side to move has no legal reply after twelve plies", List.of(), position.legalMoves());
     }
 
+    @Test void replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary(Checks check) {
+        var position = replay("7k/3R4/3r4/3R4/rRrRRrR1/3r4/3R2K1/3r4 b - - 0 1", check);
+        check.same("The side to move is out of check after twelve captures", false, position.isCheck());
+        check.same("All three king moves are legal after the closed exchange", List.of("h8g7", "h8g8", "h8h7"),
+                position.legalMoves().stream().map(Move::uci).sorted().toList());
+        check.same("No legal capture on d4 continues the exchange", false,
+                position.legalCapturesAndPromotions().stream().anyMatch(move -> move.to() == EXCHANGE_SQUARE));
+    }
+
     private static ChessPosition replay(String fen, Checks check) {
         var position = ChessPosition.fromFen(fen);
         check.same("The historical prefix contains twelve plies", 12, TWELVE_CAPTURES.size());
