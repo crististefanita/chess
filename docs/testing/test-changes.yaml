@@ -7966,3 +7966,11 @@ testChanges:
     test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheOpenCheckAtTheHistoricalTwelvePlyBoundary
     contract: "Replay all twelve legal captures through the historical checking move and confirm both legal king evasions at that boundary."
     allowDelete: false
+
+  - id: CHESS-J7-61-HISTORICAL-FORCING-MATE
+    base: "4aebd8d17db5edf02fc572b1e828797d7ee7fed4"
+    from: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysMateAtTheHistoricalTwelvePlyBoundary
+    contract: "Replay twelve legal captures through the mating move and confirm the checked side has no evasion at the historical boundary."
+    allowDelete: false

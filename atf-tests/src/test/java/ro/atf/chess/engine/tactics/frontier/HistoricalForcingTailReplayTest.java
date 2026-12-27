@@ -34,6 +34,12 @@ class HistoricalForcingTailReplayTest {
                 position.legalMoves().stream().map(Move::uci).sorted().toList());
     }
 
+    @Test void replaysMateAtTheHistoricalTwelvePlyBoundary(Checks check) {
+        var position = replay("7k/3Q4/3r4/3R1B2/rRrRRrR1/3r4/3R3K/3r2R1 b - - 0 1", check);
+        check.same("The twelfth ply gives check", true, position.isCheck());
+        check.same("The checked side has no legal reply after twelve plies", List.of(), position.legalMoves());
+    }
+
     private static ChessPosition replay(String fen, Checks check) {
         var position = ChessPosition.fromFen(fen);
         check.same("The historical prefix contains twelve plies", 12, TWELVE_CAPTURES.size());
