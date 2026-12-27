@@ -8014,3 +8014,11 @@ testChanges:
     test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies
     contract: "Replay the historical recapture from ply eleven to twelve and verify that the unchecked exchange still has exactly one legal capture on d4."
     allowDelete: false
+
+  - id: CHESS-J7-70-NAMED-JAVA-ANCHORS
+    base: "0d67ac2436e993b951f50597f3af3124dc199432"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.DocumentationGovernanceTest#namedJavaAnchorsResolveToTheirDeclaredMethod
+    contract: "Admit a named Java declaration at the correct line and reject a different declaration or a line outside the file."
+    allowDelete: false

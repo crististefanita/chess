@@ -731,7 +731,8 @@ class DocumentationGovernanceTest {
     private static List<String> brokenLinks(Path root, Path source) throws IOException {
         var broken = new ArrayList<String>();
         var profile = new DocumentationLocalLinks.Profile(MarkdownLinkSyntax.Mode.INLINE_ONLY, true, false, false);
-        var inventory = MarkdownLinkSyntax.extract(Files.readAllLines(source), profile.mode(), profile.includeImages(), profile.maskInlineCode());
+        var lines = Files.readAllLines(source);
+        var inventory = MarkdownLinkSyntax.extract(lines, profile.mode(), profile.includeImages(), profile.maskInlineCode());
         for (var link : inventory.targets()) {
             var diagnostics = new ArrayList<Violation>();
             DocumentationLocalLinks.validateTarget(source, root, link.line(), link.destination(), profile, diagnostics);
@@ -740,11 +741,31 @@ class DocumentationGovernanceTest {
                 continue;
             }
             var target = DocumentationLinkTargets.resolve(root, source, link.destination());
-            if (target.isPresent() && !Files.isRegularFile(target.get().file())
-                    && (!target.get().anchor().isEmpty() || !Files.isDirectory(target.get().file())))
-                broken.add(link.destination());
+            if (target.isEmpty()) continue;
+            var local = target.get();
+            if (!Files.isRegularFile(local.file())) {
+                if (!local.anchor().isEmpty() || !Files.isDirectory(local.file())) broken.add(link.destination());
+                continue;
+            }
+            String issue = JavaMethodAnchors.problem(local.file(), local.anchor(), link.destination(), lines.get(link.line() - 1));
+            if (issue != null) broken.add(link.line() + " " + issue + " " + link.destination());
         }
         return broken;
+    }
+
+    @Test void namedJavaAnchorsResolveToTheirDeclaredMethod(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        Files.copy(root.resolve("atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java"),
+                folder.resolve("ReleaseGovernanceTest.java"));
+        var guide = Files.writeString(folder.resolve("README.md"), """
+                [ReleaseGovernanceTest#qualificationRejectsNativeEvidenceFromAnotherRunOfTheSameBuild](ReleaseGovernanceTest.java#L203)
+                [ReleaseGovernanceTest#qualificationRejectsNativeEvidenceFromAnotherRunOfTheSameBuild](ReleaseGovernanceTest.java#L179)
+                [ReleaseGovernanceTest#qualificationRejectsNativeEvidenceFromAnotherRunOfTheSameBuild](ReleaseGovernanceTest.java#L9000)
+                """);
+        check.same("The correct declaration resolves and the other method and missing line are refused", List.of(
+                "2 expected Java declaration ReleaseGovernanceTest#qualificationRejectsNativeEvidenceFromAnotherRunOfTheSameBuild"
+                        + " at L179, found ReleaseGovernanceTest#qualificationRequiresResultsInBothExtentReports in ReleaseGovernanceTest.java#L179",
+                "3 Java line range outside source in ReleaseGovernanceTest.java#L9000"), brokenLinks(folder, guide));
     }
 
     private static Set<String> anchors(Path document) throws IOException {
