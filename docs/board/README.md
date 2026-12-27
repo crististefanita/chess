@@ -285,12 +285,42 @@ flowchart LR
 
 - După abandon sau remiză prin acord, ultima poziție rămâne jucabilă în analiză. Matul și finalurile automate rămân finale. Poți explora de la o poziție anterioară.
 - În **Opțiunile tablei de analiză**, bifa **Analiză AI** controlează bara, becul și **Analizează toate mutările**. Raportul parcurge întreaga linie curentă, chiar dacă săgețile te-au dus la o poziție anterioară. Compară albul și negrul prin grafic, categorii și precizie. Din detaliul oricărei mutări poți reveni pe tablă sau porni din poziția de dinaintea mutării.
-- Când linia păstrează mutările unei partide încheiate, aceeași comandă deschide **Analiza partidei** cu jucătorul, AI-ul, graficul, toate mutările și estimările Elo disponibile. Dacă partida are loc în arhivă, raportul se salvează acolo. O ramură editată sau o linie jucată manual rămâne un studiu pe culori, cu precizie și categorii.
-- **Continuă ca partidă salvată** păstrează istoricul până la poziția selectată și folosește un loc liber dintre cele zece. Bifează **Lasă AI-ul să mute** pentru replici automate. Debifează pentru a juca ambele culori. Partida din care ai intrat în studiu își păstrează salvarea. Dacă toate locurile sunt ocupate, tabla păstrează linia deschisă. O continuare pornită cu un prefix din studiu păstrează graficul și precizia la final, cu Elo indisponibil pentru acea linie.
+- **Continuă ca partidă salvată** păstrează istoricul până la poziția selectată și folosește un loc liber dintre cele zece. Bifează **Lasă AI-ul să mute** pentru replici automate. Debifează pentru a juca ambele culori. Partida din care ai intrat în studiu își păstrează salvarea. Dacă toate locurile sunt ocupate, tabla păstrează linia deschisă.
 
 - Navigarea și mutările manuale pentru ambele culori urmează fluxul de analiză individuală. [Tabla de analiză Chess.com](https://support.chess.com/en/articles/8583825-how-do-i-use-the-analysis-board)
 
 </details>
+
+### Ce rezultat deschide analiza?
+
+Raportul partidei cere linia originală a unei partide încheiate.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Raportul partidei sau studiul pe culori
+    accDescr: Analiza deschide raportul partidei când linia păstrează mutările partidei încheiate. O ramură editată sau o linie jucată manual deschide un studiu pe culori.
+    Analyze["Analizează linia"] -->|verifică sursa| Source{"Final cu linie intactă?"}
+    Source -->|da| Review["Analiza partidei"]
+    Source -->|nu| Study["Studiu pe culori"]
+```
+
+<details>
+<summary><strong>Legendă — raport, Elo și arhivă</strong></summary>
+
+- **Analiza partidei** arată jucătorul, AI-ul, graficul, toate mutările și estimările Elo disponibile. Raportul se salvează în intrarea partidei dacă aceasta există în arhivă.
+- **Studiul pe culori** arată precizia și categoriile pentru ramura editată sau linia jucată manual. O continuare salvată cu prefix de studiu păstrează graficul și precizia la final. Elo rămâne indisponibil pentru acea linie.
+
+</details>
+
+<details>
+<summary><strong>Referințe — sursa raportului și continuarea</strong></summary>
+
+- [Proba liniei păstrate și a ramurii editate](../../atf-tests/src/test/java/ro/atf/chess/analysis/AnalysisLineTest.java#L124) verifică alegerea și când cursorul se află în istoric.
+
+</details>
+
+- Dacă alegi **Continuă de aici** direct din istoricul partidei, [locul de salvare depinde de sursa poziției](#pornire-reluare-și-navigare).
 
 ### Dovezi pentru tabla de analiză
 
