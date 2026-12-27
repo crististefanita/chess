@@ -18,7 +18,7 @@ class HistoricalForcingTailReplayTest {
             "d3d4", "d2d4", "d1d4", "e4d4", "c4d4", "b4d4", "a4d4", "d5d4", "f4d4", "g4d4", "d6d4", "d7d4");
 
     @Test void replaysTheOpenExchangeAtTheHistoricalTwelvePlyBoundary(Checks check) {
-        var position = replay("7k/3R4/3r4/3R4/rRrRRrRr/3r4/3R2K1/3r4 b - - 0 1", check);
+        var position = replay(OPEN_EXCHANGE_FEN, check);
         var lastCapture = Move.fromUci("h4d4");
         check.same("The historical open exchange reaches a position out of check", false, position.isCheck());
         check.same("Only the thirteenth capture continues the exchange on d4", List.of(lastCapture),
@@ -56,10 +56,26 @@ class HistoricalForcingTailReplayTest {
                 position.legalCapturesAndPromotions().stream().anyMatch(move -> move.to() == EXCHANGE_SQUARE));
     }
 
+    @Test void replaysTheOpenExchangeAtElevenHistoricalPlies(Checks check) {
+        var position = replay(OPEN_EXCHANGE_FEN, TWELVE_CAPTURES.subList(0, 11), check);
+        var next = Move.fromUci("d7d4");
+        check.same("The eleventh capture leaves the king out of check", false, position.isCheck());
+        check.same("The exchange still has one legal recapture on d4", List.of(next),
+                position.legalCapturesAndPromotions().stream().filter(move -> move.to() == EXCHANGE_SQUARE).toList());
+        check.same("The reply after the twelfth capture still includes h4d4", true,
+                position.play(next).legalCapturesAndPromotions().contains(Move.fromUci("h4d4")));
+    }
+
+    private static final String OPEN_EXCHANGE_FEN = "7k/3R4/3r4/3R4/rRrRRrRr/3r4/3R2K1/3r4 b - - 0 1";
+
     private static ChessPosition replay(String fen, Checks check) {
-        var position = ChessPosition.fromFen(fen);
         check.same("The historical prefix contains twelve plies", 12, TWELVE_CAPTURES.size());
-        for (String uci : TWELVE_CAPTURES) {
+        return replay(fen, TWELVE_CAPTURES, check);
+    }
+
+    private static ChessPosition replay(String fen, List<String> captures, Checks check) {
+        var position = ChessPosition.fromFen(fen);
+        for (String uci : captures) {
             var move = Move.fromUci(uci);
             check.same(uci + " is a legal capture on the exchange square", true,
                     move.to() == EXCHANGE_SQUARE && position.legalCapturesAndPromotions().contains(move));

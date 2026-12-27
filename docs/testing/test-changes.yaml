@@ -7998,3 +7998,11 @@ testChanges:
     test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtTheHistoricalTwelvePlyBoundary
     contract: "Replay twelve legal captures to an unchecked position, with exactly one legal recapture still on d4."
     allowDelete: false
+
+  - id: CHESS-J7-68-HISTORICAL-ELEVENTH-PLY-OPEN-EXCHANGE
+    base: "9a7e8f87243d91a66e518566a3580bb2daacce9d"
+    from: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java
+    test: ro.atf.chess.engine.tactics.frontier.HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies
+    contract: "Replay eleven legal captures and verify that the unchecked position still permits d7d4 and the ensuing h4d4 recapture."
+    allowDelete: false
