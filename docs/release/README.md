@@ -75,6 +75,7 @@ flowchart LR
 <summary><strong>Referințe — calificare și dovezi</strong></summary>
 
 - [Comenzile de promovare](../testing/android/ui-promotion.md#comenzi)
+- [Refuzul dovezii native din altă rulare a aceluiași APK și commit](../../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java#L203)
 - [Catalogul edițiilor](../../artifacts/releases/README.md)
 
 </details>
