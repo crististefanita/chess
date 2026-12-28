@@ -8,7 +8,7 @@ Află cum funcționează Chess Lab, cum verifici o schimbare sau cum consulți o
 | --- | --- |
 | Înțeleg aplicația | [Atlasul arhitecturii](architecture.md) |
 | Explorez partidele și puzzle-urile | [Tabla și jocul](board/README.md) |
-| Înțeleg o mutare sau o analiză | [Calitatea AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) |
+| Înțeleg o mutare sau o analiză | [Calitatea AI](board/ai-quality.md#control-la-fiecare-schimbare) · [Analiza partidei](board/game-review.md) · [Matricea forcing](board/ai-quality.md#regula-forcing-comună-pentru-hint-și-game-review) |
 | Revizuiesc o schimbare de cod | [Calitatea codului](code-quality.md) |
 | Rulez o verificare | [Execuția testelor](testing/execution/README.md#pe-scurt) |
 | Pregătesc sau verific o ediție | [Ghidul de livrare](release/README.md#calificare-și-publicare) · [Ediții publicate](../artifacts/releases/README.md) |
