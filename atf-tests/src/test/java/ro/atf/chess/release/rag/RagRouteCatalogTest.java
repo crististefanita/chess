@@ -1,17 +1,38 @@
 package ro.atf.chess.release.rag;
 
 import atf.testkit.AtfComponentTest;
+import java.io.IOException;
 import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import ro.atf.chess.audit.Checks;
 import ro.atf.chess.audit.ExtentAudit;
+import ro.atf.chess.testsupport.ProjectRoot;
 
 @AtfComponentTest
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class RagRouteCatalogTest {
+    @Test void forcingRoutesCiteTheExactHistoricalReplay(Checks check) throws IOException {
+        var root = ProjectRoot.locate();
+        String matrix = "docs/board/ai-quality.md";
+        String heading = "### Regula forcing comună pentru Hint și Game Review";
+        String probe = "atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java";
+        String proof = "HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies (" + probe + "#L59)";
+        var paths = List.of("chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java", probe);
+        for (String path : paths) {
+            var selection = ReleaseRag.select(root, List.of(path));
+            check.same("Exact forcing matrix citation for " + path, List.of(List.of(matrix, proof)),
+                    selection.inventory().citations().stream().filter(citation -> citation.heading().equals(heading))
+                            .map(citation -> List.of(citation.path(), citation.check())).toList());
+            check.same("The planner can select the complete historical replay class for " + path, true,
+                    selection.checks().contains("HistoricalForcingTailReplayTest"));
+        }
+        check.same("The common matrix appears once in a combined change", 1L, ReleaseRag.retrieve(root, paths).stream()
+                .filter(citation -> citation.heading().equals(heading)).count());
+    }
+
     @Test void allTopicsRenderTheirEditionText(Checks check) {
         for (var topic : RagRouteCatalog.Topic.values()) {
             var wording = RagEditionText.wording(topic);

@@ -620,15 +620,18 @@ public class ReleaseGovernanceTest {
         var root = ProjectRoot.locate();
         var aiPaths = List.of("chess-core/src/main/resources/ai-repertoire.yaml", "chess-core/src/main/resources/match-ai.yaml",
                 "chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java", "chess-core/src/main/java/ro/atf/chess/match/ChessMatch.java");
+        String aiProtocol = "### Control la fiecare schimbare";
         for (String source : aiPaths) {
             var citations = ReleaseRag.retrieve(root, List.of(source));
-            var ai = citations.stream().filter(citation -> citation.path().equals("docs/board/ai-quality.md")).toList();
+            var ai = citations.stream().filter(citation -> citation.path().equals("docs/board/ai-quality.md")
+                    && citation.heading().equals(aiProtocol)).toList();
             check.same(source + " cites Hard-transfer, history and external AI controls",
                     List.of("HardQuestTransferBenchmarkTest, RookEndgameHistoryTest și ChessBenchmarkSuite: Stockfish și liga offline"),
                     ai.stream().map(ReleaseRag.Citation::check).toList());
         }
         check.same("A multi-file AI diff cites the protocol once", 1L,
-                ReleaseRag.retrieve(root, aiPaths).stream().filter(citation -> citation.path().equals("docs/board/ai-quality.md")).count());
+                ReleaseRag.retrieve(root, aiPaths).stream().filter(citation -> citation.path().equals("docs/board/ai-quality.md")
+                        && citation.heading().equals(aiProtocol)).count());
         check.same("A root README-only change cites just the release workflow", List.of("docs/release/README.md"),
                 ReleaseRag.retrieve(root, List.of("README.md")).stream().map(ReleaseRag.Citation::path).toList());
     }

@@ -1,5 +1,6 @@
 package ro.atf.chess.release.rag;
 
+import atf.governance.documentation.links.DocumentationLinkTargets;
 import ro.atf.chess.release.ReleaseWorkspace;
 import ro.atf.chess.release.documentation.DocumentationPair;
 import java.io.IOException;
@@ -14,6 +15,7 @@ import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.yaml.snakeyaml.Yaml;
 
@@ -68,7 +70,9 @@ public final class ReleaseRag {
             String heading = wording.headingIn(document.lines());
             int line = document.lines().indexOf(heading) + 1;
             if (line == 0) throw new IOException(RagEditionText.MISSING_ANCHOR + owner + " " + heading);
-            var citation = new Citation(owner, line, heading, document.sha256(), topic.render(wording.template()));
+            String check = topic.render(wording.template());
+            if (topic == RagRouteCatalog.Topic.FORCING_REPLAY) check = document.forcingProbe(root, owner, line, check);
+            var citation = new Citation(owner, line, heading, document.sha256(), check);
             if (!result.contains(citation)) result.add(citation);
         }
         var inventory = new Inventory(result, paths.stream().filter(covered::contains).toList(),
@@ -77,6 +81,30 @@ public final class ReleaseRag {
     }
 
     private record Guidance(List<String> lines, String sha256) {
+        String forcingProbe(Path root, String owner, int headingLine, String testClass) throws IOException {
+            var namedLink = Pattern.compile("\\[(" + Pattern.quote(testClass)
+                    + "#\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)\\]\\(([^\\s)]+)\\)");
+            var links = lines.stream().skip(headingLine).takeWhile(line -> !line.startsWith("#"))
+                    .filter(line -> line.startsWith("|"))
+                    .flatMap(line -> namedLink.matcher(line).results()).toList();
+            String reference = owner + ":" + headingLine;
+            if (links.size() != 1) throw new IOException(RagEditionText.MISSING_MATRIX_PROBE + reference);
+            var probe = links.getFirst();
+            Path checkout = root.toRealPath();
+            var target = DocumentationLinkTargets.resolve(checkout, checkout.resolve(owner), probe.group(2))
+                    .orElseThrow(() -> new IOException(RagEditionText.INVALID_PROBE_TARGET + reference));
+            if (!Files.isRegularFile(target.file()) || !target.file().toRealPath().equals(checkout.resolve(RagRouteCatalog.FORCING_PROBE))) {
+                throw new IOException(RagEditionText.INVALID_PROBE_FILE + reference + " -> " + probe.group(2));
+            }
+            if (!target.anchor().matches("L[1-9][0-9]{0,8}")) throw new IOException(RagEditionText.MISSING_DECLARATION_ANCHOR + reference);
+            try (var source = Files.lines(target.file())) {
+                if (Integer.parseInt(target.anchor().substring(1)) > source.count()) {
+                    throw new IOException(RagEditionText.PROBE_LINE_OUTSIDE_SOURCE + reference + " -> " + probe.group(2));
+                }
+            }
+            return probe.group(1) + " (" + RagRouteCatalog.FORCING_PROBE + "#" + target.anchor() + ")";
+        }
+
         static Guidance read(Path path) throws IOException {
             String source = Files.readString(path, StandardCharsets.UTF_8).replace("\r\n", "\n");
             try {

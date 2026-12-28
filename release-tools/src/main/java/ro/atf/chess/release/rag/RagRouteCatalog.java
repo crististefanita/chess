@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 public final class RagRouteCatalog {
     private static final String TEST_GUIDE = "docs/testing/README.md";
     private static final String RELEASE_GUIDE = "docs/release/README.md";
+    static final String FORCING_PROBE = "atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java";
 
     public enum Topic {
         HARD_PRIORITIES("docs/feedback/hard.md", "HardDocumentationTest"),
@@ -62,6 +63,7 @@ public final class RagRouteCatalog {
                 "HintComparisonTest",
                 "AndroidReceiptTest",
                 "BoardSanity -AnalysisOnly -IncludeManualAnalysis"),
+        FORCING_REPLAY("docs/board/ai-quality.md", "HistoricalForcingTailReplayTest"),
         DECLARED_PUZZLES("docs/board/ai-quality.md", "TacticalAnalysisTest", "HardQuestTransferBenchmarkTest"),
         TACTICAL_HOLDOUT("docs/board/quest-curation.md",
                 "QuestCatalogTest",
@@ -316,6 +318,8 @@ public final class RagRouteCatalog {
                             "chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java"),
                     bind(Topic.MATCH_HINTS,
                             "chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java"),
+                    bind(Topic.FORCING_REPLAY,
+                            "chess-core/src/main/java/ro/atf/chess/engine/analysis/TacticalAnalysis.java", FORCING_PROBE),
                     bind(Topic.DECLARED_PUZZLES,
                             "chess-core/src/main/java/ro/atf/chess/engine/mate/ForcedMateSearch.java",
                             "chess-core/src/main/java/ro/atf/chess/puzzle/HardQuestSolver.java"),

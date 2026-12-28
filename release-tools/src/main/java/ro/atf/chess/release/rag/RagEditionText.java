@@ -7,6 +7,11 @@ final class RagEditionText {
     static final String REQUIRE_ARGS = "Utilizare: ";
     static final String WRITE_ERROR = "Ieșirea RAG nu a putut fi scrisă în UTF-8";
     static final String MISSING_ANCHOR = "Lipsește ancora citării: ";
+    static final String MISSING_MATRIX_PROBE = "Se așteaptă o singură probă numită în matrice: ";
+    static final String INVALID_PROBE_TARGET = "Destinație invalidă pentru probă: ";
+    static final String INVALID_PROBE_FILE = "Fișier de probă invalid: ";
+    static final String MISSING_DECLARATION_ANCHOR = "Lipsește ancora metodei Java: ";
+    static final String PROBE_LINE_OUTSIDE_SOURCE = "Linia probei depășește sursa: ";
     static final String MISSING_WORKFLOW = "Lipsește ancora fluxului de release";
     static final String ADVISORY = "Calificarea și publicarea au starea NOT_RUN.";
     static final String DOC_PAIR = "main EN / main_RO RO. Vezi %s (Documentație bilingvă).";
@@ -94,6 +99,7 @@ final class RagEditionText {
             case MATCH_HINTS -> new Wording(
                     "## Partidă și istoric",
                     "{}, {}, {}, {} și {}");
+            case FORCING_REPLAY -> new Wording("### Regula forcing comună pentru Hint și Game Review", "{}");
             case DECLARED_PUZZLES -> new Wording(
                     "### Rezolvarea quest-urilor cu obiectiv declarat",
                     "{} și {}");

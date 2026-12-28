@@ -1,4 +1,20 @@
 testChanges:
+  - id: J7-72-FORCING-RAG-RO
+    base: "c52b6af6a87228b5795008442ff6249029096b2d"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
+    contract: "Both exact paths cite the same matrix and named historical replay. The JVM plan can select its class and a combined change emits one matrix citation."
+    allowDelete: false
+
+  - id: J7-72-AI-PROTOCOL-RAG-RO
+    base: "c52b6af6a87228b5795008442ff6249029096b2d"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseGovernanceTest.java
+    test: ro.atf.chess.release.policy.ReleaseGovernanceTest#ragCitesTheAiProtocolForEachEngineInputAndKeepsReadmeFocused
+    contract: "Retain the external AI protocol controls and their deduplication at the exact heading when another section of the same guide is cited."
+    allowDelete: false
+
   - id: J7-71-PREFLIGHT-RUN-RECEIPT-RO
     base: "5f9daefc03179df4530014853ae4628e30049f09"
     from: atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java
