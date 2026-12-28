@@ -1,4 +1,20 @@
 testChanges:
+  - id: J7-74-RAG-EXACT-DECLARATION-RO
+    base: "d2fa88ec852fbcc67d2170509f18b99509606291"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
+    contract: "Retain the matrix citation and exact replay while rejecting another method of the same Java source in the advisory route."
+    allowDelete: false
+
+  - id: J7-74-SHARED-JAVA-DECLARATION-RO
+    base: "d2fa88ec852fbcc67d2170509f18b99509606291"
+    from: atf-tests/src/test/java/ro/atf/chess/governance/documentation/JavaMethodAnchors.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/governance/documentation/DocumentationGovernanceTest.java
+    test: ro.atf.chess.governance.documentation.DocumentationGovernanceTest#namedJavaAnchorsResolveToTheirDeclaredMethod
+    contract: "Retain Markdown anchor selection and declaration, neighbor and range controls through the shared verifier."
+    allowDelete: false
+
   - id: J7-72-FORCING-RAG-RO
     base: "c52b6af6a87228b5795008442ff6249029096b2d"
     from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java

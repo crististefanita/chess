@@ -3,6 +3,7 @@ package ro.atf.chess.release.rag;
 import atf.governance.documentation.links.DocumentationLinkTargets;
 import ro.atf.chess.release.ReleaseWorkspace;
 import ro.atf.chess.release.documentation.DocumentationPair;
+import ro.atf.chess.release.documentation.JavaDeclarationAnchors;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -97,11 +98,8 @@ public final class ReleaseRag {
                 throw new IOException(RagEditionText.INVALID_PROBE_FILE + reference + " -> " + probe.group(2));
             }
             if (!target.anchor().matches("L[1-9][0-9]{0,8}")) throw new IOException(RagEditionText.MISSING_DECLARATION_ANCHOR + reference);
-            try (var source = Files.lines(target.file())) {
-                if (Integer.parseInt(target.anchor().substring(1)) > source.count()) {
-                    throw new IOException(RagEditionText.PROBE_LINE_OUTSIDE_SOURCE + reference + " -> " + probe.group(2));
-                }
-            }
+            String issue = JavaDeclarationAnchors.problem(target.file(), target.anchor(), List.of(probe.group(1)));
+            if (issue != null) throw new IOException(RagEditionText.INVALID_DECLARATION_PROBE + reference + " " + issue + " " + probe.group(2));
             return probe.group(1) + " (" + RagRouteCatalog.FORCING_PROBE + "#" + target.anchor() + ")";
         }
 

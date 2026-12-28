@@ -11,7 +11,7 @@ final class RagEditionText {
     static final String INVALID_PROBE_TARGET = "Destinație invalidă pentru probă: ";
     static final String INVALID_PROBE_FILE = "Fișier de probă invalid: ";
     static final String MISSING_DECLARATION_ANCHOR = "Lipsește ancora metodei Java: ";
-    static final String PROBE_LINE_OUTSIDE_SOURCE = "Linia probei depășește sursa: ";
+    static final String INVALID_DECLARATION_PROBE = "Declarație invalidă pentru probă: ";
     static final String MISSING_WORKFLOW = "Lipsește ancora fluxului de release";
     static final String ADVISORY = "Calificarea și publicarea au starea NOT_RUN.";
     static final String DOC_PAIR = "main EN / main_RO RO. Vezi %s (Documentație bilingvă).";

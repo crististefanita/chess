@@ -2,10 +2,13 @@ package ro.atf.chess.release.rag;
 
 import atf.testkit.AtfComponentTest;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.io.TempDir;
 import ro.atf.chess.audit.Checks;
 import ro.atf.chess.audit.ExtentAudit;
 import ro.atf.chess.testsupport.ProjectRoot;
@@ -14,7 +17,7 @@ import ro.atf.chess.testsupport.ProjectRoot;
 @Tag("governance")
 @ExtendWith(ExtentAudit.class)
 class RagRouteCatalogTest {
-    @Test void forcingRoutesCiteTheExactHistoricalReplay(Checks check) throws IOException {
+    @Test void forcingRoutesCiteTheExactHistoricalReplay(Checks check, @TempDir Path fixture) throws IOException {
         var root = ProjectRoot.locate();
         String matrix = "docs/board/ai-quality.md";
         String heading = "### Regula forcing comună pentru Hint și Game Review";
@@ -31,6 +34,28 @@ class RagRouteCatalogTest {
         }
         check.same("The common matrix appears once in a combined change", 1L, ReleaseRag.retrieve(root, paths).stream()
                 .filter(citation -> citation.heading().equals(heading)).count());
+
+        var documents = ReleaseRag.retrieve(root, List.of(probe)).stream().map(ReleaseRag.Citation::path).distinct().toList();
+        for (String document : documents) {
+            Path location = fixture.resolve(document);
+            Files.createDirectories(location.getParent());
+            Files.copy(root.resolve(document), location);
+        }
+        Path source = fixture.resolve(probe);
+        Files.createDirectories(source.getParent());
+        Files.copy(root.resolve(probe), source);
+        Path guide = fixture.resolve(matrix);
+        String original = Files.readString(guide);
+        String namedLink = "[HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies](../../" + probe + "#L59)";
+        check.same("The replay keeps its declaration in the moved guide", 1L,
+                ReleaseRag.retrieve(fixture, List.of(probe)).stream().filter(citation -> citation.check().equals(proof)).count());
+        Files.writeString(guide, original.replace(namedLink, namedLink.replace("#L59", "#L50")));
+        String rejection = org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage();
+        check.same("RAG rejects another declaration in the same source", true,
+                rejection.contains("expected Java declaration HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies at L50")
+                        && rejection.contains("found HistoricalForcingTailReplayTest#replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary")
+                        && rejection.contains(probe + "#L50"));
     }
 
     @Test void allTopicsRenderTheirEditionText(Checks check) {
