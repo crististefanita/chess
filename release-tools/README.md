@@ -10,6 +10,36 @@ Modulul JVM autonom construiește `chess-release-tools`. Folosește RAG pentru s
 - Maven așază bibliotecile necesare rulării în `target/lib`. Manifestul JAR și `Get-ChessReleaseClasspath` folosesc această structură. Adaptorul verifică dependențele față de `lib/library-provenance.json` înainte de lansare. Reconstruiește modulul dacă lipsește un fișier sau dacă este modificat ori învechit.
 - `atf-tests` consumă JAR-ul compilat prin Maven și publică Extent din suitele proprii. Android și Web rulează separat. `ReleaseModuleLayoutTest` acoperă relocarea, dependențele alterate și preflight-ul XML. [Testul de componentă](../atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java)
 
+## Recipisa rulării preflight
+
+**Cum ajung XML-urile originale la poarta de promovare?**
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Captura și admiterea rulării preflight
+    accDescr: Invocarea candidatului scrie patru rapoarte. Recipisa le fixează identitatea și amprentele pentru admitere.
+    Run["Invocare Maven"] -->|scrie XML| Record["record-preflight"]
+    Record -->|fixează probe| Receipt["preflight-receipt.txt"]
+    Receipt -->|leagă XML| Gate{"preflight"}
+```
+
+<details>
+<summary><strong>Legendă — captură și admitere</strong></summary>
+
+- **Invocare.** Documentația, release-ul, Extent și `TestChangeReview` au același commit, selector și ID preflight. Revizuirea declară și baza Git. [Comenzile](../docs/release/README.md#calificare-și-publicare)
+- **Captură.** `record-preflight` verifică verdictul și identitatea din XML, apoi scrie cele patru amprente SHA-256 în recipisă.
+- **Admitere.** `preflight` verifică amprentele și cazurile din aceiași octeți. Refuză un XML trecut din altă invocare a aceluiași candidat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — surse și verificări</strong></summary>
+
+- [Implementare](src/main/java/ro/atf/chess/release/PreflightReceipt.java) · [TestChangePolicyTest#releasePreflightRequiresACleanCandidateAndTheMatchingReviewReceipt](../atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java)
+
+</details>
+
 ## Responsabilități
 
 ```mermaid

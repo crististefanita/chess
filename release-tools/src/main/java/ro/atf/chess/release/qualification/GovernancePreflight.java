@@ -63,6 +63,17 @@ public final class GovernancePreflight {
         }
     }
 
+    public static Element verifyReport(byte[] bytes, String name, String commit, String runId, String selector) throws IOException {
+        try {
+            var suite = XmlDocuments.parse(bytes, XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
+            verifySuite(suite, receiptClass(name), name, commit, runId);
+            require(property(suite, "test").equals(selector), "Wrong preflight selector: " + name);
+            return suite;
+        } catch (NativeXmlReports.InvalidReport invalid) {
+            throw new IOException("Cannot read governance receipt: " + name, invalid);
+        }
+    }
+
     private static int verifySuite(Element result, String suite, String name, String commit, String runId) throws IOException {
         require(result.getTagName().equals("testsuite") && result.getAttribute("name").equals(suite),
                 "Wrong governance suite: " + name);

@@ -116,7 +116,9 @@ flowchart LR
 
 </details>
 
-Cererea de calificare este YAML cu schema 1; se acceptă și JSON. Căile se rezolvă relativ la cerere. Preflight și calificarea folosesc ID-uri de rulare declarate separat. Directorul preflight conține recepțiile celor trei suite de guvernanță și recepția efectivă `TestChangeReview` pentru candidatul curat și strămoșul declarat. Cititoarele release-urilor istorice își păstrează contractele originale.
+- Cererea de calificare acceptă YAML sau JSON cu schema 1. Căile sunt relative la cerere.
+- `governance` indică cele patru XML-uri originale și `preflight-receipt.txt` pentru candidatul curat și strămoșul declarat. Preflight și calificarea au ID-uri separate. [Recipisa preflight](../../../release-tools/README.md#recipisa-rulării-preflight)
+- Cititoarele release-urilor istorice își păstrează contractele originale.
 
 ```yaml
 schema: 1

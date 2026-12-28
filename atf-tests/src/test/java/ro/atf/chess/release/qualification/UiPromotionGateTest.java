@@ -56,6 +56,19 @@ class UiPromotionGateTest {
         check.same("Unmapped RAG guidance stays advisory",List.of("new/advisory-path"),ReleaseRag.inspect(checkout,List.of("new/advisory-path")).needsReview());
         check.evidence("Synthetic promotion control",Files.readString(request));
     }
+
+    @Test void promotionRejectsAGovernanceReportFromAnotherPreflightRun(Checks check)throws Exception {
+        fixture("release-tools/README.md");
+        check.same("The clean candidate qualifies with the original governance reports",commit,verify().source());
+        Path extentXml=gov.resolve("TEST-"+GovernancePreflight.receiptClass("ExtentGovernanceTest")+".xml");
+        String original=Files.readString(extentXml);
+        Files.writeString(extentXml,original.replace(PREFLIGHT,RUN));
+        check.same("Promotion refuses a passing preflight report from another invocation",
+                "Governance report differs from the preflight run receipt: ExtentGovernanceTest",
+                org.junit.jupiter.api.Assertions.assertThrows(IOException.class,this::verify).getMessage());
+        Files.writeString(extentXml,original);
+        check.same("Restoring the original report restores admission",commit,verify().source());
+    }
     @Test void scopePolicyUsesActualUiOwnersAndKeepsNonUiChangesFree(Checks check) {
         check.same("Android UI needs compact analysis and replay",List.of("analysis-compact","replay-compact"),PromotionQualification.requiredUi(List.of(ANDROID)));
         check.same("Web UI needs browser compact evidence",List.of("web-compact"),PromotionQualification.requiredUi(List.of(WEB)));
@@ -272,12 +285,15 @@ class UiPromotionGateTest {
         request=folder.resolve("promotion.yaml");data=json.createObjectNode();data.put("schema",1).put("checkout",checkout.toString()).put("reviewBase",base).put("governance",gov.toString()).put("preflightRunId",PREFLIGHT).put("components",components.toString()).put("componentExtent",componentExtent.toString()).put("nativeRun",nativeRoot.toString()).put("nativeExtent",nativeExtent.toString());data.putObject("ui");save();
     }
     private void governance()throws Exception {
-        String props="<property name=\"chess.preflight.commit\" value=\""+commit+"\"/><property name=\"chess.preflight.runId\" value=\""+PREFLIGHT+"\"/>";
-        for(String name:List.of("DocumentationGovernanceTest","ReleaseGovernanceTest","ExtentGovernanceTest","TestChangeReview")) {
+        var suites=List.of("DocumentationGovernanceTest","ReleaseGovernanceTest","ExtentGovernanceTest","TestChangeReview");
+        String props="<property name=\"chess.preflight.commit\" value=\""+commit+"\"/><property name=\"chess.preflight.runId\" value=\""+PREFLIGHT+"\"/>"
+                +"<property name=\"test\" value=\""+String.join(",",suites)+"\"/>";
+        for(String name:suites) {
             String type=GovernancePreflight.receiptClass(name),method=name.equals("TestChangeReview")?"verifiesReviewedChanges(Checks)":"syntheticControl";
             String marker=name.equals("TestChangeReview")?"<system-out>J7_TEST_CHANGES "+base+" "+commit+"</system-out>":"";
             xml(gov,type,props,"<testcase classname=\""+type+"\" name=\""+method+"\">"+marker+"</testcase>");
         }
+        ReleaseGate.main(new String[]{"record-preflight",gov.toString(),checkout.toString(),base,PREFLIGHT});
     }
     private static void xml(Path root,String type,String props,String cases)throws IOException {
         Files.writeString(root.resolve("TEST-"+type+".xml"),"<testsuite name=\""+type+"\" tests=\""+(cases.isEmpty()?0:1)+"\" failures=\"0\" errors=\"0\" skipped=\"0\"><properties>"+props+"</properties>"+cases+"</testsuite>");

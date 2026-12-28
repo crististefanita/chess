@@ -31,6 +31,11 @@ class TestChangePolicyTest {
     private static final String METHOD = "ro.atf.chess.puzzle.QuestStepTest#restoresTheBoardBeforeAndAfterEachDefense";
     private static final String SUITE = "ro.atf.chess.release.changes.TestChangeReview";
 
+    private static final String RUN = "5".repeat(32);
+    private static final String FOREIGN_RUN = "6".repeat(32);
+    private static final List<String> SUITES = List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest",
+            "ExtentGovernanceTest", "TestChangeReview");
+
     @TempDir Path temporary;
 
     @Test void demandsAnExactReplacementAndRunsTheMigratedContract(Checks check) throws Exception {
@@ -101,34 +106,61 @@ class TestChangePolicyTest {
         write(repo, "notes.txt", "candidate");
         String head = commit(repo, "release candidate");
         Path receipts = Files.createDirectory(temporary.resolve("receipts"));
-        for (String name : List.of("DocumentationGovernanceTest", "ReleaseGovernanceTest", "ExtentGovernanceTest")) {
+        for (String name : SUITES.subList(0, 3)) {
             String suite = GovernancePreflight.receiptClass(name);
-            write(receipts, "TEST-" + suite + ".xml", suiteReceipt(suite, "<testcase classname=\"" + suite + "\" name=\"actualPassingCase\"/>", head));
+            write(receipts, "TEST-" + suite + ".xml",
+                    suiteReceipt(suite, head, "<testcase classname=\"" + suite + "\" name=\"passingCase\"/>"));
         }
+        check.rejects("Preflight requires the captured run receipt", IOException.class,
+                () -> ReleaseGate.preflight(receipts, repo, base, RUN));
         check.rejects("Passing ordinary governance cannot stand in for the explicit Git review", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + base, head));
+                () -> record(receipts, repo, base));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt(head, "J7_TEST_CHANGES " + base + " " + base));
         check.rejects("A receipt with the right base but another candidate is rejected", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + head + " " + head, head));
+                () -> record(receipts, repo, base));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt(head, "J7_TEST_CHANGES " + head + " " + head));
         check.rejects("A passing receipt for another base is rejected", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + head, head)
+                () -> record(receipts, repo, base));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt(head, "J7_TEST_CHANGES " + base + " " + head)
                 .replace("<system-out>", "<skipped/><system-out>"));
         check.rejects("A skipped testcase cannot acquire PASS from its suite counters", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
-        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt("J7_TEST_CHANGES " + base + " " + head, head));
-        ReleaseGate.preflight(receipts, repo, base, "5".repeat(32));
-        String currentReview = reviewReceipt("J7_TEST_CHANGES " + base + " " + head, head);
-        write(receipts, "TEST-" + SUITE + ".xml", currentReview.replace("5".repeat(32), "6".repeat(32)));
-        check.rejects("Even a matching Git marker cannot import a review from another run", IOException.class,
-                () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
-        write(receipts, "TEST-" + SUITE + ".xml", currentReview);
-        check.rejects("The old CLI without an expected execution ID cannot admit receipts", IllegalArgumentException.class,
-                () -> ReleaseGate.main(new String[]{"preflight", receipts.toString(), repo.toString(), base}));
+                () -> record(receipts, repo, base));
+        write(receipts, "TEST-" + SUITE + ".xml", reviewReceipt(head, "J7_TEST_CHANGES " + base + " " + head));
+        Path documentation = receipts.resolve("TEST-" + GovernancePreflight.receiptClass("DocumentationGovernanceTest") + ".xml");
+        String originalDocumentation = Files.readString(documentation);
+        Files.writeString(documentation, originalDocumentation.replace(RUN, FOREIGN_RUN));
+        check.rejects("A passing report from another invocation cannot be recorded", IOException.class,
+                () -> record(receipts, repo, base));
+        Files.writeString(documentation, originalDocumentation.replace(String.join(",", SUITES), "DocumentationGovernanceTest"));
+        check.rejects("A passing report from a narrower selector cannot be recorded", IOException.class,
+                () -> record(receipts, repo, base));
+        Files.writeString(documentation, originalDocumentation);
+        record(receipts, repo, base);
+        ReleaseGate.preflight(receipts, repo, base, RUN);
         check.same("The accepted clean candidate and distinct reviewed base agree with Git", head, GitTestChanges.read(repo, base).head());
+        check.rejects("The original run receipt cannot be silently replaced", IOException.class, () -> record(receipts, repo, base));
+        check.rejects("An intact dossier cannot qualify another declared invocation", IOException.class,
+                () -> ReleaseGate.preflight(receipts, repo, base, FOREIGN_RUN));
+        for (String name : SUITES) {
+            Path xml = receipts.resolve("TEST-" + GovernancePreflight.receiptClass(name) + ".xml");
+            String original = Files.readString(xml);
+            Files.writeString(xml, original.replace(RUN, FOREIGN_RUN));
+            check.same("Report from another invocation is rejected for " + name,
+                    "Governance report differs from the preflight run receipt: " + name,
+                    org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                            () -> ReleaseGate.preflight(receipts, repo, base, RUN)).getMessage());
+            Files.writeString(xml, original);
+        }
+        Files.writeString(documentation, originalDocumentation + "\n");
+        check.rejects("A report with intact identity and cases still needs its original bytes", IOException.class,
+                () -> ReleaseGate.preflight(receipts, repo, base, RUN));
+        Files.writeString(documentation, originalDocumentation);
+        ReleaseGate.preflight(receipts, repo, base, RUN);
         write(repo, "notes.txt", "uncommitted");
-        check.rejects("The receipt cannot qualify a dirty source tree", IOException.class, () -> ReleaseGate.preflight(receipts, repo, base, "5".repeat(32)));
+        check.rejects("The receipt cannot qualify a dirty source tree", IOException.class,
+                () -> ReleaseGate.preflight(receipts, repo, base, RUN));
+        check.rejects("The CLI requires the original run ID", IllegalArgumentException.class,
+                () -> ReleaseGate.main(new String[]{"preflight", receipts.toString(), repo.toString(), base}));
         check.rejects("The release CLI stops when root and base are omitted", IllegalArgumentException.class,
                 () -> ReleaseGate.main(new String[]{"preflight", receipts.toString()}));
     }
@@ -157,16 +189,26 @@ class TestChangePolicyTest {
                 """.formatted(base, OLD, NEW, METHOD, NATIVE);
     }
 
-    private static String reviewReceipt(String marker, String commit) {
-        return suiteReceipt(SUITE, "<testcase classname=\"" + SUITE + "\" name=\"verifiesReviewedChanges(Checks)\"><system-out>"
-                + marker + "</system-out></testcase>", commit);
+    private static void record(Path receipts, Path repo, String base) throws IOException {
+        ReleaseGate.main(new String[]{"record-preflight", receipts.toString(), repo.toString(), base, RUN});
     }
 
-    private static String suiteReceipt(String suite, String body, String commit) {
-        return "<testsuite name=\"" + suite + "\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\">"
-                + "<properties><property name=\"chess.preflight.commit\" value=\"" + commit + "\"/>"
-                + "<property name=\"chess.preflight.runId\" value=\"" + "5".repeat(32) + "\"/></properties>"
-                + body + "</testsuite>";
+    private static String reviewReceipt(String head, String marker) {
+        return suiteReceipt(SUITE, head, "<testcase classname=\"" + SUITE + "\" name=\"verifiesReviewedChanges(Checks)\"><system-out>"
+                + marker + "</system-out></testcase>");
+    }
+
+    private static String suiteReceipt(String suite, String head, String body) {
+        return """
+                <testsuite name="%s" tests="1" failures="0" errors="0" skipped="0">
+                  <properties>
+                    <property name="chess.preflight.commit" value="%s"/>
+                    <property name="chess.preflight.runId" value="%s"/>
+                    <property name="test" value="%s"/>
+                  </properties>
+                  %s
+                </testsuite>
+                """.formatted(suite, head, RUN, String.join(",", SUITES), body);
     }
 
     private Path initialize() throws Exception {

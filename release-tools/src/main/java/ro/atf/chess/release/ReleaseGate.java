@@ -43,10 +43,12 @@ public final class ReleaseGate {
                     result.english(), result.romanian(), result.documents(), result.links(), result.sectionLinks());
             return;
         }
-        if (args.length > 0 && "preflight".equals(args[0])) {
-            if (args.length != 5) throw new IllegalArgumentException("Expected preflight <Surefire directory> <Git root> <base SHA> <run ID>");
-            preflight(Path.of(args[1]), Path.of(args[2]), args[3], args[4]);
-            System.out.println("PASS preflight " + String.join(", ", GOVERNANCE) + ", TestChangeReview");
+        if (args.length > 0 && ("preflight".equals(args[0]) || "record-preflight".equals(args[0]))) {
+            if (args.length != 5) throw new IllegalArgumentException("Expected " + args[0] + " <Surefire directory> <Git root> <base SHA> <run ID>");
+            boolean record = "record-preflight".equals(args[0]);
+            var snapshot = preflightSource(Path.of(args[2]), args[3]);
+            PreflightReceipt.admit(Path.of(args[1]), snapshot, args[4], record);
+            System.out.println("PASS " + args[0] + " " + PreflightReceipt.SELECTOR);
             return;
         }
         if (args.length == 4 && "signing-continuity".equals(args[0])) {
@@ -83,13 +85,15 @@ public final class ReleaseGate {
     }
 
     public static void preflight(Path reports, Path checkout, String base, String runId) throws IOException {
+        PreflightReceipt.admit(reports, preflightSource(checkout, base), runId, false);
+    }
+
+    private static GitTestChanges.Snapshot preflightSource(Path checkout, String base) throws IOException {
         var snapshot = GitTestChanges.read(checkout, base);
         if (!snapshot.clean() || snapshot.base().equals(snapshot.head())) {
             throw new IOException("Release preflight needs a clean candidate and a distinct ancestor as Git review base");
         }
-        preflight(reports, snapshot.head(), runId);
-        GovernancePreflight.verify(reports, snapshot.head(), runId, List.of("TestChangeReview"));
-        TestChangeReceipt.verify(reports, snapshot);
+        return snapshot;
     }
 
     /** Checks identified governance; the release CLI additionally verifies the actual Git review. */

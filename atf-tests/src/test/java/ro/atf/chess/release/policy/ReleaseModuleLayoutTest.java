@@ -158,9 +158,9 @@ class ReleaseModuleLayoutTest {
                 "<!DOCTYPE testsuite [<!ENTITY x SYSTEM 'file:///must-not-be-read'>]><testsuite/>");
         var blocked = powershell(classpath + "; $base = git -C " + quote(project) + " rev-parse HEAD^; & "
                 + quote(Path.of(System.getProperty("java.home"), "bin", "java.exe"))
-                + " -cp $cp ro.atf.chess.release.ReleaseGate preflight " + quote(receipts) + " "
+                + " -cp $cp ro.atf.chess.release.ReleaseGate record-preflight " + quote(receipts) + " "
                 + quote(project) + " $base " + "'11111111111111111111111111111111'; exit $LASTEXITCODE");
-        check.same("The original standalone preflight reaches shared XML admission and rejects a declaration. "+blocked.output(), true,
+        check.same("Standalone receipt recording reaches shared XML admission and rejects a declaration. "+blocked.output(), true,
                 blocked.exit() != 0 && blocked.output().contains("GOV-XML") && !blocked.output().contains("NoClassDefFoundError"));
     }
 

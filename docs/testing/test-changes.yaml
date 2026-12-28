@@ -1,4 +1,28 @@
 testChanges:
+  - id: J7-71-PREFLIGHT-RUN-RECEIPT-RO
+    base: "5f9daefc03179df4530014853ae4628e30049f09"
+    from: atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/changes/TestChangePolicyTest.java
+    test: ro.atf.chess.release.changes.TestChangePolicyTest#releasePreflightRequiresACleanCandidateAndTheMatchingReviewReceipt
+    contract: "Retain the clean candidate, review base and passing case checks. Refuse a passing XML from another invocation of the same candidate and refuse changes to the recorded XML bytes."
+    allowDelete: false
+
+  - id: J7-71-PREFLIGHT-PROMOTION-RO
+    base: "5f9daefc03179df4530014853ae4628e30049f09"
+    from: atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/qualification/UiPromotionGateTest.java
+    test: ro.atf.chess.release.qualification.UiPromotionGateTest#promotionRejectsAGovernanceReportFromAnotherPreflightRun
+    contract: "A clean tooling diff retains its native admission outcome, and promotion refuses a preflight XML from another execution."
+    allowDelete: false
+
+  - id: J7-71-PREFLIGHT-STANDALONE-RO
+    base: "5f9daefc03179df4530014853ae4628e30049f09"
+    from: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/policy/ReleaseModuleLayoutTest.java
+    test: ro.atf.chess.release.policy.ReleaseModuleLayoutTest#outputAndClasspathChecksFailBeforeCredentialsAreUsed
+    contract: "The standalone receipt recorder uses the existing checked classpath and rejects a DTD in the native XML."
+    allowDelete: false
+
   - id: CHESS-RELEASE-0182-PUBLICATION-RO-GRADLE
     base: "d2fb99d1215bfa8f03f9ae99af2764caf4320e2a"
     from: android/app/build.gradle

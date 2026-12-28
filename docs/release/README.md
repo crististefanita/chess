@@ -256,17 +256,24 @@ New-Item -ItemType Directory -Force -Path $probeTemp | Out-Null
 $forkTemp = '-DargLine=-Djava.io.tmpdir="{0}"' -f $probeTemp
 $preflightCommit = git rev-parse HEAD
 $preflightRun = [guid]::NewGuid().ToString('N')
+$preflightSelector = 'DocumentationGovernanceTest,ReleaseGovernanceTest,ExtentGovernanceTest,TestChangeReview'
+$preflightReports = 'atf-tests/target/surefire-reports'
 $identity = @("-Dchess.preflight.commit=$preflightCommit", "-Dchess.preflight.runId=$preflightRun")
-mvn @mavenRepo test $forkTemp "-Dtest=ChessGovernanceSuite" "-Dchess.extent=$governanceExtent" @identity
-mvn @mavenRepo test $forkTemp "-Dtest=TestChangeReview" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$testChangeExtent" @identity
+mvn @mavenRepo -pl atf-tests -am test $forkTemp '-Dsurefire.failIfNoSpecifiedTests=false' `
+  "-Dtest=$preflightSelector" "-Dchess.testChanges.base=$reviewBase" "-Dchess.extent=$governanceExtent" @identity
+if ($LASTEXITCODE) { throw 'Guvernanța preflight a eșuat' }
 . ./release-tools/scripts/ReleaseWorkspace.ps1
 $releaseClasspath = Get-ChessReleaseClasspath -ModuleRoot (Resolve-Path ./release-tools)
-java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight atf-tests/target/surefire-reports . $reviewBase $preflightRun
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate record-preflight $preflightReports . $reviewBase $preflightRun
+if ($LASTEXITCODE) { throw 'Recipisa preflight nu a fost capturată' }
+java -cp $releaseClasspath ro.atf.chess.release.ReleaseGate preflight $preflightReports . $reviewBase $preflightRun
+if ($LASTEXITCODE) { throw 'Preflight a refuzat dovezile' }
 ```
 
 </details>
 
-Preflight verifică exact candidatul și strămoșul revizuit. Cele trei recepții originale de suită și recepția revizuirii Git au același ID preflight și cazuri unice trecute. Calificarea folosește propriul ID.
+- **Preflight.** Cele patru XML-uri vin din aceeași invocare pentru candidatul curat. Revizuirea identifică strămoșul. Păstrați XML-urile cu [recipisa preflight](../../release-tools/README.md#recipisa-rulării-preflight).
+- **Calificare.** Folosește propriul ID și citește dosarul preflight original.
 
 <details>
 <summary><strong>Colectează recepțiile ediției</strong></summary>
