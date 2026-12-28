@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.LinkedHashSet;
@@ -55,11 +56,13 @@ public final class ReleaseRag {
         var covered = new java.util.HashSet<String>();
         var result = new ArrayList<Citation>();
         var documents = new HashMap<String, Guidance>();
+        var citedTopics = EnumSet.noneOf(RagRouteCatalog.Topic.class);
         for (var route : RagRouteCatalog.ROUTES) {
             var matches = paths.stream().filter(route::matches).toList();
             if (matches.isEmpty()) continue;
             covered.addAll(matches);
             var topic = route.topic();
+            if (!citedTopics.add(topic)) continue;
             checks.addAll(topic.checks());
             String owner = topic.document();
             var document = documents.get(owner);

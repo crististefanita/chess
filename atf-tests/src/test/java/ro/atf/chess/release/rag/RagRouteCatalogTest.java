@@ -32,8 +32,14 @@ class RagRouteCatalogTest {
             check.same("The planner can select the complete historical replay class for " + path, true,
                     selection.checks().contains("HistoricalForcingTailReplayTest"));
         }
-        check.same("The common matrix appears once in a combined change", 1L, ReleaseRag.retrieve(root, paths).stream()
+        var forward = ReleaseRag.select(root, paths);
+        var reverse = ReleaseRag.select(root, paths.reversed());
+        check.same("The common matrix appears once in a combined change", 1L, forward.inventory().citations().stream()
                 .filter(citation -> citation.heading().equals(heading)).count());
+        check.same("Reversing the diff yields the same citations", forward.inventory().citations(), reverse.inventory().citations());
+        check.same("Reversing the diff yields the same planned checks", forward.checks(), reverse.checks());
+        check.same("The forward diff reports both inputs in order", paths, forward.inventory().covered());
+        check.same("The reverse diff reports both inputs in order", paths.reversed(), reverse.inventory().covered());
 
         var documents = ReleaseRag.retrieve(root, List.of(probe)).stream().map(ReleaseRag.Citation::path).distinct().toList();
         for (String document : documents) {

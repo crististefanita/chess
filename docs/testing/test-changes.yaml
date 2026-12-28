@@ -1,4 +1,12 @@
 testChanges:
+  - id: J7-76-FORCING-SINGLE-CITATION-RO
+    base: "e9f8fe3917533338702f61c427afbd97bf5aba38"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
+    contract: "Retain the named historical replay and its refusal. Both diff orders publish the same guidance and plan, with each input covered and the forcing matrix cited once."
+    allowDelete: false
+
   - id: J7-75-FORCING-DIAGNOSTIC-ROW-RO
     base: "51602190f4c6d5c610b6b3afcb101a7f4c6c4fac"
     from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
