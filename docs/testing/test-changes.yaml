@@ -8102,3 +8102,11 @@ testChanges:
     test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
     contract: "Cite only the marked declaration when both historical Java links are valid, follow a moved mark, and reject no mark or two marks."
     allowDelete: false
+
+  - id: CHESS-J7-78-PRIMARY-FORCING-PROBE-ROWS
+    base: "d875ff5d5591ef239a4eeec9a5aa730b11de0aba"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
+    contract: "Refuse two primary marks with both exact Markdown rows and report both updated locations when the matrix moves."
+    allowDelete: false

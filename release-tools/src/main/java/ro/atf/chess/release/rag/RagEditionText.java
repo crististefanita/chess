@@ -9,6 +9,7 @@ final class RagEditionText {
     static final String MISSING_ANCHOR = "Lipsește ancora citării: ";
     static final String PRIMARY_MATRIX_PROBE = "**Probă principală** ";
     static final String MISSING_MATRIX_PROBE = "Se așteaptă o singură probă principală în matrice: ";
+    static final String MULTIPLE_MATRIX_PROBES = "Mai multe probe principale în matrice: ";
     static final String INVALID_PRIMARY_LINK = "Se așteaptă un link Java cu numele probei principale: ";
     static final String INVALID_PROBE_TARGET = "Destinație invalidă pentru probă: ";
     static final String INVALID_PROBE_FILE = "Fișier de probă invalid: ";

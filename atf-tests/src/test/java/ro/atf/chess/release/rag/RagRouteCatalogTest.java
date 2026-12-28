@@ -67,10 +67,19 @@ class RagRouteCatalogTest {
         Files.writeString(guide, original.replace(marker + namedLink, namedLink));
         check.same("Two named links require a primary mark", true, org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
                 () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage().startsWith(RagEditionText.MISSING_MATRIX_PROBE));
-        Files.writeString(guide, original.replace(alternateLink, marker + alternateLink));
-        check.same("Two primary marks are ambiguous", true, org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
-                () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage().startsWith(RagEditionText.MISSING_MATRIX_PROBE));
         long rowLine = original.lines().takeWhile(line -> !line.contains(namedLink)).count() + 1;
+        long alternateLine = original.lines().takeWhile(line -> !line.contains(alternateLink)).count() + 1;
+        String duplicate = original.replace(alternateLink, marker + alternateLink);
+        Files.writeString(guide, duplicate);
+        check.same("Two primary marks name both conflicting rows",
+                RagEditionText.MULTIPLE_MATRIX_PROBES + matrix + ":" + rowLine + ", " + matrix + ":" + alternateLine,
+                org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                        () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage());
+        Files.writeString(guide, "\n" + duplicate);
+        check.same("Both reported rows follow a shift in the matrix",
+                RagEditionText.MULTIPLE_MATRIX_PROBES + matrix + ":" + (rowLine + 1) + ", " + matrix + ":" + (alternateLine + 1),
+                org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                        () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage());
         Files.writeString(guide, original.replace(namedLink, namedLink.replace("#L59", "#L50")));
         String rejection = org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
                 () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage();

@@ -102,7 +102,11 @@ public final class ReleaseRag {
                 if (!link.lookingAt()) throw new IOException(RagEditionText.INVALID_PRIMARY_LINK + owner + ":" + (index + 1));
                 links.add(new MatrixLink(index + 1, link.group(1), link.group(2)));
             }
-            if (links.size() != 1) throw new IOException(RagEditionText.MISSING_MATRIX_PROBE + owner + ":" + headingLine);
+            if (links.isEmpty()) throw new IOException(RagEditionText.MISSING_MATRIX_PROBE + owner + ":" + headingLine);
+            if (links.size() > 1) {
+                String references = String.join(", ", links.stream().map(link -> owner + ":" + link.line()).toList());
+                throw new IOException(RagEditionText.MULTIPLE_MATRIX_PROBES + references);
+            }
             var probe = links.getFirst();
             String reference = owner + ":" + probe.line();
             Path checkout = root.toRealPath();
