@@ -1,4 +1,12 @@
 testChanges:
+  - id: J7-75-FORCING-DIAGNOSTIC-ROW-RO
+    base: "51602190f4c6d5c610b6b3afcb101a7f4c6c4fac"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
+    contract: "Retain the matrix heading for an accepted citation and name the exact row for a rejected Java declaration in the same source."
+    allowDelete: false
+
   - id: J7-74-RAG-EXACT-DECLARATION-RO
     base: "d2fa88ec852fbcc67d2170509f18b99509606291"
     from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java

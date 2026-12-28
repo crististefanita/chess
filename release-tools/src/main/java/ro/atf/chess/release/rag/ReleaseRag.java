@@ -82,25 +82,33 @@ public final class ReleaseRag {
     }
 
     private record Guidance(List<String> lines, String sha256) {
+        private record MatrixLink(int line, String label, String href) { }
+
         String forcingProbe(Path root, String owner, int headingLine, String testClass) throws IOException {
             var namedLink = Pattern.compile("\\[(" + Pattern.quote(testClass)
                     + "#\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)\\]\\(([^\\s)]+)\\)");
-            var links = lines.stream().skip(headingLine).takeWhile(line -> !line.startsWith("#"))
-                    .filter(line -> line.startsWith("|"))
-                    .flatMap(line -> namedLink.matcher(line).results()).toList();
-            String reference = owner + ":" + headingLine;
-            if (links.size() != 1) throw new IOException(RagEditionText.MISSING_MATRIX_PROBE + reference);
+            var links = new ArrayList<MatrixLink>();
+            for (int index = headingLine; index < lines.size(); index++) {
+                String row = lines.get(index);
+                if (row.startsWith("#")) break;
+                if (!row.startsWith("|")) continue;
+                int rowLine = index + 1;
+                namedLink.matcher(row).results()
+                        .forEach(link -> links.add(new MatrixLink(rowLine, link.group(1), link.group(2))));
+            }
+            if (links.size() != 1) throw new IOException(RagEditionText.MISSING_MATRIX_PROBE + owner + ":" + headingLine);
             var probe = links.getFirst();
+            String reference = owner + ":" + probe.line();
             Path checkout = root.toRealPath();
-            var target = DocumentationLinkTargets.resolve(checkout, checkout.resolve(owner), probe.group(2))
+            var target = DocumentationLinkTargets.resolve(checkout, checkout.resolve(owner), probe.href())
                     .orElseThrow(() -> new IOException(RagEditionText.INVALID_PROBE_TARGET + reference));
             if (!Files.isRegularFile(target.file()) || !target.file().toRealPath().equals(checkout.resolve(RagRouteCatalog.FORCING_PROBE))) {
-                throw new IOException(RagEditionText.INVALID_PROBE_FILE + reference + " -> " + probe.group(2));
+                throw new IOException(RagEditionText.INVALID_PROBE_FILE + reference + " -> " + probe.href());
             }
             if (!target.anchor().matches("L[1-9][0-9]{0,8}")) throw new IOException(RagEditionText.MISSING_DECLARATION_ANCHOR + reference);
-            String issue = JavaDeclarationAnchors.problem(target.file(), target.anchor(), List.of(probe.group(1)));
-            if (issue != null) throw new IOException(RagEditionText.INVALID_DECLARATION_PROBE + reference + " " + issue + " " + probe.group(2));
-            return probe.group(1) + " (" + RagRouteCatalog.FORCING_PROBE + "#" + target.anchor() + ")";
+            String issue = JavaDeclarationAnchors.problem(target.file(), target.anchor(), List.of(probe.label()));
+            if (issue != null) throw new IOException(RagEditionText.INVALID_DECLARATION_PROBE + reference + " " + issue + " " + probe.href());
+            return probe.label() + " (" + RagRouteCatalog.FORCING_PROBE + "#" + target.anchor() + ")";
         }
 
         static Guidance read(Path path) throws IOException {

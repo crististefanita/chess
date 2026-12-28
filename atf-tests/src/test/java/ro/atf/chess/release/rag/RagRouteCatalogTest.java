@@ -47,11 +47,16 @@ class RagRouteCatalogTest {
         Path guide = fixture.resolve(matrix);
         String original = Files.readString(guide);
         String namedLink = "[HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies](../../" + probe + "#L59)";
-        check.same("The replay keeps its declaration in the moved guide", 1L,
-                ReleaseRag.retrieve(fixture, List.of(probe)).stream().filter(citation -> citation.check().equals(proof)).count());
+        var accepted = ReleaseRag.retrieve(fixture, List.of(probe)).stream()
+                .filter(citation -> citation.heading().equals(heading)).findFirst().orElseThrow();
+        check.same("The replay keeps its declaration in the moved guide", proof, accepted.check());
+        check.same("The accepted citation starts at the matrix heading", original.lines().toList().indexOf(heading) + 1, accepted.line());
+        long rowLine = original.lines().takeWhile(line -> !line.contains(namedLink)).count() + 1;
         Files.writeString(guide, original.replace(namedLink, namedLink.replace("#L59", "#L50")));
         String rejection = org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
                 () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage();
+        check.same("The refusal points to the exact Markdown row", true,
+                rejection.startsWith(RagEditionText.INVALID_DECLARATION_PROBE + matrix + ":" + rowLine + " "));
         check.same("RAG rejects another declaration in the same source", true,
                 rejection.contains("expected Java declaration HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies at L50")
                         && rejection.contains("found HistoricalForcingTailReplayTest#replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary")

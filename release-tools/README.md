@@ -91,7 +91,7 @@ java -cp $releaseJar ro.atf.chess.release.rag.ReleaseRag . release-tools/pom.xml
 
 `ReleaseRag` scrie stdout și stderr în UTF-8. La eroare întoarce un cod nenul și diagnosticul original. Contractul ieșirii se aplică după ce Windows transmite argumentele către Java. `RagCliEncodingTest` verifică octeții redirecționați cu PowerShell 7.4+ și include diagnosticul în Extent. Setează `chess.pwsh` când este necesar. [RagCliEncodingTest](../atf-tests/src/test/java/ro/atf/chess/release/rag/RagCliEncodingTest.java)
 
-- **Citări Java.** Rulează `ReleaseRag` cu JDK 21 pentru probele numite. Citarea și guvernanța Markdown verifică declarația în sursă prin același control. [Matricea forcing](../docs/board/ai-quality.md#regula-forcing-comună-pentru-hint-și-game-review)
+- **Citări Java.** Rulează `ReleaseRag` cu JDK 21 pentru probele numite. Citarea și guvernanța Markdown verifică declarația prin același control. Un refuz indică rândul cu legătura. [Matricea forcing](../docs/board/ai-quality.md#regula-forcing-comună-pentru-hint-și-game-review)
 
 ## Identitate și migrare
 
