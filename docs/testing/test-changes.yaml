@@ -8094,3 +8094,11 @@ testChanges:
     test: ro.atf.chess.governance.documentation.DocumentationGovernanceTest#namedJavaAnchorsResolveToTheirDeclaredMethod
     contract: "Admit a named Java declaration at the correct line and reject a different declaration or a line outside the file."
     allowDelete: false
+
+  - id: CHESS-J7-77-PRIMARY-FORCING-PROBE
+    base: "53f28b9ce2478739c813fb829627207a2c7b147a"
+    from: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    replacement: atf-tests/src/test/java/ro/atf/chess/release/rag/RagRouteCatalogTest.java
+    test: ro.atf.chess.release.rag.RagRouteCatalogTest#forcingRoutesCiteTheExactHistoricalReplay
+    contract: "Cite only the marked declaration when both historical Java links are valid, follow a moved mark, and reject no mark or two marks."
+    allowDelete: false

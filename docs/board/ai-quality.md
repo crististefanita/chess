@@ -784,8 +784,8 @@ Auditați problemele cu politica efectivă a adversarului. Înregistrați mutare
 | Schimb pe pătratul urmărit | Continuă recapturile directe. La en passant identifică piesa capturată pe pătratul ei și mută urmărirea la destinația pionului care capturează. | Schimbul complet și en passant |
 | Poziție liniștită fără captură directă | Încheie evaluarea. Patul se tratează ca stare terminală. | Orizontul liniștit fără consum |
 | Schimb deschis la 11 semimutări, cu scor suficient pentru cutoff | Motorul studiului acceptă cutoff-ul stand-pat înaintea următoarei capturi. | [Rejucarea poziției înainte de a 12-a captură](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L59) |
-| Schimb deschis la 11 semimutări, cu scor sub beta | Motorul studiului continuă recaptura și aplică garda la 12 dacă schimbul rămâne deschis. | [HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L59) |
-| Schimb închis la a 12-a semimutare, cu mutări legale rămase | Motorul studiului încheie evaluarea după ultima recaptură. | [Rejucarea schimbului închis pe d4](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L50) |
+| Schimb deschis la 11 semimutări, cu scor sub beta | Motorul studiului continuă recaptura și aplică garda la 12 dacă schimbul rămâne deschis. | **Probă principală** [HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L59) |
+| Schimb închis la a 12-a semimutare, cu mutări legale rămase | Motorul studiului încheie evaluarea după ultima recaptură. | [HistoricalForcingTailReplayTest#replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L50) |
 | 12 semimutări forțate și încă o captură legală, cu noduri disponibile | Motorul studiului aplică limita înaintea cutoff-ului stand-pat. | [Rejucarea celor 12 capturi și a celei de-a 13-a](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L20) |
 | 12 semimutări forțate, șah și o evaziune legală, cu noduri disponibile | Motorul studiului oprește ramura înainte de a cerceta evaziunea. | [Rejucarea șahului după `Qxd4+`](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L31) |
 | Mat la a 12-a semimutare forțată | Motorul studiului acceptă rezultatul terminal înainte de controlul limitei. | [Rejucarea matului la limită](../../atf-tests/src/test/java/ro/atf/chess/engine/tactics/frontier/HistoricalForcingTailReplayTest.java#L38) |
@@ -794,6 +794,7 @@ Auditați problemele cu politica efectivă a adversarului. Înregistrați mutare
 
 **Legendă**
 
+- **Probă principală** marchează singura declarație Java citată de `ReleaseRag`. Restul probelor rămân lângă situațiile pe care le verifică.
 - Bugetul aparține aceleiași decizii. Cele 12 semimutări limitează continuarea forțată din studiul Native istoric.
 - Limita continuării și epuizarea bugetului ridică `BudgetExhausted` în motorul studiului. Rejucările publicate verifică separat captura rămasă, evaziunile și matul la limită.
 - Nota de calificare a studiului consemnează 53/53 teste de componentă. Rezultatul este local protocolului istoric și păstrează separat comparațiile Stockfish.

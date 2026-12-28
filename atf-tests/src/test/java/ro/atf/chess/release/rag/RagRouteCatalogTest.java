@@ -53,10 +53,23 @@ class RagRouteCatalogTest {
         Path guide = fixture.resolve(matrix);
         String original = Files.readString(guide);
         String namedLink = "[HistoricalForcingTailReplayTest#replaysTheOpenExchangeAtElevenHistoricalPlies](../../" + probe + "#L59)";
+        String marker = RagEditionText.PRIMARY_MATRIX_PROBE;
+        String alternate = "HistoricalForcingTailReplayTest#replaysTheClosedExchangeAtTheHistoricalTwelvePlyBoundary";
+        String alternateLink = "[" + alternate + "](../../" + probe + "#L50)";
         var accepted = ReleaseRag.retrieve(fixture, List.of(probe)).stream()
                 .filter(citation -> citation.heading().equals(heading)).findFirst().orElseThrow();
         check.same("The replay keeps its declaration in the moved guide", proof, accepted.check());
         check.same("The accepted citation starts at the matrix heading", original.lines().toList().indexOf(heading) + 1, accepted.line());
+        Files.writeString(guide, original.replace(marker + namedLink, namedLink).replace(alternateLink, marker + alternateLink));
+        check.same("Moving the mark selects the other valid declaration", List.of(alternate + " (" + probe + "#L50)"),
+                ReleaseRag.retrieve(fixture, List.of(probe)).stream().filter(citation -> citation.heading().equals(heading))
+                        .map(ReleaseRag.Citation::check).toList());
+        Files.writeString(guide, original.replace(marker + namedLink, namedLink));
+        check.same("Two named links require a primary mark", true, org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage().startsWith(RagEditionText.MISSING_MATRIX_PROBE));
+        Files.writeString(guide, original.replace(alternateLink, marker + alternateLink));
+        check.same("Two primary marks are ambiguous", true, org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                () -> ReleaseRag.retrieve(fixture, List.of(probe))).getMessage().startsWith(RagEditionText.MISSING_MATRIX_PROBE));
         long rowLine = original.lines().takeWhile(line -> !line.contains(namedLink)).count() + 1;
         Files.writeString(guide, original.replace(namedLink, namedLink.replace("#L59", "#L50")));
         String rejection = org.junit.jupiter.api.Assertions.assertThrows(IOException.class,

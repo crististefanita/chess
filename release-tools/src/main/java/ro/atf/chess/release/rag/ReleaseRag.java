@@ -91,13 +91,16 @@ public final class ReleaseRag {
             var namedLink = Pattern.compile("\\[(" + Pattern.quote(testClass)
                     + "#\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)\\]\\(([^\\s)]+)\\)");
             var links = new ArrayList<MatrixLink>();
+            String primaryCell = "| " + RagEditionText.PRIMARY_MATRIX_PROBE;
             for (int index = headingLine; index < lines.size(); index++) {
                 String row = lines.get(index);
                 if (row.startsWith("#")) break;
                 if (!row.startsWith("|")) continue;
-                int rowLine = index + 1;
-                namedLink.matcher(row).results()
-                        .forEach(link -> links.add(new MatrixLink(rowLine, link.group(1), link.group(2))));
+                int cell = row.indexOf(primaryCell);
+                if (cell < 0) continue;
+                var link = namedLink.matcher(row).region(cell + primaryCell.length(), row.length());
+                if (!link.lookingAt()) throw new IOException(RagEditionText.INVALID_PRIMARY_LINK + owner + ":" + (index + 1));
+                links.add(new MatrixLink(index + 1, link.group(1), link.group(2)));
             }
             if (links.size() != 1) throw new IOException(RagEditionText.MISSING_MATRIX_PROBE + owner + ":" + headingLine);
             var probe = links.getFirst();
