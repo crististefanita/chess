@@ -4,7 +4,7 @@
 
 ## Pe scurt
 
-Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o probă pe platformă când contractul depinde de împachetare, randare sau ciclul de viață. [Ghidul de testare](../../atf-tests/ATF_TestingGuide.md) · [Indexul testării și selecțiile executabile](README.md).
+Alege verificarea minimă care poate observa comportamentul afectat. Adaugă o probă pe platformă când contractul depinde de împachetare, randare sau ciclul de viață. [Execuția testelor și dovezile](#execuția-testelor-și-dovezile) · [Indexul testării și selecțiile executabile](README.md).
 
 Păstrează datele și cifrele cu execuția originală. Publică dovezi pentru un reper de referință, o regresie activă sau o schimbare acceptată. [Ciclul dovezilor](documentation-lifecycle.md#stocarea-dovezilor-și-căile-arhivate) · [Revizia cu LangGraph](../release/README.md#pilotul-langgraph)
 
@@ -52,7 +52,7 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 | E2E sau sanity pe platformă | Împachetare, restart real, randare și accesibilitate | Recepția originală și captura aferentă. [Calificare UI](android/ui-promotion.md) |
 | Benchmark | Transfer, Elo pe perechi și timpi | Bugetul fix, reperul independent și domeniul măsurat. [A/B și Elo](hard-ab-elo.md) |
 
-- **Alege executorul.** Folosește Maven/JUnit pentru componenta de recomandări Android și instrumentarea pentru analiza din aplicația instalată. Proba Stockfish Web servește pachetul pregătit pe adresa locală a executorului. [Ghidul executorilor și al dovezilor](../../atf-tests/ATF_TestingGuide.md#matricea-de-testare)
+- **Alege executorul.** Folosește Maven/JUnit pentru componenta de recomandări Android și instrumentarea pentru analiza din aplicația instalată. Proba Stockfish Web servește pachetul pregătit pe adresa locală a executorului. [Selecție după granița testată](#matricea-de-testare)
 - **Identifică ce a rulat.** Pentru Android, notează APK-ul instalat și profilul dispozitivului. Pentru Web, notează browserul și buildul servit. Păstrează recepțiile originale și capturile necesare afirmației. [Dovezi publicate](../../artifacts/releases/README.md#ediția-publicată)
 - **Găsește aserțiunile folosite.** Ghidul funcționalității descrie metoda și etichetele aserțiunilor Extent. [Fluxul partidei](../board/README.md#dovezi-pentru-fluxul-partidei) · [Puzzle-uri](../board/README.md#dovezi-pentru-fluxul-problemelor) · [Deschideri](../board/openings.md#dovezi-pentru-fluxul-deschiderilor)
 
@@ -80,6 +80,82 @@ Folosiți o poziție fixă, o singură tranziție de stare sau o intrare control
 - Reluarea analizei — `StockfishReviewPersistenceComponentTest#processRestartResumesOnlyMissingPairsAndFinalAssemblyPerformsNoSearch`.
 
 </details>
+
+## Execuția testelor și dovezile
+
+Aici găsești executorul, selecția executabilă și dovada pentru comportamentul modificat.
+
+[Alegerea nivelului](#alegerea-nivelului) · [Matricea modul × nivel de testare](../../atf-tests/test-matrix.md)
+
+### De la executor la dovadă
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum devine rezultatul unui test o dovadă verificabilă
+    accDescr: Executorul selectat produce rezultatul original, verificat apoi față de comportamentul vizat și aria rulării.
+    Runner["Executor"] -->|produce| Result["Rezultat original"]
+    Result -->|susține| Review["Revizuirea ariei"]
+```
+
+<details>
+<summary><strong>Legendă — citirea rezultatului original</strong></summary>
+
+- O rulare JVM produce rezultate Surefire și comparații Extent. Testele Node.js directe au propria ieșire de test.
+- O rulare în aplicația Android instalată produce observații pe dispozitiv, recepții și capturi. Playwright consemnează pachetul servit, browserul real și comportamentul observat.
+- Corelați rezultatul cu sursa, intrarea și granița selectată. Un caz omis nu furnizează o aserțiune trecută.
+
+</details>
+
+<details>
+<summary><strong>Referințe — configurare și responsabilii dovezilor</strong></summary>
+
+- [Configurația testelor Maven](../../atf-tests/pom.xml)
+- [Procedura Android sanity](android/sanity.md)
+- [Verificarea Stockfish Web](../../web/stockfish.md#verificare)
+
+</details>
+
+### Matricea de testare
+
+Alegeți granița afectată. Procedura legată conține selecția exactă, condițiile de rulare și dovada așteptată.
+
+| Granița afectată | Prima verificare |
+|---|---|
+| Reguli, probleme sau partide | [Componente JVM](../../atf-tests/test-matrix.md#suite-jvm) |
+| Navigare sau interfață Web | [Node.js sau JVM](../../web/tests/README.md#execuție-locală) |
+| Worker Web împachetat | [Paritatea workerului](../../web/verification.md#paritatea-web-a-motorului) |
+| Recomandări sau analiză Android | [Verificări Android](android/README.md) |
+| Stockfish în browser | [Probă Web randată](../../web/stockfish.md#proba-stockfish-randată) |
+| Documentație sau politica dovezilor | [Verificări de guvernanță](../governance/README.md#verificarea-documentației) |
+
+Pentru o clasă sau o singură metodă de test, deschideți [selectorii exacți](../../atf-tests/test-matrix.md#selectori-exacți). Folosiți procedura platformei când schimbarea privește o resursă împachetată, o acțiune reală sau reîncărcarea.
+
+### Rulează suita offline
+
+Dintr-un checkout temporar, folosiți JDK 21, Maven și Node.js disponibile în PATH. Alocați argumentele depozitului Maven privat și o cale de raport nouă pentru fiecare rulare. [Pregătirea buildului](../../release-tools/README.md#build-și-comenzi)
+
+<details>
+<summary><strong>Rulați selecția implicită sau o suită primară</strong></summary>
+
+<!-- chess-pair: example -->
+```powershell
+mvn @mavenRepo test "-Dchess.extent=$workRoot/jvm.html"
+mvn @mavenRepo test '-Dtest=ChessComponentSuite' "-Dchess.extent=$workRoot/components.html"
+mvn @mavenRepo test '-Dtest=ChessGovernanceSuite' "-Dchess.extent=$workRoot/governance.html"
+```
+
+</details>
+
+Maven fără filtru folosește `ChessJvmSuite`. Aceasta include cazurile de componentă și guvernanță selectate prin etichete. Folosiți o singură suită primară pentru a restrânge rularea. [Suite JVM și verificări activate explicit](../../atf-tests/test-matrix.md#suite-jvm)
+
+### Citirea și păstrarea dovezii
+
+1. **Verificați selecția.** Confirmați revizia sursei, suita sau metoda exactă, intrările și profilul platformei, când se aplică.
+2. **Verificați observația.** Citiți valorile așteptate și efective din Extent cu rezultatul Surefire, recepția nativă sau captura de browser corespunzătoare. La importul unei recepții, păstrați identitatea rulării originale și verdictul acesteia.
+3. **Verificați aria.** Menționați granița exercitată și verificările încă necesare. [Revizuirea opțională cu LangGraph](../../atf-tests/test-matrix.md#revizuirea-cu-langgraph) reconciliază planurile JVM cu recepțiile originale. [Dovezile publicate](../../artifacts/releases/README.md) trec prin calificarea release-ului.
+
+Dacă un eșec cere o nouă rulare, folosiți un raport nou și păstrați eșecul original pentru comparație. [Indexul testării](README.md) · [Ciclul de viață al dovezilor](documentation-lifecycle.md)
 
 ## Schimbarea testelor față de o bază Git
 
